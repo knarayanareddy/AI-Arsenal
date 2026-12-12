@@ -29,6 +29,19 @@ interface PreviewModalProps {
   onSelectItem: (item: EntryItem) => void;
 }
 
+// Bookmarks persist across reloads and are keyed by entry id — the old
+// version was component state only, so hearts reset on refresh and leaked
+// across item switches (review finding: fake feature).
+const BOOKMARKS_KEY = 'ai-arsenal-bookmarks';
+const readBookmarks = (): string[] => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+
 export const PreviewModal: React.FC<PreviewModalProps> = ({
   item,
   allItems,
@@ -37,8 +50,25 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'playground' | 'docs' | 'tradeoffs'>('playground');
   const [copiedCode, setCopiedCode] = useState(false);
-  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [isBookmarked, setIsBookmarked] = useState(() => readBookmarks().includes(item.id));
   const [activeLang, setActiveLang] = useState<'python' | 'bash' | 'curl'>('python');
+
+  // Re-sync heart when navigating between entries inside the modal.
+  useEffect(() => {
+    setIsBookmarked(readBookmarks().includes(item.id));
+  }, [item.id]);
+
+  const toggleBookmark = () => {
+    const next = new Set(readBookmarks());
+    if (next.has(item.id)) next.delete(item.id);
+    else next.add(item.id);
+    try {
+      localStorage.setItem(BOOKMARKS_KEY, JSON.stringify([...next]));
+    } catch {
+      // storage unavailable (private mode) — keep in-memory state only
+    }
+    setIsBookmarked(next.has(item.id));
+  };
 
   // Interactive playground states
   const [terminalLogs, setTerminalLogs] = useState<string[]>([]);
@@ -483,8 +513,22 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                 {/* Rendered documentation page */}
                 <div className="p-6 bg-white dark:bg-[#0c0d14] space-y-6">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 mb-2">
-                      <span>Verified Ecosystem Entry</span>
+                    <div
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border mb-2 ${
+                        item.enrichment_status === 'verified'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900'
+                          : item.enrichment_status === 'reviewed'
+                            ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-800'
+                            : 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-900'
+                      }`}
+                    >
+                      <span>
+                        {item.enrichment_status === 'verified'
+                          ? 'Verified Entry'
+                          : item.enrichment_status === 'reviewed'
+                            ? 'Reviewed Entry'
+                            : 'Draft Entry — not yet reviewed'}
+                      </span>
                     </div>
                     <h2 className="text-[22px] font-bold text-neutral-900 dark:text-neutral-100">
                       {name}
@@ -683,10 +727,28 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
               {category} <span className="text-neutral-300 dark:text-neutral-600">•</span> {domain}
             </span>
 
-            {/* Bookmark Heart */}
+            {/* Content status pill */}
+            {item.enrichment_status && (
+              <span
+                className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${
+                  item.enrichment_status === 'verified'
+                    ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900'
+                    : item.enrichment_status === 'reviewed'
+                      ? 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900'
+                      : 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900'
+                }`}
+                title={`Content status: ${item.enrichment_status}`}
+              >
+                {item.enrichment_status}
+              </span>
+            )}
+
+            {/* Bookmark Heart (persisted to localStorage) */}
             <button
-              onClick={() => setIsBookmarked((prev) => !prev)}
+              onClick={toggleBookmark}
               title={isBookmarked ? 'Bookmarked' : 'Add to bookmarks'}
+              aria-label={isBookmarked ? 'Remove bookmark' : 'Add bookmark'}
+              aria-pressed={isBookmarked}
               className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-500 transition-colors"
             >
               <Heart className={`size-4 ${isBookmarked ? 'text-rose-500 fill-rose-500' : ''}`} />
@@ -698,6 +760,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                 onClick={handlePrev}
                 disabled={!hasPrev}
                 title="Previous item (←)"
+                aria-label="Previous entry"
                 className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 disabled:opacity-30 transition-colors"
               >
                 <ChevronLeft className="size-4" />
@@ -706,6 +769,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                 onClick={handleNext}
                 disabled={!hasNext}
                 title="Next item (→)"
+                aria-label="Next entry"
                 className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 disabled:opacity-30 transition-colors"
               >
                 <ChevronRight className="size-4" />

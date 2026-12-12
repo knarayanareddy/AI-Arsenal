@@ -3,28 +3,46 @@
   "url": "https://knarayanareddy.github.io/AI-Arsenal",
   "description": "A schema-first, machine-readable encyclopedia for practical AI engineering.",
   "catalogue": {
-    "total_entries": 1254,
-    "projects": 500,
-    "tools": 218,
+    "total_entries": 1354,
+    "projects": 511,
+    "tools": 303,
     "papers": 138,
     "architectures": 29,
     "tips": 171,
-    "guides": 59,
+    "guides": 60,
     "benchmarks": 52,
     "people": 25
   },
   "tools": [
     {
       "name": "search_arsenal",
-      "description": "Search 1,254 curated AI engineering tools, projects, research papers, and architectures with keyword and facet filters.",
+      "description": "Search 1,354 curated AI engineering tools, projects, research papers, and architectures with keyword and facet filters.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "query": { "type": "string", "description": "Search keyword or tool name (e.g. 'vLLM', 'agent framework', 'speculative decoding')" },
-          "vertical": { "type": "string", "enum": ["projects", "tools", "papers", "architectures", "tips"], "description": "Filter by vertical" },
-          "phase": { "type": "string", "description": "Lifecycle phase (e.g. 'inference-engine', 'agent-system', 'framework')" }
+          "query": {
+            "type": "string",
+            "description": "Search keyword or tool name (e.g. 'vLLM', 'agent framework', 'speculative decoding')"
+          },
+          "vertical": {
+            "type": "string",
+            "enum": [
+              "projects",
+              "tools",
+              "papers",
+              "architectures",
+              "tips"
+            ],
+            "description": "Filter by vertical"
+          },
+          "phase": {
+            "type": "string",
+            "description": "Lifecycle phase (e.g. 'inference-engine', 'agent-system', 'framework')"
+          }
         },
-        "required": ["query"]
+        "required": [
+          "query"
+        ]
       }
     },
     {
@@ -33,9 +51,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "id": { "type": "string", "description": "Canonical ID of the entry (e.g. 'accelerate', 'vllm', 'choose-agent-framework')" }
+          "id": {
+            "type": "string",
+            "description": "Canonical ID of the entry (e.g. 'accelerate', 'vllm', 'choose-agent-framework')"
+          }
         },
-        "required": ["id"]
+        "required": [
+          "id"
+        ]
       }
     },
     {
@@ -44,7 +67,10 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "category": { "type": "string", "description": "Filter by decision category (e.g. 'model-selection', 'rag', 'serving')" }
+          "category": {
+            "type": "string",
+            "description": "Filter by decision category (e.g. 'model-selection', 'rag', 'serving')"
+          }
         }
       }
     },
@@ -54,10 +80,19 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "id_a": { "type": "string", "description": "First entry ID" },
-          "id_b": { "type": "string", "description": "Second entry ID" }
+          "id_a": {
+            "type": "string",
+            "description": "First entry ID"
+          },
+          "id_b": {
+            "type": "string",
+            "description": "Second entry ID"
+          }
         },
-        "required": ["id_a", "id_b"]
+        "required": [
+          "id_a",
+          "id_b"
+        ]
       }
     }
   ]

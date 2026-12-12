@@ -117,7 +117,7 @@ export const AgentModal: React.FC<AgentModalProps> = ({
         {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-5">
           <p className="text-body text-ink-2">
-            Browsing AI agents can invoke registered WebMCP tools directly without fetching or scraping HTML. All tools return validated machine-readable contracts from <code className="text-accent-solid font-mono text-micro">/data/*.json</code>.
+            This console runs the registered WebMCP tools <em>client-side in your browser</em> against the catalog's <code className="text-accent-solid font-mono text-micro">/data/*.json</code> files — real data, no server round-trip and no HTML scraping. A hosted MCP endpoint is on the roadmap; until then this demo shows the exact tool contracts an agent would receive.
           </p>
 
           {/* Tool Selection Tabs */}
