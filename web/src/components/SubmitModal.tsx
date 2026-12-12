@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { X, Send, Sparkles, Check } from 'lucide-react';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface SubmitModalProps {
   isOpen: boolean;
@@ -20,6 +21,8 @@ const CATEGORY_TO_TEMPLATE: Record<string, string> = {
 };
 
 export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(rootRef, isOpen);
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
   const [url, setUrl] = useState('');
@@ -51,12 +54,18 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn">
+    <div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Submit a resource"
+      className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn"
+    >
       <div className="w-full max-w-md bg-white dark:bg-[#0f1016] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 p-6 relative">
         <button
           onClick={onClose}
           aria-label="Close submit dialog"
-          className="absolute top-4 right-4 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
+          className="absolute top-4 right-4 text-dim hover:text-neutral-700 dark:hover:text-neutral-200"
         >
           <X className="size-4" />
         </button>
@@ -69,30 +78,30 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
             <h3 className="text-[17px] font-bold text-neutral-900 dark:text-neutral-100">
               GitHub issue form opened
             </h3>
-            <p className="text-[13px] text-neutral-500 max-w-xs mx-auto">
+            <p className="text-[13px] text-muted max-w-xs mx-auto">
               Finish filling in the required fields (maturity, why it belongs) in the new tab.
-              Submissions land as issues labeled <span className="font-mono text-[12px]">needs-review</span> and are
+              Submissions land as issues labeled <span className="font-mono text-[13px]">needs-review</span> and are
               indexed by a maintainer — nothing is auto-published.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 mb-1.5">
+              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[13px] font-mono uppercase bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 mb-1.5">
                 <Sparkles className="size-3" />
                 <span>Submit to Catalog</span>
               </div>
               <h3 className="text-[17px] font-bold text-neutral-900 dark:text-neutral-100">
                 Submit an AI Resource
               </h3>
-              <p className="text-[12px] text-neutral-500 mt-0.5">
+              <p className="text-[13px] text-muted mt-0.5">
                 Add an open source model, runtime, tool, or research paper to AI Arsenal.
               </p>
             </div>
 
             <div className="space-y-3 text-[13px]">
               <div>
-                <label className="block text-neutral-700 dark:text-neutral-300 font-medium mb-1">
+                <label className="block text-ink-2 dark:text-neutral-300 font-medium mb-1">
                   Resource Name
                 </label>
                 <input
@@ -106,7 +115,7 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
               </div>
 
               <div>
-                <label className="block text-neutral-700 dark:text-neutral-300 font-medium mb-1">
+                <label className="block text-ink-2 dark:text-neutral-300 font-medium mb-1">
                   GitHub or Official URL
                 </label>
                 <input
@@ -120,7 +129,7 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
               </div>
 
               <div>
-                <label className="block text-neutral-700 dark:text-neutral-300 font-medium mb-1">
+                <label className="block text-ink-2 dark:text-neutral-300 font-medium mb-1">
                   Category
                 </label>
                 <select
@@ -138,7 +147,7 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
               </div>
 
               <div>
-                <label className="block text-neutral-700 dark:text-neutral-300 font-medium mb-1">
+                <label className="block text-ink-2 dark:text-neutral-300 font-medium mb-1">
                   One-Line Description
                 </label>
                 <textarea
@@ -156,7 +165,7 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-1.5 rounded-lg text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 text-[13px]"
+                className="px-3 py-1.5 rounded-lg text-muted dark:text-neutral-400 hover:text-neutral-900 text-[13px]"
               >
                 Cancel
               </button>

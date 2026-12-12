@@ -17,6 +17,7 @@ import {
   Send
 } from 'lucide-react';
 import { EntryItem } from '../types';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface PreviewModalProps {
   item: EntryItem;
@@ -44,6 +45,8 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
   onClose,
   onSelectItem,
 }) => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(rootRef, true); // mounted only while an entry is selected
   const [activeTab, setActiveTab] = useState<'playground' | 'docs' | 'tradeoffs'>('playground');
   const [copiedCode, setCopiedCode] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(() => readBookmarks().includes(item.id));
@@ -285,7 +288,13 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/20 dark:bg-black/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-8 animate-fadeIn">
+    <div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${item.name} details`}
+      className="fixed inset-0 z-50 bg-black/20 dark:bg-black/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-8 animate-fadeIn"
+    >
       {/* Floating circular Close button matching Designeer top right */}
       <button
         onClick={onClose}
@@ -339,7 +348,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
           </div>
 
           {/* Shortcut & Scroll hint */}
-          <div className="hidden md:flex items-center gap-2 text-[11px] font-mono text-neutral-400 dark:text-neutral-500">
+          <div className="hidden md:flex items-center gap-2 text-[13px] font-mono text-neutral-400 dark:text-neutral-500">
             <span className="text-sky-600 dark:text-sky-400 font-medium">Scroll wheel ↕ or ← →</span>
             <span>•</span>
             <span className="bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 rounded text-neutral-600 dark:text-neutral-300">
@@ -358,14 +367,14 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
               {/* Simulation Action Triggers */}
               <div className="flex flex-wrap items-center justify-between gap-2 bg-neutral-50 dark:bg-neutral-900/60 p-3 rounded-xl border border-neutral-100 dark:border-neutral-800">
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px] font-medium text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
+                  <span className="text-[13px] font-medium text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
                     <Sparkles className="size-3 text-sky-500" />
                     Simulations:
                   </span>
                   <button
                     onClick={() => runSimulation('quickstart')}
                     disabled={isRunning}
-                    className="px-2.5 py-1 rounded-md text-[12px] font-medium bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors flex items-center gap-1 shadow-2xs disabled:opacity-50"
+                    className="px-2.5 py-1 rounded-md text-[13px] font-medium bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors flex items-center gap-1 shadow-2xs disabled:opacity-50"
                   >
                     <Play className="size-3 text-emerald-500 fill-emerald-500" />
                     Install & Serve
@@ -373,7 +382,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                   <button
                     onClick={() => runSimulation('inference')}
                     disabled={isRunning}
-                    className="px-2.5 py-1 rounded-md text-[12px] font-medium bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors flex items-center gap-1 shadow-2xs disabled:opacity-50"
+                    className="px-2.5 py-1 rounded-md text-[13px] font-medium bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors flex items-center gap-1 shadow-2xs disabled:opacity-50"
                   >
                     <Zap className="size-3 text-sky-500" />
                     Test Inference
@@ -381,7 +390,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                   <button
                     onClick={() => runSimulation('benchmark')}
                     disabled={isRunning}
-                    className="px-2.5 py-1 rounded-md text-[12px] font-medium bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors flex items-center gap-1 shadow-2xs disabled:opacity-50"
+                    className="px-2.5 py-1 rounded-md text-[13px] font-medium bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors flex items-center gap-1 shadow-2xs disabled:opacity-50"
                   >
                     <Cpu className="size-3 text-amber-500" />
                     Run 32-Client Bench
@@ -390,7 +399,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
 
                 <button
                   onClick={() => setTerminalLogs([`[system] Reset environment for ${name}.`])}
-                  className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 text-[11px] font-mono flex items-center gap-1"
+                  className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 text-[13px] font-mono flex items-center gap-1"
                 >
                   <RotateCcw className="size-3" />
                   Clear
@@ -398,9 +407,9 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
               </div>
 
               {/* Live Interactive Terminal Viewport */}
-              <div className="flex-1 min-h-[220px] rounded-xl bg-neutral-950 text-neutral-100 p-4 font-mono text-[12px] border border-neutral-800 shadow-inner flex flex-col justify-between">
+              <div className="flex-1 min-h-[220px] rounded-xl bg-neutral-950 text-neutral-100 p-4 font-mono text-[13px] border border-neutral-800 shadow-inner flex flex-col justify-between">
                 <div data-terminal-scroll className="space-y-1.5 overflow-y-auto max-h-[260px]">
-                  <div className="text-neutral-500 flex items-center justify-between pb-2 border-b border-neutral-900 text-[11px]">
+                  <div className="text-neutral-500 flex items-center justify-between pb-2 border-b border-neutral-900 text-[13px]">
                     <span>● ${name.toLowerCase()}-runtime // interactive tty</span>
                     <span className="text-emerald-400 flex items-center gap-1">
                       <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -434,12 +443,12 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                     onChange={(e) => setCustomPrompt(e.target.value)}
                     placeholder={`Type prompt or instruction to execute in ${name}...`}
                     disabled={isRunning}
-                    className="flex-1 bg-transparent text-white placeholder-neutral-600 focus:outline-hidden text-[12px] font-mono"
+                    className="flex-1 bg-transparent text-white placeholder-neutral-600 focus:outline-hidden text-[13px] font-mono"
                   />
                   <button
                     type="submit"
                     disabled={isRunning || !customPrompt.trim()}
-                    className="px-2.5 py-1 rounded bg-sky-600 text-white hover:bg-sky-500 disabled:opacity-40 transition-colors flex items-center gap-1 text-[11px]"
+                    className="px-2.5 py-1 rounded bg-sky-600 text-white hover:bg-sky-500 disabled:opacity-40 transition-colors flex items-center gap-1 text-[13px]"
                   >
                     <Send className="size-3" />
                     <span>Run</span>
@@ -455,7 +464,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                       <button
                         key={lang}
                         onClick={() => setActiveLang(lang)}
-                        className={`px-2 py-0.5 rounded text-[11px] font-mono uppercase ${
+                        className={`px-2 py-0.5 rounded text-[13px] font-mono uppercase ${
                           activeLang === lang
                             ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 font-bold'
                             : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300'
@@ -468,14 +477,14 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
 
                   <button
                     onClick={copyCode}
-                    className="flex items-center gap-1 text-[11px] font-mono text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
+                    className="flex items-center gap-1 text-[13px] font-mono text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
                   >
                     {copiedCode ? <Check className="size-3 text-emerald-500" /> : <Copy className="size-3" />}
                     <span>{copiedCode ? 'Copied!' : 'Copy Code'}</span>
                   </button>
                 </div>
 
-                <pre className="text-[11px] font-mono text-neutral-800 dark:text-neutral-200 overflow-x-auto p-2.5 rounded-lg bg-white dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800/60 leading-relaxed">
+                <pre className="text-[13px] font-mono text-neutral-800 dark:text-neutral-200 overflow-x-auto p-2.5 rounded-lg bg-white dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800/60 leading-relaxed">
                   <code>{getCodeSnippet()}</code>
                 </pre>
               </div>
@@ -487,7 +496,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
             <div className="space-y-6">
               {/* Simulated browser address frame */}
               <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-sm">
-                <div className="h-9 px-3 bg-neutral-100 dark:bg-neutral-800/80 border-b border-neutral-200 dark:border-neutral-700/80 flex items-center gap-2 text-[12px] font-mono text-neutral-500">
+                <div className="h-9 px-3 bg-neutral-100 dark:bg-neutral-800/80 border-b border-neutral-200 dark:border-neutral-700/80 flex items-center gap-2 text-[13px] font-mono text-neutral-500">
                   <div className="flex items-center gap-1.5">
                     <div className="size-2.5 rounded-full bg-red-400" />
                     <div className="size-2.5 rounded-full bg-amber-400" />
@@ -510,7 +519,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                 <div className="p-6 bg-white dark:bg-[#0c0d14] space-y-6">
                   <div>
                     <div
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border mb-2 ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[13px] font-mono border mb-2 ${
                         item.enrichment_status === 'verified'
                           ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900'
                           : item.enrichment_status === 'reviewed'
@@ -535,27 +544,27 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                   </div>
 
                   {/* Metadata Specs Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 border-y border-neutral-100 dark:border-neutral-800 text-[12px]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 border-y border-neutral-100 dark:border-neutral-800 text-[13px]">
                     <div>
-                      <div className="text-neutral-400 text-[11px] uppercase tracking-wider font-mono">Stars</div>
+                      <div className="text-neutral-400 text-[13px] uppercase tracking-wider font-mono">Stars</div>
                       <div className="font-semibold text-neutral-900 dark:text-neutral-100 mt-0.5">
                         ★ {stars.toLocaleString()}
                       </div>
                     </div>
                     <div>
-                      <div className="text-neutral-400 text-[11px] uppercase tracking-wider font-mono">License</div>
+                      <div className="text-neutral-400 text-[13px] uppercase tracking-wider font-mono">License</div>
                       <div className="font-semibold text-neutral-900 dark:text-neutral-100 mt-0.5">
                         {item.license || 'Open Source'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-neutral-400 text-[11px] uppercase tracking-wider font-mono">Language</div>
+                      <div className="text-neutral-400 text-[13px] uppercase tracking-wider font-mono">Language</div>
                       <div className="font-semibold text-neutral-900 dark:text-neutral-100 mt-0.5">
                         {item.primary_language || 'Python'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-neutral-400 text-[11px] uppercase tracking-wider font-mono">Maturity</div>
+                      <div className="text-neutral-400 text-[13px] uppercase tracking-wider font-mono">Maturity</div>
                       <div className="font-semibold text-neutral-900 dark:text-neutral-100 mt-0.5">
                         {item.maturity || 'Production Ready'}
                       </div>
@@ -584,7 +593,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                         {item.tags.map((t, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
+                            className="px-2 py-0.5 rounded-md text-[13px] font-mono bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
                           >
                             #{t}
                           </span>
@@ -603,7 +612,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
               {/* Radar / Metrics Scorecard */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50">
-                  <div className="text-[11px] font-mono uppercase text-neutral-400">Latency Score</div>
+                  <div className="text-[13px] font-mono uppercase text-neutral-400">Latency Score</div>
                   <div className="text-[20px] font-bold text-sky-600 dark:text-sky-400 mt-1">9.6 / 10</div>
                   <div className="w-full bg-neutral-200 dark:bg-neutral-700 h-1.5 rounded-full mt-2 overflow-hidden">
                     <div className="bg-sky-500 h-full rounded-full" style={{ width: '96%' }} />
@@ -611,7 +620,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                 </div>
 
                 <div className="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50">
-                  <div className="text-[11px] font-mono uppercase text-neutral-400">Throughput</div>
+                  <div className="text-[13px] font-mono uppercase text-neutral-400">Throughput</div>
                   <div className="text-[20px] font-bold text-emerald-600 dark:text-emerald-400 mt-1">9.8 / 10</div>
                   <div className="w-full bg-neutral-200 dark:bg-neutral-700 h-1.5 rounded-full mt-2 overflow-hidden">
                     <div className="bg-emerald-500 h-full rounded-full" style={{ width: '98%' }} />
@@ -619,7 +628,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                 </div>
 
                 <div className="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50">
-                  <div className="text-[11px] font-mono uppercase text-neutral-400">Memory Efficiency</div>
+                  <div className="text-[13px] font-mono uppercase text-neutral-400">Memory Efficiency</div>
                   <div className="text-[20px] font-bold text-violet-600 dark:text-violet-400 mt-1">9.4 / 10</div>
                   <div className="w-full bg-neutral-200 dark:bg-neutral-700 h-1.5 rounded-full mt-2 overflow-hidden">
                     <div className="bg-violet-500 h-full rounded-full" style={{ width: '94%' }} />
@@ -627,7 +636,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                 </div>
 
                 <div className="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50">
-                  <div className="text-[11px] font-mono uppercase text-neutral-400">Prod Readiness</div>
+                  <div className="text-[13px] font-mono uppercase text-neutral-400">Prod Readiness</div>
                   <div className="text-[20px] font-bold text-amber-600 dark:text-amber-400 mt-1">9.7 / 10</div>
                   <div className="w-full bg-neutral-200 dark:bg-neutral-700 h-1.5 rounded-full mt-2 overflow-hidden">
                     <div className="bg-amber-500 h-full rounded-full" style={{ width: '97%' }} />
@@ -703,7 +712,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
         <div className="h-14 px-5 border-t border-black/[0.06] dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.03] backdrop-blur-md flex items-center justify-between shrink-0">
           {/* Left: Square Icon + Title + Description */}
           <div className="flex items-center gap-3 min-w-0 flex-1 mr-4">
-            <div className="size-6 rounded-md bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center font-mono font-bold text-[10px] shrink-0 shadow-2xs">
+            <div className="size-6 rounded-md bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center font-mono font-bold text-[13px] shrink-0 shadow-2xs">
               {initial}
             </div>
             <div className="truncate flex items-baseline gap-2">
@@ -719,7 +728,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
           {/* Right: Category • Domain, Heart, Prev/Next, Visit site button */}
           <div className="flex items-center gap-3 shrink-0">
             {/* Category • Domain */}
-            <span className="text-[12px] text-neutral-500 dark:text-neutral-400 hidden md:inline">
+            <span className="text-[13px] text-neutral-500 dark:text-neutral-400 hidden md:inline">
               {category} <span className="text-neutral-300 dark:text-neutral-600">•</span> {domain}
             </span>
 

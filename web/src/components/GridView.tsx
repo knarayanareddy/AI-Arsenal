@@ -34,7 +34,7 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="size-7 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-mono font-bold text-[11px] shrink-0">
+                  <div className="size-7 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-mono font-bold text-[13px] shrink-0">
                     {initial}
                   </div>
                   <div>
@@ -54,7 +54,7 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
                     </span>
                   )}
                   {stars && stars > 0 ? (
-                    <span className="flex items-center gap-1 text-[11px] font-mono text-neutral-400 dark:text-neutral-500">
+                    <span className="flex items-center gap-1 text-[13px] font-mono text-neutral-400 dark:text-neutral-500">
                       <Star className="size-3 text-amber-500 fill-amber-500/20" />
                       {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars}
                     </span>
@@ -69,13 +69,13 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
               {(bestFor || avoidIf) && (
                 <div className="space-y-1 mb-2">
                   {bestFor && (
-                    <p className="text-[12px] text-neutral-600 dark:text-neutral-400 line-clamp-2">
+                    <p className="text-[13px] text-neutral-600 dark:text-neutral-400 line-clamp-2">
                       <span className="font-medium text-emerald-700 dark:text-emerald-400">Best for:</span>{' '}
                       {bestFor}
                     </p>
                   )}
                   {avoidIf && (
-                    <p className="text-[12px] text-neutral-600 dark:text-neutral-400 line-clamp-2">
+                    <p className="text-[13px] text-neutral-600 dark:text-neutral-400 line-clamp-2">
                       <span className="font-medium text-rose-700 dark:text-rose-400">Avoid when:</span>{' '}
                       {avoidIf}
                     </p>
@@ -84,8 +84,8 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
               )}
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-[12px]">
-              <span className="text-neutral-400 font-mono text-[11px]">
+            <div className="flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-[13px]">
+              <span className="text-neutral-400 font-mono text-[13px]">
                 {item.primary_language || item.license || 'open-source'}
               </span>
               <span className="text-sky-600 dark:text-sky-400 font-medium flex items-center gap-0.5 group-hover:underline">

@@ -85,7 +85,7 @@ export const ArchitectureView: React.FC<ArchitectureViewProps> = ({
                         {/* When to use */}
                         {app.when_to_use && app.when_to_use.length > 0 && (
                           <div className="mb-2">
-                            <span className="text-[10px] font-mono text-emerald-400 font-medium uppercase block mb-1">
+                            <span className="text-[13px] font-mono text-emerald-400 font-medium uppercase block mb-1">
                               When to use:
                             </span>
                             <ul className="space-y-1">
@@ -102,7 +102,7 @@ export const ArchitectureView: React.FC<ArchitectureViewProps> = ({
                         {/* When NOT to use */}
                         {app.when_not_to_use && app.when_not_to_use.length > 0 && (
                           <div className="mb-2">
-                            <span className="text-[10px] font-mono text-rose-400 font-medium uppercase block mb-1">
+                            <span className="text-[13px] font-mono text-rose-400 font-medium uppercase block mb-1">
                               Avoid when:
                             </span>
                             <ul className="space-y-1">
@@ -119,7 +119,7 @@ export const ArchitectureView: React.FC<ArchitectureViewProps> = ({
 
                       {/* Tradeoffs */}
                       {app.tradeoffs && (
-                        <div className="pt-2 border-t border-line-soft mt-3 text-[10px] font-mono text-ink-3 space-y-1">
+                        <div className="pt-2 border-t border-line-soft mt-3 text-[13px] font-mono text-ink-3 space-y-1">
                           {app.tradeoffs.complexity && (
                             <div><strong className="text-ink-2">Complexity:</strong> {app.tradeoffs.complexity}</div>
                           )}

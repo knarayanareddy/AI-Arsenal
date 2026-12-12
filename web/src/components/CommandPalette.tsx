@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Search, X, Command, ExternalLink, ArrowRight, Boxes, Wrench, FileText, GitFork } from 'lucide-react';
 import { EntryItem, VerticalId } from '../types';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -18,6 +19,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(rootRef, isOpen);
 
   useEffect(() => {
     if (isOpen) {
@@ -80,7 +83,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/70 backdrop-blur-sm animate-fade-in" onClick={onClose}>
+    <div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search the arsenal"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/70 backdrop-blur-sm animate-fade-in"
+      onClick={onClose}
+    >
       <div 
         className="w-full max-w-2xl bg-surface border border-line rounded-card shadow-2xl overflow-hidden animate-modal flex flex-col max-h-[75vh]"
         onClick={(e) => e.stopPropagation()}
@@ -104,7 +114,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               <X className="size-3.5" />
             </button>
           )}
-          <kbd className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-field border border-line text-ink-3">
+          <kbd className="px-1.5 py-0.5 rounded text-[13px] font-mono bg-field border border-line text-ink-3">
             Esc
           </kbd>
         </div>
@@ -143,7 +153,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-[13px] text-ink truncate">{title}</span>
                         {item.phase && (
-                          <span className="text-[10px] font-mono text-ink-3 px-1 rounded bg-field border border-line-soft">
+                          <span className="text-[13px] font-mono text-ink-3 px-1 rounded bg-field border border-line-soft">
                             {item.phase}
                           </span>
                         )}

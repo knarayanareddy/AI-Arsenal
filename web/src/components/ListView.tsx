@@ -277,7 +277,7 @@ export const ListView: React.FC<ListViewProps> = ({
 
   if (items.length === 0) {
     return (
-      <div className="py-24 text-center text-neutral-400">
+      <div className="py-24 text-center text-dim">
         <p className="text-[14px]">No entries match your search criteria.</p>
       </div>
     );
@@ -289,13 +289,13 @@ export const ListView: React.FC<ListViewProps> = ({
         <section key={section.id} id={section.id} className="space-y-2">
           {/* Section Header matching Designeer: 01 Title Description */}
           <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-2.5 pb-2 border-b border-neutral-100 dark:border-neutral-800/80">
-            <span className="font-mono text-[12px] text-neutral-400 dark:text-neutral-500 font-medium">
+            <span className="font-mono text-[13px] text-dim dark:text-neutral-500 font-medium">
               {section.number}
             </span>
             <h2 className="text-[15px] font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
               {section.title}
             </h2>
-            <span className="text-[13px] text-neutral-500 dark:text-neutral-400 font-normal">
+            <span className="text-[13px] text-muted dark:text-neutral-400 font-normal">
               {section.description}
             </span>
           </div>
@@ -328,7 +328,7 @@ export const ListView: React.FC<ListViewProps> = ({
                   {/* Left: Icon, Name, Dot, Description */}
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     {/* Custom square icon */}
-                    <div className={`size-6 rounded-md ${bg} flex items-center justify-center font-mono font-bold text-[10px] shrink-0 shadow-2xs`}>
+                    <div className={`size-6 rounded-md ${bg} flex items-center justify-center font-mono font-bold text-[13px] shrink-0 shadow-2xs`}>
                       {initial}
                     </div>
 
@@ -345,13 +345,13 @@ export const ListView: React.FC<ListViewProps> = ({
                     {statusPill}
 
                     {/* Middle dot */}
-                    <span className="text-neutral-300 dark:text-neutral-600 select-none">•</span>
+                    <span className="text-dim dark:text-neutral-600 select-none">•</span>
 
                     {/* Description */}
-                    <span className="text-[13px] text-neutral-500 dark:text-neutral-400 truncate">
+                    <span className="text-[13px] text-muted dark:text-neutral-400 truncate">
                       {desc}
                       {bestFor && (
-                        <span className="text-neutral-400 dark:text-neutral-500">
+                        <span className="text-dim dark:text-neutral-500">
                           {' '}&nbsp;— Best for: {bestFor}
                         </span>
                       )}
@@ -361,20 +361,20 @@ export const ListView: React.FC<ListViewProps> = ({
                   {/* Right: Meta & Preview Trigger on Hover */}
                   <div className="flex items-center gap-2.5 shrink-0">
                     {stars && stars > 0 && (
-                      <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-neutral-500 dark:text-neutral-400 glass-pill px-2 py-0.5 rounded-md">
+                      <span className="hidden sm:inline-flex items-center gap-1 text-[13px] font-mono text-muted dark:text-neutral-400 glass-pill px-2 py-0.5 rounded-md">
                         <Star className="size-3 text-amber-500 fill-amber-500/30" />
                         {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars}
                       </span>
                     )}
 
                     {item.primary_language && (
-                      <span className="hidden md:inline-block text-[11px] font-mono text-neutral-500 dark:text-neutral-400 px-2 py-0.5 rounded-md glass-pill">
+                      <span className="hidden md:inline-block text-[13px] font-mono text-muted dark:text-neutral-400 px-2 py-0.5 rounded-md glass-pill">
                         {item.primary_language}
                       </span>
                     )}
 
                     {/* Preview Badge hint */}
-                    <span className={`transition-all duration-200 flex items-center gap-1.5 text-[11px] font-mono text-sky-600 dark:text-sky-400 glass-pill px-2.5 py-0.5 rounded-full ${
+                    <span className={`transition-all duration-200 flex items-center gap-1.5 text-[13px] font-mono text-sky-600 dark:text-sky-400 glass-pill px-2.5 py-0.5 rounded-full ${
                       isHovered ? 'opacity-100 scale-100 shadow-2xs' : 'opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100'
                     }`}>
                       <Layers className="size-2.5" />

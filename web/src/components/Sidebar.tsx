@@ -83,18 +83,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Site Title */}
           <h1 className="text-[17px] font-bold tracking-tight text-neutral-900 dark:text-neutral-100 flex items-baseline">
             <span>ai-arsenal</span>
-            <span className="text-neutral-400 dark:text-neutral-500 font-normal ml-0.5">.xyz</span>
+            <span className="text-dim dark:text-neutral-500 font-normal ml-0.5">.xyz</span>
           </h1>
 
           {/* Bio / Description */}
-          <p className="text-[13px] text-neutral-500 dark:text-neutral-400 leading-snug mt-1.5">
+          <p className="text-[13px] text-muted dark:text-neutral-400 leading-snug mt-1.5">
             A curated collection of interface craft, inference engines, AI tools, and architectures for builders.
           </p>
         </div>
 
         {/* NAVIGATION Section */}
         <div>
-          <div className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 tracking-wider uppercase mb-2 px-1">
+          <div className="text-[13px] font-semibold text-dim dark:text-neutral-500 tracking-wider uppercase mb-2 px-1">
             Navigation
           </div>
           <nav className="space-y-0.5">
@@ -120,7 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <Icon className={`size-4 shrink-0 ${isActive ? 'text-neutral-900 dark:text-neutral-100' : 'text-neutral-400'}`} />
                     <span className="truncate">{item.label}</span>
                   </div>
-                  <span className={`text-[12px] font-mono ${isActive ? 'text-neutral-500 dark:text-neutral-400' : 'text-neutral-400 dark:text-neutral-500'}`}>
+                  <span className={`text-[13px] font-mono ${isActive ? 'text-neutral-500 dark:text-neutral-400' : 'text-neutral-400 dark:text-neutral-500'}`}>
                     {count}
                   </span>
                 </button>
@@ -132,7 +132,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* SECTIONS Subcategory List */}
         {sections.length > 0 && (
           <div>
-            <div className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 tracking-wider uppercase mb-2 px-1">
+            <div className="text-[13px] font-semibold text-dim dark:text-neutral-500 tracking-wider uppercase mb-2 px-1">
               Sections
             </div>
             <div className="space-y-0.5">
@@ -149,7 +149,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     }`}
                   >
                     <span className="truncate">{sec.name}</span>
-                    <span className={`text-[12px] font-mono ${isActive ? 'text-neutral-500 dark:text-neutral-400' : 'text-neutral-400 dark:text-neutral-500'}`}>
+                    <span className={`text-[13px] font-mono ${isActive ? 'text-neutral-500 dark:text-neutral-400' : 'text-neutral-400 dark:text-neutral-500'}`}>
                       {sec.count}
                     </span>
                   </button>
@@ -170,7 +170,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             title="vLLM Inference"
-            className="size-9 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/80 flex items-center justify-center font-bold text-[12px] text-cyan-600 dark:text-cyan-400 hover:border-cyan-500 transition-colors"
+            className="size-9 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/80 flex items-center justify-center font-bold text-[13px] text-cyan-600 dark:text-cyan-400 hover:border-cyan-500 transition-colors"
           >
             vL
           </a>
@@ -207,14 +207,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Footer Links matching Designeer */}
-        <div className="flex items-center justify-between text-[12px] text-neutral-500 dark:text-neutral-400 font-medium">
+        <div className="flex items-center justify-between text-[13px] text-muted dark:text-neutral-400 font-medium">
           <button 
             onClick={onOpenSubmitModal} 
             className="hover:text-neutral-900 dark:hover:text-white transition-colors"
           >
             Sponsor
           </button>
-          <span className="text-neutral-300 dark:text-neutral-700">•</span>
+          <span className="text-dim dark:text-neutral-700">•</span>
           <a 
             href="https://github.com/knarayanareddy/AI-Arsenal" 
             target="_blank" 
@@ -223,10 +223,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           >
             GitHub
           </a>
-          <span className="text-neutral-300 dark:text-neutral-700">•</span>
+          <span className="text-dim dark:text-neutral-700">•</span>
           <button 
             onClick={onOpenAgentModal}
-            className="hover:text-sky-500 transition-colors font-mono text-[11px]"
+            className="hover:text-sky-500 transition-colors font-mono text-[13px]"
           >
             WebMCP
           </button>

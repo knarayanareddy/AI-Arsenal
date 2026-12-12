@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Mobile menu trigger */}
         <button
           onClick={onToggleMobileMenu}
-          className="lg:hidden p-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800"
+          className="lg:hidden p-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-muted dark:text-neutral-400 hover:text-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800"
           aria-label="Toggle menu"
         >
           <Menu className="size-4" />
@@ -49,9 +49,9 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Log in button */}
         <button
           onClick={() => alert('AI Arsenal is an open-source public catalog. No login required to browse, explore, or query via WebMCP!')}
-          className="h-8 px-3 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-neutral-700 dark:text-neutral-200 text-[13px] font-medium flex items-center gap-1.5 transition-all"
+          className="h-8 px-3 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-ink-2 dark:text-neutral-200 text-[13px] font-medium flex items-center gap-1.5 transition-all"
         >
-          <User className="size-3.5 text-neutral-400" />
+          <User className="size-3.5 text-dim" />
           <span>Log in</span>
         </button>
 
@@ -60,9 +60,9 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={onOpenSubmitModal}
           title="Submit an AI tool, paper, or architecture"
           aria-label="Submit an AI resource"
-          className="size-8 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-neutral-700 dark:text-neutral-200 flex items-center justify-center transition-all"
+          className="size-8 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-ink-2 dark:text-neutral-200 flex items-center justify-center transition-all"
         >
-          <Plus className="size-4 text-neutral-500 dark:text-neutral-300" />
+          <Plus className="size-4 text-muted dark:text-neutral-300" />
         </button>
       </div>
 
@@ -71,10 +71,10 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Search ⌘ K */}
         <button
           onClick={onOpenCommandPalette}
-          className="h-8 px-3 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-neutral-600 dark:text-neutral-300 text-[13px] font-medium flex items-center gap-2 transition-all group"
+          className="h-8 px-3 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-muted dark:text-neutral-300 text-[13px] font-medium flex items-center gap-2 transition-all group"
         >
-          <Search className="size-3.5 text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors" />
-          <kbd className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">⌘ K</kbd>
+          <Search className="size-3.5 text-dim group-hover:text-neutral-900 dark:group-hover:text-white transition-colors" />
+          <kbd className="font-mono text-[13px] text-dim dark:text-neutral-500">⌘ K</kbd>
         </button>
 
         {/* Explore ⌘ E */}
@@ -82,10 +82,10 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={onOpenExplorePreview}
           title="Open interactive preview modal for tools"
           aria-label="Open interactive preview (Command E)"
-          className="h-8 px-3 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-neutral-600 dark:text-neutral-300 text-[13px] font-medium flex items-center gap-2 transition-all group"
+          className="h-8 px-3 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-muted dark:text-neutral-300 text-[13px] font-medium flex items-center gap-2 transition-all group"
         >
           <Layers className="size-3.5 text-sky-500 transition-colors" />
-          <kbd className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">⌘ E</kbd>
+          <kbd className="font-mono text-[13px] text-dim dark:text-neutral-500">⌘ E</kbd>
         </button>
 
         {/* Divider */}
@@ -139,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={onToggleTheme}
           title="Toggle light / dark theme"
           aria-label="Toggle light / dark theme"
-          className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors ml-0.5"
+          className="p-1.5 rounded-lg text-dim hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors ml-0.5"
         >
           {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
         </button>

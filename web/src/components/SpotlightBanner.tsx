@@ -61,12 +61,12 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({ onSelectItem, 
                       {item.name || item.title}
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono font-semibold tracking-wider text-sky-600 dark:text-sky-400 uppercase bg-sky-100/70 dark:bg-sky-950/80 px-1.5 py-0.5 rounded">
+                  <span className="text-[13px] font-mono font-semibold tracking-wider text-sky-600 dark:text-sky-400 uppercase bg-sky-100/70 dark:bg-sky-950/80 px-1.5 py-0.5 rounded">
                     Featured
                   </span>
                 </div>
 
-                <p className="text-[13px] text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4 line-clamp-3">
+                <p className="text-[13px] text-muted dark:text-neutral-300 leading-relaxed mb-4 line-clamp-3">
                   {item.description || item.summary}
                 </p>
               </div>
@@ -77,7 +77,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({ onSelectItem, 
                   <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
                 {stars && (
-                  <span className="text-[11px] font-mono text-neutral-400 dark:text-neutral-500">
+                  <span className="text-[13px] font-mono text-dim dark:text-neutral-500">
                     ★ {stars}
                   </span>
                 )}

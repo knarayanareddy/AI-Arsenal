@@ -19,14 +19,19 @@ export default {
         'accent-solid': 'var(--accent-solid)',
         'accent-tint': 'var(--accent-tint)',
         'accent-ink': 'var(--accent-ink)',
+        // Theme-aware text tones (WCAG AA in BOTH themes — review a11y finding:
+        // bare neutral grays fail contrast on one of the two backgrounds).
+        dim: 'var(--ink-3)',
+        muted: 'var(--c-muted)',
       },
       borderRadius: {
         control: '8px',
         card: '10px',
       },
       fontSize: {
-        micro: ['11px', '14px'],
-        caption: ['12px', '16px'],
+        // Review a11y finding: nothing smaller than 13px (was 11/12px).
+        micro: ['13px', '16px'],
+        caption: ['13px', '16px'],
         body: ['13px', '18px'],
         headline: ['15px', '22px'],
       },
