@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { Star, ArrowUpRight } from 'lucide-react';
 import { EntryItem } from '../types';
 
 interface GridViewProps {

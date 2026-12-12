@@ -120,7 +120,7 @@ This is a framework-phase entry in the evaluation category, read next to the ben
 
 - [Aim GitHub repository](https://github.com/aimhubio/aim)
 - [AimStack documentation](https://aimstack.io)
-- [Aim quickstart guide](https://aimstack.io/aim/latest/quick_start.html)
+- [Aim quickstart guide](https://aimstack.readthedocs.io/en/stable/getting_started/quick_start.html)
 
 ---
 *Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (6,269 stars, last commit 2026-09-27, license Apache-2.0, verified via GitHub API on 2026-09-28)*

@@ -7,16 +7,12 @@ import {
   ChevronRight, 
   Play, 
   Terminal, 
-  FileCode, 
   Globe, 
   Cpu, 
   Copy, 
   Check, 
   Sparkles,
   Zap,
-  Star,
-  GitBranch,
-  ShieldCheck,
   RotateCcw,
   Send
 } from 'lucide-react';

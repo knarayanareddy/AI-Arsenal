@@ -42,7 +42,7 @@ maturity: beta
 cost_model: open-source
 github_stars: 9431
 last_commit: "2026-12-12"
-docs_url: https://docs.rig.rs/
+docs_url: https://docs.rig.rs/docs
 phase: framework
 domain:
   - "language"
@@ -102,4 +102,4 @@ It is the Rust-native counterpart to the Python and JVM agent frameworks in the 
 ## Resources
 
 - [GitHub repository](https://github.com/0xPlaygrounds/rig)
-- [Documentation](https://docs.rig.rs/)
+- [Documentation](https://docs.rig.rs/docs)

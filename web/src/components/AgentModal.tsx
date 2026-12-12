@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Terminal, Sparkles, Play, Check, Copy, ExternalLink, Code2 } from 'lucide-react';
+import { X, Sparkles, Play, Check, Copy, ExternalLink } from 'lucide-react';
 import { EntryItem } from '../types';
 
 interface AgentModalProps {

@@ -12,7 +12,6 @@
  *   node scripts/check-counts.js --fix    # rewrite the stale numbers in place
  */
 import fs from 'node:fs/promises';
-import path from 'node:path';
 
 const fix = process.argv.includes('--fix');
 

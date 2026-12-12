@@ -44,7 +44,7 @@ maturity: beta
 cost_model: open-source
 github_stars: 8432
 last_commit: "2026-12-12"
-docs_url: https://blaizzy.github.io/mlx-audio/
+docs_url: https://github.com/Blaizzy/mlx-audio
 phase: foundation-model
 domain:
   - "audio"
@@ -111,4 +111,4 @@ MLX Audio complements the catalog's local-inference and voice entries. Use the A
 ## Resources
 
 - [Official source](https://github.com/Blaizzy/mlx-audio)
-- [Documentation](https://blaizzy.github.io/mlx-audio/)
+- [Documentation](https://github.com/Blaizzy/mlx-audio)

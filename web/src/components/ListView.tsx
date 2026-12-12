@@ -1,18 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
-  Sparkles, 
-  ExternalLink, 
-  Eye, 
   Layers, 
-  Cpu, 
-  Zap, 
-  Bot, 
-  Database, 
-  Flame, 
-  ShieldCheck, 
-  Eye as VisionIcon,
-  Wrench,
-  FileText,
   Star
 } from 'lucide-react';
 import { EntryItem, VerticalId } from '../types';

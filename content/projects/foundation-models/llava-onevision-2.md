@@ -16,7 +16,7 @@ github_stars: 1266
 github_stars_last_30d: 52
 trending_score: 19
 last_commit: "2026-12-01"
-docs_url: "https://evolvinglmms-lab.github.io/LLaVA-OneVision-2/projects/index.html"
+docs_url: "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2"
 demo_url: null
 phase: foundation-model
 domain: [general-purpose]

@@ -28,7 +28,6 @@ const SUPPORTED_KINDS = ['project', 'paper', 'tool'];
 // this, 398 entries (tips, guides, benchmarks, community, person, ...) would
 // ship with no prose validation at all, which is the gap that let templated
 // entries accumulate unnoticed.
-const ALL_KINDS_WITH_EDITORIAL_RULES = 'all';
 
 // The verdict sentence a schema-filling generator emits, in the variants seen
 // across the catalog. It states no verifiable fact about the entry, so it is a

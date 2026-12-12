@@ -74,7 +74,7 @@ export const App: React.FC = () => {
     people: [],
   });
 
-  const [counts, setCounts] = useState<Record<VerticalId, number>>({
+  const [counts] = useState<Record<VerticalId, number>>({
     projects: statsData.entries.projects,
     tools: statsData.entries.tools,
     papers: statsData.entries.papers,

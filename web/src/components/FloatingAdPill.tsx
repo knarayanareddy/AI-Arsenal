@@ -12,12 +12,6 @@ interface FloatingAdPillProps {
 // organic entries (review finding: fabricated ad surface).
 const FEATURED_IDS = ['vllm', 'ollama', 'langgraph'];
 
-const formatStars = (stars?: number): string | null => {
-  if (!stars || stars <= 0) return null;
-  if (stars >= 1000) return `${(stars / 1000).toFixed(stars >= 10000 ? 0 : 1)}k`;
-  return String(stars);
-};
-
 export const FloatingAdPill: React.FC<FloatingAdPillProps> = ({ onSelectItem, allDocs }) => {
   const [visible, setVisible] = useState(true);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -29,7 +23,6 @@ export const FloatingAdPill: React.FC<FloatingAdPillProps> = ({ onSelectItem, al
   if (!visible || featured.length === 0) return null;
 
   const current = featured[activeIdx % featured.length];
-  const stars = formatStars(current.github_stars);
 
   return (
     <aside aria-label="Featured recommendation" className="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 animate-pill">

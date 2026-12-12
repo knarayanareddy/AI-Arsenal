@@ -33,7 +33,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { glob } from 'glob';
 import chalk from 'chalk';
-import matter, { assertSafeFrontmatter } from './utils/safe-matter.js';
+import matter from './utils/safe-matter.js';
 import { extractSections, inspectEntry, tokenOverlap } from './validate-editorial-quality.js';
 import { REQUIRED_ENTRY_HEADINGS } from './utils/markdown.js';
 
@@ -510,7 +510,6 @@ for (const file of flatFiles) {
   let features = arch.features ?? String(sections.get('Key Features') ?? '').trim();
   const why = String(sections.get("Why It's in the Arsenal") ?? '').trim();
   const tradeoffs = String(sections.get('Trade-offs') ?? '').trim();
-  const description = String(sections.get('Description') ?? '').trim();
 
   if (!overview || !why || !features || !tradeoffs) {
     failures.push({ file, reason: 'missing one of Overview/Why/Key Features/Trade-offs' });
@@ -624,5 +623,7 @@ if (failures.length) {
   console.error(chalk.red(`\n${failures.length} file(s) NOT migrated:`));
   for (const f of failures) console.error(chalk.red(`- ${f.file}: ${f.reason}`));
 }
-await fs.writeFile('/tmp/migrate-report.json', JSON.stringify({ report, failures, droppedTags: Object.fromEntries(DROP_REPORT) }, null, 2));
+// Report lands inside the repo's (gitignored) data/ dir — a fixed path in
+// the shared OS temp dir is a symlink-attack vector (CodeQL js/insecure-temp-dir).
+await fs.writeFile('data/migrate-report.json', JSON.stringify({ report, failures, droppedTags: Object.fromEntries(DROP_REPORT) }, null, 2));
 process.exit(failures.length ? 1 : 0);

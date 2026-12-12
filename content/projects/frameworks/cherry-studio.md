@@ -17,7 +17,7 @@ github_stars: 54368
 github_stars_last_30d: 2153
 trending_score: 55
 last_commit: "2026-12-12"
-docs_url: "https://docs.cherry-ai.com/docs/en-us"
+docs_url: "https://cherryai.com/docs/en/"
 demo_url: null
 paper_url: null
 paper_id: null
