@@ -67,6 +67,9 @@ export default defineConfig({
   server: {
     port: 3005,
     host: true,
+    // Arena previews reach the dev server through a sandbox host alias;
+    // allow it (Vite 5.4+ blocks unknown Host headers by default).
+    allowedHosts: true,
     fs: {
       // Allow importing ../../data/stats.json at build time (single source
       // of truth for every count rendered by the app).
