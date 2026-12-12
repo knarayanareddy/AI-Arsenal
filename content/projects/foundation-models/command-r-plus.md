@@ -6,7 +6,7 @@ artifact_type: model
 category: llms
 subcategory: open-source-models
 description: Cohere model family oriented toward enterprise RAG, tool use, and multilingual workflows
-github_url: "https://huggingface.co/CohereForAI/c4ai-command-r-plus"
+github_url: "https://huggingface.co/CohereLabs/c4ai-command-r-plus"
 license: Custom
 primary_language: Other
 org_or_maintainer: null
@@ -16,7 +16,7 @@ cost_model: open-source
 github_stars: 0
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: "2026-06-13"
+last_commit: "2025-04-16"
 docs_url: "https://docs.cohere.com/"
 demo_url: null
 paper_url: null
