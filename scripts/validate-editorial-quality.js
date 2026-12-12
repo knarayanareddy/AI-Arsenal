@@ -531,8 +531,16 @@ export function selectEntries(entries, { mode, date, changed = new Set() } = {})
 export async function validateEditorialQuality({ mode = 'changed', date = null, base = 'origin/main', baseline = null } = {}) {
   const files = await getEntryFiles();
   const entries = [];
+  const parseErrors = [];
   for (const file of files) {
     const parsed = await readMarkdown(file);
+    if (parsed.parseError) {
+      // Malformed frontmatter is a hard finding: it flows through the
+      // baseline like any other issue, so an unparseable file always fails
+      // the run instead of silently vanishing from the catalog checks.
+      parseErrors.push({ file, rule: 'PARSE_ERROR', message: `frontmatter parse error: ${parsed.parseError}` });
+      continue;
+    }
     if (parsed.data?.id) entries.push({ file, data: parsed.data, content: parsed.content });
   }
 
@@ -542,7 +550,7 @@ export async function validateEditorialQuality({ mode = 'changed', date = null, 
     : new Set();
   const { selected, catalogWide, structuralOnly, targetDate } = selectEntries(entries, { mode: effectiveMode, date, changed });
 
-  const issues = [];
+  const issues = [...parseErrors];
   const paragraphs = new Map();
   // Catalog-wide entries are inspected by the same function: the per-section
   // rules inside it are gated on `kind`, so an entry with no heading contract

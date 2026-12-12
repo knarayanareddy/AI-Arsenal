@@ -30,7 +30,7 @@ export async function loadEntries({ includeContent = true, files = null, concurr
     while (index < entryFiles.length) {
       const file = entryFiles[index++];
       const parsed = await readMarkdown(file);
-      if (!parsed.hasFrontmatter) continue;
+      if (!parsed.hasFrontmatter || parsed.parseError) continue;
       const type = inferEntryType(file, parsed.data);
       if (!type) continue;
       results.push({

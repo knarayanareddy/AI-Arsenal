@@ -146,6 +146,10 @@ let cursor = 0;
 
 async function validateFile(file) {
   const parsed = await readMarkdown(file);
+  if (parsed.parseError) {
+    errors.push(`${file}: frontmatter parse error: ${parsed.parseError}`);
+    return;
+  }
   if (!parsed.hasFrontmatter) {
     errors.push(`${file}: missing YAML frontmatter. Content entries must start with ---`);
     return;
@@ -173,7 +177,13 @@ async function validateFile(file) {
 async function worker() {
   while (cursor < files.length) {
     const file = files[cursor++];
-    await validateFile(file);
+    try {
+      await validateFile(file);
+    } catch (error) {
+      // A validator bug on one file must degrade to a per-file report, not
+      // take down the whole run with a stack trace.
+      errors.push(`${file}: validator crashed: ${error.message}`);
+    }
   }
 }
 await Promise.all(Array.from({ length: Math.min(parseConcurrency, Math.max(1, files.length)) }, worker));
