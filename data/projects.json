@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-12T22:28:48.203Z",
+  "generated_at": "2026-12-12T22:46:38.972Z",
   "count": 511,
   "items": [
     {
@@ -7085,7 +7085,7 @@
       "category": "llms",
       "subcategory": "open-source-models",
       "description": "Cohere model family oriented toward enterprise RAG, tool use, and multilingual workflows",
-      "github_url": "https://huggingface.co/CohereForAI/c4ai-command-r-plus",
+      "github_url": "https://huggingface.co/CohereLabs/c4ai-command-r-plus",
       "license": "Custom",
       "primary_language": "Other",
       "org_or_maintainer": null,
@@ -7100,7 +7100,7 @@
       "github_stars": 0,
       "github_stars_last_30d": 0,
       "trending_score": 15,
-      "last_commit": "2026-06-13",
+      "last_commit": "2025-04-16",
       "docs_url": "https://docs.cohere.com/",
       "demo_url": null,
       "paper_url": null,
@@ -12626,7 +12626,7 @@
       "github_stars": 0,
       "github_stars_last_30d": 0,
       "trending_score": 15,
-      "last_commit": "2026-06-13",
+      "last_commit": "2024-12-17",
       "docs_url": "https://falcon-lm.github.io/tutorials/falcon-3/",
       "demo_url": null,
       "paper_url": null,
@@ -35533,7 +35533,7 @@
       "github_stars": 0,
       "github_stars_last_30d": 0,
       "trending_score": 15,
-      "last_commit": "2026-06-13",
+      "last_commit": "2026-07-14",
       "docs_url": "https://huggingface.co/microsoft/phi-4",
       "demo_url": null,
       "paper_url": null,

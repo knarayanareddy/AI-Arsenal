@@ -16,7 +16,7 @@ cost_model: open-source
 github_stars: 0
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: "2026-06-13"
+last_commit: "2026-07-14"
 docs_url: "https://huggingface.co/microsoft/phi-4"
 demo_url: null
 paper_url: null

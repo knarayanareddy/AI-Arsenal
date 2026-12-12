@@ -16,7 +16,7 @@ cost_model: open-source
 github_stars: 0
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: "2026-06-13"
+last_commit: "2024-12-17"
 docs_url: "https://falcon-lm.github.io/tutorials/falcon-3/"
 demo_url: null
 paper_url: null
