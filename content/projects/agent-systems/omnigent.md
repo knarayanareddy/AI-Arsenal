@@ -12,10 +12,10 @@ primary_language: Python
 tags: [orchestration, guardrails, security, agents]
 maturity: alpha
 cost_model: open-source
-github_stars: 10322
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-28"
+github_stars: 11765
+github_stars_last_30d: 1443
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://github.com/omnigent-ai/omnigent/blob/main/docs/POLICIES.md"
 demo_url: null
 phase: agent-system
@@ -36,7 +36,7 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: omnigent-tool
 enrichment_status: reviewed
 enrichment_notes: "Stars, license (Apache-2.0), last commit, primary language, topics and issue count came from the GitHub API. Install commands, harness list, policy tiers, sandbox providers, Windows degradation and custom-agent YAML are read from the official README and docs; the server was not installed."
 added_date: '2026-09-28'

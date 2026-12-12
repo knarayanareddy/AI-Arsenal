@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 637
+trending_score: 55
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -39,7 +39,7 @@ tags:
   - "self-hosted"
 maturity: beta
 cost_model: open-source
-github_stars: 23609
+github_stars: 24246
 last_commit: "2026-01-27"
 docs_url: https://huggingface.co/deepseek-ai/DeepSeek-OCR
 phase: foundation-model

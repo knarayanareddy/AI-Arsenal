@@ -13,11 +13,11 @@ org_or_maintainer: null
 tags: [llm, inference, batching, caching]
 maturity: production
 cost_model: open-source
-github_stars: 82772
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-06-13"
-docs_url: "https://github.com/vllm-project/vllm"
+github_stars: 98730
+github_stars_last_30d: 15960
+trending_score: 55
+last_commit: "2026-12-12"
+docs_url: "https://docs.vllm.ai"
 demo_url: null
 paper_url: null
 paper_id: null
@@ -41,9 +41,9 @@ avoid_if:
   - You're serving a single model on a single consumer GPU for local development — the operational overhead of vLLM's server model is unnecessary compared to Ollama or llama.cpp direct usage
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [sglang, text-generation-inference]
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: vllm-tool
 enrichment_status: reviewed
 enrichment_notes: vLLM's status as the default recommended engine is corroborated by both Hugging Face's own December 2025 TGI maintenance-mode announcement (explicitly redirecting users to vLLM) and independent 2026 benchmark comparisons treating it as the baseline other engines are measured against.
 added_date: "2026-06-13"

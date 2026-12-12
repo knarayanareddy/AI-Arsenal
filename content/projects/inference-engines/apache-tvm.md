@@ -13,10 +13,10 @@ org_or_maintainer: "apache"
 tags: [inference]
 maturity: production
 cost_model: open-source
-github_stars: 13781
-github_stars_last_30d: 0
-trending_score: 33
-last_commit: "2026-09-28"
+github_stars: 13949
+github_stars_last_30d: 168
+trending_score: 28
+last_commit: "2026-12-11"
 docs_url: "https://tvm.apache.org/"
 demo_url: null
 paper_url: null

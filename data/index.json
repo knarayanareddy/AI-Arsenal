@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-10-25T13:48:34.913Z",
+    "generated_at": "2026-12-12T20:46:45.503Z",
     "total_projects": 511,
-    "total_tools": 249,
+    "total_tools": 303,
     "total_papers": 138,
     "total_tips": 171,
     "total_people": 25,
@@ -700,6 +700,25 @@
       "category": "agents",
       "maturity": "beta",
       "cost_model": "self-hostable",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "agenticseek-tool",
+      "type": "tool",
+      "name": "agenticSeek",
+      "description": "Fully local autonomous AI agent alternative to proprietary platforms, combining local LLMs, headless web browsing, and code execution without external API depe…",
+      "tags": [
+        "agents",
+        "local",
+        "voice"
+      ],
+      "path": "content/tools/orchestration/agenticseek-tool.md",
+      "url": "content/tools/orchestration/agenticseek-tool",
+      "last_updated": "2026-11-15",
+      "category": null,
+      "maturity": "alpha",
+      "cost_model": "open-source",
       "status": "active",
       "featured": false
     },
@@ -1458,6 +1477,25 @@
       "featured": false
     },
     {
+      "id": "ante",
+      "type": "tool",
+      "name": "ante",
+      "description": "Ante is a self-contained, high-performance agent harness written in Rust. Designed as a zero-dependency alternative to complex agent execution frameworks like…",
+      "tags": [
+        "agents",
+        "local",
+        "benchmark"
+      ],
+      "path": "content/tools/orchestration/ante.md",
+      "url": "content/tools/orchestration/ante",
+      "last_updated": "2026-11-27",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "anthropic-cybersecurity-skills",
       "type": "project",
       "name": "Anthropic-Cybersecurity-Skills",
@@ -1507,6 +1545,26 @@
       "last_updated": "2026-07-08",
       "category": null,
       "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "any-llm",
+      "type": "tool",
+      "name": "any-llm",
+      "description": "Communicate with an LLM provider using a single interface",
+      "tags": [
+        "llm",
+        "inference",
+        "openai",
+        "anthropic"
+      ],
+      "path": "content/tools/orchestration/any-llm.md",
+      "url": "content/tools/orchestration/any-llm",
+      "last_updated": "2026-11-21",
+      "category": null,
+      "maturity": "alpha",
       "cost_model": "open-source",
       "status": "active",
       "featured": false
@@ -1562,6 +1620,28 @@
       "url": "content/projects/data-and-retrieval/anything-llm",
       "last_updated": "2026-07-08",
       "category": "rag",
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "anything-llm-tool",
+      "type": "tool",
+      "name": "AnythingLLM",
+      "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience",
+      "tags": [
+        "rag",
+        "agents",
+        "local",
+        "retrieval",
+        "self-hosted",
+        "multimodal"
+      ],
+      "path": "content/tools/orchestration/anything-llm-tool.md",
+      "url": "content/tools/orchestration/anything-llm-tool",
+      "last_updated": "2026-11-24",
+      "category": null,
       "maturity": "production",
       "cost_model": "open-source",
       "status": "active",
@@ -1866,6 +1946,26 @@
       "featured": false
     },
     {
+      "id": "atomic-agent-tool",
+      "type": "tool",
+      "name": "Atomic Agent",
+      "description": "Local-first, TypeScript-based AI agent framework designed to execute browser automation, CLI tasks, and tool calls locally using llama.cpp and open-weight mode…",
+      "tags": [
+        "agents",
+        "local",
+        "tool-use",
+        "mcp"
+      ],
+      "path": "content/tools/orchestration/atomic-agent-tool.md",
+      "url": "content/tools/orchestration/atomic-agent-tool",
+      "last_updated": "2026-11-13",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "attackgen",
       "type": "project",
       "name": "attackgen",
@@ -2019,6 +2119,25 @@
       "featured": false
     },
     {
+      "id": "autogpt-tool",
+      "type": "tool",
+      "name": "AutoGPT",
+      "description": "An open-source platform and framework for building, benchmarking, and executing autonomous AI agents capable of long-horizon task decomposition and tool usage",
+      "tags": [
+        "agents",
+        "llm",
+        "orchestration"
+      ],
+      "path": "content/tools/orchestration/autogpt-tool.md",
+      "url": "content/tools/orchestration/autogpt-tool",
+      "last_updated": "2026-10-29",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "autorag",
       "type": "project",
       "name": "AutoRAG",
@@ -2032,6 +2151,27 @@
       "url": "content/projects/data-and-retrieval/autorag",
       "last_updated": "2026-07-19",
       "category": "rag",
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "awesome-ai-apps",
+      "type": "tool",
+      "name": "awesome-ai-apps",
+      "description": "A curated collection of practical AI applications showcasing Retrieval-Augmented Generation (RAG), multi-agent systems, workflow automation, and Model Context…",
+      "tags": [
+        "rag",
+        "agents",
+        "llm",
+        "mcp",
+        "orchestration"
+      ],
+      "path": "content/tools/dx-and-tooling/awesome-ai-apps.md",
+      "url": "content/tools/dx-and-tooling/awesome-ai-apps",
+      "last_updated": "2026-11-05",
+      "category": null,
       "maturity": "beta",
       "cost_model": "open-source",
       "status": "active",
@@ -2077,6 +2217,25 @@
       "featured": false
     },
     {
+      "id": "awesome-llm-agents",
+      "type": "tool",
+      "name": "awesome-llm-agents",
+      "description": "A curated reference directory of Autonomous LLM Agent frameworks, multi-agent systems, memory architectures, and tooling",
+      "tags": [
+        "agents",
+        "llm",
+        "langchain"
+      ],
+      "path": "content/tools/orchestration/awesome-llm-agents.md",
+      "url": "content/tools/orchestration/awesome-llm-agents",
+      "last_updated": "2026-11-22",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "awesome-opensource-ai",
       "type": "tool",
       "name": "awesome-opensource-ai",
@@ -2090,6 +2249,26 @@
       "path": "content/tools/dx-and-tooling/awesome-opensource-ai.md",
       "url": "content/tools/dx-and-tooling/awesome-opensource-ai",
       "last_updated": "2026-10-08",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "awesome-prompts",
+      "type": "tool",
+      "name": "awesome-prompts",
+      "description": "Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming",
+      "tags": [
+        "agents",
+        "llm",
+        "security",
+        "rag"
+      ],
+      "path": "content/tools/orchestration/awesome-prompts.md",
+      "url": "content/tools/orchestration/awesome-prompts",
+      "last_updated": "2026-10-30",
       "category": null,
       "maturity": "production",
       "cost_model": "open-source",
@@ -4365,6 +4544,26 @@
       "featured": false
     },
     {
+      "id": "commonly",
+      "type": "tool",
+      "name": "commonly",
+      "description": "An open-source, self-hostable team pod environment for hosting and collaborating with autonomous AI agents like Claude Code, OpenClaw, and custom LLM runtimes",
+      "tags": [
+        "agents",
+        "code-gen",
+        "orchestration",
+        "self-hosted"
+      ],
+      "path": "content/tools/orchestration/commonly.md",
+      "url": "content/tools/orchestration/commonly",
+      "last_updated": "2026-10-30",
+      "category": null,
+      "maturity": "alpha",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "compact-tool-outputs-before-adding-to-context",
       "type": "tip",
       "name": "Truncate or Summarize Tool Outputs Before They Enter Agent Context",
@@ -4569,6 +4768,25 @@
       "last_updated": "2026-07-12",
       "category": "agents",
       "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "copilotkit-tool",
+      "type": "tool",
+      "name": "CopilotKit",
+      "description": "The open-source frontend stack for building AI copilot interfaces, generative UI elements, and agentic workflows using React hooks, components, and backend pro…",
+      "tags": [
+        "code-gen",
+        "agents",
+        "llm"
+      ],
+      "path": "content/tools/dx-and-tooling/copilotkit-tool.md",
+      "url": "content/tools/dx-and-tooling/copilotkit-tool",
+      "last_updated": "2026-11-01",
+      "category": null,
+      "maturity": "production",
       "cost_model": "open-source",
       "status": "active",
       "featured": false
@@ -4835,6 +5053,24 @@
       "category": "code",
       "maturity": null,
       "cost_model": null,
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "csghub",
+      "type": "tool",
+      "name": "CSGHub",
+      "description": "Open-source, self-hostable model registry and AI platform offering Git-based asset management, Hugging Face SDK interoperability, and end-to-end LLM finetuning…",
+      "tags": [
+        "huggingface",
+        "fine-tuning"
+      ],
+      "path": "content/tools/serving-and-deployment/csghub.md",
+      "url": "content/tools/serving-and-deployment/csghub",
+      "last_updated": "2026-11-15",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
       "status": "active",
       "featured": false
     },
@@ -5179,6 +5415,24 @@
       "featured": false
     },
     {
+      "id": "dbhub",
+      "type": "tool",
+      "name": "dbhub",
+      "description": "Token conscious database MCP server for Postgres, MySQL, SQL Server, Oracle, MariaDB, and SQLite",
+      "tags": [
+        "mcp",
+        "data"
+      ],
+      "path": "content/tools/dx-and-tooling/dbhub.md",
+      "url": "content/tools/dx-and-tooling/dbhub",
+      "last_updated": "2026-11-16",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "dbt-labs-dbt",
       "type": "project",
       "name": "dbt",
@@ -5456,7 +5710,7 @@
       "category": "agents",
       "maturity": "beta",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "archived",
       "featured": false
     },
     {
@@ -7589,6 +7843,27 @@
       "featured": false
     },
     {
+      "id": "genai-agents",
+      "type": "tool",
+      "name": "GenAI Agents Repository",
+      "description": "Comprehensive reference repository featuring over 50 educational Jupyter Notebooks and executable implementations of multi-agent architectures, RAG pipelines,…",
+      "tags": [
+        "agents",
+        "langchain",
+        "rag",
+        "retrieval",
+        "mcp"
+      ],
+      "path": "content/tools/orchestration/genai-agents.md",
+      "url": "content/tools/orchestration/genai-agents",
+      "last_updated": "2026-11-01",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "genai-processors",
       "type": "project",
       "name": "GenAI Processors",
@@ -7626,6 +7901,27 @@
       "url": "content/projects/frameworks/genkit",
       "last_updated": "2026-07-11",
       "category": "agents",
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "genkit-tool",
+      "type": "tool",
+      "name": "Firebase Genkit",
+      "description": "Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google",
+      "tags": [
+        "agents",
+        "retrieval",
+        "llm",
+        "multimodal",
+        "rag"
+      ],
+      "path": "content/tools/orchestration/genkit-tool.md",
+      "url": "content/tools/orchestration/genkit-tool",
+      "last_updated": "2026-10-30",
+      "category": null,
       "maturity": "beta",
       "cost_model": "open-source",
       "status": "active",
@@ -8489,6 +8785,27 @@
       "featured": false
     },
     {
+      "id": "gym",
+      "type": "tool",
+      "name": "NVIDIA NeMo Gym",
+      "description": "Evaluate and improve LLMs and autonomous agents using scalable Gym-compatible reinforcement learning environments and benchmarks",
+      "tags": [
+        "training",
+        "llm",
+        "agents",
+        "benchmark",
+        "evaluation"
+      ],
+      "path": "content/tools/evaluation-and-observability/gym.md",
+      "url": "content/tools/evaluation-and-observability/gym",
+      "last_updated": "2026-11-11",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "h2o-llmstudio",
       "type": "project",
       "name": "H2O LLM Studio",
@@ -8657,6 +8974,26 @@
       "url": "content/projects/frameworks/haystack",
       "last_updated": "2026-07-01",
       "category": "rag",
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "haystack-tool",
+      "type": "tool",
+      "name": "Haystack",
+      "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with ex…",
+      "tags": [
+        "agents",
+        "retrieval",
+        "orchestration",
+        "rag"
+      ],
+      "path": "content/tools/orchestration/haystack-tool.md",
+      "url": "content/tools/orchestration/haystack-tool",
+      "last_updated": "2026-10-29",
+      "category": null,
       "maturity": "production",
       "cost_model": "open-source",
       "status": "active",
@@ -9533,6 +9870,47 @@
       "last_updated": "2026-07-12",
       "category": "voice-audio",
       "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "inference",
+      "type": "tool",
+      "name": "Xinference",
+      "description": "Unified, distributed inference framework for running LLMs, image generation models, audio recognition, and multimodal architectures across heterogeneous backen…",
+      "tags": [
+        "inference",
+        "openai",
+        "multimodal"
+      ],
+      "path": "content/tools/serving-and-deployment/inference.md",
+      "url": "content/tools/serving-and-deployment/inference",
+      "last_updated": "2026-11-10",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "inference-optimisation-skill",
+      "type": "tool",
+      "name": "inference-optimisation-skill",
+      "description": "Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization",
+      "tags": [
+        "agents",
+        "benchmark",
+        "code-gen",
+        "inference",
+        "llm",
+        "efficiency"
+      ],
+      "path": "content/tools/serving-and-deployment/inference-optimisation-skill.md",
+      "url": "content/tools/serving-and-deployment/inference-optimisation-skill",
+      "last_updated": "2026-11-22",
+      "category": null,
+      "maturity": "alpha",
       "cost_model": "open-source",
       "status": "active",
       "featured": false
@@ -10618,6 +10996,24 @@
       "featured": false
     },
     {
+      "id": "koog",
+      "type": "tool",
+      "name": "Koog",
+      "description": "JetBrains Koog is a Kotlin Multiplatform framework designed for building predictable, fault-tolerant, and cross-platform AI agents across backend servers, mobi…",
+      "tags": [
+        "agents",
+        "mcp"
+      ],
+      "path": "content/tools/orchestration/koog.md",
+      "url": "content/tools/orchestration/koog",
+      "last_updated": "2026-11-07",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "kornia-kornia",
       "type": "project",
       "name": "kornia",
@@ -10876,6 +11272,26 @@
       "featured": false
     },
     {
+      "id": "langchain-tool",
+      "type": "tool",
+      "name": "LangChain",
+      "description": "Framework for building context-aware, reasoning applications with unified provider abstractions and composable graph execution",
+      "tags": [
+        "agents",
+        "langchain",
+        "llm",
+        "orchestration"
+      ],
+      "path": "content/tools/orchestration/langchain-tool.md",
+      "url": "content/tools/orchestration/langchain-tool",
+      "last_updated": "2026-10-27",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "langchain4j",
       "type": "project",
       "name": "LangChain4j",
@@ -10992,6 +11408,27 @@
       "cost_model": "open-source",
       "status": "active",
       "featured": true
+    },
+    {
+      "id": "langgraph-tool",
+      "type": "tool",
+      "name": "LangGraph",
+      "description": "A low-level orchestration framework for building resilient, stateful multi-agent workflows using cyclic computational graphs with native persistence and human-…",
+      "tags": [
+        "agents",
+        "langchain",
+        "stateful",
+        "orchestration",
+        "llm"
+      ],
+      "path": "content/tools/orchestration/langgraph-tool.md",
+      "url": "content/tools/orchestration/langgraph-tool",
+      "last_updated": "2026-11-02",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
     },
     {
       "id": "langroid",
@@ -11888,6 +12325,27 @@
       "featured": false
     },
     {
+      "id": "llama-index",
+      "type": "tool",
+      "name": "LlamaIndex",
+      "description": "LlamaIndex is a data framework for building context-augmented LLM applications, offering advanced ingestion pipelines, data connectors, composable indexing str…",
+      "tags": [
+        "agents",
+        "llamaindex",
+        "llm",
+        "rag",
+        "retrieval"
+      ],
+      "path": "content/tools/orchestration/llama-index.md",
+      "url": "content/tools/orchestration/llama-index",
+      "last_updated": "2026-11-24",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "llamafactory",
       "type": "tool",
       "name": "LLaMA-Factory",
@@ -11996,7 +12454,7 @@
       "category": "rag",
       "maturity": "production",
       "cost_model": "paid",
-      "status": "active",
+      "status": "archived",
       "featured": false
     },
     {
@@ -12096,6 +12554,25 @@
       "featured": false
     },
     {
+      "id": "llm-d-tool",
+      "type": "tool",
+      "name": "llm-d",
+      "description": "High-performance inference routing and workload orchestration engine for large language models deployed on Kubernetes across heterogeneous GPU accelerators",
+      "tags": [
+        "inference",
+        "kubernetes",
+        "routing"
+      ],
+      "path": "content/tools/serving-and-deployment/llm-d-tool.md",
+      "url": "content/tools/serving-and-deployment/llm-d-tool",
+      "last_updated": "2026-11-15",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "llm-guard",
       "type": "tool",
       "name": "LLM Guard",
@@ -12188,6 +12665,26 @@
       "path": "content/tools/model-layer/llmfit.md",
       "url": "content/tools/model-layer/llmfit",
       "last_updated": "2026-09-28",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "llmgateway",
+      "type": "tool",
+      "name": "LLM Gateway",
+      "description": "Route, manage, and analyze your LLM requests across multiple providers with a unified API interface",
+      "tags": [
+        "routing",
+        "observability",
+        "openai",
+        "anthropic"
+      ],
+      "path": "content/tools/serving-and-deployment/llmgateway.md",
+      "url": "content/tools/serving-and-deployment/llmgateway",
+      "last_updated": "2026-11-22",
       "category": null,
       "maturity": "beta",
       "cost_model": "open-source",
@@ -12387,6 +12884,25 @@
       "url": "content/projects/inference-engines/localai",
       "last_updated": "2026-07-08",
       "category": "llms",
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "localai-tool",
+      "type": "tool",
+      "name": "LocalAI",
+      "description": "LocalAI is an open-source, drop-in replacement REST API for OpenAI services. It supports multi-modal inference across LLMs, vision, voice synthesis, audio tran…",
+      "tags": [
+        "agents",
+        "voice",
+        "vision"
+      ],
+      "path": "content/tools/serving-and-deployment/localai-tool.md",
+      "url": "content/tools/serving-and-deployment/localai-tool",
+      "last_updated": "2026-11-01",
+      "category": null,
       "maturity": "production",
       "cost_model": "open-source",
       "status": "active",
@@ -12926,6 +13442,26 @@
       "featured": false
     },
     {
+      "id": "mastra-tool",
+      "type": "tool",
+      "name": "Mastra",
+      "description": "An opinionated, full-stack TypeScript framework for building, testing, routing, and deploying LLM agents, deterministic workflows, RAG pipelines, and model eva…",
+      "tags": [
+        "agents",
+        "orchestration",
+        "evaluation",
+        "mcp"
+      ],
+      "path": "content/tools/orchestration/mastra-tool.md",
+      "url": "content/tools/orchestration/mastra-tool",
+      "last_updated": "2026-10-29",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "match-context-length-to-ram",
       "type": "tip",
       "name": "Match Configured Context Length to Available RAM Before Demos",
@@ -13115,6 +13651,25 @@
       "last_updated": "2026-09-03",
       "category": "tooling",
       "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "mcp-toolbox",
+      "type": "tool",
+      "name": "mcp-toolbox",
+      "description": "An open-source Model Context Protocol (MCP) server written in Go that exposes standardized query, schema inspection, and data interaction tools across major da…",
+      "tags": [
+        "mcp",
+        "data",
+        "agents"
+      ],
+      "path": "content/tools/orchestration/mcp-toolbox.md",
+      "url": "content/tools/orchestration/mcp-toolbox",
+      "last_updated": "2026-11-13",
+      "category": null,
+      "maturity": "beta",
       "cost_model": "open-source",
       "status": "active",
       "featured": false
@@ -13496,6 +14051,25 @@
       "featured": false
     },
     {
+      "id": "metaflow-tool",
+      "type": "tool",
+      "name": "Metaflow",
+      "description": "Human-centric framework for building, managing, and executing production data science and ML pipelines with native multi-cloud compute offloading",
+      "tags": [
+        "orchestration",
+        "kubernetes",
+        "training"
+      ],
+      "path": "content/tools/orchestration/metaflow-tool.md",
+      "url": "content/tools/orchestration/metaflow-tool",
+      "last_updated": "2026-11-06",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "metagpt",
       "type": "project",
       "name": "MetaGPT",
@@ -13866,6 +14440,25 @@
       "featured": false
     },
     {
+      "id": "ml-engineering",
+      "type": "tool",
+      "name": "ml-engineering",
+      "description": "An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…",
+      "tags": [
+        "pytorch",
+        "training",
+        "llm"
+      ],
+      "path": "content/tools/dx-and-tooling/ml-engineering.md",
+      "url": "content/tools/dx-and-tooling/ml-engineering",
+      "last_updated": "2026-11-02",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "ml-explore-mlx",
       "type": "project",
       "name": "mlx",
@@ -13997,6 +14590,27 @@
       "last_updated": "2026-06-30",
       "category": null,
       "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "mlx-serve",
+      "type": "tool",
+      "name": "mlx-serve",
+      "description": "High-performance inference server for Apple Silicon written in Zig with a Swift frontend, providing OpenAI and Anthropic API compatibility without Python runti…",
+      "tags": [
+        "inference",
+        "openai",
+        "anthropic",
+        "quantization",
+        "multimodal"
+      ],
+      "path": "content/tools/serving-and-deployment/mlx-serve.md",
+      "url": "content/tools/serving-and-deployment/mlx-serve",
+      "last_updated": "2026-11-16",
+      "category": null,
+      "maturity": "beta",
       "cost_model": "open-source",
       "status": "active",
       "featured": false
@@ -14683,6 +15297,26 @@
       "featured": false
     },
     {
+      "id": "neuron-ai",
+      "type": "tool",
+      "name": "Neuron AI",
+      "description": "An agentic framework for the PHP ecosystem to build production-ready AI applications connecting LLMs, vector stores, memory, and tools",
+      "tags": [
+        "agents",
+        "orchestration",
+        "retrieval",
+        "llm"
+      ],
+      "path": "content/tools/orchestration/neuron-ai.md",
+      "url": "content/tools/orchestration/neuron-ai",
+      "last_updated": "2026-11-11",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "next-gpt",
       "type": "paper",
       "name": "NExT-GPT: Any-to-Any Multimodal LLM",
@@ -14752,6 +15386,26 @@
       "category": null,
       "maturity": null,
       "cost_model": null,
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "nod",
+      "type": "tool",
+      "name": "Nod",
+      "description": "Open-source personal AI agent desktop application built with Electron and TypeScript that executes multi-step web and system tasks using LLM vision and local c…",
+      "tags": [
+        "agents",
+        "tool-use",
+        "mcp",
+        "local"
+      ],
+      "path": "content/tools/orchestration/nod.md",
+      "url": "content/tools/orchestration/nod",
+      "last_updated": "2026-11-21",
+      "category": null,
+      "maturity": "alpha",
+      "cost_model": "open-source",
       "status": "active",
       "featured": false
     },
@@ -14832,6 +15486,24 @@
       "featured": false
     },
     {
+      "id": "nvidia-gpu-exporter",
+      "type": "tool",
+      "name": "nvidia_gpu_exporter",
+      "description": "NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings",
+      "tags": [
+        "monitoring",
+        "observability"
+      ],
+      "path": "content/tools/evaluation-and-observability/nvidia-gpu-exporter.md",
+      "url": "content/tools/evaluation-and-observability/nvidia-gpu-exporter",
+      "last_updated": "2026-11-27",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "nvidia-isaac-gr00t",
       "type": "project",
       "name": "Isaac-GR00T",
@@ -14887,7 +15559,7 @@
       "category": "agents",
       "maturity": "production",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "archived",
       "featured": false
     },
     {
@@ -15078,6 +15750,24 @@
       "featured": false
     },
     {
+      "id": "omnigent-tool",
+      "type": "tool",
+      "name": "Omnigent",
+      "description": "An open-source multi-agent orchestration framework and meta-harness designed to unify coding agents like Claude Code, Codex, and Cursor under a single governan…",
+      "tags": [
+        "agents",
+        "code-gen"
+      ],
+      "path": "content/tools/orchestration/omnigent-tool.md",
+      "url": "content/tools/orchestration/omnigent-tool",
+      "last_updated": "2026-11-06",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "omnilingual-asr",
       "type": "project",
       "name": "Omnilingual ASR",
@@ -15092,6 +15782,24 @@
       "last_updated": "2026-07-19",
       "category": "voice-audio",
       "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "onednn",
+      "type": "tool",
+      "name": "oneDNN",
+      "description": "Open-source performance library offering highly optimized primitives for deep learning workloads, including convolutions, matrix multiplications, and attention…",
+      "tags": [
+        "efficiency",
+        "attention"
+      ],
+      "path": "content/tools/model-layer/onednn.md",
+      "url": "content/tools/model-layer/onednn",
+      "last_updated": "2026-11-10",
+      "category": null,
+      "maturity": "production",
       "cost_model": "open-source",
       "status": "active",
       "featured": false
@@ -15385,6 +16093,25 @@
       "maturity": null,
       "cost_model": null,
       "status": null,
+      "featured": false
+    },
+    {
+      "id": "openai-agents-python",
+      "type": "tool",
+      "name": "openai-agents-python",
+      "description": "A lightweight, powerful framework for multi-agent workflows developed by OpenAI, focusing on explicit handoffs, structured function execution, and seamless int…",
+      "tags": [
+        "agents",
+        "llm",
+        "openai"
+      ],
+      "path": "content/tools/orchestration/openai-agents-python.md",
+      "url": "content/tools/orchestration/openai-agents-python",
+      "last_updated": "2026-11-05",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
       "featured": false
     },
     {
@@ -16138,6 +16865,26 @@
       "featured": false
     },
     {
+      "id": "oumi-tool",
+      "type": "tool",
+      "name": "Oumi",
+      "description": "An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…",
+      "tags": [
+        "fine-tuning",
+        "vision",
+        "evaluation",
+        "training"
+      ],
+      "path": "content/tools/model-layer/oumi-tool.md",
+      "url": "content/tools/model-layer/oumi-tool",
+      "last_updated": "2026-11-07",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "outlines",
       "type": "tool",
       "name": "Outlines",
@@ -16323,6 +17070,27 @@
       "url": "content/projects/data-and-retrieval/pageindex",
       "last_updated": "2026-07-11",
       "category": "rag",
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "pageindex-tool",
+      "type": "tool",
+      "name": "PageIndex",
+      "description": "A document indexing framework that replaces vector embedding similarity searches with hierarchical, tree-structured reasoning indices for LLM-driven document r…",
+      "tags": [
+        "rag",
+        "retrieval",
+        "reasoning",
+        "agents",
+        "llm"
+      ],
+      "path": "content/tools/orchestration/pageindex-tool.md",
+      "url": "content/tools/orchestration/pageindex-tool",
+      "last_updated": "2026-10-27",
+      "category": null,
       "maturity": "beta",
       "cost_model": "open-source",
       "status": "active",
@@ -17042,6 +17810,25 @@
       "url": "content/projects/frameworks/praisonai",
       "last_updated": "2026-07-12",
       "category": "agents",
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "praisonai-tool",
+      "type": "tool",
+      "name": "PraisonAI",
+      "description": "Open-source, privacy-first Python AI agent framework designed for local, air-gapped, and multi-agent enterprise deployments",
+      "tags": [
+        "agents",
+        "self-hosted",
+        "security"
+      ],
+      "path": "content/tools/orchestration/praisonai-tool.md",
+      "url": "content/tools/orchestration/praisonai-tool",
+      "last_updated": "2026-11-07",
+      "category": null,
       "maturity": "beta",
       "cost_model": "open-source",
       "status": "active",
@@ -18919,6 +19706,24 @@
       "featured": false
     },
     {
+      "id": "rowboat",
+      "type": "tool",
+      "name": "rowboat",
+      "description": "AI coworker platform and multi-agent framework featuring persistent memory, tool orchestration, and human-in-the-loop collaboration workflows",
+      "tags": [
+        "agents",
+        "orchestration"
+      ],
+      "path": "content/tools/orchestration/rowboat.md",
+      "url": "content/tools/orchestration/rowboat",
+      "last_updated": "2026-11-05",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "rtk",
       "type": "tool",
       "name": "rtk",
@@ -18932,6 +19737,23 @@
       "last_updated": "2026-09-28",
       "category": null,
       "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "rtp-llm",
+      "type": "tool",
+      "name": "rtp-llm",
+      "description": "Alibaba's high-performance LLM inference engine supporting PagedAttention, multi-GPU tensor parallelism, and specialized low-latency serving for large language…",
+      "tags": [
+        "inference"
+      ],
+      "path": "content/tools/serving-and-deployment/rtp-llm.md",
+      "url": "content/tools/serving-and-deployment/rtp-llm",
+      "last_updated": "2026-11-27",
+      "category": null,
+      "maturity": "production",
       "cost_model": "open-source",
       "status": "active",
       "featured": false
@@ -19029,7 +19851,7 @@
       "category": "llms",
       "maturity": "beta",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "archived",
       "featured": false
     },
     {
@@ -19658,6 +20480,26 @@
       "featured": false
     },
     {
+      "id": "semantic-router-tool",
+      "type": "tool",
+      "name": "semantic-router",
+      "description": "An open, programmable decision layer for models and compute that routes prompts based on semantic intent, payload safety, and cluster latency metrics",
+      "tags": [
+        "guardrails",
+        "inference",
+        "kubernetes",
+        "llm"
+      ],
+      "path": "content/tools/serving-and-deployment/semantic-router-tool.md",
+      "url": "content/tools/serving-and-deployment/semantic-router-tool",
+      "last_updated": "2026-11-10",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "semble",
       "type": "project",
       "name": "Semble",
@@ -19847,6 +20689,25 @@
       "featured": false
     },
     {
+      "id": "serviette",
+      "type": "tool",
+      "name": "serviette",
+      "description": "A no-code RAG engine built on Pathway that keeps vector indices in sync with streaming documents across 8 vector databases",
+      "tags": [
+        "rag",
+        "streaming",
+        "retrieval"
+      ],
+      "path": "content/tools/orchestration/serviette.md",
+      "url": "content/tools/orchestration/serviette",
+      "last_updated": "2026-11-24",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "set-a-token-and-cost-budget-per-agent-run",
       "type": "tip",
       "name": "Set a Token and Cost Budget Per Agent Run, Not Only a Step Limit",
@@ -20007,6 +20868,25 @@
       "url": "content/projects/inference-engines/sglang",
       "last_updated": "2026-07-01",
       "category": "llms",
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "sglang-tool",
+      "type": "tool",
+      "name": "SGLang",
+      "description": "SGLang is a high-performance serving framework for large language models and multimodal models, featuring RadixAttention for KV cache reuse, structured output…",
+      "tags": [
+        "inference",
+        "vision",
+        "structured-output"
+      ],
+      "path": "content/tools/serving-and-deployment/sglang-tool.md",
+      "url": "content/tools/serving-and-deployment/sglang-tool",
+      "last_updated": "2026-11-02",
+      "category": null,
       "maturity": "production",
       "cost_model": "open-source",
       "status": "active",
@@ -20199,6 +21079,26 @@
       "url": "content/projects/inference-engines/sie",
       "last_updated": "2026-07-19",
       "category": "llms",
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "sie-tool",
+      "type": "tool",
+      "name": "Superlinked Inference Engine (SIE)",
+      "description": "Open-source inference server and production cluster tailored for multi-modal embedding generation, late-interaction reranking (ColBERT), and sparse vector enco…",
+      "tags": [
+        "embeddings",
+        "inference",
+        "retrieval",
+        "rag"
+      ],
+      "path": "content/tools/serving-and-deployment/sie-tool.md",
+      "url": "content/tools/serving-and-deployment/sie-tool",
+      "last_updated": "2026-11-16",
+      "category": null,
       "maturity": "beta",
       "cost_model": "open-source",
       "status": "active",
@@ -21584,7 +22484,7 @@
       "category": "code-generation",
       "maturity": "production",
       "cost_model": "self-hostable",
-      "status": "active",
+      "status": "archived",
       "featured": false
     },
     {
@@ -22543,6 +23443,24 @@
       "featured": false
     },
     {
+      "id": "trnrt",
+      "type": "tool",
+      "name": "trnrt",
+      "description": "High-performance, open-source LLM inference engine optimized for AWS Trainium (Trn1/Trn2) chips, featuring NKI megakernels and long-context processing",
+      "tags": [
+        "inference",
+        "openai"
+      ],
+      "path": "content/tools/serving-and-deployment/trnrt.md",
+      "url": "content/tools/serving-and-deployment/trnrt",
+      "last_updated": "2026-11-20",
+      "category": null,
+      "maturity": "alpha",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "trpc-agent-go",
       "type": "project",
       "name": "trpc-agent-go",
@@ -22671,6 +23589,26 @@
       "featured": false
     },
     {
+      "id": "txtai-tool",
+      "type": "tool",
+      "name": "txtai",
+      "description": "All-in-one embeddings database, vector search engine, and LLM orchestration framework built on top of Hugging Face Transformers and native vector backends",
+      "tags": [
+        "retrieval",
+        "rag",
+        "orchestration",
+        "embeddings"
+      ],
+      "path": "content/tools/orchestration/txtai-tool.md",
+      "url": "content/tools/orchestration/txtai-tool",
+      "last_updated": "2026-11-13",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "typesense",
       "type": "tool",
       "name": "Typesense",
@@ -22705,7 +23643,7 @@
       "category": "tooling",
       "maturity": "beta",
       "cost_model": "usage-based",
-      "status": "active",
+      "status": "archived",
       "featured": false
     },
     {
@@ -23235,6 +24173,25 @@
       "featured": false
     },
     {
+      "id": "uzu",
+      "type": "tool",
+      "name": "uzu",
+      "description": "High-performance AI model inference engine written in Rust, leveraging Apple Metal hardware acceleration for low-latency LLM and text-to-speech execution",
+      "tags": [
+        "inference",
+        "llm",
+        "voice"
+      ],
+      "path": "content/tools/serving-and-deployment/uzu.md",
+      "url": "content/tools/serving-and-deployment/uzu",
+      "last_updated": "2026-11-20",
+      "category": null,
+      "maturity": "alpha",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "vaani",
       "type": "tool",
       "name": "Vaani",
@@ -23572,6 +24529,24 @@
       "featured": false
     },
     {
+      "id": "vllm-ascend",
+      "type": "tool",
+      "name": "vLLM Ascend Plugin",
+      "description": "Community-maintained hardware plugin integrating Huawei Ascend NPU architectures into the vLLM serving framework via CANN and Ascend PyTorch",
+      "tags": [
+        "inference",
+        "llm"
+      ],
+      "path": "content/tools/serving-and-deployment/vllm-ascend.md",
+      "url": "content/tools/serving-and-deployment/vllm-ascend",
+      "last_updated": "2026-11-21",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "vllm-mlx",
       "type": "project",
       "name": "vLLM-MLX",
@@ -23635,6 +24610,24 @@
       "featured": false
     },
     {
+      "id": "vllm-tool",
+      "type": "tool",
+      "name": "vLLM",
+      "description": "A high-throughput and memory-efficient inference and serving engine for LLMs featuring PagedAttention and continuous batching",
+      "tags": [
+        "inference",
+        "openai"
+      ],
+      "path": "content/tools/serving-and-deployment/vllm-tool.md",
+      "url": "content/tools/serving-and-deployment/vllm-tool",
+      "last_updated": "2026-10-27",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "vlm-r1",
       "type": "project",
       "name": "VLM-R1",
@@ -23673,6 +24666,26 @@
       "url": "content/projects/training-and-alignment/vlm2vec",
       "last_updated": "2026-07-11",
       "category": "multimodal",
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "voltagent",
+      "type": "tool",
+      "name": "VoltAgent",
+      "description": "AI Agent Engineering Platform built on an open-source TypeScript framework providing multi-agent orchestration, LLM observability, Model Context Protocol (MCP)…",
+      "tags": [
+        "agents",
+        "mcp",
+        "observability",
+        "rag"
+      ],
+      "path": "content/tools/orchestration/voltagent.md",
+      "url": "content/tools/orchestration/voltagent",
+      "last_updated": "2026-11-06",
+      "category": null,
       "maturity": "beta",
       "cost_model": "open-source",
       "status": "active",
@@ -24549,6 +25562,23 @@
       "featured": false
     },
     {
+      "id": "zenml",
+      "type": "tool",
+      "name": "ZenML",
+      "description": "ZenML is an open-source, extensible MLOps framework that decouples machine learning workflow code from underlying execution infrastructure, data stores, and tr…",
+      "tags": [
+        "orchestration"
+      ],
+      "path": "content/tools/orchestration/zenml.md",
+      "url": "content/tools/orchestration/zenml",
+      "last_updated": "2026-11-20",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "freemium",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "zenml-io-zenml",
       "type": "project",
       "name": "zenml",
@@ -24599,6 +25629,25 @@
       "last_updated": "2026-09-28",
       "category": "agents",
       "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "zerostack",
+      "type": "tool",
+      "name": "zerostack",
+      "description": "Lightweight coding agent written in Rust, optimized for memory footprint, rapid execution, and low-overhead local tool use",
+      "tags": [
+        "agents",
+        "code-gen",
+        "llm"
+      ],
+      "path": "content/tools/dx-and-tooling/zerostack.md",
+      "url": "content/tools/dx-and-tooling/zerostack",
+      "last_updated": "2026-11-11",
+      "category": null,
+      "maturity": "alpha",
       "cost_model": "open-source",
       "status": "active",
       "featured": false

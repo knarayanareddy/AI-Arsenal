@@ -13,10 +13,10 @@ org_or_maintainer: huggingface
 tags: [inference, huggingface, efficiency, edge]
 maturity: production
 cost_model: open-source
-github_stars: 21118
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-09-28"
+github_stars: 21594
+github_stars_last_30d: 476
+trending_score: 53
+last_commit: "2026-12-12"
 docs_url: "https://huggingface.github.io/candle/guide/installation.html"
 demo_url: null
 paper_url: null

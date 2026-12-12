@@ -27,16 +27,16 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
-- [GPUStack](./gpustack.md)
-- [LMCache](./lmcache.md)
-- [Mooncake](./mooncake.md)
-- [RunAnywhere SDKs](./runanywhere-sdks.md)
-- [AxonHub](./axonhub.md)
-- [Mesh-LLM](./mesh-llm.md)
-- [optillm](./optillm.md)
-- [XiuRouter](./xiurouter.md)
-- [Envoy AI Gateway](./ai-gateway.md)
-- [MCP Context Forge](./mcp-context-forge.md)
+- [rtp-llm](./rtp-llm.md)
+- [inference-optimisation-skill](./inference-optimisation-skill.md)
+- [LLM Gateway](./llmgateway.md)
+- [vLLM Ascend Plugin](./vllm-ascend.md)
+- [trnrt](./trnrt.md)
+- [uzu](./uzu.md)
+- [mlx-serve](./mlx-serve.md)
+- [Superlinked Inference Engine (SIE)](./sie-tool.md)
+- [CSGHub](./csghub.md)
+- [llm-d](./llm-d-tool.md)
 
 ### Most Popular
 
@@ -53,6 +53,7 @@ _No star-tracked entries yet._
 - [BentoML](./bentoml.md) — A framework for packaging, deploying, and scaling AI model services
 - [Cloudflare Workers AI](./cloudflare-workers-ai.md) — Serverless GPU inference on Cloudflare's global edge network, billed per request with zero infrastructure
 - [Cog (Replicate)](./cog.md) — Replicate's open tool for packaging ML models into containers — declare Python/CUDA deps and a predict interface, get a served HTTP API with no Dockerfile
+- [CSGHub](./csghub.md) — Open-source, self-hostable model registry and AI platform offering Git-based asset management, Hugging Face SDK interoperability, and end-to-end LLM finetuning…
 - [CubeSandbox](./cubesandbox.md) — Self-hostable, hardware-isolated sandbox service for AI agent code execution with tens-of-milliseconds startup and an E2B-compatible API
 - [FastAPI](./fastapi.md) — Async Python API framework over Starlette and Pydantic — typed request models, generated OpenAPI docs and streaming responses for LLM endpoints
 - [Fireworks AI](./fireworks-ai.md) — A managed platform for fast inference and fine-tuning of open models
@@ -60,13 +61,19 @@ _No star-tracked entries yet._
 - [Google Vertex AI](./google-vertex-ai.md) — Google Cloud's managed AI platform — Gemini and Model Garden endpoints, custom training, Model Registry, pipelines, Vector Search and batch prediction
 - [GPUStack](./gpustack.md) — Cluster manager that pools NVIDIA, AMD and Ascend GPUs and serves models through vLLM or SGLang
 - [Hugging Face Inference Endpoints](./hf-inference-endpoints.md) — Managed Hugging Face service for deploying models as production inference endpoints
+- [Xinference](./inference.md) — Unified, distributed inference framework for running LLMs, image generation models, audio recognition, and multimodal architectures across heterogeneous backen…
+- [inference-optimisation-skill](./inference-optimisation-skill.md) — Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization
 - [KServe](./kserve.md) — Kubernetes-native model-inference platform (CNCF) with serverless autoscaling and standardized inference protocol
 - [KubeAI](./kubeai.md) — Kubernetes operator for serving LLMs and embeddings: an OpenAI-compatible endpoint with autoscaling (scale-from-zero) over vLLM/Ollama backends
 - [LiteLLM](./litellm.md) — A proxy and SDK for routing requests across many LLM providers
+- [llm-d](./llm-d-tool.md) — High-performance inference routing and workload orchestration engine for large language models deployed on Kubernetes across heterogeneous GPU accelerators
+- [LLM Gateway](./llmgateway.md) — Route, manage, and analyze your LLM requests across multiple providers with a unified API interface
 - [LMCache](./lmcache.md) — KV cache layer that persists and shares prefix state across vLLM instances and storage tiers
+- [LocalAI](./localai-tool.md) — LocalAI is an open-source, drop-in replacement REST API for OpenAI services. It supports multi-modal inference across LLMs, vision, voice synthesis, audio tran…
 - [LoRAX](./lorax.md) — Multi-LoRA inference server that serves thousands of fine-tuned adapters on a single base model and GPU
 - [MCP Context Forge](./mcp-context-forge.md) — IBM gateway and registry for MCP, A2A, REST, and gRPC services with discovery and governance
 - [Mesh-LLM](./mesh-llm.md) — Rust inference fabric that pools heterogeneous machines into one OpenAI-compatible endpoint
+- [mlx-serve](./mlx-serve.md) — High-performance inference server for Apple Silicon written in Zig with a Swift frontend, providing OpenAI and Anthropic API compatibility without Python runti…
 - [Modal](./modal.md) — A serverless platform for deploying Python apps and GPU workloads
 - [Mooncake](./mooncake.md) — KVCache-centric serving platform that separates prefill from decode and moves caches over RDMA
 - [NVIDIA NIM](./nvidia-nim.md) — Prebuilt, optimized inference microservices: enterprise models packaged as containers with OpenAI-compatible APIs
@@ -78,11 +85,19 @@ _No star-tracked entries yet._
 - [Ray](./ray.md) — Distributed compute engine for scaling Python and AI workloads — training, tuning, batch inference, and serving
 - [Ray Serve](./ray-serve.md) — Scalable model-serving library on Ray for composing multi-model inference graphs in pure Python
 - [Replicate](./replicate.md) — A hosted platform for running and deploying machine learning models via API
+- [rtp-llm](./rtp-llm.md) — Alibaba's high-performance LLM inference engine supporting PagedAttention, multi-GPU tensor parallelism, and specialized low-latency serving for large language…
 - [RunAnywhere SDKs](./runanywhere-sdks.md) — Cross-platform SDKs running LLMs, vision and speech models on device through one C++ core
 - [RunPod](./runpod.md) — GPU cloud with per-second billing and a serverless tier purpose-built for inference endpoints
+- [semantic-router](./semantic-router-tool.md) — An open, programmable decision layer for models and compute that routes prompts based on semantic intent, payload safety, and cluster latency metrics
+- [SGLang](./sglang-tool.md) — SGLang is a high-performance serving framework for large language models and multimodal models, featuring RadixAttention for KV cache reuse, structured output…
+- [Superlinked Inference Engine (SIE)](./sie-tool.md) — Open-source inference server and production cluster tailored for multi-modal embedding generation, late-interaction reranking (ColBERT), and sparse vector enco…
 - [SkyPilot](./skypilot.md) — Run AI workloads on any cloud or Kubernetes with automatic cheapest-GPU selection, spot handling, and one YAML interface
 - [Text Embeddings Inference (TEI)](./text-embeddings-inference.md) — Hugging Face's Rust-based high-throughput inference server for embedding and reranker models
 - [ToolHive](./toolhive.md) — Enterprise-oriented platform for running, isolating, and managing Model Context Protocol servers
 - [NVIDIA Triton Inference Server](./triton-inference-server.md) — NVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles
+- [trnrt](./trnrt.md) — High-performance, open-source LLM inference engine optimized for AWS Trainium (Trn1/Trn2) chips, featuring NKI megakernels and long-context processing
+- [uzu](./uzu.md) — High-performance AI model inference engine written in Rust, leveraging Apple Metal hardware acceleration for low-latency LLM and text-to-speech execution
 - [Vercel](./vercel.md) — Frontend cloud platform for deploying and scaling Next.js apps with edge functions
+- [vLLM Ascend Plugin](./vllm-ascend.md) — Community-maintained hardware plugin integrating Huawei Ascend NPU architectures into the vLLM serving framework via CANN and Ascend PyTorch
+- [vLLM](./vllm-tool.md) — A high-throughput and memory-efficient inference and serving engine for LLMs featuring PagedAttention and continuous batching
 - [XiuRouter](./xiurouter.md) — Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records

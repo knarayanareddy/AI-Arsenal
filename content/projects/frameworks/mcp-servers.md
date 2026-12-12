@@ -13,10 +13,10 @@ org_or_maintainer: "Model Context Protocol project"
 tags: [tool-use, agents, structured-output, security]
 maturity: production
 cost_model: open-source
-github_stars: 90043
-github_stars_last_30d: 0
-trending_score: 84
-last_commit: "2026-09-03"
+github_stars: 92794
+github_stars_last_30d: 2751
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://github.com/modelcontextprotocol/servers#readme"
 demo_url: null
 paper_url: null

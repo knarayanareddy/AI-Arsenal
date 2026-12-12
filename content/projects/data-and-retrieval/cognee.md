@@ -13,10 +13,10 @@ org_or_maintainer: "Topoteretes"
 tags: [memory, retrieval, graphs, local]
 maturity: production
 cost_model: open-source
-github_stars: 31135
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-09-28"
+github_stars: 33972
+github_stars_last_30d: 2837
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://www.cognee.ai"
 demo_url: null
 paper_url: null

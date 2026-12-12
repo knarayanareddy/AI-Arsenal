@@ -19,7 +19,7 @@ reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 0
-trending_score: 0
+trending_score: 15
 added_date: "2026-07-12"
 last_reviewed: "2026-10-24"
 added_by: maintainer
@@ -36,7 +36,7 @@ primary_language: Rust
 tags: [observability, embeddings]
 maturity: beta
 cost_model: self-hostable
-github_stars: 11707
+github_stars: 11703
 last_commit: "2026-06-11"
 docs_url: "https://www.tensorzero.com/docs/"
 phase: agent-system

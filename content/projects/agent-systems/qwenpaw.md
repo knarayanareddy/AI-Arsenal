@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [agents, memory, security, voice]
 maturity: production
 cost_model: open-source
-github_stars: 35321
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-28"
+github_stars: 38747
+github_stars_last_30d: 3426
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://qwenpaw.agentscope.io/"
 demo_url: null
 phase: agent-system

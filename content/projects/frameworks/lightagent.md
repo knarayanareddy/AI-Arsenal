@@ -12,10 +12,10 @@ primary_language: Python
 tags: [agents, stateful, tool-use, pytorch]
 maturity: beta
 cost_model: open-source
-github_stars: 1225
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-16"
+github_stars: 1258
+github_stars_last_30d: 33
+trending_score: 18
+last_commit: "2026-11-15"
 docs_url: "https://github.com/SUFE-AIFLM-Lab/"
 demo_url: null
 phase: framework

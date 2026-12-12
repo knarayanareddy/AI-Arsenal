@@ -13,10 +13,10 @@ org_or_maintainer: Mintplex-Labs
 tags: [self-hosted, agents]
 maturity: production
 cost_model: open-source
-github_stars: 66555
+github_stars: 69150
 github_stars_last_30d: 0
-trending_score: 68
-last_commit: "2026-09-28"
+trending_score: 15
+last_commit: "2026-12-11"
 docs_url: "https://anythingllm.com/"
 demo_url: null
 paper_url: null
@@ -33,7 +33,7 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: [open-webui, onyx]
 integrates_with: [ollama, chroma, qdrant]
-corresponding_tool_entry: null
+corresponding_tool_entry: anything-llm-tool
 enrichment_status: draft
 enrichment_notes: Stars (62.9k), MIT license, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. Component-swap claims verified against official docs; retrieval quality not independently benchmarked here.
 added_date: "2026-07-08"

@@ -13,10 +13,10 @@ org_or_maintainer: "Daily"
 tags: [voice, streaming, agents, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 15163
-github_stars_last_30d: 0
-trending_score: 62
-last_commit: "2026-09-03"
+github_stars: 17758
+github_stars_last_30d: 2595
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://github.com/pipecat-ai/pipecat#readme"
 demo_url: null
 paper_url: null

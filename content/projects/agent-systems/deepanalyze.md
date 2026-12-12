@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 214
+trending_score: 32
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [data, research]
 maturity: beta
 cost_model: open-source
-github_stars: 4661
-last_commit: "2026-09-23"
+github_stars: 4875
+last_commit: "2026-11-02"
 docs_url: "https://ruc-deepanalyze.github.io"
 phase: agent-system
 domain:

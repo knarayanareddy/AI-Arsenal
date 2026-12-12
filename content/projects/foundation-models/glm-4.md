@@ -13,9 +13,9 @@ org_or_maintainer: "Zhipu AI (Z.ai)"
 tags: [llm, agents, code-gen]
 maturity: production
 cost_model: open-source
-github_stars: 4392
-github_stars_last_30d: 0
-trending_score: 50
+github_stars: 4431
+github_stars_last_30d: 39
+trending_score: 18
 last_commit: "2026-02-01"
 docs_url: "https://docs.z.ai/guides/overview/quick-start"
 demo_url: null

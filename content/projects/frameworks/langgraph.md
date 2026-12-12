@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, graphs, stateful, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 34644
-github_stars_last_30d: 0
-trending_score: 40
-last_commit: "2026-06-13"
+github_stars: 46233
+github_stars_last_30d: 11590
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://docs.langchain.com/oss/python/langgraph/"
 demo_url: null
 paper_url: null
@@ -37,7 +37,7 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: [crewai, openai-agents-sdk, google-adk]
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: langgraph-tool
 enrichment_status: reviewed
 enrichment_notes: This entry already had solid, non-templated content from the tools-vertical era covering architecture, comparison context, and getting-started detail; enrichment here focuses on adding the new phase/domain/ecosystem-position fields rather than rewriting existing accurate content.
 added_date: "2026-06-13"

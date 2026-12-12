@@ -13,10 +13,10 @@ org_or_maintainer: exo-explore
 tags: [inference, self-hosted, local]
 maturity: experimental
 cost_model: open-source
-github_stars: 46087
-github_stars_last_30d: 0
-trending_score: 72
-last_commit: "2026-06-23"
+github_stars: 48783
+github_stars_last_30d: 2696
+trending_score: 55
+last_commit: "2026-11-06"
 docs_url: "https://github.com/exo-explore/exo"
 demo_url: null
 paper_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: "Microsoft Research"
 tags: [agents, llm, evaluation]
 maturity: beta
 cost_model: open-source
-github_stars: 13824
-github_stars_last_30d: 0
-trending_score: 38
-last_commit: "2026-06-15"
+github_stars: 15713
+github_stars_last_30d: 1889
+trending_score: 55
+last_commit: "2026-12-10"
 docs_url: "https://rdagent.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2505.14738"

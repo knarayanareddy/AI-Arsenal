@@ -13,9 +13,9 @@ org_or_maintainer: oobabooga
 tags: [llm, self-hosted, inference]
 maturity: production
 cost_model: open-source
-github_stars: 47724
+github_stars: 47761
 github_stars_last_30d: 0
-trending_score: 50
+trending_score: 15
 last_commit: "2026-08-17"
 docs_url: "https://github.com/oobabooga/textgen/wiki"
 demo_url: null

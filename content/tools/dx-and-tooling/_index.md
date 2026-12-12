@@ -27,16 +27,16 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
+- [dbhub](./dbhub.md)
+- [zerostack](./zerostack.md)
+- [awesome-ai-apps](./awesome-ai-apps.md)
+- [ml-engineering](./ml-engineering.md)
+- [CopilotKit](./copilotkit-tool.md)
 - [Graphify](./graphify.md)
 - [Awesome-AITools](./awesome-aitools.md)
 - [OpenUI](./openui.md)
 - [gptme](./gptme.md)
 - [awesome-opensource-ai](./awesome-opensource-ai.md)
-- [KiroCrew](./kirocrew.md)
-- [AI Engineering From Scratch](./ai-engineering-from-scratch.md)
-- [Corsair](./corsair.md)
-- [headroom](./headroom.md)
-- [rtk](./rtk.md)
 
 ### Most Popular
 
@@ -48,6 +48,7 @@ _No star-tracked entries yet._
 - [Agent Skills (Addy Osmani)](./addyosmani-agent-skills.md) — Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents
 - [AI Engineering From Scratch](./ai-engineering-from-scratch.md) — Dependency-light implementations of transformers, agent loops, RAG and MCP servers written to be read and run
 - [Aider](./aider.md) — Terminal pair-programming tool that maps your codebase, edits files in place and auto-commits each change so you can diff and undo with git
+- [awesome-ai-apps](./awesome-ai-apps.md) — A curated collection of practical AI applications showcasing Retrieval-Augmented Generation (RAG), multi-agent systems, workflow automation, and Model Context…
 - [Awesome-AITools](./awesome-aitools.md) — Curated bilingual index of AI applications, agent skills and developer utilities across major model ecosystems
 - [awesome-opensource-ai](./awesome-opensource-ai.md) — Opinionated index of genuinely open-source AI models, serving engines, RAG frameworks and MLOps tooling
 - [BAML](./baml.md) — DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output
@@ -60,8 +61,10 @@ _No star-tracked entries yet._
 - [Codebase Memory MCP](./codebase-memory-mcp.md) — MCP server that indexes codebases into a persistent knowledge graph for fast agent code intelligence
 - [Codex Plugin for Claude Code](./codex-plugin-cc.md) — Official OpenAI plugin that runs Codex from inside Claude Code for second-opinion code reviews and background task delegation
 - [Continue](./continue-dev.md) — Open-source IDE extension (VS Code/JetBrains) for building custom AI coding assistants with any model
+- [CopilotKit](./copilotkit-tool.md) — The open-source frontend stack for building AI copilot interfaces, generative UI elements, and agentic workflows using React hooks, components, and backend pro…
 - [Corsair](./corsair.md) — Integration gateway handling user OAuth, token refresh and schema normalisation for agent tools
 - [Cursor](./cursor.md) — AI-native code editor (VS Code fork) with agent mode, codebase-aware chat, and predictive multi-line edits
+- [dbhub](./dbhub.md) — Token conscious database MCP server for Postgres, MySQL, SQL Server, Oracle, MariaDB, and SQLite
 - [Dropstone 3](./dropstone-3.md) — Collaborative AI workspace for teams to build, describe, and ship software together
 - [Gemini CLI](./gemini-cli.md) — Google's open-source terminal AI agent that brings Gemini models to the command line with a generous free tier
 - [GitHub Copilot](./github-copilot.md) — GitHub's AI pair programmer: completions, chat, and an autonomous coding agent woven through GitHub and major IDEs
@@ -80,6 +83,7 @@ _No star-tracked entries yet._
 - [LM Studio](./lm-studio.md) — Desktop app for discovering, downloading, and running local LLMs with chat UI and an OpenAI-compatible local server
 - [marimo](./marimo.md) — Reactive Python notebook stored as pure Python, reproducible by construction, deployable as scripts and apps
 - [Mesop](./mesop.md) — Python UI framework from Google for internal apps and AI demos — archived on 30 September 2026, so it is a design reference rather than a dependency
+- [ml-engineering](./ml-engineering.md) — An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…
 - [Open WebUI](./open-webui.md) — Self-hosted, extensible chat UI for local and API LLMs with RAG, tools, and multi-user management built in
 - [OpenAI Codex CLI](./openai-codex-cli.md) — OpenAI's open-source terminal coding agent, written in Rust, that runs code changes in a sandboxed local environment
 - [OpenUI](./openui.md) — Open generative-UI stack that turns prompts and screenshots into React and Tailwind components
@@ -98,3 +102,4 @@ _No star-tracked entries yet._
 - [Vaani](./vaani.md) — Fast, private macOS dictation with AI formatting and editing
 - [Vellum](./vellum.md) — Commercial platform to build LLM apps — prompt/workflow authoring, evaluation, versioning, and deployment via a visual builder plus SDK
 - [Windsurf](./windsurf.md) — Agentic AI code editor built around Cascade, a context-aware agent that keeps working across your whole repo
+- [zerostack](./zerostack.md) — Lightweight coding agent written in Rust, optimized for memory footprint, rapid execution, and low-overhead local tool use

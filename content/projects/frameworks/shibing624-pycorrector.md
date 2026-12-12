@@ -13,9 +13,9 @@ org_or_maintainer: "shibing624"
 tags: [llm]
 maturity: production
 cost_model: open-source
-github_stars: 6528
-github_stars_last_30d: 0
-trending_score: 29
+github_stars: 6548
+github_stars_last_30d: 20
+trending_score: 17
 last_commit: "2026-07-25"
 docs_url: "https://www.mulanai.com/product/corrector/"
 demo_url: null

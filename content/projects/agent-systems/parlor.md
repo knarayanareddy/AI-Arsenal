@@ -12,9 +12,9 @@ primary_language: Python
 tags: [voice, local, multimodal, streaming]
 maturity: experimental
 cost_model: open-source
-github_stars: 2069
-github_stars_last_30d: 0
-trending_score: 0
+github_stars: 2116
+github_stars_last_30d: 47
+trending_score: 19
 last_commit: "2026-08-03"
 docs_url: "https://github.com/fikrikarim/parlor#readme"
 demo_url: null

@@ -130,3 +130,4 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Weights & Biases Weave](../evaluation-and-observability/wandb-weave.md) | evaluation and observability | tracing, evaluation | freemium | Yes | No | No | python | solid-choice |
 | [Weights & Biases](../model-layer/weights-biases.md) | model layer | model-registry, evaluation | freemium | Yes | No | No | python | recommended |
 | [Windsurf](../dx-and-tooling/windsurf.md) | dx and tooling | prototyping | freemium | Yes | No | No | typescript | solid-choice |
+| [ZenML](../orchestration/zenml.md) | orchestration | orchestration | freemium | Yes | Yes | Yes | python | recommended |

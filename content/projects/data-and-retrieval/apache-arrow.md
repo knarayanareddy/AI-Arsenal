@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 337
+trending_score: 42
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: C++
 tags: [memory, retrieval]
 maturity: production
 cost_model: open-source
-github_stars: 17157
-last_commit: "2026-09-28"
+github_stars: 17494
+last_commit: "2026-12-11"
 docs_url: "https://arrow.apache.org/"
 phase: data-and-retrieval
 domain:

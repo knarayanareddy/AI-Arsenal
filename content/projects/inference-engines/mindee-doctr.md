@@ -13,10 +13,10 @@ org_or_maintainer: "mindee"
 tags: [vision, pytorch, rag]
 maturity: production
 cost_model: open-source
-github_stars: 6366
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-09-28"
+github_stars: 6461
+github_stars_last_30d: 95
+trending_score: 23
+last_commit: "2026-12-12"
 docs_url: "https://mindee.github.io/doctr/"
 demo_url: null
 paper_url: null

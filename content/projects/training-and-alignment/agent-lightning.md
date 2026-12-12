@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 574
+trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [agents, llm]
 maturity: beta
 cost_model: open-source
-github_stars: 18521
-last_commit: "2026-09-28"
+github_stars: 19095
+last_commit: "2026-12-09"
 docs_url: "https://microsoft.github.io/agent-lightning/stable/"
 phase: training-and-alignment
 domain:

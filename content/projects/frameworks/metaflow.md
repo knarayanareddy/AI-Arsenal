@@ -13,13 +13,13 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: metaflow-tool
 enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 229
+trending_score: 33
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -38,8 +38,8 @@ tags:
   - "fine-tuning"
 maturity: production
 cost_model: open-source
-github_stars: 10165
-last_commit: "2026-06-29"
+github_stars: 10394
+last_commit: "2026-12-10"
 docs_url: https://docs.metaflow.org/
 phase: framework
 domain:

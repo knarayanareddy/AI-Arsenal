@@ -13,9 +13,9 @@ org_or_maintainer: Meta AI (FAIR)
 tags: [voice, multimodal, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 23456
-github_stars_last_30d: 0
-trending_score: 60
+github_stars: 24027
+github_stars_last_30d: 571
+trending_score: 55
 last_commit: "2026-03-03"
 docs_url: "https://github.com/facebookresearch/audiocraft"
 demo_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: "Anomaly"
 tags: [code-gen, agents, tool-use, streaming]
 maturity: production
 cost_model: open-source
-github_stars: 203399
+github_stars: 232645
 github_stars_last_30d: 0
-trending_score: 92
-last_commit: "2026-09-03"
+trending_score: 15
+last_commit: "2026-12-12"
 docs_url: "https://github.com/anomalyco/opencode#readme"
 demo_url: null
 paper_url: null

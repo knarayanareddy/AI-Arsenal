@@ -13,10 +13,10 @@ org_or_maintainer: "run-llama"
 tags: [agents, llamaindex, inference]
 maturity: beta
 cost_model: open-source
-github_stars: 2068
+github_stars: 2062
 github_stars_last_30d: 0
-trending_score: 22
-last_commit: "2026-04-06"
+trending_score: 15
+last_commit: "2026-11-13"
 docs_url: "https://developers.llamaindex.ai/"
 demo_url: null
 paper_url: null
@@ -48,7 +48,7 @@ added_by: maintainer
 reviewed_by: maintainer
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/run-llama/llama_deploy", "date": "2026-09-28", "description": "2,068 stars and last commit 2026-04-06 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
-status: active
+status: archived
 ---
 
 ## Overview

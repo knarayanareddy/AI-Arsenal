@@ -27,6 +27,8 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
+- [oneDNN](./onednn.md)
+- [Oumi](./oumi-tool.md)
 - [llmfit](./llmfit.md)
 - [FastEmbed](./fastembed.md)
 - [Hugging Face Accelerate](./accelerate.md)
@@ -35,8 +37,6 @@ Before picking a tool in this phase, consider:
 - [Cohere](./cohere.md)
 - [DeepSpeed](./deepspeed.md)
 - [Groq](./groq.md)
-- [Liger Kernel](./liger-kernel.md)
-- [LM Format Enforcer](./lm-format-enforcer.md)
 
 ### Most Popular
 
@@ -65,8 +65,10 @@ _No star-tracked entries yet._
 - [Megatron-LM](./megatron-lm.md) — NVIDIA's reference framework for training transformer models at scale with tensor, pipeline, and sequence parallelism
 - [MLflow](./mlflow.md) — Open-source platform for experiment tracking, model registry, and ML lifecycle management
 - [MLX-LM](./mlx-lm.md) — Apple MLX library for running and fine-tuning LLMs on Apple Silicon
+- [oneDNN](./onednn.md) — Open-source performance library offering highly optimized primitives for deep learning workloads, including convolutions, matrix multiplications, and attention…
 - [OpenPipe ART](./openpipe-art.md) — Open-source Agent Reinforcement Trainer that fine-tunes multi-step LLM agents with RL (GRPO) using an LLM-judge reward instead of labeled steps
 - [OpenRouter](./openrouter.md) — Unified API over 400+ models from all major providers with automatic fallbacks and pass-through pricing
+- [Oumi](./oumi-tool.md) — An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…
 - [Outlines](./outlines.md) — A library for constrained generation and structured outputs with LLMs
 - [PEFT](./peft.md) — Hugging Face library for parameter-efficient fine-tuning methods
 - [PyTorch Lightning](./pytorch-lightning.md) — The organize-don't-abstract PyTorch training framework — LightningModule structures your code while the Trainer owns distribution and checkpointing

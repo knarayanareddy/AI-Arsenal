@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 410
+trending_score: 48
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: TypeScript
 tags: [routing, guardrails]
 maturity: beta
 cost_model: freemium
-github_stars: 13098
-last_commit: "2026-05-25"
+github_stars: 13508
+last_commit: "2026-11-20"
 docs_url: "https://portkey.ai/docs"
 phase: agent-system
 domain:

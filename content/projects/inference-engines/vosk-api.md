@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 387
+trending_score: 46
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - "streaming"
 maturity: production
 cost_model: open-source
-github_stars: 14931
-last_commit: "2026-07-02"
+github_stars: 15318
+last_commit: "2026-12-10"
 docs_url: https://alphacephei.com/vosk/
 phase: inference-engine
 domain:

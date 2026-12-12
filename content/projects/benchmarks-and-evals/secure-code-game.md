@@ -12,10 +12,10 @@ primary_language: Other
 tags: [security, agents, guardrails, community-favorite]
 maturity: production
 cost_model: open-source
-github_stars: 2838
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-13"
+github_stars: 2872
+github_stars_last_30d: 34
+trending_score: 18
+last_commit: "2026-11-01"
 docs_url: "https://gh.io/scg"
 demo_url: null
 phase: benchmark-and-eval

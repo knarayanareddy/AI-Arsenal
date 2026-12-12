@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [retrieval, data, kubernetes, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 46274
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-09-28"
+github_stars: 46856
+github_stars_last_30d: 2094
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://github.com/milvus-io/milvus"
 demo_url: null
 paper_url: null

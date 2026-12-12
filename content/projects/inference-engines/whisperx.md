@@ -13,10 +13,10 @@ org_or_maintainer: m-bain
 tags: [voice, inference, data]
 maturity: production
 cost_model: open-source
-github_stars: 22968
-github_stars_last_30d: 0
+github_stars: 26724
+github_stars_last_30d: 3756
 trending_score: 55
-last_commit: "2026-06-26"
+last_commit: "2026-11-21"
 docs_url: "https://github.com/m-bain/whisperX#readme"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2303.00747"

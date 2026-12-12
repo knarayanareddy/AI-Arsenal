@@ -74,9 +74,17 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [FAISS](../data-ingestion/faiss.md) | data ingestion | vector-search | open-source | Yes | Yes | Yes | cpp, python | best-in-class |
 | [LM Studio](../dx-and-tooling/lm-studio.md) | dx and tooling | prototyping | freemium | Yes | Yes | No | typescript, cpp | recommended |
 | [LMCache](../serving-and-deployment/lmcache.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
+| [LocalAI](../serving-and-deployment/localai-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | go, cpp | recommended |
 | [Mooncake](../serving-and-deployment/mooncake.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | cpp, python | recommended |
 | [NVIDIA NIM](../serving-and-deployment/nvidia-nim.md) | serving and deployment | production-serving, deployment | paid | Yes | Yes | No | python, cpp | solid-choice |
+| [oneDNN](../model-layer/onednn.md) | model layer | fine-tuning, production-serving | open-source | Yes | Yes | Yes | cpp | best-in-class |
+| [rtp-llm](../serving-and-deployment/rtp-llm.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [RunAnywhere SDKs](../serving-and-deployment/runanywhere-sdks.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | cpp | solid-choice |
+| [SGLang](../serving-and-deployment/sglang-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
 | [NVIDIA Triton Inference Server](../serving-and-deployment/triton-inference-server.md) | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
+| [trnrt](../serving-and-deployment/trnrt.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | watching |
 | [Typesense](../data-ingestion/typesense.md) | data ingestion | vector-search | freemium | Yes | Yes | Yes | cpp | solid-choice |
+| [uzu](../serving-and-deployment/uzu.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | rust, cpp | watching |
 | [Vespa](../data-ingestion/vespa.md) | data ingestion | vector-search | open-source | Yes | Yes | Yes | java, cpp | solid-choice |
+| [vLLM Ascend Plugin](../serving-and-deployment/vllm-ascend.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
+| [vLLM](../serving-and-deployment/vllm-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | best-in-class |

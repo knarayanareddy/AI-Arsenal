@@ -13,9 +13,9 @@ org_or_maintainer: "illuin-tech"
 tags: [retrieval, rag]
 maturity: production
 cost_model: open-source
-github_stars: 2818
-github_stars_last_30d: 0
-trending_score: 27
+github_stars: 2867
+github_stars_last_30d: 49
+trending_score: 19
 last_commit: "2026-09-21"
 docs_url: "https://docs.colpali.ai"
 demo_url: null

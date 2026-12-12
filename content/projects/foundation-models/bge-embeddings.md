@@ -13,10 +13,10 @@ org_or_maintainer: BAAI (FlagOpen)
 tags: [embeddings, rag, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 11913
-github_stars_last_30d: 0
-trending_score: 45
-last_commit: "2026-04-22"
+github_stars: 12416
+github_stars_last_30d: 503
+trending_score: 55
+last_commit: "2026-10-27"
 docs_url: "https://github.com/FlagOpen/FlagEmbedding"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2402.03216"

@@ -13,9 +13,9 @@ org_or_maintainer: "stanford-oval"
 tags: [retrieval, rag, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 31515
-github_stars_last_30d: 0
-trending_score: 25
+github_stars: 32049
+github_stars_last_30d: 534
+trending_score: 55
 last_commit: "2025-09-30"
 docs_url: "http://storm.genie.stanford.edu"
 demo_url: null

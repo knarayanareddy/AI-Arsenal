@@ -13,8 +13,8 @@ org_or_maintainer: facebookresearch
 tags: [vision, multimodal, research]
 maturity: production
 cost_model: open-source
-github_stars: 19492
-github_stars_last_30d: 0
+github_stars: 20338
+github_stars_last_30d: 846
 trending_score: 55
 last_commit: "2026-05-30"
 docs_url: "https://ai.meta.com/sam2/"

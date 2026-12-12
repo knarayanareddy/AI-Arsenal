@@ -12,10 +12,10 @@ primary_language: Python
 tags: [agents, tool-use, research]
 maturity: beta
 cost_model: open-source
-github_stars: 976
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-26"
+github_stars: 1541
+github_stars_last_30d: 565
+trending_score: 55
+last_commit: "2026-11-26"
 docs_url: "https://arxiv.org/abs/2510.22009"
 demo_url: null
 phase: foundation-model

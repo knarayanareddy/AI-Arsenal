@@ -13,13 +13,13 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: semantic-router-tool
 enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 1763
+trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - "observability"
 maturity: beta
 cost_model: open-source
-github_stars: 4932
-last_commit: "2026-07-12"
+github_stars: 6695
+last_commit: "2026-12-12"
 docs_url: https://github.com/vllm-project/semantic-router
 phase: inference-engine
 domain:

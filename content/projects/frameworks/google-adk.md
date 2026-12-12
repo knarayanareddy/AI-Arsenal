@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, graphs, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 20097
-github_stars_last_30d: 0
-trending_score: 40
-last_commit: "2026-06-13"
+github_stars: 22629
+github_stars_last_30d: 2532
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://google.github.io/adk-docs/"
 demo_url: null
 paper_url: null

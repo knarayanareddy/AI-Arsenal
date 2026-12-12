@@ -12,10 +12,10 @@ primary_language: Other
 tags: [tool-use, retrieval, research]
 maturity: production
 cost_model: freemium
-github_stars: 1854
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-17"
+github_stars: 2078
+github_stars_last_30d: 224
+trending_score: 33
+last_commit: "2026-12-04"
 docs_url: "https://www.anysearch.com"
 demo_url: null
 phase: data-and-retrieval

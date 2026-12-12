@@ -13,10 +13,10 @@ org_or_maintainer: onyx-dot-app
 tags: [retrieval, self-hosted, agents, security]
 maturity: production
 cost_model: self-hostable
-github_stars: 32271
-github_stars_last_30d: 0
-trending_score: 62
-last_commit: "2026-09-28"
+github_stars: 33764
+github_stars_last_30d: 1493
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://onyx.app"
 demo_url: null
 paper_url: null

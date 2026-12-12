@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 1094
+trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -38,8 +38,8 @@ tags:
   - "self-hosted"
 maturity: production
 cost_model: open-source
-github_stars: 18733
-last_commit: "2026-05-24"
+github_stars: 19827
+last_commit: "2026-11-08"
 docs_url: https://github.com/openai/tiktoken
 phase: data-and-retrieval
 domain:

@@ -12,10 +12,10 @@ primary_language: Python
 tags: [security, community-favorite]
 maturity: beta
 cost_model: open-source
-github_stars: 1246
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-28"
+github_stars: 1282
+github_stars_last_30d: 36
+trending_score: 18
+last_commit: "2026-12-07"
 docs_url: "https://attack.mitre.org/"
 demo_url: null
 phase: benchmark-and-eval

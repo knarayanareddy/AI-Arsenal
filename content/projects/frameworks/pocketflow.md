@@ -12,9 +12,9 @@ primary_language: Python
 tags: [agents, orchestration, community-favorite, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 11201
-github_stars_last_30d: 0
-trending_score: 0
+github_stars: 11396
+github_stars_last_30d: 195
+trending_score: 31
 last_commit: "2026-07-26"
 docs_url: "https://the-pocket.github.io/PocketFlow/"
 demo_url: null

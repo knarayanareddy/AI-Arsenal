@@ -13,10 +13,10 @@ org_or_maintainer: "Vercel"
 tags: [agents, structured-output, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 27506
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-10-25"
+github_stars: 28524
+github_stars_last_30d: 1018
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://ai-sdk.dev/docs/introduction"
 demo_url: null
 paper_url: null

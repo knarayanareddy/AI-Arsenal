@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 1064
+trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - "self-hosted"
 maturity: beta
 cost_model: open-source
-github_stars: 3822
-last_commit: "2026-07-12"
+github_stars: 4886
+last_commit: "2026-12-09"
 docs_url: https://hao-ai-lab.github.io/FastVideo
 phase: inference-engine
 domain:

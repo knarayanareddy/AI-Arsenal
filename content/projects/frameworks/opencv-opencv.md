@@ -13,10 +13,10 @@ org_or_maintainer: "opencv"
 tags: [vision]
 maturity: production
 cost_model: open-source
-github_stars: 90994
-github_stars_last_30d: 0
-trending_score: 40
-last_commit: "2026-09-28"
+github_stars: 92006
+github_stars_last_30d: 1012
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://docs.opencv.org"
 demo_url: null
 paper_url: null

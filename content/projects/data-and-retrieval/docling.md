@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [vision, chunking]
 maturity: production
 cost_model: open-source
-github_stars: 68132
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-09-28"
+github_stars: 71884
+github_stars_last_30d: 3752
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://docling-project.github.io/docling"
 demo_url: null
 paper_url: null

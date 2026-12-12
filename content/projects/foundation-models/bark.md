@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 135
+trending_score: 26
 added_date: "2026-07-12"
 last_reviewed: "2026-10-24"
 added_by: maintainer
@@ -40,7 +40,7 @@ tags:
   - "llm"
 maturity: beta
 cost_model: open-source
-github_stars: 39277
+github_stars: 39412
 last_commit: "2024-08-19"
 docs_url: https://github.com/suno-ai/bark
 phase: foundation-model

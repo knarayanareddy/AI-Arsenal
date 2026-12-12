@@ -13,10 +13,10 @@ org_or_maintainer: "LangChain, Inc."
 tags: [llm, rag, agents, orchestration]
 maturity: production
 cost_model: open-source
-github_stars: 148417
-github_stars_last_30d: 0
-trending_score: 80
-last_commit: "2026-10-25"
+github_stars: 150709
+github_stars_last_30d: 11503
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://docs.langchain.com/oss/python/langchain/overview"
 demo_url: null
 paper_url: null
@@ -39,7 +39,7 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: [langgraph, llamaindex, dspy, pydantic-ai, smolagents]
 integrates_with: [langsmith-platform, huggingface-transformers]
-corresponding_tool_entry: null
+corresponding_tool_entry: langchain-tool
 enrichment_status: verified
 enrichment_notes: "Re-verified 2026-10-25: 148,417 stars, 677 open issues, MIT, last push 2026-10-25. README now headlines 'the agent engineering platform', quickstarts with `uv add langchain` and `init_chat_model`, and points to Deep Agents, LangGraph, integrations, LangSmith and LangSmith Deployment. Prior body was generator template prose."
 added_date: "2026-06-13"

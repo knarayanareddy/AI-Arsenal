@@ -12,10 +12,10 @@ primary_language: Other
 tags: [routing, efficiency]
 maturity: beta
 cost_model: open-source
-github_stars: 29951
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-26"
+github_stars: 33396
+github_stars_last_30d: 3445
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://9router.com"
 demo_url: null
 phase: inference-engine

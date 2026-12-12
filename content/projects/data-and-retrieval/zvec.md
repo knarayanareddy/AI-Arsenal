@@ -13,10 +13,10 @@ org_or_maintainer: alibaba
 tags: [rag, retrieval, embeddings, local]
 maturity: beta
 cost_model: open-source
-github_stars: 13891
-github_stars_last_30d: 0
-trending_score: 60
-last_commit: "2026-07-07"
+github_stars: 16342
+github_stars_last_30d: 2451
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://zvec.org"
 demo_url: null
 paper_url: null

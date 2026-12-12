@@ -13,10 +13,10 @@ org_or_maintainer: SWivid (SJTU)
 tags: [multimodal, self-hosted, inference]
 maturity: production
 cost_model: open-source
-github_stars: 14902
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-07-05"
+github_stars: 15747
+github_stars_last_30d: 845
+trending_score: 55
+last_commit: "2026-12-08"
 docs_url: "https://github.com/SWivid/F5-TTS"
 demo_url: "https://huggingface.co/spaces/mrfakename/E2-F5-TTS"
 paper_url: "https://arxiv.org/abs/2410.06885"

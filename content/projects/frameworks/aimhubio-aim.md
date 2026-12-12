@@ -13,10 +13,10 @@ org_or_maintainer: "aimhubio"
 tags: [monitoring, self-hosted, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 6269
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-09-27"
+github_stars: 6306
+github_stars_last_30d: 37
+trending_score: 18
+last_commit: "2026-11-07"
 docs_url: "https://aimstack.io"
 demo_url: null
 paper_url: null

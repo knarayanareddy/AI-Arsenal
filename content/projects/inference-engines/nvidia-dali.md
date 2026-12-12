@@ -13,10 +13,10 @@ org_or_maintainer: "NVIDIA"
 tags: [data, pytorch, efficiency]
 maturity: production
 cost_model: open-source
-github_stars: 5767
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-09-28"
+github_stars: 5809
+github_stars_last_30d: 42
+trending_score: 18
+last_commit: "2026-12-11"
 docs_url: "https://docs.nvidia.com/deeplearning/dali/user-guide/docs/index.html"
 demo_url: null
 paper_url: null

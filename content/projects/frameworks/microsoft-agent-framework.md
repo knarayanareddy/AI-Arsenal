@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, graphs, cloud, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 11311
+github_stars: 310
 github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-06-13"
+trending_score: 12
+last_commit: "2026-12-12"
 docs_url: "https://learn.microsoft.com/en-us/agent-framework/"
 demo_url: null
 paper_url: null

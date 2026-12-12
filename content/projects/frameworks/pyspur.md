@@ -12,9 +12,9 @@ primary_language: TypeScript
 tags: [agents, tracing, evaluation]
 maturity: beta
 cost_model: freemium
-github_stars: 5796
-github_stars_last_30d: 0
-trending_score: 0
+github_stars: 5810
+github_stars_last_30d: 14
+trending_score: 16
 last_commit: "2026-06-29"
 docs_url: "https://docs.pyspur.dev/"
 demo_url: null

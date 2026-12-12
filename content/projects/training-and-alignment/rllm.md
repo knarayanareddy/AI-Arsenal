@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 236
+trending_score: 34
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - "tool-use"
 maturity: alpha
 cost_model: open-source
-github_stars: 5708
-last_commit: "2026-07-15"
+github_stars: 5944
+last_commit: "2026-12-01"
 docs_url: https://docs.rllm-project.com/
 phase: training-and-alignment
 domain:

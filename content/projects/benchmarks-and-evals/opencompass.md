@@ -13,10 +13,10 @@ org_or_maintainer: "OpenCompass"
 tags: [evaluation, benchmark, llm, batching]
 maturity: production
 cost_model: open-source
-github_stars: 7392
-github_stars_last_30d: 0
-trending_score: 52
-last_commit: "2026-09-03"
+github_stars: 7692
+github_stars_last_30d: 300
+trending_score: 39
+last_commit: "2026-12-11"
 docs_url: "https://opencompass.readthedocs.io/en/latest/"
 demo_url: "https://rank.opencompass.org.cn/home"
 paper_url: null

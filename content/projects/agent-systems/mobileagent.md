@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 182
+trending_score: 30
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [multimodal, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 9261
-last_commit: "2026-07-07"
+github_stars: 9443
+last_commit: "2026-11-03"
 docs_url: "https://github.com/X-PLUG/MobileAgent"
 phase: agent-system
 domain:

@@ -13,9 +13,9 @@ org_or_maintainer: "nmslib"
 tags: [embeddings, rag]
 maturity: production
 cost_model: open-source
-github_stars: 5334
-github_stars_last_30d: 0
-trending_score: 29
+github_stars: 5379
+github_stars_last_30d: 45
+trending_score: 19
 last_commit: "2026-09-15"
 docs_url: "https://github.com/nmslib/hnswlib"
 demo_url: null

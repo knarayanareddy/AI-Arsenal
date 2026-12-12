@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 63
+trending_score: 20
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - "streaming"
 maturity: production
 cost_model: open-source
-github_stars: 12641
-last_commit: "2026-06-21"
+github_stars: 12704
+last_commit: "2026-08-12"
 docs_url: https://paddlespeech.readthedocs.io
 phase: framework
 domain:

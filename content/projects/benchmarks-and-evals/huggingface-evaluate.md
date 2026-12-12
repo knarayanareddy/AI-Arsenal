@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [evaluation, huggingface]
 maturity: production
 cost_model: open-source
-github_stars: 2485
-github_stars_last_30d: 0
-trending_score: 27
-last_commit: "2026-09-23"
+github_stars: 2497
+github_stars_last_30d: 12
+trending_score: 16
+last_commit: "2026-11-16"
 docs_url: "https://huggingface.co/docs/evaluate"
 demo_url: null
 paper_url: null

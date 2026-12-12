@@ -12,10 +12,10 @@ primary_language: Go
 tags: [code-gen, llm, caching, training]
 maturity: beta
 cost_model: open-source
-github_stars: 35704
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-28"
+github_stars: 35977
+github_stars_last_30d: 273
+trending_score: 37
+last_commit: "2026-11-12"
 docs_url: "https://github.com/esengine/DeepSeek-Reasonix/blob/main/docs/ARCHITECTURE.md"
 demo_url: null
 phase: agent-system
@@ -45,7 +45,7 @@ added_by: maintainer
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-status: active
+status: archived
 ---
 
 ## Overview

@@ -13,13 +13,13 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: pageindex-tool
 enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 7077
+trending_score: 55
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - data
 maturity: beta
 cost_model: open-source
-github_stars: 33943
-last_commit: '2026-07-10'
+github_stars: 41020
+last_commit: "2026-12-12"
 docs_url: https://github.com/VectifyAI/PageIndex
 phase: data-and-retrieval
 domain:

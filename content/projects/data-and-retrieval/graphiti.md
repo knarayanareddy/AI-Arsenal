@@ -13,10 +13,10 @@ org_or_maintainer: "Zep AI"
 tags: [retrieval, agents]
 maturity: production
 cost_model: open-source
-github_stars: 31273
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-09-28"
+github_stars: 33506
+github_stars_last_30d: 2233
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://help.getzep.com/graphiti"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2501.13956"

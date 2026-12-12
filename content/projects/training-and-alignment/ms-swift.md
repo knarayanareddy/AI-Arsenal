@@ -13,10 +13,10 @@ org_or_maintainer: "ModelScope (Alibaba)"
 tags: [fine-tuning, llm, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 14751
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-07-08"
+github_stars: 16305
+github_stars_last_30d: 1554
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://swift.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: huggingface
 tags: [voice, agents, streaming, local]
 maturity: production
 cost_model: open-source
-github_stars: 5654
-github_stars_last_30d: 0
-trending_score: 60
-last_commit: "2026-07-07"
+github_stars: 13971
+github_stars_last_30d: 8317
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://github.com/huggingface/speech-to-speech#readme"
 demo_url: null
 paper_url: null

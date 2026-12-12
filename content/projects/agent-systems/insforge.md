@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [cloud, code-gen, data]
 maturity: beta
 cost_model: freemium
-github_stars: 13024
-github_stars_last_30d: 0
-trending_score: 40
-last_commit: "2026-09-26"
+github_stars: 13385
+github_stars_last_30d: 361
+trending_score: 44
+last_commit: "2026-12-09"
 docs_url: "https://insforge.dev"
 demo_url: null
 paper_url: null

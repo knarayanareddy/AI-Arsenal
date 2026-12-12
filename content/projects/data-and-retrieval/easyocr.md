@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 175
+trending_score: 29
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [llm, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 30037
-last_commit: "2025-12-05"
+github_stars: 30212
+last_commit: "2026-11-13"
 docs_url: "https://www.jaided.ai/easyocr"
 phase: data-and-retrieval
 domain:

@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [agents, observability, routing]
 maturity: beta
 cost_model: open-source
-github_stars: 931
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-19"
+github_stars: 985
+github_stars_last_30d: 54
+trending_score: 19
+last_commit: "2026-11-08"
 docs_url: "https://wesight.ai/"
 demo_url: null
 phase: agent-system

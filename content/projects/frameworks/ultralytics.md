@@ -13,10 +13,10 @@ org_or_maintainer: ultralytics
 tags: [vision, inference, training]
 maturity: production
 cost_model: self-hostable
-github_stars: 59255
+github_stars: 64211
 github_stars_last_30d: 0
-trending_score: 62
-last_commit: "2026-07-08"
+trending_score: 15
+last_commit: "2026-12-12"
 docs_url: "https://docs.ultralytics.com"
 demo_url: null
 paper_url: null

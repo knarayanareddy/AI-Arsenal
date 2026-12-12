@@ -13,10 +13,10 @@ org_or_maintainer: microsoft
 tags: [rag, graphs, retrieval]
 maturity: production
 cost_model: open-source
-github_stars: 34257
-github_stars_last_30d: 0
-trending_score: 65
-last_commit: "2026-07-08"
+github_stars: 37019
+github_stars_last_30d: 2762
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://microsoft.github.io/graphrag/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2404.16130"

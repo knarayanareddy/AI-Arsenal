@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 98
+trending_score: 23
 added_date: "2026-07-12"
 last_reviewed: "2026-10-24"
 added_by: maintainer
@@ -39,7 +39,7 @@ tags:
   - "inference"
 maturity: production
 cost_model: open-source
-github_stars: 10700
+github_stars: 10798
 last_commit: "2024-08-12"
 docs_url: https://arxiv.org/abs/2303.05499
 phase: foundation-model

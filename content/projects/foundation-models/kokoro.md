@@ -13,9 +13,9 @@ org_or_maintainer: hexgrad
 tags: [self-hosted, inference, efficiency]
 maturity: production
 cost_model: open-source
-github_stars: 9641
-github_stars_last_30d: 0
-trending_score: 45
+github_stars: 10764
+github_stars_last_30d: 1123
+trending_score: 55
 last_commit: "2025-08-06"
 docs_url: "https://github.com/hexgrad/kokoro"
 demo_url: "https://huggingface.co/spaces/hexgrad/Kokoro-TTS"

@@ -13,10 +13,10 @@ org_or_maintainer: "enricoros"
 tags: [llm, self-hosted, multimodal, agents]
 maturity: production
 cost_model: open-source
-github_stars: 7133
-github_stars_last_30d: 0
-trending_score: 31
-last_commit: "2026-09-28"
+github_stars: 7180
+github_stars_last_30d: 47
+trending_score: 19
+last_commit: "2026-12-11"
 docs_url: "https://big-agi.com"
 demo_url: null
 paper_url: null

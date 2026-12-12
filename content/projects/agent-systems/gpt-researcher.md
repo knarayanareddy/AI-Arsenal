@@ -13,10 +13,10 @@ org_or_maintainer: "Assaf Elovic / community"
 tags: [agents, retrieval]
 maturity: production
 cost_model: open-source
-github_stars: 29710
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-09-26"
+github_stars: 31153
+github_stars_last_30d: 1443
+trending_score: 55
+last_commit: "2026-11-28"
 docs_url: "https://docs.gptr.dev"
 demo_url: null
 paper_url: null

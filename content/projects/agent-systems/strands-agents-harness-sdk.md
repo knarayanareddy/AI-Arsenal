@@ -13,10 +13,10 @@ org_or_maintainer: "strands-agents"
 tags: [agents, tool-use, battle-tested, orchestration]
 maturity: production
 cost_model: open-source
-github_stars: 8508
-github_stars_last_30d: 0
-trending_score: 31
-last_commit: "2026-09-28"
+github_stars: 9465
+github_stars_last_30d: 957
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "http://strandsagents.com/"
 demo_url: null
 paper_url: null

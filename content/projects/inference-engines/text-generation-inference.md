@@ -13,9 +13,9 @@ org_or_maintainer: "Hugging Face"
 tags: [llm, inference, streaming, batching]
 maturity: production
 cost_model: open-source
-github_stars: 10882
-github_stars_last_30d: 0
-trending_score: 10
+github_stars: 10867
+github_stars_last_30d: 4
+trending_score: 15
 last_commit: "2026-03-21"
 docs_url: "https://huggingface.co/docs/text-generation-inference"
 demo_url: null

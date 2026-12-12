@@ -13,10 +13,10 @@ org_or_maintainer: alibaba
 tags: [agents, tool-use]
 maturity: beta
 cost_model: open-source
-github_stars: 24812
-github_stars_last_30d: 0
-trending_score: 65
-last_commit: "2026-07-07"
+github_stars: 29804
+github_stars_last_30d: 4992
+trending_score: 55
+last_commit: "2026-12-10"
 docs_url: "https://alibaba.github.io/page-agent/"
 demo_url: "https://alibaba.github.io/page-agent/"
 paper_url: null

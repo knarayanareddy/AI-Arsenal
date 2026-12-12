@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, quantization, cloud]
 maturity: production
 cost_model: open-source
-github_stars: 7895
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-06-11"
+github_stars: 8176
+github_stars_last_30d: 281
+trending_score: 37
+last_commit: "2026-12-11"
 docs_url: "https://lmdeploy.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: null

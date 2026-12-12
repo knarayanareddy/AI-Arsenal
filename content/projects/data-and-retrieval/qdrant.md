@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, embeddings, retrieval, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 35239
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-10-23"
+github_stars: 36011
+github_stars_last_30d: 3862
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://qdrant.tech/documentation/"
 demo_url: null
 paper_url: null

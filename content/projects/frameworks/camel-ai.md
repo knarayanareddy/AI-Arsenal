@@ -13,10 +13,10 @@ org_or_maintainer: "CAMEL-AI.org"
 tags: [agents, orchestration, research, llm]
 maturity: production
 cost_model: open-source
-github_stars: 17791
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-09-20"
+github_stars: 18111
+github_stars_last_30d: 320
+trending_score: 41
+last_commit: "2026-12-10"
 docs_url: "https://docs.camel-ai.org/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2303.17760"

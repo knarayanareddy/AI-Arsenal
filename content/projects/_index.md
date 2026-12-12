@@ -6,13 +6,13 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [agent systems](./agent-systems/) | 94 entries | 2026-10-25 |
-| [benchmarks and evals](./benchmarks-and-evals/) | 32 entries | 2026-10-25 |
-| [data and retrieval](./data-and-retrieval/) | 90 entries | 2026-10-25 |
-| [foundation models](./foundation-models/) | 79 entries | 2026-10-25 |
-| [frameworks](./frameworks/) | 122 entries | 2026-10-25 |
-| [inference engines](./inference-engines/) | 62 entries | 2026-10-25 |
-| [training and alignment](./training-and-alignment/) | 32 entries | 2026-10-25 |
+| [agent systems](./agent-systems/) | 94 entries | 2026-12-12 |
+| [benchmarks and evals](./benchmarks-and-evals/) | 32 entries | 2026-12-12 |
+| [data and retrieval](./data-and-retrieval/) | 90 entries | 2026-12-12 |
+| [foundation models](./foundation-models/) | 79 entries | 2026-12-12 |
+| [frameworks](./frameworks/) | 122 entries | 2026-12-12 |
+| [inference engines](./inference-engines/) | 62 entries | 2026-12-12 |
+| [training and alignment](./training-and-alignment/) | 32 entries | 2026-12-12 |
 
 ## Recently Added
 
@@ -29,16 +29,16 @@
 
 ## Most Popular
 
-- [OpenClaw](./agent-systems/openclaw.md) — ⭐ 388702
-- [ECC](./agent-systems/ecc.md) — ⭐ 268797
-- [DeepSeek Harness](./agent-systems/deepseek-harness.md) — ⭐ 260425
-- [Hermes Agent](./agent-systems/hermes-agent.md) — ⭐ 249768
-- [opencode](./agent-systems/anomalyco-opencode.md) — ⭐ 210538
-- [opencode](./agent-systems/opencode.md) — ⭐ 203399
-- [tensorflow](./frameworks/tensorflow-tensorflow.md) — ⭐ 200583
-- [Firecrawl](./data-and-retrieval/firecrawl.md) — ⭐ 185940
-- [AutoGPT](./frameworks/autogpt.md) — ⭐ 184931
-- [Ollama](./inference-engines/ollama.md) — ⭐ 174059
+- [OpenClaw](./agent-systems/openclaw.md) — ⭐ 396068
+- [ECC](./agent-systems/ecc.md) — ⭐ 321761
+- [DeepSeek Harness](./agent-systems/deepseek-harness.md) — ⭐ 293978
+- [Hermes Agent](./agent-systems/hermes-agent.md) — ⭐ 271052
+- [opencode](./agent-systems/anomalyco-opencode.md) — ⭐ 232645
+- [opencode](./agent-systems/opencode.md) — ⭐ 232645
+- [Firecrawl](./data-and-retrieval/firecrawl.md) — ⭐ 219728
+- [ponytail](./frameworks/ponytail.md) — ⭐ 210428
+- [tensorflow](./frameworks/tensorflow-tensorflow.md) — ⭐ 201296
+- [Ollama](./inference-engines/ollama.md) — ⭐ 189974
 
 ## Browse All
 

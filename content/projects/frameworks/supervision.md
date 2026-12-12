@@ -13,10 +13,10 @@ org_or_maintainer: roboflow
 tags: [vision, data, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 47365
-github_stars_last_30d: 0
-trending_score: 58
-last_commit: "2026-07-08"
+github_stars: 52033
+github_stars_last_30d: 4668
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://supervision.roboflow.com"
 demo_url: null
 paper_url: null

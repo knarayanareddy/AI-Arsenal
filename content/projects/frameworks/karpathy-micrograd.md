@@ -13,9 +13,9 @@ org_or_maintainer: "karpathy"
 tags: [pytorch]
 maturity: experimental
 cost_model: open-source
-github_stars: 17686
-github_stars_last_30d: 0
-trending_score: 32
+github_stars: 19356
+github_stars_last_30d: 1670
+trending_score: 55
 last_commit: "2026-08-03"
 docs_url: null
 demo_url: null

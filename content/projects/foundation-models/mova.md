@@ -12,10 +12,10 @@ primary_language: Python
 tags: [multimodal, voice]
 maturity: beta
 cost_model: open-source
-github_stars: 1118
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-28"
+github_stars: 1156
+github_stars_last_30d: 38
+trending_score: 18
+last_commit: "2026-12-12"
 docs_url: "https://mosi.cn/models/mova"
 demo_url: null
 phase: foundation-model
