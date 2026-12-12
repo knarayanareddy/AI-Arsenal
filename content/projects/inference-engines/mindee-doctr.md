@@ -37,7 +37,7 @@ avoid_if:
   - "You need GPU-batched throughput on millions of pages and have tuned a leaner pipeline already, since docTR optimizes for accuracy per page and clarity, not raw pages per second."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [paddleocr]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

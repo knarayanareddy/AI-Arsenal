@@ -41,7 +41,7 @@ avoid_if:
   - You need a hardened, SLA-backed managed service — this is a research-origin library you self-host and operate yourself
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [graphrag]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

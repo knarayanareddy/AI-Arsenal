@@ -37,7 +37,7 @@ avoid_if:
   - "Recall or latency at large scale is critical, since a server-grade engine with better algorithms and a maintained index will beat it on both."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [duckdb, polars, qdrant, weaviate]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

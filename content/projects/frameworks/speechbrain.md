@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "speechbrain"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [sherpa-onnx, espnet, nvidia-nemo]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

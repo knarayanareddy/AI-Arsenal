@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "airweave-ai"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [airbyte, mem0, zep]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

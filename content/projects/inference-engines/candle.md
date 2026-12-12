@@ -31,7 +31,7 @@ best_for: ["You are shipping inference inside a Lambda, a container image or a W
 avoid_if: ["You need the breadth of a general training framework, because Candle is deliberately minimalist and the README's comparison is dfdx, burn and tch-rs rather than PyTorch feature parity.", "You need autograd and training loops, because the project is positioned for serverless inference and the example set is dominated by forward-pass model runners.", "You want a drop-in for existing Python model code, because tch-rs exists for that purpose and Candle would mean rewriting your model plumbing in Rust."]
 upstream_dependencies: []
 downstream_consumers: [text-embeddings-inference]
-alternatives: []
+alternatives: [whisper, onnxruntime, openvino]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

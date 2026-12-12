@@ -41,7 +41,7 @@ avoid_if:
   - Your use case is real-time full-duplex conversation (simultaneous listen/speak) — a speech-to-speech model like Moshi targets that directly, whereas CosyVoice is TTS
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [moshi, speech-to-speech]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

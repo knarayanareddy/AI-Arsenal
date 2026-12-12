@@ -34,7 +34,7 @@ avoid_if:
   - "You are in the middle of a live incident, where reading doctrine is slower than reading the trace."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [crewai, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

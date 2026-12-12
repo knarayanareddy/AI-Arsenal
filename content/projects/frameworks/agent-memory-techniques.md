@@ -34,7 +34,7 @@ avoid_if:
   - "You are looking for one blessed memory design, since the repository exists to show competing implementations side by side."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [graphiti, langchain, letta, mem0]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

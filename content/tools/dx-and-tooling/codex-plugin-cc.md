@@ -17,7 +17,7 @@ open_source: true
 source_url: "https://github.com/openai/codex-plugin-cc"
 docs_url: "https://github.com/openai/codex-plugin-cc#readme"
 github_url: "https://github.com/openai/codex-plugin-cc"
-alternatives: []
+alternatives: [claude-code]
 integrates_with: []
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"

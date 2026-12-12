@@ -37,7 +37,7 @@ avoid_if:
   - "You are in production and need a stable, versioned training path, because the presets and the search space change between releases."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [dbt-labs-dbt, h2oai-h2o-3, lightgbm-org-lightgbm, scikit-learn-scikit-learn]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

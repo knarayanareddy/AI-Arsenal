@@ -17,7 +17,7 @@ open_source: true
 source_url: "https://github.com/TencentCloud/CubeSandbox"
 docs_url: "https://cubesandbox.com"
 github_url: "https://github.com/TencentCloud/CubeSandbox"
-alternatives: []
+alternatives: [e2b]
 integrates_with: []
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"

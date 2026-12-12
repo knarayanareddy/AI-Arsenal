@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "datalab-to"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [vllm, pymupdf, unstructured, olmocr]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

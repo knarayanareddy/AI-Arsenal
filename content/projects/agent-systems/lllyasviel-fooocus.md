@@ -37,7 +37,7 @@ avoid_if:
   - "You expect active development against new model families, since the repository's last commit is dated 2025-12-01 and release cadence has effectively stopped."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [comfy-org-comfyui]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

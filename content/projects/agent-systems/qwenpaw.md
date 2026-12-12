@@ -34,7 +34,7 @@ avoid_if:
   - "You object to first-run telemetry, because an anonymous usage ping is sent once per version and is auto-accepted when you run init with defaults."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [agentscope, langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

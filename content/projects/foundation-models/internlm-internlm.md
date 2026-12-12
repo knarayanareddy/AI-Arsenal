@@ -37,7 +37,7 @@ avoid_if:
   - "Your serving budget only fits a very small model, since the useful checkpoints start around the 7B class and scale upward from there."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

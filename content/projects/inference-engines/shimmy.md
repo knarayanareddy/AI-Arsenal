@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "Michael-A-Kuykendall"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-cpp, ollama, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "vllm-project"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [vllm, litellm, portkey]
 integrates_with: []
 corresponding_tool_entry: semantic-router-tool
 enrichment_status: draft

@@ -31,7 +31,7 @@ best_for: ["You are labelling or filtering images with a set of text prompts and
 avoid_if: ["You need fine-grained distinctions between visually similar classes, because the contrastive objective trades that specificity for broad semantic coverage of a 400M-pair training corpus.", "You need a modern multimodal reasoning model, because this is a dual encoder from 2021 with no instruction following, no chain of thought and a fixed 77-token context on the text side.", "You are on Apple Silicon or Windows and want a one-command install, because the documented path is a git install on top of a specific PyTorch 1.7.1 and CUDA 11.0 combination."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [onnxruntime, openvino, ultralytics]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

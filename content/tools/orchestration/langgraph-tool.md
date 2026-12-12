@@ -33,6 +33,7 @@ best_when:
   - Building non-linear, multi-agent systems, complex RAG pipelines with self-correction/reflection loops, or transactional AI workflows requiring human approval gates and point-in-time state rewinds.
 avoid_when:
   - Building basic single-turn LLM wrappers, linear prompt-completion chains, or low-latency streaming applications where simple lightweight function calling or basic DAG executors suffice.
+alternatives: [airflow, prefect]
 github_url: https://github.com/langchain-ai/langgraph
 docs_url: null
 enrichment_status: draft

@@ -41,7 +41,7 @@ avoid_if:
   - You don't already use PostgreSQL — introducing Postgres solely to get pgvector, when you had no other need for a relational database, adds unnecessary operational surface versus a purpose-built vector store
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [milvus, qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

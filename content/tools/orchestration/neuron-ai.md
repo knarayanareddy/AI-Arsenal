@@ -33,6 +33,7 @@ best_when:
   - Integrating LLM workflows, multi-step agentic reasoning, and RAG capabilities directly into existing PHP/Laravel/Symfony codebases without introducing multi-language infrastructure overhead.
 avoid_when:
   - Building low-level custom C++ inference runtimes or when operating in pure Python-centric data science environments with heavy dependency on PyTorch execution graphs.
+alternatives: [langchain-tool]
 github_url: https://github.com/neuron-core/neuron-ai
 docs_url: null
 enrichment_status: draft

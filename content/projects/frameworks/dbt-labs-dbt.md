@@ -37,7 +37,7 @@ avoid_if:
   - "Your warehouse does not support the SQL dialect dbt targets, in which case you need the adapter layer to cover it first."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [duckdb, polars, lightgbm-org-lightgbm, airbyte]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

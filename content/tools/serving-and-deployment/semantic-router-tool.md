@@ -34,6 +34,7 @@ best_when:
   - Routing inbound user requests across a heterogeneous array of LLM backends (e.g., vLLM clusters, API providers) based on intent, topic classification, and guardrail heuristics before incurring inference compute costs.
 avoid_when:
   - Simple single-model deployments where static proxying or basic NGINX/Envoy load balancing is sufficient, or when latency budgets cannot tolerate the initial vector embedding step required for semantic matching.
+alternatives: [vllm-tool]
 github_url: https://github.com/vllm-project/semantic-router
 docs_url: null
 enrichment_status: draft

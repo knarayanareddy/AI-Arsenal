@@ -37,7 +37,7 @@ best_for: ["You evaluate models for a team and you need one client where the sam
 avoid_if: ["You need to embed the AGPL obligations away, because the Community Edition is AGPL-3.0 and the README routes commercial licensing through a sales contact rather than a self-serve exception.", "You need a server-side or team-deployed instance, because the Community Edition has no admin backend and the shared knowledge base, role-based access control and dedicated private deployment are all Enterprise Edition features.", "You need an agent that owns a repository, because the topics tag agent skills and coding harnesses but the product is a chat-and-assistant desktop, not a terminal coding agent."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [ollama, dify, lm-studio, flowise]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "EricLBuehler"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-cpp, ollama, sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

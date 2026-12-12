@@ -33,6 +33,7 @@ best_when:
   - You require an on-premise or private-cloud model repository with Hugging Face SDK drop-in compatibility, strict access controls, and integrated orchestration for finetuning and serving.
 avoid_when:
   - You only need a lightweight S3 bucket for model artifacts or already rely entirely on a managed SaaS solution like Hugging Face Hub without compliance or data localization boundaries.
+alternatives: [huggingface-transformers]
 github_url: https://github.com/OpenCSGs/csghub
 docs_url: null
 enrichment_status: draft

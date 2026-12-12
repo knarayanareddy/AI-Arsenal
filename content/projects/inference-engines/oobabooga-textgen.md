@@ -37,7 +37,7 @@ avoid_if:
   - "You need a tokenization-accuracy-driven serving stack, because its documented purpose is comparing and chatting with local models, not maximizing throughput on GPUs."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [text-generation-webui, exllamav2, llama-cpp, ollama]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

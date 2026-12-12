@@ -34,7 +34,7 @@ avoid_if:
   - "You need frontier-quality conversation quality, because the README is candid that a cascade of small models is the fallback while a comparable full-duplex model does not exist locally."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [gemma, llama-cpp, kokoro, fastapi]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

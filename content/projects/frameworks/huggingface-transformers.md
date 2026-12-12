@@ -37,7 +37,7 @@ avoid_if:
   - "Your model is only available as a custom architecture with a private modeling file, where you will be running unreviewed remote code in your process."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

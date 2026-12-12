@@ -41,7 +41,7 @@ avoid_if:
   - You need a stable, turnkey product — RD-Agent is research-forward and expects data-science literacy and compute to run its loops
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [openhands, aider, cursor]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

@@ -31,6 +31,7 @@ best_when:
   - Building stateful, deterministic, or tool-using AI agents on JVM backends (Spring/Ktor) or cross-platform mobile apps (Android/iOS) where type safety, structured concurrency, and native Model Context Protocol (MCP) integration are required.
 avoid_when:
   - Your entire infrastructure is strictly Python-native (e.g., heavily reliant on LangChain, LlamaIndex, or AutoGen hooks), or you do not target the JVM or Kotlin Multiplatform runtime ecosystem.
+alternatives: [langchain-tool, llama-index, unstructured, dspy]
 github_url: https://github.com/JetBrains/koog
 docs_url: null
 enrichment_status: draft

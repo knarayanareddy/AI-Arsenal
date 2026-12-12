@@ -37,7 +37,7 @@ avoid_if:
   - "You are on a heavily constrained device, because categorical handling adds overhead and model size relative to a plain numeric booster."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [lightgbm-org-lightgbm, h2oai-h2o-3]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

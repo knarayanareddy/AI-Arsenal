@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "bytedance"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [browser-use, stagehand, open-autoglm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

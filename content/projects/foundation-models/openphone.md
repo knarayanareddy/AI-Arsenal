@@ -34,7 +34,7 @@ avoid_if:
   - "You assume the models transfer unchanged to a new app without the labelled trajectories; the paper's own framing is that mobile agents need domain adaptation, not just a stronger backbone."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [browser-use, stagehand, hugging-face-hub]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

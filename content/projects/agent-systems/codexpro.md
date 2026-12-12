@@ -34,7 +34,7 @@ avoid_if:
   - "You need deep semantic navigation in languages outside its declared parsers, because TypeScript, JavaScript, Python, Go, Rust, Swift, Java, C#, C and C++ get declaration-level analysis while everything else falls back to lexical search."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -37,7 +37,7 @@ avoid_if:
   - "You need a portable serving layer, where an ONNX export path plus onnxruntime is a smaller commitment than a full framework switch."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [onnxruntime, langchain, llamaindex]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

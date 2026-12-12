@@ -35,7 +35,7 @@ avoid_if:
   - "You need a graph database behind your agent memory, since shared graph memory is opt-in and fail-closed."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [langgraph, pydantic-ai]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

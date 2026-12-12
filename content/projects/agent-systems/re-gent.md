@@ -34,7 +34,7 @@ avoid_if:
   - "You need broad language coverage for the tracked tools, because the integration surface named in the README is Claude Code, Codex and OpenCode."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

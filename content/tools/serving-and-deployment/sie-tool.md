@@ -33,6 +33,7 @@ best_when:
   - You need a single, production-grade deployment target to serve dense embedding models, ColBERT rerankers, and SPLADE sparse encoders for agentic retrieval pipelines with low latency.
 avoid_when:
   - You only require basic API wrappers around cloud embedding endpoints (e.g., OpenAI text-embedding-3) or are exclusively serving generative autoregressive LLMs (where vLLM or TGI are standard).
+alternatives: [stanford-futuredata-colbert]
 github_url: https://github.com/superlinked/sie
 docs_url: null
 enrichment_status: draft

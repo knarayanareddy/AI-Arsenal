@@ -34,7 +34,7 @@ avoid_if:
   - "You are building a fixed linear pipeline with no model discretion, which a five-minute flow script expresses more clearly."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [braintrust, crewai, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "HKUDS"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [khoj, open-webui]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

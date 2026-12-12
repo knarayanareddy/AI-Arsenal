@@ -41,7 +41,7 @@ avoid_if:
   - You need a permissively licensed model for unrestricted commercial redistribution — Command R+ ships under Cohere's custom, non-Apache/MIT license (CC-BY-NC for research use; commercial use requires a separate agreement)
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [cohere]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

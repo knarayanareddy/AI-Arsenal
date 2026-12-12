@@ -32,6 +32,7 @@ best_when:
   - Building explicit multi-agent state machines, step-by-step assistant handoffs, or structured task routing on top of OpenAI Chat Completion / Assistants APIs.
 avoid_when:
   - Strict reliance on non-OpenAI local models is required without an OpenAI-compatible API gateway, or when fully autonomous multi-modal graph planning with DAG visualization is mandatory.
+alternatives: [langgraph-tool, autogen]
 github_url: https://github.com/openai/openai-agents-python
 docs_url: null
 enrichment_status: draft

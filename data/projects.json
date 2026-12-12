@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-12T20:44:19.996Z",
+  "generated_at": "2026-12-12T22:28:48.203Z",
   "count": 511,
   "items": [
     {
@@ -56,7 +56,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "autogen",
+        "langgraph",
+        "openai-agents-sdk",
+        "langchain"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -153,7 +158,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "portkey-gateway",
+        "litellm",
+        "portkey"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -245,7 +254,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "helicone",
+        "claude-code",
+        "cline",
+        "cursor"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -337,7 +351,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "opencode",
+        "aider",
+        "claude-code",
+        "cline"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -394,7 +413,12 @@
       "org_or_maintainer": "microsoft",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "verl",
+        "swe-bench-swe-bench",
+        "vllm",
+        "peft"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -525,7 +549,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "graphiti",
+        "langchain",
+        "letta",
+        "mem0"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -611,7 +640,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -799,7 +830,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "browser-use",
+        "llama-cpp",
+        "ollama",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "agenticseek-tool",
       "enrichment_status": "reviewed",
@@ -885,7 +921,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "crewai",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -935,7 +974,9 @@
       "org_or_maintainer": "agentscope-ai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "agenta"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -1032,7 +1073,9 @@
       "org_or_maintainer": "vllm-project",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -1169,7 +1212,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "mlflow"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -1210,7 +1255,7 @@
       ],
       "reading_time_minutes": 5,
       "word_count": 943,
-      "body_html": "<h2>Overview</h2>\n<p>Aim is an open-source experiment tracker that positions itself as a faster, more pleasant alternative to heavyweight tracking platforms. The Python SDK exposes a Run object you instantiate in a script, then log to with run.track, run.log, and run.report, covering scalars, distributions, image and text artifacts, audio, confusion matrices, and arbitrary metadata. Runs are stored in a local RocksDB-backed store behind a lightweight server, and the front end is a web UI built for fast navigation of large run lists with grouping, filtering, and a comparison view that overlays metrics from any set of runs. A Rust core handles the search and query path, and a terminal client can browse and diff runs without opening a browser, which is the feature that makes it pleasant on an ssh session.</p>\n<h2>Why it's in the Arsenal</h2>\n<p>The recurring decision is whether experiment tracking is worth the operational weight of a full platform. Many teams do not need distributed writers, lineage graphs, or an approval queue; they need to answer what happened in the last two hundred runs quickly. Aim keeps the write path cheap enough that you instrument every experiment without thinking about it, and the compare view plus terminal client remove the two friction points that push people back to scrolling log files. The prompt-and-text logging is the other reason teams adopt it, since a single run can carry the prompt, the completion, and the score in one place, which is not what a curve logger was designed for.</p>\n<h2>Architecture</h2>\n<p>The Python client batches metric updates and ships them over HTTP to the Aim server, which writes them into a column-oriented RocksDB layout with an inverted search index rather than a relational schema, which is what allows fast text search over run names and metric names without a query planner. The Rust core exposes the search and aggregation API consumed by the UI and the CLI. Each run carries a hashed set of tracked entities: metrics, distributions, images, texts, and audio, each with a name and optional tags, and the comparison view works by issuing multi-run range queries per metric and aligning the x-axes. A tracking server can run in-process for notebooks or as a separate process for shared team use, and the storage directory is a plain filesystem path you can back up or move.</p>\n<h2>Ecosystem Position</h2>\n<p>Aim competes with Weights and Biases and MLflow as an experiment tracker, and it is a lighter alternative to both: it lacks their registry, lineage, and artifact store, but it starts in seconds and costs nothing to run. It overlaps with MLflow specifically in tracking, though MLflow leans toward run-and-artifact management with a heavier storage contract, whereas Aim optimizes the run-comparison loop. Compared to TensorBoard, Aim is a genuine replacement rather than a supplement, since it provides run-level search and cross-run comparison that TensorBoard only approximates. It complements the serving entries in the inference phase, where per-request latency traces come from an observability stack instead, and it is a natural companion to the DALI entry since data pipeline throughput is a metric worth tracking alongside model curves.</p>\n<h2>Getting Started</h2>\n<p>Install the SDK, point it at a server, and log a run:</p>\n<pre><code class=\"language-bash\">pip install aim\naim up --host 0.0.0.0 --port 5381   # starts the tracking server\n</code></pre>\n<pre><code class=\"language-python\">from aim import Run\n\nrun = Run(name=\"lr-sweep-b32\", experiment=\"resnet-baseline\")\nrun.track(\"params/lr\", 3e-4, context={\"subset\": \"val\"})\nrun.track(\"eval/accuracy\", 0.871, step=12)\nrun.log_text(prompt, name=\"examples/prompt\")\nrun.add_artifact(\"weights/best.pt\")\nrun.close()\n</code></pre>\n<pre><code class=\"language-bash\"># browse and diff runs without leaving the terminal\naim runs ls --experiment resnet-baseline\naim runs diff 7f3a 9c21 --metrics eval/accuracy\n</code></pre>\n<p>Set <code>AIM_TRACKING_URI</code> to point clients at a shared server on another host.</p>\n<h2>Key Use Cases</h2>\n<ol>\n<li>Prompt and LLM experiment tracking, where the prompt, the completion, the token count, and the score are logged as one run.</li>\n<li>Ablation sweeps on a single GPU box, where the compare view is the only artifact that matters at the end of the day.</li>\n<li>Sharing a tracker with a small team on existing infrastructure, avoiding both a hosted vendor and the footprint of a warehouse-backed platform.</li>\n</ol>\n<h2>Strengths</h2>\n<ul>\n<li>Starts almost instantly and stores data in a plain directory on RocksDB, so the operational cost is one small server rather than a warehouse.</li>\n<li>A genuine compare-and-diff workflow in both the web UI and a terminal client, which removes the tedium of reading log files.</li>\n<li>First-class logging for text, images, audio, and distributions, not just scalars, which suits multimodal and LLM work.</li>\n<li>Supports embedding a tracking server in-process for notebooks, so a local run needs no separate daemon.</li>\n</ul>\n<h2>Limitations</h2>\n<p>There is no identity or access management: anyone who reaches the port can read or write runs, so it is a team-on-a-trusted-network tool, not a governed platform. RocksDB on a single node is a real ceiling once metadata and artifacts grow into millions of rows or you need concurrent writers across hosts. Artifact storage is file-based and ad hoc, so there is no lineage graph or model registry comparable to a full platform. The Python SDK adds instrumentation overhead in hot loops, and the project is community-maintained, so migration paths between major versions are not always smooth.</p>\n<h2>Relation to the Arsenal</h2>\n<p>This is a framework-phase entry in the evaluation category, read next to the benchmarking entries in the benchmarks-and-evals phase: Aim records runs, while those tools produce the scores you record. It pairs naturally with the training-and-alignment phase, since fine-tuning jobs are the usual producers of these runs, and with the DALI entry, whose pipeline throughput is a metric this tracker can chart next to model accuracy. For request-level production tracing, the observability phase is the better fit.</p>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/aimhubio/aim\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Aim GitHub repository</a></li>\n<li><a href=\"https://aimstack.io\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">AimStack documentation</a></li>\n<li><a href=\"https://aimstack.io/aim/latest/quick_start.html\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Aim quickstart guide</a></li>\n</ul>\n<hr />\n<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (6,269 stars, last commit 2026-09-27, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>\n",
+      "body_html": "<h2>Overview</h2>\n<p>Aim is an open-source experiment tracker that positions itself as a faster, more pleasant alternative to heavyweight tracking platforms. The Python SDK exposes a Run object you instantiate in a script, then log to with run.track, run.log, and run.report, covering scalars, distributions, image and text artifacts, audio, confusion matrices, and arbitrary metadata. Runs are stored in a local RocksDB-backed store behind a lightweight server, and the front end is a web UI built for fast navigation of large run lists with grouping, filtering, and a comparison view that overlays metrics from any set of runs. A Rust core handles the search and query path, and a terminal client can browse and diff runs without opening a browser, which is the feature that makes it pleasant on an ssh session.</p>\n<h2>Why it's in the Arsenal</h2>\n<p>The recurring decision is whether experiment tracking is worth the operational weight of a full platform. Many teams do not need distributed writers, lineage graphs, or an approval queue; they need to answer what happened in the last two hundred runs quickly. Aim keeps the write path cheap enough that you instrument every experiment without thinking about it, and the compare view plus terminal client remove the two friction points that push people back to scrolling log files. The prompt-and-text logging is the other reason teams adopt it, since a single run can carry the prompt, the completion, and the score in one place, which is not what a curve logger was designed for.</p>\n<h2>Architecture</h2>\n<p>The Python client batches metric updates and ships them over HTTP to the Aim server, which writes them into a column-oriented RocksDB layout with an inverted search index rather than a relational schema, which is what allows fast text search over run names and metric names without a query planner. The Rust core exposes the search and aggregation API consumed by the UI and the CLI. Each run carries a hashed set of tracked entities: metrics, distributions, images, texts, and audio, each with a name and optional tags, and the comparison view works by issuing multi-run range queries per metric and aligning the x-axes. A tracking server can run in-process for notebooks or as a separate process for shared team use, and the storage directory is a plain filesystem path you can back up or move.</p>\n<h2>Ecosystem Position</h2>\n<p>Aim competes with Weights and Biases and MLflow as an experiment tracker, and it is a lighter alternative to both: it lacks their registry, lineage, and artifact store, but it starts in seconds and costs nothing to run. It overlaps with MLflow specifically in tracking, though MLflow leans toward run-and-artifact management with a heavier storage contract, whereas Aim optimizes the run-comparison loop. Compared to TensorBoard, Aim is a genuine replacement rather than a supplement, since it provides run-level search and cross-run comparison that TensorBoard only approximates. It complements the serving entries in the inference phase, where per-request latency traces come from an observability stack instead, and it is a natural companion to the DALI entry since data pipeline throughput is a metric worth tracking alongside model curves.</p>\n<h2>Getting Started</h2>\n<p>Install the SDK, point it at a server, and log a run:</p>\n<pre><code class=\"language-bash\">pip install aim\naim up --host 0.0.0.0 --port 5381   # starts the tracking server\n</code></pre>\n<pre><code class=\"language-python\">from aim import Run\n\nrun = Run(name=\"lr-sweep-b32\", experiment=\"resnet-baseline\")\nrun.track(\"params/lr\", 3e-4, context={\"subset\": \"val\"})\nrun.track(\"eval/accuracy\", 0.871, step=12)\nrun.log_text(prompt, name=\"examples/prompt\")\nrun.add_artifact(\"weights/best.pt\")\nrun.close()\n</code></pre>\n<pre><code class=\"language-bash\"># browse and diff runs without leaving the terminal\naim runs ls --experiment resnet-baseline\naim runs diff 7f3a 9c21 --metrics eval/accuracy\n</code></pre>\n<p>Set <code>AIM_TRACKING_URI</code> to point clients at a shared server on another host.</p>\n<h2>Key Use Cases</h2>\n<ol>\n<li>Prompt and LLM experiment tracking, where the prompt, the completion, the token count, and the score are logged as one run.</li>\n<li>Ablation sweeps on a single GPU box, where the compare view is the only artifact that matters at the end of the day.</li>\n<li>Sharing a tracker with a small team on existing infrastructure, avoiding both a hosted vendor and the footprint of a warehouse-backed platform.</li>\n</ol>\n<h2>Strengths</h2>\n<ul>\n<li>Starts almost instantly and stores data in a plain directory on RocksDB, so the operational cost is one small server rather than a warehouse.</li>\n<li>A genuine compare-and-diff workflow in both the web UI and a terminal client, which removes the tedium of reading log files.</li>\n<li>First-class logging for text, images, audio, and distributions, not just scalars, which suits multimodal and LLM work.</li>\n<li>Supports embedding a tracking server in-process for notebooks, so a local run needs no separate daemon.</li>\n</ul>\n<h2>Limitations</h2>\n<p>There is no identity or access management: anyone who reaches the port can read or write runs, so it is a team-on-a-trusted-network tool, not a governed platform. RocksDB on a single node is a real ceiling once metadata and artifacts grow into millions of rows or you need concurrent writers across hosts. Artifact storage is file-based and ad hoc, so there is no lineage graph or model registry comparable to a full platform. The Python SDK adds instrumentation overhead in hot loops, and the project is community-maintained, so migration paths between major versions are not always smooth.</p>\n<h2>Relation to the Arsenal</h2>\n<p>This is a framework-phase entry in the evaluation category, read next to the benchmarking entries in the benchmarks-and-evals phase: Aim records runs, while those tools produce the scores you record. It pairs naturally with the training-and-alignment phase, since fine-tuning jobs are the usual producers of these runs, and with the DALI entry, whose pipeline throughput is a metric this tracker can chart next to model accuracy. For request-level production tracing, the observability phase is the better fit.</p>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/aimhubio/aim\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Aim GitHub repository</a></li>\n<li><a href=\"https://aimstack.io\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">AimStack documentation</a></li>\n<li><a href=\"https://aimstack.readthedocs.io/en/stable/getting_started/quick_start.html\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Aim quickstart guide</a></li>\n</ul>\n<hr />\n<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (6,269 stars, last commit 2026-09-27, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>\n",
       "body_text": "Overview Aim is an open source experiment tracker that positions itself as a faster, more pleasant alternative to heavyweight tracking platforms. The Python SDK exposes a Run object you instantiate in a script, then log to with run.track, run.log, and run.report, covering scalars, distributions, image and text artifacts, audio, confusion matrices, and arbitrary metadata. Runs are stored in a local RocksDB backed store behind a lightweight server, and the front end is a web UI built for fast navigation of large run lists with grouping, filtering, and a comparison view that overlays metrics from any set of runs. A Rust core handles the search and query path, and a terminal client can browse and diff runs without opening a browser, which is the feature that makes it pleasant on an ssh session. Why it's in the Arsenal The recurring decision is whether experiment tracking is worth the operational weight of a full platform. Many teams do not need distributed writers, lineage graphs, or an approval queue; they need to answer what happened in the last two hundred runs quickly. Aim keeps the write path cheap enough that you instrument every experiment without thinking about it, and the compare view plus terminal client remove the two friction points that push people back to scrolling log files. The prompt and text logging is the other reason teams adopt it, since a single run can carry the prompt, the completion, and the score in one place, which is not what a curve logger was designed for. Architecture The Python client batches metric updates and ships them over HTTP to the Aim server, which writes them into a column oriented RocksDB layout with an inverted search index rather than a relational schema, which is what allows fast text search over run names and metric names without a query planner. The Rust core exposes the search and aggregation API consumed by the UI and the CLI. Each run carries a hashed set of tracked entities: metrics, distributions, images, texts, and audio, each with a name and optional tags, and the comparison view works by issuing multi run range queries per metric and aligning the x axes. A tracking server can run in process for notebooks or as a separate process for shared team use, and the storage directory is a plain filesystem path you can back up or move. Ecosystem Position Aim competes with Weights and Biases and MLflow as an experiment tracker, and it is a lighter alternative to both: it lacks their registry, lineage, and artifact store, but it starts in seconds and costs nothing to run. It overlaps with MLflow specifically in tracking, though MLflow leans toward run and artifact management with a heavier storage contract, whereas Aim optimizes the run comparison loop. Compared to TensorBoard, Aim is a genuine replacement rather than a supplement, since it provides run level search and cross run comparison that TensorBoard only approximates. It complements the serving entries in the inference phase, where per request latency traces come from an observability stack instead, and it is a natural companion to the DALI entry since data pipeline throughput is a metric worth tracking alongside model curves. Getting Started Install the SDK, point it at a server, and log a run: Set AIM TRACKING URI to point clients at a shared server on another host. Key Use Cases 1. Prompt and LLM experiment tracking, where the prompt, the completion, the token count, and the score are logged as one run. 2. Ablation sweeps on a single GPU box, where the compare view is the only artifact that matters at the end of the day. 3. Sharing a tracker with a small team on existing infrastructure, avoiding both a hosted vendor and the footprint of a warehouse backed platform. Strengths Starts almost instantly and stores data in a plain directory on RocksDB, so the operational cost is one small server rather than a warehouse. A genuine compare and diff workflow in both the web UI and a terminal client, which removes the tedium of reading log files. First class logging for text, images, audio, and distributions, not just scalars, which suits multimodal and LLM work. Supports embedding a tracking server in process for notebooks, so a local run needs no separate daemon. Limitations There is no identity or access management: anyone who reaches the port can read or write runs, so it is a team on a trusted network tool, not a governed platform. RocksDB on a single node is a real ceiling once metadata and artifacts grow into millions of rows or you need concurrent writers across hosts. Artifact storage is file based and ad hoc, so there is no lineage graph or model registry comparable to a full platform. The Python SDK adds instrumentation overhead in hot loops, and the project is community maintained, so migration paths between major versions are not always smooth. Relation to the Arsenal This is a framework phase entry in the evaluation category, read next to the benchmarking entries in the benchmarks and evals phase: Aim records runs, while those tools produce the scores you record. It pairs naturally with the training and alignment phase, since fine tuning jobs are the usual producers of these runs, and with the DALI entry, whose pipeline throughput is a metric this tracker can chart next to model accuracy. For request level production tracing, the observability phase is the better fit. Resources Aim GitHub repository AimStack documentation Aim quickstart guide Last reviewed: 2026 09 28 by @maintainer — enrichment status: reviewed (6,269 stars, last commit 2026 09 27, license Apache 2.0, verified via GitHub API on 2026 09 28)"
     },
     {
@@ -1261,7 +1306,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "hermes-agent",
+        "openclaw",
+        "codewhale",
+        "cowagent"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -1347,7 +1397,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ollama",
+        "llama-cpp",
+        "sglang",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -1432,7 +1487,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-cpp",
+        "ollama",
+        "whisper",
+        "langchain"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -1482,7 +1542,11 @@
       "org_or_maintainer": "airweave-ai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "airbyte",
+        "mem0",
+        "zep"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -1612,7 +1676,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -1705,7 +1771,10 @@
         "accelerate"
       ],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "trl",
+        "deepspeed"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -1801,7 +1870,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "olmo",
+        "togethercomputer-redpajama-data"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -1996,7 +2068,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-cpp",
+        "vllm",
+        "browser-use",
+        "aider"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -2088,7 +2165,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "hermes-agent",
+        "claude-code",
+        "cursor",
+        "gemini-cli"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -2259,7 +2341,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "exa",
+        "playwright",
+        "tavily"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -2519,7 +2605,10 @@
       "org_or_maintainer": "apache",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "duckdb",
+        "polars"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -2653,7 +2742,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "sglang",
+        "vllm",
+        "tensorrt-llm",
+        "nvidia-tensorrt"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -2938,7 +3032,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "dify",
+        "ollama",
+        "cowagent",
+        "crewai"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -3024,7 +3123,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "openclaw",
+        "codewhale",
+        "crewai",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "atomic-agent-tool",
       "enrichment_status": "reviewed",
@@ -3484,7 +3588,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "dbt-labs-dbt",
+        "h2oai-h2o-3",
+        "lightgbm-org-lightgbm",
+        "scikit-learn-scikit-learn"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -3642,7 +3751,9 @@
       "org_or_maintainer": "Marker-Inc-Korea",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "lightrag"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -3824,7 +3935,9 @@
       "org_or_maintainer": "suno-ai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "fish-speech"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -3959,7 +4072,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "mteb",
+        "stanford-futuredata-colbert",
+        "cohere"
+      ],
       "integrates_with": [
         "milvus",
         "qdrant"
@@ -4119,7 +4236,11 @@
       "org_or_maintainer": "dataelement",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "dify",
+        "maxkb",
+        "flowise"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -4253,7 +4374,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-3",
+        "llama-cpp",
+        "mistral-models",
+        "ollama"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -4448,7 +4574,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "browser-use",
+        "open-codex-computer-use",
+        "stagehand",
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -4637,7 +4768,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "supabase"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -4836,7 +4969,11 @@
       "downstream_consumers": [
         "text-embeddings-inference"
       ],
-      "alternatives": [],
+      "alternatives": [
+        "whisper",
+        "onnxruntime",
+        "openvino"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -4893,7 +5030,12 @@
       "org_or_maintainer": "EricLBuehler",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-cpp",
+        "ollama",
+        "sglang",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -5028,7 +5170,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "lightgbm-org-lightgbm",
+        "h2oai-h2o-3"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -5172,7 +5317,12 @@
       "org_or_maintainer": "datalab-to",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm",
+        "pymupdf",
+        "unstructured",
+        "olmocr"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -5372,7 +5522,11 @@
       "org_or_maintainer": "2noise",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "f5-tts",
+        "fish-speech",
+        "nvidia-transformerengine"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -5480,7 +5634,7 @@
       "github_stars_last_30d": 2153,
       "trending_score": 55,
       "last_commit": "2026-12-12",
-      "docs_url": "https://docs.cherry-ai.com/docs/en-us",
+      "docs_url": "https://cherryai.com/docs/en/",
       "demo_url": null,
       "paper_url": null,
       "paper_id": null,
@@ -5518,7 +5672,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ollama",
+        "dify",
+        "lm-studio",
+        "flowise"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -5623,7 +5782,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "qdrant"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -5711,7 +5872,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "whisper",
+        "faster-whisper"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -5804,7 +5968,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "whisper-cpp",
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -5991,7 +6158,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "duckdb"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -6092,7 +6261,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "onnxruntime",
+        "openvino",
+        "ultralytics"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -6186,7 +6359,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "lancedb"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -6272,7 +6447,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "crewai",
+        "deepseek-reasonix",
+        "langgraph",
+        "ollama"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -6358,7 +6538,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langchain"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -6510,7 +6692,10 @@
       "org_or_maintainer": "truefoundry",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langchain",
+        "llamaindex"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -6747,7 +6932,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "invoke-ai-invokeai",
+        "lllyasviel-fooocus"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -6949,7 +7137,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "cohere"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -7295,7 +7485,10 @@
       "org_or_maintainer": "CopilotKit",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "crewai",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "copilotkit-tool",
       "enrichment_status": "draft",
@@ -7394,7 +7587,10 @@
       "org_or_maintainer": "coqui-ai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "fish-speech",
+        "f5-tts"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -7537,7 +7733,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "moshi",
+        "speech-to-speech"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -7629,7 +7828,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "gini-agent",
+        "astrbot",
+        "chroma",
+        "crewai"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -7725,7 +7929,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "browser-use",
+        "docling",
+        "stagehand"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "crawl4ai-tool",
       "enrichment_status": "reviewed",
@@ -8201,7 +8409,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "browser-use",
+        "opendataloader-project-opendataloader-pdf",
+        "playwright"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -8258,7 +8470,9 @@
       "org_or_maintainer": "Eventual-Inc",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ray"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -8491,7 +8705,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "headroom"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -8585,7 +8801,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "crewai",
+        "deepseek-reasonix",
+        "langgraph",
+        "swe-bench-swe-bench"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -8673,7 +8894,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "cleanlab",
+        "explosion-spacy"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -8730,7 +8954,12 @@
       "org_or_maintainer": "datachain-ai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "dbt-labs-dbt",
+        "claude-code",
+        "cursor",
+        "dlt"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -8866,7 +9095,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "duckdb",
+        "polars",
+        "lightgbm-org-lightgbm",
+        "airbyte"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -8923,7 +9157,11 @@
       "org_or_maintainer": "zilliztech",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "milvus",
+        "qdrant",
+        "graphrag"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -9020,7 +9258,12 @@
       "org_or_maintainer": "ruc-datalab",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "dspy",
+        "duckdb",
+        "polars",
+        "unstructured"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -9153,7 +9396,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "dao-code",
+        "codewhale",
+        "langchain",
+        "cline"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -9299,7 +9547,9 @@
       "org_or_maintainer": "Activeloop",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "lancedb"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -9501,7 +9751,11 @@
       "org_or_maintainer": "deepseek-ai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "dao-ailab-flash-attention",
+        "paddleocr",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -9633,7 +9887,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "codewhale",
+        "langgraph",
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -9738,7 +9996,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "sglang",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -9989,7 +10250,10 @@
       "org_or_maintainer": "bytedance",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langchain",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -10285,7 +10549,9 @@
       "org_or_maintainer": "nari-labs",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "chattts"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -10522,7 +10788,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "scikit-learn-scikit-learn",
+        "lightgbm-org-lightgbm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -10814,7 +11083,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langchain",
+        "llamaindex"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -10864,7 +11136,12 @@
       "org_or_maintainer": "duckdb",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "lancedb",
+        "milvus",
+        "polars",
+        "qdrant"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -11061,7 +11338,12 @@
       "org_or_maintainer": "JaidedAI",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "faster-whisper",
+        "tesseract-ocr",
+        "whisper",
+        "gradio"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -11193,7 +11475,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "autogen",
+        "crewai",
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -11243,7 +11529,11 @@
       "org_or_maintainer": "netease-youdao",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "chattts",
+        "openvoice",
+        "styletts2"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -11378,7 +11668,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "librechat",
+        "llama-cpp",
+        "ollama",
+        "open-webui"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -11477,7 +11772,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langchain",
+        "langgraph",
+        "openai-agents-sdk",
+        "unstructured"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -11534,7 +11834,9 @@
       "org_or_maintainer": "espnet",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "funasr"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -11670,7 +11972,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "swe-bench-swe-bench"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -12362,7 +12666,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "qwen"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -12550,7 +12856,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "supervision"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -12708,7 +13016,9 @@
       "org_or_maintainer": "labring",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langflow"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -12804,7 +13114,10 @@
       "org_or_maintainer": "hao-ai-lab",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "hunyuanvideo",
+        "ltx-video"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -12937,7 +13250,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "chroma",
+        "milvus",
+        "qdrant",
+        "redis-memory"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -13031,7 +13349,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "pgvector",
+        "fastapi",
+        "redis-memory"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -13130,7 +13452,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "chandra-ocr"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "firecrawl-tool",
       "enrichment_status": "reviewed",
@@ -13323,7 +13647,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "sglang",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -13380,7 +13707,10 @@
       "org_or_maintainer": "RUC-NLPIR",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "airweave",
+        "raglite"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -13513,7 +13843,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "braintrust",
+        "crewai",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -13602,7 +13936,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "comfy-org-comfyui",
+        "clip"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -13752,7 +14089,11 @@
       "org_or_maintainer": "modelscope",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "sherpa-onnx",
+        "whisper",
+        "whisper-cpp"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -13891,7 +14232,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "gemma-3",
+        "qwen"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -13996,7 +14340,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "gemma",
+        "qwen"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -14053,7 +14400,9 @@
       "org_or_maintainer": "google-gemini",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -14291,7 +14640,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-cpp",
+        "ollama",
+        "onnxruntime",
+        "openvino"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -14385,7 +14739,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -14470,7 +14826,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "lmdeploy",
+        "vllm",
+        "vllm-omni",
+        "sglang"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -15246,7 +15607,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "nvidia-tensorrt"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -15344,7 +15707,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "mmdetection"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -15401,7 +15766,12 @@
       "org_or_maintainer": "AntonOsika",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "mistral-vibe",
+        "stagehand",
+        "terminal-bench",
+        "openhands"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -15497,7 +15867,9 @@
       "org_or_maintainer": "EleutherAI",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "deepspeed"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -15835,7 +16207,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "cosyvoice"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -15892,7 +16266,10 @@
       "org_or_maintainer": "zilliztech",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langchain",
+        "llamaindex"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -16282,7 +16659,9 @@
       "org_or_maintainer": "h2oai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "peft"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -16418,7 +16797,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "lightgbm-org-lightgbm",
+        "onnxruntime",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -16510,7 +16893,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "docling"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -16608,7 +16993,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "haystack-tool",
       "enrichment_status": "reviewed",
@@ -16770,7 +17157,12 @@
       "org_or_maintainer": "NousResearch",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "nono",
+        "openhands",
+        "modal",
+        "cline"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -16965,7 +17357,12 @@
       "org_or_maintainer": "huggingface",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "nvidia-tensorrt",
+        "openvino",
+        "onnxruntime",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -17061,7 +17458,10 @@
       "org_or_maintainer": "huggingface",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "tiktoken",
+        "sentencepiece"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -17191,7 +17591,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ecc"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -17284,7 +17686,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ms-swift",
+        "jingyaogong-minimind",
+        "karpathy-nanochat",
+        "peft"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -17381,7 +17788,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "apache-arrow",
+        "polars"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -17477,7 +17887,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "braintrust",
+        "deepeval",
+        "phoenix",
+        "ragas"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -17573,7 +17988,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "accelerate",
+        "gradio"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -17866,7 +18284,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "chroma",
+        "milvus",
+        "onnxruntime",
+        "qdrant"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -17967,7 +18390,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -18164,7 +18589,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "n8n"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -18315,7 +18742,9 @@
       "org_or_maintainer": "Tencent-Hunyuan",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ltx-video"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -18446,7 +18875,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "crewai",
+        "dify",
+        "langchain",
+        "flowise"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -18536,7 +18970,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "stanford-futuredata-colbert"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -18730,7 +19166,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "pgvector",
+        "langchain",
+        "llamaindex",
+        "milvus"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -18848,7 +19289,7 @@
         },
         {
           "source": "github-trending",
-          "url": "https://altools.ai/16402.html",
+          "url": "https://dev.to/carmen_dou/mcpmark-v2-insforge-on-sonnet-46-304j",
           "date": "2026-05-12",
           "description": "Third-party coverage of MCPMark benchmark results showing InsForge 1.6x faster than Supabase with 30% fewer tokens and 1.7x higher accuracy for agent-driven backend operations"
         }
@@ -18931,7 +19372,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "qwen"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -18988,7 +19431,9 @@
       "org_or_maintainer": "OpenGVLab",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "temporal"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -19508,7 +19953,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "huggingface-transformers",
+        "litgpt",
+        "hiyouga-llamafactory",
+        "karpathy-nanochat"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -19799,7 +20249,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "huggingface-transformers",
+        "hiyouga-llamafactory"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -19856,7 +20309,10 @@
       "org_or_maintainer": "kedro-org",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "flyte",
+        "metaflow"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -20585,7 +21041,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "onnxruntime"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -20877,7 +21335,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "crawl4ai",
+        "duckdb",
+        "polars"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -21036,7 +21498,10 @@
       "org_or_maintainer": "langchain4j",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langchain",
+        "llamaindex"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -21654,7 +22119,12 @@
       "org_or_maintainer": "StarTrail-org",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "lancedb",
+        "mempalace",
+        "milvus",
+        "qdrant"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -21837,7 +22307,12 @@
       "org_or_maintainer": "leon-ai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "faster-whisper",
+        "langgraph",
+        "mastra",
+        "piper-tts"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -22073,7 +22548,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langgraph",
+        "pydantic-ai"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -22255,7 +22733,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "catboost-catboost",
+        "h2oai-h2o-3",
+        "scikit-learn-scikit-learn",
+        "dvc"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -22312,7 +22795,9 @@
       "org_or_maintainer": "ModelTC",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -22444,7 +22929,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "playwright",
+        "puppeteer"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -22548,7 +23036,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "graphrag"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -22605,7 +23095,9 @@
       "org_or_maintainer": "run-llama",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llamaindex"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -22848,7 +23340,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "sglang",
+        "vllm",
+        "fastapi"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -23067,7 +23563,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-cpp",
+        "ollama",
+        "sglang",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -23397,7 +23898,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "crewai",
+        "langchain",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -23501,7 +24006,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "chandra-ocr",
+        "crawl4ai",
+        "docling",
+        "unstructured"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -23567,7 +24077,7 @@
       "github_stars_last_30d": 52,
       "trending_score": 19,
       "last_commit": "2026-12-01",
-      "docs_url": "https://evolvinglmms-lab.github.io/LLaVA-OneVision-2/projects/index.html",
+      "docs_url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2",
       "demo_url": null,
       "phase": "foundation-model",
       "domain": [
@@ -23594,7 +24104,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm",
+        "qwen3-vl"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -23683,7 +24196,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "comfy-org-comfyui"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -23740,7 +24255,9 @@
       "org_or_maintainer": "llm-d",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm"
+      ],
       "integrates_with": [
         "vllm"
       ],
@@ -23882,7 +24399,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "sglang",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -23990,7 +24510,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "sglang",
+        "vllm",
+        "internlm-internlm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -24385,7 +24909,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -24631,7 +25157,9 @@
       "org_or_maintainer": "Lightricks",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "hunyuanvideo"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -25301,7 +25829,12 @@
       "org_or_maintainer": "1Panel-dev",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "qwen",
+        "pgvector",
+        "dify",
+        "langchain"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -25442,7 +25975,11 @@
         "opencode",
         "claude-code"
       ],
-      "alternatives": [],
+      "alternatives": [
+        "opencode",
+        "claude-code",
+        "gemini-cli"
+      ],
       "integrates_with": [
         "opencode",
         "claude-code",
@@ -25710,7 +26247,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ollama",
+        "whisper"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -25856,7 +26396,11 @@
       "org_or_maintainer": "MemPalace",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "chroma",
+        "context7",
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -25954,7 +26498,12 @@
       "org_or_maintainer": "memvid",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "graphrag",
+        "lightrag",
+        "mem0",
+        "zep"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -26399,7 +26948,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "pgvector"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -26601,7 +27152,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "microsoft-diskann",
+        "qdrant"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -26700,7 +27254,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "paddleocr"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -26912,7 +27468,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-cpp",
+        "ollama"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -27022,7 +27581,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "qwen"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -27172,7 +27733,12 @@
       "org_or_maintainer": "mistralai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "context7",
+        "gpt-engineer",
+        "openhands",
+        "sglang"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -27363,7 +27929,9 @@
       "org_or_maintainer": "huggingface",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "hugging-face-hub"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -27664,7 +28232,10 @@
       "org_or_maintainer": "Blaizzy",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "whisper",
+        "whisper-cpp"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -27698,7 +28269,7 @@
       "cost_model": "open-source",
       "github_stars": 8432,
       "last_commit": "2026-12-12",
-      "docs_url": "https://blaizzy.github.io/mlx-audio/",
+      "docs_url": "https://github.com/Blaizzy/mlx-audio",
       "phase": "foundation-model",
       "domain": [
         "audio",
@@ -27746,7 +28317,7 @@
       ],
       "reading_time_minutes": 2,
       "word_count": 414,
-      "body_html": "<h2>Overview</h2>\n<p>MLX Audio is a Python library for running speech models on Apple Silicon via Apple's MLX framework. It bundles text-to-speech, speech-to-text, and speech-to-speech pipelines with implementations tuned for the unified-memory architecture of M-series chips, enabling local, offline voice inference.</p>\n<h2>Why it's in the Arsenal</h2>\n<p>On-device speech avoids the latency, cost, and privacy exposure of cloud audio APIs, and MLX is the emerging runtime for Apple hardware. This library is worth cataloguing as a concrete option for local voice pipelines and as a reference for how audio models are ported to MLX.</p>\n<h2>Architecture</h2>\n<p>The library implements audio model architectures on top of MLX arrays and operators, exercising Metal-backed compute and unified memory. It exposes TTS, STT, and STS entry points, loads community model checkpoints, and provides a CLI and Python API. Because MLX compiles to Apple's GPU/ANE paths, throughput and memory use depend on the specific chip and model size.</p>\n<h2>Ecosystem Position</h2>\n<p>MLX Audio competes with cross-platform runtimes (whisper.cpp for STT, PyTorch/ONNX TTS) but differentiates on Apple-Silicon GPU/ANE optimization; it complements the broader MLX ecosystem rather than the CUDA stack. Compared to cloud speech APIs it trades managed scale for privacy, offline use, and lower per-request latency, and it targets multimodal speech workloads on-device. Choose it when the deployment target is Apple hardware rather than a general server fleet.</p>\n<h2>Getting Started</h2>\n<p>Install the package on an Apple Silicon Mac, run the CLI to synthesize a short phrase (TTS) or transcribe a clip (STT), and confirm audio quality and latency. Compare against a baseline model, then integrate the Python API and profile memory on your target chip before shipping.</p>\n<h2>Key Use Cases</h2>\n<ul>\n<li>Offline, privacy-preserving TTS/STT on Mac and Apple Silicon devices.</li>\n<li>Local voice-assistant and dictation prototypes.</li>\n<li>Speech-to-speech experiments without cloud dependencies.</li>\n</ul>\n<h2>Strengths</h2>\n<ul>\n<li>Optimized for Apple Silicon unified memory and Metal compute.</li>\n<li>Covers TTS, STT, and STS behind one library with a CLI and API.</li>\n<li>Local execution eliminates per-request cloud cost and audio egress.</li>\n</ul>\n<h2>Limitations</h2>\n<ul>\n<li>Apple Silicon only; no NVIDIA/CPU-server parity.</li>\n<li>Quality and speed vary by chip generation and model; large models strain memory.</li>\n<li>Model availability and API surface move quickly with the MLX ecosystem.</li>\n</ul>\n<h2>Relation to the Arsenal</h2>\n<p>MLX Audio complements the catalog's local-inference and voice entries. Use the Arsenal's local-model and latency tips to size models to the target device and validate transcription accuracy before relying on it.</p>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/Blaizzy/mlx-audio\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Official source</a></li>\n<li><a href=\"https://blaizzy.github.io/mlx-audio/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Documentation</a></li>\n</ul>\n",
+      "body_html": "<h2>Overview</h2>\n<p>MLX Audio is a Python library for running speech models on Apple Silicon via Apple's MLX framework. It bundles text-to-speech, speech-to-text, and speech-to-speech pipelines with implementations tuned for the unified-memory architecture of M-series chips, enabling local, offline voice inference.</p>\n<h2>Why it's in the Arsenal</h2>\n<p>On-device speech avoids the latency, cost, and privacy exposure of cloud audio APIs, and MLX is the emerging runtime for Apple hardware. This library is worth cataloguing as a concrete option for local voice pipelines and as a reference for how audio models are ported to MLX.</p>\n<h2>Architecture</h2>\n<p>The library implements audio model architectures on top of MLX arrays and operators, exercising Metal-backed compute and unified memory. It exposes TTS, STT, and STS entry points, loads community model checkpoints, and provides a CLI and Python API. Because MLX compiles to Apple's GPU/ANE paths, throughput and memory use depend on the specific chip and model size.</p>\n<h2>Ecosystem Position</h2>\n<p>MLX Audio competes with cross-platform runtimes (whisper.cpp for STT, PyTorch/ONNX TTS) but differentiates on Apple-Silicon GPU/ANE optimization; it complements the broader MLX ecosystem rather than the CUDA stack. Compared to cloud speech APIs it trades managed scale for privacy, offline use, and lower per-request latency, and it targets multimodal speech workloads on-device. Choose it when the deployment target is Apple hardware rather than a general server fleet.</p>\n<h2>Getting Started</h2>\n<p>Install the package on an Apple Silicon Mac, run the CLI to synthesize a short phrase (TTS) or transcribe a clip (STT), and confirm audio quality and latency. Compare against a baseline model, then integrate the Python API and profile memory on your target chip before shipping.</p>\n<h2>Key Use Cases</h2>\n<ul>\n<li>Offline, privacy-preserving TTS/STT on Mac and Apple Silicon devices.</li>\n<li>Local voice-assistant and dictation prototypes.</li>\n<li>Speech-to-speech experiments without cloud dependencies.</li>\n</ul>\n<h2>Strengths</h2>\n<ul>\n<li>Optimized for Apple Silicon unified memory and Metal compute.</li>\n<li>Covers TTS, STT, and STS behind one library with a CLI and API.</li>\n<li>Local execution eliminates per-request cloud cost and audio egress.</li>\n</ul>\n<h2>Limitations</h2>\n<ul>\n<li>Apple Silicon only; no NVIDIA/CPU-server parity.</li>\n<li>Quality and speed vary by chip generation and model; large models strain memory.</li>\n<li>Model availability and API surface move quickly with the MLX ecosystem.</li>\n</ul>\n<h2>Relation to the Arsenal</h2>\n<p>MLX Audio complements the catalog's local-inference and voice entries. Use the Arsenal's local-model and latency tips to size models to the target device and validate transcription accuracy before relying on it.</p>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/Blaizzy/mlx-audio\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Official source</a></li>\n<li><a href=\"https://github.com/Blaizzy/mlx-audio\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Documentation</a></li>\n</ul>\n",
       "body_text": "Overview MLX Audio is a Python library for running speech models on Apple Silicon via Apple's MLX framework. It bundles text to speech, speech to text, and speech to speech pipelines with implementations tuned for the unified memory architecture of M series chips, enabling local, offline voice inference. Why it's in the Arsenal On device speech avoids the latency, cost, and privacy exposure of cloud audio APIs, and MLX is the emerging runtime for Apple hardware. This library is worth cataloguing as a concrete option for local voice pipelines and as a reference for how audio models are ported to MLX. Architecture The library implements audio model architectures on top of MLX arrays and operators, exercising Metal backed compute and unified memory. It exposes TTS, STT, and STS entry points, loads community model checkpoints, and provides a CLI and Python API. Because MLX compiles to Apple's GPU/ANE paths, throughput and memory use depend on the specific chip and model size. Ecosystem Position MLX Audio competes with cross platform runtimes (whisper.cpp for STT, PyTorch/ONNX TTS) but differentiates on Apple Silicon GPU/ANE optimization; it complements the broader MLX ecosystem rather than the CUDA stack. Compared to cloud speech APIs it trades managed scale for privacy, offline use, and lower per request latency, and it targets multimodal speech workloads on device. Choose it when the deployment target is Apple hardware rather than a general server fleet. Getting Started Install the package on an Apple Silicon Mac, run the CLI to synthesize a short phrase (TTS) or transcribe a clip (STT), and confirm audio quality and latency. Compare against a baseline model, then integrate the Python API and profile memory on your target chip before shipping. Key Use Cases Offline, privacy preserving TTS/STT on Mac and Apple Silicon devices. Local voice assistant and dictation prototypes. Speech to speech experiments without cloud dependencies. Strengths Optimized for Apple Silicon unified memory and Metal compute. Covers TTS, STT, and STS behind one library with a CLI and API. Local execution eliminates per request cloud cost and audio egress. Limitations Apple Silicon only; no NVIDIA/CPU server parity. Quality and speed vary by chip generation and model; large models strain memory. Model availability and API surface move quickly with the MLX ecosystem. Relation to the Arsenal MLX Audio complements the catalog's local inference and voice entries. Use the Arsenal's local model and latency tips to size models to the target device and validate transcription accuracy before relying on it. Resources Official source Documentation"
     },
     {
@@ -27762,7 +28333,10 @@
       "org_or_maintainer": "ARahim3",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "rllm",
+        "unsloth"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -27957,7 +28531,9 @@
       "org_or_maintainer": "open-mmlab",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "grounding-dino"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -28052,7 +28628,12 @@
       "org_or_maintainer": "X-PLUG",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "qwen",
+        "qwen3-vl",
+        "vllm",
+        "cline"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -28196,7 +28777,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "cosyvoice",
+        "gpt-sovits",
+        "whisper"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -28579,7 +29164,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "huggingface-sentence-transformers",
+        "sentence-transformers"
+      ],
       "integrates_with": [
         "sentence-transformers"
       ],
@@ -28638,7 +29226,10 @@
       "org_or_maintainer": "HKUDS",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "khoj",
+        "open-webui"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -28967,7 +29558,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "milvus",
+        "pgvector",
+        "qdrant",
+        "weaviate"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -29024,7 +29620,9 @@
       "org_or_maintainer": "nolabs-ai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -29647,7 +30245,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "espnet",
+        "faster-whisper",
+        "speech-to-speech",
+        "whisper"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -29745,7 +30348,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "onnxruntime",
+        "openvino",
+        "sglang",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -29842,7 +30450,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "deepspeed",
+        "megatron-lm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -30043,7 +30654,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-cpp",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -30140,7 +30754,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "gemma",
+        "qwen"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -30234,7 +30851,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "opencode",
+        "codewhale",
+        "crewai",
+        "ecc"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "omnigent-tool",
       "enrichment_status": "reviewed",
@@ -30419,7 +31041,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "onnxruntime",
+        "sglang",
+        "vllm",
+        "nvidia-tensorrt"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -30719,7 +31346,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "text-generation-webui",
+        "exllamav2",
+        "llama-cpp",
+        "ollama"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -31004,7 +31636,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "browser-harness",
+        "harness-anything",
+        "claude-code",
+        "gemini-cli"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -31091,7 +31728,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "n8n",
+        "composio"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -31180,7 +31820,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "detectron2",
+        "nvidia-dali"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -31548,7 +32191,10 @@
       "org_or_maintainer": "openai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "openai-agents-sdk",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -31996,7 +32642,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "openvino"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -32283,7 +32931,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "deepseek-harness",
+        "browser-harness",
+        "open-codex-computer-use"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -32763,7 +33415,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ollama",
+        "cursor"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -32849,7 +33504,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "browser-use",
+        "stagehand",
+        "hugging-face-hub"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -33224,7 +33883,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "crewai",
+        "helicone",
+        "langchain",
+        "langfuse"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -33274,7 +33938,9 @@
       "org_or_maintainer": "openvinotoolkit",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "nvidia-tensorrt"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -33606,7 +34272,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "dvc"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -33663,7 +34331,11 @@
       "org_or_maintainer": "oramasearch",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "elasticsearch",
+        "meilisearch",
+        "typesense"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -33758,7 +34430,10 @@
       "org_or_maintainer": "oumi-ai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "axolotl",
+        "llamafactory"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "oumi-tool",
       "enrichment_status": "draft",
@@ -33993,7 +34668,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "detectron2",
+        "mmdetection",
+        "nvidia-tensorrt",
+        "onnxruntime"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -34090,7 +34770,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "onnxruntime",
+        "langchain",
+        "llamaindex"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -34147,7 +34831,10 @@
       "org_or_maintainer": "PaddlePaddle",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "espnet",
+        "speechbrain"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -34244,7 +34931,10 @@
       "org_or_maintainer": "PaddlePaddle",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "paddleocr",
+        "paddlespeech"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -34571,7 +35261,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "gemma",
+        "llama-cpp",
+        "kokoro",
+        "fastapi"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -34768,7 +35463,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "milvus",
+        "qdrant"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -34875,7 +35573,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "gemma",
+        "gemma-3",
+        "tiktoken",
+        "qwen"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -35163,7 +35866,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "browser-harness",
+        "astrbot",
+        "autogen",
+        "cowagent"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -35260,7 +35968,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "lancedb",
+        "milvus",
+        "qdrant",
+        "zvec"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -35359,7 +36072,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ollama",
+        "whisper"
+      ],
       "integrates_with": [
         "whisper",
         "ollama"
@@ -35649,7 +36365,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -35835,7 +36553,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langchain"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -35885,7 +36605,9 @@
       "org_or_maintainer": "pola-rs",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "duckdb"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -36016,7 +36738,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "clearml",
+        "mlflow",
+        "zenml"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -36110,7 +36836,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "claude-code",
+        "fastapi"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -36360,7 +37089,11 @@
       "org_or_maintainer": "MervinPraison",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "autogen",
+        "crewai",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "praisonai-tool",
       "enrichment_status": "draft",
@@ -36498,7 +37231,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "whisper"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -36595,7 +37330,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langgraph",
+        "fastapi"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "pydantic-ai-tool",
       "enrichment_status": "reviewed",
@@ -36740,7 +37478,9 @@
       "org_or_maintainer": "yzhao062",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "scikit-learn-scikit-learn"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -36869,7 +37609,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "braintrust",
+        "firecrawl",
+        "langfuse",
+        "langsmith-platform"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -36958,7 +37703,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "espnet",
+        "s3prl-s3prl"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -37055,7 +37803,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "kornia-kornia",
+        "detectron2",
+        "mmdetection"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -37400,7 +38152,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "gemma",
+        "qwen"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "qwen-3",
       "enrichment_status": "reviewed",
@@ -37504,7 +38259,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "qwen",
+        "smolagents",
+        "langchain",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -37597,7 +38357,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "gemma",
+        "gemma-3",
+        "qwen",
+        "maestro"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -37744,7 +38509,9 @@
       "org_or_maintainer": "QwenLM",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -37882,7 +38649,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "qwen",
+        "clip"
+      ],
       "integrates_with": [
         "vllm",
         "skyvern"
@@ -37979,7 +38749,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "agentscope",
+        "langchain"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -38074,7 +38847,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "deepeval",
+        "promptfoo",
+        "ragas"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -38171,7 +38948,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "elasticsearch",
+        "redis-memory"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -38221,7 +39001,9 @@
       "org_or_maintainer": "superlinear-ai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "duckdb"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -38363,7 +39145,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "openhands",
+        "aider",
+        "cursor"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -38455,7 +39241,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -38505,7 +39293,9 @@
       "org_or_maintainer": "smallcloudai",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "cline"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -38637,7 +39427,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -38786,7 +39578,9 @@
       "org_or_maintainer": "roboflow",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "nvidia-tensorrt"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -38913,7 +39707,7 @@
       "cost_model": "open-source",
       "github_stars": 9431,
       "last_commit": "2026-12-12",
-      "docs_url": "https://docs.rig.rs/",
+      "docs_url": "https://github.com/0xPlaygrounds/rig",
       "phase": "framework",
       "domain": [
         "language"
@@ -38959,9 +39753,9 @@
         "Resources"
       ],
       "reading_time_minutes": 2,
-      "word_count": 353,
-      "body_html": "<h2>Overview</h2>\n<p>Rig is a Rust library for building modular and scalable LLM applications. It provides typed, async-native abstractions for completions and embeddings, unified access to multiple model providers, vector-store integrations, tools, and agents, letting Rust developers build RAG systems and agentic services without leaving the language.</p>\n<h2>Why it's in the Arsenal</h2>\n<p>Rust is increasingly used for high-performance AI infrastructure, and Rig is a leading native framework for LLM applications there, bringing type safety and performance to agents and RAG, which makes it a distinct frameworks entry.</p>\n<h2>Architecture</h2>\n<p>Rig models the domain with Rust traits: a <code>CompletionModel</code>/<code>EmbeddingModel</code> abstraction wraps providers, an <code>Agent</code> composes a model with a preamble, tools, and optional RAG context, and vector-store adapters implement a common retrieval interface. Everything is async and strongly typed, so tool schemas and structured outputs are checked at compile time, and applications compile to a single efficient binary.</p>\n<h2>Ecosystem Position</h2>\n<p>Rig competes with Python frameworks like LangChain and LlamaIndex and with the Rust-based rust-genai, differentiating on being idiomatic, typed Rust for systems-level deployment. Compared with the Python ecosystem it offers performance, memory safety, and easy deployment at the cost of a smaller integration catalog, so it suits teams already invested in Rust services.</p>\n<h2>Getting Started</h2>\n<p>Add the <code>rig-core</code> crate (plus provider/vector-store crates) to Cargo, construct a provider client, build an <code>Agent</code> with tools and optional RAG context, and call it asynchronously; the docs include RAG and tool-calling examples.</p>\n<h2>Key Use Cases</h2>\n<p>LLM services and agents written in Rust; high-performance RAG backends; tool-calling microservices; embedding LLM features into existing Rust systems.</p>\n<h2>Strengths</h2>\n<p>Idiomatic typed Rust, async-native design, multi-provider and vector-store support, compile-time-checked tools and structured output, single-binary deployment, and an MIT license.</p>\n<h2>Limitations</h2>\n<p>Its ecosystem and integration breadth are smaller than Python frameworks, it is a younger project with an evolving API, and it targets developers comfortable with Rust rather than rapid Python-style prototyping.</p>\n<h2>Relation to the Arsenal</h2>\n<p>It is the Rust-native counterpart to the Python and JVM agent frameworks in the catalog.</p>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/0xPlaygrounds/rig\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">GitHub repository</a></li>\n<li><a href=\"https://docs.rig.rs/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Documentation</a></li>\n</ul>\n",
-      "body_text": "Overview Rig is a Rust library for building modular and scalable LLM applications. It provides typed, async native abstractions for completions and embeddings, unified access to multiple model providers, vector store integrations, tools, and agents, letting Rust developers build RAG systems and agentic services without leaving the language. Why it's in the Arsenal Rust is increasingly used for high performance AI infrastructure, and Rig is a leading native framework for LLM applications there, bringing type safety and performance to agents and RAG, which makes it a distinct frameworks entry. Architecture Rig models the domain with Rust traits: a CompletionModel/EmbeddingModel abstraction wraps providers, an Agent composes a model with a preamble, tools, and optional RAG context, and vector store adapters implement a common retrieval interface. Everything is async and strongly typed, so tool schemas and structured outputs are checked at compile time, and applications compile to a single efficient binary. Ecosystem Position Rig competes with Python frameworks like LangChain and LlamaIndex and with the Rust based rust genai, differentiating on being idiomatic, typed Rust for systems level deployment. Compared with the Python ecosystem it offers performance, memory safety, and easy deployment at the cost of a smaller integration catalog, so it suits teams already invested in Rust services. Getting Started Add the rig core crate (plus provider/vector store crates) to Cargo, construct a provider client, build an Agent with tools and optional RAG context, and call it asynchronously; the docs include RAG and tool calling examples. Key Use Cases LLM services and agents written in Rust; high performance RAG backends; tool calling microservices; embedding LLM features into existing Rust systems. Strengths Idiomatic typed Rust, async native design, multi provider and vector store support, compile time checked tools and structured output, single binary deployment, and an MIT license. Limitations Its ecosystem and integration breadth are smaller than Python frameworks, it is a younger project with an evolving API, and it targets developers comfortable with Rust rather than rapid Python style prototyping. Relation to the Arsenal It is the Rust native counterpart to the Python and JVM agent frameworks in the catalog. Resources GitHub repository Documentation"
+      "word_count": 354,
+      "body_html": "<h2>Overview</h2>\n<p>Rig is a Rust library for building modular and scalable LLM applications. It provides typed, async-native abstractions for completions and embeddings, unified access to multiple model providers, vector-store integrations, tools, and agents, letting Rust developers build RAG systems and agentic services without leaving the language.</p>\n<h2>Why it's in the Arsenal</h2>\n<p>Rust is increasingly used for high-performance AI infrastructure, and Rig is a leading native framework for LLM applications there, bringing type safety and performance to agents and RAG, which makes it a distinct frameworks entry.</p>\n<h2>Architecture</h2>\n<p>Rig models the domain with Rust traits: a <code>CompletionModel</code>/<code>EmbeddingModel</code> abstraction wraps providers, an <code>Agent</code> composes a model with a preamble, tools, and optional RAG context, and vector-store adapters implement a common retrieval interface. Everything is async and strongly typed, so tool schemas and structured outputs are checked at compile time, and applications compile to a single efficient binary.</p>\n<h2>Ecosystem Position</h2>\n<p>Rig competes with Python frameworks like LangChain and LlamaIndex and with the Rust-based rust-genai, differentiating on being idiomatic, typed Rust for systems-level deployment. Compared with the Python ecosystem it offers performance, memory safety, and easy deployment at the cost of a smaller integration catalog, so it suits teams already invested in Rust services.</p>\n<h2>Getting Started</h2>\n<p>Add the <code>rig-core</code> crate (plus provider/vector-store crates) to Cargo, construct a provider client, build an <code>Agent</code> with tools and optional RAG context, and call it asynchronously; the docs include RAG and tool-calling examples.</p>\n<h2>Key Use Cases</h2>\n<p>LLM services and agents written in Rust; high-performance RAG backends; tool-calling microservices; embedding LLM features into existing Rust systems.</p>\n<h2>Strengths</h2>\n<p>Idiomatic typed Rust, async-native design, multi-provider and vector-store support, compile-time-checked tools and structured output, single-binary deployment, and an MIT license.</p>\n<h2>Limitations</h2>\n<p>Its ecosystem and integration breadth are smaller than Python frameworks, it is a younger project with an evolving API, and it targets developers comfortable with Rust rather than rapid Python-style prototyping.</p>\n<h2>Relation to the Arsenal</h2>\n<p>It is the Rust-native counterpart to the Python and JVM agent frameworks in the catalog.</p>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/0xPlaygrounds/rig\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">GitHub repository</a></li>\n<li><a href=\"https://github.com/0xPlaygrounds/rig\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Documentation (README)</a></li>\n</ul>\n",
+      "body_text": "Overview Rig is a Rust library for building modular and scalable LLM applications. It provides typed, async native abstractions for completions and embeddings, unified access to multiple model providers, vector store integrations, tools, and agents, letting Rust developers build RAG systems and agentic services without leaving the language. Why it's in the Arsenal Rust is increasingly used for high performance AI infrastructure, and Rig is a leading native framework for LLM applications there, bringing type safety and performance to agents and RAG, which makes it a distinct frameworks entry. Architecture Rig models the domain with Rust traits: a CompletionModel/EmbeddingModel abstraction wraps providers, an Agent composes a model with a preamble, tools, and optional RAG context, and vector store adapters implement a common retrieval interface. Everything is async and strongly typed, so tool schemas and structured outputs are checked at compile time, and applications compile to a single efficient binary. Ecosystem Position Rig competes with Python frameworks like LangChain and LlamaIndex and with the Rust based rust genai, differentiating on being idiomatic, typed Rust for systems level deployment. Compared with the Python ecosystem it offers performance, memory safety, and easy deployment at the cost of a smaller integration catalog, so it suits teams already invested in Rust services. Getting Started Add the rig core crate (plus provider/vector store crates) to Cargo, construct a provider client, build an Agent with tools and optional RAG context, and call it asynchronously; the docs include RAG and tool calling examples. Key Use Cases LLM services and agents written in Rust; high performance RAG backends; tool calling microservices; embedding LLM features into existing Rust systems. Strengths Idiomatic typed Rust, async native design, multi provider and vector store support, compile time checked tools and structured output, single binary deployment, and an MIT license. Limitations Its ecosystem and integration breadth are smaller than Python frameworks, it is a younger project with an evolving API, and it targets developers comfortable with Rust rather than rapid Python style prototyping. Relation to the Arsenal It is the Rust native counterpart to the Python and JVM agent frameworks in the catalog. Resources GitHub repository Documentation (README)"
     },
     {
       "version_tracked": null,
@@ -39113,7 +39907,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llamaindex"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -39502,7 +40298,9 @@
       "downstream_consumers": [
         "supervision"
       ],
-      "alternatives": [],
+      "alternatives": [
+        "grounding-dino"
+      ],
       "integrates_with": [
         "ultralytics"
       ],
@@ -39697,7 +40495,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "continue"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -40026,7 +40826,11 @@
       "org_or_maintainer": "vllm-project",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm",
+        "litellm",
+        "portkey"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "semantic-router-tool",
       "enrichment_status": "draft",
@@ -40313,7 +41117,9 @@
       "org_or_maintainer": "google",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "tiktoken"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -40461,7 +41267,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "sglang-tool",
       "enrichment_status": "reviewed",
@@ -40613,7 +41421,9 @@
       "org_or_maintainer": "k2-fsa",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "onnxruntime"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -40803,7 +41613,11 @@
       "org_or_maintainer": "Michael-A-Kuykendall",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-cpp",
+        "ollama",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -40901,7 +41715,10 @@
       "org_or_maintainer": "superlinked",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm",
+        "vllm-mlx"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "sie-tool",
       "enrichment_status": "draft",
@@ -40997,7 +41814,12 @@
       "org_or_maintainer": "SillyTavern",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "comfy-org-comfyui",
+        "tabby",
+        "openrouter",
+        "lm-studio"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -41193,7 +42015,9 @@
       "org_or_maintainer": "microsoft",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "openenv"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -41534,7 +42358,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "faster-whisper",
+        "whisper",
+        "whisperx"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -41591,7 +42419,9 @@
       "org_or_maintainer": "vllm-project",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -41731,7 +42561,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-cpp",
+        "qwen3-tts",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -41788,7 +42622,11 @@
       "org_or_maintainer": "speechbrain",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "sherpa-onnx",
+        "espnet",
+        "nvidia-nemo"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -41884,7 +42722,10 @@
       "org_or_maintainer": "Uberi",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vosk-api",
+        "whisper"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -42016,7 +42857,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "duckdb",
+        "polars",
+        "qdrant",
+        "weaviate"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -42699,7 +43545,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "explosion-spacy"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -42798,7 +43646,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "autogen",
+        "crewai",
+        "openai-agents-sdk",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -42895,7 +43748,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "garak"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -42952,7 +43807,9 @@
       "org_or_maintainer": "yl4579",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "fish-speech"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -43088,7 +43945,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "pgvector"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -43138,7 +43997,12 @@
       "org_or_maintainer": "TransformerOptimus",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "supervision",
+        "autogen",
+        "crewai",
+        "dify"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -43276,7 +44140,9 @@
         "ultralytics"
       ],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ultralytics"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -43581,7 +44447,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "mini-swe-agent",
+        "openhands",
+        "swe-bench-swe-bench",
+        "aider"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -43679,7 +44550,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "terminal-bench"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -43932,7 +44805,10 @@
       "org_or_maintainer": "Avaiga",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "gradio",
+        "streamlit"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -44163,7 +45039,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "nvidia-tensorrt",
+        "onnxruntime",
+        "accelerate",
+        "peft"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -44324,7 +45205,9 @@
       "org_or_maintainer": "tensorzero",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "clickhouse-clickhouse"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -44961,7 +45844,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "supervision",
+        "aionui",
+        "cowagent",
+        "omnigent-tool"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -45717,7 +46605,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "n8n"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -45767,7 +46657,9 @@
       "org_or_maintainer": "trpc-group",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -45909,7 +46801,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "langchain",
+        "llamaindex",
+        "milvus",
+        "qdrant"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": "txtai-tool",
       "enrichment_status": "draft",
@@ -45959,7 +46856,11 @@
       "org_or_maintainer": "bytedance",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "browser-use",
+        "stagehand",
+        "open-autoglm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -46099,7 +47000,10 @@
       "downstream_consumers": [
         "supervision"
       ],
-      "alternatives": [],
+      "alternatives": [
+        "grounding-dino",
+        "mmdetection"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -46508,7 +47412,9 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "docling"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -46558,7 +47464,10 @@
       "org_or_maintainer": "Upsonic",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "pydantic-ai",
+        "easyocr"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -47061,7 +47970,10 @@
       "org_or_maintainer": "waybarrios",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "qwen",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -47157,7 +48069,9 @@
       "org_or_maintainer": "vllm-project",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -47299,7 +48213,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "sglang",
+        "vllm"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -47356,7 +48273,11 @@
       "org_or_maintainer": "om-ai-lab",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "qwen",
+        "openrlhf",
+        "trl"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -47556,7 +48477,9 @@
       "org_or_maintainer": "vortex-data",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "apache-arrow"
+      ],
       "integrates_with": [
         "apache-arrow"
       ],
@@ -47656,7 +48579,11 @@
       "org_or_maintainer": "alphacep",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "whisper",
+        "sherpa-onnx",
+        "whisper-cpp"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -48075,7 +49002,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "chroma",
+        "milvus",
+        "qdrant"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -48168,7 +49099,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "aionui",
+        "langgraph",
+        "openclaw",
+        "claude-code"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -48255,7 +49191,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "dao-code",
+        "crewai",
+        "deepseek-reasonix",
+        "langgraph"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -48346,7 +49287,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "whisperx",
+        "faster-whisper",
+        "whisper-cpp"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -48403,7 +49348,11 @@
       "org_or_maintainer": "ggml-org",
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "faster-whisper",
+        "whisper",
+        "llama-cpp"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -48541,7 +49490,10 @@
         "faster-whisper"
       ],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "faster-whisper",
+        "whisper"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
@@ -49022,7 +49974,10 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "flyte",
+        "metaflow"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -49115,7 +50070,12 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "ollama",
+        "qwen",
+        "dao-code",
+        "codewhale"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
@@ -49400,7 +50360,11 @@
       ],
       "upstream_dependencies": [],
       "downstream_consumers": [],
-      "alternatives": [],
+      "alternatives": [
+        "llama-cpp",
+        "vllm",
+        "fastapi"
+      ],
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",

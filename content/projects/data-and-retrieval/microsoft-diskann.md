@@ -37,7 +37,7 @@ avoid_if:
   - "You need a rich filter language across many fields, where a general-purpose vector database with secondary indexes is the better fit."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [pgvector]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -37,7 +37,7 @@ avoid_if:
   - "You need dynamic batching across many different request shapes, which is what a serving engine such as vllm or sglang is built for instead."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [onnxruntime, openvino, sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

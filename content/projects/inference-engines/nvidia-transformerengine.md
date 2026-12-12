@@ -37,7 +37,7 @@ avoid_if:
   - "You need portable numerics across vendors, since recipes tuned through this library will need a different low-precision path elsewhere."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [deepspeed, megatron-lm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

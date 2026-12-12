@@ -37,7 +37,7 @@ avoid_if:
   - "Your team prefers Hugging Face Transformers or a plain PyTorch training loop, where the registry and config machinery adds two abstractions to learn for no benefit."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [detectron2, nvidia-dali]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

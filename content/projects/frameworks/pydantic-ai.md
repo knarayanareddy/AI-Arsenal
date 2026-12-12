@@ -35,7 +35,7 @@ avoid_if:
   - Your stack is not Python — this framework has no meaningful presence outside the Python ecosystem
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [langgraph, fastapi]
 integrates_with: []
 corresponding_tool_entry: pydantic-ai-tool
 enrichment_status: reviewed

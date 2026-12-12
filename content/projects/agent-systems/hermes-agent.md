@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: NousResearch
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [nono, openhands, modal, cline]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

@@ -17,7 +17,7 @@ open_source: true
 source_url: "https://github.com/obra/superpowers"
 docs_url: "https://github.com/obra/superpowers#readme"
 github_url: "https://github.com/obra/superpowers"
-alternatives: []
+alternatives: [addyosmani-agent-skills]
 integrates_with: []
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"

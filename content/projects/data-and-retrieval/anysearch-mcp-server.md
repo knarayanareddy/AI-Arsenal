@@ -34,7 +34,7 @@ avoid_if:
   - "You are building a high-volume crawler, because anonymous access is rate-limited and the README documents key exhaustion as a normal failure mode."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [exa, playwright, tavily]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

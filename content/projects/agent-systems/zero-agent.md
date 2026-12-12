@@ -34,7 +34,7 @@ avoid_if:
   - "You need a guaranteed-stable release, because source builds require Go 1.26.6+ and the installer depends on published GitHub Release assets."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [ollama, qwen, dao-code, codewhale]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

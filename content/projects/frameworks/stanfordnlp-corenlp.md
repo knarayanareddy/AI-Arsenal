@@ -37,7 +37,7 @@ avoid_if:
   - "Your organisation forbids GPL-3.0 in the dependency tree, which is a real constraint in many commercial products."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [explosion-spacy]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

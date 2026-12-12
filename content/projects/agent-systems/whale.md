@@ -34,7 +34,7 @@ avoid_if:
   - "You need Windows ARM, where the PowerShell installer is the documented path and Windows support starts at Windows 10 or Server 2016."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [dao-code, crewai, deepseek-reasonix, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

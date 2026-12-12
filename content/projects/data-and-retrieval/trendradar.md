@@ -34,7 +34,7 @@ avoid_if:
   - "You need archival or analytical tooling, since this is a monitoring and alerting surface rather than a search system."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [n8n]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

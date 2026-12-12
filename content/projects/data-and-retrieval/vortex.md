@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "vortex-data"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [apache-arrow]
 integrates_with:
   - "apache-arrow"
 corresponding_tool_entry: null

@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: datachain-ai
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [dbt-labs-dbt, claude-code, cursor, dlt]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

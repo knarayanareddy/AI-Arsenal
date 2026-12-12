@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "SillyTavern"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [comfy-org-comfyui, tabby, openrouter, lm-studio]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

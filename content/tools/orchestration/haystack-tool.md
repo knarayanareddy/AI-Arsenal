@@ -32,6 +32,7 @@ best_when:
   - Building production RAG pipelines, enterprise semantic search systems, or complex agent workflows requiring strict control over data flow, explicit type safety, and multi-provider vector store integration.
 avoid_when:
   - You need a fast, zero-configuration prototype in under 10 lines of code, or when building purely lightweight scripts where graph instantiation and component definition introduce unnecessary overhead.
+alternatives: [cohere]
 github_url: https://github.com/deepset-ai/haystack
 docs_url: null
 enrichment_status: draft

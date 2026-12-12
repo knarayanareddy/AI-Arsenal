@@ -37,7 +37,7 @@ avoid_if:
   - "You need the lowest possible latency on very long recordings, because transcription speed tracks model size and hardware, and a large model on CPU can fall behind real time."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [whisper, faster-whisper]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

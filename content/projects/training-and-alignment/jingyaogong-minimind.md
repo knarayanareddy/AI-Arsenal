@@ -37,7 +37,7 @@ avoid_if:
   - "3. You need a supported, maintained path to production, since the project follows upstream model releases closely and its breaking changes track paper publication rather than release cadence."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [huggingface-transformers, litgpt, hiyouga-llamafactory, karpathy-nanochat]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

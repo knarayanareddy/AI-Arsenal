@@ -34,7 +34,7 @@ avoid_if:
   - "You want to review the running code, since the npm package that serves the dashboard is published private and the public repository does not contain the whole service."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [helicone, claude-code, cline, cursor]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

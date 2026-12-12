@@ -37,7 +37,7 @@ avoid_if:
   - "You cannot use third-party model APIs at all, where the local-inference entries in the catalog are the correct starting point."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [librechat, llama-cpp, ollama, open-webui]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

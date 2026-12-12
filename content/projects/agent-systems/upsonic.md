@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "Upsonic"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [pydantic-ai, easyocr]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

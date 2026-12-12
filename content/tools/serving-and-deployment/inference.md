@@ -31,6 +31,7 @@ best_when:
   - You need a single, unified endpoint to serve multi-modal open-source models across distributed or multi-backend infrastructure (e.g., swapping seamlessly between vLLM high-throughput GPU clusters and GGUF CPU/Metal nodes).
 avoid_when:
   - You are serving a single LLM on homogeneous NVIDIA hardware where direct vLLM or TGI deployment reduces control-plane overhead, or where you require strict engine-level low-level parameter tuning without abstraction wrappers.
+alternatives: [sglang-tool, vllm-tool, llama-cpp, whisper]
 github_url: https://github.com/xorbitsai/inference
 docs_url: null
 enrichment_status: draft

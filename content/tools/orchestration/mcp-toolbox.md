@@ -32,6 +32,7 @@ best_when:
   - Building LLM agents or assistant runtimes that need secure, structured, and protocol-native read/write access to varied relational, document, and analytical databases.
 avoid_when:
   - You only require simple direct raw SQL calls from a single database without needing an MCP transport layer or standard introspection protocol.
+alternatives: [redis-memory]
 github_url: https://github.com/googleapis/mcp-toolbox
 docs_url: null
 enrichment_status: draft

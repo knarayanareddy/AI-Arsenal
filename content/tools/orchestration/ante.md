@@ -32,6 +32,7 @@ best_when:
   - You require a native, low-overhead terminal coding agent harness that operates with strict offline-first guarantees, custom model routing (e.g., local Ollama/vLLM endpoints), or minimal runtime overhead without Node.js/Python dependencies.
 avoid_when:
   - You require an out-of-the-box rich graphical user interface, tightly coupled enterprise SaaS governance dashboards, or deep pre-built integrations with web-first IDE extensions.
+alternatives: [claude-code]
 github_url: https://github.com/AntigmaLabs/ante
 docs_url: null
 enrichment_status: draft

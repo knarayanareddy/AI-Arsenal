@@ -34,7 +34,7 @@ avoid_if:
   - "You need deterministic latency on a large account base, because a very high open-issue count on a 41k-star repo signals the kind of churn that produces regressions under load."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [dify, ollama, cowagent, crewai]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

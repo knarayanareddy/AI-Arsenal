@@ -31,6 +31,7 @@ best_when:
   - Deploying open-weights LLMs (such as GLM or Llama series) directly on AWS Trainium (Trn1/Trn2) instances where high-throughput, low-latency, and custom hardware kernel optimizations via NKI are required without paying third-party SaaS margins.
 avoid_when:
   - Operating exclusively on NVIDIA CUDA or AMD ROCm hardware, or when deploying standard models on AWS Inferentia (Inf2) where pre-compiled AWS Neuron Core runtime graphs (via vLLM-Neuron or standard HuggingFace Optimum Neuron) meet latency SLAs without needing NKI kernel customization.
+alternatives: [vllm-tool, nvidia-tensorrt, tensorrt-llm]
 github_url: https://github.com/RunanywhereAI/trnrt
 docs_url: null
 enrichment_status: draft

@@ -34,7 +34,7 @@ avoid_if:
   - "You need one agent with one config file, because the meta-harness premise is that you are running several and paying for that coordination."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [opencode, codewhale, crewai, ecc]
 integrates_with: []
 corresponding_tool_entry: omnigent-tool
 enrichment_status: reviewed

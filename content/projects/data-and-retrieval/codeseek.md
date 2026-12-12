@@ -34,7 +34,7 @@ avoid_if:
   - "You cannot run a local Rust binary per developer, which rules it out for some locked-down managed environments."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [lancedb]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

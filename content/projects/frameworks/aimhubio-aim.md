@@ -37,7 +37,7 @@ avoid_if:
   - "You already have a full tracking platform and need only LLM tracing, where the observability phase entries fit the job better."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [mlflow]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

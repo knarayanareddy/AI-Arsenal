@@ -37,7 +37,7 @@ avoid_if:
   - "You want to redact at the storage layer by policy, which is a database or DLP problem rather than a text-processing one."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [cleanlab, explosion-spacy]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

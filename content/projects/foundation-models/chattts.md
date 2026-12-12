@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "2noise"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [f5-tts, fish-speech, nvidia-transformerengine]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

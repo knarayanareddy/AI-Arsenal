@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "X-PLUG"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [qwen, qwen3-vl, vllm, cline]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

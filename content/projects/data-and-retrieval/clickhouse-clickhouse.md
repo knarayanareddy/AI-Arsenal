@@ -37,7 +37,7 @@ avoid_if:
   - "Your team has no capacity to tune parts, read replicas, and merge behavior, because misconfigured merges and uneven data distribution produce latency problems that are not obvious from the query alone."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [duckdb]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

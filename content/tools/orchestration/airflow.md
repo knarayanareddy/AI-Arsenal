@@ -17,7 +17,7 @@ open_source: true
 source_url: "https://github.com/apache/airflow"
 docs_url: "https://airflow.apache.org/docs/apache-airflow/stable/index.html"
 github_url: "https://github.com/apache/airflow"
-alternatives: []
+alternatives: [langflow, ray-serve, dify]
 integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-06-30"

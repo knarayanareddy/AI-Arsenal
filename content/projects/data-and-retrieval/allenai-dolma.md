@@ -37,7 +37,7 @@ avoid_if:
   - "You want a ready-to-train corpus with no assembly work, in which case a published data release is the faster path."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [olmo, togethercomputer-redpajama-data]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

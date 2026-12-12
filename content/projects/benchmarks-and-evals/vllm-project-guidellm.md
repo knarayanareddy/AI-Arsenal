@@ -37,7 +37,7 @@ avoid_if:
   - "You have a single prompt and no concurrency, since the interesting behaviour only appears once requests overlap."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

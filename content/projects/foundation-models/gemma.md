@@ -36,7 +36,7 @@ avoid_if:
   - Your legal review requires an OSI-approved licence, since the Gemma Terms of Use are a custom licence with use restrictions rather than an open-source licence
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [gemma-3, qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

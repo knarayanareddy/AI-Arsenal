@@ -41,7 +41,7 @@ avoid_if:
   - You need the broadest non-retrieval integration ecosystem (arbitrary tool use, multi-provider chains) — LangChain's scope is broader beyond the retrieval-specific focus
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [crewai, langchain, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

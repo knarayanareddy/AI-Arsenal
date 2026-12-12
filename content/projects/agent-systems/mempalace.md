@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: MemPalace
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [chroma, context7, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

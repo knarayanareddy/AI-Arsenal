@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "RUC-NLPIR"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [airweave, raglite]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

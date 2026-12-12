@@ -35,7 +35,7 @@ avoid_if:
   - "Your team needs deep single-tenant isolation guarantees beyond what a shared Postgres instance provides"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [pgvector]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

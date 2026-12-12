@@ -41,7 +41,7 @@ avoid_if:
   - You need the efficiency of a sparse MoE architecture — Qwen2.5's mainline models are dense; MoE variants arrived in the Qwen3.5+ generation
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [gemma, qwen]
 integrates_with: []
 corresponding_tool_entry: qwen-3
 enrichment_status: reviewed

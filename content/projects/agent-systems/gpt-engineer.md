@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "AntonOsika"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [mistral-vibe, stagehand, terminal-bench, openhands]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

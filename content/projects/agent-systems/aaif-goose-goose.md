@@ -37,7 +37,7 @@ avoid_if:
   - "You need a stable versioned extension API, because extension goes through MCP servers whose interfaces you do not control and which can change between releases."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [opencode, aider, claude-code, cline]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

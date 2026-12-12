@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-12T20:46:45.503Z",
+  "generated_at": "2026-12-12T22:28:48.203Z",
   "count": 303,
   "items": [
     {
@@ -205,7 +205,10 @@
       "source_url": "https://github.com/addyosmani/agent-skills",
       "docs_url": "https://github.com/addyosmani/agent-skills/blob/main/docs/getting-started.md",
       "github_url": "https://github.com/addyosmani/agent-skills",
-      "alternatives": [],
+      "alternatives": [
+        "claude-code",
+        "superpowers"
+      ],
       "integrates_with": [],
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
@@ -1644,7 +1647,11 @@
       "source_url": "https://github.com/apache/airflow",
       "docs_url": "https://airflow.apache.org/docs/apache-airflow/stable/index.html",
       "github_url": "https://github.com/apache/airflow",
-      "alternatives": [],
+      "alternatives": [
+        "langflow",
+        "ray-serve",
+        "dify"
+      ],
       "integrates_with": [],
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
@@ -1819,6 +1826,9 @@
       "avoid_when": [
         "You require an out-of-the-box rich graphical user interface, tightly coupled enterprise SaaS governance dashboards, or deep pre-built integrations with web-first IDE extensions."
       ],
+      "alternatives": [
+        "claude-code"
+      ],
       "github_url": "https://github.com/AntigmaLabs/ante",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -1983,6 +1993,9 @@
       "avoid_when": [
         "You require complex multi-agent orchestration frameworks, advanced graph-based workflows, integrated vector search pipelines, or heavy client-side middleware abstractions."
       ],
+      "alternatives": [
+        "langchain-tool"
+      ],
       "github_url": "https://github.com/mozilla-ai/any-llm",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -2136,6 +2149,10 @@
       ],
       "avoid_when": [
         "You are building a custom low-level agent runtime framework in Python from scratch where a complete graphical administration interface and pre-built document ingestion pipeline are unnecessary overhead."
+      ],
+      "alternatives": [
+        "langchain-tool",
+        "llama-index"
       ],
       "github_url": "https://github.com/Mintplex-Labs/anything-llm",
       "docs_url": null,
@@ -2445,6 +2462,9 @@
       "avoid_when": [
         "You require strictly deterministic, low-latency API workflows with bounded execution paths where dynamic agent reasoning introduces unacceptable cost volatility or non-deterministic failure modes."
       ],
+      "alternatives": [
+        "langchain-tool"
+      ],
       "github_url": "https://github.com/Significant-Gravitas/AutoGPT",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -2516,6 +2536,11 @@
       ],
       "avoid_when": [
         "You require a standardized single python package or SDK rather than a repository of independent, project-based code templates."
+      ],
+      "alternatives": [
+        "langchain-tool",
+        "llama-index",
+        "crewai"
       ],
       "github_url": "https://github.com/Arindam200/awesome-ai-apps",
       "docs_url": null,
@@ -3612,7 +3637,11 @@
       "source_url": null,
       "docs_url": "https://docs.stagehand.dev",
       "github_url": "https://github.com/browserbase",
-      "alternatives": [],
+      "alternatives": [
+        "browser-use",
+        "skyvern",
+        "stagehand"
+      ],
       "integrates_with": [],
       "added_date": "2026-07-06",
       "last_reviewed": "2026-07-06",
@@ -4638,7 +4667,9 @@
       "source_url": "https://github.com/openai/codex-plugin-cc",
       "docs_url": "https://github.com/openai/codex-plugin-cc#readme",
       "github_url": "https://github.com/openai/codex-plugin-cc",
-      "alternatives": [],
+      "alternatives": [
+        "claude-code"
+      ],
       "integrates_with": [],
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
@@ -4900,6 +4931,9 @@
       ],
       "avoid_when": [
         "You only need single-user local CLI coding assistance or require a mature enterprise platform with strict RBAC, SOC2 compliance, and legacy SAML integrations out of the box."
+      ],
+      "alternatives": [
+        "claude-code"
       ],
       "github_url": "https://github.com/Team-Commonly/commonly",
       "docs_url": null,
@@ -5469,6 +5503,9 @@
       "avoid_when": [
         "You only need a lightweight S3 bucket for model artifacts or already rely entirely on a managed SaaS solution like Hugging Face Hub without compliance or data localization boundaries."
       ],
+      "alternatives": [
+        "huggingface-transformers"
+      ],
       "github_url": "https://github.com/OpenCSGs/csghub",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -5526,7 +5563,9 @@
       "source_url": "https://github.com/TencentCloud/CubeSandbox",
       "docs_url": "https://cubesandbox.com",
       "github_url": "https://github.com/TencentCloud/CubeSandbox",
-      "alternatives": [],
+      "alternatives": [
+        "e2b"
+      ],
       "integrates_with": [],
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
@@ -9627,6 +9666,9 @@
       "avoid_when": [
         "You need a fast, zero-configuration prototype in under 10 lines of code, or when building purely lightweight scripts where graph instantiation and component definition introduce unnecessary overhead."
       ],
+      "alternatives": [
+        "cohere"
+      ],
       "github_url": "https://github.com/deepset-ai/haystack",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -10160,7 +10202,9 @@
       "source_url": null,
       "docs_url": null,
       "github_url": null,
-      "alternatives": [],
+      "alternatives": [
+        "ideogram"
+      ],
       "integrates_with": [],
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
@@ -10256,6 +10300,12 @@
       ],
       "avoid_when": [
         "You are serving a single LLM on homogeneous NVIDIA hardware where direct vLLM or TGI deployment reduces control-plane overhead, or where you require strict engine-level low-level parameter tuning without abstraction wrappers."
+      ],
+      "alternatives": [
+        "sglang-tool",
+        "vllm-tool",
+        "llama-cpp",
+        "whisper"
       ],
       "github_url": "https://github.com/xorbitsai/inference",
       "docs_url": null,
@@ -10807,7 +10857,9 @@
       "source_url": null,
       "docs_url": null,
       "github_url": null,
-      "alternatives": [],
+      "alternatives": [
+        "kimi-k2"
+      ],
       "integrates_with": [],
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
@@ -10988,6 +11040,12 @@
       ],
       "avoid_when": [
         "Your entire infrastructure is strictly Python-native (e.g., heavily reliant on LangChain, LlamaIndex, or AutoGen hooks), or you do not target the JVM or Kotlin Multiplatform runtime ecosystem."
+      ],
+      "alternatives": [
+        "langchain-tool",
+        "llama-index",
+        "unstructured",
+        "dspy"
       ],
       "github_url": "https://github.com/JetBrains/koog",
       "docs_url": null,
@@ -11651,6 +11709,10 @@
       "avoid_when": [
         "Building basic single-turn LLM wrappers, linear prompt-completion chains, or low-latency streaming applications where simple lightweight function calling or basic DAG executors suffice."
       ],
+      "alternatives": [
+        "airflow",
+        "prefect"
+      ],
       "github_url": "https://github.com/langchain-ai/langgraph",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -12294,6 +12356,12 @@
       "avoid_when": [
         "Building pure conversational state machines with minimal external document retrieval requirements, where lightweight native API clients or minimal LangChain/LangGraph graphs suffice."
       ],
+      "alternatives": [
+        "pinecone",
+        "pgvector",
+        "milvus",
+        "qdrant"
+      ],
       "github_url": "https://github.com/run-llama/llama_index",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -12746,6 +12814,9 @@
       "avoid_when": [
         "You require extreme ultra-low-latency proxying under tens of thousands of requests per second where Rust or C++ proxies (like LiteLLM or Envoy custom WASM filters) are better optimized for runtime performance."
       ],
+      "alternatives": [
+        "redis-memory"
+      ],
       "github_url": "https://github.com/theopenco/llmgateway",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -13145,6 +13216,11 @@
       ],
       "avoid_when": [
         "You require absolute maximum raw throughput for ultra-high concurrency text generation, where specialized single-modality C++ engines (like vLLM or TGI) offer superior tensor-parallel serving overhead."
+      ],
+      "alternatives": [
+        "vllm-tool",
+        "llama-cpp",
+        "whisper"
       ],
       "github_url": "https://github.com/mudler/LocalAI",
       "docs_url": null,
@@ -13654,6 +13730,9 @@
       "avoid_when": [
         "Operating entirely within a Python-centric ML/data science stack, or building low-level C++/Rust inference engines."
       ],
+      "alternatives": [
+        "unstructured"
+      ],
       "github_url": "https://github.com/mastra-ai/mastra",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -13807,6 +13886,9 @@
       ],
       "avoid_when": [
         "You only require simple direct raw SQL calls from a single database without needing an MCP transport layer or standard introspection protocol."
+      ],
+      "alternatives": [
+        "redis-memory"
       ],
       "github_url": "https://github.com/googleapis/mcp-toolbox",
       "docs_url": null,
@@ -14626,6 +14708,9 @@
       "avoid_when": [
         "Looking for high-level AutoML APIs, enterprise SaaS managed orchestrators, or basic non-distributed machine learning tutorials."
       ],
+      "alternatives": [
+        "unstructured"
+      ],
       "github_url": "https://github.com/stas00/ml-engineering",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -14856,6 +14941,10 @@
       ],
       "avoid_when": [
         "You are deploying to Linux/x86 cluster environments, CUDA hardware, or require strict corporate-approved open-source licenses like Apache 2.0 or MIT."
+      ],
+      "alternatives": [
+        "llama-cpp",
+        "ml-explore-mlx"
       ],
       "github_url": "https://github.com/ddalcu/mlx-serve",
       "docs_url": null,
@@ -15348,6 +15437,9 @@
       "avoid_when": [
         "Building low-level custom C++ inference runtimes or when operating in pure Python-centric data science environments with heavy dependency on PyTorch execution graphs."
       ],
+      "alternatives": [
+        "langchain-tool"
+      ],
       "github_url": "https://github.com/neuron-core/neuron-ai",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -15565,6 +15657,9 @@
       ],
       "avoid_when": [
         "You are fully standardized on the NVIDIA GPU Operator in Kubernetes and already leverage DCGM Exporter for advanced cluster-wide multi-GPU telemetry, profiling, and MIG-level metric aggregation."
+      ],
+      "alternatives": [
+        "ecc"
       ],
       "github_url": "https://github.com/utkuozdemir/nvidia_gpu_exporter",
       "docs_url": null,
@@ -15801,6 +15896,9 @@
       "avoid_when": [
         "You only require simple single-prompt LLM wrappers, or your environment cannot tolerate the container overhead required by strict sandbox isolation layers."
       ],
+      "alternatives": [
+        "cursor"
+      ],
       "github_url": "https://github.com/omnigent-ai/omnigent",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -15926,7 +16024,10 @@
       "source_url": "https://github.com/langchain-ai/open-swe",
       "docs_url": null,
       "github_url": "https://github.com/langchain-ai/open-swe",
-      "alternatives": [],
+      "alternatives": [
+        "langchain-tool",
+        "langgraph-tool"
+      ],
       "integrates_with": [],
       "added_date": "2026-10-04",
       "last_reviewed": "2026-10-04",
@@ -16193,6 +16294,10 @@
       ],
       "avoid_when": [
         "Strict reliance on non-OpenAI local models is required without an OpenAI-compatible API gateway, or when fully autonomous multi-modal graph planning with DAG visualization is mandatory."
+      ],
+      "alternatives": [
+        "langgraph-tool",
+        "autogen"
       ],
       "github_url": "https://github.com/openai/openai-agents-python",
       "docs_url": null,
@@ -16764,7 +16869,11 @@
       "source_url": "https://github.com/thesysdev/openui",
       "docs_url": null,
       "github_url": "https://github.com/thesysdev/openui",
-      "alternatives": [],
+      "alternatives": [
+        "langchain-tool",
+        "mastra-tool",
+        "ollama"
+      ],
       "integrates_with": [],
       "added_date": "2026-10-11",
       "last_reviewed": "2026-10-11",
@@ -17648,6 +17757,10 @@
       ],
       "avoid_when": [
         "Requiring hyper-specialized, single-agent low-level GPU optimizations or native non-Python embedded runtimes."
+      ],
+      "alternatives": [
+        "autogen",
+        "crewai"
       ],
       "github_url": "https://github.com/MervinPraison/PraisonAI",
       "docs_url": null,
@@ -18598,7 +18711,9 @@
       "source_url": null,
       "docs_url": null,
       "github_url": "https://github.com/QwenLM/Qwen3",
-      "alternatives": [],
+      "alternatives": [
+        "qwen"
+      ],
       "integrates_with": [],
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
@@ -19922,6 +20037,9 @@
       "avoid_when": [
         "Lightweight CPU-only deployments are required, or when using non-Transformer architectures that lack custom CUDA operator support within the RTP-LLM backend."
       ],
+      "alternatives": [
+        "vllm-tool"
+      ],
       "github_url": "https://github.com/alibaba/rtp-llm",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -19980,7 +20098,9 @@
       "source_url": "https://github.com/crmne/ruby_llm",
       "docs_url": null,
       "github_url": "https://github.com/crmne/ruby_llm",
-      "alternatives": [],
+      "alternatives": [
+        "ollama"
+      ],
       "integrates_with": [],
       "added_date": "2026-10-18",
       "last_reviewed": "2026-10-18",
@@ -20576,6 +20696,9 @@
       "avoid_when": [
         "Simple single-model deployments where static proxying or basic NGINX/Envoy load balancing is sufficient, or when latency budgets cannot tolerate the initial vector embedding step required for semantic matching."
       ],
+      "alternatives": [
+        "vllm-tool"
+      ],
       "github_url": "https://github.com/vllm-project/semantic-router",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -20959,6 +21082,9 @@
       ],
       "avoid_when": [
         "You only require basic API wrappers around cloud embedding endpoints (e.g., OpenAI text-embedding-3) or are exclusively serving generative autoregressive LLMs (where vLLM or TGI are standard)."
+      ],
+      "alternatives": [
+        "stanford-futuredata-colbert"
       ],
       "github_url": "https://github.com/superlinked/sie",
       "docs_url": null,
@@ -21533,7 +21659,9 @@
       "source_url": "https://github.com/obra/superpowers",
       "docs_url": "https://github.com/obra/superpowers#readme",
       "github_url": "https://github.com/obra/superpowers",
-      "alternatives": [],
+      "alternatives": [
+        "addyosmani-agent-skills"
+      ],
       "integrates_with": [],
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
@@ -22045,7 +22173,9 @@
       "source_url": "https://github.com/TencentCloud/TencentDB-Agent-Memory",
       "docs_url": "https://github.com/TencentCloud/TencentDB-Agent-Memory#readme",
       "github_url": "https://github.com/TencentCloud/TencentDB-Agent-Memory",
-      "alternatives": [],
+      "alternatives": [
+        "openclaw"
+      ],
       "integrates_with": [],
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
@@ -22748,6 +22878,11 @@
       "avoid_when": [
         "Operating exclusively on NVIDIA CUDA or AMD ROCm hardware, or when deploying standard models on AWS Inferentia (Inf2) where pre-compiled AWS Neuron Core runtime graphs (via vLLM-Neuron or standard HuggingFace Optimum Neuron) meet latency SLAs without needing NKI kernel customization."
       ],
+      "alternatives": [
+        "vllm-tool",
+        "nvidia-tensorrt",
+        "tensorrt-llm"
+      ],
       "github_url": "https://github.com/RunanywhereAI/trnrt",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -22988,6 +23123,10 @@
       ],
       "avoid_when": [
         "Operating distributed, multi-tenant enterprise vector setups requiring horizontal shard auto-scaling, managed cloud control planes, or decoupled storage/compute architectures."
+      ],
+      "alternatives": [
+        "langchain-tool",
+        "pinecone"
       ],
       "github_url": "https://github.com/neuml/txtai",
       "docs_url": null,
@@ -23483,6 +23622,9 @@
       ],
       "avoid_when": [
         "Deploying production server workloads on NVIDIA CUDA hardware, requiring enterprise-scale multi-GPU dynamic batching, or needing immediate support for non-Apple hardware platforms."
+      ],
+      "alternatives": [
+        "llama-cpp"
       ],
       "github_url": "https://github.com/trymirai/uzu",
       "docs_url": null,
@@ -24158,7 +24300,9 @@
       "source_url": null,
       "docs_url": null,
       "github_url": null,
-      "alternatives": [],
+      "alternatives": [
+        "weights-biases"
+      ],
       "integrates_with": [],
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
@@ -24488,6 +24632,10 @@
       "avoid_when": [
         "You only run lightweight, static workloads on a single cloud server or already have a deeply customized, unified orchestrator like Prefect or Metaflow tightly integrated with custom enterprise control planes."
       ],
+      "alternatives": [
+        "mlflow",
+        "weights-biases"
+      ],
       "github_url": "https://github.com/zenml-io/zenml",
       "docs_url": null,
       "enrichment_status": "draft",
@@ -24636,6 +24784,12 @@
       ],
       "avoid_when": [
         "You rely on complex Python-based agent frameworks with rich plugin ecosystems, visual UI debuggers, or extensive third-party integration libraries."
+      ],
+      "alternatives": [
+        "claude-code",
+        "langchain-tool",
+        "autogen",
+        "openhands"
       ],
       "github_url": "https://github.com/gi-dellav/zerostack",
       "docs_url": null,

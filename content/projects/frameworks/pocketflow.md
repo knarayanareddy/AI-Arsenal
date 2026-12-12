@@ -34,7 +34,7 @@ avoid_if:
   - "You want a maintained abstraction, because the design bet is that patterns come from reading the source instead."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

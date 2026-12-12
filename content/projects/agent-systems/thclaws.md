@@ -34,7 +34,7 @@ avoid_if:
   - "You need more than eight concurrent agents in one workspace, because that is the documented ceiling."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [supervision, aionui, cowagent, omnigent-tool]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

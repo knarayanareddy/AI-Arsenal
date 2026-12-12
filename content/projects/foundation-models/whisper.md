@@ -35,7 +35,7 @@ avoid_if:
   - "You need speaker diarization or word-level timestamps out of the box — those come from ecosystem tools (WhisperX, pyannote), not the base model"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [whisperx, faster-whisper, whisper-cpp]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

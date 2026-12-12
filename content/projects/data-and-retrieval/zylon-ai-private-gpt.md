@@ -37,7 +37,7 @@ avoid_if:
   - "You cannot run a server that holds models and document corpora in-process, because the entire value proposition is a self-hosted, stateful deployment."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-cpp, vllm, fastapi]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

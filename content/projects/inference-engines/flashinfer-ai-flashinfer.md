@@ -37,7 +37,7 @@ avoid_if:
   - "Your bottleneck is network, scheduling, or model loading rather than kernel time, where engine-level features will move the number far more."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

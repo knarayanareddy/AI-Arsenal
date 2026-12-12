@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "Marker-Inc-Korea"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [lightrag]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

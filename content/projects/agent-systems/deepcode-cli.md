@@ -34,7 +34,7 @@ avoid_if:
   - "You need a mature, heavily English-documented project, because the README is primarily Chinese and the surrounding documentation is thinner than for the English-first entries here."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [dao-code, codewhale, langchain, cline]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

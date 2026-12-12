@@ -37,7 +37,7 @@ avoid_if:
   - "You need a mature production framework with durable state, tracing, and a large ecosystem, since this is a small project with a much narrower feature set."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [autogen, langgraph, openai-agents-sdk, langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

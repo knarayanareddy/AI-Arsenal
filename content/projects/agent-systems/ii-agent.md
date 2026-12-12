@@ -34,7 +34,7 @@ avoid_if:
   - "You have no Docker, uv and Node available, because all three are stated prerequisites for the quick start."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [crewai, dify, langchain, flowise]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

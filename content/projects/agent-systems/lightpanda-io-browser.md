@@ -37,7 +37,7 @@ avoid_if:
   - "You cannot accept AGPL-3.0 obligations, which attach to networked use of a modified or combined work and complicate embedding in a commercial service."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [playwright, puppeteer]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -34,7 +34,7 @@ avoid_if:
   - "You need a guaranteed reduction, because the benchmark mean hides a distribution where the gain is near zero."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [claude-code, fastapi]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

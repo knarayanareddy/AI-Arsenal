@@ -35,7 +35,7 @@ avoid_if:
   - You need closed-set real-time segmentation on known classes at the edge — a fine-tuned YOLO-seg model is smaller, faster, and label-aware
 upstream_dependencies: []
 downstream_consumers: [supervision]
-alternatives: []
+alternatives: [grounding-dino]
 integrates_with: [ultralytics]
 corresponding_tool_entry: null
 enrichment_status: draft

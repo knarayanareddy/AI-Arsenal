@@ -41,7 +41,7 @@ avoid_if:
   - You need the broadest possible community tooling support — Falcon models have meaningfully smaller ecosystem adoption than Llama or Qwen, so quantization/fine-tuning recipes are less abundant
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -32,6 +32,7 @@ best_when:
   - Building native macOS desktop applications or local audio-visual agents in Rust that demand tight hardware acceleration via Metal without relying on heavy Python runtimes.
 avoid_when:
   - Deploying production server workloads on NVIDIA CUDA hardware, requiring enterprise-scale multi-GPU dynamic batching, or needing immediate support for non-Apple hardware platforms.
+alternatives: [llama-cpp]
 github_url: https://github.com/trymirai/uzu
 docs_url: null
 enrichment_status: draft

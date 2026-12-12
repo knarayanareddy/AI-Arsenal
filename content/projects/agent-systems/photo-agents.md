@@ -34,7 +34,7 @@ avoid_if:
   - "You need a stable 1.0 API, because the project is labelled beta with an explicit note that APIs may change before 1.0."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [browser-harness, astrbot, autogen, cowagent]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

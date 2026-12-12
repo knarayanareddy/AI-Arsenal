@@ -35,7 +35,7 @@ avoid_if:
   - "Your target models or methods postdate the recipes — coverage centers on Mistral/Llama-class dense models; newest architectures and RL methods (GRPO-era) live in TRL and newer repos first"
 upstream_dependencies: [peft, accelerate]
 downstream_consumers: []
-alternatives: []
+alternatives: [trl, deepspeed]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

@@ -35,6 +35,7 @@ best_when:
   - You need low-latency, low-overhead local LLM and multimodal serving on Apple Silicon hardware with zero Python virtualenv management.
 avoid_when:
   - You are deploying to Linux/x86 cluster environments, CUDA hardware, or require strict corporate-approved open-source licenses like Apache 2.0 or MIT.
+alternatives: [llama-cpp, ml-explore-mlx]
 github_url: https://github.com/ddalcu/mlx-serve
 docs_url: null
 enrichment_status: draft

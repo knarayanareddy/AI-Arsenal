@@ -17,7 +17,7 @@ open_source: true
 source_url: "https://github.com/thesysdev/openui"
 docs_url: null
 github_url: "https://github.com/thesysdev/openui"
-alternatives: []
+alternatives: [langchain-tool, mastra-tool, ollama]
 integrates_with: []
 added_date: "2026-10-11"
 last_reviewed: "2026-10-11"

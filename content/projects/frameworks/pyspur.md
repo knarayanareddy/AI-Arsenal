@@ -34,7 +34,7 @@ avoid_if:
   - "You are shipping a runtime-critical path, because this is an iteration environment first and a deploy target second."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [braintrust, firecrawl, langfuse, langsmith-platform]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

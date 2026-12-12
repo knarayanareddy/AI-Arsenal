@@ -37,7 +37,7 @@ best_for: ["You are evaluating managed document parsing and want the vendor's ow
 avoid_if: ["You are starting anything new, because the repository states the packages are deprecated and maintained only until May 1, 2026, with migration to differently named packages as the only path forward.", "You need a self-hosted parser, because this is a client for a hosted service rather than an implementation you can run.", "You need an open-source dependency you can vendor, because the value here is the API contract against a commercial backend, not code you own."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [chandra-ocr, crawl4ai, docling, unstructured]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -34,7 +34,7 @@ avoid_if:
   - "You need managed training infrastructure, since this is scripts you run and debug yourself with no job queue, checkpoint management or experiment tracking."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [gemma, gemma-3, qwen, maestro]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

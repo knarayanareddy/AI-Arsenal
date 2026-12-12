@@ -35,7 +35,7 @@ avoid_if:
   - You want a batteries-included consumer voice assistant — this is a pipeline/server for builders, not an end-user product
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-cpp, qwen3-tts, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

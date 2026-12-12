@@ -37,7 +37,7 @@ avoid_if:
   - "Your model is not good at following schemas at all, since retries cost tokens and a weak model will loop rather than converge."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [portkey-gateway, litellm, portkey]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

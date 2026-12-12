@@ -37,7 +37,7 @@ avoid_if:
   - "You are deploying to a runtime that only ships a standard attention implementation, since a custom kernel has to be compiled and matched to the serving stack's shape and dtype constraints."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [headroom]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

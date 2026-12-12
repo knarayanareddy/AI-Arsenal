@@ -41,7 +41,7 @@ avoid_if:
   - You want the most actively-innovating serving engine for cutting-edge model architectures — LMDeploy's development pace and community size are smaller than vLLM/SGLang's
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [sglang, vllm, internlm-internlm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

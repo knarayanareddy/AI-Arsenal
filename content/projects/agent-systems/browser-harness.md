@@ -34,7 +34,7 @@ avoid_if:
   - "You need a guarantee that the agent cannot modify its own tooling, because the design has the agent writing files into its workspace by design."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [browser-use, open-codex-computer-use, stagehand, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

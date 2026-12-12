@@ -41,7 +41,7 @@ avoid_if:
   - You need fine-grained code-level control over the RAG pipeline — RAGFlow's all-in-one platform model trades some of that flexibility for out-of-the-box completeness
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [elasticsearch, redis-memory]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

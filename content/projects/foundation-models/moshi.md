@@ -41,7 +41,7 @@ avoid_if:
   - You need production-grade, broad-language conversational quality today — Moshi is a research-forward model, not a turnkey product with an SLA
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [cosyvoice, gpt-sovits, whisper]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

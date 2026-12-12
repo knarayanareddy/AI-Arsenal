@@ -37,7 +37,7 @@ avoid_if:
   - "Your models are not in a supported architecture family, because the training path and the Vicuna recipe are tied to specific base-model conventions."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

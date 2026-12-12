@@ -34,7 +34,7 @@ avoid_if:
   - "You are on an unsupported platform, because packaged builds cover macOS and Windows and Linux requires a source build with the right acceleration configuration."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [ollama, whisper]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

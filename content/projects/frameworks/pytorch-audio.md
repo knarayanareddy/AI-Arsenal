@@ -37,7 +37,7 @@ avoid_if:
   - "Your preprocessing is entirely file-format handling, which belongs in an ffmpeg wrapper rather than a tensor library."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [espnet, s3prl-s3prl]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

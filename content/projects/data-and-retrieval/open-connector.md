@@ -34,7 +34,7 @@ avoid_if:
   - "You need guaranteed uptime of a provider's connector, because action executors are per-provider and their coverage varies."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [n8n, composio]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

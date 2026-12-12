@@ -31,6 +31,7 @@ best_when:
   - You need an agentic coding assistant running in resource-constrained environments, Docker containers, or fast CI/CD pipelines where Python or Node.js runtimes are undesirable.
 avoid_when:
   - You rely on complex Python-based agent frameworks with rich plugin ecosystems, visual UI debuggers, or extensive third-party integration libraries.
+alternatives: [claude-code, langchain-tool, autogen, openhands]
 github_url: https://github.com/gi-dellav/zerostack
 docs_url: null
 enrichment_status: draft

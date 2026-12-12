@@ -41,7 +41,7 @@ avoid_if:
   - You want the largest integration ecosystem — txtai has a smaller third-party integration and community footprint than LangChain or LlamaIndex
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [langchain, llamaindex, milvus, qdrant]
 integrates_with: []
 corresponding_tool_entry: txtai-tool
 enrichment_status: draft

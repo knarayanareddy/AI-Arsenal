@@ -34,7 +34,7 @@ avoid_if:
   - "You are unwilling to supervise self-evolution, because the system rewrites skills and consolidates memory on its own schedule."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [gini-agent, astrbot, chroma, crewai]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

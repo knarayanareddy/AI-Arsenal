@@ -37,7 +37,7 @@ avoid_if:
   - "You have simple clean text documents where a text embedder over chunks is cheaper and equally accurate."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [stanford-futuredata-colbert]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

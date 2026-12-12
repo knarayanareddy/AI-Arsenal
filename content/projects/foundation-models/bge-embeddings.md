@@ -35,7 +35,7 @@ avoid_if:
   - "You won't operate GPU/CPU inference — a managed embedding API is less machinery for small workloads"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [mteb, stanford-futuredata-colbert, cohere]
 integrates_with: [milvus, qdrant]
 corresponding_tool_entry: null
 enrichment_status: draft

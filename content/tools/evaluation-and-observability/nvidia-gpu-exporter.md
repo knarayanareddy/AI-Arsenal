@@ -30,6 +30,7 @@ best_when:
   - You need a lightweight, standalone Prometheus exporter for NVIDIA GPUs without deploying heavy Kubernetes operators, or when operating in environments where direct NVML access is restricted and nvidia-smi fallback is required.
 avoid_when:
   - You are fully standardized on the NVIDIA GPU Operator in Kubernetes and already leverage DCGM Exporter for advanced cluster-wide multi-GPU telemetry, profiling, and MIG-level metric aggregation.
+alternatives: [ecc]
 github_url: https://github.com/utkuozdemir/nvidia_gpu_exporter
 docs_url: null
 enrichment_status: draft

@@ -41,7 +41,7 @@ avoid_if:
   - You don't have representative evaluation datasets — Ragas's metrics are only as meaningful as the question/answer/context examples you evaluate against
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [deepeval, promptfoo, ragas]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

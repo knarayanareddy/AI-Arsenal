@@ -34,7 +34,7 @@ avoid_if:
   - "You are comfortable with terminal-only tooling and do not want a GUI, because the value here is the visualisation, not the agent capability."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [aionui, langgraph, openclaw, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

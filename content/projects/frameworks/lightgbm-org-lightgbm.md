@@ -37,7 +37,7 @@ avoid_if:
   - "You need reproducible exact splits or monotone-constrained splits, since split thresholds come from histogram bins and equality boundaries are approximate."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [catboost-catboost, h2oai-h2o-3, scikit-learn-scikit-learn, dvc]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

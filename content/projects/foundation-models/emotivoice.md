@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "netease-youdao"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [chattts, openvoice, styletts2]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

@@ -32,6 +32,7 @@ best_when:
   - You need a single, unified, OpenAI-compatible API entry point for multi-modal local inference (text, audio, vision, image generation) across CPU-only or consumer GPU environments.
 avoid_when:
   - You require absolute maximum raw throughput for ultra-high concurrency text generation, where specialized single-modality C++ engines (like vLLM or TGI) offer superior tensor-parallel serving overhead.
+alternatives: [vllm-tool, llama-cpp, whisper]
 github_url: https://github.com/mudler/LocalAI
 docs_url: null
 enrichment_status: draft

@@ -33,6 +33,7 @@ best_when:
   - You need a self-hostable, TypeScript-native middleware to proxy standard OpenAI/Anthropic API formats while handling fallback routing, token usage tracking, and centralized API key management.
 avoid_when:
   - You require extreme ultra-low-latency proxying under tens of thousands of requests per second where Rust or C++ proxies (like LiteLLM or Envoy custom WASM filters) are better optimized for runtime performance.
+alternatives: [redis-memory]
 github_url: https://github.com/theopenco/llmgateway
 docs_url: null
 enrichment_status: draft

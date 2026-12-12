@@ -37,7 +37,7 @@ avoid_if:
   - "You need pre-trained recognition or detection models, since this is an operator library with no model zoo."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [onnxruntime]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

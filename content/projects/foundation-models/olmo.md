@@ -35,7 +35,7 @@ avoid_if:
   - "You need multimodal or very large scale options — the OLMo line focuses on fully-open text models at small-to-mid scales (Molmo covers vision separately)"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [gemma, qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

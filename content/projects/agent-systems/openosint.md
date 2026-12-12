@@ -34,7 +34,7 @@ avoid_if:
   - "You cannot supply a model key or run Ollama locally, because the natural-language layer needs one even though the underlying tools work standalone from the CLI."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [ollama, cursor]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

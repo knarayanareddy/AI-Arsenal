@@ -37,7 +37,7 @@ avoid_if:
   - "You are shipping a service and want mature fused custom ops, where PyTorch and TensorRT paths are still the better-trodden ones."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [nvidia-tensorrt]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

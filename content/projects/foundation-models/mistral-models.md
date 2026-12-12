@@ -41,7 +41,7 @@ avoid_if:
   - You need a model with native long-context handling beyond roughly 65K-128K tokens — check the specific variant's context window before committing, since it varies significantly across the Mistral/Mixtral lineage
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

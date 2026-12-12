@@ -34,7 +34,7 @@ avoid_if:
   - "You want a general assistant for chat and non-coding tasks, because the subcommands are scoped to code, with plain chat as a deliberately tool-free aside."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [codewhale, langgraph, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

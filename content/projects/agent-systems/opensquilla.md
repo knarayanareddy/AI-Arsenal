@@ -34,7 +34,7 @@ avoid_if:
   - "You are on a machine without Git LFS and need the source install path, because the from-source route requires git clone plus Git LFS for the Vue control console."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [crewai, helicone, langchain, langfuse]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

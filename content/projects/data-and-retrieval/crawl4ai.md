@@ -37,7 +37,7 @@ best_for: ["You are building a RAG pipeline and need page text as clean Markdown
 avoid_if: ["You need byte-deterministic pages for compliance archiving, because rendering and extraction can change between versions.", "Your corpus is behind an authenticated session that the crawler cannot hold, because a stateless fetch path will get a login wall.", "You must avoid a dependency on a hosted service, since the paid tier is where the anti-bot and proxy work lives."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [browser-use, docling, stagehand]
 integrates_with: []
 corresponding_tool_entry: crawl4ai-tool
 enrichment_status: reviewed

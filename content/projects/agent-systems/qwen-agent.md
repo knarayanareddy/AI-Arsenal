@@ -37,7 +37,7 @@ best_for: ["You are serving Qwen or QwQ models and need the function-calling tem
 avoid_if: ["You need provider-neutral abstractions, because the framework's templates, demos and defaults are built around Qwen's instruction-following conventions.", "You plan to run the Python executor against untrusted input, because the README states plainly that it is not sandboxed and is for local testing only.", "You are behind on Qwen releases, because the default function-call template is versioned and the README documents how to fall back to the previous one."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [qwen, smolagents, langchain, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

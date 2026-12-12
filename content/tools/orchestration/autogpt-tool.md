@@ -33,6 +33,7 @@ best_when:
   - You need a self-directed agentic architecture capable of dynamic multi-step plan generation, local filesystem operations, web browsing, and integration with standardized agent benchmarks.
 avoid_when:
   - You require strictly deterministic, low-latency API workflows with bounded execution paths where dynamic agent reasoning introduces unacceptable cost volatility or non-deterministic failure modes.
+alternatives: [langchain-tool]
 github_url: https://github.com/Significant-Gravitas/AutoGPT
 docs_url: null
 enrichment_status: draft

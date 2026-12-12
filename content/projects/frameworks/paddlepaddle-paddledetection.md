@@ -37,7 +37,7 @@ avoid_if:
   - "You want a minimal, single-model dependency for one detection task, because this is a large multi-model research toolkit with a broad configuration surface."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [detectron2, mmdetection, nvidia-tensorrt, onnxruntime]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
