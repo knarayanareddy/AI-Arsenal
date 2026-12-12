@@ -123,17 +123,17 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
               <span className="size-2.5 rounded-full bg-amber-500/80 shadow-[0_0_6px_rgba(245,158,11,0.4)]" />
               <span className="size-2.5 rounded-full bg-emerald-500/80 shadow-[0_0_6px_rgba(16,185,129,0.4)]" />
             </div>
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-2 py-0.5 rounded-full shadow-2xs">
+            <div className="flex items-center gap-1.5 text-[13px] font-mono text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-2 py-0.5 rounded-full shadow-2xs">
               <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>LIVE RUNTIME</span>
             </div>
           </div>
 
           {/* Mini Interactive Code Viewport */}
-          <div className="relative z-10 font-mono text-[11px] leading-relaxed space-y-1 text-neutral-300">
+          <div className="relative z-10 font-mono text-[13px] leading-relaxed space-y-1 text-neutral-300">
             <div className="text-sky-300 font-semibold truncate">$ pip install {pkg}</div>
-            <div className="text-neutral-500 text-[10px] truncate">import {pkg.replace(/-/g, '_')} as engine</div>
-            <div className="text-emerald-400/90 text-[10px] flex items-center gap-1.5 pt-0.5">
+            <div className="text-neutral-500 text-[13px] truncate">import {pkg.replace(/-/g, '_')} as engine</div>
+            <div className="text-emerald-400/90 text-[13px] flex items-center gap-1.5 pt-0.5">
               <span>● latency: 18ms</span>
               <span>•</span>
               <span>throughput: 1.8k tps</span>
@@ -149,21 +149,21 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
           {/* Title Row */}
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="size-7 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center font-mono font-bold text-[11px] shrink-0 shadow-2xs">
+              <div className="size-7 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center font-mono font-bold text-[13px] shrink-0 shadow-2xs">
                 {initial}
               </div>
               <div>
                 <h4 className="font-bold text-[15px] text-neutral-900 dark:text-neutral-100 leading-tight">
                   {name}
                 </h4>
-                <p className="text-[11px] font-mono text-neutral-400 dark:text-neutral-500 mt-0.5">
+                <p className="text-[13px] font-mono text-neutral-400 dark:text-neutral-500 mt-0.5">
                   {domain}
                 </p>
               </div>
             </div>
 
             {stars && stars > 0 ? (
-              <span className="flex items-center gap-1 text-[11px] font-mono text-neutral-600 dark:text-neutral-400 bg-neutral-100/80 dark:bg-neutral-800/80 border border-neutral-200/50 dark:border-neutral-700/50 px-2 py-0.5 rounded-md">
+              <span className="flex items-center gap-1 text-[13px] font-mono text-neutral-600 dark:text-neutral-400 bg-neutral-100/80 dark:bg-neutral-800/80 border border-neutral-200/50 dark:border-neutral-700/50 px-2 py-0.5 rounded-md">
                 <Star className="size-3 text-amber-500 fill-amber-500" />
                 {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars}
               </span>
@@ -171,7 +171,7 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
           </div>
 
           {/* Description */}
-          <p className="text-[12px] text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed">
+          <p className="text-[13px] text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed">
             {desc}
           </p>
 
@@ -181,7 +181,7 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
               {item.tags.slice(0, 3).map((tag, idx) => (
                 <span
                   key={idx}
-                  className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-neutral-100/80 dark:bg-neutral-800/80 border border-neutral-200/40 dark:border-neutral-700/40 text-neutral-600 dark:text-neutral-300"
+                  className="px-1.5 py-0.5 rounded text-[13px] font-mono bg-neutral-100/80 dark:bg-neutral-800/80 border border-neutral-200/40 dark:border-neutral-700/40 text-neutral-600 dark:text-neutral-300"
                 >
                   #{tag}
                 </span>
@@ -190,7 +190,7 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
           )}
 
           {/* Footer Call to Action */}
-          <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between text-[11px] font-mono">
+          <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between text-[13px] font-mono">
             <span className="text-neutral-400 truncate max-w-[140px]">
               {category}
             </span>

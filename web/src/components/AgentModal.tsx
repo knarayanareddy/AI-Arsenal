@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { X, Sparkles, Play, Check, Copy, ExternalLink } from 'lucide-react';
 import { EntryItem } from '../types';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface AgentModalProps {
   isOpen: boolean;
@@ -13,6 +14,8 @@ export const AgentModal: React.FC<AgentModalProps> = ({
   onClose,
   allDocs,
 }) => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(rootRef, isOpen);
   const [selectedTool, setSelectedTool] = useState('search_arsenal');
   const [queryInput, setQueryInput] = useState('vLLM');
   const [idInput, setIdInput] = useState('vllm');
@@ -88,7 +91,14 @@ export const AgentModal: React.FC<AgentModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in" onClick={onClose}>
+    <div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Agent playground"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in"
+      onClick={onClose}
+    >
       <div 
         className="w-full max-w-3xl bg-surface border border-line rounded-card shadow-2xl overflow-hidden animate-modal flex flex-col max-h-[85vh]"
         onClick={(e) => e.stopPropagation()}

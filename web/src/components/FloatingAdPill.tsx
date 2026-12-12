@@ -41,7 +41,7 @@ export const FloatingAdPill: React.FC<FloatingAdPillProps> = ({ onSelectItem, al
       >
         <div className="flex items-center gap-3 w-full">
           {/* Icon */}
-          <div className="size-8 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-mono font-bold text-[11px] shrink-0 shadow-2xs">
+          <div className="size-8 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-mono font-bold text-[13px] shrink-0 shadow-2xs">
             {(current.name || current.title || '?').slice(0, 2).toUpperCase()}
           </div>
 
@@ -55,13 +55,13 @@ export const FloatingAdPill: React.FC<FloatingAdPillProps> = ({ onSelectItem, al
                 Featured
               </span>
             </div>
-            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
+            <p className="text-[13px] text-neutral-500 dark:text-neutral-400 truncate">
               {current.description || current.summary}
             </p>
           </div>
 
           {/* Button */}
-          <div className="h-7 px-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-[12px] font-medium flex items-center gap-0.5 shrink-0 group-hover:bg-sky-600 dark:group-hover:bg-neutral-200 transition-colors shadow-2xs">
+          <div className="h-7 px-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-[13px] font-medium flex items-center gap-0.5 shrink-0 group-hover:bg-sky-600 dark:group-hover:bg-neutral-200 transition-colors shadow-2xs">
             <span>View</span>
             <ArrowUpRight className="size-3" />
           </div>

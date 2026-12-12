@@ -118,7 +118,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <button
               key={h}
               onClick={() => onSelectHealth(isSelected ? '' : h)}
-              className={`h-8 px-2.5 rounded-control font-mono text-[11px] tap border flex items-center gap-1.5 ${
+              className={`h-8 px-2.5 rounded-control font-mono text-[13px] tap border flex items-center gap-1.5 ${
                 isSelected
                   ? 'bg-accent-tint text-accent-solid border-accent-solid/40 font-medium'
                   : 'bg-field text-ink-3 hover:text-ink border-line'

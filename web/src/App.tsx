@@ -330,15 +330,15 @@ export const App: React.FC = () => {
           {/* Main List or Split or Grid Section */}
           <div className="flex-1 pb-24">
             {loading ? (
-              <div className="py-32 flex flex-col items-center justify-center gap-3 text-neutral-400">
+              <div className="py-32 flex flex-col items-center justify-center gap-3 text-dim">
                 <Loader2 className="size-6 animate-spin text-sky-500" />
                 <span className="font-mono text-[13px]">Indexing {activeVertical} dataset...</span>
               </div>
             ) : loadError ? (
               <div className="py-32 flex flex-col items-center justify-center gap-3 px-6 text-center">
                 <AlertTriangle className="size-6 text-amber-500" />
-                <p className="text-[13px] font-mono text-neutral-600 dark:text-neutral-300 max-w-md">{loadError}</p>
-                <p className="text-[12px] text-neutral-400">The dataset file failed to load. Check your connection and retry.</p>
+                <p className="text-[13px] font-mono text-muted dark:text-neutral-300 max-w-md">{loadError}</p>
+                <p className="text-[13px] text-dim">The dataset file failed to load. Check your connection and retry.</p>
                 <button
                   onClick={() => {
                     setLoadError(null);

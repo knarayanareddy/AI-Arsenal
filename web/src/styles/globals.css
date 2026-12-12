@@ -18,7 +18,10 @@
   --line-strong: rgba(0, 0, 0, 0.16);
   --ink: #000000;
   --ink-2: #4b5563;
-  --ink-3: #9ca3af;
+  /* ink-3 was #9ca3af (2.5:1 on white — fails WCAG AA); zinc-500 = 4.9:1 */
+  --ink-3: #71717a;
+  /* Secondary text tone for the `text-muted` utility (AA on light bg) */
+  --c-muted: #52525b;
   --accent-solid: #00bbff;
   --accent-tint: rgba(0, 187, 255, 0.08);
   --accent-ink: #0284c7;
@@ -40,10 +43,20 @@
   --line-strong: rgba(255, 255, 255, 0.18);
   --ink: #ffffff;
   --ink-2: #94a3b8;
-  --ink-3: #64748b;
+  /* ink-3 was #64748b (4.05:1 on #08080a — just under AA); slate-400-ish = 6.6:1 */
+  --ink-3: #8b98ae;
+  --c-muted: #a1a1aa;
   --accent-solid: #00bbff;
   --accent-tint: rgba(0, 187, 255, 0.14);
   --accent-ink: #38bdf8;
+}
+
+/* Keyboard focus must be visible everywhere (review a11y finding: no
+   focus-visible rules). Uses the accent ink so it works on both themes. */
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 @layer base {
