@@ -180,8 +180,10 @@ This table is exhaustive for tools tagged with job = fine-tuning.
 | [llmfit](../model-layer/llmfit.md) | model layer | open-source | Yes | Yes | Yes | rust | recommended |
 | [Megatron-LM](../model-layer/megatron-lm.md) | model layer | open-source | Yes | Yes | Yes | python | solid-choice |
 | [MLX-LM](../model-layer/mlx-lm.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| [oneDNN](../model-layer/onednn.md) | model layer | open-source | Yes | Yes | Yes | cpp | best-in-class |
 | [OpenPipe ART](../model-layer/openpipe-art.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [OrchestraML](../orchestration/orchestraml.md) | orchestration | freemium | Yes | No | No | python | watching |
+| [Oumi](../model-layer/oumi-tool.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [PEFT](../model-layer/peft.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [PyTorch Lightning](../model-layer/pytorch-lightning.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [Ray](../serving-and-deployment/ray.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |

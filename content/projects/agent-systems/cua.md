@@ -13,10 +13,10 @@ org_or_maintainer: "Cua"
 tags: [agents, tool-use, benchmark, evaluation]
 maturity: beta
 cost_model: open-source
-github_stars: 22143
-github_stars_last_30d: 0
-trending_score: 68
-last_commit: "2026-09-03"
+github_stars: 35563
+github_stars_last_30d: 13420
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://github.com/trycua/cua#readme"
 demo_url: null
 paper_url: null

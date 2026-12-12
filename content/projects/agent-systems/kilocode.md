@@ -13,10 +13,10 @@ org_or_maintainer: "Kilo"
 tags: [code-gen, agents, tool-use, routing]
 maturity: beta
 cost_model: freemium
-github_stars: 27155
-github_stars_last_30d: 0
-trending_score: 71
-last_commit: "2026-09-03"
+github_stars: 28293
+github_stars_last_30d: 1138
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://github.com/Kilo-Org/kilocode#readme"
 demo_url: null
 paper_url: null

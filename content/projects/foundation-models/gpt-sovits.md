@@ -13,10 +13,10 @@ org_or_maintainer: "RVC-Boss (community)"
 tags: [multimodal, voice, fine-tuning, self-hosted]
 maturity: beta
 cost_model: open-source
-github_stars: 59564
+github_stars: 195
 github_stars_last_30d: 0
-trending_score: 48
-last_commit: "2026-06-20"
+trending_score: 11
+last_commit: "2026-11-11"
 docs_url: "https://github.com/RVC-Boss/GPT-SoVITS"
 demo_url: null
 paper_url: null

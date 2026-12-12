@@ -13,10 +13,10 @@ org_or_maintainer: usestrix
 tags: [agents, security]
 maturity: beta
 cost_model: freemium
-github_stars: 65378
-github_stars_last_30d: 0
-trending_score: 70
-last_commit: "2026-09-28"
+github_stars: 80166
+github_stars_last_30d: 14788
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://docs.strix.ai"
 demo_url: null
 paper_url: null

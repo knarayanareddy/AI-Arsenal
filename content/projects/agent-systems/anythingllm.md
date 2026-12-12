@@ -13,10 +13,10 @@ org_or_maintainer: "Mintplex Labs"
 tags: [rag, self-hosted, local]
 maturity: production
 cost_model: open-source
-github_stars: 66555
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-09-28"
+github_stars: 69150
+github_stars_last_30d: 2595
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://docs.anythingllm.com"
 demo_url: null
 paper_url: null

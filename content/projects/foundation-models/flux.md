@@ -13,9 +13,9 @@ org_or_maintainer: black-forest-labs
 tags: [multimodal, inference, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 26035
-github_stars_last_30d: 0
-trending_score: 45
+github_stars: 26107
+github_stars_last_30d: 72
+trending_score: 21
 last_commit: "2025-07-31"
 docs_url: "https://github.com/black-forest-labs/flux"
 demo_url: null

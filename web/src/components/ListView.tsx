@@ -1,18 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
-  Sparkles, 
-  ExternalLink, 
-  Eye, 
   Layers, 
-  Cpu, 
-  Zap, 
-  Bot, 
-  Database, 
-  Flame, 
-  ShieldCheck, 
-  Eye as VisionIcon,
-  Wrench,
-  FileText,
   Star
 } from 'lucide-react';
 import { EntryItem, VerticalId } from '../types';
@@ -33,6 +21,27 @@ interface ListViewProps {
   onSelectItem: (item: EntryItem) => void;
   activeHoverItem?: EntryItem | null;
   onHoverItemChange?: (item: EntryItem | null) => void;
+}
+
+// Small content-status pill so readers can tell reviewed entries from
+// unreviewed drafts at a glance (review quick win: "Show Draft badges").
+function getStatusPill(status?: string): React.ReactNode {
+  if (!status) return null;
+  const styles: Record<string, string> = {
+    draft: 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900',
+    reviewed: 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900',
+    verified: 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900',
+  };
+  const style = styles[status];
+  if (!style) return null;
+  return (
+    <span
+      className={`hidden sm:inline-block text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${style}`}
+      title={`Content status: ${status}`}
+    >
+      {status}
+    </span>
+  );
 }
 
 // Map entries to custom color and glyph
@@ -299,6 +308,8 @@ export const ListView: React.FC<ListViewProps> = ({
               const desc = item.description || item.summary || item.decision_summary || item.problem || '';
               const stars = item.github_stars;
               const isHovered = (hoveredItem?.id === item.id) || (activeHoverItem?.id === item.id);
+              const statusPill = getStatusPill(item.enrichment_status);
+              const bestFor = item.best_for && item.best_for[0];
 
               return (
                 <div
@@ -330,12 +341,20 @@ export const ListView: React.FC<ListViewProps> = ({
                       {name}
                     </span>
 
+                    {/* Content status (draft/reviewed/verified) — review quick win */}
+                    {statusPill}
+
                     {/* Middle dot */}
                     <span className="text-neutral-300 dark:text-neutral-600 select-none">•</span>
 
                     {/* Description */}
                     <span className="text-[13px] text-neutral-500 dark:text-neutral-400 truncate">
                       {desc}
+                      {bestFor && (
+                        <span className="text-neutral-400 dark:text-neutral-500">
+                          {' '}&nbsp;— Best for: {bestFor}
+                        </span>
+                      )}
                     </span>
                   </div>
 

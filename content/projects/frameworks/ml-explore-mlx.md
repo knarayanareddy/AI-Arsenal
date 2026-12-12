@@ -13,10 +13,10 @@ org_or_maintainer: "ml-explore"
 tags: [local]
 maturity: beta
 cost_model: open-source
-github_stars: 28582
-github_stars_last_30d: 0
-trending_score: 36
-last_commit: "2026-09-28"
+github_stars: 29478
+github_stars_last_30d: 896
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://ml-explore.github.io/mlx/"
 demo_url: null
 paper_url: null

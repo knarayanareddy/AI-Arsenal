@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 17
+trending_score: 16
 added_date: "2026-07-12"
 last_reviewed: "2026-10-24"
 added_by: maintainer
@@ -40,7 +40,7 @@ tags:
   - "fine-tuning"
 maturity: beta
 cost_model: open-source
-github_stars: 6372
+github_stars: 6389
 last_commit: "2024-08-10"
 docs_url: https://github.com/yl4579/StyleTTS2
 phase: foundation-model

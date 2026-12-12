@@ -784,7 +784,11 @@ let checked = 0;
 
 for (const file of await getEntryFiles(changedOnly ? getChangedMarkdownFiles().filter(isContentEntryCandidate) : null)) {
   if (fix && await fixTextFile(file)) fixed += 1;
-  const { data, content, hasFrontmatter } = await readMarkdown(file);
+  const { data, content, hasFrontmatter, parseError } = await readMarkdown(file);
+  if (parseError) {
+    errors.push(`${file}: frontmatter parse error: ${parseError}`);
+    continue;
+  }
   if (!hasFrontmatter) continue;
   const type = inferEntryType(file, data);
   let required;

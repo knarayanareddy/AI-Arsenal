@@ -13,10 +13,10 @@ org_or_maintainer: "kagent-dev"
 tags: [agents, kubernetes, tool-use]
 maturity: alpha
 cost_model: open-source
-github_stars: 3876
-github_stars_last_30d: 0
-trending_score: 29
-last_commit: "2026-09-28"
+github_stars: 4722
+github_stars_last_30d: 846
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://kagent.dev"
 demo_url: null
 paper_url: null

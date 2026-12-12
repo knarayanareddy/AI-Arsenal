@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 369
+trending_score: 45
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - "foundational"
 maturity: beta
 cost_model: open-source
-github_stars: 20237
-last_commit: "2026-06-09"
+github_stars: 20606
+last_commit: "2026-10-29"
 docs_url: https://gpt-oss.com
 phase: foundation-model
 domain:

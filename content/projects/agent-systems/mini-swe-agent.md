@@ -13,10 +13,10 @@ org_or_maintainer: "SWE-agent (Princeton & Stanford)"
 tags: [code-gen, agents, tool-use, docker]
 maturity: production
 cost_model: open-source
-github_stars: 6933
-github_stars_last_30d: 0
+github_stars: 10528
+github_stars_last_30d: 3595
 trending_score: 55
-last_commit: "2026-09-03"
+last_commit: "2026-12-08"
 docs_url: "https://mini-swe-agent.com/latest/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2405.15793"

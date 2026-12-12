@@ -12,10 +12,10 @@ primary_language: Go
 tags: [efficiency, structured-output, routing, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 108165
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-28"
+github_stars: 126368
+github_stars_last_30d: 18203
+trending_score: 55
+last_commit: "2026-12-08"
 docs_url: "https://docs.caveman.so/docs/quickstart"
 demo_url: null
 phase: framework

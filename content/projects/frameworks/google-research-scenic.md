@@ -13,10 +13,10 @@ org_or_maintainer: "google-research"
 tags: [vision, jax, research, training]
 maturity: production
 cost_model: open-source
-github_stars: 3838
-github_stars_last_30d: 0
-trending_score: 29
-last_commit: "2026-09-28"
+github_stars: 3853
+github_stars_last_30d: 15
+trending_score: 16
+last_commit: "2026-10-31"
 docs_url: "https://github.com/google-research/scenic"
 demo_url: null
 paper_url: null

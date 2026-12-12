@@ -264,7 +264,7 @@ Field: `confidence`. An honest signal of how settled the tradeoffs in this entry
 
 ## Stack / Language
 
-`python` | `typescript` | `rust` | `go` | `java` | `ruby` | `cpp` | `julia` | `polyglot`
+`python` | `typescript` | `rust` | `go` | `java` | `kotlin` | `php` | `swift` | `zig` | `ruby` | `cpp` | `julia` | `polyglot`
 
 ## Primary Languages
 
@@ -278,7 +278,7 @@ Field: `confidence`. An honest signal of how settled the tradeoffs in this entry
 
 ### Capability Tags
 
-`streaming` | `batching` | `caching` | `quantization` | `distillation` | `alignment` | `rlhf` | `reasoning` | `tool-use` | `structured-output` | `memory` | `planning` | `routing` | `orchestration` | `graphs` | `stateful` | `retrieval` | `chunking` | `tracing` | `monitoring` | `guardrails` | `security` | `transformers` | `attention` | `efficiency`
+`streaming` | `batching` | `caching` | `quantization` | `distillation` | `alignment` | `rlhf` | `reasoning` | `tool-use` | `structured-output` | `memory` | `planning` | `routing` | `orchestration` | `graphs` | `stateful` | `retrieval` | `chunking` | `tracing` | `monitoring` | `guardrails` | `security` | `transformers` | `attention` | `efficiency` | `mcp`
 
 ### Infrastructure Tags
 

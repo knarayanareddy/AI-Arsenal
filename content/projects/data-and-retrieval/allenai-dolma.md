@@ -13,9 +13,9 @@ org_or_maintainer: "allenai"
 tags: [training, data]
 maturity: production
 cost_model: open-source
-github_stars: 1548
-github_stars_last_30d: 0
-trending_score: 25
+github_stars: 1571
+github_stars_last_30d: 23
+trending_score: 17
 last_commit: "2026-08-24"
 docs_url: "https://allenai.github.io/dolma/"
 demo_url: null

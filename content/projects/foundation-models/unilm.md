@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 99
+trending_score: 23
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -39,8 +39,8 @@ tags:
   - "self-hosted"
 maturity: beta
 cost_model: open-source
-github_stars: 22157
-last_commit: "2026-01-23"
+github_stars: 22256
+last_commit: "2026-09-21"
 docs_url: https://github.com/microsoft/unilm
 phase: foundation-model
 domain:

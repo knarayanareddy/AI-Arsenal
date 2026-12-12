@@ -13,10 +13,10 @@ org_or_maintainer: "PyTorch"
 tags: [training, pytorch, fine-tuning, efficiency]
 maturity: beta
 cost_model: open-source
-github_stars: 5697
-github_stars_last_30d: 0
-trending_score: 48
-last_commit: "2026-09-03"
+github_stars: 6082
+github_stars_last_30d: 385
+trending_score: 46
+last_commit: "2026-12-12"
 docs_url: "https://github.com/pytorch/torchtitan#readme"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2410.06511"

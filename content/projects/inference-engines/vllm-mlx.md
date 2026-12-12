@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 227
+trending_score: 33
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - "local"
 maturity: alpha
 cost_model: open-source
-github_stars: 1446
-last_commit: "2026-06-28"
+github_stars: 1673
+last_commit: "2026-12-01"
 docs_url: https://github.com/waybarrios/vllm-mlx
 phase: inference-engine
 domain:

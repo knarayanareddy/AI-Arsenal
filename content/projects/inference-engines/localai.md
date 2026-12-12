@@ -13,10 +13,10 @@ org_or_maintainer: mudler
 tags: [llm, self-hosted, inference]
 maturity: production
 cost_model: open-source
-github_stars: 47415
-github_stars_last_30d: 0
-trending_score: 58
-last_commit: "2026-07-08"
+github_stars: 50835
+github_stars_last_30d: 3420
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://localai.io"
 demo_url: null
 paper_url: null
@@ -37,7 +37,7 @@ upstream_dependencies: [llama-cpp]
 downstream_consumers: []
 alternatives: [ollama, vllm]
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: localai-tool
 enrichment_status: draft
 enrichment_notes: Stars (47.4k), MIT, Go, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. Multi-modality endpoint coverage per official docs; throughput comparisons are qualitative positioning, not benchmarked here.
 added_date: "2026-07-08"

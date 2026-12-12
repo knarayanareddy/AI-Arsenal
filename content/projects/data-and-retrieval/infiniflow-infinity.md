@@ -13,10 +13,10 @@ org_or_maintainer: "infiniflow"
 tags: [embeddings, retrieval, rag]
 maturity: production
 cost_model: open-source
-github_stars: 4725
-github_stars_last_30d: 0
-trending_score: 29
-last_commit: "2026-09-23"
+github_stars: 4794
+github_stars_last_30d: 69
+trending_score: 21
+last_commit: "2026-12-12"
 docs_url: "https://infinityai.org"
 demo_url: null
 paper_url: null

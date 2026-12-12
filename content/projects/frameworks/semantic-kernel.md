@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, tool-use, planning]
 maturity: production
 cost_model: open-source
-github_stars: 28114
-github_stars_last_30d: 28114
-trending_score: 70
-last_commit: "2026-06-12"
+github_stars: 28875
+github_stars_last_30d: 761
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: null
 demo_url: null
 paper_url: null

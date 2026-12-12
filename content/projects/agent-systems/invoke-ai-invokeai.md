@@ -13,10 +13,10 @@ org_or_maintainer: "invoke-ai"
 tags: [vision, tool-use, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 28309
-github_stars_last_30d: 0
-trending_score: 36
-last_commit: "2026-09-27"
+github_stars: 29335
+github_stars_last_30d: 1026
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://invoke-ai.github.io/InvokeAI/"
 demo_url: null
 paper_url: null

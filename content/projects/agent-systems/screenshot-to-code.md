@@ -13,10 +13,10 @@ org_or_maintainer: abi
 tags: [code-gen, multimodal, vision]
 maturity: production
 cost_model: open-source
-github_stars: 73211
-github_stars_last_30d: 0
-trending_score: 60
-last_commit: "2026-07-07"
+github_stars: 81764
+github_stars_last_30d: 8553
+trending_score: 55
+last_commit: "2026-11-15"
 docs_url: "https://github.com/abi/screenshot-to-code#readme"
 demo_url: "https://screenshottocode.com"
 paper_url: null

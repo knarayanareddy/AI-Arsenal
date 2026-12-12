@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 191
+trending_score: 30
 added_date: "2026-07-12"
 last_reviewed: "2026-10-24"
 added_by: maintainer
@@ -39,7 +39,7 @@ tags:
   - "inference"
 maturity: production
 cost_model: open-source
-github_stars: 55055
+github_stars: 55246
 last_commit: "2024-09-18"
 docs_url: https://ai.meta.com/research/publications/segment-anything/
 phase: foundation-model

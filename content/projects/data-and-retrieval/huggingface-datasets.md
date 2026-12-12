@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [data, streaming, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 22014
-github_stars_last_30d: 0
-trending_score: 35
-last_commit: "2026-09-28"
+github_stars: 22236
+github_stars_last_30d: 222
+trending_score: 33
+last_commit: "2026-12-10"
 docs_url: "https://huggingface.co/docs/datasets"
 demo_url: null
 paper_url: null

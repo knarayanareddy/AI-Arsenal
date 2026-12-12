@@ -13,10 +13,10 @@ org_or_maintainer: microsoft
 tags: [inference, efficiency, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 21037
+github_stars: 144
 github_stars_last_30d: 0
-trending_score: 40
-last_commit: "2026-07-08"
+trending_score: 11
+last_commit: "2026-12-12"
 docs_url: "https://onnxruntime.ai/docs/"
 demo_url: null
 paper_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [multimodal, fine-tuning]
 maturity: production
 cost_model: open-source
-github_stars: 166755
-github_stars_last_30d: 0
-trending_score: 42
-last_commit: "2026-09-28"
+github_stars: 169754
+github_stars_last_30d: 2999
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://huggingface.co/docs/transformers"
 demo_url: null
 paper_url: null

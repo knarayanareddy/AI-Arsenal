@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 10
+trending_score: 16
 added_date: "2026-07-12"
 last_reviewed: "2026-10-24"
 added_by: maintainer
@@ -39,7 +39,7 @@ tags:
   - "self-hosted"
 maturity: beta
 cost_model: open-source
-github_stars: 3961
+github_stars: 3971
 last_commit: "2026-09-06"
 docs_url: https://nunchaku.tech/docs/nunchaku/
 phase: inference-engine

@@ -13,9 +13,9 @@ org_or_maintainer: "karpathy"
 tags: [llm, pytorch, fine-tuning]
 maturity: alpha
 cost_model: open-source
-github_stars: 58303
-github_stars_last_30d: 0
-trending_score: 37
+github_stars: 61281
+github_stars_last_30d: 2978
+trending_score: 55
 last_commit: "2026-09-07"
 docs_url: null
 demo_url: null

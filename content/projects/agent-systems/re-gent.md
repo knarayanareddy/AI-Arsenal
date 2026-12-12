@@ -12,10 +12,10 @@ primary_language: Go
 tags: [observability, data]
 maturity: beta
 cost_model: open-source
-github_stars: 795
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-07-02"
+github_stars: 808
+github_stars_last_30d: 13
+trending_score: 16
+last_commit: "2026-11-11"
 docs_url: "https://github.com/regent-vcs/re_gent#readme"
 demo_url: null
 phase: agent-system

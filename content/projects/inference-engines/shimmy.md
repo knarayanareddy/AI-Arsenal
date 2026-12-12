@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 401
+trending_score: 47
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - "efficiency"
 maturity: beta
 cost_model: self-hostable
-github_stars: 5652
-last_commit: "2026-06-30"
+github_stars: 6053
+last_commit: "2026-11-12"
 docs_url: https://github.com/Michael-A-Kuykendall/shimmy
 phase: inference-engine
 domain:

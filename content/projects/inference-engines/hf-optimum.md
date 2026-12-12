@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 108
+trending_score: 24
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -39,8 +39,8 @@ tags:
   - "fine-tuning"
 maturity: production
 cost_model: open-source
-github_stars: 3438
-last_commit: "2026-07-07"
+github_stars: 3546
+last_commit: "2026-12-07"
 docs_url: https://huggingface.co/docs/optimum/
 phase: inference-engine
 domain:

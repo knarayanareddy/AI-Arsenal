@@ -12,10 +12,10 @@ primary_language: Other
 tags: [tool-use, code-gen, openai]
 maturity: beta
 cost_model: open-source
-github_stars: 2065
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-20"
+github_stars: 2101
+github_stars_last_30d: 36
+trending_score: 18
+last_commit: "2026-10-01"
 docs_url: "https://rebel0789.github.io/codexpro/"
 demo_url: null
 phase: agent-system

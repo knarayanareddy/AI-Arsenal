@@ -13,10 +13,10 @@ org_or_maintainer: "HKU Data Intelligence Lab (HKUDS)"
 tags: [rag, retrieval, embeddings, llm]
 maturity: beta
 cost_model: open-source
-github_stars: 37469
-github_stars_last_30d: 0
-trending_score: 45
-last_commit: "2026-07-08"
+github_stars: 41135
+github_stars_last_30d: 3666
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://github.com/HKUDS/LightRAG"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2410.05779"

@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [evaluation, tracing, observability, llm]
 maturity: beta
 cost_model: usage-based
-github_stars: 28
-github_stars_last_30d: 0
-trending_score: 15
-last_commit: "2026-09-28"
+github_stars: 33
+github_stars_last_30d: 5
+trending_score: 8
+last_commit: "2026-12-11"
 docs_url: "https://www.braintrust.dev/docs/reference/sdks/typescript"
 demo_url: null
 paper_url: null

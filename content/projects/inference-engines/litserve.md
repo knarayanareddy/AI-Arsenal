@@ -13,10 +13,10 @@ org_or_maintainer: "Lightning AI"
 tags: [inference, self-hosted, llm]
 maturity: beta
 cost_model: open-source
-github_stars: 3910
-github_stars_last_30d: 0
-trending_score: 32
-last_commit: "2026-07-06"
+github_stars: 4033
+github_stars_last_30d: 123
+trending_score: 25
+last_commit: "2026-12-09"
 docs_url: "https://lightning.ai/docs/litserve"
 demo_url: null
 paper_url: null

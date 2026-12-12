@@ -13,9 +13,9 @@ org_or_maintainer: Cleanlab
 tags: [embeddings, llm]
 maturity: production
 cost_model: open-source
-github_stars: 11682
-github_stars_last_30d: 0
-trending_score: 50
+github_stars: 11779
+github_stars_last_30d: 97
+trending_score: 23
 last_commit: "2026-01-13"
 docs_url: "https://docs.cleanlab.ai"
 demo_url: null

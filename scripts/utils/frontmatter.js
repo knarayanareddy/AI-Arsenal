@@ -25,9 +25,19 @@ export async function getMarkdownFiles(pattern = CONTENT_GLOB) {
 
 export async function readMarkdown(filePath) {
   const raw = await fs.readFile(filePath, 'utf8');
-  const parsed = matter(raw);
   const hasFrontmatter = raw.trimStart().startsWith('---');
-  return { raw, data: parsed.data ?? {}, content: parsed.content ?? '', hasFrontmatter };
+  try {
+    const parsed = matter(raw);
+    return { raw, data: parsed.data ?? {}, content: parsed.content ?? '', hasFrontmatter, parseError: null };
+  } catch (error) {
+    // Malformed YAML must not crash the whole validation run with a stack
+    // trace — surface a per-file parse error instead (review P0: two bad
+    // files red-lit the toolchain while validators crashed instead of
+    // reporting file-by-file). Collapse js-yaml's multi-line code frame so
+    // each failure stays one greppable line per file.
+    const message = String(error.message ?? error).replace(/\s*\n\s*/g, ' ').trim();
+    return { raw, data: {}, content: '', hasFrontmatter, parseError: message };
+  }
 }
 
 export async function getEntryFiles(files = null) {

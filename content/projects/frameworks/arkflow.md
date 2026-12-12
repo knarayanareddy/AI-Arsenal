@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 22
+trending_score: 17
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - "efficiency"
 maturity: alpha
 cost_model: open-source
-github_stars: 1296
-last_commit: "2026-06-20"
+github_stars: 1318
+last_commit: "2026-12-12"
 docs_url: https://arkflow-rs.com/docs/intro/
 phase: framework
 domain:

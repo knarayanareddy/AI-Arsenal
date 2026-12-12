@@ -6,6 +6,19 @@ interface SubmitModalProps {
   onClose: () => void;
 }
 
+// Submissions become real GitHub issues via the repo's add-project issue
+// form. The old flow claimed "our automated scraper and verification agent
+// will analyze the repository" — no such automation exists (review finding).
+const ISSUE_TEMPLATE_URL = 'https://github.com/knarayanareddy/AI-Arsenal/issues/new';
+const CATEGORY_TO_TEMPLATE: Record<string, string> = {
+  'Inference & Serving': 'llms',
+  'Autonomous Agents': 'agents',
+  'RAG & Vector Retrieval': 'rag',
+  'Fine-Tuning & Training': 'tooling',
+  'Evals & Guardrails': 'evaluation',
+  'Multimodal & Vision': 'multimodal',
+};
+
 export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
@@ -17,6 +30,16 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const params = new URLSearchParams({
+      template: 'add-project.yml',
+      title: `[PROJECT] ${name}`,
+      'project-name': name,
+      'github-url': url,
+      description,
+    });
+    const mappedCategory = CATEGORY_TO_TEMPLATE[category];
+    if (mappedCategory) params.set('category', mappedCategory);
+    window.open(`${ISSUE_TEMPLATE_URL}?${params.toString()}`, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
@@ -24,7 +47,7 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
       setUrl('');
       setDescription('');
       onClose();
-    }, 2000);
+    }, 3500);
   };
 
   return (
@@ -32,6 +55,7 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
       <div className="w-full max-w-md bg-white dark:bg-[#0f1016] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 p-6 relative">
         <button
           onClick={onClose}
+          aria-label="Close submit dialog"
           className="absolute top-4 right-4 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
         >
           <X className="size-4" />
@@ -43,10 +67,12 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
               <Check className="size-6" />
             </div>
             <h3 className="text-[17px] font-bold text-neutral-900 dark:text-neutral-100">
-              Submission Received
+              GitHub issue form opened
             </h3>
             <p className="text-[13px] text-neutral-500 max-w-xs mx-auto">
-              Thank you! Our automated scraper and verification agent will analyze the repository and index it into AI Arsenal.
+              Finish filling in the required fields (maturity, why it belongs) in the new tab.
+              Submissions land as issues labeled <span className="font-mono text-[12px]">needs-review</span> and are
+              indexed by a maintainer — nothing is auto-published.
             </p>
           </div>
         ) : (

@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, memory, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 25023
-github_stars_last_30d: 0
-trending_score: 40
-last_commit: "2026-06-13"
+github_stars: 30162
+github_stars_last_30d: 5140
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://mastra.ai/docs"
 demo_url: null
 paper_url: null
@@ -37,7 +37,7 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: [langgraph, crewai]
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: mastra-tool
 enrichment_status: draft
 enrichment_notes: Limited independent third-party production evidence found; assessment is based on the project's public positioning and GitHub repository rather than a technical report or case study.
 added_date: "2026-06-13"

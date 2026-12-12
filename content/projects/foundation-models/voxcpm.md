@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 10832
+trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - "llm"
 maturity: beta
 cost_model: open-source
-github_stars: 33194
-last_commit: "2026-07-08"
+github_stars: 44026
+last_commit: "2026-11-09"
 docs_url: https://voxcpm.com
 phase: foundation-model
 domain:

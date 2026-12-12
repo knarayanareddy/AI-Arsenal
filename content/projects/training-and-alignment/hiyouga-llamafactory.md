@@ -13,10 +13,10 @@ org_or_maintainer: "hiyouga"
 tags: [fine-tuning, rlhf, llm]
 maturity: production
 cost_model: open-source
-github_stars: 75142
-github_stars_last_30d: 0
-trending_score: 39
-last_commit: "2026-09-28"
+github_stars: 76528
+github_stars_last_30d: 1386
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://llamafactory.readthedocs.io"
 demo_url: null
 paper_url: null

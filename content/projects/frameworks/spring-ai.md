@@ -13,10 +13,10 @@ org_or_maintainer: "Broadcom (Spring team)"
 tags: [agents, rag, structured-output]
 maturity: production
 cost_model: open-source
-github_stars: 9086
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-07-08"
+github_stars: 9749
+github_stars_last_30d: 663
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://docs.spring.io/spring-ai/reference/"
 demo_url: null
 paper_url: null

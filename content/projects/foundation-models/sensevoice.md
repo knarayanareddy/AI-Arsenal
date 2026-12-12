@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 340
+trending_score: 42
 added_date: "2026-07-12"
 last_reviewed: "2026-10-24"
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - "self-hosted"
 maturity: beta
 cost_model: open-source
-github_stars: 9578
-last_commit: "2026-09-30"
+github_stars: 9918
+last_commit: "2026-12-11"
 docs_url: https://fun-audio-llm.github.io/
 phase: foundation-model
 domain:

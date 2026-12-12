@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [data, retrieval, tool-use]
 maturity: production
 cost_model: freemium
-github_stars: 185940
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-09-28"
+github_stars: 219728
+github_stars_last_30d: 33788
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://docs.firecrawl.dev"
 demo_url: null
 paper_url: null

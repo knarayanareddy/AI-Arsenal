@@ -13,10 +13,10 @@ org_or_maintainer: "OpenRLHF"
 tags: [fine-tuning, alignment, llm]
 maturity: production
 cost_model: open-source
-github_stars: 9769
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-07-06"
+github_stars: 10219
+github_stars_last_30d: 450
+trending_score: 51
+last_commit: "2026-11-27"
 docs_url: "https://openrlhf.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: Meta AI (FAIR)
 tags: [vision, training, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 34599
-github_stars_last_30d: 0
-trending_score: 55
-last_commit: "2026-06-07"
+github_stars: 35028
+github_stars_last_30d: 429
+trending_score: 49
+last_commit: "2026-12-08"
 docs_url: "https://detectron2.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: null

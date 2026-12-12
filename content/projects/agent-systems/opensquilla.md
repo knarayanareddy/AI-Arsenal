@@ -12,10 +12,10 @@ primary_language: Python
 tags: [routing, efficiency, memory]
 maturity: beta
 cost_model: open-source
-github_stars: 7062
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-28"
+github_stars: 7182
+github_stars_last_30d: 120
+trending_score: 25
+last_commit: "2026-12-12"
 docs_url: "https://opensquilla.ai/"
 demo_url: null
 phase: agent-system

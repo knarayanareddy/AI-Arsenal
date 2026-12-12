@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 901
+trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -42,9 +42,9 @@ tags:
   - "efficiency"
 maturity: beta
 cost_model: open-source
-github_stars: 7531
-last_commit: "2026-07-10"
-docs_url: https://blaizzy.github.io/mlx-audio/
+github_stars: 8432
+last_commit: "2026-12-12"
+docs_url: https://github.com/Blaizzy/mlx-audio
 phase: foundation-model
 domain:
   - "audio"
@@ -111,4 +111,4 @@ MLX Audio complements the catalog's local-inference and voice entries. Use the A
 ## Resources
 
 - [Official source](https://github.com/Blaizzy/mlx-audio)
-- [Documentation](https://blaizzy.github.io/mlx-audio/)
+- [Documentation](https://github.com/Blaizzy/mlx-audio)

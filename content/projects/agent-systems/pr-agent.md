@@ -13,10 +13,10 @@ org_or_maintainer: "The PR-Agent project"
 tags: [code-gen, agents, evaluation, guardrails]
 maturity: production
 cost_model: open-source
-github_stars: 12832
-github_stars_last_30d: 0
-trending_score: 58
-last_commit: "2026-09-03"
+github_stars: 17037
+github_stars_last_30d: 4205
+trending_score: 55
+last_commit: "2026-12-07"
 docs_url: "https://github.com/The-PR-Agent/pr-agent#readme"
 demo_url: null
 paper_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: "QwenAudio"
 tags: [multimodal, voice, inference, self-hosted]
 maturity: beta
 cost_model: open-source
-github_stars: 24112
-github_stars_last_30d: 0
-trending_score: 40
-last_commit: "2026-05-25"
+github_stars: 24729
+github_stars_last_30d: 617
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://github.com/QwenAudio/CosyVoice"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2412.10117"

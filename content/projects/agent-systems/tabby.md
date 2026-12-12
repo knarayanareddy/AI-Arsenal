@@ -13,9 +13,9 @@ org_or_maintainer: TabbyML
 tags: [self-hosted, agents]
 maturity: production
 cost_model: self-hostable
-github_stars: 33890
-github_stars_last_30d: 0
-trending_score: 55
+github_stars: 33940
+github_stars_last_30d: 50
+trending_score: 19
 last_commit: "2026-06-30"
 docs_url: "https://tabby.tabbyml.com/docs/welcome/"
 demo_url: null
@@ -43,7 +43,7 @@ reviewed_by: maintainer
 buzz_sources:
   - {"source":"github-trending","url":"https://github.com/TabbyML/tabby","date":"2026-07-08","description":"33.6k stars, Rust, org-backed active development"}
 featured: false
-status: active
+status: archived
 ---
 
 ## Overview

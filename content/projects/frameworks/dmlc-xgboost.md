@@ -13,10 +13,10 @@ org_or_maintainer: "dmlc"
 tags: [pytorch, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 28801
-github_stars_last_30d: 0
-trending_score: 36
-last_commit: "2026-09-28"
+github_stars: 29070
+github_stars_last_30d: 269
+trending_score: 37
+last_commit: "2026-12-11"
 docs_url: "https://xgboost.readthedocs.io/"
 demo_url: null
 paper_url: null

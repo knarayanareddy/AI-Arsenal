@@ -13,10 +13,10 @@ org_or_maintainer: "Comfy Org"
 tags: [multimodal, orchestration, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 142561
+github_stars: 151046
 github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-10-24"
+trending_score: 15
+last_commit: "2026-12-12"
 docs_url: "https://docs.comfy.org"
 demo_url: null
 paper_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: "NVIDIA"
 tags: [inference, pytorch, quantization]
 maturity: production
 cost_model: open-source
-github_stars: 13369
-github_stars_last_30d: 0
-trending_score: 33
-last_commit: "2026-09-22"
+github_stars: 13514
+github_stars_last_30d: 145
+trending_score: 27
+last_commit: "2026-12-11"
 docs_url: "https://developer.nvidia.com/tensorrt"
 demo_url: null
 paper_url: null

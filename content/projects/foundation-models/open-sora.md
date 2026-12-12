@@ -13,9 +13,9 @@ org_or_maintainer: "HPC-AI Tech"
 tags: [multimodal, vision, inference, self-hosted]
 maturity: beta
 cost_model: open-source
-github_stars: 29172
-github_stars_last_30d: 0
-trending_score: 40
+github_stars: 29984
+github_stars_last_30d: 812
+trending_score: 55
 last_commit: "2026-04-09"
 docs_url: "https://github.com/hpcaitech/Open-Sora"
 demo_url: null

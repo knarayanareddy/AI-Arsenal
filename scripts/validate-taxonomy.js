@@ -11,7 +11,11 @@ const errors = [];
 let checked = 0;
 
 for (const file of files) {
-  const { data, hasFrontmatter } = await readMarkdown(file);
+  const { data, hasFrontmatter, parseError } = await readMarkdown(file);
+  if (parseError) {
+    errors.push(`${file}: frontmatter parse error: ${parseError}`);
+    continue;
+  }
   if (!hasFrontmatter) continue; // validate-schema reports this.
   const type = inferEntryType(file, data);
 

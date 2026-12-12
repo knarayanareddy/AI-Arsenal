@@ -12,10 +12,10 @@ primary_language: Other
 tags: [memory, rag, graphs]
 maturity: alpha
 cost_model: open-source
-github_stars: 1079
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-21"
+github_stars: 1173
+github_stars_last_30d: 94
+trending_score: 23
+last_commit: "2026-11-01"
 docs_url: "https://diamantai.substack.com/"
 demo_url: null
 phase: framework

@@ -156,7 +156,10 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [AI Engineering From Scratch](../dx-and-tooling/ai-engineering-from-scratch.md) | dx and tooling | open-source | Yes | Yes | Yes | python, rust, typescript | recommended |
 | [Aider](../dx-and-tooling/aider.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
 | [Hugging Face AI Sheets](../data-ingestion/aisheets.md) | data ingestion | open-source | Yes | Yes | Yes | typescript | watching |
+| [awesome-ai-apps](../dx-and-tooling/awesome-ai-apps.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
 | [Awesome-AITools](../dx-and-tooling/awesome-aitools.md) | dx and tooling | open-source | Yes | No | Yes | polyglot | solid-choice |
+| [awesome-llm-agents](../orchestration/awesome-llm-agents.md) | orchestration | open-source | Yes | No | Yes | python | solid-choice |
+| [awesome-prompts](../orchestration/awesome-prompts.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [Chainlit](../dx-and-tooling/chainlit.md) | dx and tooling | open-source | Yes | Yes | Yes | python, typescript | use-with-caution |
 | [Chrome DevTools MCP](../dx-and-tooling/chrome-devtools-mcp.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
 | [Claude Code](../dx-and-tooling/claude-code.md) | dx and tooling | usage-based | No | No | No | typescript | best-in-class |
@@ -181,6 +184,7 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Manus](../orchestration/manus.md) | orchestration | paid | No | No | No | python | watching |
 | [marimo](../dx-and-tooling/marimo.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
 | [Mesop](../dx-and-tooling/mesop.md) | dx and tooling | open-source | Yes | Yes | Yes | python | deprecated |
+| [ml-engineering](../dx-and-tooling/ml-engineering.md) | dx and tooling | open-source | Yes | Yes | Yes | python | best-in-class |
 | [n8n](../orchestration/n8n.md) | orchestration | self-hostable | Yes | Yes | Yes | typescript | recommended |
 | [Open WebUI](../dx-and-tooling/open-webui.md) | dx and tooling | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
 | [OpenAI Codex CLI](../dx-and-tooling/openai-codex-cli.md) | dx and tooling | usage-based | No | No | Yes | rust | recommended |

@@ -2,7 +2,6 @@
 import fs from 'node:fs/promises';
 import { unlinkSync } from 'node:fs';
 import path from 'node:path';
-import matter from './utils/safe-matter.js';
 import chalk from 'chalk';
 import { getEntryFiles, readMarkdown, inferEntryType } from './utils/frontmatter.js';
 import { fetchGitHubRepo, parseGitHubRepo } from './utils/github-api.js';
@@ -35,6 +34,41 @@ process.on('exit', () => {
   if (!lockHandle) return;
   try { unlinkSync(lockPath); } catch {}
 });
+
+// Surgical frontmatter update: rewrite only the fields this script owns,
+// in place, so a star refresh does not reflow the whole YAML block (js-yaml
+// round-trips flow arrays to block style, which turned a metrics refresh into
+// a ~100-line diff per file and hid the real change from reviewers).
+function applyFrontmatterFields(raw, data, fields) {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) return raw;
+  let frontmatter = match[1];
+  const serialize = (value) => {
+    if (typeof value === 'number') return String(value);
+    if (typeof value === 'boolean') return String(value);
+    const text = String(value);
+    // Date-like and colon-bearing strings need quoting to survive re-parsing.
+    return /^[\w./-]+$/.test(text) && !/^\d{4}-\d{2}-\d{2}$/.test(text)
+      ? text
+      : JSON.stringify(text);
+  };
+  let insertionAnchor = null;
+  for (const field of fields) {
+    if (!(field in data)) continue;
+    const line = `${field}: ${serialize(data[field])}`;
+    const pattern = new RegExp(`^${field}:.*$`, 'm');
+    if (pattern.test(frontmatter)) {
+      frontmatter = frontmatter.replace(pattern, line);
+    } else if (field === 'github_stars_last_30d') {
+      insertionAnchor = insertionAnchor ?? 'github_stars';
+      const anchorPattern = new RegExp(`^${insertionAnchor}:.*$`, 'm');
+      if (anchorPattern.test(frontmatter)) {
+        frontmatter = frontmatter.replace(anchorPattern, (m) => `${m}\n${line}`);
+      }
+    }
+  }
+  return raw.replace(match[0], `---\n${frontmatter}\n---`);
+}
 
 async function run() {
 let cache = { generated_at: null, repos: {} };
@@ -91,7 +125,16 @@ for (const file of await getEntryFiles()) {
     // Recompute trending score immediately so that running only this
     // script still yields a consistent data layer (S-23 fix).
     parsed.data.trending_score = calculateTrendingScore(parsed.data, cache.repos[key]);
-    if (!dryRun) await fs.writeFile(file, matter.stringify(parsed.content, parsed.data));
+    if (!dryRun) {
+      const next = applyFrontmatterFields(parsed.raw, parsed.data, [
+        'github_stars',
+        'github_stars_last_30d',
+        'last_commit',
+        'trending_score',
+        'status'
+      ]);
+      await fs.writeFile(file, next);
+    }
     updated += 1;
     await new Promise((resolve) => setTimeout(resolve, 200));
   } catch (error) {

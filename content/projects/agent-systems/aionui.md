@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [agents, community-favorite]
 maturity: beta
 cost_model: open-source
-github_stars: 33185
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-09"
+github_stars: 34825
+github_stars_last_30d: 1640
+trending_score: 55
+last_commit: "2026-11-05"
 docs_url: "https://www.aionui.com"
 demo_url: null
 phase: agent-system

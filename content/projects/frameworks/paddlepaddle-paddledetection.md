@@ -13,9 +13,9 @@ org_or_maintainer: "PaddlePaddle"
 tags: [vision]
 maturity: production
 cost_model: open-source
-github_stars: 14434
-github_stars_last_30d: 0
-trending_score: 30
+github_stars: 14508
+github_stars_last_30d: 74
+trending_score: 21
 last_commit: "2026-05-28"
 docs_url: null
 demo_url: null

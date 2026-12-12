@@ -19,7 +19,7 @@ reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 0
-trending_score: 0
+trending_score: 15
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -40,7 +40,7 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 5636
-last_commit: "2026-07-07"
+last_commit: "2026-10-06"
 docs_url: https://mmf.sh/
 phase: framework
 domain:

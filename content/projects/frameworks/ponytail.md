@@ -12,10 +12,10 @@ primary_language: Other
 tags: [agents, community-favorite, code-gen, structured-output]
 maturity: beta
 cost_model: open-source
-github_stars: 147381
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-14"
+github_stars: 210428
+github_stars_last_30d: 63047
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://ponytail.dev"
 demo_url: null
 phase: framework

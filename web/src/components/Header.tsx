@@ -59,6 +59,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onOpenSubmitModal}
           title="Submit an AI tool, paper, or architecture"
+          aria-label="Submit an AI resource"
           className="size-8 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-neutral-700 dark:text-neutral-200 flex items-center justify-center transition-all"
         >
           <Plus className="size-4 text-neutral-500 dark:text-neutral-300" />
@@ -80,6 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onOpenExplorePreview}
           title="Open interactive preview modal for tools"
+          aria-label="Open interactive preview (Command E)"
           className="h-8 px-3 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-neutral-600 dark:text-neutral-300 text-[13px] font-medium flex items-center gap-2 transition-all group"
         >
           <Layers className="size-3.5 text-sky-500 transition-colors" />
@@ -94,6 +96,8 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={() => onToggleViewMode('list')}
             title="List view (hover preview)"
+            aria-label="List view"
+            aria-pressed={viewMode === 'list'}
             className={`p-1.5 rounded-md transition-all ${
               viewMode === 'list'
                 ? 'text-neutral-900 dark:text-white bg-white/90 dark:bg-white/[0.12] shadow-2xs font-semibold'
@@ -105,6 +109,8 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={() => onToggleViewMode('split')}
             title="Auto-preview on scroll (live split pane)"
+            aria-label="Split view with auto-preview"
+            aria-pressed={viewMode === 'split'}
             className={`p-1.5 rounded-md transition-all flex items-center gap-1 ${
               viewMode === 'split'
                 ? 'text-sky-600 dark:text-sky-400 bg-white/90 dark:bg-white/[0.12] shadow-2xs font-semibold'
@@ -116,6 +122,8 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={() => onToggleViewMode('grid')}
             title="Grid view"
+            aria-label="Grid view"
+            aria-pressed={viewMode === 'grid'}
             className={`p-1.5 rounded-md transition-all ${
               viewMode === 'grid'
                 ? 'text-neutral-900 dark:text-white bg-white/90 dark:bg-white/[0.12] shadow-2xs font-semibold'
@@ -130,6 +138,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onToggleTheme}
           title="Toggle light / dark theme"
+          aria-label="Toggle light / dark theme"
           className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors ml-0.5"
         >
           {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}

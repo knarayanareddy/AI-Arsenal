@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [observability, tracing, monitoring, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 7506
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-10-19"
+github_stars: 7572
+github_stars_last_30d: 66
+trending_score: 20
+last_commit: "2026-12-10"
 docs_url: "https://www.traceloop.com/docs/openllmetry"
 demo_url: null
 paper_url: null

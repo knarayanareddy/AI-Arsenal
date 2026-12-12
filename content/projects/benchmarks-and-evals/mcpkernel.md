@@ -14,7 +14,7 @@ maturity: experimental
 cost_model: open-source
 github_stars: 2
 github_stars_last_30d: 0
-trending_score: 0
+trending_score: 2
 last_commit: "2026-06-16"
 docs_url: "https://piyushptiwari1.github.io/mcpkernel/"
 demo_url: null

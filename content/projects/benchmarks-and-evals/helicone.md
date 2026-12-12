@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [observability, monitoring, cloud, self-hosted]
 maturity: production
 cost_model: freemium
-github_stars: 6238
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-10-24"
+github_stars: 6316
+github_stars_last_30d: 507
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://docs.helicone.ai/"
 demo_url: null
 paper_url: null

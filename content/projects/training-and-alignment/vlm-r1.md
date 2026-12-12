@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 41
+trending_score: 18
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -42,7 +42,7 @@ tags:
   - "training"
 maturity: beta
 cost_model: open-source
-github_stars: 6005
+github_stars: 6046
 last_commit: "2026-07-07"
 docs_url: https://github.com/om-ai-lab/VLM-R1
 phase: training-and-alignment

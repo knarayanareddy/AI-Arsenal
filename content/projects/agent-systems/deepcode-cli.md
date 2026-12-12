@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [code-gen, llm, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 2256
+github_stars: 2190
 github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-28"
+trending_score: 15
+last_commit: "2026-12-10"
 docs_url: "https://github.com/lessweb/deepcode-cli#readme"
 demo_url: null
 phase: agent-system

@@ -13,10 +13,10 @@ org_or_maintainer: "OpenClaw Foundation"
 tags: [agents, memory, tool-use, self-hosted]
 maturity: beta
 cost_model: self-hostable
-github_stars: 388702
-github_stars_last_30d: 0
-trending_score: 97
-last_commit: "2026-09-03"
+github_stars: 396068
+github_stars_last_30d: 7366
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://github.com/openclaw/openclaw#readme"
 demo_url: null
 paper_url: null

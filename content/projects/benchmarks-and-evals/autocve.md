@@ -12,10 +12,10 @@ primary_language: Python
 tags: [security, agents]
 maturity: beta
 cost_model: self-hostable
-github_stars: 1425
+github_stars: 1254
 github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-03"
+trending_score: 15
+last_commit: "2026-10-01"
 docs_url: null
 demo_url: null
 phase: benchmark-and-eval

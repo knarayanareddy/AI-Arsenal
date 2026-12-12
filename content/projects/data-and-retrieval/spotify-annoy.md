@@ -13,9 +13,9 @@ org_or_maintainer: "spotify"
 tags: [embeddings, rag]
 maturity: production
 cost_model: open-source
-github_stars: 14304
-github_stars_last_30d: 0
-trending_score: 24
+github_stars: 14352
+github_stars_last_30d: 48
+trending_score: 19
 last_commit: "2025-10-29"
 docs_url: null
 demo_url: null

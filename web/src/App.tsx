@@ -11,8 +11,12 @@ import { CommandPalette } from './components/CommandPalette';
 import { SubmitModal } from './components/SubmitModal';
 import { AgentModal } from './components/AgentModal';
 import { VerticalId, EntryItem } from './types';
-import { Loader2 } from 'lucide-react';
+import { Loader2, AlertTriangle, RefreshCw } from 'lucide-react';
 import Lenis from 'lenis';
+// Single source of truth for every count shown in the UI — imported at build
+// time from the generated data layer so the sidebar can never disagree with
+// data/stats.json (review finding: hand-typed counts drifted to 199/201/200+).
+import statsData from '../../data/stats.json';
 
 const VERTICAL_DATA_FILES: Record<VerticalId, string> = {
   projects: './data/projects.json',
@@ -34,8 +38,10 @@ export const App: React.FC = () => {
     return localStorage.getItem('theme') === 'dark';
   });
 
-  // Initialize Lenis smooth momentum scrolling matching Designeer
+  // Initialize Lenis smooth momentum scrolling (skipped when the user has
+  // asked the OS for reduced motion — see review a11y finding).
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({
       lerp: 0.12,
       duration: 1.1,
@@ -68,18 +74,20 @@ export const App: React.FC = () => {
     people: [],
   });
 
-  const [counts, setCounts] = useState<Record<VerticalId, number>>({
-    projects: 500,
-    tools: 218,
-    papers: 138,
-    architectures: 29,
-    tips: 171,
-    guides: 59,
-    benchmarks: 52,
-    people: 25,
+  const [counts] = useState<Record<VerticalId, number>>({
+    projects: statsData.entries.projects,
+    tools: statsData.entries.tools,
+    papers: statsData.entries.papers,
+    architectures: statsData.entries.architectures,
+    tips: statsData.entries.tips,
+    guides: statsData.entries.guides,
+    benchmarks: statsData.entries.benchmarks,
+    people: statsData.entries.people,
   });
 
   const [loading, setLoading] = useState<boolean>(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState<number>(0);
 
   // Modals
   const [selectedItem, setSelectedItem] = useState<EntryItem | null>(null);
@@ -118,27 +126,6 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeVertical, verticalData]);
 
-  // Load stats.json
-  useEffect(() => {
-    fetch('./data/stats.json')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.entries) {
-          setCounts({
-            projects: data.entries.projects || 500,
-            tools: data.entries.tools || 218,
-            papers: data.entries.papers || 138,
-            architectures: data.entries.architectures || 29,
-            tips: data.entries.tips || 171,
-            guides: data.entries.guides || 59,
-            benchmarks: data.entries.benchmarks || 52,
-            people: data.entries.people || 25,
-          });
-        }
-      })
-      .catch((err) => console.warn('Could not load stats.json:', err));
-  }, []);
-
   // Load current vertical data
   useEffect(() => {
     if (verticalData[activeVertical].length > 0) {
@@ -147,9 +134,13 @@ export const App: React.FC = () => {
     }
 
     setLoading(true);
+    setLoadError(null);
     const file = VERTICAL_DATA_FILES[activeVertical];
     fetch(file)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+        return res.json();
+      })
       .then((data) => {
         const items = data.items || data;
         setVerticalData((prev) => ({
@@ -160,9 +151,10 @@ export const App: React.FC = () => {
       })
       .catch((err) => {
         console.error(`Error loading ${file}:`, err);
+        setLoadError(`Could not load the ${activeVertical} dataset (${file}).`);
         setLoading(false);
       });
-  }, [activeVertical]);
+  }, [activeVertical, reloadTick]);
 
   // Pre-fetch projects and tools for immediate search
   useEffect(() => {
@@ -172,7 +164,7 @@ export const App: React.FC = () => {
         .then((data) => {
           setVerticalData((prev) => ({ ...prev, projects: data.items || data }));
         })
-        .catch(() => {});
+        .catch((err) => console.warn('Prefetch of projects dataset failed:', err));
     }
     if (verticalData.tools.length === 0) {
       fetch(VERTICAL_DATA_FILES.tools)
@@ -180,7 +172,7 @@ export const App: React.FC = () => {
         .then((data) => {
           setVerticalData((prev) => ({ ...prev, tools: data.items || data }));
         })
-        .catch(() => {});
+        .catch((err) => console.warn('Prefetch of tools dataset failed:', err));
     }
   }, []);
 
@@ -190,68 +182,93 @@ export const App: React.FC = () => {
 
   const currentItems = verticalData[activeVertical] || [];
 
+  // Normalized search haystack for section matching. Papers carry title/tldr
+  // instead of name/description and tools carry phase/stack/job instead of
+  // category — the old matcher read only name+description and silently
+  // matched "undefined" for half the catalog.
+  const itemHaystack = (item: EntryItem): string =>
+    [
+      item.name,
+      item.title,
+      item.description,
+      item.summary,
+      item.tldr,
+      item.category,
+      item.subcategory,
+      item.phase,
+      ...(item.tags || []),
+      ...(item.stack || []),
+      ...(item.job || []),
+      ...(item.domain || []),
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+
+  // Section definitions: word-boundary matchers over real fields. Counts are
+  // computed from the loaded data below — never hand-typed (review P0).
+  const SECTION_DEFS: Partial<Record<VerticalId, { id: string; name: string; test: (t: string) => boolean }[]>> = {
+    projects: [
+      { id: 'infer', name: 'Inference Engines', test: (t) => /\b(infer\w*|serving|vllm|runtime|quant\w*|batch)\b/.test(t) },
+      { id: 'agents', name: 'Autonomous Agents', test: (t) => /\b(agent\w*|autogen|crew|langgraph|swarm)\b/.test(t) },
+      { id: 'rag', name: 'RAG & Retrieval', test: (t) => /\b(rag|vector|retriev\w*|embed\w*|knowledge)\b/.test(t) },
+      { id: 'train', name: 'Fine-Tuning & Weights', test: (t) => /\b(train\w*|fine-tun\w*|lora|unsloth|weights)\b/.test(t) },
+      { id: 'eval', name: 'Evals & Guardrails', test: (t) => /\b(eval\w*|observ\w*|guard\w*|trace\w*|safety)\b/.test(t) },
+      { id: 'multimodal', name: 'Multimodal & Vision', test: (t) => /\b(vision|multimodal|multi-modal|ocr|image|visual)\b/.test(t) },
+    ],
+    tools: [
+      { id: 'cli', name: 'Developer CLI & IDE', test: (t) => /\b(cli|terminal|ide|lsp|dx)\b/.test(t) },
+      { id: 'observability', name: 'Observability & Tracing', test: (t) => /\b(observ\w*|trace\w*|monitor\w*|logging)\b/.test(t) },
+      { id: 'prompt', name: 'Prompt Engineering', test: (t) => /\b(prompt|dspy)\b/.test(t) },
+      { id: 'orchestration', name: 'Workflow Orchestration', test: (t) => /\b(orchestrat\w*|workflow|dag)\b/.test(t) },
+      { id: 'quant', name: 'Model Registry & Quant', test: (t) => /\b(quant\w*|gguf|ggml|registry)\b/.test(t) },
+    ],
+    papers: [
+      { id: 'reasoning', name: 'Reasoning & CoT', test: (t) => /\b(reason\w*|chain-of-thought|cot|planning)\b/.test(t) },
+      { id: 'attention', name: 'Attention & Architecture', test: (t) => /\b(attention|transformer|mixture-of-experts|moe|architecture)\b/.test(t) },
+      { id: 'alignment', name: 'Alignment & RLHF', test: (t) => /\b(align\w*|rlhf|preference|safety)\b/.test(t) },
+      { id: 'compression', name: 'Quantization & Speed', test: (t) => /\b(quantiz\w*|prun\w*|distill\w*|compression|speculative)\b/.test(t) },
+    ],
+    architectures: [
+      { id: 'agent-patterns', name: 'Agent Workflows', test: (t) => /\b(agent\w*|workflow|planning|tool-use)\b/.test(t) },
+      { id: 'hybrid-rag', name: 'Hybrid RAG', test: (t) => /\b(rag|retriev\w*|hybrid)\b/.test(t) },
+      { id: 'speculative', name: 'Speculative Decoding', test: (t) => /\b(speculative|draft|decoding)\b/.test(t) },
+    ],
+  };
+  const sectionDefs = SECTION_DEFS[activeVertical] || [];
+
   // Dynamic sections computation for Sidebar based on activeVertical
   const sidebarSections: SectionCategory[] = useMemo(() => {
     const total = counts[activeVertical] || currentItems.length;
-    if (activeVertical === 'projects') {
-      return [
-        { id: 'all', name: 'All Projects', count: total },
-        { id: 'infer', name: 'Inference Engines', count: 82 },
-        { id: 'agents', name: 'Autonomous Agents', count: 124 },
-        { id: 'rag', name: 'RAG & Retrieval', count: 94 },
-        { id: 'train', name: 'Fine-Tuning & Weights', count: 68 },
-        { id: 'eval', name: 'Evals & Guardrails', count: 72 },
-        { id: 'multimodal', name: 'Multimodal & Vision', count: 60 },
-      ];
-    } else if (activeVertical === 'tools') {
-      return [
-        { id: 'all', name: 'All Tools', count: total },
-        { id: 'cli', name: 'Developer CLI & IDE', count: 64 },
-        { id: 'observability', name: 'Observability & Tracing', count: 46 },
-        { id: 'prompt', name: 'Prompt Engineering', count: 38 },
-        { id: 'orchestration', name: 'Workflow Orchestration', count: 42 },
-        { id: 'quant', name: 'Model Registry & Quant', count: 28 },
-      ];
-    } else if (activeVertical === 'papers') {
-      return [
-        { id: 'all', name: 'All Papers', count: total },
-        { id: 'reasoning', name: 'Reasoning & CoT', count: 44 },
-        { id: 'attention', name: 'Attention & Architecture', count: 36 },
-        { id: 'alignment', name: 'Alignment & RLHF', count: 32 },
-        { id: 'compression', name: 'Quantization & Speed', count: 26 },
-      ];
-    } else if (activeVertical === 'architectures') {
-      return [
-        { id: 'all', name: 'All Patterns', count: total },
-        { id: 'agent-patterns', name: 'Agent Workflows', count: 12 },
-        { id: 'hybrid-rag', name: 'Hybrid RAG', count: 9 },
-        { id: 'speculative', name: 'Speculative Decoding', count: 8 },
-      ];
-    }
+    const allLabel =
+      activeVertical === 'projects'
+        ? 'All Projects'
+        : activeVertical === 'tools'
+          ? 'All Tools'
+          : activeVertical === 'papers'
+            ? 'All Papers'
+            : activeVertical === 'architectures'
+              ? 'All Patterns'
+              : `All ${activeVertical.charAt(0).toUpperCase() + activeVertical.slice(1)}`;
+    const all = { id: 'all', name: allLabel, count: total };
+    if (sectionDefs.length === 0) return [all];
     return [
-      { id: 'all', name: `All ${activeVertical.charAt(0).toUpperCase() + activeVertical.slice(1)}`, count: total }
+      all,
+      ...sectionDefs.map((sec) => ({
+        id: sec.id,
+        name: sec.name,
+        count: currentItems.filter((item) => sec.test(itemHaystack(item))).length,
+      })),
     ];
-  }, [activeVertical, counts, currentItems.length]);
+  }, [activeVertical, counts, currentItems, sectionDefs]);
 
-  // Filter items by activeSection if selected
+  // Filter items by activeSection if selected (word-boundary matchers above)
   const filteredItems = useMemo(() => {
     if (!activeSection || activeSection === 'all') return currentItems;
-
-    return currentItems.filter((item) => {
-      const text = `${item.category} ${item.subcategory} ${item.name} ${item.description} ${(item.tags || []).join(' ')}`.toLowerCase();
-      if (activeSection === 'infer') return text.includes('infer') || text.includes('serving') || text.includes('vllm') || text.includes('runtime') || text.includes('quant');
-      if (activeSection === 'agents') return text.includes('agent') || text.includes('autogen') || text.includes('crew') || text.includes('langgraph') || text.includes('swarm');
-      if (activeSection === 'rag') return text.includes('rag') || text.includes('vector') || text.includes('retriev') || text.includes('embed');
-      if (activeSection === 'train') return text.includes('train') || text.includes('fine-tun') || text.includes('lora') || text.includes('unsloth');
-      if (activeSection === 'eval') return text.includes('eval') || text.includes('observ') || text.includes('guard') || text.includes('trace');
-      if (activeSection === 'multimodal') return text.includes('vision') || text.includes('multi') || text.includes('ocr') || text.includes('image');
-      if (activeSection === 'cli') return text.includes('cli') || text.includes('terminal') || text.includes('ide');
-      if (activeSection === 'observability') return text.includes('observ') || text.includes('trace') || text.includes('monitor');
-      if (activeSection === 'prompt') return text.includes('prompt') || text.includes('dspy');
-      if (activeSection === 'orchestration') return text.includes('orchestrat') || text.includes('workflow') || text.includes('dag');
-      return true;
-    });
-  }, [currentItems, activeSection]);
+    const def = sectionDefs.find((sec) => sec.id === activeSection);
+    if (!def) return currentItems;
+    return currentItems.filter((item) => def.test(itemHaystack(item)));
+  }, [currentItems, activeSection, sectionDefs]);
 
   const totalCatalogEntries = useMemo(() => {
     return Object.values(counts).reduce((a, b) => a + b, 0);
@@ -305,7 +322,7 @@ export const App: React.FC = () => {
           />
 
           {/* Top Spotlight Carousel Banner */}
-          <SpotlightBanner onSelectItem={(it) => setSelectedItem(it)} />
+          <SpotlightBanner onSelectItem={(it) => setSelectedItem(it)} allDocs={allLoadedItems} />
 
           {/* Subtle Divider */}
           <div className="h-px bg-neutral-200 dark:bg-neutral-800 mx-6" />
@@ -316,6 +333,22 @@ export const App: React.FC = () => {
               <div className="py-32 flex flex-col items-center justify-center gap-3 text-neutral-400">
                 <Loader2 className="size-6 animate-spin text-sky-500" />
                 <span className="font-mono text-[13px]">Indexing {activeVertical} dataset...</span>
+              </div>
+            ) : loadError ? (
+              <div className="py-32 flex flex-col items-center justify-center gap-3 px-6 text-center">
+                <AlertTriangle className="size-6 text-amber-500" />
+                <p className="text-[13px] font-mono text-neutral-600 dark:text-neutral-300 max-w-md">{loadError}</p>
+                <p className="text-[12px] text-neutral-400">The dataset file failed to load. Check your connection and retry.</p>
+                <button
+                  onClick={() => {
+                    setLoadError(null);
+                    setReloadTick((t) => t + 1);
+                  }}
+                  className="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 text-[13px] font-medium hover:bg-neutral-800 dark:hover:bg-neutral-100"
+                >
+                  <RefreshCw className="size-3.5" />
+                  Retry
+                </button>
               </div>
             ) : viewMode === 'split' ? (
               <div className="flex gap-4 items-start">
@@ -372,8 +405,8 @@ export const App: React.FC = () => {
         />
       )}
 
-      {/* Floating Ad / Featured Pill matching Designeer */}
-      <FloatingAdPill onSelectItem={(it) => setSelectedItem(it)} />
+      {/* Floating Featured Pill */}
+      <FloatingAdPill onSelectItem={(it) => setSelectedItem(it)} allDocs={allLoadedItems} />
 
       {/* Global Cmd+K Search Command Palette */}
       <CommandPalette

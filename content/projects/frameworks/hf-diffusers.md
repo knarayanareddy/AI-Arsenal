@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 1047
+trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - "inference"
 maturity: production
 cost_model: open-source
-github_stars: 34046
-last_commit: "2026-07-12"
+github_stars: 35093
+last_commit: "2026-12-11"
 docs_url: https://huggingface.co/docs/diffusers
 phase: framework
 domain:

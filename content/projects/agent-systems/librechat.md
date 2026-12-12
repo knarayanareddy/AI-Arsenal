@@ -13,10 +13,10 @@ org_or_maintainer: "LibreChat (Danny Avila)"
 tags: [agents, self-hosted]
 maturity: production
 cost_model: self-hostable
-github_stars: 45055
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-09-28"
+github_stars: 48135
+github_stars_last_30d: 3080
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://www.librechat.ai"
 demo_url: null
 paper_url: null

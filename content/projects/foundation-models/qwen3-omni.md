@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 237
+trending_score: 34
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -41,7 +41,7 @@ tags:
   - "llm"
 maturity: beta
 cost_model: open-source
-github_stars: 3898
+github_stars: 4135
 last_commit: "2026-04-23"
 docs_url: https://huggingface.co/collections/Qwen/qwen3-omni-68d100a86cd0906843ceccbe
 phase: foundation-model

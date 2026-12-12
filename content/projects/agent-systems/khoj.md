@@ -13,9 +13,9 @@ org_or_maintainer: "Khoj (YC-backed)"
 tags: [self-hosted, rag]
 maturity: production
 cost_model: self-hostable
-github_stars: 37531
-github_stars_last_30d: 0
-trending_score: 50
+github_stars: 38430
+github_stars_last_30d: 899
+trending_score: 55
 last_commit: "2026-08-02"
 docs_url: "https://docs.khoj.dev"
 demo_url: null

@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 106
+trending_score: 23
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -40,7 +40,7 @@ tags:
   - "llm"
 maturity: beta
 cost_model: open-source
-github_stars: 19339
+github_stars: 19445
 last_commit: "2025-11-19"
 docs_url: https://github.com/nari-labs/dia
 phase: foundation-model

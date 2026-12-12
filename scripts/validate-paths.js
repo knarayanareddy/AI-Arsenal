@@ -29,6 +29,10 @@ for (const dir of await glob('content/**/', { posix: true })) {
 
 for (const file of await getEntryFiles()) {
   const parsed = await readMarkdown(file);
+  if (parsed.parseError) {
+    errors.push(`${file}: frontmatter parse error: ${parsed.parseError}`);
+    continue;
+  }
   if (!parsed.hasFrontmatter) continue;
   const type = inferEntryType(file, parsed.data);
   const expectedId = expectedIdFromFilename(file, type);

@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, retrieval, orchestration, agents]
 maturity: production
 cost_model: open-source
-github_stars: 25559
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-06-12"
+github_stars: 27213
+github_stars_last_30d: 1654
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://docs.haystack.deepset.ai/"
 demo_url: null
 paper_url: null
@@ -43,7 +43,7 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: haystack-tool
 enrichment_status: reviewed
 enrichment_notes: deepset (Haystack's maintaining org) publishes case studies and the project has multi-year production adoption in retrieval/QA systems predating the LLM-agent wave, giving it a longer production track record than most agent-specific frameworks.
 added_date: "2026-06-13"

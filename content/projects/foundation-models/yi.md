@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [llm, inference, local, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 7834
+github_stars: 7825
 github_stars_last_30d: 0
-trending_score: 30
+trending_score: 15
 last_commit: "2024-11-27"
 docs_url: "https://github.com/01-ai/Yi"
 demo_url: null

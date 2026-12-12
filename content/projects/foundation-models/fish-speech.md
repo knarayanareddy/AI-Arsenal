@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 2892
+trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - "streaming"
 maturity: beta
 cost_model: open-source
-github_stars: 31234
-last_commit: "2026-06-09"
+github_stars: 34126
+last_commit: "2026-12-07"
 docs_url: https://speech.fish.audio
 phase: foundation-model
 domain:

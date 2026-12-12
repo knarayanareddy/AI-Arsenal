@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [data, cloud, featured]
 maturity: production
 cost_model: paid
-github_stars: 4267
-github_stars_last_30d: 0
+github_stars: 4268
+github_stars_last_30d: 1
 trending_score: 15
-last_commit: "2026-05-18"
+last_commit: "2026-11-10"
 docs_url: "https://github.com/run-llama/llama_cloud_services#readme"
 demo_url: null
 paper_url: null
@@ -49,7 +49,7 @@ reviewed_by: maintainer
 buzz_sources:
   - {"source":"conference","url":"https://www.llamaindex.ai/blog?tag=Llamaindex","date":"2024-09-16","description":"LlamaIndex case study documenting StackAI's production use of LlamaParse to power high-accuracy retrieval for enterprise document agents"}
 featured: false
-status: active
+status: archived
 ---
 
 ## Overview

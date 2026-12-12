@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [multimodal, llm]
 maturity: production
 cost_model: open-source
-github_stars: 5000
+github_stars: 5926
 github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-06-13"
+trending_score: 15
+last_commit: "2026-12-12"
 docs_url: null
 demo_url: null
 paper_url: null

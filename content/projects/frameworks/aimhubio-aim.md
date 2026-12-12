@@ -13,10 +13,10 @@ org_or_maintainer: "aimhubio"
 tags: [monitoring, self-hosted, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 6269
-github_stars_last_30d: 0
-trending_score: 30
-last_commit: "2026-09-27"
+github_stars: 6306
+github_stars_last_30d: 37
+trending_score: 18
+last_commit: "2026-11-07"
 docs_url: "https://aimstack.io"
 demo_url: null
 paper_url: null
@@ -120,7 +120,7 @@ This is a framework-phase entry in the evaluation category, read next to the ben
 
 - [Aim GitHub repository](https://github.com/aimhubio/aim)
 - [AimStack documentation](https://aimstack.io)
-- [Aim quickstart guide](https://aimstack.io/aim/latest/quick_start.html)
+- [Aim quickstart guide](https://aimstack.readthedocs.io/en/stable/getting_started/quick_start.html)
 
 ---
 *Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (6,269 stars, last commit 2026-09-27, license Apache-2.0, verified via GitHub API on 2026-09-28)*

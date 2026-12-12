@@ -1,11 +1,17 @@
 import React from 'react';
-import { Star, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { Star, ArrowUpRight } from 'lucide-react';
 import { EntryItem } from '../types';
 
 interface GridViewProps {
   items: EntryItem[];
   onSelectItem: (item: EntryItem) => void;
 }
+
+const STATUS_STYLES: Record<string, string> = {
+  draft: 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900',
+  reviewed: 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900',
+  verified: 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900',
+};
 
 export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
   return (
@@ -15,6 +21,9 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
         const desc = item.description || item.summary || item.decision_summary || item.problem || '';
         const stars = item.github_stars;
         const initial = name.slice(0, 2).toUpperCase();
+        const statusStyle = item.enrichment_status ? STATUS_STYLES[item.enrichment_status] : undefined;
+        const bestFor = item.best_for && item.best_for[0];
+        const avoidIf = item.avoid_if && item.avoid_if[0];
 
         return (
           <div
@@ -35,17 +44,44 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
                   </div>
                 </div>
 
-                {stars && stars > 0 ? (
-                  <span className="flex items-center gap-1 text-[11px] font-mono text-neutral-400 dark:text-neutral-500">
-                    <Star className="size-3 text-amber-500 fill-amber-500/20" />
-                    {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars}
-                  </span>
-                ) : null}
+                <div className="flex items-center gap-2 shrink-0">
+                  {statusStyle && (
+                    <span
+                      className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border ${statusStyle}`}
+                      title={`Content status: ${item.enrichment_status}`}
+                    >
+                      {item.enrichment_status}
+                    </span>
+                  )}
+                  {stars && stars > 0 ? (
+                    <span className="flex items-center gap-1 text-[11px] font-mono text-neutral-400 dark:text-neutral-500">
+                      <Star className="size-3 text-amber-500 fill-amber-500/20" />
+                      {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars}
+                    </span>
+                  ) : null}
+                </div>
               </div>
 
-              <p className="text-[13px] text-neutral-600 dark:text-neutral-400 line-clamp-3 leading-relaxed mb-4">
+              <p className="text-[13px] text-neutral-600 dark:text-neutral-400 line-clamp-3 leading-relaxed mb-2">
                 {desc}
               </p>
+
+              {(bestFor || avoidIf) && (
+                <div className="space-y-1 mb-2">
+                  {bestFor && (
+                    <p className="text-[12px] text-neutral-600 dark:text-neutral-400 line-clamp-2">
+                      <span className="font-medium text-emerald-700 dark:text-emerald-400">Best for:</span>{' '}
+                      {bestFor}
+                    </p>
+                  )}
+                  {avoidIf && (
+                    <p className="text-[12px] text-neutral-600 dark:text-neutral-400 line-clamp-2">
+                      <span className="font-medium text-rose-700 dark:text-rose-400">Avoid when:</span>{' '}
+                      {avoidIf}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-[12px]">

@@ -27,6 +27,8 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
+- [nvidia_gpu_exporter](./nvidia-gpu-exporter.md)
+- [NVIDIA NeMo Gym](./gym.md)
 - [Agentic Security](./agentic-security.md)
 - [AI Infra Guard](./ai-infra-guard.md)
 - [EvalScope](./evalscope.md)
@@ -35,8 +37,6 @@ Before picking a tool in this phase, consider:
 - [Laminar](./laminar.md)
 - [OpenJudge](./openjudge.md)
 - [UltraEval-Audio](./ultraeval-audio.md)
-- [UQLM](./uqlm.md)
-- [Giskard OSS](./giskard-oss.md)
 
 ### Most Popular
 
@@ -59,6 +59,7 @@ _No star-tracked entries yet._
 - [Giskard](./giskard.md) — Testing platform for evaluating and scanning ML and LLM applications
 - [Giskard OSS](./giskard-oss.md) — Open-source evaluation and red-team testing library for LLM agents, RAG systems, and model behavior
 - [Guardrails AI](./guardrails-ai.md) — A framework for validating, correcting, and constraining LLM outputs
+- [NVIDIA NeMo Gym](./gym.md) — Evaluate and improve LLMs and autonomous agents using scalable Gym-compatible reinforcement learning environments and benchmarks
 - [Humanloop](./humanloop.md) — A platform for prompt management, evaluation, and product feedback workflows
 - [Inspect (UK AI Safety Institute)](./inspect-ai.md) — The UK AI Safety Institute's evaluation framework — a Python-first way to build agentic, tool-using, and graded evals with a built-in log viewer
 - [Inspect Petri](./inspect-petri.md) — An Inspect AI auditing agent for probing alignment failures, reward hacking, and unsafe model behavior
@@ -70,6 +71,7 @@ _No star-tracked entries yet._
 - [LM Evaluation Harness (EleutherAI)](./lm-evaluation-harness.md) — The de facto standard benchmark harness for language models — hundreds of academic tasks behind one CLI, and the backend of the Open LLM Leaderboard
 - [Monako Glass](./monako-glass.md) — Visualize and understand AI model outputs with dynamic Pulse Rings and overlays
 - [NeMo Guardrails](./nemo-guardrails.md) — NVIDIA framework for adding programmable guardrails to LLM applications
+- [nvidia_gpu_exporter](./nvidia-gpu-exporter.md) — NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings
 - [OpenAI Evals](./openai-evals.md) — An open-source framework for evaluating language model behavior
 - [OpenJudge](./openjudge.md) — AgentScope framework for reusable LLM graders, benchmark-backed evaluation, and judge-model training
 - [promptfoo](./promptfoo.md) — An open-source CLI and platform for prompt and LLM regression testing

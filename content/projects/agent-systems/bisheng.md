@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
-trending_score: 0
+github_stars_last_30d: 574
+trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [rag, retrieval]
 maturity: beta
 cost_model: open-source
-github_stars: 12014
-last_commit: "2026-09-28"
+github_stars: 12588
+last_commit: "2026-12-12"
 docs_url: "http://www.bisheng.ai"
 phase: agent-system
 domain:

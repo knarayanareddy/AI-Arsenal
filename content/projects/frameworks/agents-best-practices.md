@@ -12,10 +12,10 @@ primary_language: Other
 tags: [agents, structured-output, guardrails]
 maturity: alpha
 cost_model: open-source
-github_stars: 2357
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-22"
+github_stars: 2461
+github_stars_last_30d: 104
+trending_score: 23
+last_commit: "2026-10-19"
 docs_url: "https://github.com/DenisSergeevitch/agents-best-practices/blob/main/SKILL.md"
 demo_url: null
 phase: framework

@@ -13,10 +13,10 @@ org_or_maintainer: "kestra-io"
 tags: [orchestration, data]
 maturity: production
 cost_model: open-source
-github_stars: 28401
-github_stars_last_30d: 0
-trending_score: 36
-last_commit: "2026-09-28"
+github_stars: 30494
+github_stars_last_30d: 2093
+trending_score: 55
+last_commit: "2026-12-11"
 docs_url: "https://kestra.io/docs"
 demo_url: null
 paper_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: lobehub
 tags: [agents, orchestration, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 82874
-github_stars_last_30d: 0
-trending_score: 72
-last_commit: "2026-09-28"
+github_stars: 86621
+github_stars_last_30d: 3747
+trending_score: 55
+last_commit: "2026-12-12"
 docs_url: "https://lobehub.com/docs"
 demo_url: null
 paper_url: null

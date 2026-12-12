@@ -13,10 +13,10 @@ org_or_maintainer: EricLBuehler
 tags: [inference, llm, self-hosted]
 maturity: beta
 cost_model: open-source
-github_stars: 7441
-github_stars_last_30d: 0
-trending_score: 45
-last_commit: "2026-07-07"
+github_stars: 7928
+github_stars_last_30d: 487
+trending_score: 54
+last_commit: "2026-12-04"
 docs_url: "https://ericlbuehler.github.io/mistral.rs/"
 demo_url: null
 paper_url: null

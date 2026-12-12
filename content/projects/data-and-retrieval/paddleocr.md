@@ -13,10 +13,10 @@ org_or_maintainer: "Baidu PaddlePaddle"
 tags: [data, multimodal, llm]
 maturity: production
 cost_model: open-source
-github_stars: 85010
-github_stars_last_30d: 0
-trending_score: 50
-last_commit: "2026-06-26"
+github_stars: 94275
+github_stars_last_30d: 9265
+trending_score: 55
+last_commit: "2026-12-03"
 docs_url: "https://www.paddleocr.ai/latest/en/index.html"
 demo_url: null
 paper_url: null

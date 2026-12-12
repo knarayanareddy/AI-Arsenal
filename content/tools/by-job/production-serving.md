@@ -158,6 +158,8 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [Cerebras Inference](../model-layer/cerebras-inference.md) | model layer | usage-based | Yes | No | No | python, polyglot | watching |
 | [Cloudflare Workers AI](../serving-and-deployment/cloudflare-workers-ai.md) | serving and deployment | usage-based | Yes | No | No | typescript | solid-choice |
 | [Cohere](../model-layer/cohere.md) | model layer | usage-based | Yes | Yes | No | python, polyglot | solid-choice |
+| [CSGHub](../serving-and-deployment/csghub.md) | serving and deployment | open-source | Yes | Yes | Yes | typescript, go, python | recommended |
+| [dbhub](../dx-and-tooling/dbhub.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
 | [FastAPI](../serving-and-deployment/fastapi.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Fireworks AI](../serving-and-deployment/fireworks-ai.md) | serving and deployment | usage-based | No | No | No | python, typescript | solid-choice |
 | [Fly.io](../serving-and-deployment/fly-io.md) | serving and deployment | usage-based | Yes | No | No | polyglot | recommended |
@@ -165,16 +167,23 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [Hugging Face Inference Endpoints](../serving-and-deployment/hf-inference-endpoints.md) | serving and deployment | usage-based | Yes | No | No | python, typescript | recommended |
 | [Ideogram](../model-layer/ideogram.md) | model layer | freemium | Yes | No | No | python | watching |
 | [Ideogram AI](../model-layer/ideogram-ai.md) | model layer | freemium | Yes | No | No | python | watching |
+| [Xinference](../serving-and-deployment/inference.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
+| [inference-optimisation-skill](../serving-and-deployment/inference-optimisation-skill.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Kimi K2.5](../model-layer/kimi-k2-5.md) | model layer | freemium | Yes | No | No | python | watching |
 | [KServe](../serving-and-deployment/kserve.md) | serving and deployment | open-source | Yes | Yes | Yes | go, python | solid-choice |
 | [KubeAI](../serving-and-deployment/kubeai.md) | serving and deployment | open-source | Yes | Yes | Yes | go | solid-choice |
 | [LiteLLM](../serving-and-deployment/litellm.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
+| [llm-d](../serving-and-deployment/llm-d-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | python, go | recommended |
+| [LLM Gateway](../serving-and-deployment/llmgateway.md) | serving and deployment | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [LMCache](../serving-and-deployment/lmcache.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | recommended |
+| [LocalAI](../serving-and-deployment/localai-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | go, cpp | recommended |
 | [LoRAX](../serving-and-deployment/lorax.md) | serving and deployment | open-source | Yes | Yes | Yes | python, rust | use-with-caution |
 | [MCP Context Forge](../serving-and-deployment/mcp-context-forge.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
+| [mlx-serve](../serving-and-deployment/mlx-serve.md) | serving and deployment | open-source | Yes | Yes | Yes | zig, swift | recommended |
 | [Modal](../serving-and-deployment/modal.md) | serving and deployment | usage-based | No | No | No | python | recommended |
 | [Mooncake](../serving-and-deployment/mooncake.md) | serving and deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
 | [NVIDIA NIM](../serving-and-deployment/nvidia-nim.md) | serving and deployment | paid | Yes | Yes | No | python, cpp | solid-choice |
+| [oneDNN](../model-layer/onednn.md) | model layer | open-source | Yes | Yes | Yes | cpp | best-in-class |
 | [OpenLLM](../serving-and-deployment/openllm.md) | serving and deployment | open-source | Yes | Yes | Yes | python | solid-choice |
 | [OpenRouter](../model-layer/openrouter.md) | model layer | usage-based | Yes | No | No | typescript, python, polyglot | recommended |
 | [Qwen 3](../model-layer/qwen-3.md) | model layer | freemium | Yes | No | No | python | watching |
@@ -184,12 +193,20 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [Ray Serve](../serving-and-deployment/ray-serve.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Recursi](../dx-and-tooling/recursi.md) | dx and tooling | freemium | Yes | No | No | python | watching |
 | [Replicate](../serving-and-deployment/replicate.md) | serving and deployment | usage-based | No | No | No | python, typescript | solid-choice |
+| [rtp-llm](../serving-and-deployment/rtp-llm.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [RunPod](../serving-and-deployment/runpod.md) | serving and deployment | usage-based | No | No | No | python, polyglot | solid-choice |
+| [semantic-router](../serving-and-deployment/semantic-router-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | go, python | recommended |
+| [SGLang](../serving-and-deployment/sglang-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
 | [ShellMate](../dx-and-tooling/shellmate.md) | dx and tooling | freemium | Yes | No | No | python | watching |
+| [Superlinked Inference Engine (SIE)](../serving-and-deployment/sie-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Text Embeddings Inference (TEI)](../serving-and-deployment/text-embeddings-inference.md) | serving and deployment | open-source | Yes | Yes | Yes | rust | recommended |
 | [Together AI](../model-layer/together-ai.md) | model layer | usage-based | Yes | No | No | python, polyglot | recommended |
 | [NVIDIA Triton Inference Server](../serving-and-deployment/triton-inference-server.md) | serving and deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
+| [trnrt](../serving-and-deployment/trnrt.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | watching |
+| [uzu](../serving-and-deployment/uzu.md) | serving and deployment | open-source | Yes | Yes | Yes | rust, cpp | watching |
 | [Vercel](../serving-and-deployment/vercel.md) | serving and deployment | freemium | Yes | No | No | typescript | best-in-class |
+| [vLLM Ascend Plugin](../serving-and-deployment/vllm-ascend.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | recommended |
+| [vLLM](../serving-and-deployment/vllm-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
 | [Voyage AI](../model-layer/voyage-ai.md) | model layer | usage-based | Yes | No | No | python, polyglot | recommended |
 | [XiuRouter](../serving-and-deployment/xiurouter.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->

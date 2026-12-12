@@ -12,10 +12,10 @@ primary_language: Python
 tags: [security, tool-use, orchestration]
 maturity: beta
 cost_model: open-source
-github_stars: 3460
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-23"
+github_stars: 4078
+github_stars_last_30d: 618
+trending_score: 55
+last_commit: "2026-10-30"
 docs_url: "https://unclecheng-li.github.io/vulnclaw.com/"
 demo_url: null
 phase: benchmark-and-eval

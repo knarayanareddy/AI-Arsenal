@@ -87,28 +87,11 @@ Population progress is tracked in [`PROGRESS.md`](./PROGRESS.md).
 
 Current generated stats:
 
-| Type | Count |
-|---|---:|
-| Projects | 322 |
-| Tools | 214 |
-| Papers | 128 |
-| Tips | 171 |
-| Guides | 59 |
-| Benchmarks | 52 |
-| People | 25 |
-| Community | 32 |
-| Architectures | 29 |
-| Build examples | 8 |
-| Observability | 16 |
-| Trends | 4 |
-| Digests | 1 |
-| Total content entries | 1061 |
-
 <!-- AUTO-GENERATED STATS TABLE — do not edit; run `pnpm run generate:readme-stats` -->
 | Type | Count |
 |---|---:|
 | Projects | 511 |
-| Tools | 249 |
+| Tools | 303 |
 | Papers | 138 |
 | Tips | 171 |
 | Guides | 60 |
@@ -120,7 +103,7 @@ Current generated stats:
 | Observability | 16 |
 | Trends | 4 |
 | Digests | 1 |
-| Total content entries | 1300 |
+| Total content entries | 1354 |
 <!-- /AUTO-GENERATED STATS TABLE -->
 
 Browse the generated statistics in [`data/stats.json`](./data/stats.json). The table above is regenerated from that file by `pnpm run generate:readme-stats`; do not hand-edit it.

@@ -12,10 +12,10 @@ primary_language: Python
 tags: [fine-tuning, multimodal, edge]
 maturity: beta
 cost_model: open-source
-github_stars: 2696
-github_stars_last_30d: 0
-trending_score: 0
-last_commit: "2026-09-24"
+github_stars: 2697
+github_stars_last_30d: 1
+trending_score: 15
+last_commit: "2026-11-23"
 docs_url: "https://maestro.roboflow.com"
 demo_url: null
 phase: training-and-alignment

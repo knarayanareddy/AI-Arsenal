@@ -13,10 +13,10 @@ org_or_maintainer: "NVIDIA"
 tags: [agents, tool-use, guardrails]
 maturity: production
 cost_model: open-source
-github_stars: 2647
-github_stars_last_30d: 0
-trending_score: 27
-last_commit: "2026-09-26"
+github_stars: 2725
+github_stars_last_30d: 78
+trending_score: 21
+last_commit: "2026-12-08"
 docs_url: "https://docs.nvidia.com/nemo/agent-toolkit/latest/"
 demo_url: null
 paper_url: null
@@ -48,7 +48,7 @@ added_by: maintainer
 reviewed_by: maintainer
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/NeMo-Agent-Toolkit", "date": "2026-09-28", "description": "2,647 stars and last commit 2026-09-26 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
-status: active
+status: archived
 ---
 
 ## Overview
