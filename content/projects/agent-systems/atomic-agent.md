@@ -34,7 +34,7 @@ avoid_if:
   - "You need a hosted-scale multi-agent platform, because this is a single-agent desktop tool with a Tauri sidecar rather than a scheduler or orchestrator."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [openclaw, codewhale, crewai, langgraph]
 integrates_with: []
 corresponding_tool_entry: atomic-agent-tool
 enrichment_status: reviewed

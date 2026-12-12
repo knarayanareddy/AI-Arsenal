@@ -41,7 +41,7 @@ avoid_if:
   - Your use case is EU-based commercial deployment — Llama 4's license carries EU-specific restrictions, and Llama 3's custom license also requires review of acceptable-use terms before commercial use
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-cpp, ollama, sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

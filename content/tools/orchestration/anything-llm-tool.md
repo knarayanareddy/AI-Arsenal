@@ -34,6 +34,7 @@ best_when:
   - You need a privacy-first, fully turnkey GUI and API platform for multi-user document search (RAG) and AI agent execution backed by local (Ollama, LM Studio) or cloud (OpenAI, Anthropic) models.
 avoid_when:
   - You are building a custom low-level agent runtime framework in Python from scratch where a complete graphical administration interface and pre-built document ingestion pipeline are unnecessary overhead.
+alternatives: [langchain-tool, llama-index]
 github_url: https://github.com/Mintplex-Labs/anything-llm
 docs_url: null
 enrichment_status: draft

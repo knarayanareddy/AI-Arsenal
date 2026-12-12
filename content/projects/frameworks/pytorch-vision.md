@@ -37,7 +37,7 @@ avoid_if:
   - "Your dataset is not image-like, meaning audio, video, or point clouds, where the module set simply does not cover the modality."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [kornia-kornia, detectron2, mmdetection]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

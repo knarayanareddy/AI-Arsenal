@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "dataelement"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [dify, maxkb, flowise]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

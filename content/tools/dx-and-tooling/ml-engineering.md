@@ -31,6 +31,7 @@ best_when:
   - Building, debugging, or optimizing multi-node GPU clusters and high-performance training runs for large foundation models.
 avoid_when:
   - Looking for high-level AutoML APIs, enterprise SaaS managed orchestrators, or basic non-distributed machine learning tutorials.
+alternatives: [unstructured]
 github_url: https://github.com/stas00/ml-engineering
 docs_url: null
 enrichment_status: draft

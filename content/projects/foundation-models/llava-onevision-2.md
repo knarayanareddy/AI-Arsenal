@@ -34,7 +34,7 @@ avoid_if:
   - "You are on a tight inference budget, because an 8B multimodal model with video input is far more expensive per request than a text-only 8B and usually needs an engine with vision support."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [vllm, qwen3-vl]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -41,7 +41,7 @@ avoid_if:
   - You need strong multimodal or agentic tool-use capability out of the box — Phi-4's core strength is text reasoning/knowledge density, not multimodal or agent-native behavior (Microsoft's separate Phi-4-multimodal variant addresses the former)
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [gemma, gemma-3, tiktoken, qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

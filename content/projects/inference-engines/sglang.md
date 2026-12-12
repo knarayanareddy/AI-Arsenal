@@ -41,7 +41,7 @@ avoid_if:
   - You want the largest, most mature community and integration ecosystem — vLLM remains the more widely adopted default despite SGLang's competitive or superior benchmarks in specific scenarios
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [vllm]
 integrates_with: []
 corresponding_tool_entry: sglang-tool
 enrichment_status: reviewed

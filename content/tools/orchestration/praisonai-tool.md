@@ -32,6 +32,7 @@ best_when:
   - Building low-latency or privacy-critical multi-agent applications that must operate entirely on-premise or offline without leaking telemetry to cloud model APIs.
 avoid_when:
   - Requiring hyper-specialized, single-agent low-level GPU optimizations or native non-Python embedded runtimes.
+alternatives: [autogen, crewai]
 github_url: https://github.com/MervinPraison/PraisonAI
 docs_url: null
 enrichment_status: draft

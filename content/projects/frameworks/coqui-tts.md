@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "coqui-ai"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [fish-speech, f5-tts]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

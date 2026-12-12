@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "hao-ai-lab"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [hunyuanvideo, ltx-video]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

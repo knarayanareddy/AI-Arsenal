@@ -34,7 +34,7 @@ avoid_if:
   - "You cannot pin a Python 3.10.x environment, because the README hard-recommends 3.10 and warns that other interpreter versions lead to dependency errors."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [browser-use, llama-cpp, ollama, langgraph]
 integrates_with: []
 corresponding_tool_entry: agenticseek-tool
 enrichment_status: reviewed

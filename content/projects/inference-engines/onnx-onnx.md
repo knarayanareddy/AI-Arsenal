@@ -37,7 +37,7 @@ avoid_if:
   - "Your model is small and the team is all Python, since torch.export plus a direct PyTorch path removes an entire conversion step."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [onnxruntime, sglang, vllm, nvidia-tensorrt]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

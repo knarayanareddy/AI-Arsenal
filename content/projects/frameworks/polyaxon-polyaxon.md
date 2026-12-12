@@ -37,7 +37,7 @@ avoid_if:
   - "Your team has standardized on Airflow for scheduling, since Polyaxon will want to own the orchestration layer instead of integrating with it."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [clearml, mlflow, zenml]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

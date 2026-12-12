@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "om-ai-lab"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [qwen, openrlhf, trl]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

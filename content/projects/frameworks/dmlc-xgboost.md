@@ -37,7 +37,7 @@ avoid_if:
   - "You are optimizing peak single-node throughput on a small dataset, where the fixed overhead of the accelerated histogram path can exceed the gain on a few thousand rows."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [scikit-learn-scikit-learn, lightgbm-org-lightgbm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

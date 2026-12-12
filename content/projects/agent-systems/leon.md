@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "leon-ai"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [faster-whisper, langgraph, mastra, piper-tts]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

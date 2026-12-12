@@ -34,7 +34,7 @@ avoid_if:
   - "You want a cloud-shared context store, because context assembly is local to one machine and its Keychain."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

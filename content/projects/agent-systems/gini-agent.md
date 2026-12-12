@@ -34,7 +34,7 @@ avoid_if:
   - "You need a stable release channel, because the project is young, documents an ADRs directory and a roadmap, and last committed in July 2026."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

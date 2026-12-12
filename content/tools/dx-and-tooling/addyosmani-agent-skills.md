@@ -17,7 +17,7 @@ open_source: true
 source_url: "https://github.com/addyosmani/agent-skills"
 docs_url: "https://github.com/addyosmani/agent-skills/blob/main/docs/getting-started.md"
 github_url: "https://github.com/addyosmani/agent-skills"
-alternatives: []
+alternatives: [claude-code, superpowers]
 integrates_with: []
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"

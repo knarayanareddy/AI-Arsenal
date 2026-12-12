@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "1Panel-dev"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [qwen, pgvector, dify, langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

@@ -37,7 +37,7 @@ avoid_if:
   - "Your team has no interest in a self-hosted control plane, because the server is where all the operational cost and most of the complexity lives."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [flyte, metaflow]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

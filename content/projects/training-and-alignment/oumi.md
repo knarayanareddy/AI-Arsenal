@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "oumi-ai"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [axolotl, llamafactory]
 integrates_with: []
 corresponding_tool_entry: oumi-tool
 enrichment_status: draft

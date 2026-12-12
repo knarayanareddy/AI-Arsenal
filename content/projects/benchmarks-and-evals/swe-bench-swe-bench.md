@@ -37,7 +37,7 @@ avoid_if:
   - "You need a cheap signal, because the harness builds repository-specific Docker images and the full run is expensive in wall-clock and compute."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [terminal-bench]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

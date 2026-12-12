@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "JaidedAI"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [faster-whisper, tesseract-ocr, whisper, gradio]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

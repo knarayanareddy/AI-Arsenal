@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "MervinPraison"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [autogen, crewai, langgraph]
 integrates_with: []
 corresponding_tool_entry: praisonai-tool
 enrichment_status: draft

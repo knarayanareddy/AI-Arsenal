@@ -37,7 +37,7 @@ avoid_if:
   - "You need a hardened long-lived platform with SSO and audit, since this is a young open-source control plane without enterprise identity."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llamaindex]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

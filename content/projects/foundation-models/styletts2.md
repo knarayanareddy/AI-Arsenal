@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "yl4579"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [fish-speech]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

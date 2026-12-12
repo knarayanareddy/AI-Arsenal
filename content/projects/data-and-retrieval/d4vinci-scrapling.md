@@ -37,7 +37,7 @@ avoid_if:
   - "3. You need guaranteed, court-grade provenance for archival work, since the adaptive layer deliberately re-resolves elements in ways that weaken a fixed chain of custody."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [browser-use, opendataloader-project-opendataloader-pdf, playwright]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

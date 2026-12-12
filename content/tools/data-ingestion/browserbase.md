@@ -19,7 +19,7 @@ open_source: false
 source_url: null
 docs_url: "https://docs.stagehand.dev"
 github_url: "https://github.com/browserbase"
-alternatives: []
+alternatives: [browser-use, skyvern, stagehand]
 integrates_with: []
 added_date: "2026-07-06"
 last_reviewed: "2026-07-06"

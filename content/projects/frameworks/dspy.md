@@ -35,7 +35,7 @@ avoid_if:
   - Your team isn't prepared to invest in defining evaluation metrics and training/validation examples — DSPy's optimization approach depends on having those in place to be effective
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [langchain, llamaindex]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

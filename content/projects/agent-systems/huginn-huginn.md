@@ -37,7 +37,7 @@ avoid_if:
   - "You are deploying a multi-tenant product, because the design assumes a trusted single-user or small-team installation with a shared credential store."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [n8n]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

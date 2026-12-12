@@ -41,7 +41,7 @@ avoid_if:
   - You need multi-GPU production-scale serving with high concurrency — Ollama is designed primarily for single-machine local/developer use, not production fleet serving
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-cpp, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

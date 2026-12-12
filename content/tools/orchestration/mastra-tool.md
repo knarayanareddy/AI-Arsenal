@@ -33,6 +33,7 @@ best_when:
   - Developing complex, multi-step LLM agents or graph-based workflows within modern Node.js or Next.js codebases that demand strict TypeScript safety and built-in model evaluations.
 avoid_when:
   - Operating entirely within a Python-centric ML/data science stack, or building low-level C++/Rust inference engines.
+alternatives: [unstructured]
 github_url: https://github.com/mastra-ai/mastra
 docs_url: null
 enrichment_status: draft

@@ -37,7 +37,7 @@ avoid_if:
   - "You need a production service interface, because a step call is an in-process function with no networking, timeouts, or request handling."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [supervision]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

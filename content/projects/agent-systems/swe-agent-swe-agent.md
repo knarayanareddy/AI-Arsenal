@@ -37,7 +37,7 @@ avoid_if:
   - "Token budget is the binding constraint, since a single attempt routinely burns tens of thousands of tokens in failed edit-and-retry cycles."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [mini-swe-agent, openhands, swe-bench-swe-bench, aider]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -37,7 +37,7 @@ avoid_if:
   - "You want a small, current codebase: the repository history spans many framework generations and the plugin surface is broad and unevenly maintained."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [langchain, langgraph, openai-agents-sdk, unstructured]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

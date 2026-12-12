@@ -41,7 +41,7 @@ avoid_if:
   - Your document format needs are narrow and well-defined — a lighter, format-specific parser may be simpler than Unstructured's broader abstraction layer
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [docling]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

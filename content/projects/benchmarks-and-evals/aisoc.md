@@ -34,7 +34,7 @@ avoid_if:
   - "You have less than 8 GB of memory available inside the Docker VM, which is the documented floor before the first model download."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

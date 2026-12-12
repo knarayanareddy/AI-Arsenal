@@ -34,7 +34,7 @@ avoid_if:
   - "You need a hosted product, because this is a self-hosted Java and Python stack you operate yourself."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [pgvector, fastapi, redis-memory]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

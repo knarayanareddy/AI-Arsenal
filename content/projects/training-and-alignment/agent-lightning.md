@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "microsoft"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [verl, swe-bench-swe-bench, vllm, peft]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

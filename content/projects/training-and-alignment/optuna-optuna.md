@@ -37,7 +37,7 @@ avoid_if:
   - "You need reproducible exact results with a documented search path, since a TPE study is stochastic and only the sampler seed makes it repeatable."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [dvc]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -35,7 +35,7 @@ avoid_if:
   - "You need frontier-level visual reasoning with guarantees — closed models (Gemini/GPT-4o class) still lead on the hardest visual-reasoning evals; validate on your task first"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [qwen, clip]
 integrates_with: [vllm, skyvern]
 corresponding_tool_entry: null
 enrichment_status: draft

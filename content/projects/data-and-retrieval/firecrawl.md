@@ -37,7 +37,7 @@ best_for: ["You need one call to turn a site into a corpus, because the crawl en
 avoid_if: ["You need an OSI-approved open-source licence for the server, because the repository is AGPL-3.0 and the API you would deploy is the code you would have to open.", "You cannot send target content to a third party, because the value proposition is their proxy and browser infrastructure, which means your URLs and the fetched content transit their systems.", "You need a predictable bill, because the hosted tier is metered per request and the README's own numbers are marketing figures, not a rate card."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [chandra-ocr]
 integrates_with: []
 corresponding_tool_entry: firecrawl-tool
 enrichment_status: reviewed

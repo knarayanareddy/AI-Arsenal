@@ -41,7 +41,7 @@ avoid_if:
   - You need audio or video understanding — Gemma 3's multimodal support is text+image only, not full omni-modal input
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [gemma, qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

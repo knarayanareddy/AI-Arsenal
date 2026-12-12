@@ -37,7 +37,7 @@ avoid_if:
   - "Your deployment target has no C++ toolchain and no ability to ship native wheels, because the Python bindings are still thin wrappers over compiled C++ rather than a pure-Python fallback."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [openvino]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

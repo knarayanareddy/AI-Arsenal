@@ -17,7 +17,7 @@ open_source: true
 source_url: "https://github.com/langchain-ai/open-swe"
 docs_url: null
 github_url: "https://github.com/langchain-ai/open-swe"
-alternatives: []
+alternatives: [langchain-tool, langgraph-tool]
 integrates_with: []
 added_date: "2026-10-04"
 last_reviewed: "2026-10-04"

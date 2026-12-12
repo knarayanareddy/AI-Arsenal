@@ -41,7 +41,7 @@ avoid_if:
   - You need the largest-scale distributed deployment with the most mature Kubernetes-native operational tooling — Milvus has a longer track record specifically at billion-scale distributed deployment
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [chroma, milvus, qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

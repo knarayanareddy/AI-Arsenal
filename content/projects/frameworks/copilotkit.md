@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "CopilotKit"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [crewai, langgraph]
 integrates_with: []
 corresponding_tool_entry: copilotkit-tool
 enrichment_status: draft

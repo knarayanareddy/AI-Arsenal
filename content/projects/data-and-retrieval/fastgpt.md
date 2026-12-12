@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "labring"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [langflow]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

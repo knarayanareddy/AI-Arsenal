@@ -34,7 +34,7 @@ avoid_if:
   - "You have no API budget at all and no local model, because the built-in agent is API-driven even though the UI itself is free."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [hermes-agent, openclaw, codewhale, cowagent]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

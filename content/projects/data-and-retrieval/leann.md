@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "StarTrail-org"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [lancedb, mempalace, milvus, qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

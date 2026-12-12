@@ -37,7 +37,7 @@ avoid_if:
   - "You need to measure repository-level work, since this scores single functions rather than multi-file changes against an existing codebase."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [swe-bench-swe-bench]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

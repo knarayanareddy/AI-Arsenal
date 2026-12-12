@@ -34,7 +34,7 @@ avoid_if:
   - "You are expecting Supabase feature parity, because the row-level security and auth surface is narrower than the incumbent's."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [supabase]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

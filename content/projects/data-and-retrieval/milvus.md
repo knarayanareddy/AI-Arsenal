@@ -37,7 +37,7 @@ best_for: ["You need a vector index that outgrew a single machine, because the a
 avoid_if: ["You want an embedded library with no server, because the quickstart path is a real service even in Standalone mode, and only Milvus Lite avoids that.", "You are choosing on benchmark claims alone, because the performance figures in the ecosystem come from vendor comparisons rather than a neutral harness.", "You need a permissive licence with no foundation governance, because the project is under the LF AI and Data Foundation with a single major contributor vendor."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [microsoft-diskann, qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

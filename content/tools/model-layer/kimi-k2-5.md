@@ -17,7 +17,7 @@ open_source: false
 source_url: null
 docs_url: null
 github_url: null
-alternatives: []
+alternatives: [kimi-k2]
 integrates_with: []
 added_date: "2026-06-14"
 last_reviewed: "2026-06-30"

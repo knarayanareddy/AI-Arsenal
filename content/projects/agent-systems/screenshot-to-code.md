@@ -35,7 +35,7 @@ avoid_if:
   - Your designs are proprietary and you can't use hosted multimodal APIs — quality depends on frontier vision models; fully-local model results are markedly weaker
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [continue]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

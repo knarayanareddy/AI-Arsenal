@@ -37,7 +37,7 @@ avoid_if:
   - "You want a Python-native model object, since the models are Java objects reached through a Python client and the ecosystem of third-party tooling is thinner."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [lightgbm-org-lightgbm, onnxruntime, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

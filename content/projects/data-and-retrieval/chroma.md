@@ -37,7 +37,7 @@ best_for: ["You are prototyping a RAG feature and want a vector database working
 avoid_if: ["You need a mature distributed vector database with a proven scaling story, because the open-source Chroma is developer-oriented and the scaling claims belong to the hosted cloud tier.", "You want many concurrent production writers, because the embedded mode is explicitly for prototyping and the server deployment is the step beyond that.", "You need an open-source license with no proprietary component, because the hosted cloud service is a separate commercial product and the license field needs confirming."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

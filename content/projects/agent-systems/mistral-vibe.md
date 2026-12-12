@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "mistralai"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [context7, gpt-engineer, openhands, sglang]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

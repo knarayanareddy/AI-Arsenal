@@ -34,7 +34,7 @@ avoid_if:
   - "You want a project with no lineage to a model vendor's tooling, because the README notes it began as deepseek-tui and still preserves that configuration and session compatibility."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [crewai, deepseek-reasonix, langgraph, ollama]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

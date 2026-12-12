@@ -34,7 +34,7 @@ avoid_if:
   - "You want a small auditable dependency, because this is a large prompt-and-config surface whose behaviour you are adopting wholesale."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [autogen, crewai, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

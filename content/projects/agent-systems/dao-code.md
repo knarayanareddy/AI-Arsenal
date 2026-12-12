@@ -34,7 +34,7 @@ avoid_if:
   - "You want a multi-provider harness, because this one is deliberately DeepSeek-V4-specific and treats that focus as the feature."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [crewai, deepseek-reasonix, langgraph, swe-bench-swe-bench]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

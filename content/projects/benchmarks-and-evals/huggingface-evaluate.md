@@ -37,7 +37,7 @@ avoid_if:
   - "Your metric is domain-specific and not in the registry, at which point you are writing the loader yourself anyway."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [braintrust, deepeval, phoenix, ragas]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

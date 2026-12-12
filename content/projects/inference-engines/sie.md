@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "superlinked"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [vllm, vllm-mlx]
 integrates_with: []
 corresponding_tool_entry: sie-tool
 enrichment_status: draft

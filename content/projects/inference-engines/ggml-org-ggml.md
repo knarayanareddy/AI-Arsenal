@@ -37,7 +37,7 @@ avoid_if:
   - "You need autograd and training, since the graph execution model here is forward inference only with no backward pass."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-cpp, ollama, onnxruntime, openvino]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

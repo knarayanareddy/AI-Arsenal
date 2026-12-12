@@ -37,7 +37,7 @@ avoid_if:
   - "You are batching thousands of images on a rented GPU where per-request Python graph overhead dominates, because the engine is optimized for interactive latency and flexible caching rather than raw throughput per core-second."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [invoke-ai-invokeai, lllyasviel-fooocus]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

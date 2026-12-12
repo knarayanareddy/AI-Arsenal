@@ -17,7 +17,7 @@ open_source: true
 source_url: "https://github.com/crmne/ruby_llm"
 docs_url: null
 github_url: "https://github.com/crmne/ruby_llm"
-alternatives: []
+alternatives: [ollama]
 integrates_with: []
 added_date: "2026-10-18"
 last_reviewed: "2026-10-18"

@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "memvid"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [graphrag, lightrag, mem0, zep]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

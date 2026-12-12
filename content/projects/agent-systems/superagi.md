@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "TransformerOptimus"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [supervision, autogen, crewai, dify]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

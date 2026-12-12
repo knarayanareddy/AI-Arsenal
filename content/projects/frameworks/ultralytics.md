@@ -35,7 +35,7 @@ avoid_if:
   - Your task is open-vocabulary or promptable detection — zero-shot models (Grounding DINO, OWL-ViT) or SAM-family segmentation fit better than closed-set YOLO training
 upstream_dependencies: []
 downstream_consumers: [supervision]
-alternatives: []
+alternatives: [grounding-dino, mmdetection]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

@@ -41,7 +41,7 @@ avoid_if:
   - Your task is pure text with no visual input — a text-only LLM is a better fit than paying for unused vision capacity
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-cpp, ollama]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

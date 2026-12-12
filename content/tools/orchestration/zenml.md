@@ -30,6 +30,7 @@ best_when:
   - Teams need to run identical ML pipelines seamlessly across local development, staging Airflow clusters, and production Kubeflow or Ray setups while keeping artifact lineage uniform.
 avoid_when:
   - You only run lightweight, static workloads on a single cloud server or already have a deeply customized, unified orchestrator like Prefect or Metaflow tightly integrated with custom enterprise control planes.
+alternatives: [mlflow, weights-biases]
 github_url: https://github.com/zenml-io/zenml
 docs_url: null
 enrichment_status: draft

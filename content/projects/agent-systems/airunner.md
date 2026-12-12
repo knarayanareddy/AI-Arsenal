@@ -34,7 +34,7 @@ avoid_if:
   - "You intend to embed it in a closed-source product, because the project is GPL-3.0 and the obligations survive distribution."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-cpp, ollama, whisper, langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

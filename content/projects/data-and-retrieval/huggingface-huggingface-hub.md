@@ -37,7 +37,7 @@ avoid_if:
   - "You are in an air-gapped environment with a private artifact registry, since the client's value is the Hub's content, distribution, and gated access."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [accelerate, gradio]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

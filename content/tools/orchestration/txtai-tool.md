@@ -33,6 +33,7 @@ best_when:
   - Building embedded semantic search, offline-first RAG pipelines, or unified memory applications where low operational overhead and local model execution are prioritized.
 avoid_when:
   - Operating distributed, multi-tenant enterprise vector setups requiring horizontal shard auto-scaling, managed cloud control planes, or decoupled storage/compute architectures.
+alternatives: [langchain-tool, pinecone]
 github_url: https://github.com/neuml/txtai
 docs_url: null
 enrichment_status: draft

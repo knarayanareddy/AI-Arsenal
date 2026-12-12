@@ -37,7 +37,7 @@ avoid_if:
   - "Your task is an off-the-shelf classification run on ImageNet, where a short PyTorch loop and existing pretrained weights are the pragmatic choice."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [mmdetection]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

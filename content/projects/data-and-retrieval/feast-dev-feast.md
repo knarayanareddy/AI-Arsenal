@@ -37,7 +37,7 @@ avoid_if:
   - "You need streaming-native sub-second freshness with complex windowed aggregates, where Kafka-side computation and a dedicated stream engine are stronger choices."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [chroma, milvus, qdrant, redis-memory]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

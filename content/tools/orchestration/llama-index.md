@@ -34,6 +34,7 @@ best_when:
   - Building advanced Retrieval-Augmented Generation (RAG) pipelines over heterogeneous corporate documents, requiring precise chunk parsing, hierarchical indexing, router-based query routing, or agentic retrieval workflows.
 avoid_when:
   - Building pure conversational state machines with minimal external document retrieval requirements, where lightweight native API clients or minimal LangChain/LangGraph graphs suffice.
+alternatives: [pinecone, pgvector, milvus, qdrant]
 github_url: https://github.com/run-llama/llama_index
 docs_url: null
 enrichment_status: draft

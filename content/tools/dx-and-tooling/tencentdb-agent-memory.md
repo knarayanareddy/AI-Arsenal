@@ -17,7 +17,7 @@ open_source: true
 source_url: "https://github.com/TencentCloud/TencentDB-Agent-Memory"
 docs_url: "https://github.com/TencentCloud/TencentDB-Agent-Memory#readme"
 github_url: "https://github.com/TencentCloud/TencentDB-Agent-Memory"
-alternatives: []
+alternatives: [openclaw]
 integrates_with: []
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"

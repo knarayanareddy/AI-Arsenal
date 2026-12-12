@@ -34,7 +34,7 @@ avoid_if:
   - "You want multimodal serving that works out of the box, because encoder disaggregation is recent and multimodal support for the newest checkpoints is still being added release by release."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [lmdeploy, vllm, vllm-omni, sglang]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

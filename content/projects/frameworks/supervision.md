@@ -35,7 +35,7 @@ avoid_if:
   - Your pipeline is a single fixed model with trivial postprocessing — the abstraction adds a dependency where five lines of NumPy would do
 upstream_dependencies: [ultralytics]
 downstream_consumers: []
-alternatives: []
+alternatives: [ultralytics]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

@@ -37,7 +37,7 @@ avoid_if:
   - "You want the maturity of a long-established vector store's ecosystem, since this project is younger and its tooling is thinner."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [pgvector, langchain, llamaindex, milvus]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

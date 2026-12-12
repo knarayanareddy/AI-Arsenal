@@ -37,7 +37,7 @@ avoid_if:
   - "You only plan to LoRA-fine-tune a text model, where PEFT plus accelerate on PyTorch gets you there with a fraction of the install and none of the graph abstraction."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [nvidia-tensorrt, onnxruntime, accelerate, peft]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

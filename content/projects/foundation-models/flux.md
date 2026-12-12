@@ -35,7 +35,7 @@ avoid_if:
   - "You're VRAM-constrained — 12B-parameter generation models want 24GB-class GPUs; quantized variants trade quality for fit"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [comfy-org-comfyui, clip]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

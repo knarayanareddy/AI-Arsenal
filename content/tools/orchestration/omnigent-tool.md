@@ -31,6 +31,7 @@ best_when:
   - You need to run heterogenous coding agents across a shared codebase with strict boundary security, real-time collaboration, and vendor-agnostic meta-harness policies.
 avoid_when:
   - You only require simple single-prompt LLM wrappers, or your environment cannot tolerate the container overhead required by strict sandbox isolation layers.
+alternatives: [cursor]
 github_url: https://github.com/omnigent-ai/omnigent
 docs_url: null
 enrichment_status: draft

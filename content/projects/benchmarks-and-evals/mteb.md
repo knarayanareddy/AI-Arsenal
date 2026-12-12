@@ -35,7 +35,7 @@ avoid_if:
   - "You need end-to-end RAG quality evaluation — MTEB scores the encoder in isolation; retrieval-pipeline evals (chunking, rerankers, generation) need separate harnesses"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [huggingface-sentence-transformers, sentence-transformers]
 integrates_with: [sentence-transformers]
 corresponding_tool_entry: null
 enrichment_status: draft

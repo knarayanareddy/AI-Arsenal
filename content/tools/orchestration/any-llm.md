@@ -32,6 +32,7 @@ best_when:
   - You need a lightweight Python client to dynamically switch between proprietary cloud LLM APIs (OpenAI, Anthropic) and local/self-hosted inference backends (vLLM, Ollama) using a single standardized request/response schema.
 avoid_when:
   - You require complex multi-agent orchestration frameworks, advanced graph-based workflows, integrated vector search pipelines, or heavy client-side middleware abstractions.
+alternatives: [langchain-tool]
 github_url: https://github.com/mozilla-ai/any-llm
 docs_url: null
 enrichment_status: draft

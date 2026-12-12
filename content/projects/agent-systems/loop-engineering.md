@@ -34,7 +34,7 @@ avoid_if:
   - "You need week-one automation, because the project deliberately defaults the first week to report-only so nothing writes before you have seen the output."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

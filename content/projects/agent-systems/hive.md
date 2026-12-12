@@ -34,7 +34,7 @@ avoid_if:
   - "You need a stable documented API, because the repository's README is short, its default branch is early and it carries a high open-issue count."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [ecc]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -37,7 +37,7 @@ avoid_if:
   - "Your storage cost is the binding constraint: the default cache fingerprints every distinct transform, and unpruned map calls accumulate many full copies on disk."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [apache-arrow, polars]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

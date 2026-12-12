@@ -30,6 +30,7 @@ best_when:
   - High-concurrency, low-latency LLM serving is required for massive open-weights models (such as Qwen or Llama variants) using multi-GPU hardware nodes requiring fine-grained memory management and dynamic batching.
 avoid_when:
   - Lightweight CPU-only deployments are required, or when using non-Transformer architectures that lack custom CUDA operator support within the RTP-LLM backend.
+alternatives: [vllm-tool]
 github_url: https://github.com/alibaba/rtp-llm
 docs_url: null
 enrichment_status: draft

@@ -17,7 +17,7 @@ open_source: false
 source_url: null
 docs_url: null
 github_url: "https://github.com/QwenLM/Qwen3"
-alternatives: []
+alternatives: [qwen]
 integrates_with: []
 added_date: "2026-06-14"
 last_reviewed: "2026-06-30"

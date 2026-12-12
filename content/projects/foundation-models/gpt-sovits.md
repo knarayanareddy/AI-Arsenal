@@ -41,7 +41,7 @@ avoid_if:
   - You need broad multilingual streaming synthesis at scale — an org-backed model like CosyVoice or a hosted API may fit production ops better
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [cosyvoice]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

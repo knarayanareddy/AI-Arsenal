@@ -37,7 +37,7 @@ avoid_if:
   - "3. You need a training recipe the project has not templated, since a method that does not fit the config surface means forking the framework."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [ms-swift, jingyaogong-minimind, karpathy-nanochat, peft]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

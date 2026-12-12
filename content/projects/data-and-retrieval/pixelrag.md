@@ -34,7 +34,7 @@ avoid_if:
   - "You cannot send document content to a hosted index, because the production path renders and indexes outside your network."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

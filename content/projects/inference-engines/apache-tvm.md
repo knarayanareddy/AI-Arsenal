@@ -37,7 +37,7 @@ avoid_if:
   - "You need a stable, release-managed runtime, since TVM releases are irregular and its API has shifted across major versions."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [sglang, vllm, tensorrt-llm, nvidia-tensorrt]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

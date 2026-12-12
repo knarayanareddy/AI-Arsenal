@@ -35,7 +35,7 @@ avoid_if:
   - You need streaming/low-latency output — WhisperX is a batch pipeline; its VAD-chunked design assumes you have the whole file
 upstream_dependencies: [faster-whisper]
 downstream_consumers: []
-alternatives: []
+alternatives: [faster-whisper, whisper]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

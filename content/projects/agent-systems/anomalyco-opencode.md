@@ -37,7 +37,7 @@ avoid_if:
   - "You need a non-coding agent such as a research, browser, or data agent, because the tool surface and prompts are built around repository edit/run/test cycles."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-cpp, vllm, browser-use, aider]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

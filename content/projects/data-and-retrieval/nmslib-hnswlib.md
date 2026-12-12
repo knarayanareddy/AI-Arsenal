@@ -37,7 +37,7 @@ avoid_if:
   - "You need distributed sharding or a managed uptime story, where Qdrant, Milvus, or pgvector supply the operational layer."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [milvus, pgvector, qdrant, weaviate]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

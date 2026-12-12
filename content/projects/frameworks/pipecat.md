@@ -35,7 +35,7 @@ avoid_if:
   - "You cannot operate a service that holds persistent realtime connections, since per-session latency tuning and backpressure are your responsibility, not a vendor's"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [ollama, whisper]
 integrates_with: [whisper, ollama]
 corresponding_tool_entry: null
 enrichment_status: draft

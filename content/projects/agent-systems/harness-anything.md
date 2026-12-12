@@ -34,7 +34,7 @@ avoid_if:
   - "You need a maintained, tested library, because the repository presents itself as a collection of CLI tools and sample projects with a single open issue, not as a versioned library."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [docling]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

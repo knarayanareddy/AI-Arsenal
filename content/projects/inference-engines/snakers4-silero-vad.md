@@ -37,7 +37,7 @@ avoid_if:
   - "You are already paying for an end-to-end speech model with its own internal activity detection, where a separate gate is redundant work."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [faster-whisper, whisper, whisperx]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

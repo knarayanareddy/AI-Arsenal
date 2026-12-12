@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "huggingface"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [hugging-face-hub]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

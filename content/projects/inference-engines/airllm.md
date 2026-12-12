@@ -34,7 +34,7 @@ avoid_if:
   - "You have a storage-constrained machine, since large checkpoints can demand hundreds of gigabytes of disk during the splitting and conversion steps."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [ollama, llama-cpp, sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

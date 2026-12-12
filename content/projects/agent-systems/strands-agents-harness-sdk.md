@@ -37,7 +37,7 @@ avoid_if:
   - "You need to own every detail of scheduling, sandboxing, and approval, where an opinionated harness is a constraint rather than an accelerant."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [autogen, crewai, openai-agents-sdk, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

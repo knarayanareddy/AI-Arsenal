@@ -34,7 +34,7 @@ avoid_if:
   - "You need proven reliability for unattended overnight GUI automation, because the README's demos are manual sessions rather than a published reliability benchmark."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [browser-harness, harness-anything, claude-code, gemini-cli]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

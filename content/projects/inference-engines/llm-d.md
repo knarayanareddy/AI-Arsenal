@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: llm-d
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [vllm]
 integrates_with:
   - vllm
 corresponding_tool_entry: llm-d-tool

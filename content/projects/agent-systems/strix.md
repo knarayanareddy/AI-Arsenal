@@ -31,7 +31,7 @@ best_for: ["You want application security testing on every pull request without 
 avoid_if: ["You are not authorised to run offensive tooling against a system, because this is built to execute exploits and testing without written authorisation is both illegal and contractually fraught.", "You need a certified penetration test report, because an autonomous run is evidence gathering, not a compliance deliverable with a human signature.", "You need deterministic results for regression gating, because agent behaviour varies between runs and findings need triage before they block a merge."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [garak]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

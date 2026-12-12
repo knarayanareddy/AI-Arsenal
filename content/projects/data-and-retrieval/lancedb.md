@@ -37,7 +37,7 @@ best_for: ["You are indexing images, video or point clouds alongside text and wa
 avoid_if: ["You need a multi-writer distributed service, because this is an embedded library and the hosted tier is a separate product with its own operational model.", "You cannot add a Rust or Python dependency to your stack, since the core is written in Rust and the client libraries wrap a native extension.", "Your workload is a single-user laptop with a few thousand vectors, because the embedded design solves a scale problem you do not have yet."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [crawl4ai, duckdb, polars]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

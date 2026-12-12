@@ -34,7 +34,7 @@ avoid_if:
   - "You need a vendor support contract, because this is an explicitly unaffiliated community project rather than an Anthropic product."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [hermes-agent, claude-code, cursor, gemini-cli]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

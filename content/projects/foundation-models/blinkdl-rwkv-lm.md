@@ -37,7 +37,7 @@ avoid_if:
   - "You need the deepest pretrained open-weight ecosystem, since available RWKV checkpoints and quantisations number in the low tens rather than thousands."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [llama-3, llama-cpp, mistral-models, ollama]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

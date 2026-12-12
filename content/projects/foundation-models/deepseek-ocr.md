@@ -11,7 +11,7 @@ api_compatible: null
 org_or_maintainer: "deepseek-ai"
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [dao-ailab-flash-attention, paddleocr, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

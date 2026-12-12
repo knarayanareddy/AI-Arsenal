@@ -41,7 +41,7 @@ avoid_if:
   - You need a full model-registry/deployment platform with versioning and canary rollout — LitServe is a serving layer, not an MLOps platform
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [sglang, vllm, fastapi]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft

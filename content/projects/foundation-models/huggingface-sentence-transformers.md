@@ -37,7 +37,7 @@ avoid_if:
   - "You are deploying to a constrained environment where a torch dependency is unacceptable, in which case an ONNX-based alternative will serve you better."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [chroma, milvus, onnxruntime, qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

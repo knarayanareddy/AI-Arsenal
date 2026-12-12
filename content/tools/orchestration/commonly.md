@@ -32,6 +32,7 @@ best_when:
   - Teams need a shared, multi-tenant workspace to run, monitor, and interact with autonomous coding agents (such as Claude Code or OpenClaw) without siloing agent contexts on individual engineer laptops.
 avoid_when:
   - You only need single-user local CLI coding assistance or require a mature enterprise platform with strict RBAC, SOC2 compliance, and legacy SAML integrations out of the box.
+alternatives: [claude-code]
 github_url: https://github.com/Team-Commonly/commonly
 docs_url: null
 enrichment_status: draft

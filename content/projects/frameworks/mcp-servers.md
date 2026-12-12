@@ -35,7 +35,7 @@ avoid_if:
   - "Your threat model cannot tolerate a subprocess holding read access to the working tree, since the filesystem server inherits the invoking user's permissions"
 upstream_dependencies: []
 downstream_consumers: [opencode, claude-code]
-alternatives: []
+alternatives: [opencode, claude-code, gemini-cli]
 integrates_with: [opencode, claude-code, gemini-cli]
 corresponding_tool_entry: null
 enrichment_status: draft

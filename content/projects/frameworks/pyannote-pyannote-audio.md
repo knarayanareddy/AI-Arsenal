@@ -37,7 +37,7 @@ avoid_if:
   - "You need everything in one package with a managed pipeline and support, since this is a research codebase that expects you to assemble and configure the stages yourself."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [whisper]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

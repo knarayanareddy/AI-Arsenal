@@ -41,7 +41,7 @@ avoid_if:
   - You want the graph-based explicit-state-machine model that LangGraph offers — Haystack's pipeline abstraction is more linear/DAG-oriented than LangGraph's general graph model
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [langgraph]
 integrates_with: []
 corresponding_tool_entry: haystack-tool
 enrichment_status: reviewed

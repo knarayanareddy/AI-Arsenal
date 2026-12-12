@@ -37,7 +37,7 @@ avoid_if:
   - "You want a supported production stack with issue triage and release notes, since the project is a reference implementation and its breaking changes are unannounced."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [huggingface-transformers, hiyouga-llamafactory]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

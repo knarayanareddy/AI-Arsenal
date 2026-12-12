@@ -34,7 +34,7 @@ avoid_if:
   - "You want one size that fits every language, since the rules are language-agnostic prose with no framework-specific detail."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

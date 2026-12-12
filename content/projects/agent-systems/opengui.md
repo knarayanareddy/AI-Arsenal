@@ -34,7 +34,7 @@ avoid_if:
   - "You have no vision-language model available, because the recommended model order starts with Doubao VLM and each provider needs image input plus tool calling."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [deepseek-harness, browser-harness, open-codex-computer-use]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

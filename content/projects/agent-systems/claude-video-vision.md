@@ -34,7 +34,7 @@ avoid_if:
   - "You are not using Claude Code, because the whole surface is a plugin plus an MCP server wired into that harness specifically."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [whisper-cpp, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

@@ -37,7 +37,7 @@ avoid_if:
   - "Your deployment target is a browser or mobile client, where the format and runtime are heavy and a lighter client-side stack will serve you better."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [espnet, faster-whisper, speech-to-speech, whisper]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed

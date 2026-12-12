@@ -35,6 +35,7 @@ best_when:
   - You need reference implementations and boilerplate code for building practical RAG pipelines, agentic workflows, or MCP tool servers using modern Python AI frameworks.
 avoid_when:
   - You require a standardized single python package or SDK rather than a repository of independent, project-based code templates.
+alternatives: [langchain-tool, llama-index, crewai]
 github_url: https://github.com/Arindam200/awesome-ai-apps
 docs_url: null
 enrichment_status: draft

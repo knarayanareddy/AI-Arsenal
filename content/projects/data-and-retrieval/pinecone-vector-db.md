@@ -37,7 +37,7 @@ best_for: ["You want a managed vector database and would rather not size, shard 
 avoid_if: ["You need the data to stay inside your own infrastructure, because this is a client for a hosted service and there is no self-hosted mode in this repository.", "You want exact recall or synchronous visibility after an upsert, because the README states plainly that upserts apply asynchronously and a document may not be visible to the next search immediately.", "You need a small local index, because a hosted service is the wrong cost and operational shape for thousands of vectors."]
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [lancedb, milvus, qdrant, zvec]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
