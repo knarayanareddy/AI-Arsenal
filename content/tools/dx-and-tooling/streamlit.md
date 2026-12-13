@@ -2,29 +2,39 @@
 id: streamlit
 name: Streamlit
 type: tool
-job: [prototyping]
+job:
+  - prototyping
 description: A Python framework for building data and AI apps with minimal frontend code
-url: "https://streamlit.io"
+url: https://streamlit.io
 cost_model: freemium
 pricing_detail: Open-source framework with hosted Community Cloud
-tags: [llm, cloud, data]
+tags:
+  - llm
+  - cloud
+  - data
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: true
 open_source: true
-source_url: "https://github.com/streamlit/streamlit"
+source_url: https://github.com/streamlit/streamlit
 docs_url: null
-github_url: "https://github.com/streamlit/streamlit"
-alternatives: [chainlit, fastapi, gradio, mesop]
+github_url: https://github.com/streamlit/streamlit
+alternatives:
+  - chainlit
+  - fastapi
+  - gradio
+  - mesop
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want to build a data/AI app UI quickly in Python with the largest community and widest plugin ecosystem of the Python UI tools
   - You need built-in widgets for displaying dataframes, charts, and AI outputs together
@@ -35,6 +45,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for prototyping workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

@@ -1,43 +1,59 @@
 ---
 id: ray-serve
-name: "Ray Serve"
+name: Ray Serve
 type: tool
-job: [production-serving, deployment]
-description: "Scalable model-serving library on Ray for composing multi-model inference graphs in pure Python"
-url: "https://docs.ray.io/en/latest/serve/"
+job:
+  - production-serving
+  - deployment
+description: Scalable model-serving library on Ray for composing multi-model inference graphs in pure Python
+url: https://docs.ray.io/en/latest/serve/
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source; managed via Anyscale"
-tags: [inference, orchestration, batching]
+pricing_detail: Apache-2.0 open source; managed via Anyscale
+tags:
+  - inference
+  - orchestration
+  - batching
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/ray-project/ray"
-docs_url: "https://docs.ray.io/en/latest/serve/"
-github_url: "https://github.com/ray-project/ray"
-alternatives: [triton-inference-server, bentoml, kserve]
-integrates_with: [vllm, fastapi]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/ray-project/ray
+docs_url: https://docs.ray.io/en/latest/serve/
+github_url: https://github.com/ray-project/ray
+alternatives:
+  - triton-inference-server
+  - bentoml
+  - kserve
+integrates_with:
+  - vllm
+  - fastapi
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [production]
+audience:
+  - production
 best_when:
-  - "Your inference is a Python pipeline (preprocess → embed → LLM → postprocess) you want to scale as one autoscaling app"
-  - "You already run Ray for data/training and want serving on the same cluster substrate"
+  - Your inference is a Python pipeline (preprocess → embed → LLM → postprocess) you want to scale as one autoscaling app
+  - You already run Ray for data/training and want serving on the same cluster substrate
 avoid_when:
-  - "Single-model LLM serving — a dedicated engine (vLLM) alone is simpler than adding a Ray cluster"
-  - "Teams without Ray experience; cluster operations are a real cost you must want to pay"
+  - Single-model LLM serving — a dedicated engine (vLLM) alone is simpler than adding a Ray cluster
+  - Teams without Ray experience; cluster operations are a real cost you must want to pay
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (43,161), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (43,161), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The most flexible Python-native serving layer; the standard host for multi-stage and multi-model inference graphs"
+verdict_rationale: The most flexible Python-native serving layer; the standard host for multi-stage and multi-model inference graphs
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/ray-project/ray", "date": "2026-07-08", "description": "43,161 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/ray-project/ray
+    date: '2026-07-08'
+    description: 43,161 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

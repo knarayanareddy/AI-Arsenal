@@ -1,44 +1,54 @@
 ---
 id: loft
-title: "LOFT (Long-Context Frontiers)"
+title: LOFT (Long-Context Frontiers)
 entry_type: benchmark
 category: retrieval-rag
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "Whether a long-context LLM can replace a retrieval pipeline: it stuffs entire corpora (up to millions of tokens) into context and tests retrieval, multi-hop RAG, SQL-style reasoning, and many-shot in-context learning — directly comparing 'long-context prompting' against dedicated retrievers/RAG."
+what_it_measures: 'Whether a long-context LLM can replace a retrieval pipeline: it stuffs entire corpora (up to millions of tokens) into context and tests retrieval, multi-hop RAG, SQL-style reasoning, and many-shot in-context learning — directly comparing ''long-context prompting'' against dedicated retrievers/RAG.'
 metrics:
-  - name: "task accuracy"
+  - name: task accuracy
     direction: higher
-    notes: "Per-task correctness (e.g. retrieval recall-style match, RAG answer accuracy) reported at multiple context lengths up to 1M+ tokens"
+    notes: Per-task correctness (e.g. retrieval recall-style match, RAG answer accuracy) reported at multiple context lengths up to 1M+ tokens
 protocol:
-  dataset: "LOFT (6 task areas: retrieval, RAG, SQL, many-shot ICL, and more, at 32k / 128k / 1M token scales)"
-  dataset_url: "https://github.com/google-deepmind/loft"
-  evaluation_setup: "Place the full corpus in the model's context and answer tasks without an external retriever; scores reported per task and per context length, and compared against specialized retrieval/RAG baselines."
-  version: "2024 release"
+  dataset: 'LOFT (6 task areas: retrieval, RAG, SQL, many-shot ICL, and more, at 32k / 128k / 1M token scales)'
+  dataset_url: https://github.com/google-deepmind/loft
+  evaluation_setup: Place the full corpus in the model's context and answer tasks without an external retriever; scores reported per task and per context length, and compared against specialized retrieval/RAG baselines.
+  version: 2024 release
 leaderboards:
-  - name: "LOFT repo (results & harness)"
-    url: "https://github.com/google-deepmind/loft"
-    last_checked: "2026-07-08"
+  - name: LOFT repo (results & harness)
+    url: https://github.com/google-deepmind/loft
+    last_checked: '2026-07-08'
 known_issues:
-  - "Feeding million-token contexts is expensive and slow; a strong LOFT score may be economically impractical to serve"
-  - "Corpora placed in context can overlap with pretraining data, aiding models unfairly on some tasks"
-  - "Results are highly sensitive to prompt/format and to how the corpus is laid out in context"
-  - "Comparisons to RAG depend on the strength of the retrieval baseline chosen"
+  - Feeding million-token contexts is expensive and slow; a strong LOFT score may be economically impractical to serve
+  - Corpora placed in context can overlap with pretraining data, aiding models unfairly on some tasks
+  - Results are highly sensitive to prompt/format and to how the corpus is laid out in context
+  - Comparisons to RAG depend on the strength of the retrieval baseline chosen
 recommended_usage:
-  - "Use it to decide whether long-context prompting can replace or must complement a retriever at your corpus size"
-  - "Always weigh the score against the token cost and latency of the required context length"
-  - "Read per-length curves — most models degrade sharply past their comfortable context window"
-  - "Pair with RULER (capacity) and a real RAG eval before dropping a retrieval pipeline"
-last_reviewed: "2026-07-08"
+  - Use it to decide whether long-context prompting can replace or must complement a retriever at your corpus size
+  - Always weigh the score against the token cost and latency of the required context length
+  - Read per-length curves — most models degrade sharply past their comfortable context window
+  - Pair with RULER (capacity) and a real RAG eval before dropping a retrieval pipeline
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["ruler", "beir"]
-enrichment_status: draft
-enrichment_notes: "Authored from the LOFT paper (arXiv:2406.13121) and google-deepmind/loft repo; URLs verified 2026-07-08."
-tags: [evaluation, retrieval, rag, benchmark]
+related_benchmarks:
+  - ruler
+  - beir
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the LOFT paper (arXiv:2406.13121) and google-deepmind/loft repo; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - retrieval
+  - rag
+  - benchmark
 ---
 
 ## Overview

@@ -1,18 +1,19 @@
 ---
-id: "agent-skills-overview"
-title: "Agent Skills — Overview"
-entry_type: "guide"
-section: "skills"
-description: "What agent skills are: reusable instruction packs for coding agents, how they work, and how to author them"
+id: agent-skills-overview
+title: Agent Skills — Overview
+entry_type: guide
+section: skills
+description: 'What agent skills are: reusable instruction packs for coding agents, how they work, and how to author them'
 tags:
   - agents
   - tool-use
   - code-gen
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

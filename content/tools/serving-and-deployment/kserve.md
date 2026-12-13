@@ -1,43 +1,59 @@
 ---
 id: kserve
-name: "KServe"
+name: KServe
 type: tool
-job: [production-serving, deployment]
-description: "Kubernetes-native model-inference platform (CNCF) with serverless autoscaling and standardized inference protocol"
-url: "https://kserve.github.io/website/"
+job:
+  - production-serving
+  - deployment
+description: Kubernetes-native model-inference platform (CNCF) with serverless autoscaling and standardized inference protocol
+url: https://kserve.github.io/website/
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source (CNCF incubating)"
-tags: [inference, kubernetes, self-hosted]
+pricing_detail: Apache-2.0 open source (CNCF incubating)
+tags:
+  - inference
+  - kubernetes
+  - self-hosted
 maturity: production
-stack: [go, python]
+stack:
+  - go
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/kserve/kserve"
-docs_url: "https://kserve.github.io/website/docs/intro"
-github_url: "https://github.com/kserve/kserve"
-alternatives: [ray-serve, triton-inference-server, bentoml]
-integrates_with: [vllm]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/kserve/kserve
+docs_url: https://kserve.github.io/website/docs/intro
+github_url: https://github.com/kserve/kserve
+alternatives:
+  - ray-serve
+  - triton-inference-server
+  - bentoml
+integrates_with:
+  - vllm
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [production]
+audience:
+  - production
 best_when:
-  - "Your platform team runs Kubernetes and wants models served as CRDs with scale-to-zero, canary rollouts, and GitOps"
-  - "You need one serving contract (Open Inference Protocol) across sklearn, XGBoost, PyTorch, and LLM runtimes"
+  - Your platform team runs Kubernetes and wants models served as CRDs with scale-to-zero, canary rollouts, and GitOps
+  - You need one serving contract (Open Inference Protocol) across sklearn, XGBoost, PyTorch, and LLM runtimes
 avoid_when:
-  - "No Kubernetes expertise in-house — the operational prerequisite dominates the benefit"
-  - "Latency-critical LLM serving where scale-to-zero cold starts are unacceptable (disable it or serve directly)"
+  - No Kubernetes expertise in-house — the operational prerequisite dominates the benefit
+  - Latency-critical LLM serving where scale-to-zero cold starts are unacceptable (disable it or serve directly)
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (5,666), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (5,666), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: solid-choice
-verdict_rationale: "The K8s-standard model-serving control plane; choose it for platform consistency, not raw LLM throughput"
+verdict_rationale: The K8s-standard model-serving control plane; choose it for platform consistency, not raw LLM throughput
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/kserve/kserve", "date": "2026-07-08", "description": "5,666 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/kserve/kserve
+    date: '2026-07-08'
+    description: 5,666 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

@@ -1,43 +1,59 @@
 ---
 id: liger-kernel
-name: "Liger Kernel"
+name: Liger Kernel
 type: tool
-job: [fine-tuning]
-description: "Fused Triton kernels for LLM training (RMSNorm, RoPE, SwiGLU, fused cross-entropy) that cut memory and raise throughput as near drop-in layer replacements"
-url: "https://github.com/linkedin/Liger-Kernel"
+job:
+  - fine-tuning
+description: Fused Triton kernels for LLM training (RMSNorm, RoPE, SwiGLU, fused cross-entropy) that cut memory and raise throughput as near drop-in layer replacements
+url: https://github.com/linkedin/Liger-Kernel
 cost_model: open-source
-pricing_detail: "BSD-2-Clause open source; free"
-tags: [fine-tuning, training, efficiency]
+pricing_detail: BSD-2-Clause open source; free
+tags:
+  - fine-tuning
+  - training
+  - efficiency
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Free and open source"
+free_tier_limits: Free and open source
 self_hostable: true
 open_source: true
-source_url: "https://github.com/linkedin/Liger-Kernel"
-docs_url: "https://github.com/linkedin/Liger-Kernel"
-github_url: "https://github.com/linkedin/Liger-Kernel"
-alternatives: [unsloth, deepspeed]
-integrates_with: [huggingface, trl, axolotl]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/linkedin/Liger-Kernel
+docs_url: https://github.com/linkedin/Liger-Kernel
+github_url: https://github.com/linkedin/Liger-Kernel
+alternatives:
+  - unsloth
+  - deepspeed
+integrates_with:
+  - huggingface
+  - trl
+  - axolotl
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [production, research]
+audience:
+  - production
+  - research
 best_when:
-  - "You train/fine-tune Hugging Face LLMs and are memory- or throughput-bound — Liger's fused kernels reduce activation memory and speed up the forward/backward pass"
-  - "You want the gains with minimal code change (a one-line model patch) rather than a new training framework"
+  - You train/fine-tune Hugging Face LLMs and are memory- or throughput-bound — Liger's fused kernels reduce activation memory and speed up the forward/backward pass
+  - You want the gains with minimal code change (a one-line model patch) rather than a new training framework
 avoid_when:
-  - "Your architecture/layers aren't covered by the provided kernels — you'd get no benefit"
-  - "You're not on a supported GPU/Triton stack, or you need bit-exact parity with reference layers for a sensitive experiment"
+  - Your architecture/layers aren't covered by the provided kernels — you'd get no benefit
+  - You're not on a supported GPU/Triton stack, or you need bit-exact parity with reference layers for a sensitive experiment
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (6,489), BSD-2-Clause license, and last push (2026-07-06) verified via the GitHub API on 2026-07-08. Throughput/memory claims are the project's; not independently benchmarked here."
+enrichment_status: reviewed
+enrichment_notes: Star count (6,489), BSD-2-Clause license, and last push (2026-07-06) verified via the GitHub API on 2026-07-08. Throughput/memory claims are the project's; not independently benchmarked here.
 verdict: recommended
-verdict_rationale: "High-leverage, low-friction training speedup for supported HF models; benefit is bounded to the layers it fuses and the hardware it supports"
+verdict_rationale: High-leverage, low-friction training speedup for supported HF models; benefit is bounded to the layers it fuses and the hardware it supports
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/linkedin/Liger-Kernel", "date": "2026-07-08", "description": "6,489 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/linkedin/Liger-Kernel
+    date: '2026-07-08'
+    description: 6,489 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

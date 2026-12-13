@@ -2,29 +2,40 @@
 id: instructor
 name: Instructor
 type: tool
-job: [structured-output]
+job:
+  - structured-output
 description: A library for extracting typed structured outputs from language models
-url: "https://github.com/567-labs/instructor"
+url: https://github.com/567-labs/instructor
 cost_model: open-source
 pricing_detail: Open-source repository
-tags: [structured-output, llm, openai]
+tags:
+  - structured-output
+  - llm
+  - openai
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: true
 open_source: true
-source_url: "https://github.com/567-labs/instructor"
+source_url: https://github.com/567-labs/instructor
 docs_url: null
-github_url: "https://github.com/567-labs/instructor"
-alternatives: [guidance, outlines, pydantic-ai-tool]
+github_url: https://github.com/567-labs/instructor
+alternatives:
+  - guidance
+  - outlines
+  - pydantic-ai-tool
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-10-24"
+added_date: '2026-06-13'
+last_reviewed: '2026-10-24'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You want typed, Pydantic-validated structured output from an LLM with automatic retry-on-validation-failure
   - You're calling a hosted API (OpenAI, Anthropic, etc.) and want the simplest path to reliable structured data, not constrained decoding
@@ -35,7 +46,12 @@ version_tracked: null
 verdict: best-in-class
 verdict_rationale: Useful option for structured-output workflows when it matches your stack and cost constraints
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a structured-output library used by AI engineers"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a structured-output library used by AI engineers
+enrichment_status: draft
 ---
 
 ## Overview

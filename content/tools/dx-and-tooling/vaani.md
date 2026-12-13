@@ -2,14 +2,17 @@
 id: vaani
 name: Vaani
 type: tool
-job: [structured-output]
+job:
+  - structured-output
 description: Fast, private macOS dictation with AI formatting and editing
-url: "https://vaani.app"
+url: https://vaani.app
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [structured-output]
+tags:
+  - structured-output
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +22,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want fast, private, macOS-native dictation with AI-assisted formatting and editing
   - You need a local-first dictation tool rather than a cloud-only transcription service
@@ -32,12 +36,19 @@ avoid_when:
   - You're not on macOS
   - You need a cross-platform or open-source dictation solution
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source macOS-only product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source macOS-only product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Local dictation tool; compare against Wispr Flow and MacWhisper
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a structured-output tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a structured-output tool
 ---
 
 ## Overview

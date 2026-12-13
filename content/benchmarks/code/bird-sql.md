@@ -1,47 +1,58 @@
 ---
 id: bird-sql
-title: "BIRD (Big Bench for Large-Scale Database Grounded Text-to-SQL)"
+title: BIRD (Big Bench for Large-Scale Database Grounded Text-to-SQL)
 entry_type: benchmark
 category: code
-modality: [text, code]
+modality:
+  - text
+  - code
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "Whether a model can translate a natural-language question into correct, executable SQL over large, messy real-world databases — including the 'dirty data', domain knowledge, and efficiency concerns that earlier academic text-to-SQL sets (e.g. Spider) omitted."
+what_it_measures: Whether a model can translate a natural-language question into correct, executable SQL over large, messy real-world databases — including the 'dirty data', domain knowledge, and efficiency concerns that earlier academic text-to-SQL sets (e.g. Spider) omitted.
 metrics:
-  - name: "execution accuracy (EX)"
+  - name: execution accuracy (EX)
     direction: higher
-    notes: "Fraction of questions whose generated SQL, when executed, returns the same result set as the gold query"
-  - name: "valid efficiency score (VES)"
+    notes: Fraction of questions whose generated SQL, when executed, returns the same result set as the gold query
+  - name: valid efficiency score (VES)
     direction: higher
-    notes: "Rewards correct queries that also run efficiently relative to the gold query — penalizes correct-but-slow SQL"
+    notes: Rewards correct queries that also run efficiently relative to the gold query — penalizes correct-but-slow SQL
 protocol:
-  dataset: "BIRD (12,751 question-SQL pairs over 95 large databases spanning 37+ domains, ~33 GB)"
-  dataset_url: "https://bird-bench.github.io/"
-  evaluation_setup: "Given a question, database schema, and external-knowledge hints, generate SQL; execute it against the database and compare result sets (EX) and runtime (VES). Test databases are held out."
-  version: "BIRD (2023) + ongoing leaderboard"
+  dataset: BIRD (12,751 question-SQL pairs over 95 large databases spanning 37+ domains, ~33 GB)
+  dataset_url: https://bird-bench.github.io/
+  evaluation_setup: Given a question, database schema, and external-knowledge hints, generate SQL; execute it against the database and compare result sets (EX) and runtime (VES). Test databases are held out.
+  version: BIRD (2023) + ongoing leaderboard
 leaderboards:
-  - name: "BIRD leaderboard"
-    url: "https://bird-bench.github.io/"
-    last_checked: "2026-07-08"
+  - name: BIRD leaderboard
+    url: https://bird-bench.github.io/
+    last_checked: '2026-07-08'
 known_issues:
-  - "Execution accuracy is result-set based, so a semantically wrong query can pass if it coincidentally returns the same rows"
-  - "Provided 'external knowledge' hints strongly affect scores; results with vs. without hints are not comparable"
-  - "Databases are large and messy by design, so tokenization of schema/values interacts with model context limits"
-  - "Public dev set is contaminable; the private test set behind the leaderboard is the trustworthy number"
+  - Execution accuracy is result-set based, so a semantically wrong query can pass if it coincidentally returns the same rows
+  - Provided 'external knowledge' hints strongly affect scores; results with vs. without hints are not comparable
+  - Databases are large and messy by design, so tokenization of schema/values interacts with model context limits
+  - Public dev set is contaminable; the private test set behind the leaderboard is the trustworthy number
 recommended_usage:
-  - "Use it (over Spider) when you need realistic text-to-SQL on large, dirty databases, not clean academic schemas"
-  - "Report EX and VES together — correctness without efficiency is a partial result for production analytics"
-  - "State whether external-knowledge hints were used; it is one of the biggest score levers"
-  - "Validate top models on your own schema — BIRD rank does not guarantee performance on your database"
-last_reviewed: "2026-07-08"
+  - Use it (over Spider) when you need realistic text-to-SQL on large, dirty databases, not clean academic schemas
+  - Report EX and VES together — correctness without efficiency is a partial result for production analytics
+  - State whether external-knowledge hints were used; it is one of the biggest score levers
+  - Validate top models on your own schema — BIRD rank does not guarantee performance on your database
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["humaneval", "swe-bench"]
-enrichment_status: draft
-enrichment_notes: "Authored from the BIRD paper (arXiv:2305.03111), bird-bench.github.io, and the DAMO-ConvAI repo; URLs verified 2026-07-08."
-tags: [evaluation, code-gen, benchmark, llm]
+related_benchmarks:
+  - humaneval
+  - swe-bench
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the BIRD paper (arXiv:2305.03111), bird-bench.github.io, and the DAMO-ConvAI repo; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - code-gen
+  - benchmark
+  - llm
 ---
 
 ## Overview

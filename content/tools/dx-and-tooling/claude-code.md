@@ -1,39 +1,60 @@
 ---
 id: claude-code
-name: "Claude Code"
+name: Claude Code
 type: tool
-job: [prototyping]
-description: "Anthropic's terminal coding agent, distributed as a CLI that reads a repository, edits files, runs commands and handles git work from natural language"
-url: "https://code.claude.com/docs"
+job:
+  - prototyping
+description: Anthropic's terminal coding agent, distributed as a CLI that reads a repository, edits files, runs commands and handles git work from natural language
+url: https://code.claude.com/docs
 cost_model: usage-based
-pricing_detail: "Requires a Claude subscription (Pro/Max) or Anthropic API key; billed by usage"
-tags: [agents, code-gen, tool-use, anthropic]
+pricing_detail: Requires a Claude subscription (Pro/Max) or Anthropic API key; billed by usage
+tags:
+  - agents
+  - code-gen
+  - tool-use
+  - anthropic
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
-source_url: "https://github.com/anthropics/claude-code"
-docs_url: "https://code.claude.com/docs/en/overview"
-github_url: "https://github.com/anthropics/claude-code"
-alternatives: [aider, openai-codex-cli, gemini-cli]
+source_url: https://github.com/anthropics/claude-code
+docs_url: https://code.claude.com/docs/en/overview
+github_url: https://github.com/anthropics/claude-code
+alternatives:
+  - aider
+  - openai-codex-cli
+  - gemini-cli
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
-best_when: ["You want repository-wide changes with real tool access and you would rather start from a vendor's own agent than assemble a harness around a raw model API.", "You are standardising on one coding agent across a team and you want plugins for custom commands, subagents and hooks distributed from a documented directory rather than per-developer shell aliases.", "You want to report or triage issues from inside the session, because the /bug command submits feedback without leaving the terminal."]
-avoid_when: ["You need an open-source agent you can fork and audit, because this repository carries no licence file and the API is a commercial product rather than source you can modify.", "You cannot send your code to a hosted model, because the tool is built around Anthropic's API and the README describes collecting usage data, conversation data and /bug feedback.", "You are scripting the agent as a library inside your own service, because the published surface is a CLI plus plugins, with no embeddable engine."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You want repository-wide changes with real tool access and you would rather start from a vendor's own agent than assemble a harness around a raw model API.
+  - You are standardising on one coding agent across a team and you want plugins for custom commands, subagents and hooks distributed from a documented directory rather than per-developer shell aliases.
+  - You want to report or triage issues from inside the session, because the /bug command submits feedback without leaving the terminal.
+avoid_when:
+  - You need an open-source agent you can fork and audit, because this repository carries no licence file and the API is a commercial product rather than source you can modify.
+  - You cannot send your code to a hosted model, because the tool is built around Anthropic's API and the README describes collecting usage data, conversation data and /bug feedback.
+  - You are scripting the agent as a library inside your own service, because the published surface is a CLI plus plugins, with no embeddable engine.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (136,859), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (136,859), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: best-in-class
-verdict_rationale: "The reference implementation of terminal agentic coding; the skills/MCP/hooks ecosystem documented across this catalog largely originated here"
+verdict_rationale: The reference implementation of terminal agentic coding; the skills/MCP/hooks ecosystem documented across this catalog largely originated here
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/anthropics/claude-code", "date": "2026-07-08", "description": "136,859 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/anthropics/claude-code
+    date: '2026-07-08'
+    description: 136,859 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

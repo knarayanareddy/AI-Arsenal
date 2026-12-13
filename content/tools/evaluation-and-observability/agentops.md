@@ -1,39 +1,64 @@
 ---
 id: agentops
-name: "AgentOps"
+name: AgentOps
 type: tool
-job: [tracing, monitoring, evaluation]
-description: "Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK"
-url: "https://www.agentops.ai"
+job:
+  - tracing
+  - monitoring
+  - evaluation
+description: Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
+url: https://www.agentops.ai
 cost_model: freemium
-pricing_detail: "Free tier; paid plans by event volume/retention"
-tags: [observability, tracing, agents]
+pricing_detail: Free tier; paid plans by event volume/retention
+tags:
+  - observability
+  - tracing
+  - agents
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Free tier with limited monthly events and retention"
+free_tier_limits: Free tier with limited monthly events and retention
 self_hostable: false
 open_source: true
-source_url: "https://github.com/AgentOps-AI/agentops"
-docs_url: "https://docs.agentops.ai/"
-github_url: "https://github.com/AgentOps-AI/agentops"
-alternatives: [langsmith, langfuse-prompts, wandb-weave]
-integrates_with: [crewai, autogen, openai-agents-sdk]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/AgentOps-AI/agentops
+docs_url: https://docs.agentops.ai/
+github_url: https://github.com/AgentOps-AI/agentops
+alternatives:
+  - langsmith
+  - langfuse-prompts
+  - wandb-weave
+integrates_with:
+  - crewai
+  - autogen
+  - openai-agents-sdk
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [prototype, production]
-best_when: ["You already run an agent in production and you have no idea what a single session costs, because token accounting is spread across providers and framework layers and nobody reconciled it.", "You need to debug why a specific agent run went wrong, because the session replay shows the step-by-step execution graph, chat transcript and metadata rather than a log tail.", "You have an agent built on CrewAI, LangGraph, Agno, AG2, LlamaIndex or the OpenAI Agents SDK and want observability that does not require replacing the framework."]
-avoid_when: ["You need the full product with no hosted dependency and no account, because the SDK is free but the dashboard and API backend are the hosted service, and self-hosting the app is a separate deployment exercise.", "Your data cannot leave your environment even for tracing, because instrumentation sends run data to the AgentOps backend, and the self-hosted path is the only way to keep it in-network.", "You want a vendor-neutral OpenTelemetry exporter rather than a product, because this is a closed tracing backend with its own span model rather than an instrumentation library that emits to a collector you control."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You already run an agent in production and you have no idea what a single session costs, because token accounting is spread across providers and framework layers and nobody reconciled it.
+  - You need to debug why a specific agent run went wrong, because the session replay shows the step-by-step execution graph, chat transcript and metadata rather than a log tail.
+  - You have an agent built on CrewAI, LangGraph, Agno, AG2, LlamaIndex or the OpenAI Agents SDK and want observability that does not require replacing the framework.
+avoid_when:
+  - You need the full product with no hosted dependency and no account, because the SDK is free but the dashboard and API backend are the hosted service, and self-hosting the app is a separate deployment exercise.
+  - Your data cannot leave your environment even for tracing, because instrumentation sends run data to the AgentOps backend, and the self-hosted path is the only way to keep it in-network.
+  - You want a vendor-neutral OpenTelemetry exporter rather than a product, because this is a closed tracing backend with its own span model rather than an instrumentation library that emits to a collector you control.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (5,685), license, and last push (2026-06-25) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (5,685), license, and last push (2026-06-25) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: watching
-verdict_rationale: "The most agent-native observability product; competes with heavyweight general LLM-obs platforms moving into agents"
+verdict_rationale: The most agent-native observability product; competes with heavyweight general LLM-obs platforms moving into agents
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/AgentOps-AI/agentops", "date": "2026-07-08", "description": "5,685 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/AgentOps-AI/agentops
+    date: '2026-07-08'
+    description: 5,685 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

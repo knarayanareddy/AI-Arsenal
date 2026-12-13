@@ -2,29 +2,37 @@
 id: codebase-memory-mcp
 name: Codebase Memory MCP
 type: tool
-job: [memory-management]
+job:
+  - memory-management
 description: MCP server that indexes codebases into a persistent knowledge graph for fast agent code intelligence
-url: "https://github.com/DeusData/codebase-memory-mcp"
+url: https://github.com/DeusData/codebase-memory-mcp
 cost_model: open-source
 pricing_detail: Free and open source (MIT)
-tags: [agents, memory, retrieval, code-gen]
+tags:
+  - agents
+  - memory
+  - retrieval
+  - code-gen
 maturity: beta
-stack: [cpp]
+stack:
+  - cpp
 free_tier: true
 free_tier_limits: Fully free and self-hostable; no paid tier exists
 self_hostable: true
 open_source: true
-source_url: "https://github.com/DeusData/codebase-memory-mcp"
-docs_url: "https://deusdata.github.io/codebase-memory-mcp/"
-github_url: "https://github.com/DeusData/codebase-memory-mcp"
+source_url: https://github.com/DeusData/codebase-memory-mcp
+docs_url: https://deusdata.github.io/codebase-memory-mcp/
+github_url: https://github.com/DeusData/codebase-memory-mcp
 alternatives: []
 integrates_with: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - Your coding agent burns most of its context window re-discovering codebase structure every session — a persistent AST-derived knowledge graph answers "who calls this / where is this defined" in one cheap query
   - You work in a large repo where grep-based exploration is slow and imprecise, and you want structural queries (call graphs, symbol references) instead of text search
@@ -32,13 +40,16 @@ avoid_when:
   - Your repos are small enough that the agent's own file reading and grep are already fast — an index adds setup and staleness risk without payoff
   - Your language isn't covered by its tree-sitter grammars — verify language support before adopting
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Star count (27.8k), MIT license, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-07; on GitHub weekly and monthly trending. Architecture (tree-sitter AST parsing into a SQLite-backed graph, Cypher-style queries) from the project's own documentation; latency claims not independently benchmarked here.
 verdict: use-with-caution
 verdict_rationale: Fast-growing and genuinely useful mechanism (persistent structural code index for agents), but young — verify index freshness behavior and language coverage on your repos
 status: active
 buzz_sources:
-  - {"source":"github-trending","url":"https://github.com/trending?since=monthly","date":"2026-07-07","description":"On GitHub weekly and monthly trending; 27.8k stars"}
+  - source: github-trending
+    url: https://github.com/trending?since=monthly
+    date: '2026-07-07'
+    description: On GitHub weekly and monthly trending; 27.8k stars
 ---
 
 > **TL;DR:** Codebase Memory MCP, for the memory-management job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.

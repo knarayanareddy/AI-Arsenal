@@ -2,39 +2,56 @@
 id: agent-reach
 name: Agent Reach
 type: tool
-job: [web-scraping]
-description: "Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site"
-url: "https://github.com/Panniantong/Agent-Reach"
+job:
+  - web-scraping
+description: Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site
+url: https://github.com/Panniantong/Agent-Reach
 cost_model: open-source
 pricing_detail: Free and open source (MIT); some backends rely on free public endpoints with their own limits
-tags: [retrieval, agents]
+tags:
+  - retrieval
+  - agents
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Relies on free/public endpoints for some platforms; rate limits and breakage risk vary by source
 self_hostable: true
 open_source: true
-source_url: "https://github.com/Panniantong/Agent-Reach"
-docs_url: "https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md"
-github_url: "https://github.com/Panniantong/Agent-Reach"
-alternatives: [firecrawl-tool, crawl4ai-tool, jina-reader]
+source_url: https://github.com/Panniantong/Agent-Reach
+docs_url: https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md
+github_url: https://github.com/Panniantong/Agent-Reach
+alternatives:
+  - firecrawl-tool
+  - crawl4ai-tool
+  - jina-reader
 integrates_with: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype]
-best_when: ["You are running an agent that needs to read a tweet, summarise a YouTube video or search Reddit for prior reports, and you want that working without signing up for five separate scraping services.", "You want to keep research out of a metered API, because the project ships free upstream tools and its own cost model is a few dollars a month at most for a server-side proxy if you need one.", "You need one diagnostic surface for a multi-platform setup, because the doctor command reports which channels are working and which are not in a single pass instead of failing per integration."]
-avoid_when: ["You have a data-residency requirement that forbids session cookies on your machine, because several channels work by reusing an existing browser session and the project states cookies stay local but persist.", "You need guaranteed long-term stability, because this layer sits on public interfaces that break when a platform changes, and the maintainer treats absorbing that churn as a standing obligation rather than a solved problem.", "You are standing this up as production infrastructure with an SLA, because the project is an agent capability installer maintained primarily by one person, not a service with a support commitment."]
+audience:
+  - prototype
+best_when:
+  - You are running an agent that needs to read a tweet, summarise a YouTube video or search Reddit for prior reports, and you want that working without signing up for five separate scraping services.
+  - You want to keep research out of a metered API, because the project ships free upstream tools and its own cost model is a few dollars a month at most for a server-side proxy if you need one.
+  - You need one diagnostic surface for a multi-platform setup, because the doctor command reports which channels are working and which are not in a single pass instead of failing per integration.
+avoid_when:
+  - You have a data-residency requirement that forbids session cookies on your machine, because several channels work by reusing an existing browser session and the project states cookies stay local but persist.
+  - You need guaranteed long-term stability, because this layer sits on public interfaces that break when a platform changes, and the maintainer treats absorbing that churn as a standing obligation rather than a solved problem.
+  - You are standing this up as production infrastructure with an SLA, because the project is an agent capability installer maintained primarily by one person, not a service with a support commitment.
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Star count (52.5k), MIT license, and recent activity (last push 2026-07-03) verified via the GitHub API on 2026-07-07; on GitHub monthly trending. Source coverage claims from the project's own README; per-platform reliability not independently verified.
 verdict: watching
 verdict_rationale: Very fast-growing and genuinely broad source coverage, but built partly on unofficial endpoints — reliability and ToS posture need per-source verification before production use
 status: active
 buzz_sources:
-  - {"source":"github-trending","url":"https://github.com/trending?since=monthly","date":"2026-07-07","description":"On GitHub monthly trending; 52.5k stars"}
+  - source: github-trending
+    url: https://github.com/trending?since=monthly
+    date: '2026-07-07'
+    description: On GitHub monthly trending; 52.5k stars
 ---
 
 ## Overview

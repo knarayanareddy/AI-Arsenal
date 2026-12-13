@@ -1,43 +1,60 @@
 ---
 id: deepspeed
-name: "DeepSpeed"
+name: DeepSpeed
 type: tool
-job: [fine-tuning]
-description: "Microsoft's distributed-training library: ZeRO sharding, offloading, and pipeline parallelism for training beyond single-GPU memory"
-url: "https://www.deepspeed.ai"
+job:
+  - fine-tuning
+description: 'Microsoft''s distributed-training library: ZeRO sharding, offloading, and pipeline parallelism for training beyond single-GPU memory'
+url: https://www.deepspeed.ai
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source"
-tags: [training, fine-tuning, efficiency, pytorch]
+pricing_detail: Apache-2.0 open source
+tags:
+  - training
+  - fine-tuning
+  - efficiency
+  - pytorch
 maturity: production
-stack: [python, cpp]
+stack:
+  - python
+  - cpp
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/deepspeedai/DeepSpeed"
-docs_url: "https://deepspeed.readthedocs.io"
-github_url: "https://github.com/deepspeedai/DeepSpeed"
-alternatives: [axolotl]
-integrates_with: [axolotl, llamafactory, trl]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/deepspeedai/DeepSpeed
+docs_url: https://deepspeed.readthedocs.io
+github_url: https://github.com/deepspeedai/DeepSpeed
+alternatives:
+  - axolotl
+integrates_with:
+  - axolotl
+  - llamafactory
+  - trl
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [production, research]
+audience:
+  - production
+  - research
 best_when:
-  - "Your model + optimizer states exceed GPU memory — ZeRO-2/3 sharding and CPU/NVMe offload are the standard fix"
-  - "Multi-node full fine-tuning where you need battle-tested parallelism configs (most training frameworks expose DeepSpeed as the backend)"
+  - Your model + optimizer states exceed GPU memory — ZeRO-2/3 sharding and CPU/NVMe offload are the standard fix
+  - Multi-node full fine-tuning where you need battle-tested parallelism configs (most training frameworks expose DeepSpeed as the backend)
 avoid_when:
-  - "Single-GPU LoRA/QLoRA jobs — PEFT + Unsloth are simpler and faster at that scale"
-  - "You're starting fresh in 2026 and can choose PyTorch-native FSDP2, which covers much of ZeRO's ground with less config"
+  - Single-GPU LoRA/QLoRA jobs — PEFT + Unsloth are simpler and faster at that scale
+  - You're starting fresh in 2026 and can choose PyTorch-native FSDP2, which covers much of ZeRO's ground with less config
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (42,672), license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (42,672), license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "Still the workhorse for memory-constrained distributed training, even as native FSDP erodes its uniqueness"
+verdict_rationale: Still the workhorse for memory-constrained distributed training, even as native FSDP erodes its uniqueness
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/deepspeedai/DeepSpeed", "date": "2026-07-08", "description": "42,672 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/deepspeedai/DeepSpeed
+    date: '2026-07-08'
+    description: 42,672 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

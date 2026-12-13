@@ -2,29 +2,37 @@
 id: trulens
 name: TruLens
 type: tool
-job: [evaluation, tracing]
+job:
+  - evaluation
+  - tracing
 description: An evaluation and tracking toolkit for LLM and RAG applications
-url: "https://www.trulens.org"
+url: https://www.trulens.org
 cost_model: open-source
 pricing_detail: Open-source with ecosystem integrations
-tags: [evaluation, rag, tracing]
+tags:
+  - evaluation
+  - rag
+  - tracing
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: true
 open_source: true
-source_url: "https://github.com/truera/trulens"
+source_url: https://github.com/truera/trulens
 docs_url: null
-github_url: "https://github.com/truera/trulens"
+github_url: https://github.com/truera/trulens
 alternatives: []
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [research, production]
+audience:
+  - research
+  - production
 best_when:
   - You need feedback-function-based evaluation and tracking specifically for LLM and RAG applications
   - You want an open-source toolkit to instrument an app and score outputs against custom feedback functions
@@ -35,6 +43,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for evaluation, tracing workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

@@ -2,14 +2,17 @@
 id: google-pomelli-2-0
 name: Google Pomelli 2.0
 type: tool
-job: [structured-output]
+job:
+  - structured-output
 description: Explore and interact with large datasets through a visual, intuitive interface
-url: "https://github.com/search?q=pomelli.google"
+url: https://github.com/search?q=pomelli.google
 cost_model: freemium
 pricing_detail: Free (Google Labs preview)
-tags: [structured-output]
+tags:
+  - structured-output
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +22,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want a visual, intuitive interface to explore large datasets without writing analysis code
   - You're doing exploratory data analysis and need quick visual interaction over raw query tools
@@ -32,12 +36,19 @@ avoid_when:
   - You need reproducible, code-based analysis pipelines rather than an interactive exploration tool
   - You need an open-source or self-hostable data exploration tool
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; description and category placement (structured-output) are best-effort, not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; description and category placement (structured-output) are best-effort, not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Google Labs preview; verify stability before production use
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a structured-output tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a structured-output tool
 ---
 
 ## Overview

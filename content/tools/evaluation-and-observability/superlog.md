@@ -2,14 +2,19 @@
 id: superlog
 name: Superlog
 type: tool
-job: [monitoring, tracing]
+job:
+  - monitoring
+  - tracing
 description: Real-time log aggregation platform designed for serverless debugging
-url: "https://superlog.io"
+url: https://superlog.io
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [monitoring, tracing]
+tags:
+  - monitoring
+  - tracing
 maturity: beta
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +24,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
   - You run serverless AI workloads and need real-time log aggregation purpose-built for that debugging model
   - Cold-start, distributed serverless logs are hard to correlate with your current tooling
@@ -32,12 +38,19 @@ avoid_when:
   - Your AI workloads run on long-lived servers where standard logging/observability stacks already work well
   - You need an open-source or self-hostable logging platform
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Serverless-focused logging; compare with Datadog and Honeycomb
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a monitoring tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a monitoring tool
 ---
 
 ## Overview

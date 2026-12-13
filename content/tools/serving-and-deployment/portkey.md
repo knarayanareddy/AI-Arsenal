@@ -2,14 +2,21 @@
 id: portkey
 name: Portkey
 type: tool
-job: [prompt-management, monitoring]
+job:
+  - prompt-management
+  - monitoring
 description: An AI gateway for routing, observability, guardrails, and prompt management
-url: "https://portkey.ai"
+url: https://portkey.ai
 cost_model: freemium
 pricing_detail: Free and paid SaaS tiers
-tags: [observability, guardrails, cloud]
+tags:
+  - observability
+  - guardrails
+  - cloud
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +26,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [production]
+audience:
+  - production
 best_when:
   - You want an AI gateway combining routing, caching, guardrails, and observability in front of multiple LLM providers
   - You need centralized cost and usage observability across teams calling many different model APIs
@@ -35,6 +43,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for prompt-management, monitoring workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

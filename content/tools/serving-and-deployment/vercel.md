@@ -2,14 +2,18 @@
 id: vercel
 name: Vercel
 type: tool
-job: [deployment, production-serving]
+job:
+  - deployment
+  - production-serving
 description: Frontend cloud platform for deploying and scaling Next.js apps with edge functions
-url: "https://vercel.com"
+url: https://vercel.com
 cost_model: freemium
 pricing_detail: Hobby free tier; Pro/Enterprise paid plans
-tags: [cloud]
+tags:
+  - cloud
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +23,14 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You're shipping a Next.js or edge-function-based AI app and want first-class streaming and edge deployment
   - Your AI logic is primarily a thin API layer calling external model providers, not heavy GPU inference
@@ -35,7 +41,12 @@ version_tracked: null
 verdict: best-in-class
 verdict_rationale: Industry standard for Next.js/React deployment with strong DX and edge runtime
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a deployment tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a deployment tool
+enrichment_status: draft
 ---
 
 ## Overview

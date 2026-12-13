@@ -1,19 +1,20 @@
 ---
-id: "agent-builder-role"
-title: "Agent Builder — Role Overview"
-entry_type: "guide"
-section: "skills"
-description: "Role overview mapping the Agent Builder job to the Arsenal's learning paths, skill guides, and tooling"
+id: agent-builder-role
+title: Agent Builder — Role Overview
+entry_type: guide
+section: skills
+description: Role overview mapping the Agent Builder job to the Arsenal's learning paths, skill guides, and tooling
 tags:
   - agents
   - tool-use
   - orchestration
   - evaluation
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

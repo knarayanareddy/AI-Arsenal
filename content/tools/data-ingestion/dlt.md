@@ -1,39 +1,57 @@
 ---
 id: dlt
-name: "dlt"
+name: dlt
 type: tool
-job: [data-labeling]
-description: "Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference"
-url: "https://dlthub.com"
+job:
+  - data-labeling
+description: Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference
+url: https://dlthub.com
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source; dltHub cloud offerings optional"
-tags: [agents, inference]
+pricing_detail: Apache-2.0 open source; dltHub cloud offerings optional
+tags:
+  - agents
+  - inference
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/dlt-hub/dlt"
-docs_url: "https://dlthub.com/docs"
-github_url: "https://github.com/dlt-hub/dlt"
-alternatives: [airbyte]
-integrates_with: [langchain]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/dlt-hub/dlt
+docs_url: https://dlthub.com/docs
+github_url: https://github.com/dlt-hub/dlt
+alternatives:
+  - airbyte
+integrates_with:
+  - langchain
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype, production]
-best_when: ["You are pulling from an API with pagination and want schema inference to handle the typing instead of you writing a custom extractor.", "You need the same pipeline to run in a notebook, a Lambda function, an Airflow DAG and an AI coding agent, because dlt is a library rather than a platform.", "You want to move from a local DuckDB to BigQuery, Snowflake or Databricks by changing the destination rather than rewriting the load."]
-avoid_when: ["You need a managed platform with hosted schedules and lineage UI, because dlt is a library you run yourself.", "You are on Python 3.14 and need every optional extra, because the README calls 3.14 support experimental for some extras.", "You need real-time streaming ingestion, because dlt is built around batch-style extraction with incremental state."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You are pulling from an API with pagination and want schema inference to handle the typing instead of you writing a custom extractor.
+  - You need the same pipeline to run in a notebook, a Lambda function, an Airflow DAG and an AI coding agent, because dlt is a library rather than a platform.
+  - You want to move from a local DuckDB to BigQuery, Snowflake or Databricks by changing the destination rather than rewriting the load.
+avoid_when:
+  - You need a managed platform with hosted schedules and lineage UI, because dlt is a library you run yourself.
+  - You are on Python 3.14 and need every optional extra, because the README calls 3.14 support experimental for some extras.
+  - You need real-time streaming ingestion, because dlt is built around batch-style extraction with incremental state.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (5,578), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (5,578), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The best code-first ingestion library in the Python ecosystem; the natural ELT layer inside agentic/data apps"
+verdict_rationale: The best code-first ingestion library in the Python ecosystem; the natural ELT layer inside agentic/data apps
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/dlt-hub/dlt", "date": "2026-07-08", "description": "5,578 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/dlt-hub/dlt
+    date: '2026-07-08'
+    description: 5,578 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

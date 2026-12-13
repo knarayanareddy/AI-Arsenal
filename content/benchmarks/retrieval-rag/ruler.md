@@ -1,44 +1,53 @@
 ---
 id: ruler
-title: "RULER"
+title: RULER
 entry_type: benchmark
 category: retrieval-rag
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "Effective (not claimed) context length – synthetic retrieval, multi-hop tracing, aggregation, and QA tasks generated at configurable lengths to find where a model's long-context ability actually collapses."
+what_it_measures: Effective (not claimed) context length – synthetic retrieval, multi-hop tracing, aggregation, and QA tasks generated at configurable lengths to find where a model's long-context ability actually collapses.
 metrics:
-  - name: "accuracy per length bucket"
+  - name: accuracy per length bucket
     direction: higher
-    notes: "Scored at each tested context length (e.g. 4k-128k+); the 'effective length' is the longest bucket above threshold"
+    notes: Scored at each tested context length (e.g. 4k-128k+); the 'effective length' is the longest bucket above threshold
 protocol:
-  dataset: "RULER (synthetic, generated per run)"
-  dataset_url: "https://github.com/NVIDIA/RULER"
-  evaluation_setup: "13 tasks across 4 categories (needle retrieval variants, multi-hop variable tracing, aggregation, QA) generated at chosen sequence lengths; accuracy vs. length curve; 85% threshold defines effective context length."
-  version: "2024 release"
+  dataset: RULER (synthetic, generated per run)
+  dataset_url: https://github.com/NVIDIA/RULER
+  evaluation_setup: 13 tasks across 4 categories (needle retrieval variants, multi-hop variable tracing, aggregation, QA) generated at chosen sequence lengths; accuracy vs. length curve; 85% threshold defines effective context length.
+  version: 2024 release
 leaderboards:
-  - name: "RULER results table (repo)"
-    url: "https://github.com/NVIDIA/RULER"
-    last_checked: "2026-07-08"
+  - name: RULER results table (repo)
+    url: https://github.com/NVIDIA/RULER
+    last_checked: '2026-07-08'
 known_issues:
-  - "Synthetic tasks – passing RULER at 128k does not guarantee real-document reasoning at 128k"
-  - "Task weighting is uniform; real workloads are not – aggregate scores can hide category-specific collapse"
-  - "Generated data avoids contamination, but templates are public and can be trained against"
-  - "Threshold choice (85%) is a convention; effective-length claims are sensitive to it"
+  - Synthetic tasks – passing RULER at 128k does not guarantee real-document reasoning at 128k
+  - Task weighting is uniform; real workloads are not – aggregate scores can hide category-specific collapse
+  - Generated data avoids contamination, but templates are public and can be trained against
+  - Threshold choice (85%) is a convention; effective-length claims are sensitive to it
 recommended_usage:
-  - "Test at the context lengths you actually deploy at, not just the model's advertised maximum"
-  - "Read the per-category breakdown – aggregation typically collapses before needle retrieval"
-  - "Use effective length (last bucket ≥85%) rather than the marketing context window in RAG capacity planning"
-  - "Pair with a real-document long-context eval before finalizing chunking/window decisions"
-last_reviewed: "2026-07-08"
+  - Test at the context lengths you actually deploy at, not just the model's advertised maximum
+  - Read the per-category breakdown – aggregation typically collapses before needle retrieval
+  - Use effective length (last bucket ≥85%) rather than the marketing context window in RAG capacity planning
+  - Pair with a real-document long-context eval before finalizing chunking/window decisions
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["beir"]
-enrichment_status: draft
-enrichment_notes: "Authored from the RULER paper (arXiv:2404.06654) and NVIDIA/RULER repo; URLs verified 2026-07-08."
-tags: [evaluation, retrieval, rag, benchmark]
+related_benchmarks:
+  - beir
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the RULER paper (arXiv:2404.06654) and NVIDIA/RULER repo; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - retrieval
+  - rag
+  - benchmark
 ---
 
 ## Overview

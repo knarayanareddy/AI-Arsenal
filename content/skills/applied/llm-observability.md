@@ -1,18 +1,19 @@
 ---
-id: "llm-observability"
-title: "LLM Observability"
-entry_type: "guide"
-section: "skills"
-description: "The skill of instrumenting LLM systems: tracing, cost tracking, failure classification, and privacy-aware logging"
+id: llm-observability
+title: LLM Observability
+entry_type: guide
+section: skills
+description: 'The skill of instrumenting LLM systems: tracing, cost tracking, failure classification, and privacy-aware logging'
 tags:
   - observability
   - tracing
   - monitoring
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

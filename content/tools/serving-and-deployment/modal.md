@@ -2,14 +2,20 @@
 id: modal
 name: Modal
 type: tool
-job: [deployment, production-serving]
+job:
+  - deployment
+  - production-serving
 description: A serverless platform for deploying Python apps and GPU workloads
-url: "https://modal.com"
+url: https://modal.com
 cost_model: usage-based
 pricing_detail: Usage-based cloud pricing
-tags: [serverless, cloud, inference]
+tags:
+  - serverless
+  - cloud
+  - inference
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: false
 free_tier_limits: null
 self_hostable: false
@@ -17,14 +23,24 @@ open_source: false
 source_url: null
 docs_url: null
 github_url: null
-alternatives: [aws-bedrock, azure-ai-studio, bentoml, fly-io, google-vertex-ai, hf-inference-endpoints, railway, replicate]
+alternatives:
+  - aws-bedrock
+  - azure-ai-studio
+  - bentoml
+  - fly-io
+  - google-vertex-ai
+  - hf-inference-endpoints
+  - railway
+  - replicate
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You want to deploy Python functions and GPU workloads serverlessly without managing infrastructure or Dockerfiles by hand
   - Your workload is bursty and you want to pay only for actual compute time, including fast cold-start GPU access
@@ -35,6 +51,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for deployment, production-serving workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

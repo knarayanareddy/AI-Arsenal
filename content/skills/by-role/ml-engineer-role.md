@@ -1,19 +1,20 @@
 ---
-id: "ml-engineer-role"
-title: "ML Engineer — Role Overview"
-entry_type: "guide"
-section: "skills"
-description: "Role overview mapping the ML Engineer job to the Arsenal's training, serving, and efficiency content"
+id: ml-engineer-role
+title: ML Engineer — Role Overview
+entry_type: guide
+section: skills
+description: Role overview mapping the ML Engineer job to the Arsenal's training, serving, and efficiency content
 tags:
   - fine-tuning
   - training
   - inference
   - quantization
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

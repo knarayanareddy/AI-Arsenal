@@ -1,39 +1,61 @@
 ---
 id: airbyte
-name: "Airbyte"
+name: Airbyte
 type: tool
-job: [data-labeling, web-scraping]
-description: "Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations"
-url: "https://airbyte.com"
+job:
+  - data-labeling
+  - web-scraping
+description: Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
+url: https://airbyte.com
 cost_model: open-source
-pricing_detail: "Self-hosted open source free; Airbyte Cloud usage-based"
-tags: [agents, embeddings]
+pricing_detail: Self-hosted open source free; Airbyte Cloud usage-based
+tags:
+  - agents
+  - embeddings
 maturity: production
-stack: [java, python]
+stack:
+  - java
+  - python
 free_tier: true
-free_tier_limits: "Self-hosted community edition free; cloud trial credits"
+free_tier_limits: Self-hosted community edition free; cloud trial credits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/airbytehq/airbyte"
-docs_url: "https://docs.airbyte.com/"
-github_url: "https://github.com/airbytehq/airbyte"
-alternatives: [dlt, unstructured]
-integrates_with: [langchain, pinecone, weaviate]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/airbytehq/airbyte
+docs_url: https://docs.airbyte.com/
+github_url: https://github.com/airbytehq/airbyte
+alternatives:
+  - dlt
+  - unstructured
+integrates_with:
+  - langchain
+  - pinecone
+  - weaviate
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [production]
-best_when: ["You are ingesting from the long tail of SaaS tools and internal systems and you want maintained connectors rather than hand-written API clients per source.", "You need ELT into a warehouse or lake with incremental sync state, because the connector catalogue and replication model are the product rather than a side feature.", "You want an LLM agent to query business systems directly, because the Agent SDK packages type-safe connectors as tools with retry, exception translation and output-size guardrails."]
-avoid_when: ["You need a lightweight Python library for a handful of sources, because this is a deployed platform with a control plane rather than something you pip install into a script.", "Your data movement is genuinely streaming, because replication is built around batch and incremental sync semantics rather than event-at-a-time delivery.", "You cannot operate a stateful service or Kubernetes workloads, because both the open-source deployment and the cloud product carry persistent connector state you must run."]
+audience:
+  - production
+best_when:
+  - You are ingesting from the long tail of SaaS tools and internal systems and you want maintained connectors rather than hand-written API clients per source.
+  - You need ELT into a warehouse or lake with incremental sync state, because the connector catalogue and replication model are the product rather than a side feature.
+  - You want an LLM agent to query business systems directly, because the Agent SDK packages type-safe connectors as tools with retry, exception translation and output-size guardrails.
+avoid_when:
+  - You need a lightweight Python library for a handful of sources, because this is a deployed platform with a control plane rather than something you pip install into a script.
+  - Your data movement is genuinely streaming, because replication is built around batch and incremental sync semantics rather than event-at-a-time delivery.
+  - You cannot operate a stateful service or Kubernetes workloads, because both the open-source deployment and the cloud product carry persistent connector state you must run.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (21,592), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (21,592), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: solid-choice
-verdict_rationale: "The connector-breadth leader for structured-source ingestion; heavier to operate than code-native alternatives"
+verdict_rationale: The connector-breadth leader for structured-source ingestion; heavier to operate than code-native alternatives
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/airbytehq/airbyte", "date": "2026-07-08", "description": "21,592 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/airbytehq/airbyte
+    date: '2026-07-08'
+    description: 21,592 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

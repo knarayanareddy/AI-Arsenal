@@ -1,20 +1,21 @@
 ---
-id: "noam-shazeer"
-name: "Noam Shazeer"
-role: "AI researcher and model architect"
-description: "Influential contributor to Transformers, mixture-of-experts, and large-scale model architecture"
-url: "https://en.wikipedia.org/wiki/Noam_Shazeer"
+id: noam-shazeer
+name: Noam Shazeer
+role: AI researcher and model architect
+description: Influential contributor to Transformers, mixture-of-experts, and large-scale model architecture
+url: https://en.wikipedia.org/wiki/Noam_Shazeer
 tags:
   - transformers
   - llm
   - research
 channels:
-  - type: "website"
-    url: "https://en.wikipedia.org/wiki/Noam_Shazeer"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://en.wikipedia.org/wiki/Noam_Shazeer
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

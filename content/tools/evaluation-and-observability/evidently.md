@@ -1,43 +1,57 @@
 ---
 id: evidently
-name: "Evidently"
+name: Evidently
 type: tool
-job: [evaluation, monitoring]
-description: "Open-source evaluation and monitoring for ML and LLM systems: 100+ metrics from data drift to LLM-as-judge"
-url: "https://www.evidentlyai.com"
+job:
+  - evaluation
+  - monitoring
+description: 'Open-source evaluation and monitoring for ML and LLM systems: 100+ metrics from data drift to LLM-as-judge'
+url: https://www.evidentlyai.com
 cost_model: freemium
-pricing_detail: "Apache-2.0 library free; Evidently Cloud freemium SaaS"
-tags: [evaluation, observability, monitoring]
+pricing_detail: Apache-2.0 library free; Evidently Cloud freemium SaaS
+tags:
+  - evaluation
+  - observability
+  - monitoring
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Cloud free tier; OSS library unlimited"
+free_tier_limits: Cloud free tier; OSS library unlimited
 self_hostable: true
 open_source: true
-source_url: "https://github.com/evidentlyai/evidently"
-docs_url: "https://docs.evidentlyai.com/introduction"
-github_url: "https://github.com/evidentlyai/evidently"
-alternatives: [deepchecks, phoenix, ragas-rag-evaluation]
+source_url: https://github.com/evidentlyai/evidently
+docs_url: https://docs.evidentlyai.com/introduction
+github_url: https://github.com/evidentlyai/evidently
+alternatives:
+  - deepchecks
+  - phoenix
+  - ragas-rag-evaluation
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
-  - "You monitor both classic ML (drift, data quality) and LLM outputs (judges, RAG metrics) and want one framework/report format"
-  - "You want evaluation as code — reports and test suites in CI/pipelines, with an optional dashboard on top"
+  - You monitor both classic ML (drift, data quality) and LLM outputs (judges, RAG metrics) and want one framework/report format
+  - You want evaluation as code — reports and test suites in CI/pipelines, with an optional dashboard on top
 avoid_when:
-  - "Pure LLM tracing/debugging is the need — trace-first tools (Langfuse, Phoenix) fit the workflow better"
-  - "You want fully managed evals with no code; the library-first design assumes Python fluency"
+  - Pure LLM tracing/debugging is the need — trace-first tools (Langfuse, Phoenix) fit the workflow better
+  - You want fully managed evals with no code; the library-first design assumes Python fluency
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (7,671), license, and last push (2026-05-02) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (7,671), license, and last push (2026-05-02) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The most complete open evaluation framework spanning tabular ML and LLM; report/test-suite abstractions age well in CI"
+verdict_rationale: The most complete open evaluation framework spanning tabular ML and LLM; report/test-suite abstractions age well in CI
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/evidentlyai/evidently", "date": "2026-07-08", "description": "7,671 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/evidentlyai/evidently
+    date: '2026-07-08'
+    description: 7,671 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

@@ -1,47 +1,57 @@
 ---
 id: crux-eval
-title: "CRUXEval (Code Reasoning, Understanding, and eXecution)"
+title: CRUXEval (Code Reasoning, Understanding, and eXecution)
 entry_type: benchmark
 category: code
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
 what_it_measures: "Whether a model can reason about what code *does* — predicting a function's output given an input (output prediction) and finding an input that yields a given output (input prediction) — rather than only writing new code."
 metrics:
-  - name: "Pass@1 (output prediction)"
+  - name: Pass@1 (output prediction)
     direction: higher
-    notes: "Fraction of functions whose output the model predicts correctly on the first try"
-  - name: "Pass@1 (input prediction)"
+    notes: Fraction of functions whose output the model predicts correctly on the first try
+  - name: Pass@1 (input prediction)
     direction: higher
-    notes: "Fraction where the model supplies an input that produces the target output, verified by execution"
+    notes: Fraction where the model supplies an input that produces the target output, verified by execution
 protocol:
-  dataset: "CRUXEval (800 short Python functions with input/output pairs)"
-  dataset_url: "https://github.com/facebookresearch/cruxeval"
-  evaluation_setup: "Two tasks per function — predict output from input, and predict an input for a given output — each verified by executing the reference function; report Pass@1 for each task."
-  version: "2024 release"
+  dataset: CRUXEval (800 short Python functions with input/output pairs)
+  dataset_url: https://github.com/facebookresearch/cruxeval
+  evaluation_setup: Two tasks per function — predict output from input, and predict an input for a given output — each verified by executing the reference function; report Pass@1 for each task.
+  version: 2024 release
 leaderboards:
-  - name: "CRUXEval leaderboard"
-    url: "https://crux-eval.github.io/"
-    last_checked: "2026-07-08"
+  - name: CRUXEval leaderboard
+    url: https://crux-eval.github.io/
+    last_checked: '2026-07-08'
 known_issues:
-  - "Functions are short and simple by design; strong scores don't imply reasoning about large or stateful programs"
-  - "Chain-of-thought prompting substantially changes scores, so numbers must state the prompting setup"
-  - "Python-only and execution-based; results depend on deterministic behavior of the reference functions"
-  - "Public set is contaminable over time"
+  - Functions are short and simple by design; strong scores don't imply reasoning about large or stateful programs
+  - Chain-of-thought prompting substantially changes scores, so numbers must state the prompting setup
+  - Python-only and execution-based; results depend on deterministic behavior of the reference functions
+  - Public set is contaminable over time
 recommended_usage:
   - "Use it to probe code *understanding/execution reasoning*, a different axis from code generation (HumanEval)"
-  - "Always report whether CoT was used — it is one of the largest score levers"
-  - "Track the gap between output and input prediction; input prediction is typically harder and more discriminative"
-  - "Pair with a generation benchmark for a fuller picture of coding ability"
-last_reviewed: "2026-07-08"
+  - Always report whether CoT was used — it is one of the largest score levers
+  - Track the gap between output and input prediction; input prediction is typically harder and more discriminative
+  - Pair with a generation benchmark for a fuller picture of coding ability
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["humaneval", "mbpp"]
-enrichment_status: draft
-enrichment_notes: "Authored from the CRUXEval paper (arXiv:2401.03065) and facebookresearch/cruxeval repo + site; URLs verified 2026-07-08."
-tags: [evaluation, code-gen, reasoning, benchmark]
+related_benchmarks:
+  - humaneval
+  - mbpp
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the CRUXEval paper (arXiv:2401.03065) and facebookresearch/cruxeval repo + site; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - code-gen
+  - reasoning
+  - benchmark
 ---
 
 ## Overview

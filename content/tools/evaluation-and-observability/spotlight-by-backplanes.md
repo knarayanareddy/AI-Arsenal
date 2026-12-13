@@ -2,14 +2,19 @@
 id: spotlight-by-backplanes
 name: Spotlight by Backplanes
 type: tool
-job: [tracing, monitoring]
+job:
+  - tracing
+  - monitoring
 description: Understand, improve, and track AI agent sessions with observability tooling
-url: "https://github.com/search?q=backplanes.ai"
+url: https://github.com/search?q=backplanes.ai
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [tracing, monitoring]
+tags:
+  - tracing
+  - monitoring
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +24,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
   - You need to understand and track AI agent sessions in production with dedicated observability tooling
   - You're debugging multi-step agent runs and need session-level visibility rather than just request-level logs
@@ -32,12 +38,19 @@ avoid_when:
   - You need an open-source or self-hostable observability stack
   - You already have a tracing platform (LangSmith/Langfuse/Phoenix) that covers your agent's framework
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Agent-observability niche; compare with Langfuse and Phoenix
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a tracing tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a tracing tool
 ---
 
 ## Overview

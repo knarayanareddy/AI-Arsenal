@@ -1,43 +1,58 @@
 ---
 id: openai-codex-cli
-name: "OpenAI Codex CLI"
+name: OpenAI Codex CLI
 type: tool
-job: [prototyping]
-description: "OpenAI's open-source terminal coding agent, written in Rust, that runs code changes in a sandboxed local environment"
-url: "https://github.com/openai/codex"
+job:
+  - prototyping
+description: OpenAI's open-source terminal coding agent, written in Rust, that runs code changes in a sandboxed local environment
+url: https://github.com/openai/codex
 cost_model: usage-based
-pricing_detail: "Open-source CLI; usage billed through ChatGPT plans or the OpenAI API"
-tags: [code-gen, agents, tool-use, openai]
+pricing_detail: Open-source CLI; usage billed through ChatGPT plans or the OpenAI API
+tags:
+  - code-gen
+  - agents
+  - tool-use
+  - openai
 maturity: production
-stack: [rust]
+stack:
+  - rust
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: true
-source_url: "https://github.com/openai/codex"
-docs_url: "https://developers.openai.com/codex/cli"
-github_url: "https://github.com/openai/codex"
-alternatives: [claude-code, gemini-cli, aider]
+source_url: https://github.com/openai/codex
+docs_url: https://developers.openai.com/codex/cli
+github_url: https://github.com/openai/codex
+alternatives:
+  - claude-code
+  - gemini-cli
+  - aider
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "You are on ChatGPT/OpenAI plans and want a terminal agent whose usage is covered by your existing subscription"
-  - "You want OS-level sandboxing of agent actions (seatbelt/landlock) rather than approval prompts alone"
+  - You are on ChatGPT/OpenAI plans and want a terminal agent whose usage is covered by your existing subscription
+  - You want OS-level sandboxing of agent actions (seatbelt/landlock) rather than approval prompts alone
 avoid_when:
-  - "You need model choice beyond OpenAI models without adapters"
-  - "You want a mature plugin/skill ecosystem — its extension surface is younger than Claude Code's"
+  - You need model choice beyond OpenAI models without adapters
+  - You want a mature plugin/skill ecosystem — its extension surface is younger than Claude Code's
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (96,278), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (96,278), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "First-party OpenAI coding agent with the strongest sandboxing story among the big-three CLIs"
+verdict_rationale: First-party OpenAI coding agent with the strongest sandboxing story among the big-three CLIs
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/openai/codex", "date": "2026-07-08", "description": "96,278 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/openai/codex
+    date: '2026-07-08'
+    description: 96,278 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

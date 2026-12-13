@@ -2,29 +2,39 @@
 id: gradio
 name: Gradio
 type: tool
-job: [prototyping]
+job:
+  - prototyping
 description: A Python library for building and sharing machine learning demos quickly
-url: "https://www.gradio.app"
+url: https://www.gradio.app
 cost_model: open-source
 pricing_detail: Open-source repository
-tags: [llm, local, cloud]
+tags:
+  - llm
+  - local
+  - cloud
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: true
 open_source: true
-source_url: "https://github.com/gradio-app/gradio"
+source_url: https://github.com/gradio-app/gradio
 docs_url: null
-github_url: "https://github.com/gradio-app/gradio"
-alternatives: [chainlit, fastapi, mesop, streamlit]
+github_url: https://github.com/gradio-app/gradio
+alternatives:
+  - chainlit
+  - fastapi
+  - mesop
+  - streamlit
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want to demo a model or pipeline with a shareable web UI in minutes, using only Python
   - You're prototyping and need quick stakeholder feedback on a model's behavior
@@ -35,6 +45,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for prototyping workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

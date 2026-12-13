@@ -1,43 +1,60 @@
 ---
 id: baml
-name: "BAML"
+name: BAML
 type: tool
-job: [structured-output]
-description: "DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output"
-url: "https://www.boundaryml.com"
+job:
+  - structured-output
+description: 'DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output'
+url: https://www.boundaryml.com
 cost_model: open-source
-pricing_detail: "Apache-2.0 open-source toolchain; free (BoundaryML offers paid tooling/support around it)"
-tags: [structured-output, llm, tool-use]
+pricing_detail: Apache-2.0 open-source toolchain; free (BoundaryML offers paid tooling/support around it)
+tags:
+  - structured-output
+  - llm
+  - tool-use
 maturity: beta
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
-free_tier_limits: "Open-source and free; you pay your own LLM provider costs"
+free_tier_limits: Open-source and free; you pay your own LLM provider costs
 self_hostable: true
 open_source: true
-source_url: "https://github.com/BoundaryML/baml"
-docs_url: "https://docs.boundaryml.com/home"
-github_url: "https://github.com/BoundaryML/baml"
-alternatives: [instructor, outlines, guidance]
-integrates_with: [openai-agents-sdk, langchain]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/BoundaryML/baml
+docs_url: https://docs.boundaryml.com/home
+github_url: https://github.com/BoundaryML/baml
+alternatives:
+  - instructor
+  - outlines
+  - guidance
+integrates_with:
+  - openai-agents-sdk
+  - langchain
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "You want prompts as versioned, typed source (with generated clients + tests) rather than scattered f-strings, across Python and TypeScript"
-  - "You need reliable structured output from any model — BAML's parser repairs near-miss JSON instead of requiring constrained decoding"
+  - You want prompts as versioned, typed source (with generated clients + tests) rather than scattered f-strings, across Python and TypeScript
+  - You need reliable structured output from any model — BAML's parser repairs near-miss JSON instead of requiring constrained decoding
 avoid_when:
-  - "You want to stay in plain Python objects/decorators with no separate DSL or codegen step — a library like Instructor is lighter"
-  - "Your use case is a couple of one-off prompts; the DSL + build step is overhead you won't recoup"
+  - You want to stay in plain Python objects/decorators with no separate DSL or codegen step — a library like Instructor is lighter
+  - Your use case is a couple of one-off prompts; the DSL + build step is overhead you won't recoup
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (8,528), Apache-2.0 license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (8,528), Apache-2.0 license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
 verdict: recommended
-verdict_rationale: "Strong prompts-as-code approach with model-agnostic schema-aligned parsing; the cost is adopting a DSL + codegen workflow"
+verdict_rationale: Strong prompts-as-code approach with model-agnostic schema-aligned parsing; the cost is adopting a DSL + codegen workflow
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/BoundaryML/baml", "date": "2026-07-08", "description": "8,528 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/BoundaryML/baml
+    date: '2026-07-08'
+    description: 8,528 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

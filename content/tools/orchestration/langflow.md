@@ -1,39 +1,60 @@
 ---
 id: langflow
-name: "Langflow"
+name: Langflow
 type: tool
-job: [orchestration, prototyping]
-description: "Python visual builder for agent and RAG workflows that also serves them as REST endpoints and MCP servers"
-url: "https://www.langflow.org"
+job:
+  - orchestration
+  - prototyping
+description: Python visual builder for agent and RAG workflows that also serves them as REST endpoints and MCP servers
+url: https://www.langflow.org
 cost_model: open-source
-pricing_detail: "MIT open source; free self-hosted (DataStax-backed hosted options exist)"
-tags: [rag, orchestration]
+pricing_detail: MIT open source; free self-hosted (DataStax-backed hosted options exist)
+tags:
+  - rag
+  - orchestration
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/langflow-ai/langflow"
-docs_url: "https://docs.langflow.org"
-github_url: "https://github.com/langflow-ai/langflow"
-alternatives: [flowise, n8n, dify]
-integrates_with: [langchain]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/langflow-ai/langflow
+docs_url: https://docs.langflow.org
+github_url: https://github.com/langflow-ai/langflow
+alternatives:
+  - flowise
+  - n8n
+  - dify
+integrates_with:
+  - langchain
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype]
-best_when: ["You want to hand a non-engineer a canvas for prototyping an agent while keeping an escape hatch to the Python source of any component.", "You need to publish one authored flow two ways, as an HTTP endpoint for your application and as an MCP server tool for an agent client, without rebuilding the graph.", "You are in the eval loop and want step-by-step control in the playground to see which node produced a wrong answer before you change the prompt."]
-avoid_when: ["You need the graph to live in version control as reviewable Python, because the canonical artefact is a flow document and the canvas is the primary editing surface.", "You cannot run Python 3.10 through 3.14 environments, because that is the stated support window for the package install path.", "You are deploying to a locked-down Kubernetes cluster with no egress, because Langflow pulls model providers, vector stores and MCP clients at runtime rather than bundling them."]
+audience:
+  - prototype
+best_when:
+  - You want to hand a non-engineer a canvas for prototyping an agent while keeping an escape hatch to the Python source of any component.
+  - You need to publish one authored flow two ways, as an HTTP endpoint for your application and as an MCP server tool for an agent client, without rebuilding the graph.
+  - You are in the eval loop and want step-by-step control in the playground to see which node produced a wrong answer before you change the prompt.
+avoid_when:
+  - You need the graph to live in version control as reviewable Python, because the canonical artefact is a flow document and the canvas is the primary editing surface.
+  - You cannot run Python 3.10 through 3.14 environments, because that is the stated support window for the package install path.
+  - You are deploying to a locked-down Kubernetes cluster with no egress, because Langflow pulls model providers, vector stores and MCP clients at runtime rather than bundling them.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (151,361), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (151,361), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: solid-choice
-verdict_rationale: "The leading Python-side visual flow builder; excellent for prototyping, but treat complex visual flows as tech debt in production"
+verdict_rationale: The leading Python-side visual flow builder; excellent for prototyping, but treat complex visual flows as tech debt in production
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/langflow-ai/langflow", "date": "2026-07-08", "description": "151,361 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/langflow-ai/langflow
+    date: '2026-07-08'
+    description: 151,361 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

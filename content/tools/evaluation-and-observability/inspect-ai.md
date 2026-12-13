@@ -2,29 +2,38 @@
 id: inspect-ai
 name: Inspect (UK AI Safety Institute)
 type: tool
-job: [evaluation]
+job:
+  - evaluation
 description: The UK AI Safety Institute's evaluation framework — a Python-first way to build agentic, tool-using, and graded evals with a built-in log viewer
-url: "https://inspect.aisi.org.uk"
+url: https://inspect.aisi.org.uk
 cost_model: open-source
 pricing_detail: Open source (MIT)
-tags: [evaluation, llm, agents]
+tags:
+  - evaluation
+  - llm
+  - agents
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Fully open source; model/API costs are your own
 self_hostable: true
 open_source: true
-source_url: "https://github.com/UKGovernmentBEIS/inspect_ai"
-docs_url: "https://inspect.aisi.org.uk"
-github_url: "https://github.com/UKGovernmentBEIS/inspect_ai"
-alternatives: [lm-evaluation-harness, openai-evals]
+source_url: https://github.com/UKGovernmentBEIS/inspect_ai
+docs_url: https://inspect.aisi.org.uk
+github_url: https://github.com/UKGovernmentBEIS/inspect_ai
+alternatives:
+  - lm-evaluation-harness
+  - openai-evals
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [research, production]
+audience:
+  - research
+  - production
 best_when:
   - You're writing custom evals for agentic or tool-using behaviour — Inspect models an eval as solvers (prompt/tool/multi-step flows) plus scorers (including model-graded), which fits agent and safety evaluations that fixed benchmark harnesses can't express
   - You need to inspect what happened — the bundled log viewer replays every sample's messages, tool calls, and scores, which is decisive when debugging why an eval scored the way it did
@@ -35,6 +44,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The strongest open framework for authoring bespoke agentic and safety evals, from a serious institutional author (UK AISI); choose it when you're building evals, not just running benchmarks
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

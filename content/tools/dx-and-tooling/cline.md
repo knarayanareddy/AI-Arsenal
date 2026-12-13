@@ -1,39 +1,60 @@
 ---
 id: cline
-name: "Cline"
+name: Cline
 type: tool
-job: [prototyping]
-description: "Apache-2.0 coding agent published simultaneously as a CLI, a Tauri desktop app, VS Code and JetBrains extensions and an embeddable Node SDK"
-url: "https://cline.bot"
+job:
+  - prototyping
+description: Apache-2.0 coding agent published simultaneously as a CLI, a Tauri desktop app, VS Code and JetBrains extensions and an embeddable Node SDK
+url: https://cline.bot
 cost_model: open-source
-pricing_detail: "Free extension; bring your own API key (or use its provider marketplace)"
-tags: [agents, code-gen, tool-use, battle-tested]
+pricing_detail: Free extension; bring your own API key (or use its provider marketplace)
+tags:
+  - agents
+  - code-gen
+  - tool-use
+  - battle-tested
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/cline/cline"
-docs_url: "https://docs.cline.bot/"
-github_url: "https://github.com/cline/cline"
-alternatives: [continue-dev, claude-code, cursor]
+source_url: https://github.com/cline/cline
+docs_url: https://docs.cline.bot/
+github_url: https://github.com/cline/cline
+alternatives:
+  - continue-dev
+  - claude-code
+  - cursor
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
-best_when: ["You want an agent in whichever surface you happen to be in, because the same engine backs the CLI, the desktop app and the editor extensions rather than four independent implementations.", "You are putting an agent inside your own product and you want the programmatic API, custom tools, lifecycle hooks, connectors and multi-agent teams from a published SDK.", "You need unattended runs, because the CLI is fully headless with JSON output for piping, plus cron-style scheduled agents that survive restarts and chat entry points on Slack, Telegram, Discord, Google Chat, WhatsApp and Linear."]
-avoid_when: ["You need a single narrow binary, because the repository is a monorepo spanning SDK, CLI, extension host, desktop app and docs, each with its own changelog and an in-progress migration of the VS Code extension..", "You want the JetBrains plugin source, because the README's index table states the JetBrains plugins are currently not open-sourced even though the plugin ships on the marketplace..", "You are on a network where per-request approval pauses are unacceptable, because every file edit and terminal command requires approval unless you explicitly toggle auto-approve."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You want an agent in whichever surface you happen to be in, because the same engine backs the CLI, the desktop app and the editor extensions rather than four independent implementations.
+  - You are putting an agent inside your own product and you want the programmatic API, custom tools, lifecycle hooks, connectors and multi-agent teams from a published SDK.
+  - You need unattended runs, because the CLI is fully headless with JSON output for piping, plus cron-style scheduled agents that survive restarts and chat entry points on Slack, Telegram, Discord, Google Chat, WhatsApp and Linear.
+avoid_when:
+  - You need a single narrow binary, because the repository is a monorepo spanning SDK, CLI, extension host, desktop app and docs, each with its own changelog and an in-progress migration of the VS Code extension..
+  - You want the JetBrains plugin source, because the README's index table states the JetBrains plugins are currently not open-sourced even though the plugin ships on the marketplace..
+  - You are on a network where per-request approval pauses are unacceptable, because every file edit and terminal command requires approval unless you explicitly toggle auto-approve.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (64,446), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (64,446), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The leading open-source in-IDE agent; the plan/act split plus per-action approvals is a strong safety default"
+verdict_rationale: The leading open-source in-IDE agent; the plan/act split plus per-action approvals is a strong safety default
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/cline/cline", "date": "2026-07-08", "description": "64,446 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/cline/cline
+    date: '2026-07-08'
+    description: 64,446 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

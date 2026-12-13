@@ -2,29 +2,38 @@
 id: langsmith-hub
 name: LangSmith Hub
 type: tool
-job: [prompt-management]
+job:
+  - prompt-management
 description: LangSmith prompt and dataset workflows for LangChain and LangGraph applications
-url: "https://docs.smith.langchain.com/"
+url: https://docs.smith.langchain.com/
 cost_model: freemium
 pricing_detail: Free tier plus paid LangSmith plans
-tags: [langchain, evaluation, llm]
+tags:
+  - langchain
+  - evaluation
+  - llm
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.smith.langchain.com/"
+docs_url: https://docs.smith.langchain.com/
 github_url: null
-alternatives: [langfuse-prompts, promptlayer]
+alternatives:
+  - langfuse-prompts
+  - promptlayer
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [production]
+audience:
+  - production
 best_when:
   - You're building with LangChain/LangGraph and want prompt and dataset management in the same platform as your tracing
   - You want to share and version prompts across a team already standardized on LangSmith
@@ -35,6 +44,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** LangSmith Hub covers the prompt-management leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

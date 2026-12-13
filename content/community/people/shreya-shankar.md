@@ -1,20 +1,21 @@
 ---
-id: "shreya-shankar"
-name: "Shreya Shankar"
-role: "AI systems researcher"
-description: "Researches data, evaluation, and reliable systems for ML and LLM applications"
-url: "https://www.sh-reya.com"
+id: shreya-shankar
+name: Shreya Shankar
+role: AI systems researcher
+description: Researches data, evaluation, and reliable systems for ML and LLM applications
+url: https://www.sh-reya.com
 tags:
   - evaluation
   - data
   - llm
 channels:
-  - type: "website"
-    url: "https://www.sh-reya.com"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://www.sh-reya.com
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

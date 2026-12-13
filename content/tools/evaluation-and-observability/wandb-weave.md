@@ -2,14 +2,20 @@
 id: wandb-weave
 name: Weights & Biases Weave
 type: tool
-job: [tracing, evaluation]
+job:
+  - tracing
+  - evaluation
 description: An observability and evaluation toolkit for AI applications from Weights & Biases
-url: "https://wandb.ai/site/weave"
+url: https://wandb.ai/site/weave
 cost_model: freemium
 pricing_detail: Free and paid hosted plans
-tags: [observability, tracing, evaluation]
+tags:
+  - observability
+  - tracing
+  - evaluation
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -17,14 +23,17 @@ open_source: false
 source_url: null
 docs_url: null
 github_url: null
-alternatives: [weights-biases]
+alternatives:
+  - weights-biases
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production, research]
+audience:
+  - production
+  - research
 best_when:
   - You're already using Weights & Biases for experiment tracking and want LLM observability/eval in the same ecosystem
   - You need to trace and evaluate AI applications alongside classic ML training runs in one tool
@@ -35,6 +44,7 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: Useful option for tracing, evaluation workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

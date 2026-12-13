@@ -1,20 +1,21 @@
 ---
-id: "lilian-weng"
-name: "Lilian Weng"
-role: "AI researcher and technical writer"
-description: "Publishes deeply researched explainers on agents, alignment, diffusion, and LLM techniques"
-url: "https://lilianweng.github.io"
+id: lilian-weng
+name: Lilian Weng
+role: AI researcher and technical writer
+description: Publishes deeply researched explainers on agents, alignment, diffusion, and LLM techniques
+url: https://lilianweng.github.io
 tags:
   - agents
   - alignment
   - research
 channels:
-  - type: "website"
-    url: "https://lilianweng.github.io"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://lilianweng.github.io
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

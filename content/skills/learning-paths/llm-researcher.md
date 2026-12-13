@@ -1,19 +1,20 @@
 ---
-id: "llm-researcher"
-title: "LLM Researcher Learning Path"
-entry_type: "guide"
-section: "skills"
-description: "Math-heavy and paper-first path for studying model architecture, alignment, reasoning, and evaluation"
+id: llm-researcher
+title: LLM Researcher Learning Path
+entry_type: guide
+section: skills
+description: Math-heavy and paper-first path for studying model architecture, alignment, reasoning, and evaluation
 tags:
   - research
   - llm
   - reasoning
   - evaluation
 related_entries: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-14"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-14'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

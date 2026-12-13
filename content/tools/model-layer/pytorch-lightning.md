@@ -2,29 +2,38 @@
 id: pytorch-lightning
 name: PyTorch Lightning
 type: tool
-job: [fine-tuning]
+job:
+  - fine-tuning
 description: The organize-don't-abstract PyTorch training framework — LightningModule structures your code while the Trainer owns distribution and checkpointing
-url: "https://github.com/Lightning-AI/pytorch-lightning"
+url: https://github.com/Lightning-AI/pytorch-lightning
 cost_model: open-source
 pricing_detail: Open source (Apache-2.0); Lightning AI cloud platform is a separate paid product
-tags: [training, pytorch, fine-tuning]
+tags:
+  - training
+  - pytorch
+  - fine-tuning
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Framework fully open source; no usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/Lightning-AI/pytorch-lightning"
-docs_url: "https://lightning.ai/docs/pytorch/stable/"
-github_url: "https://github.com/Lightning-AI/pytorch-lightning"
-alternatives: [accelerate, torchtune]
+source_url: https://github.com/Lightning-AI/pytorch-lightning
+docs_url: https://lightning.ai/docs/pytorch/stable/
+github_url: https://github.com/Lightning-AI/pytorch-lightning
+alternatives:
+  - accelerate
+  - torchtune
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [research, production]
+audience:
+  - research
+  - production
 best_when:
   - You train custom models (not just LLM fine-tunes) and want engineering discipline — the LightningModule/Trainer split standardizes checkpointing, logging, precision, and multi-GPU across a research team's codebases
   - Your training code must scale from laptop debugging to multi-node without rewrites, with mature callbacks (early stopping, checkpointing, profilers) instead of hand-rolled equivalents
@@ -35,6 +44,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The most mature general PyTorch training framework; the right layer for custom-model teams, one layer too general for pure LLM fine-tuning
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** The standard general-purpose PyTorch training framework. Open source. Best for custom-model training discipline; recipe frameworks beat it for pure LLM fine-tuning.

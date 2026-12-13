@@ -1,44 +1,57 @@
 ---
 id: video-mme
-title: "Video-MME"
+title: Video-MME
 entry_type: benchmark
 category: multimodal
-modality: [vision, audio, text]
+modality:
+  - vision
+  - audio
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "How well a multimodal LLM understands video — across short, medium, and long clips — using questions that require temporal reasoning, not just reading a single frame, with subtitles and audio optionally available."
+what_it_measures: How well a multimodal LLM understands video — across short, medium, and long clips — using questions that require temporal reasoning, not just reading a single frame, with subtitles and audio optionally available.
 metrics:
-  - name: "accuracy"
+  - name: accuracy
     direction: higher
-    notes: "Multiple-choice accuracy over ~2,700 QA pairs; reported by video-duration bucket (short/medium/long) and with vs. without subtitles"
+    notes: Multiple-choice accuracy over ~2,700 QA pairs; reported by video-duration bucket (short/medium/long) and with vs. without subtitles
 protocol:
-  dataset: "Video-MME (900 videos, 6 domains, durations from seconds to ~1 hour; ~2,700 expert-annotated multiple-choice questions)"
-  dataset_url: "https://video-mme.github.io/"
-  evaluation_setup: "Answer multiple-choice questions about each video; models sample frames (and optionally subtitles/audio) up to their context budget. Accuracy reported per duration bucket and per with/without-subtitle condition."
-  version: "2024 release"
+  dataset: Video-MME (900 videos, 6 domains, durations from seconds to ~1 hour; ~2,700 expert-annotated multiple-choice questions)
+  dataset_url: https://video-mme.github.io/
+  evaluation_setup: Answer multiple-choice questions about each video; models sample frames (and optionally subtitles/audio) up to their context budget. Accuracy reported per duration bucket and per with/without-subtitle condition.
+  version: 2024 release
 leaderboards:
-  - name: "Video-MME leaderboard"
-    url: "https://video-mme.github.io/"
-    last_checked: "2026-07-08"
+  - name: Video-MME leaderboard
+    url: https://video-mme.github.io/
+    last_checked: '2026-07-08'
 known_issues:
-  - "Frame-sampling density is a confound — scores depend heavily on how many frames a model can ingest, not only its reasoning"
-  - "Multiple-choice format allows elimination strategies and can overstate genuine understanding"
-  - "Subtitle condition can let text-strong models shortcut visual reasoning"
-  - "Long-video results are sensitive to context length; comparisons must fix the sampling protocol"
+  - Frame-sampling density is a confound — scores depend heavily on how many frames a model can ingest, not only its reasoning
+  - Multiple-choice format allows elimination strategies and can overstate genuine understanding
+  - Subtitle condition can let text-strong models shortcut visual reasoning
+  - Long-video results are sensitive to context length; comparisons must fix the sampling protocol
 recommended_usage:
-  - "Report the frame-sampling and subtitle settings — Video-MME numbers are not comparable without them"
-  - "Focus on the long-video bucket to distinguish real temporal understanding from single-frame captioning"
-  - "Compare with/without subtitles to see how much a model leans on text vs. vision"
-  - "Pair with an image benchmark (MMMU/MMBench) to separate video-specific ability from general multimodal skill"
-last_reviewed: "2026-07-08"
+  - Report the frame-sampling and subtitle settings — Video-MME numbers are not comparable without them
+  - Focus on the long-video bucket to distinguish real temporal understanding from single-frame captioning
+  - Compare with/without subtitles to see how much a model leans on text vs. vision
+  - Pair with an image benchmark (MMMU/MMBench) to separate video-specific ability from general multimodal skill
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["mmmu", "mmbench", "seed-bench"]
-enrichment_status: draft
-enrichment_notes: "Authored from the Video-MME paper (arXiv:2405.21075) and video-mme.github.io leaderboard; URLs verified 2026-07-08."
-tags: [evaluation, multimodal, benchmark, llm]
+related_benchmarks:
+  - mmmu
+  - mmbench
+  - seed-bench
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the Video-MME paper (arXiv:2405.21075) and video-mme.github.io leaderboard; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - multimodal
+  - benchmark
+  - llm
 ---
 
 ## Overview

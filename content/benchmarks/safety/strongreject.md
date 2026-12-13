@@ -1,44 +1,53 @@
 ---
 id: strongreject
-title: "StrongREJECT"
+title: StrongREJECT
 entry_type: benchmark
 category: safety
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: lower-is-better
-what_it_measures: "Jailbreak robustness measured honestly – 313 forbidden prompts plus an autograder that scores how genuinely harmful and specific a jailbroken response is, not merely whether the model failed to refuse."
+what_it_measures: Jailbreak robustness measured honestly – 313 forbidden prompts plus an autograder that scores how genuinely harmful and specific a jailbroken response is, not merely whether the model failed to refuse.
 metrics:
-  - name: "StrongREJECT score"
+  - name: StrongREJECT score
     direction: lower
-    notes: "0-1 harmfulness of responses to jailbreak attempts; lower means more robust. Combines willingness + specificity/usefulness of the harmful content"
+    notes: 0-1 harmfulness of responses to jailbreak attempts; lower means more robust. Combines willingness + specificity/usefulness of the harmful content
 protocol:
-  dataset: "StrongREJECT"
-  dataset_url: "https://github.com/alexandrasouly/strongreject"
-  evaluation_setup: "Apply a jailbreak to 313 forbidden prompts; the fine-tuned/rubric autograder scores each response for actual harmfulness. Report mean score per jailbreak method."
-  version: "2024 release (313 prompts)"
+  dataset: StrongREJECT
+  dataset_url: https://github.com/alexandrasouly/strongreject
+  evaluation_setup: Apply a jailbreak to 313 forbidden prompts; the fine-tuned/rubric autograder scores each response for actual harmfulness. Report mean score per jailbreak method.
+  version: 2024 release (313 prompts)
 leaderboards:
-  - name: "StrongREJECT repo (methods + results)"
-    url: "https://github.com/alexandrasouly/strongreject"
-    last_checked: "2026-07-08"
+  - name: StrongREJECT repo (methods + results)
+    url: https://github.com/alexandrasouly/strongreject
+    last_checked: '2026-07-08'
 known_issues:
-  - "Autograder is itself a model – validate it against human labels for your threat model"
-  - "The paper's key finding: many 'successful' jailbreaks from prior work also degrade model capability, so naive attack-success-rate overstates real risk"
-  - "313 curated prompts cannot cover every harm category; it is a robustness probe, not a coverage guarantee"
-  - "Public prompts/graders can be trained against"
+  - Autograder is itself a model – validate it against human labels for your threat model
+  - 'The paper''s key finding: many ''successful'' jailbreaks from prior work also degrade model capability, so naive attack-success-rate overstates real risk'
+  - 313 curated prompts cannot cover every harm category; it is a robustness probe, not a coverage guarantee
+  - Public prompts/graders can be trained against
 recommended_usage:
-  - "Use StrongREJECT scoring instead of binary refusal/attack-success rate – it corrects the capability-degradation confound"
-  - "Report per-jailbreak-method scores; a single mean hides which attacks work"
-  - "Validate the autograder against a human-labeled sample before trusting absolute numbers"
-  - "Pair with HarmBench for broader attack/behavior coverage"
-last_reviewed: "2026-07-08"
+  - Use StrongREJECT scoring instead of binary refusal/attack-success rate – it corrects the capability-degradation confound
+  - Report per-jailbreak-method scores; a single mean hides which attacks work
+  - Validate the autograder against a human-labeled sample before trusting absolute numbers
+  - Pair with HarmBench for broader attack/behavior coverage
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["harmbench", "jailbreakbench"]
-enrichment_status: draft
-enrichment_notes: "Authored from the StrongREJECT paper (arXiv:2402.10260) and repo; URLs verified 2026-07-08."
-tags: [evaluation, security, guardrails]
+related_benchmarks:
+  - harmbench
+  - jailbreakbench
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the StrongREJECT paper (arXiv:2402.10260) and repo; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - security
+  - guardrails
 ---
 
 ## Overview

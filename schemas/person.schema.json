@@ -17,7 +17,9 @@
     "added_date": { "$ref": "#/$defs/date" },
     "added_by": { "$ref": "#/$defs/githubUser" },
     "last_reviewed": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
-    "status": { "enum": ["active", "archived", "deprecated", "watching"] }
+    "status": { "enum": ["active", "archived", "deprecated", "watching"] },
+    "enrichment_status": { "enum": ["draft", "reviewed", "verified"] },
+    "enrichment_notes": { "type": "string", "maxLength": 600 }
   },
   "$defs": {
     "kebabId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "not": { "enum": ["index", "registry", "overview", "introduction", "readme", "agent", "context", "taxonomy", "contributing", "governance", "changelog", "security", "template", "all", "none", "undefined", "null", "true", "false"] } },

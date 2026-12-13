@@ -2,14 +2,19 @@
 id: qursor
 name: Qursor
 type: tool
-job: [orchestration, structured-output]
+job:
+  - orchestration
+  - structured-output
 description: AI-powered UI context for faster front-end development with agents
-url: "https://qursor.com"
+url: https://qursor.com
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [orchestration, agents]
+tags:
+  - orchestration
+  - agents
 maturity: beta
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +24,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want AI agents to have better UI context for faster front-end development tasks
   - You're building agent-assisted UI code generation and need richer context than raw DOM/code alone
@@ -32,12 +38,19 @@ avoid_when:
   - Your front-end workflow doesn't involve agent-assisted UI generation
   - You need an open-source or self-hostable tool
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source niche product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source niche product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Niche UI-coding tool; useful if it integrates with your stack
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a orchestration tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a orchestration tool
 ---
 
 ## Overview

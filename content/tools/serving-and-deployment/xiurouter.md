@@ -2,40 +2,54 @@
 id: xiurouter
 name: XiuRouter
 type: tool
-job: [production-serving, prototyping]
-description: "Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records"
-url: "https://router.xiu.ai/"
+job:
+  - production-serving
+  - prototyping
+description: Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records
+url: https://router.xiu.ai/
 cost_model: usage-based
-pricing_detail: "Usage-based; prices vary by model and service group and are published on the live pricing page"
-tags: [llm, routing, inference]
+pricing_detail: Usage-based; prices vary by model and service group and are published on the live pricing page
+tags:
+  - llm
+  - routing
+  - inference
 maturity: production
-stack: [polyglot]
+stack:
+  - polyglot
 free_tier: false
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.xiu.ai/router/"
+docs_url: https://docs.xiu.ai/router/
 github_url: null
-alternatives: [openrouter, litellm, portkey]
+alternatives:
+  - openrouter
+  - litellm
+  - portkey
 integrates_with: []
-added_date: "2026-08-28"
-last_reviewed: "2026-08-28"
+added_date: '2026-08-28'
+last_reviewed: '2026-08-28'
 added_by: MuduiClaw
 reviewed_by: null
 verdict: watching
-verdict_rationale: "The live service is usable, but independent usage evidence and longer-term reliability history are not yet represented here"
+verdict_rationale: The live service is usable, but independent usage evidence and longer-term reliability history are not yet represented here
 status: active
 phase: serving-and-deployment
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "You need one hosted service for clients that use OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, or Gemini GenerateContent"
-  - "You want API keys limited by model, budget, and expiration, with request-level usage and cost records"
+  - You need one hosted service for clients that use OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, or Gemini GenerateContent
+  - You want API keys limited by model, budget, and expiration, with request-level usage and cost records
 avoid_when:
-  - "You require a self-hosted or open-source gateway"
-  - "You require every listed model to support every protocol without validating the target combination"
+  - You require a self-hosted or open-source gateway
+  - You require every listed model to support every protocol without validating the target combination
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Operator-submitted entry. Public endpoints and official documentation were checked on 2026-08-28; independent production usage has not been reviewed."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Operator-submitted entry. Public endpoints and official documentation were checked on 2026-08-28; independent production usage has not been reviewed.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 buzz_sources: []
 ---
 

@@ -1,9 +1,9 @@
 ---
-id: "inference-optimization"
-title: "Inference Optimization"
-entry_type: "guide"
-section: "skills"
-description: "Conceptual guide to LLM serving performance: batching, KV cache, speculative decoding, and latency metrics"
+id: inference-optimization
+title: Inference Optimization
+entry_type: guide
+section: skills
+description: 'Conceptual guide to LLM serving performance: batching, KV cache, speculative decoding, and latency metrics'
 tags:
   - inference
   - batching
@@ -11,10 +11,11 @@ tags:
   - streaming
   - efficiency
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

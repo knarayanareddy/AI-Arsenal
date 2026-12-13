@@ -1,43 +1,57 @@
 ---
 id: continue-dev
-name: "Continue"
+name: Continue
 type: tool
-job: [prototyping]
-description: "Open-source IDE extension (VS Code/JetBrains) for building custom AI coding assistants with any model"
-url: "https://continue.dev"
+job:
+  - prototyping
+description: Open-source IDE extension (VS Code/JetBrains) for building custom AI coding assistants with any model
+url: https://continue.dev
 cost_model: freemium
-pricing_detail: "Apache-2.0 extension free forever; optional hosted hub/teams plans"
-tags: [code-gen, llm, tool-use]
+pricing_detail: Apache-2.0 extension free forever; optional hosted hub/teams plans
+tags:
+  - code-gen
+  - llm
+  - tool-use
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/continuedev/continue"
-docs_url: "https://docs.continue.dev"
-github_url: "https://github.com/continuedev/continue"
-alternatives: [cline, github-copilot, tabby-ml]
+source_url: https://github.com/continuedev/continue
+docs_url: https://docs.continue.dev
+github_url: https://github.com/continuedev/continue
+alternatives:
+  - cline
+  - github-copilot
+  - tabby-ml
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "You want chat, autocomplete, and edit-in-place in the IDE with full control over which models power each"
-  - "You need local/self-hosted models (Ollama, vLLM) behind the same UX as hosted ones — e.g. for air-gapped teams"
+  - You want chat, autocomplete, and edit-in-place in the IDE with full control over which models power each
+  - You need local/self-hosted models (Ollama, vLLM) behind the same UX as hosted ones — e.g. for air-gapped teams
 avoid_when:
-  - "You want maximum out-of-the-box autonomy; Continue is assistant-first, with agent mode newer than Cline's"
-  - "You don't want to spend any time on configuration — its flexibility comes with more knobs than Copilot"
+  - You want maximum out-of-the-box autonomy; Continue is assistant-first, with agent mode newer than Cline's
+  - You don't want to spend any time on configuration — its flexibility comes with more knobs than Copilot
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (34,743), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (34,743), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The most configurable open IDE assistant; the default choice when local models must sit behind a Copilot-like UX"
+verdict_rationale: The most configurable open IDE assistant; the default choice when local models must sit behind a Copilot-like UX
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/continuedev/continue", "date": "2026-07-08", "description": "34,743 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/continuedev/continue
+    date: '2026-07-08'
+    description: 34,743 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

@@ -2,29 +2,40 @@
 id: aws-bedrock
 name: AWS Bedrock
 type: tool
-job: [deployment]
+job:
+  - deployment
 description: AWS managed service for accessing foundation models and building generative AI apps
-url: "https://aws.amazon.com/bedrock/"
+url: https://aws.amazon.com/bedrock/
 cost_model: usage-based
 pricing_detail: Usage-based AWS pricing
-tags: [cloud, llm, security]
+tags:
+  - cloud
+  - llm
+  - security
 maturity: production
-stack: [polyglot]
+stack:
+  - polyglot
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.aws.amazon.com/bedrock/"
+docs_url: https://docs.aws.amazon.com/bedrock/
 github_url: null
-alternatives: [azure-ai-studio, google-vertex-ai, hf-inference-endpoints, modal, replicate]
+alternatives:
+  - azure-ai-studio
+  - google-vertex-ai
+  - hf-inference-endpoints
+  - modal
+  - replicate
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [production]
+audience:
+  - production
 best_when:
   - You're already deep in the AWS ecosystem and want foundation-model access with IAM, VPC, and billing integration
   - You need a managed, enterprise-compliant way to call multiple model providers without managing your own GPU infra
@@ -35,6 +46,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** AWS Bedrock, for the deployment job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.

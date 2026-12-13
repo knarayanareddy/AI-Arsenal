@@ -2,29 +2,36 @@
 id: tencentdb-agent-memory
 name: TencentDB Agent Memory
 type: tool
-job: [memory-management]
+job:
+  - memory-management
 description: Fully local long-term memory for AI agents combining symbolic short-term compression with a layered (persona/scene) long-term store
-url: "https://github.com/TencentCloud/TencentDB-Agent-Memory"
+url: https://github.com/TencentCloud/TencentDB-Agent-Memory
 cost_model: open-source
 pricing_detail: Free and open source; runs fully locally
-tags: [agents, memory]
+tags:
+  - agents
+  - memory
 maturity: beta
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: Fully free and local; no hosted tier documented
 self_hostable: true
 open_source: true
-source_url: "https://github.com/TencentCloud/TencentDB-Agent-Memory"
-docs_url: "https://github.com/TencentCloud/TencentDB-Agent-Memory#readme"
-github_url: "https://github.com/TencentCloud/TencentDB-Agent-Memory"
-alternatives: [openclaw]
+source_url: https://github.com/TencentCloud/TencentDB-Agent-Memory
+docs_url: https://github.com/TencentCloud/TencentDB-Agent-Memory#readme
+github_url: https://github.com/TencentCloud/TencentDB-Agent-Memory
+alternatives:
+  - openclaw
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - Your agent's context fills with verbose tool logs — its symbolic short-term memory condenses them into compact structured symbols (Mermaid), which is a token-reduction mechanism rather than plain truncation
   - Flat vector-store memory retrieves fragments without coherence — its layered long-term memory distills conversations into structured personas and scenes instead of a pile of embeddings
@@ -32,13 +39,16 @@ avoid_when:
   - Your sessions are short and stateless — a memory layer adds pipeline complexity with no retrieval payoff
   - You need a battle-tested, harness-agnostic memory API — its headline benchmarks and deepest integration target one specific harness (OpenClaw); portability elsewhere is less proven
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Star count (7.4k) and last push (2026-06-26) verified via the GitHub API on 2026-07-08; on GitHub daily trending same day. GitHub reports license NOASSERTION despite the README's MIT badge — verify before adopting. Benchmark numbers (−61% tokens, PersonaMem 48%→76%) are self-reported with OpenClaw, not reproduced here.
 verdict: watching
 verdict_rationale: The two-mechanism design (symbolic tool-log compression plus layered persona/scene memory) is a genuine alternative to flat vector memory, but evidence is self-reported and harness-specific
 status: active
 buzz_sources:
-  - {"source":"github-trending","url":"https://github.com/trending?since=daily","date":"2026-07-08","description":"On GitHub daily trending; 7.4k stars"}
+  - source: github-trending
+    url: https://github.com/trending?since=daily
+    date: '2026-07-08'
+    description: On GitHub daily trending; 7.4k stars
 ---
 
 > **TL;DR:** Tencent's fully local agent memory with two distinct mechanisms: symbolic short-term memory that condenses heavy tool logs into compact structured symbols (cutting tokens), and layered long-term memory that distills conversations into structured personas and scenes instead of flat vector piles. Self-reported: −61% tokens, PersonaMem 48%→76% with OpenClaw. Watch-status: promising design, self-reported evidence.

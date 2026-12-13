@@ -2,29 +2,42 @@
 id: langwatch
 name: LangWatch
 type: tool
-job: [evaluation, tracing]
+job:
+  - evaluation
+  - tracing
 description: Open-source LLM observability and evaluation platform — OpenTelemetry-based tracing plus online/offline evals and datasets, self-hostable or cloud
-url: "https://langwatch.ai"
+url: https://langwatch.ai
 cost_model: open-source
 pricing_detail: Open source (Apache-2.0), self-hostable; managed cloud with free tier and paid plans
-tags: [observability, tracing, evaluation]
+tags:
+  - observability
+  - tracing
+  - evaluation
 maturity: beta
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
 free_tier_limits: Self-host for free; managed cloud has a free tier with paid plans above it
 self_hostable: true
 open_source: true
-source_url: "https://github.com/langwatch/langwatch"
-docs_url: "https://langwatch.ai/docs/introduction"
-github_url: "https://github.com/langwatch/langwatch"
-alternatives: [langsmith, humanloop, promptfoo, ragas]
+source_url: https://github.com/langwatch/langwatch
+docs_url: https://langwatch.ai/docs/introduction
+github_url: https://github.com/langwatch/langwatch
+alternatives:
+  - langsmith
+  - humanloop
+  - promptfoo
+  - ragas
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You want LLM tracing and evaluation in one open, self-hostable platform standardized on OpenTelemetry, rather than a closed SaaS or two separate tools
   - You need to run evals both offline (on datasets) and online (on live production traffic) against the same traced data
@@ -32,7 +45,7 @@ avoid_when:
   - You only need lightweight offline prompt testing in CI — a single eval library (Promptfoo, Ragas) is simpler than standing up a platform
   - You want a mature, deeply-integrated managed product and are willing to pay for it — a more established SaaS may have broader integrations today
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: langwatch/langwatch verified ~3.3k stars, Apache-2.0, last push 2026-07-08 via GitHub API. OpenTelemetry-based, self-hostable. Beta maturity — feature set and APIs still evolving; evaluate the eval metrics against your needs.
 verdict: solid-choice
 verdict_rationale: A credible open, self-hostable alternative that unifies OTel-based tracing with online/offline evals; less battle-tested than incumbent SaaS but avoids lock-in

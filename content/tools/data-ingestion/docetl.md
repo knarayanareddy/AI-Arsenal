@@ -1,39 +1,60 @@
 ---
 id: docetl
-name: "DocETL"
+name: DocETL
 type: tool
-job: [orchestration]
-description: "Declarative map-reduce framework where each pipeline step is a natural-language operation with a typed output schema"
-url: "https://www.docetl.org"
+job:
+  - orchestration
+description: Declarative map-reduce framework where each pipeline step is a natural-language operation with a typed output schema
+url: https://www.docetl.org
 cost_model: usage-based
-pricing_detail: "MIT open source; free (you pay your own LLM provider costs). A hosted playground (DocWrangler) is available"
-tags: [data, structured-output, efficiency, agents]
+pricing_detail: MIT open source; free (you pay your own LLM provider costs). A hosted playground (DocWrangler) is available
+tags:
+  - data
+  - structured-output
+  - efficiency
+  - agents
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open source and free; LLM inference billed by your provider"
+free_tier_limits: Open source and free; LLM inference billed by your provider
 self_hostable: true
 open_source: true
-source_url: "https://github.com/ucbepic/docetl"
-docs_url: "https://docetl.org"
-github_url: "https://github.com/ucbepic/docetl"
-alternatives: [unstructured, dlt]
-integrates_with: [litellm]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/ucbepic/docetl
+docs_url: https://docetl.org
+github_url: https://github.com/ucbepic/docetl
+alternatives:
+  - unstructured
+  - dlt
+integrates_with:
+  - litellm
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype, research]
-best_when: ["You are processing a large collection of documents where each step is an LLM operation - classify this ticket, then summarise each category - and you would otherwise hand-wire the batch calls.", "You need the cost of a pipeline to be a number before you run it, because rate limits are declared as calls-per-minute and tokens-per-minute and the total cost is reported after the run.", "You want the same pipeline in Python and in YAML, since both express typed map and reduce operations over a schema and both are checked in."]
-avoid_when: ["You need byte-exact determinism, because the optimiser rewrites prompts and decomposes operations, so the same input can take a different internal path between runs.", "You are processing a small dataset, since the parallelisation, rate-limit bookkeeping and cost tracking are overhead a twenty-row job does not justify.", "You cannot call a hosted LLM, because the documented install sets a provider key and the optimisation story depends on comparing model outputs."]
+audience:
+  - prototype
+  - research
+best_when:
+  - You are processing a large collection of documents where each step is an LLM operation - classify this ticket, then summarise each category - and you would otherwise hand-wire the batch calls.
+  - You need the cost of a pipeline to be a number before you run it, because rate limits are declared as calls-per-minute and tokens-per-minute and the total cost is reported after the run.
+  - You want the same pipeline in Python and in YAML, since both express typed map and reduce operations over a schema and both are checked in.
+avoid_when:
+  - You need byte-exact determinism, because the optimiser rewrites prompts and decomposes operations, so the same input can take a different internal path between runs.
+  - You are processing a small dataset, since the parallelisation, rate-limit bookkeeping and cost tracking are overhead a twenty-row job does not justify.
+  - You cannot call a hosted LLM, because the documented install sets a provider key and the optimisation story depends on comparing model outputs.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (3,880), MIT license, and last push (2026-06-26) verified via the GitHub API on 2026-07-08. Feature claims from official docs/paper; not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (3,880), MIT license, and last push (2026-06-26) verified via the GitHub API on 2026-07-08. Feature claims from official docs/paper; not hands-on verified here.
 verdict: watching
-verdict_rationale: "Novel LLM-operator + optimizer approach to unstructured-data ETL from a strong research group; still alpha-stage for production use"
+verdict_rationale: Novel LLM-operator + optimizer approach to unstructured-data ETL from a strong research group; still alpha-stage for production use
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/ucbepic/docetl", "date": "2026-07-08", "description": "3,880 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/ucbepic/docetl
+    date: '2026-07-08'
+    description: 3,880 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

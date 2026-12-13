@@ -1,50 +1,63 @@
 ---
 id: exllamav2
-name: "ExLlamaV2"
+name: ExLlamaV2
 version_tracked: null
 artifact_type: library
 category: llms
 subcategory: inference-engines
-description: "Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI"
-github_url: "https://github.com/turboderp-org/exllamav2"
-license: "MIT"
+description: Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI
+github_url: https://github.com/turboderp-org/exllamav2
+license: MIT
 primary_language: Python
-org_or_maintainer: "turboderp"
-tags: [inference, quantization, local]
+org_or_maintainer: turboderp
+tags:
+  - inference
+  - quantization
+  - local
 maturity: production
 cost_model: open-source
 github_stars: 4661
 github_stars_last_30d: 80
 trending_score: 21
-last_commit: "2026-03-04"
-docs_url: "https://github.com/turboderp-org/exllamav2#readme"
+last_commit: '2026-03-04'
+docs_url: https://github.com/turboderp-org/exllamav2#readme
 demo_url: null
 paper_url: null
 paper_id: null
 phase: inference-engine
-domain: [language]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [community-driven]
+domain:
+  - language
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - community-driven
 ecosystem_role:
-  - "The enthusiast-tier quantized-inference engine: EXL2's variable-bitrate quantization (2.0–8.0 bits per weight, mixed within a model) squeezes the largest possible models onto consumer VRAM with better quality-per-bit than fixed-width formats at low bitrates."
+  - 'The enthusiast-tier quantized-inference engine: EXL2''s variable-bitrate quantization (2.0–8.0 bits per weight, mixed within a model) squeezes the largest possible models onto consumer VRAM with better quality-per-bit than fixed-width formats at low bitrates.'
 best_for:
-  - "You run big models on consumer NVIDIA cards (24GB and under) — EXL2's fractional-bit quantization lets you dial model size precisely to your VRAM with measured perplexity trade-offs"
-  - "You want the design lesson rather than the binary — reading EXL2 quantisation and the dynamic generator explains why later engines added paged attention, prompt caching and speculative decoding"
+  - You run big models on consumer NVIDIA cards (24GB and under) — EXL2's fractional-bit quantization lets you dial model size precisely to your VRAM with measured perplexity trade-offs
+  - You want the design lesson rather than the binary — reading EXL2 quantisation and the dynamic generator explains why later engines added paged attention, prompt caching and speculative decoding
 avoid_if:
-  - "You need a maintained stack — the repository is archived; ExLlamaV3 plus TabbyAPI is the continuation, and llama.cpp is the portable alternative"
-  - "You are serving many concurrent users in production — vLLM-class continuous batching and operational tooling are stronger for multi-tenant serving"
+  - You need a maintained stack — the repository is archived; ExLlamaV3 plus TabbyAPI is the continuation, and llama.cpp is the portable alternative
+  - You are serving many concurrent users in production — vLLM-class continuous batching and operational tooling are stronger for multi-tenant serving
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [llama-cpp, vllm]
+alternatives:
+  - llama-cpp
+  - vllm
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Re-verified 2026-10-26: the repository is archived (4,647 stars, 162 open issues, last push 2026-03-04) and the README redirects development to ExLlamaV3 (MIT, 1,752 stars, pushed 2026-10-25). TabbyAPI (AGPL-3.0, 1,496 stars) remains the recommended OpenAI-compatible server."
-added_date: "2026-07-08"
-last_reviewed: "2026-10-26"
+enrichment_status: reviewed
+enrichment_notes: 'Re-verified 2026-10-26: the repository is archived (4,647 stars, 162 open issues, last push 2026-03-04) and the README redirects development to ExLlamaV3 (MIT, 1,752 stars, pushed 2026-10-25). TabbyAPI (AGPL-3.0, 1,496 stars) remains the recommended OpenAI-compatible server.'
+added_date: '2026-07-08'
+last_reviewed: '2026-10-26'
 added_by: maintainer
 reviewed_by: maintainer
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/turboderp-org/exllamav2", "date": "2026-07-08", "description": "4,581 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/turboderp-org/exllamav2
+    date: '2026-07-08'
+    description: 4,581 stars on GitHub as of 2026-07-08 (GitHub API)
 featured: false
 status: archived
 ---

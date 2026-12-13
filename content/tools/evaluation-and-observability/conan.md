@@ -2,14 +2,19 @@
 id: conan
 name: Conan
 type: tool
-job: [monitoring, tracing]
+job:
+  - monitoring
+  - tracing
 description: Live HUD for monitoring and interacting with AI agent sessions on macOS
-url: "https://github.com/search?q=conan.app"
+url: https://github.com/search?q=conan.app
 cost_model: paid
 pricing_detail: Paid macOS application
-tags: [monitoring, tracing]
+tags:
+  - monitoring
+  - tracing
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: false
 free_tier_limits: null
 self_hostable: false
@@ -19,12 +24,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You're developing AI agents on macOS and want a live, local HUD to watch and interact with agent sessions in real time
   - You want lightweight, local-first agent observability for personal/small-team development
@@ -32,12 +38,19 @@ avoid_when:
   - Your team is not on macOS, or you need cross-platform, team-shared observability
   - You need production-grade tracing and alerting rather than a local interactive HUD
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source macOS-only product sourced from a curated newsletter; not independently verified against production usage.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source macOS-only product sourced from a curated newsletter; not independently verified against production usage.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: macOS-only; verify coverage for your agent framework
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a monitoring tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a monitoring tool
 ---
 
 ## Overview

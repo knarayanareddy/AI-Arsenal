@@ -1,43 +1,60 @@
 ---
 id: triton-inference-server
-name: "NVIDIA Triton Inference Server"
+name: NVIDIA Triton Inference Server
 type: tool
-job: [production-serving, deployment]
-description: "NVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles"
-url: "https://developer.nvidia.com/triton-inference-server"
+job:
+  - production-serving
+  - deployment
+description: NVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles
+url: https://developer.nvidia.com/triton-inference-server
 cost_model: open-source
-pricing_detail: "BSD-3 open source; enterprise support via NVIDIA AI Enterprise"
-tags: [inference, self-hosted, batching, triton]
+pricing_detail: BSD-3 open source; enterprise support via NVIDIA AI Enterprise
+tags:
+  - inference
+  - self-hosted
+  - batching
+  - triton
 maturity: production
-stack: [cpp, python]
+stack:
+  - cpp
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/triton-inference-server/server"
-docs_url: "https://docs.nvidia.com/deeplearning/triton-inference-server/"
-github_url: "https://github.com/triton-inference-server/server"
-alternatives: [bentoml, ray-serve, kserve]
-integrates_with: [vllm]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/triton-inference-server/server
+docs_url: https://docs.nvidia.com/deeplearning/triton-inference-server/
+github_url: https://github.com/triton-inference-server/server
+alternatives:
+  - bentoml
+  - ray-serve
+  - kserve
+integrates_with:
+  - vllm
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [production]
+audience:
+  - production
 best_when:
-  - "You serve heterogeneous models (LLMs + embeddings + rerankers + classic ML) and want one hardened server with dynamic batching"
-  - "You're on NVIDIA GPUs and want TensorRT-LLM integration, model ensembles, and concurrent model execution"
+  - You serve heterogeneous models (LLMs + embeddings + rerankers + classic ML) and want one hardened server with dynamic batching
+  - You're on NVIDIA GPUs and want TensorRT-LLM integration, model ensembles, and concurrent model execution
 avoid_when:
-  - "LLM-only serving — vLLM/SGLang standalone are simpler and equally fast for that job"
-  - "Non-NVIDIA hardware as your primary target; much of Triton's value assumes the NVIDIA stack"
+  - LLM-only serving — vLLM/SGLang standalone are simpler and equally fast for that job
+  - Non-NVIDIA hardware as your primary target; much of Triton's value assumes the NVIDIA stack
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (10,815), license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (10,815), license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The industry-standard multi-framework inference server; overkill for LLM-only stacks but unmatched for mixed fleets"
+verdict_rationale: The industry-standard multi-framework inference server; overkill for LLM-only stacks but unmatched for mixed fleets
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/triton-inference-server/server", "date": "2026-07-08", "description": "10,815 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/triton-inference-server/server
+    date: '2026-07-08'
+    description: 10,815 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

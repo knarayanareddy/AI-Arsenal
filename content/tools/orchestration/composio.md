@@ -1,39 +1,60 @@
 ---
 id: composio
-name: "Composio"
+name: Composio
 type: tool
-job: [orchestration]
-description: "Hosted tool layer supplying agents with pre-authenticated OAuth sessions for more than a thousand apps"
-url: "https://composio.dev"
+job:
+  - orchestration
+description: Hosted tool layer supplying agents with pre-authenticated OAuth sessions for more than a thousand apps
+url: https://composio.dev
 cost_model: freemium
-pricing_detail: "Free tier; usage-based paid plans for higher tool-call volumes and enterprise auth"
-tags: [tool-use, security]
+pricing_detail: Free tier; usage-based paid plans for higher tool-call volumes and enterprise auth
+tags:
+  - tool-use
+  - security
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
-free_tier_limits: "Free tier with monthly tool-call quota"
+free_tier_limits: Free tier with monthly tool-call quota
 self_hostable: false
 open_source: true
-source_url: "https://github.com/ComposioHQ/composio"
-docs_url: "https://docs.composio.dev"
-github_url: "https://github.com/ComposioHQ/composio"
-alternatives: [chrome-devtools-mcp]
-integrates_with: [langchain, crewai, openai-agents-sdk]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/ComposioHQ/composio
+docs_url: https://docs.composio.dev
+github_url: https://github.com/ComposioHQ/composio
+alternatives:
+  - chrome-devtools-mcp
+integrates_with:
+  - langchain
+  - crewai
+  - openai-agents-sdk
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype, production]
-best_when: ["You are shipping a product where each of your users must connect their own accounts — Gmail, Calendar, Slack — and you need per-user OAuth state you do not have to build.", "You want to avoid loading hundreds of tool definitions into the model context, because Composio's default meta tools discover, authenticate and execute app tools at runtime instead.", "You already use OpenAI Agents, LangChain or the Vercel AI SDK and want a provider adapter that hands the framework a ready tool list."]
-avoid_when: ["You need the whole stack to run inside your own VPC with no third-party control plane, because the session model is defined in Composio's hosted service and the tool calls leave your process.", "You have a policy against sending tool arguments to a third-party service, since every execute call carries user data across the Composio boundary.", "You need long-lived unattended credentials for a single tenant, because the whole design centres on per-user interactive session creation with a COMPOSIO_API_KEY behind it."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You are shipping a product where each of your users must connect their own accounts — Gmail, Calendar, Slack — and you need per-user OAuth state you do not have to build.
+  - You want to avoid loading hundreds of tool definitions into the model context, because Composio's default meta tools discover, authenticate and execute app tools at runtime instead.
+  - You already use OpenAI Agents, LangChain or the Vercel AI SDK and want a provider adapter that hands the framework a ready tool list.
+avoid_when:
+  - You need the whole stack to run inside your own VPC with no third-party control plane, because the session model is defined in Composio's hosted service and the tool calls leave your process.
+  - You have a policy against sending tool arguments to a third-party service, since every execute call carries user data across the Composio boundary.
+  - You need long-lived unattended credentials for a single tenant, because the whole design centres on per-user interactive session creation with a COMPOSIO_API_KEY behind it.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (29,134), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (29,134), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: watching
-verdict_rationale: "Strongest managed tool-catalog play for agents; the category (vs raw MCP servers) is still shaking out"
+verdict_rationale: Strongest managed tool-catalog play for agents; the category (vs raw MCP servers) is still shaking out
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/ComposioHQ/composio", "date": "2026-07-08", "description": "29,134 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/ComposioHQ/composio
+    date: '2026-07-08'
+    description: 29,134 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

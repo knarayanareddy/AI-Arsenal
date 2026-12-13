@@ -2,29 +2,35 @@
 id: skillspector
 name: SkillSpector
 type: tool
-job: [security-and-guardrails]
+job:
+  - security-and-guardrails
 description: Security scanner from NVIDIA that detects vulnerabilities and malicious patterns in AI agent skills
-url: "https://github.com/NVIDIA/SkillSpector"
+url: https://github.com/NVIDIA/SkillSpector
 cost_model: open-source
 pricing_detail: Free and open source (Apache-2.0)
-tags: [agents, security, guardrails]
+tags:
+  - agents
+  - security
+  - guardrails
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Fully free and self-hostable; no paid tier exists
 self_hostable: true
 open_source: true
-source_url: "https://github.com/NVIDIA/SkillSpector"
-docs_url: "https://github.com/NVIDIA/SkillSpector"
-github_url: "https://github.com/NVIDIA/SkillSpector"
+source_url: https://github.com/NVIDIA/SkillSpector
+docs_url: https://github.com/NVIDIA/SkillSpector
+github_url: https://github.com/NVIDIA/SkillSpector
 alternatives: []
 integrates_with: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
   - Your team installs third-party agent skills (from marketplaces or community collections) and you want automated scanning for prompt-injection payloads, malicious instructions, and dangerous script patterns before they reach an agent
   - You maintain an internal skill library and want a security gate in CI, the same way you scan dependencies
@@ -32,13 +38,16 @@ avoid_when:
   - You treat a scan as a substitute for reading third-party skills — scanners catch known patterns; novel injected instructions can pass
   - You only run first-party skills you authored — review effort is better spent on your agents' tool permissions
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Star count (12.2k), Apache-2.0 license, NVIDIA ownership, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-07; on GitHub monthly trending. Detection-capability claims from the project's own documentation; coverage not independently benchmarked here.
 verdict: watching
 verdict_rationale: First serious org-backed answer to a real new attack surface (malicious agent skills), but young — pattern coverage and false-negative rate are unproven
 status: active
 buzz_sources:
-  - {"source":"github-trending","url":"https://github.com/trending?since=monthly","date":"2026-07-07","description":"On GitHub monthly trending; 12.2k stars"}
+  - source: github-trending
+    url: https://github.com/trending?since=monthly
+    date: '2026-07-07'
+    description: On GitHub monthly trending; 12.2k stars
 ---
 
 > **TL;DR:** SkillSpector, for the security-and-guardrails job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.

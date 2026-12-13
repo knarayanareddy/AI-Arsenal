@@ -1,20 +1,21 @@
 ---
-id: "yann-lecun"
-name: "Yann LeCun"
-role: "AI researcher"
-description: "Longtime AI researcher with influential perspective on representation learning and AI systems"
-url: "https://en.wikipedia.org/wiki/Yann_LeCun"
+id: yann-lecun
+name: Yann LeCun
+role: AI researcher
+description: Longtime AI researcher with influential perspective on representation learning and AI systems
+url: https://en.wikipedia.org/wiki/Yann_LeCun
 tags:
   - foundational
   - research
   - llm
 channels:
-  - type: "website"
-    url: "https://en.wikipedia.org/wiki/Yann_LeCun"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://en.wikipedia.org/wiki/Yann_LeCun
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

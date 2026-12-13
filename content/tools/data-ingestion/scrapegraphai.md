@@ -1,43 +1,61 @@
 ---
 id: scrapegraphai
-name: "ScrapeGraphAI"
+name: ScrapeGraphAI
 type: tool
-job: [web-scraping]
-description: "LLM-driven web scraping: describe the data you want in natural language and it builds the extraction pipeline, adapting to page structure vs selectors"
-url: "https://scrapegraphai.com"
+job:
+  - web-scraping
+description: 'LLM-driven web scraping: describe the data you want in natural language and it builds the extraction pipeline, adapting to page structure vs selectors'
+url: https://scrapegraphai.com
 cost_model: open-source
-pricing_detail: "MIT open-source library (bring your own LLM key); a hosted API/SaaS with usage-based pricing also exists"
-tags: [data, agents, llm]
+pricing_detail: MIT open-source library (bring your own LLM key); a hosted API/SaaS with usage-based pricing also exists
+tags:
+  - data
+  - agents
+  - llm
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Library is free; you pay your own LLM inference costs. Hosted API has usage-based tiers"
+free_tier_limits: Library is free; you pay your own LLM inference costs. Hosted API has usage-based tiers
 self_hostable: true
 open_source: true
-source_url: "https://github.com/ScrapeGraphAI/Scrapegraph-ai"
-docs_url: "https://docs.scrapegraphai.com/introduction"
-github_url: "https://github.com/ScrapeGraphAI/Scrapegraph-ai"
-alternatives: [crawl4ai-tool, firecrawl-tool]
-integrates_with: [langchain, llamaindex]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/ScrapeGraphAI/Scrapegraph-ai
+docs_url: https://docs.scrapegraphai.com/introduction
+github_url: https://github.com/ScrapeGraphAI/Scrapegraph-ai
+alternatives:
+  - crawl4ai-tool
+  - firecrawl-tool
+integrates_with:
+  - langchain
+  - llamaindex
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "Target pages change layout often and maintaining CSS/XPath selectors is the real cost — LLM extraction adapts without rewrites"
-  - "You want structured output (a schema/Pydantic model) from messy HTML with minimal glue code"
+  - Target pages change layout often and maintaining CSS/XPath selectors is the real cost — LLM extraction adapts without rewrites
+  - You want structured output (a schema/Pydantic model) from messy HTML with minimal glue code
 avoid_when:
-  - "You scrape a stable, high-volume source — deterministic selectors are cheaper, faster, and don't burn tokens per page"
-  - "You need strict, auditable extraction with zero hallucination tolerance; LLM extraction can fabricate fields"
+  - You scrape a stable, high-volume source — deterministic selectors are cheaper, faster, and don't burn tokens per page
+  - You need strict, auditable extraction with zero hallucination tolerance; LLM extraction can fabricate fields
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (28,179), MIT license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Star count (28,179), MIT license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: recommended
-verdict_rationale: "Strongest open-source take on LLM-based scraping; the tradeoff is per-page token cost and hallucination risk versus deterministic scrapers"
+verdict_rationale: Strongest open-source take on LLM-based scraping; the tradeoff is per-page token cost and hallucination risk versus deterministic scrapers
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/ScrapeGraphAI/Scrapegraph-ai", "date": "2026-07-08", "description": "28,179 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/ScrapeGraphAI/Scrapegraph-ai
+    date: '2026-07-08'
+    description: 28,179 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

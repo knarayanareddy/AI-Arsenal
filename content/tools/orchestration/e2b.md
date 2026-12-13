@@ -1,39 +1,61 @@
 ---
 id: e2b
-name: "E2B"
+name: E2B
 type: tool
-job: [orchestration]
-description: "Firecracker-microVM sandboxes for running model-generated code, plus code-interpreter and desktop-control SDKs for agents"
-url: "https://e2b.dev"
+job:
+  - orchestration
+description: Firecracker-microVM sandboxes for running model-generated code, plus code-interpreter and desktop-control SDKs for agents
+url: https://e2b.dev
 cost_model: usage-based
-pricing_detail: "Free hobby tier with usage credits; usage-based pro plans; open-source infra self-hostable"
-tags: [agents, llm]
+pricing_detail: Free hobby tier with usage credits; usage-based pro plans; open-source infra self-hostable
+tags:
+  - agents
+  - llm
 maturity: production
-stack: [typescript, python, go]
+stack:
+  - typescript
+  - python
+  - go
 free_tier: true
-free_tier_limits: "Hobby tier includes monthly sandbox-hours credit"
+free_tier_limits: Hobby tier includes monthly sandbox-hours credit
 self_hostable: true
 open_source: true
-source_url: "https://github.com/e2b-dev/E2B"
-docs_url: "https://docs.e2b.dev"
-github_url: "https://github.com/e2b-dev/E2B"
-alternatives: [cubesandbox, modal]
-integrates_with: [langchain, langgraph]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/e2b-dev/E2B
+docs_url: https://docs.e2b.dev
+github_url: https://github.com/e2b-dev/E2B
+alternatives:
+  - cubesandbox
+  - modal
+integrates_with:
+  - langchain
+  - langgraph
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [production, prototype]
-best_when: ["You are building an agent that runs model-written code and you need each run isolated in a disposable environment that a stray rm or fork bomb cannot escape.", "You are shipping a code-execution feature and you need a supported SDK in both TypeScript and Python with the same sandbox lifecycle underneath.", "You want an agent to drive a real desktop or browser for a visual task, because the Desktop SDK exposes launch, screenshot and mouse-keyboard streaming."]
-avoid_when: ["You need a zero-setup local sandbox, because the quickstart requires signing up for E2B and setting an E2B_API_KEY before the first sandbox starts.", "Your workload is latency-critical per-token, because every command crosses the network into a remote microVM rather than running beside your process.", "You have a hard requirement that code never leave your own infrastructure, because the hosted product is the documented path even though the client libraries are open source."]
+audience:
+  - production
+  - prototype
+best_when:
+  - You are building an agent that runs model-written code and you need each run isolated in a disposable environment that a stray rm or fork bomb cannot escape.
+  - You are shipping a code-execution feature and you need a supported SDK in both TypeScript and Python with the same sandbox lifecycle underneath.
+  - You want an agent to drive a real desktop or browser for a visual task, because the Desktop SDK exposes launch, screenshot and mouse-keyboard streaming.
+avoid_when:
+  - You need a zero-setup local sandbox, because the quickstart requires signing up for E2B and setting an E2B_API_KEY before the first sandbox starts.
+  - Your workload is latency-critical per-token, because every command crosses the network into a remote microVM rather than running beside your process.
+  - You have a hard requirement that code never leave your own infrastructure, because the hosted product is the documented path even though the client libraries are open source.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (12,897), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (12,897), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The category leader for agent code-execution sandboxes; microVM isolation is the right default for untrusted code"
+verdict_rationale: The category leader for agent code-execution sandboxes; microVM isolation is the right default for untrusted code
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/e2b-dev/E2B", "date": "2026-07-08", "description": "12,897 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/e2b-dev/E2B
+    date: '2026-07-08'
+    description: 12,897 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

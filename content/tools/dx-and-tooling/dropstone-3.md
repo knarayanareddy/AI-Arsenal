@@ -2,14 +2,19 @@
 id: dropstone-3
 name: Dropstone 3
 type: tool
-job: [orchestration, prototyping]
+job:
+  - orchestration
+  - prototyping
 description: Collaborative AI workspace for teams to build, describe, and ship software together
-url: "https://github.com/search?q=dropstone.ai"
+url: https://github.com/search?q=dropstone.ai
 cost_model: freemium
 pricing_detail: Free tier with paid plans
-tags: [orchestration, agents]
+tags:
+  - orchestration
+  - agents
 maturity: beta
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +24,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - Your team wants a collaborative AI workspace to describe and ship software together without setting up dev tooling first
   - You're exploring AI-assisted software collaboration for early-stage or internal projects
@@ -32,12 +38,19 @@ avoid_when:
   - You need an open-source or self-hostable collaborative development environment
   - Your team already has an established IDE/CI workflow that this would duplicate rather than improve
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified against production usage.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified against production usage.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Team-coding workspace; compare with Cursor and Continue
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a orchestration tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a orchestration tool
 ---
 
 ## Overview

@@ -1,39 +1,59 @@
 ---
 id: flowise
-name: "Flowise"
+name: Flowise
 type: tool
-job: [orchestration, prototyping]
-description: "Archived Node.js visual builder for LangChain-style agent graphs, now superseded by the Flowise successor"
-url: "https://flowiseai.com"
+job:
+  - orchestration
+  - prototyping
+description: Archived Node.js visual builder for LangChain-style agent graphs, now superseded by the Flowise successor
+url: https://flowiseai.com
 cost_model: open-source
-pricing_detail: "Apache-2.0 self-hosted free; Flowise Cloud from ~$35/mo"
-tags: [orchestration, langchain]
+pricing_detail: Apache-2.0 self-hosted free; Flowise Cloud from ~$35/mo
+tags:
+  - orchestration
+  - langchain
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Self-hosting is free; cloud has prediction/storage quotas per tier"
+free_tier_limits: Self-hosting is free; cloud has prediction/storage quotas per tier
 self_hostable: true
 open_source: true
-source_url: "https://github.com/FlowiseAI/Flowise"
-docs_url: "https://docs.flowiseai.com"
-github_url: "https://github.com/FlowiseAI/Flowise"
-alternatives: [langflow, n8n, dify]
-integrates_with: [langchain]
-added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+source_url: https://github.com/FlowiseAI/Flowise
+docs_url: https://docs.flowiseai.com
+github_url: https://github.com/FlowiseAI/Flowise
+alternatives:
+  - langflow
+  - n8n
+  - dify
+integrates_with:
+  - langchain
+added_date: '2026-07-08'
+last_reviewed: '2026-10-24'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype]
-best_when: ["You are maintaining an existing Flowise installation and need the documented npm and Docker paths to keep patching the JSON flow definitions in place.", "You want a visual agent builder whose output is inspectable JSON and a swagger-documented Express API rather than an opaque hosted canvas.", "You are migrating off the archived repo and need to know which LangChain node patterns you have to rebuild elsewhere before the old container stops receiving fixes."]
-avoid_when: ["You are starting something new, because the README opens with a notice that Flowise has been archived and points to a separate Future of Flowise destination.", "You need ongoing features or upstream LangChain compatibility, because an archived repo means no new releases and no node updates for breaking library changes.", "You want a typed, testable definition of your agent graph, because a canvas-authored JSON flow gives you no unit-test surface and no static typing on the node contracts."]
+audience:
+  - prototype
+best_when:
+  - You are maintaining an existing Flowise installation and need the documented npm and Docker paths to keep patching the JSON flow definitions in place.
+  - You want a visual agent builder whose output is inspectable JSON and a swagger-documented Express API rather than an opaque hosted canvas.
+  - You are migrating off the archived repo and need to know which LangChain node patterns you have to rebuild elsewhere before the old container stops receiving fixes.
+avoid_when:
+  - You are starting something new, because the README opens with a notice that Flowise has been archived and points to a separate Future of Flowise destination.
+  - You need ongoing features or upstream LangChain compatibility, because an archived repo means no new releases and no node updates for breaking library changes.
+  - You want a typed, testable definition of your agent graph, because a canvas-authored JSON flow gives you no unit-test surface and no static typing on the node contracts.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (54,424), license, and last push (2026-07-06) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (54,424), license, and last push (2026-07-06) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here.
 verdict: use-with-caution
-verdict_rationale: "Still the widest visual agent builder, but the open repository is archived: budget for the fact that the code you run will not receive upstream fixes"
+verdict_rationale: 'Still the widest visual agent builder, but the open repository is archived: budget for the fact that the code you run will not receive upstream fixes'
 status: archived
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/FlowiseAI/Flowise", "date": "2026-07-08", "description": "54,424 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/FlowiseAI/Flowise
+    date: '2026-07-08'
+    description: 54,424 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

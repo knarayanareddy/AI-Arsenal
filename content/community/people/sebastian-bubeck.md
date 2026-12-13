@@ -1,20 +1,21 @@
 ---
-id: "sebastian-bubeck"
-name: "Sébastien Bubeck"
-role: "AI researcher"
-description: "Researches reasoning, small models, and theoretical aspects of AI systems"
-url: "https://www.microsoft.com/en-us/research/people/sebubeck/"
+id: sebastian-bubeck
+name: Sébastien Bubeck
+role: AI researcher
+description: Researches reasoning, small models, and theoretical aspects of AI systems
+url: https://www.microsoft.com/en-us/research/people/sebubeck/
 tags:
   - reasoning
   - llm
   - research
 channels:
-  - type: "website"
-    url: "https://www.microsoft.com/en-us/research/people/sebubeck/"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://www.microsoft.com/en-us/research/people/sebubeck/
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

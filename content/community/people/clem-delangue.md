@@ -1,20 +1,21 @@
 ---
-id: "clem-delangue"
-name: "Clément Delangue"
-role: "Hugging Face cofounder"
-description: "Tracks open models, datasets, AI policy, and open-source AI ecosystem signals"
-url: "https://huggingface.co/clem"
+id: clem-delangue
+name: Clément Delangue
+role: Hugging Face cofounder
+description: Tracks open models, datasets, AI policy, and open-source AI ecosystem signals
+url: https://huggingface.co/clem
 tags:
   - huggingface
   - llm
   - data
 channels:
-  - type: "website"
-    url: "https://huggingface.co/clem"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://huggingface.co/clem
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

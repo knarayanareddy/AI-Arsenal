@@ -2,29 +2,42 @@
 id: unsloth
 name: Unsloth
 type: tool
-job: [fine-tuning]
+job:
+  - fine-tuning
 description: Efficient fine-tuning toolkit for Llama, Qwen, Mistral, and other open models
-url: "https://github.com/unslothai/unsloth"
+url: https://github.com/unslothai/unsloth
 cost_model: open-source
 pricing_detail: Open source or free to start
-tags: [fine-tuning, llm, pytorch, efficiency]
+tags:
+  - fine-tuning
+  - llm
+  - pytorch
+  - efficiency
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/unslothai/unsloth"
-docs_url: "https://github.com/unslothai/unsloth"
-github_url: "https://github.com/unslothai/unsloth"
-alternatives: [axolotl, llamafactory, mlx-lm, peft, torchtune]
+source_url: https://github.com/unslothai/unsloth
+docs_url: https://github.com/unslothai/unsloth
+github_url: https://github.com/unslothai/unsloth
+alternatives:
+  - axolotl
+  - llamafactory
+  - mlx-lm
+  - peft
+  - torchtune
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [prototype, research]
+audience:
+  - prototype
+  - research
 best_when:
   - You want significantly faster, lower-memory fine-tuning (LoRA/QLoRA) on a single consumer or prosumer GPU
   - You're fine-tuning popular open model families (Llama, Qwen, Mistral, Gemma) and want free-tier-friendly notebooks
@@ -35,6 +48,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** Unsloth covers the fine-tuning leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

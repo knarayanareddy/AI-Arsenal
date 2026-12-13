@@ -1,39 +1,61 @@
 ---
 id: temporal
-name: "Temporal"
+name: Temporal
 type: tool
-job: [orchestration]
-description: "Durable execution server that replays workflow history so long-running processes survive crashes"
-url: "https://temporal.io"
+job:
+  - orchestration
+description: Durable execution server that replays workflow history so long-running processes survive crashes
+url: https://temporal.io
 cost_model: self-hostable
-pricing_detail: "MIT open-source server (self-host free); Temporal Cloud usage-based"
-tags: [orchestration, self-hosted, stateful, docker]
+pricing_detail: MIT open-source server (self-host free); Temporal Cloud usage-based
+tags:
+  - orchestration
+  - self-hosted
+  - stateful
+  - docker
 maturity: production
-stack: [go, polyglot]
+stack:
+  - go
+  - polyglot
 free_tier: true
-free_tier_limits: "Self-hosting is free; Cloud has usage-based pricing with credits for startups"
+free_tier_limits: Self-hosting is free; Cloud has usage-based pricing with credits for startups
 self_hostable: true
 open_source: true
-source_url: "https://github.com/temporalio/temporal"
-docs_url: "https://docs.temporal.io"
-github_url: "https://github.com/temporalio/temporal"
-alternatives: [prefect, dagster, airflow]
-integrates_with: [langgraph]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/temporalio/temporal
+docs_url: https://docs.temporal.io
+github_url: https://github.com/temporalio/temporal
+alternatives:
+  - prefect
+  - dagster
+  - airflow
+integrates_with:
+  - langgraph
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [production]
-best_when: ["You are running a process that spans minutes to hours with model calls, payments or human approvals in the middle, and you need it to survive a deploy or a crash mid-flight.", "You have already been burned by a queue-based retry that executed a side effect twice, because event history is what makes a retry safe rather than a source of duplicate charges.", "You want deterministic replay for debugging, since the Go server originates as a fork of Uber's Cadence and the workflow history is the artefact you inspect."]
-avoid_when: ["You are orchestrating a sub-second request, because a workflow execution involves persisting events and a worker round trip, which is overhead a plain function call does not pay.", "You want a visual canvas your colleagues can read, because Temporal is a code-first library plus a server, not a drag-and-drop automation tool.", "You cannot operate a stateful service with its own database, since the server owns event history and namespaces, and a single-tenant batch script does not need that surface."]
+audience:
+  - production
+best_when:
+  - You are running a process that spans minutes to hours with model calls, payments or human approvals in the middle, and you need it to survive a deploy or a crash mid-flight.
+  - You have already been burned by a queue-based retry that executed a side effect twice, because event history is what makes a retry safe rather than a source of duplicate charges.
+  - You want deterministic replay for debugging, since the Go server originates as a fork of Uber's Cadence and the workflow history is the artefact you inspect.
+avoid_when:
+  - You are orchestrating a sub-second request, because a workflow execution involves persisting events and a worker round trip, which is overhead a plain function call does not pay.
+  - You want a visual canvas your colleagues can read, because Temporal is a code-first library plus a server, not a drag-and-drop automation tool.
+  - You cannot operate a stateful service with its own database, since the server owns event history and namespaces, and a single-tenant batch script does not need that surface.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (21,489), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (21,489), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The de facto durable-execution standard; the strongest answer to 'my agent died mid-task' in production"
+verdict_rationale: The de facto durable-execution standard; the strongest answer to 'my agent died mid-task' in production
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/temporalio/temporal", "date": "2026-07-08", "description": "21,489 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/temporalio/temporal
+    date: '2026-07-08'
+    description: 21,489 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

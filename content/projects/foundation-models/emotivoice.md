@@ -8,58 +8,64 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "netease-youdao"
+org_or_maintainer: netease-youdao
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [chattts, openvoice, styletts2]
+alternatives:
+  - chattts
+  - openvoice
+  - styletts2
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 62
 trending_score: 20
-added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+added_date: '2026-07-12'
+last_reviewed: '2026-07-12'
 added_by: maintainer
 status: active
 id: emotivoice
-name: "EmotiVoice"
+name: EmotiVoice
 artifact_type: model
 category: voice-audio
 subcategory: open-source-models
-description: "A multi-voice, prompt-controlled text-to-speech engine from NetEase Youdao that synthesizes English and Chinese speech with explicit emotion control via style"
+description: A multi-voice, prompt-controlled text-to-speech engine from NetEase Youdao that synthesizes English and Chinese speech with explicit emotion control via style
 github_url: https://github.com/netease-youdao/EmotiVoice
-license: "Apache-2.0"
-primary_language: "Python"
+license: Apache-2.0
+primary_language: Python
 tags:
-  - "voice"
-  - "multimodal"
-  - "self-hosted"
+  - voice
+  - multimodal
+  - self-hosted
 maturity: beta
 cost_model: open-source
 github_stars: 8548
-last_commit: "2026-09-03"
+last_commit: '2026-09-03'
 docs_url: https://github.com/netease-youdao/EmotiVoice
 phase: foundation-model
 domain:
-  - "audio"
+  - audio
 relation_to_stack:
-  - "deploy-as-is"
-  - "study-and-reference"
+  - deploy-as-is
+  - study-and-reference
 health_signals:
-  - "research-origin"
-  - "community-driven"
+  - research-origin
+  - community-driven
 ecosystem_role:
-  - "A prompt-controlled TTS engine that steers emotional style through natural-language prompts across 2000+ preset voices."
+  - A prompt-controlled TTS engine that steers emotional style through natural-language prompts across 2000+ preset voices.
 best_for:
-  - "You need emotion-controllable English/Chinese speech driven by simple style prompts across many preset voices"
-  - "You want an Apache-2.0 TTS engine with an easy web UI and batch scripting for expressive output"
+  - You need emotion-controllable English/Chinese speech driven by simple style prompts across many preset voices
+  - You want an Apache-2.0 TTS engine with an easy web UI and batch scripting for expressive output
 avoid_if:
-  - "You need active upstream maintenance, since commits slowed after 2024"
-  - "You need zero-shot cloning of arbitrary voices rather than a fixed preset voice bank"
-enrichment_notes: "Repository, Apache-2.0 license, and last commit 2024-08-13 verified via the GitHub API on 2026-07-12. Included with a maintenance caveat."
+  - You need active upstream maintenance, since commits slowed after 2024
+  - You need zero-shot cloning of arbitrary voices rather than a fixed preset voice bank
+enrichment_notes: |-
+  Repository, Apache-2.0 license, and last commit 2024-08-13 verified via the GitHub API on 2026-07-12. Included with a maintenance caveat.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

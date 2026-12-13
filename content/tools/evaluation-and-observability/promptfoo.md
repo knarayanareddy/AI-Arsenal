@@ -2,29 +2,36 @@
 id: promptfoo
 name: promptfoo
 type: tool
-job: [evaluation]
+job:
+  - evaluation
 description: An open-source CLI and platform for prompt and LLM regression testing
-url: "https://www.promptfoo.dev"
+url: https://www.promptfoo.dev
 cost_model: open-source
 pricing_detail: Open-source with hosted options
-tags: [evaluation, llm, monitoring]
+tags:
+  - evaluation
+  - llm
+  - monitoring
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: true
 open_source: true
-source_url: "https://github.com/promptfoo/promptfoo"
+source_url: https://github.com/promptfoo/promptfoo
 docs_url: null
-github_url: "https://github.com/promptfoo/promptfoo"
+github_url: https://github.com/promptfoo/promptfoo
 alternatives: []
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You want CLI-driven, CI-friendly regression testing for prompts and LLM outputs
   - You need to red-team prompts for jailbreaks/injection as part of your evaluation suite
@@ -35,6 +42,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for evaluation workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

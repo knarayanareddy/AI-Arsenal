@@ -1,44 +1,53 @@
 ---
 id: math-500
-title: "MATH-500"
+title: MATH-500
 entry_type: benchmark
 category: general-llm
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "Competition mathematics problem solving – a 500-problem stratified subset of the MATH dataset, popularized as the standard quick math eval for reasoning models."
+what_it_measures: Competition mathematics problem solving – a 500-problem stratified subset of the MATH dataset, popularized as the standard quick math eval for reasoning models.
 metrics:
-  - name: "accuracy"
+  - name: accuracy
     direction: higher
-    notes: "Exact match on final boxed answer, typically pass@1 with greedy or low-temperature sampling"
+    notes: Exact match on final boxed answer, typically pass@1 with greedy or low-temperature sampling
 protocol:
-  dataset: "MATH-500 (subset of Hendrycks MATH)"
-  dataset_url: "https://huggingface.co/datasets/HuggingFaceH4/MATH-500"
-  evaluation_setup: "0-shot chain-of-thought; final answer extracted from \\boxed{}; exact match against gold answer. Selection follows the OpenAI 'Let's Verify Step by Step' test split."
-  version: "500-problem split (levels 1-5 across 7 subjects)"
+  dataset: MATH-500 (subset of Hendrycks MATH)
+  dataset_url: https://huggingface.co/datasets/HuggingFaceH4/MATH-500
+  evaluation_setup: 0-shot chain-of-thought; final answer extracted from \boxed{}; exact match against gold answer. Selection follows the OpenAI 'Let's Verify Step by Step' test split.
+  version: 500-problem split (levels 1-5 across 7 subjects)
 leaderboards:
-  - name: "MATH-500 dataset card (reference results linked)"
-    url: "https://huggingface.co/datasets/HuggingFaceH4/MATH-500"
-    last_checked: "2026-07-08"
+  - name: MATH-500 dataset card (reference results linked)
+    url: https://huggingface.co/datasets/HuggingFaceH4/MATH-500
+    last_checked: '2026-07-08'
 known_issues:
-  - "Near-saturated for frontier reasoning models (95%+ as of 2025-2026); discriminative mainly for small/distilled models"
-  - "Answer-extraction and equivalence-checking (e.g. 0.5 vs 1/2) differ across harnesses and shift scores several points"
-  - "The parent MATH dataset has circulated since 2021 – contamination in modern training corpora is likely"
-  - "500 problems → ±2-3 point sampling noise at pass@1"
+  - Near-saturated for frontier reasoning models (95%+ as of 2025-2026); discriminative mainly for small/distilled models
+  - Answer-extraction and equivalence-checking (e.g. 0.5 vs 1/2) differ across harnesses and shift scores several points
+  - The parent MATH dataset has circulated since 2021 – contamination in modern training corpora is likely
+  - 500 problems → ±2-3 point sampling noise at pass@1
 recommended_usage:
-  - "Use as a fast math-reasoning smoke test for small and mid-size models, especially R1-style distills"
-  - "Report the answer-equivalence checker used (sympy-based vs string match)"
-  - "For frontier models, escalate to AIME-style competition sets – MATH-500 no longer separates them"
-  - "Prefer pass@1 with stated temperature; maj@k inflates comparisons if unlabeled"
-last_reviewed: "2026-07-08"
+  - Use as a fast math-reasoning smoke test for small and mid-size models, especially R1-style distills
+  - Report the answer-equivalence checker used (sympy-based vs string match)
+  - For frontier models, escalate to AIME-style competition sets – MATH-500 no longer separates them
+  - Prefer pass@1 with stated temperature; maj@k inflates comparisons if unlabeled
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["gsm8k", "gpqa-diamond"]
-enrichment_status: draft
-enrichment_notes: "Authored from the HF dataset card and Hendrycks MATH paper (arXiv:2103.03874); URLs verified 2026-07-08."
-tags: [evaluation, reasoning, benchmark]
+related_benchmarks:
+  - gsm8k
+  - gpqa-diamond
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the HF dataset card and Hendrycks MATH paper (arXiv:2103.03874); URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - reasoning
+  - benchmark
 ---
 
 ## Overview

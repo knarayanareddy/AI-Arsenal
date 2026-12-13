@@ -2,29 +2,40 @@
 id: openpipe-art
 name: OpenPipe ART
 type: tool
-job: [fine-tuning]
+job:
+  - fine-tuning
 description: Open-source Agent Reinforcement Trainer that fine-tunes multi-step LLM agents with RL (GRPO) using an LLM-judge reward instead of labeled steps
-url: "https://openpipe.ai"
+url: https://openpipe.ai
 cost_model: open-source
 pricing_detail: Open source (Apache-2.0); OpenPipe also offers a hosted training/inference platform
-tags: [fine-tuning, agents, rlhf]
+tags:
+  - fine-tuning
+  - agents
+  - rlhf
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Library is free and open source; hosted OpenPipe platform is usage-based
 self_hostable: true
 open_source: true
-source_url: "https://github.com/OpenPipe/ART"
-docs_url: "https://art.openpipe.ai"
-github_url: "https://github.com/OpenPipe/ART"
-alternatives: [trl, unsloth, llamafactory]
-integrates_with: [trl]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/OpenPipe/ART
+docs_url: https://art.openpipe.ai
+github_url: https://github.com/OpenPipe/ART
+alternatives:
+  - trl
+  - unsloth
+  - llamafactory
+integrates_with:
+  - trl
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [research, production]
+audience:
+  - research
+  - production
 best_when:
   - You want to improve a multi-step agent on a task where success is measurable (did the trajectory achieve the goal?) rather than collecting labeled step-by-step supervision
   - You want RL fine-tuning (GRPO) with a reduced reward-engineering burden — its RULER approach uses an LLM judge to score trajectories instead of a hand-built reward function
@@ -32,7 +43,7 @@ avoid_when:
   - Your task is single-turn or already solved by prompting/SFT — RL fine-tuning adds substantial complexity and compute for little gain
   - You cannot define any reliable success signal or judge for the task — RL without a trustworthy reward will optimize the wrong thing
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: OpenPipe/ART verified ~10.3k stars, Apache-2.0, last push 2026-07-08 via GitHub API. RULER (LLM-judge reward) effectiveness is reported by the project and early adopters; RL fine-tuning results are task-dependent — validate on your own task before trusting sample-efficiency claims.
 verdict: recommended
 verdict_rationale: A focused, fast-moving open-source library that makes RL fine-tuning of agents tractable by cutting reward engineering via an LLM judge — a distinct capability from SFT-oriented fine-tuning tools

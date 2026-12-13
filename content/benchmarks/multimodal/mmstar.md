@@ -1,44 +1,55 @@
 ---
 id: mmstar
-title: "MMStar"
+title: MMStar
 entry_type: benchmark
 category: multimodal
-modality: [vision, text]
+modality:
+  - vision
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "Genuine vision-dependent multimodal reasoning: 1,500 human-curated samples deliberately filtered so that questions cannot be answered without looking at the image and are unlikely to be memorized from training text — correcting two systemic flaws in earlier multimodal benchmarks."
+what_it_measures: 'Genuine vision-dependent multimodal reasoning: 1,500 human-curated samples deliberately filtered so that questions cannot be answered without looking at the image and are unlikely to be memorized from training text — correcting two systemic flaws in earlier multimodal benchmarks.'
 metrics:
-  - name: "accuracy"
+  - name: accuracy
     direction: higher
-    notes: "Multiple-choice accuracy over 1,500 curated samples across 6 core capabilities; the paper also reports a multimodal-gain and data-leakage diagnostic"
+    notes: Multiple-choice accuracy over 1,500 curated samples across 6 core capabilities; the paper also reports a multimodal-gain and data-leakage diagnostic
 protocol:
-  dataset: "MMStar (1,500 vision-indispensable samples, 6 capability dimensions)"
-  dataset_url: "https://github.com/MMStar-Benchmark/MMStar"
-  evaluation_setup: "Answer multiple-choice questions curated so the image is required and the text alone is insufficient; report accuracy overall and per capability. Two auxiliary metrics estimate multimodal gain and training-data leakage."
-  version: "2024 release"
+  dataset: MMStar (1,500 vision-indispensable samples, 6 capability dimensions)
+  dataset_url: https://github.com/MMStar-Benchmark/MMStar
+  evaluation_setup: Answer multiple-choice questions curated so the image is required and the text alone is insufficient; report accuracy overall and per capability. Two auxiliary metrics estimate multimodal gain and training-data leakage.
+  version: 2024 release
 known_issues:
-  - "Small (1,500 items) by design, so per-capability slices have limited support"
-  - "Curation reduces but cannot fully eliminate contamination for models trained after its release"
-  - "Multiple-choice format still permits some elimination strategies"
-  - "Capability taxonomy is the authors' choice and may not map to your use case"
+  - Small (1,500 items) by design, so per-capability slices have limited support
+  - Curation reduces but cannot fully eliminate contamination for models trained after its release
+  - Multiple-choice format still permits some elimination strategies
+  - Capability taxonomy is the authors' choice and may not map to your use case
 leaderboards:
-  - name: "MMStar (Papers with Code)"
-    url: "https://paperswithcode.com/dataset/mmstar"
-    last_checked: "2026-07-08"
+  - name: MMStar (Papers with Code)
+    url: https://paperswithcode.com/dataset/mmstar
+    last_checked: '2026-07-08'
 recommended_usage:
-  - "Prefer it over older multimodal MCQ benchmarks when you specifically want to test vision-dependence, not text priors"
-  - "Read the multimodal-gain metric — it quantifies how much the image actually helped versus a text-only baseline"
-  - "Use the per-capability breakdown to target weaknesses (e.g. fine-grained perception vs. logical reasoning)"
-  - "Combine with a larger benchmark (MMMU/MMBench) for coverage, using MMStar as the vision-honesty check"
-last_reviewed: "2026-07-08"
+  - Prefer it over older multimodal MCQ benchmarks when you specifically want to test vision-dependence, not text priors
+  - Read the multimodal-gain metric — it quantifies how much the image actually helped versus a text-only baseline
+  - Use the per-capability breakdown to target weaknesses (e.g. fine-grained perception vs. logical reasoning)
+  - Combine with a larger benchmark (MMMU/MMBench) for coverage, using MMStar as the vision-honesty check
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["mmmu", "mmbench", "seed-bench"]
-enrichment_status: draft
-enrichment_notes: "Authored from the MMStar paper (arXiv:2403.20330) and MMStar-Benchmark/MMStar repo; URLs verified 2026-07-08."
-tags: [evaluation, multimodal, benchmark]
+related_benchmarks:
+  - mmmu
+  - mmbench
+  - seed-bench
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the MMStar paper (arXiv:2403.20330) and MMStar-Benchmark/MMStar repo; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - multimodal
+  - benchmark
 ---
 
 ## Overview

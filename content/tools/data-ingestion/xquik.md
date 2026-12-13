@@ -2,39 +2,51 @@
 id: xquik
 name: Xquik
 type: tool
-job: [web-scraping]
+job:
+  - web-scraping
 description: Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors
-url: "https://xquik.com"
+url: https://xquik.com
 cost_model: usage-based
-pricing_detail: "Credit-based pricing: $10 top-up (66,666 credits, no expiry) or monthly plans at $20 / $99 / $199 (140k / 770k / 1.67M credits); public reads cost USD 0.00015 per result and empty or failed reads are free"
-tags: [data, mcp, monitoring, tool-use]
+pricing_detail: 'Credit-based pricing: $10 top-up (66,666 credits, no expiry) or monthly plans at $20 / $99 / $199 (140k / 770k / 1.67M credits); public reads cost USD 0.00015 per result and empty or failed reads are free'
+tags:
+  - data
+  - mcp
+  - monitoring
+  - tool-use
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: false
 self_hostable: false
 open_source: false
-source_url: "https://github.com/Xquik-dev/x-twitter-scraper"
-docs_url: "https://docs.xquik.com"
-github_url: "https://github.com/Xquik-dev/x-twitter-scraper"
-alternatives: [exa, firecrawl-tool, jina-reader]
-integrates_with: [n8n]
-added_date: "2026-12-13"
-last_reviewed: "2026-12-13"
+source_url: https://github.com/Xquik-dev/x-twitter-scraper
+docs_url: https://docs.xquik.com
+github_url: https://github.com/Xquik-dev/x-twitter-scraper
+alternatives:
+  - exa
+  - firecrawl-tool
+  - jina-reader
+integrates_with:
+  - n8n
+added_date: '2026-12-13'
+last_reviewed: '2026-12-13'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "An agent needs X (Twitter) data — posts, replies, profiles, followers, lists, communities or Spaces — through one MCP endpoint instead of a browser automation stack, because public reads need no connected X account and cost per result"
-  - "You run monitors and want the vendor to filter first and charge only for matches: empty or failed reads are free, and signed webhooks deliver new posts rather than a polling loop on your side"
-  - "You need the same data from several runtimes, because REST, an MCP server at a single URL, and TypeScript, Python, Go, C#, Kotlin SDKs plus n8n and Prefect integrations all expose the same API"
+  - An agent needs X (Twitter) data — posts, replies, profiles, followers, lists, communities or Spaces — through one MCP endpoint instead of a browser automation stack, because public reads need no connected X account and cost per result
+  - 'You run monitors and want the vendor to filter first and charge only for matches: empty or failed reads are free, and signed webhooks deliver new posts rather than a polling loop on your side'
+  - You need the same data from several runtimes, because REST, an MCP server at a single URL, and TypeScript, Python, Go, C#, Kotlin SDKs plus n8n and Prefect integrations all expose the same API
 avoid_when:
-  - "Your use of automated X access must comply with X Corp's terms of service or enterprise data agreements, because this is an unofficial scraper and X's rules restrict automated collection — violations can cost you the accounts it acts with"
-  - "You are handling credentials for write actions, since posting and private reads require connecting your X account to a hosted third party"
-  - "You need a crawler you control or data residency guarantees, because every request leaves your process for a hosted service with no self-hostable deployment"
+  - Your use of automated X access must comply with X Corp's terms of service or enterprise data agreements, because this is an unofficial scraper and X's rules restrict automated collection — violations can cost you the accounts it acts with
+  - You are handling credentials for write actions, since posting and private reads require connecting your X account to a hosted third party
+  - You need a crawler you control or data residency guarantees, because every request leaves your process for a hosted service with no self-hostable deployment
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Vendor submission (issue #113) independently verified 2026-12-13: site, docs, MCP endpoint and pricing pages reachable; Xquik-dev/x-twitter-scraper on GitHub (235 stars, pushed 2026-12-12). Vendor overview was NOT copied into this entry per editorial rules; the vendor superlative marketing claim (fastest and cheapest) was not adopted. ToS exposure and credential custody are our own risk notes."
+enrichment_status: reviewed
+enrichment_notes: 'Vendor submission (issue #113) independently verified 2026-12-13: site, docs, MCP endpoint and pricing pages reachable; Xquik-dev/x-twitter-scraper on GitHub (235 stars, pushed 2026-12-12). Vendor overview was NOT copied into this entry per editorial rules; the vendor superlative marketing claim (fastest and cheapest) was not adopted. ToS exposure and credential custody are our own risk notes.'
 verdict: use-with-caution
 verdict_rationale: A well-documented X data API with an honest filter-then-bill pricing model, but unofficial access to X and write actions that hand your account to a hosted third party demand caution
 status: active

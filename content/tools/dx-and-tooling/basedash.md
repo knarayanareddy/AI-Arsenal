@@ -2,14 +2,17 @@
 id: basedash
 name: Basedash
 type: tool
-job: [structured-output]
+job:
+  - structured-output
 description: AI-native platform for generating dashboards, reports, and insights from natural-language queries
-url: "https://basedash.com"
+url: https://basedash.com
 cost_model: paid
 pricing_detail: Paid plans
-tags: [structured-output]
+tags:
+  - structured-output
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: false
 free_tier_limits: null
 self_hostable: false
@@ -19,12 +22,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want to generate dashboards and reports from natural-language queries without building BI infrastructure
   - Non-technical stakeholders need to explore data without writing SQL
@@ -32,12 +36,19 @@ avoid_when:
   - You need governed, auditable BI with strict data-access controls (evaluate against established BI tools)
   - You need an open-source or self-hostable dashboarding tool
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Commercial BI alternative; compare against open-source Metabase and Superset
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a structured-output tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a structured-output tool
 ---
 
 ## Overview

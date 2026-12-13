@@ -2,29 +2,38 @@
 id: langfuse-prompts
 name: Langfuse Prompts
 type: tool
-job: [prompt-management]
+job:
+  - prompt-management
 description: Prompt management and versioning workflows inside the Langfuse observability platform
-url: "https://langfuse.com/docs/prompts"
+url: https://langfuse.com/docs/prompts
 cost_model: freemium
 pricing_detail: Free/open-source plus paid cloud/enterprise options
-tags: [observability, llm, evaluation]
+tags:
+  - observability
+  - llm
+  - evaluation
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/langfuse/langfuse"
-docs_url: "https://langfuse.com/docs/prompts"
-github_url: "https://github.com/langfuse/langfuse"
-alternatives: [langsmith-hub, promptlayer]
+source_url: https://github.com/langfuse/langfuse
+docs_url: https://langfuse.com/docs/prompts
+github_url: https://github.com/langfuse/langfuse
+alternatives:
+  - langsmith-hub
+  - promptlayer
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [production]
+audience:
+  - production
 best_when:
   - You want prompt versioning tightly linked to traces, datasets, and evaluations in an open-source, self-hostable platform
   - You're already using Langfuse for observability and want prompt management in the same system
@@ -36,6 +45,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 corresponding_project_entry: langfuse
+enrichment_status: draft
 ---
 
 > **TL;DR:** Langfuse Prompts covers the prompt-management leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

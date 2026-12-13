@@ -1,22 +1,23 @@
 ---
-id: "sebastian-raschka"
-name: "Sebastian Raschka"
-role: "ML researcher and educator"
-description: "Explains machine learning, LLMs, PyTorch, and model training with practical depth"
-url: "https://sebastianraschka.com"
+id: sebastian-raschka
+name: Sebastian Raschka
+role: ML researcher and educator
+description: Explains machine learning, LLMs, PyTorch, and model training with practical depth
+url: https://sebastianraschka.com
 tags:
   - llm
   - pytorch
   - training
 channels:
-  - type: "github"
-    url: "https://github.com/rasbt"
-  - type: "website"
-    url: "https://sebastianraschka.com"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: github
+    url: https://github.com/rasbt
+  - type: website
+    url: https://sebastianraschka.com
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

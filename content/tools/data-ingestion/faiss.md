@@ -1,39 +1,61 @@
 ---
 id: faiss
-name: "FAISS"
+name: FAISS
 type: tool
-job: [vector-search]
-description: "C++ similarity search and clustering library for dense vectors with full Python and numpy wrappers and GPU implementations of key indexes"
-url: "https://faiss.ai"
+job:
+  - vector-search
+description: C++ similarity search and clustering library for dense vectors with full Python and numpy wrappers and GPU implementations of key indexes
+url: https://faiss.ai
 cost_model: open-source
-pricing_detail: "MIT open source"
-tags: [llm, evaluation]
+pricing_detail: MIT open source
+tags:
+  - llm
+  - evaluation
 maturity: production
-stack: [cpp, python]
+stack:
+  - cpp
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/facebookresearch/faiss"
-docs_url: "https://faiss.ai"
-github_url: "https://github.com/facebookresearch/faiss"
-alternatives: [qdrant, milvus, pgvector]
-integrates_with: [langchain, llamaindex]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/facebookresearch/faiss
+docs_url: https://faiss.ai
+github_url: https://github.com/facebookresearch/faiss
+alternatives:
+  - qdrant
+  - milvus
+  - pgvector
+integrates_with:
+  - langchain
+  - llamaindex
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [production, research]
-best_when: ["You need to choose a vector search algorithm deliberately against a memory or recall budget, because Faiss ships flat, compressed-quantisation and graph-based index families in one library.", "Your index must hold more vectors than fit comfortably in RAM, because the compressed-representation methods are designed to scale to billions of vectors in main memory on a single server.", "You want GPU acceleration as a drop-in replacement, because index names change from the CPU to GPU variant and the memory copies are handled automatically."]
-avoid_when: ["You want a running service rather than a library, because Faiss is an in-process C++ library with Python wrappers and no server, cluster or persistence layer of its own.", "You need durable metadata filtering, updates and deletes, because those are application responsibilities you build on top of the index.", "You are not prepared to own index lifecycle, because choosing an index, training quantisers and rebuilding are all decisions Faiss deliberately leaves to you."]
+audience:
+  - production
+  - research
+best_when:
+  - You need to choose a vector search algorithm deliberately against a memory or recall budget, because Faiss ships flat, compressed-quantisation and graph-based index families in one library.
+  - Your index must hold more vectors than fit comfortably in RAM, because the compressed-representation methods are designed to scale to billions of vectors in main memory on a single server.
+  - You want GPU acceleration as a drop-in replacement, because index names change from the CPU to GPU variant and the memory copies are handled automatically.
+avoid_when:
+  - You want a running service rather than a library, because Faiss is an in-process C++ library with Python wrappers and no server, cluster or persistence layer of its own.
+  - You need durable metadata filtering, updates and deletes, because those are application responsibilities you build on top of the index.
+  - You are not prepared to own index lifecycle, because choosing an index, training quantisers and rebuilding are all decisions Faiss deliberately leaves to you.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (40,464), license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (40,464), license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: best-in-class
-verdict_rationale: "The reference ANN library the vector-DB industry builds on; unmatched for in-process and research use"
+verdict_rationale: The reference ANN library the vector-DB industry builds on; unmatched for in-process and research use
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/facebookresearch/faiss", "date": "2026-07-08", "description": "40,464 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/facebookresearch/faiss
+    date: '2026-07-08'
+    description: 40,464 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

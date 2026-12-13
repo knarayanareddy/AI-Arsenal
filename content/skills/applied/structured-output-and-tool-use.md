@@ -1,18 +1,19 @@
 ---
-id: "structured-output-and-tool-use"
-title: "Structured Output & Tool Use"
-entry_type: "guide"
-section: "skills"
-description: "The skill of getting reliable machine-readable output from LLMs: schemas, constrained decoding, and tool-call contracts"
+id: structured-output-and-tool-use
+title: Structured Output & Tool Use
+entry_type: guide
+section: skills
+description: 'The skill of getting reliable machine-readable output from LLMs: schemas, constrained decoding, and tool-call contracts'
 tags:
   - structured-output
   - tool-use
   - guardrails
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

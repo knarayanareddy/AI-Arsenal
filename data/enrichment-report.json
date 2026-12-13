@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-13T00:11:33.103Z",
+  "generated_at": "2026-12-13T18:50:17.652Z",
   "threshold_days": 180,
-  "total_entries": 1354,
-  "queue": 982,
-  "done": 372,
+  "total_entries": 1356,
+  "queue": 709,
+  "done": 647,
   "by_priority": {
-    "p0": 136,
-    "p1": 0,
+    "p0": 29,
+    "p1": 37,
     "p2": 0,
-    "p3": 846
+    "p3": 643
   },
   "by_status": {
-    "(missing)": 136,
-    "draft": 846
+    "(missing)": 29,
+    "draft": 680
   },
   "entries": [
     {
@@ -167,816 +167,6 @@
     },
     {
       "priority": "p0",
-      "id": "agent-builder",
-      "type": "guide",
-      "path": "content/skills/learning-paths/agent-builder.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "ai-engineer",
-      "type": "guide",
-      "path": "content/skills/learning-paths/ai-engineer.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "andrej-karpathy",
-      "type": "person",
-      "path": "content/community/people/andrej-karpathy.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "andrew-ng",
-      "type": "person",
-      "path": "content/community/people/andrew-ng.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "arvind-narayanan",
-      "type": "person",
-      "path": "content/community/people/arvind-narayanan.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "chip-huyen",
-      "type": "person",
-      "path": "content/community/people/chip-huyen.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "clem-delangue",
-      "type": "person",
-      "path": "content/community/people/clem-delangue.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "dario-amodei",
-      "type": "person",
-      "path": "content/community/people/dario-amodei.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "embeddings",
-      "type": "guide",
-      "path": "content/skills/core-concepts/embeddings.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "emerging-techniques",
-      "type": "guide",
-      "path": "content/research/emerging-techniques.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "eugene-yan",
-      "type": "person",
-      "path": "content/community/people/eugene-yan.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "francois-chollet",
-      "type": "person",
-      "path": "content/community/people/francois-chollet.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "fundamentals",
-      "type": "guide",
-      "path": "content/skills/prompt-engineering/fundamentals.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "hamel-husain",
-      "type": "person",
-      "path": "content/community/people/hamel-husain.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "harrison-chase",
-      "type": "person",
-      "path": "content/community/people/harrison-chase.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "jason-liu",
-      "type": "person",
-      "path": "content/community/people/jason-liu.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "jay-alammar",
-      "type": "person",
-      "path": "content/community/people/jay-alammar.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "jeremy-howard",
-      "type": "person",
-      "path": "content/community/people/jeremy-howard.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "jerry-liu",
-      "type": "person",
-      "path": "content/community/people/jerry-liu.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "lilian-weng",
-      "type": "person",
-      "path": "content/community/people/lilian-weng.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "llm-researcher",
-      "type": "guide",
-      "path": "content/skills/learning-paths/llm-researcher.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "logankilpatrick",
-      "type": "person",
-      "path": "content/community/people/logankilpatrick.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "melanie-mitchell",
-      "type": "person",
-      "path": "content/community/people/melanie-mitchell.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "ml-engineer",
-      "type": "guide",
-      "path": "content/skills/learning-paths/ml-engineer.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "must-read-papers",
-      "type": "guide",
-      "path": "content/research/must-read-papers.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "nathan-lambert",
-      "type": "person",
-      "path": "content/community/people/nathan-lambert.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "noam-shazeer",
-      "type": "person",
-      "path": "content/community/people/noam-shazeer.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "prompt-patterns-catalog",
-      "type": "guide",
-      "path": "content/skills/prompt-engineering/prompt-patterns-catalog.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "sebastian-bubeck",
-      "type": "person",
-      "path": "content/community/people/sebastian-bubeck.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "sebastian-raschka",
-      "type": "person",
-      "path": "content/community/people/sebastian-raschka.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "shreya-shankar",
-      "type": "person",
-      "path": "content/community/people/shreya-shankar.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "simon-willison",
-      "type": "person",
-      "path": "content/community/people/simon-willison.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "sota-benchmarks",
-      "type": "guide",
-      "path": "content/research/sota-benchmarks.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "thomas-wolf",
-      "type": "person",
-      "path": "content/community/people/thomas-wolf.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "transformers",
-      "type": "guide",
-      "path": "content/skills/core-concepts/transformers.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "weekly-arxiv-picks",
-      "type": "guide",
-      "path": "content/research/weekly-arxiv-picks.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "yann-lecun",
-      "type": "person",
-      "path": "content/community/people/yann-lecun.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-14",
-      "age_days": 182,
-      "stale": true
-    },
-    {
-      "priority": "p0",
-      "id": "aws-bedrock",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/aws-bedrock.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "axolotl",
-      "type": "tool",
-      "path": "content/tools/model-layer/axolotl.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "azure-ai-studio",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/azure-ai-studio.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "bentoml",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/bentoml.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "fireworks-ai",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/fireworks-ai.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "fly-io",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/fly-io.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "gradio",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/gradio.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "guardrails-ai",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/guardrails-ai.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "guidance",
-      "type": "tool",
-      "path": "content/tools/model-layer/guidance.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "hf-inference-endpoints",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/hf-inference-endpoints.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "humanloop",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/humanloop.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "langfuse-prompts",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/langfuse-prompts.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "langsmith",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/langsmith.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "langsmith-hub",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/langsmith-hub.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "litellm",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/litellm.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "llamaguard",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/llamaguard.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "mlflow",
-      "type": "tool",
-      "path": "content/tools/model-layer/mlflow.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "mlx-lm",
-      "type": "tool",
-      "path": "content/tools/model-layer/mlx-lm.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "modal",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/modal.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "openai-evals",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/openai-evals.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "outlines",
-      "type": "tool",
-      "path": "content/tools/model-layer/outlines.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "peft",
-      "type": "tool",
-      "path": "content/tools/model-layer/peft.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "pinecone",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/pinecone.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "portkey",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/portkey.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "promptfoo",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/promptfoo.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "puppeteer",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/puppeteer.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "railway",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/railway.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "replicate",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/replicate.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "streamlit",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/streamlit.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "trulens",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/trulens.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "unsloth",
-      "type": "tool",
-      "path": "content/tools/model-layer/unsloth.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "vercel",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/vercel.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "wandb-weave",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/wandb-weave.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "weights-biases",
-      "type": "tool",
-      "path": "content/tools/model-layer/weights-biases.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "ai-engineer-role",
-      "type": "guide",
-      "path": "content/skills/by-role/ai-engineer-role.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-06",
-      "age_days": 160,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "agent-builder-role",
-      "type": "guide",
-      "path": "content/skills/by-role/agent-builder-role.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "agent-design",
-      "type": "guide",
-      "path": "content/skills/applied/agent-design.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "agent-skills-ecosystem",
-      "type": "guide",
-      "path": "content/skills/agent-skills/agent-skills-ecosystem.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "agent-skills-overview",
-      "type": "guide",
-      "path": "content/skills/agent-skills/agent-skills-overview.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "alignment-and-rlhf",
-      "type": "guide",
-      "path": "content/skills/core-concepts/alignment-and-rlhf.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "attention",
-      "type": "guide",
-      "path": "content/skills/core-concepts/attention.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "building-rag-systems",
-      "type": "guide",
-      "path": "content/skills/applied/building-rag-systems.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "context-engineering",
-      "type": "guide",
-      "path": "content/skills/applied/context-engineering.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "context-windows",
-      "type": "guide",
-      "path": "content/skills/core-concepts/context-windows.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
       "id": "cost-freemium",
       "type": "guide",
       "path": "content/tools/by-cost/cost-freemium.md",
@@ -1020,86 +210,6 @@
       "id": "cost-usage-based",
       "type": "guide",
       "path": "content/tools/by-cost/cost-usage-based.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "evals-in-production",
-      "type": "guide",
-      "path": "content/skills/applied/evals-in-production.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "evaluation-methodology",
-      "type": "guide",
-      "path": "content/skills/core-concepts/evaluation-methodology.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "fine-tuning-methods",
-      "type": "guide",
-      "path": "content/skills/core-concepts/fine-tuning-methods.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "inference-optimization",
-      "type": "guide",
-      "path": "content/skills/core-concepts/inference-optimization.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "llm-observability",
-      "type": "guide",
-      "path": "content/skills/applied/llm-observability.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "llm-researcher-role",
-      "type": "guide",
-      "path": "content/skills/by-role/llm-researcher-role.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "ml-engineer-role",
-      "type": "guide",
-      "path": "content/skills/by-role/ml-engineer-role.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "quantization",
-      "type": "guide",
-      "path": "content/skills/core-concepts/quantization.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -1196,194 +306,374 @@
       "stale": false
     },
     {
-      "priority": "p0",
-      "id": "structured-output-and-tool-use",
+      "priority": "p1",
+      "id": "agent-builder",
       "type": "guide",
-      "path": "content/skills/applied/structured-output-and-tool-use.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "tokenization",
-      "type": "guide",
-      "path": "content/skills/core-concepts/tokenization.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "cog",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/cog.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "garak",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/garak.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "inspect-ai",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/inspect-ai.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "lm-evaluation-harness",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/lm-evaluation-harness.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "promptflow",
-      "type": "tool",
-      "path": "content/tools/orchestration/promptflow.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "pytorch-lightning",
-      "type": "tool",
-      "path": "content/tools/model-layer/pytorch-lightning.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "headroom",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/headroom.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-09-28",
-      "age_days": 76,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "llmfit",
-      "type": "tool",
-      "path": "content/tools/model-layer/llmfit.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-09-28",
-      "age_days": 76,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "rtk",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/rtk.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-09-28",
-      "age_days": 76,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "giskard",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/giskard.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "instructor",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/instructor.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "llamafactory",
-      "type": "tool",
-      "path": "content/tools/model-layer/llamafactory.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "nemo-guardrails",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/nemo-guardrails.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "rebuff",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/rebuff.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "prodigy",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/prodigy.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-10-25",
-      "age_days": 49,
-      "stale": false
-    },
-    {
-      "priority": "p0",
-      "id": "scale-ai",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/scale-ai.md",
-      "enrichment_status": "(missing)",
-      "last_reviewed": "2026-10-25",
-      "age_days": 49,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "agent-browser-shield",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/agent-browser-shield.md",
+      "path": "content/skills/learning-paths/agent-builder.md",
       "enrichment_status": "draft",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "ai-engineer",
+      "type": "guide",
+      "path": "content/skills/learning-paths/ai-engineer.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "andrej-karpathy",
+      "type": "person",
+      "path": "content/community/people/andrej-karpathy.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "andrew-ng",
+      "type": "person",
+      "path": "content/community/people/andrew-ng.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "arvind-narayanan",
+      "type": "person",
+      "path": "content/community/people/arvind-narayanan.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "chip-huyen",
+      "type": "person",
+      "path": "content/community/people/chip-huyen.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "clem-delangue",
+      "type": "person",
+      "path": "content/community/people/clem-delangue.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "dario-amodei",
+      "type": "person",
+      "path": "content/community/people/dario-amodei.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "embeddings",
+      "type": "guide",
+      "path": "content/skills/core-concepts/embeddings.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "emerging-techniques",
+      "type": "guide",
+      "path": "content/research/emerging-techniques.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "eugene-yan",
+      "type": "person",
+      "path": "content/community/people/eugene-yan.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "francois-chollet",
+      "type": "person",
+      "path": "content/community/people/francois-chollet.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "fundamentals",
+      "type": "guide",
+      "path": "content/skills/prompt-engineering/fundamentals.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "hamel-husain",
+      "type": "person",
+      "path": "content/community/people/hamel-husain.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "harrison-chase",
+      "type": "person",
+      "path": "content/community/people/harrison-chase.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "jason-liu",
+      "type": "person",
+      "path": "content/community/people/jason-liu.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "jay-alammar",
+      "type": "person",
+      "path": "content/community/people/jay-alammar.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "jeremy-howard",
+      "type": "person",
+      "path": "content/community/people/jeremy-howard.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "jerry-liu",
+      "type": "person",
+      "path": "content/community/people/jerry-liu.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "lilian-weng",
+      "type": "person",
+      "path": "content/community/people/lilian-weng.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "llm-researcher",
+      "type": "guide",
+      "path": "content/skills/learning-paths/llm-researcher.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "logankilpatrick",
+      "type": "person",
+      "path": "content/community/people/logankilpatrick.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "melanie-mitchell",
+      "type": "person",
+      "path": "content/community/people/melanie-mitchell.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "ml-engineer",
+      "type": "guide",
+      "path": "content/skills/learning-paths/ml-engineer.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "must-read-papers",
+      "type": "guide",
+      "path": "content/research/must-read-papers.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "nathan-lambert",
+      "type": "person",
+      "path": "content/community/people/nathan-lambert.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "noam-shazeer",
+      "type": "person",
+      "path": "content/community/people/noam-shazeer.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "prompt-patterns-catalog",
+      "type": "guide",
+      "path": "content/skills/prompt-engineering/prompt-patterns-catalog.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "sebastian-bubeck",
+      "type": "person",
+      "path": "content/community/people/sebastian-bubeck.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "sebastian-raschka",
+      "type": "person",
+      "path": "content/community/people/sebastian-raschka.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "shreya-shankar",
+      "type": "person",
+      "path": "content/community/people/shreya-shankar.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "simon-willison",
+      "type": "person",
+      "path": "content/community/people/simon-willison.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "sota-benchmarks",
+      "type": "guide",
+      "path": "content/research/sota-benchmarks.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "thomas-wolf",
+      "type": "person",
+      "path": "content/community/people/thomas-wolf.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "transformers",
+      "type": "guide",
+      "path": "content/skills/core-concepts/transformers.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "weekly-arxiv-picks",
+      "type": "guide",
+      "path": "content/research/weekly-arxiv-picks.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
+    },
+    {
+      "priority": "p1",
+      "id": "yann-lecun",
+      "type": "person",
+      "path": "content/community/people/yann-lecun.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-14",
+      "age_days": 182,
+      "stale": true
     },
     {
       "priority": "p3",
@@ -1417,9 +707,9 @@
     },
     {
       "priority": "p3",
-      "id": "astra-autonomous-pentest",
+      "id": "aws-bedrock",
       "type": "tool",
-      "path": "content/tools/evaluation-and-observability/astra-autonomous-pentest.md",
+      "path": "content/tools/serving-and-deployment/aws-bedrock.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1427,9 +717,9 @@
     },
     {
       "priority": "p3",
-      "id": "basedash",
+      "id": "axolotl",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/basedash.md",
+      "path": "content/tools/model-layer/axolotl.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1437,9 +727,9 @@
     },
     {
       "priority": "p3",
-      "id": "claude-artifact-player",
+      "id": "azure-ai-studio",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/claude-artifact-player.md",
+      "path": "content/tools/serving-and-deployment/azure-ai-studio.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1447,29 +737,9 @@
     },
     {
       "priority": "p3",
-      "id": "cloudskill",
+      "id": "bentoml",
       "type": "tool",
-      "path": "content/tools/orchestration/cloudskill.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "code-arena",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/code-arena.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "conan",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/conan.md",
+      "path": "content/tools/serving-and-deployment/bentoml.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1497,26 +767,6 @@
     },
     {
       "priority": "p3",
-      "id": "dropstone-3",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/dropstone-3.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "empromptu-ai",
-      "type": "tool",
-      "path": "content/tools/orchestration/empromptu-ai.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-06-30",
-      "age_days": 166,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "firecrawl-tool",
       "type": "tool",
       "path": "content/tools/data-ingestion/firecrawl-tool.md",
@@ -1527,9 +777,9 @@
     },
     {
       "priority": "p3",
-      "id": "google-pomelli-2-0",
+      "id": "fireworks-ai",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/google-pomelli-2-0.md",
+      "path": "content/tools/serving-and-deployment/fireworks-ai.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1537,9 +787,9 @@
     },
     {
       "priority": "p3",
-      "id": "honen",
+      "id": "fly-io",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/honen.md",
+      "path": "content/tools/serving-and-deployment/fly-io.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1547,9 +797,49 @@
     },
     {
       "priority": "p3",
-      "id": "ideogram",
+      "id": "gradio",
       "type": "tool",
-      "path": "content/tools/model-layer/ideogram.md",
+      "path": "content/tools/dx-and-tooling/gradio.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "guardrails-ai",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/guardrails-ai.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "guidance",
+      "type": "tool",
+      "path": "content/tools/model-layer/guidance.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "hf-inference-endpoints",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/hf-inference-endpoints.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "humanloop",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/humanloop.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1577,9 +867,59 @@
     },
     {
       "priority": "p3",
+      "id": "langfuse-prompts",
+      "type": "tool",
+      "path": "content/tools/dx-and-tooling/langfuse-prompts.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "langsmith",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/langsmith.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "langsmith-hub",
+      "type": "tool",
+      "path": "content/tools/dx-and-tooling/langsmith-hub.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
       "id": "letta",
       "type": "tool",
       "path": "content/tools/orchestration/letta.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "litellm",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/litellm.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "llamaguard",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/llamaguard.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1607,9 +947,9 @@
     },
     {
       "priority": "p3",
-      "id": "memoriq",
+      "id": "mlflow",
       "type": "tool",
-      "path": "content/tools/orchestration/memoriq.md",
+      "path": "content/tools/model-layer/mlflow.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1617,9 +957,9 @@
     },
     {
       "priority": "p3",
-      "id": "monako-glass",
+      "id": "mlx-lm",
       "type": "tool",
-      "path": "content/tools/evaluation-and-observability/monako-glass.md",
+      "path": "content/tools/model-layer/mlx-lm.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1627,9 +967,59 @@
     },
     {
       "priority": "p3",
-      "id": "orchestraml",
+      "id": "modal",
       "type": "tool",
-      "path": "content/tools/orchestration/orchestraml.md",
+      "path": "content/tools/serving-and-deployment/modal.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "openai-evals",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/openai-evals.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "outlines",
+      "type": "tool",
+      "path": "content/tools/model-layer/outlines.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "peft",
+      "type": "tool",
+      "path": "content/tools/model-layer/peft.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "pinecone",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/pinecone.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "portkey",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/portkey.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1647,9 +1037,9 @@
     },
     {
       "priority": "p3",
-      "id": "pydantic-ai-tool",
+      "id": "promptfoo",
       "type": "tool",
-      "path": "content/tools/orchestration/pydantic-ai-tool.md",
+      "path": "content/tools/evaluation-and-observability/promptfoo.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1657,9 +1047,19 @@
     },
     {
       "priority": "p3",
-      "id": "qursor",
+      "id": "puppeteer",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/qursor.md",
+      "path": "content/tools/data-ingestion/puppeteer.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-06-30",
+      "age_days": 166,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "pydantic-ai-tool",
+      "type": "tool",
+      "path": "content/tools/orchestration/pydantic-ai-tool.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1677,9 +1077,9 @@
     },
     {
       "priority": "p3",
-      "id": "recursi",
+      "id": "railway",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/recursi.md",
+      "path": "content/tools/serving-and-deployment/railway.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1697,9 +1097,9 @@
     },
     {
       "priority": "p3",
-      "id": "seaticket",
+      "id": "replicate",
       "type": "tool",
-      "path": "content/tools/orchestration/seaticket.md",
+      "path": "content/tools/serving-and-deployment/replicate.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1707,9 +1107,9 @@
     },
     {
       "priority": "p3",
-      "id": "shellmate",
+      "id": "streamlit",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/shellmate.md",
+      "path": "content/tools/dx-and-tooling/streamlit.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1717,9 +1117,9 @@
     },
     {
       "priority": "p3",
-      "id": "spotlight-by-backplanes",
+      "id": "trulens",
       "type": "tool",
-      "path": "content/tools/evaluation-and-observability/spotlight-by-backplanes.md",
+      "path": "content/tools/evaluation-and-observability/trulens.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1727,9 +1127,9 @@
     },
     {
       "priority": "p3",
-      "id": "superlog",
+      "id": "unsloth",
       "type": "tool",
-      "path": "content/tools/evaluation-and-observability/superlog.md",
+      "path": "content/tools/model-layer/unsloth.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1737,9 +1137,9 @@
     },
     {
       "priority": "p3",
-      "id": "tabstack",
+      "id": "vercel",
       "type": "tool",
-      "path": "content/tools/data-ingestion/tabstack.md",
+      "path": "content/tools/serving-and-deployment/vercel.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1747,9 +1147,9 @@
     },
     {
       "priority": "p3",
-      "id": "taste-lab",
+      "id": "wandb-weave",
       "type": "tool",
-      "path": "content/tools/data-ingestion/taste-lab.md",
+      "path": "content/tools/evaluation-and-observability/wandb-weave.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1757,9 +1157,9 @@
     },
     {
       "priority": "p3",
-      "id": "vaani",
+      "id": "weights-biases",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/vaani.md",
+      "path": "content/tools/model-layer/weights-biases.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-06-30",
       "age_days": 166,
@@ -1817,16 +1217,6 @@
     },
     {
       "priority": "p3",
-      "id": "lunary",
-      "type": "project",
-      "path": "content/projects/benchmarks-and-evals/lunary.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-01",
-      "age_days": 165,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "mastra",
       "type": "project",
       "path": "content/projects/frameworks/mastra.md",
@@ -1860,16 +1250,6 @@
       "id": "txtai",
       "type": "project",
       "path": "content/projects/frameworks/txtai.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-01",
-      "age_days": 165,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "unstructured",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/unstructured.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-01",
       "age_days": 165,
@@ -2667,9 +2047,9 @@
     },
     {
       "priority": "p3",
-      "id": "alert-on-quality-and-cost-regressions",
-      "type": "observability",
-      "path": "content/observability/monitoring-alerting/alert-on-quality-and-cost-regressions.md",
+      "id": "ai-engineer-role",
+      "type": "guide",
+      "path": "content/skills/by-role/ai-engineer-role.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-06",
       "age_days": 160,
@@ -2677,9 +2057,9 @@
     },
     {
       "priority": "p3",
-      "id": "assemblyai-youtube",
-      "type": "community",
-      "path": "content/community/creators/assemblyai-youtube.md",
+      "id": "alert-on-quality-and-cost-regressions",
+      "type": "observability",
+      "path": "content/observability/monitoring-alerting/alert-on-quality-and-cost-regressions.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-06",
       "age_days": 160,
@@ -2707,29 +2087,9 @@
     },
     {
       "priority": "p3",
-      "id": "fastai-youtube",
-      "type": "community",
-      "path": "content/community/creators/fastai-youtube.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-06",
-      "age_days": 160,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "gradient-dissent-podcast",
       "type": "community",
       "path": "content/community/creators/gradient-dissent-podcast.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-06",
-      "age_days": 160,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "hugging-face-discord",
-      "type": "community",
-      "path": "content/community/chat/hugging-face-discord.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-06",
       "age_days": 160,
@@ -2837,9 +2197,39 @@
     },
     {
       "priority": "p3",
-      "id": "agent-reach",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/agent-reach.md",
+      "id": "agent-builder-role",
+      "type": "guide",
+      "path": "content/skills/by-role/agent-builder-role.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-design",
+      "type": "guide",
+      "path": "content/skills/applied/agent-design.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-skills-ecosystem",
+      "type": "guide",
+      "path": "content/skills/agent-skills/agent-skills-ecosystem.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-skills-overview",
+      "type": "guide",
+      "path": "content/skills/agent-skills/agent-skills-overview.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -2857,9 +2247,39 @@
     },
     {
       "priority": "p3",
+      "id": "alignment-and-rlhf",
+      "type": "guide",
+      "path": "content/skills/core-concepts/alignment-and-rlhf.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
       "id": "ask-for-quotes-before-answers-in-rag-prompts",
       "type": "tip",
       "path": "content/tips-and-tricks/prompting/ask-for-quotes-before-answers-in-rag-prompts.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "attention",
+      "type": "guide",
+      "path": "content/skills/core-concepts/attention.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "building-rag-systems",
+      "type": "guide",
+      "path": "content/skills/applied/building-rag-systems.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -2897,9 +2317,9 @@
     },
     {
       "priority": "p3",
-      "id": "chrome-devtools-mcp",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/chrome-devtools-mcp.md",
+      "id": "context-engineering",
+      "type": "guide",
+      "path": "content/skills/applied/context-engineering.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -2907,9 +2327,9 @@
     },
     {
       "priority": "p3",
-      "id": "codebase-memory-mcp",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/codebase-memory-mcp.md",
+      "id": "context-windows",
+      "type": "guide",
+      "path": "content/skills/core-concepts/context-windows.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -2927,9 +2347,39 @@
     },
     {
       "priority": "p3",
+      "id": "evals-in-production",
+      "type": "guide",
+      "path": "content/skills/applied/evals-in-production.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
       "id": "evaluate-checkpoints-on-task-metrics-not-loss",
       "type": "tip",
       "path": "content/tips-and-tricks/fine-tuning/evaluate-checkpoints-on-task-metrics-not-loss.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "evaluation-methodology",
+      "type": "guide",
+      "path": "content/skills/core-concepts/evaluation-methodology.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "fine-tuning-methods",
+      "type": "guide",
+      "path": "content/skills/core-concepts/fine-tuning-methods.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -2947,6 +2397,16 @@
     },
     {
       "priority": "p3",
+      "id": "inference-optimization",
+      "type": "guide",
+      "path": "content/skills/core-concepts/inference-optimization.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
       "id": "inspect-your-training-data-by-hand",
       "type": "tip",
       "path": "content/tips-and-tricks/fine-tuning/inspect-your-training-data-by-hand.md",
@@ -2957,9 +2417,39 @@
     },
     {
       "priority": "p3",
+      "id": "llm-observability",
+      "type": "guide",
+      "path": "content/skills/applied/llm-observability.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "llm-researcher-role",
+      "type": "guide",
+      "path": "content/skills/by-role/llm-researcher-role.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
       "id": "match-training-and-inference-prompt-formats",
       "type": "tip",
       "path": "content/tips-and-tricks/fine-tuning/match-training-and-inference-prompt-formats.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ml-engineer-role",
+      "type": "guide",
+      "path": "content/skills/by-role/ml-engineer-role.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -2987,9 +2477,9 @@
     },
     {
       "priority": "p3",
-      "id": "page-agent",
-      "type": "project",
-      "path": "content/projects/agent-systems/page-agent.md",
+      "id": "pin-model-versions-in-prompt-regression-tests",
+      "type": "tip",
+      "path": "content/tips-and-tricks/prompting/pin-model-versions-in-prompt-regression-tests.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -2997,9 +2487,9 @@
     },
     {
       "priority": "p3",
-      "id": "pin-model-versions-in-prompt-regression-tests",
-      "type": "tip",
-      "path": "content/tips-and-tricks/prompting/pin-model-versions-in-prompt-regression-tests.md",
+      "id": "quantization",
+      "type": "guide",
+      "path": "content/skills/core-concepts/quantization.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -3037,16 +2527,6 @@
     },
     {
       "priority": "p3",
-      "id": "skillspector",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/skillspector.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "start-with-lora-before-full-fine-tuning",
       "type": "tip",
       "path": "content/tips-and-tricks/fine-tuning/start-with-lora-before-full-fine-tuning.md",
@@ -3057,9 +2537,9 @@
     },
     {
       "priority": "p3",
-      "id": "strix",
-      "type": "project",
-      "path": "content/projects/agent-systems/strix.md",
+      "id": "structured-output-and-tool-use",
+      "type": "guide",
+      "path": "content/skills/applied/structured-output-and-tool-use.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -3070,6 +2550,16 @@
       "id": "test-for-regressions-outside-the-tuned-task",
       "type": "tip",
       "path": "content/tips-and-tricks/fine-tuning/test-for-regressions-outside-the-tuned-task.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-07",
+      "age_days": 159,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "tokenization",
+      "type": "guide",
+      "path": "content/skills/core-concepts/tokenization.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-07",
       "age_days": 159,
@@ -3107,69 +2597,9 @@
     },
     {
       "priority": "p3",
-      "id": "zvec",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/zvec.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-07",
-      "age_days": 159,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "accelerate",
       "type": "tool",
       "path": "content/tools/model-layer/accelerate.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "adalflow",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/adalflow.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "addyosmani-agent-skills",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/addyosmani-agent-skills.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "agentharm",
-      "type": "benchmark",
-      "path": "content/benchmarks/safety/agentharm.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "agentops",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/agentops.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "agno",
-      "type": "tool",
-      "path": "content/tools/orchestration/agno.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -3207,16 +2637,6 @@
     },
     {
       "priority": "p3",
-      "id": "airbyte",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/airbyte.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "alarm-on-empty-and-unparseable-responses",
       "type": "tip",
       "path": "content/tips-and-tricks/debugging-and-observability/alarm-on-empty-and-unparseable-responses.md",
@@ -3247,69 +2667,9 @@
     },
     {
       "priority": "p3",
-      "id": "alignment-handbook",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/alignment-handbook.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "alpacaeval",
-      "type": "benchmark",
-      "path": "content/benchmarks/evaluation-methods/alpacaeval.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "any-agent",
-      "type": "tool",
-      "path": "content/tools/orchestration/any-agent.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "anyscale",
       "type": "tool",
       "path": "content/tools/serving-and-deployment/anyscale.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "anything-llm",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/anything-llm.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "anythingllm",
-      "type": "project",
-      "path": "content/projects/agent-systems/anythingllm.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "arc-agi",
-      "type": "benchmark",
-      "path": "content/benchmarks/general-llm/arc-agi.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -3337,39 +2697,9 @@
     },
     {
       "priority": "p3",
-      "id": "baml",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/baml.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "baseten",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/baseten.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "batch-embedding-requests-during-ingestion",
       "type": "tip",
       "path": "content/tips-and-tricks/cost-and-performance/batch-embedding-requests-during-ingestion.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "bbh",
-      "type": "benchmark",
-      "path": "content/benchmarks/general-llm/bbh.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -3387,49 +2717,9 @@
     },
     {
       "priority": "p3",
-      "id": "bge-embeddings",
-      "type": "project",
-      "path": "content/projects/foundation-models/bge-embeddings.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "bird-sql",
-      "type": "benchmark",
-      "path": "content/benchmarks/code/bird-sql.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "borgeaud-2021-retro",
       "type": "paper",
       "path": "content/research/retrieval-and-memory/borgeaud-2021-retro.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "browsecomp",
-      "type": "benchmark",
-      "path": "content/benchmarks/agents/browsecomp.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "browser-use",
-      "type": "project",
-      "path": "content/projects/agent-systems/browser-use.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -3460,26 +2750,6 @@
       "id": "cai-2024-medusa",
       "type": "paper",
       "path": "content/research/inference-and-efficiency/cai-2024-medusa.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "camel-ai",
-      "type": "project",
-      "path": "content/projects/frameworks/camel-ai.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "candle",
-      "type": "project",
-      "path": "content/projects/inference-engines/candle.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -3527,39 +2797,9 @@
     },
     {
       "priority": "p3",
-      "id": "chartqa",
-      "type": "benchmark",
-      "path": "content/benchmarks/multimodal/chartqa.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "chatterbox",
-      "type": "project",
-      "path": "content/projects/foundation-models/chatterbox.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "chen-2021-codex",
       "type": "paper",
       "path": "content/research/evaluation-and-safety/chen-2021-codex.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "cherry-studio",
-      "type": "project",
-      "path": "content/projects/frameworks/cherry-studio.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -3697,16 +2937,6 @@
     },
     {
       "priority": "p3",
-      "id": "claude-code",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/claude-code.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "cleanlab",
       "type": "project",
       "path": "content/projects/data-and-retrieval/cleanlab.md",
@@ -3720,16 +2950,6 @@
       "id": "clearml",
       "type": "tool",
       "path": "content/tools/model-layer/clearml.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "cline",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/cline.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -3767,19 +2987,9 @@
     },
     {
       "priority": "p3",
-      "id": "codex-plugin-cc",
+      "id": "cog",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/codex-plugin-cc.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "cognee",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/cognee.md",
+      "path": "content/tools/serving-and-deployment/cog.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -3790,16 +3000,6 @@
       "id": "cohere",
       "type": "tool",
       "path": "content/tools/model-layer/cohere.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "colossalai",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/colossalai.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -3827,59 +3027,9 @@
     },
     {
       "priority": "p3",
-      "id": "composio",
-      "type": "tool",
-      "path": "content/tools/orchestration/composio.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "continue",
-      "type": "project",
-      "path": "content/projects/agent-systems/continue.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "continue-dev",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/continue-dev.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "correlate-llm-traces-with-request-ids",
       "type": "tip",
       "path": "content/tips-and-tricks/debugging-and-observability/correlate-llm-traces-with-request-ids.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "crux-eval",
-      "type": "benchmark",
-      "path": "content/benchmarks/code/crux-eval.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "cubesandbox",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/cubesandbox.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -3957,46 +3107,6 @@
     },
     {
       "priority": "p3",
-      "id": "deepspeed",
-      "type": "tool",
-      "path": "content/tools/model-layer/deepspeed.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "detectron2",
-      "type": "project",
-      "path": "content/projects/frameworks/detectron2.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "dlt",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/dlt.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "docetl",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/docetl.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "dosovitskiy-2020-vit",
       "type": "paper",
       "path": "content/research/foundational/dosovitskiy-2020-vit.md",
@@ -4010,16 +3120,6 @@
       "id": "drop-low-similarity-chunks-with-a-score-threshold",
       "type": "tip",
       "path": "content/tips-and-tricks/rag-and-retrieval/drop-low-similarity-chunks-with-a-score-threshold.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "e2b",
-      "type": "tool",
-      "path": "content/tools/orchestration/e2b.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -4067,76 +3167,6 @@
     },
     {
       "priority": "p3",
-      "id": "evidently",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/evidently.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "exa",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/exa.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "exllamav2",
-      "type": "project",
-      "path": "content/projects/inference-engines/exllamav2.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "exo",
-      "type": "project",
-      "path": "content/projects/inference-engines/exo.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "f5-tts",
-      "type": "project",
-      "path": "content/projects/foundation-models/f5-tts.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "faiss",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/faiss.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "faster-whisper",
-      "type": "project",
-      "path": "content/projects/inference-engines/faster-whisper.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "fedus-2021-switch-transformer",
       "type": "paper",
       "path": "content/research/architectures/fedus-2021-switch-transformer.md",
@@ -4150,16 +3180,6 @@
       "id": "fineweb",
       "type": "community",
       "path": "content/community/datasets/fineweb.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "frames",
-      "type": "benchmark",
-      "path": "content/benchmarks/retrieval-rag/frames.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -4187,9 +3207,9 @@
     },
     {
       "priority": "p3",
-      "id": "gemini-cli",
+      "id": "garak",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/gemini-cli.md",
+      "path": "content/tools/evaluation-and-observability/garak.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -4217,16 +3237,6 @@
     },
     {
       "priority": "p3",
-      "id": "gitingest",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/gitingest.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "give-the-agent-a-scratchpad-for-intermediate-results",
       "type": "tip",
       "path": "content/tips-and-tricks/agents-and-orchestration/give-the-agent-a-scratchpad-for-intermediate-results.md",
@@ -4247,49 +3257,9 @@
     },
     {
       "priority": "p3",
-      "id": "gpt-researcher",
-      "type": "project",
-      "path": "content/projects/agent-systems/gpt-researcher.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "gpt-sovits",
-      "type": "project",
-      "path": "content/projects/foundation-models/gpt-sovits.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "gpu-mode-discord",
       "type": "community",
       "path": "content/community/chat/gpu-mode-discord.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "graphiti",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/graphiti.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "graphrag",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/graphrag.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -4367,16 +3337,6 @@
     },
     {
       "priority": "p3",
-      "id": "hle",
-      "type": "benchmark",
-      "path": "content/benchmarks/general-llm/hle.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "ho-2020-ddpm",
       "type": "paper",
       "path": "content/research/architectures/ho-2020-ddpm.md",
@@ -4420,6 +3380,16 @@
       "id": "hugging-face-forums",
       "type": "community",
       "path": "content/community/forums/hugging-face-forums.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-08",
+      "age_days": 158,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "inspect-ai",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/inspect-ai.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -4527,16 +3497,6 @@
     },
     {
       "priority": "p3",
-      "id": "khoj",
-      "type": "project",
-      "path": "content/projects/agent-systems/khoj.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "kimi-k2",
       "type": "project",
       "path": "content/projects/foundation-models/kimi-k2.md",
@@ -4557,59 +3517,9 @@
     },
     {
       "priority": "p3",
-      "id": "kserve",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/kserve.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "ktransformers",
-      "type": "project",
-      "path": "content/projects/inference-engines/ktransformers.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "kubeai",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/kubeai.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "kwon-2023-pagedattention",
       "type": "paper",
       "path": "content/research/inference-and-efficiency/kwon-2023-pagedattention.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "langflow",
-      "type": "tool",
-      "path": "content/tools/orchestration/langflow.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "langwatch",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/langwatch.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -4667,36 +3577,6 @@
     },
     {
       "priority": "p3",
-      "id": "librechat",
-      "type": "project",
-      "path": "content/projects/agent-systems/librechat.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "liger-kernel",
-      "type": "tool",
-      "path": "content/tools/model-layer/liger-kernel.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "lightrag",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/lightrag.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "lin-2021-truthfulqa",
       "type": "paper",
       "path": "content/research/evaluation-and-safety/lin-2021-truthfulqa.md",
@@ -4710,16 +3590,6 @@
       "id": "lin-2023-awq",
       "type": "paper",
       "path": "content/research/inference-and-efficiency/lin-2023-awq.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "litserve",
-      "type": "project",
-      "path": "content/projects/inference-engines/litserve.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -4767,9 +3637,9 @@
     },
     {
       "priority": "p3",
-      "id": "lm-format-enforcer",
+      "id": "lm-evaluation-harness",
       "type": "tool",
-      "path": "content/tools/model-layer/lm-format-enforcer.md",
+      "path": "content/tools/evaluation-and-observability/lm-evaluation-harness.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -4780,36 +3650,6 @@
       "id": "lm-studio",
       "type": "tool",
       "path": "content/tools/dx-and-tooling/lm-studio.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "lobe-chat",
-      "type": "project",
-      "path": "content/projects/agent-systems/lobe-chat.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "localai",
-      "type": "project",
-      "path": "content/projects/inference-engines/localai.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "loft",
-      "type": "benchmark",
-      "path": "content/benchmarks/retrieval-rag/loft.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -4867,36 +3707,6 @@
     },
     {
       "priority": "p3",
-      "id": "marimo",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/marimo.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "marker",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/marker.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "markitdown",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/markitdown.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "marqo",
       "type": "tool",
       "path": "content/tools/data-ingestion/marqo.md",
@@ -4927,29 +3737,9 @@
     },
     {
       "priority": "p3",
-      "id": "math-500",
-      "type": "benchmark",
-      "path": "content/benchmarks/general-llm/math-500.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "megatron-lm",
       "type": "tool",
       "path": "content/tools/model-layer/megatron-lm.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "meilisearch",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/meilisearch.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -4977,69 +3767,9 @@
     },
     {
       "priority": "p3",
-      "id": "mind2web",
-      "type": "benchmark",
-      "path": "content/benchmarks/agents/mind2web.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "mineru",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/mineru.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "minicpm-v",
-      "type": "project",
-      "path": "content/projects/foundation-models/minicpm-v.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "mirascope",
-      "type": "tool",
-      "path": "content/tools/orchestration/mirascope.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "mistral-rs",
-      "type": "project",
-      "path": "content/projects/inference-engines/mistral-rs.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "mix-in-general-data-to-prevent-forgetting",
       "type": "tip",
       "path": "content/tips-and-tricks/fine-tuning/mix-in-general-data-to-prevent-forgetting.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "mmstar",
-      "type": "benchmark",
-      "path": "content/benchmarks/multimodal/mmstar.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -5067,49 +3797,9 @@
     },
     {
       "priority": "p3",
-      "id": "moshi",
-      "type": "project",
-      "path": "content/projects/foundation-models/moshi.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "ms-swift",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/ms-swift.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "mteb",
-      "type": "project",
-      "path": "content/projects/benchmarks-and-evals/mteb.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "muennighoff-2022-mteb",
       "type": "paper",
       "path": "content/research/evaluation-and-safety/muennighoff-2022-mteb.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "n8n",
-      "type": "tool",
-      "path": "content/tools/orchestration/n8n.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -5177,49 +3867,9 @@
     },
     {
       "priority": "p3",
-      "id": "onnxruntime",
-      "type": "project",
-      "path": "content/projects/inference-engines/onnxruntime.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "onyx",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/onyx.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "open-r1",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/open-r1.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "open-sora",
       "type": "project",
       "path": "content/projects/foundation-models/open-sora.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "open-webui",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/open-webui.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -5237,46 +3887,6 @@
     },
     {
       "priority": "p3",
-      "id": "openai-codex-cli",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/openai-codex-cli.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "openllm",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/openllm.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "openpipe-art",
-      "type": "tool",
-      "path": "content/tools/model-layer/openpipe-art.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "openrlhf",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/openrlhf.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "openrouter",
       "type": "tool",
       "path": "content/tools/model-layer/openrouter.md",
@@ -5287,29 +3897,9 @@
     },
     {
       "priority": "p3",
-      "id": "orca",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/orca.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "packer-2023-memgpt",
       "type": "paper",
       "path": "content/research/retrieval-and-memory/packer-2023-memgpt.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "paddleocr",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/paddleocr.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -5407,6 +3997,16 @@
     },
     {
       "priority": "p3",
+      "id": "promptflow",
+      "type": "tool",
+      "path": "content/tools/orchestration/promptflow.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-07-08",
+      "age_days": 158,
+      "stale": false
+    },
+    {
+      "priority": "p3",
       "id": "propagate-trace-context-across-services-and-streaming",
       "type": "observability",
       "path": "content/observability/tracing/propagate-trace-context-across-services-and-streaming.md",
@@ -5417,9 +4017,9 @@
     },
     {
       "priority": "p3",
-      "id": "pyrit",
+      "id": "pytorch-lightning",
       "type": "tool",
-      "path": "content/tools/evaluation-and-observability/pyrit.md",
+      "path": "content/tools/model-layer/pytorch-lightning.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -5497,16 +4097,6 @@
     },
     {
       "priority": "p3",
-      "id": "ragas",
-      "type": "tool",
-      "path": "content/tools/evaluation-and-observability/ragas.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "raposo-2024-mixture-of-depths",
       "type": "paper",
       "path": "content/research/inference-and-efficiency/raposo-2024-mixture-of-depths.md",
@@ -5520,26 +4110,6 @@
       "id": "ray",
       "type": "tool",
       "path": "content/tools/serving-and-deployment/ray.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "ray-serve",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/ray-serve.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "rd-agent",
-      "type": "project",
-      "path": "content/projects/agent-systems/rd-agent.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -5587,16 +4157,6 @@
     },
     {
       "priority": "p3",
-      "id": "repomix",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/repomix.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "report-confidence-intervals-on-eval-scores",
       "type": "tip",
       "path": "content/tips-and-tricks/evaluation/report-confidence-intervals-on-eval-scores.md",
@@ -5617,16 +4177,6 @@
     },
     {
       "priority": "p3",
-      "id": "rewardbench",
-      "type": "benchmark",
-      "path": "content/benchmarks/evaluation-methods/rewardbench.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "rombach-2022-ldm",
       "type": "paper",
       "path": "content/research/architectures/rombach-2022-ldm.md",
@@ -5640,16 +4190,6 @@
       "id": "route-easy-requests-to-a-smaller-model-first",
       "type": "tip",
       "path": "content/tips-and-tricks/inference-and-serving/route-easy-requests-to-a-smaller-model-first.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "ruler",
-      "type": "benchmark",
-      "path": "content/benchmarks/retrieval-rag/ruler.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -5720,26 +4260,6 @@
       "id": "schulman-2017-ppo",
       "type": "paper",
       "path": "content/research/training-and-alignment/schulman-2017-ppo.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "scrapegraphai",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/scrapegraphai.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "screenshot-to-code",
-      "type": "project",
-      "path": "content/projects/agent-systems/screenshot-to-code.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -5847,59 +4367,9 @@
     },
     {
       "priority": "p3",
-      "id": "simpleqa",
-      "type": "benchmark",
-      "path": "content/benchmarks/general-llm/simpleqa.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "skypilot",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/skypilot.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "skyvern",
-      "type": "project",
-      "path": "content/projects/agent-systems/skyvern.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "slice-eval-metrics-by-input-segment",
       "type": "tip",
       "path": "content/tips-and-tricks/evaluation/slice-eval-metrics-by-input-segment.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "speech-to-speech",
-      "type": "project",
-      "path": "content/projects/frameworks/speech-to-speech.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "spring-ai",
-      "type": "project",
-      "path": "content/projects/frameworks/spring-ai.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -5917,49 +4387,9 @@
     },
     {
       "priority": "p3",
-      "id": "strongreject",
-      "type": "benchmark",
-      "path": "content/benchmarks/safety/strongreject.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "su-2021-rope",
       "type": "paper",
       "path": "content/research/architectures/su-2021-rope.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "superpowers",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/superpowers.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "supervision",
-      "type": "project",
-      "path": "content/projects/frameworks/supervision.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "surya",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/surya.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -5977,59 +4407,9 @@
     },
     {
       "priority": "p3",
-      "id": "tabby",
-      "type": "project",
-      "path": "content/projects/agent-systems/tabby.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "tabby-ml",
       "type": "tool",
       "path": "content/tools/dx-and-tooling/tabby-ml.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "tavily",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/tavily.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "temporal",
-      "type": "tool",
-      "path": "content/tools/orchestration/temporal.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "tencentdb-agent-memory",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/tencentdb-agent-memory.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "tensorrt-llm",
-      "type": "project",
-      "path": "content/projects/inference-engines/tensorrt-llm.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -6097,56 +4477,6 @@
     },
     {
       "priority": "p3",
-      "id": "trafilatura",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/trafilatura.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "triton-inference-server",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/triton-inference-server.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "trl",
-      "type": "tool",
-      "path": "content/tools/model-layer/trl.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "typesense",
-      "type": "tool",
-      "path": "content/tools/data-ingestion/typesense.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "ultralytics",
-      "type": "project",
-      "path": "content/projects/frameworks/ultralytics.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "use-provider-batch-apis-for-offline-workloads",
       "type": "tip",
       "path": "content/tips-and-tricks/cost-and-performance/use-provider-batch-apis-for-offline-workloads.md",
@@ -6190,16 +4520,6 @@
       "id": "vespa",
       "type": "tool",
       "path": "content/tools/data-ingestion/vespa.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "video-mme",
-      "type": "benchmark",
-      "path": "content/benchmarks/multimodal/video-mme.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -6270,26 +4590,6 @@
       "id": "wei-2023-jailbroken",
       "type": "paper",
       "path": "content/research/evaluation-and-safety/wei-2023-jailbroken.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "whisper",
-      "type": "project",
-      "path": "content/projects/foundation-models/whisper.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-08",
-      "age_days": 158,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "whisperx",
-      "type": "project",
-      "path": "content/projects/inference-engines/whisperx.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-08",
       "age_days": 158,
@@ -6897,36 +5197,6 @@
     },
     {
       "priority": "p3",
-      "id": "apache-arrow",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/apache-arrow.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "bisheng",
-      "type": "project",
-      "path": "content/projects/agent-systems/bisheng.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "chandra-ocr",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/chandra-ocr.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "chattts",
       "type": "project",
       "path": "content/projects/foundation-models/chattts.md",
@@ -6940,16 +5210,6 @@
       "id": "copilotkit",
       "type": "project",
       "path": "content/projects/frameworks/copilotkit.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "deep-searcher",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/deep-searcher.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-12",
       "age_days": 154,
@@ -6977,99 +5237,9 @@
     },
     {
       "priority": "p3",
-      "id": "duckdb",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/duckdb.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "easyocr",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/easyocr.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "emotivoice",
-      "type": "project",
-      "path": "content/projects/foundation-models/emotivoice.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "espnet",
-      "type": "project",
-      "path": "content/projects/frameworks/espnet.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "facebook-mmf",
-      "type": "project",
-      "path": "content/projects/frameworks/facebook-mmf.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "fastgpt",
       "type": "project",
       "path": "content/projects/data-and-retrieval/fastgpt.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "fastvideo",
-      "type": "project",
-      "path": "content/projects/inference-engines/fastvideo.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "fish-speech",
-      "type": "project",
-      "path": "content/projects/foundation-models/fish-speech.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "flyte",
-      "type": "project",
-      "path": "content/projects/frameworks/flyte.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "funasr",
-      "type": "project",
-      "path": "content/projects/frameworks/funasr.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-12",
       "age_days": 154,
@@ -7087,199 +5257,9 @@
     },
     {
       "priority": "p3",
-      "id": "gpt-neox",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/gpt-neox.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "gptcache",
-      "type": "project",
-      "path": "content/projects/inference-engines/gptcache.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "h2o-llmstudio",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/h2o-llmstudio.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "hf-diffusers",
-      "type": "project",
-      "path": "content/projects/frameworks/hf-diffusers.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "hf-optimum",
-      "type": "project",
-      "path": "content/projects/inference-engines/hf-optimum.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "hf-tokenizers",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/hf-tokenizers.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "hunyuan3d-2",
       "type": "project",
       "path": "content/projects/foundation-models/hunyuan3d-2.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "hunyuanvideo",
-      "type": "project",
-      "path": "content/projects/foundation-models/hunyuanvideo.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "index-tts",
-      "type": "project",
-      "path": "content/projects/foundation-models/index-tts.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "internvideo",
-      "type": "project",
-      "path": "content/projects/foundation-models/internvideo.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "kedro",
-      "type": "project",
-      "path": "content/projects/frameworks/kedro.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "kiln",
-      "type": "project",
-      "path": "content/projects/frameworks/kiln.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "langchain4j",
-      "type": "project",
-      "path": "content/projects/frameworks/langchain4j.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "leann",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/leann.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "leon",
-      "type": "project",
-      "path": "content/projects/agent-systems/leon.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "lighteval",
-      "type": "project",
-      "path": "content/projects/benchmarks-and-evals/lighteval.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "lightllm",
-      "type": "project",
-      "path": "content/projects/inference-engines/lightllm.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "liteparse",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/liteparse.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "ltx-video",
-      "type": "project",
-      "path": "content/projects/foundation-models/ltx-video.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "ludwig",
-      "type": "project",
-      "path": "content/projects/frameworks/ludwig.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-12",
       "age_days": 154,
@@ -7297,49 +5277,9 @@
     },
     {
       "priority": "p3",
-      "id": "memvid",
-      "type": "project",
-      "path": "content/projects/agent-systems/memvid.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "metaflow",
-      "type": "project",
-      "path": "content/projects/frameworks/metaflow.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "mlx-audio",
       "type": "project",
       "path": "content/projects/foundation-models/mlx-audio.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "mobileagent",
-      "type": "project",
-      "path": "content/projects/agent-systems/mobileagent.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "ocrmypdf",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/ocrmypdf.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-12",
       "age_days": 154,
@@ -7357,76 +5297,6 @@
     },
     {
       "priority": "p3",
-      "id": "openvino",
-      "type": "project",
-      "path": "content/projects/inference-engines/openvino.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "orama",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/orama.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "oumi",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/oumi.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "paddlespeech",
-      "type": "project",
-      "path": "content/projects/frameworks/paddlespeech.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "paddlex",
-      "type": "project",
-      "path": "content/projects/frameworks/paddlex.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "polars",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/polars.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "portkey-gateway",
-      "type": "project",
-      "path": "content/projects/agent-systems/portkey-gateway.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "praisonai",
       "type": "project",
       "path": "content/projects/frameworks/praisonai.md",
@@ -7437,89 +5307,9 @@
     },
     {
       "priority": "p3",
-      "id": "pymupdf",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/pymupdf.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "pyod",
-      "type": "project",
-      "path": "content/projects/frameworks/pyod.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "rig",
-      "type": "project",
-      "path": "content/projects/frameworks/rig.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "semantic-router",
-      "type": "project",
-      "path": "content/projects/inference-engines/semantic-router.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "sentencepiece",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/sentencepiece.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "sherpa-onnx",
-      "type": "project",
-      "path": "content/projects/inference-engines/sherpa-onnx.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "sillytavern",
       "type": "project",
       "path": "content/projects/agent-systems/sillytavern.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "speechbrain",
-      "type": "project",
-      "path": "content/projects/frameworks/speechbrain.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "speechrecognition",
-      "type": "project",
-      "path": "content/projects/inference-engines/speechrecognition.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-12",
       "age_days": 154,
@@ -7547,49 +5337,9 @@
     },
     {
       "priority": "p3",
-      "id": "taipy",
-      "type": "project",
-      "path": "content/projects/frameworks/taipy.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "tesseract-js",
       "type": "project",
       "path": "content/projects/data-and-retrieval/tesseract-js.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "tesseract-ocr",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/tesseract-ocr.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "tiktoken",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/tiktoken.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "transformerlab",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/transformerlab.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-12",
       "age_days": 154,
@@ -7607,112 +5357,12 @@
     },
     {
       "priority": "p3",
-      "id": "unilm",
-      "type": "project",
-      "path": "content/projects/foundation-models/unilm.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "upsonic",
-      "type": "project",
-      "path": "content/projects/agent-systems/upsonic.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "visual-autoregressive",
       "type": "project",
       "path": "content/projects/foundation-models/visual-autoregressive.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-07-12",
       "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "vlm-r1",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/vlm-r1.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "vosk-api",
-      "type": "project",
-      "path": "content/projects/inference-engines/vosk-api.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "voxcpm",
-      "type": "project",
-      "path": "content/projects/foundation-models/voxcpm.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "wav2letter",
-      "type": "project",
-      "path": "content/projects/frameworks/wav2letter.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "whisper-cpp",
-      "type": "project",
-      "path": "content/projects/inference-engines/whisper-cpp.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "x-anylabeling",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/x-anylabeling.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-12",
-      "age_days": 154,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "agentbench",
-      "type": "benchmark",
-      "path": "content/benchmarks/agents/agentbench.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-19",
-      "age_days": 147,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "agentdojo",
-      "type": "benchmark",
-      "path": "content/benchmarks/safety/agentdojo.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-07-19",
-      "age_days": 147,
       "stale": false
     },
     {
@@ -8247,126 +5897,6 @@
     },
     {
       "priority": "p3",
-      "id": "xiurouter",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/xiurouter.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-08-28",
-      "age_days": 107,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "cua",
-      "type": "project",
-      "path": "content/projects/agent-systems/cua.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "kilocode",
-      "type": "project",
-      "path": "content/projects/agent-systems/kilocode.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "livekit-agents",
-      "type": "project",
-      "path": "content/projects/frameworks/livekit-agents.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "mcp-servers",
-      "type": "project",
-      "path": "content/projects/frameworks/mcp-servers.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "mini-swe-agent",
-      "type": "project",
-      "path": "content/projects/agent-systems/mini-swe-agent.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "openclaw",
-      "type": "project",
-      "path": "content/projects/agent-systems/openclaw.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "opencode",
-      "type": "project",
-      "path": "content/projects/agent-systems/opencode.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "opencompass",
-      "type": "project",
-      "path": "content/projects/benchmarks-and-evals/opencompass.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "pipecat",
-      "type": "project",
-      "path": "content/projects/frameworks/pipecat.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "pr-agent",
-      "type": "project",
-      "path": "content/projects/agent-systems/pr-agent.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "torchtitan",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/torchtitan.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-09-03",
-      "age_days": 101,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "attarde-2026-k9-bench",
       "type": "paper",
       "path": "content/research/evaluation-and-safety/attarde-2026-k9-bench.md",
@@ -8380,6 +5910,16 @@
       "id": "beaty-2026-agc-bench",
       "type": "paper",
       "path": "content/research/evaluation-and-safety/beaty-2026-agc-bench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-09-28",
+      "age_days": 76,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "headroom",
+      "type": "tool",
+      "path": "content/tools/dx-and-tooling/headroom.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-09-28",
       "age_days": 76,
@@ -8417,6 +5957,16 @@
     },
     {
       "priority": "p3",
+      "id": "llmfit",
+      "type": "tool",
+      "path": "content/tools/model-layer/llmfit.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-09-28",
+      "age_days": 76,
+      "stale": false
+    },
+    {
+      "priority": "p3",
       "id": "philipp-2026-medqade",
       "type": "paper",
       "path": "content/research/evaluation-and-safety/philipp-2026-medqade.md",
@@ -8430,6 +5980,16 @@
       "id": "potapov-2026-agi-maze",
       "type": "paper",
       "path": "content/research/agents-and-reasoning/potapov-2026-agi-maze.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-09-28",
+      "age_days": 76,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "rtk",
+      "type": "tool",
+      "path": "content/tools/dx-and-tooling/rtk.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-09-28",
       "age_days": 76,
@@ -8553,16 +6113,6 @@
       "enrichment_status": "draft",
       "last_reviewed": "2026-10-08",
       "age_days": 66,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "adk-go",
-      "type": "tool",
-      "path": "content/tools/orchestration/adk-go.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-09",
-      "age_days": 65,
       "stale": false
     },
     {
@@ -8737,29 +6287,9 @@
     },
     {
       "priority": "p3",
-      "id": "ai-gateway",
-      "type": "tool",
-      "path": "content/tools/serving-and-deployment/ai-gateway.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "airweave",
       "type": "project",
       "path": "content/projects/data-and-retrieval/airweave.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "bark",
-      "type": "project",
-      "path": "content/projects/foundation-models/bark.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-10-24",
       "age_days": 50,
@@ -8787,56 +6317,6 @@
     },
     {
       "priority": "p3",
-      "id": "cognita",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/cognita.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "comfyui",
-      "type": "project",
-      "path": "content/projects/frameworks/comfyui.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "coqui-tts",
-      "type": "project",
-      "path": "content/projects/frameworks/coqui-tts.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "cosyvoice",
-      "type": "project",
-      "path": "content/projects/foundation-models/cosyvoice.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "deepseek-vl",
-      "type": "project",
-      "path": "content/projects/foundation-models/deepseek-vl.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "dust",
       "type": "tool",
       "path": "content/tools/orchestration/dust.md",
@@ -8847,39 +6327,9 @@
     },
     {
       "priority": "p3",
-      "id": "flowise",
+      "id": "giskard",
       "type": "tool",
-      "path": "content/tools/orchestration/flowise.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "flux",
-      "type": "project",
-      "path": "content/projects/foundation-models/flux.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "goose",
-      "type": "tool",
-      "path": "content/tools/dx-and-tooling/goose.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "gpt-engineer",
-      "type": "project",
-      "path": "content/projects/agent-systems/gpt-engineer.md",
+      "path": "content/tools/evaluation-and-observability/giskard.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-10-24",
       "age_days": 50,
@@ -8907,19 +6357,9 @@
     },
     {
       "priority": "p3",
-      "id": "grounding-dino",
-      "type": "project",
-      "path": "content/projects/foundation-models/grounding-dino.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "jan",
+      "id": "instructor",
       "type": "tool",
-      "path": "content/tools/dx-and-tooling/jan.md",
+      "path": "content/tools/dx-and-tooling/instructor.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-10-24",
       "age_days": 50,
@@ -8927,39 +6367,9 @@
     },
     {
       "priority": "p3",
-      "id": "janus",
-      "type": "project",
-      "path": "content/projects/foundation-models/janus.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "jina-serve",
-      "type": "project",
-      "path": "content/projects/frameworks/jina-serve.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "kokoro",
-      "type": "project",
-      "path": "content/projects/foundation-models/kokoro.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "latex-ocr",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/latex-ocr.md",
+      "id": "llamafactory",
+      "type": "tool",
+      "path": "content/tools/model-layer/llamafactory.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-10-24",
       "age_days": 50,
@@ -8977,29 +6387,9 @@
     },
     {
       "priority": "p3",
-      "id": "lora-diffusion",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/lora-diffusion.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "lorax",
       "type": "tool",
       "path": "content/tools/serving-and-deployment/lorax.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "microsoft-nni",
-      "type": "project",
-      "path": "content/projects/frameworks/microsoft-nni.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-10-24",
       "age_days": 50,
@@ -9017,39 +6407,9 @@
     },
     {
       "priority": "p3",
-      "id": "mmagic",
-      "type": "project",
-      "path": "content/projects/frameworks/mmagic.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "mmdetection",
-      "type": "project",
-      "path": "content/projects/frameworks/mmdetection.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "nunchaku",
-      "type": "project",
-      "path": "content/projects/inference-engines/nunchaku.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "nvidia-nemo",
-      "type": "project",
-      "path": "content/projects/frameworks/nvidia-nemo.md",
+      "id": "nemo-guardrails",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/nemo-guardrails.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-10-24",
       "age_days": 50,
@@ -9060,16 +6420,6 @@
       "id": "openenv",
       "type": "project",
       "path": "content/projects/training-and-alignment/openenv.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "openvoice",
-      "type": "project",
-      "path": "content/projects/foundation-models/openvoice.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-10-24",
       "age_days": 50,
@@ -9117,6 +6467,16 @@
     },
     {
       "priority": "p3",
+      "id": "rebuff",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/rebuff.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-10-24",
+      "age_days": 50,
+      "stale": false
+    },
+    {
+      "priority": "p3",
       "id": "refact",
       "type": "project",
       "path": "content/projects/agent-systems/refact.md",
@@ -9127,89 +6487,9 @@
     },
     {
       "priority": "p3",
-      "id": "segment-anything",
-      "type": "project",
-      "path": "content/projects/foundation-models/segment-anything.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "sensevoice",
-      "type": "project",
-      "path": "content/projects/foundation-models/sensevoice.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "sentence-transformers",
-      "type": "tool",
-      "path": "content/tools/model-layer/sentence-transformers.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "strands-agents",
-      "type": "tool",
-      "path": "content/tools/orchestration/strands-agents.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "styletts2",
-      "type": "project",
-      "path": "content/projects/foundation-models/styletts2.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "superagi",
-      "type": "project",
-      "path": "content/projects/agent-systems/superagi.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "tensorzero",
       "type": "project",
       "path": "content/projects/agent-systems/tensorzero.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "terminal-bench",
-      "type": "project",
-      "path": "content/projects/benchmarks-and-evals/terminal-bench.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "text-generation-webui",
-      "type": "project",
-      "path": "content/projects/inference-engines/text-generation-webui.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-10-24",
       "age_days": 50,
@@ -9237,46 +6517,6 @@
     },
     {
       "priority": "p3",
-      "id": "yi",
-      "type": "project",
-      "path": "content/projects/foundation-models/yi.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "zerox",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/zerox.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-24",
-      "age_days": 50,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "helicone",
-      "type": "project",
-      "path": "content/projects/benchmarks-and-evals/helicone.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-25",
-      "age_days": 49,
-      "stale": false
-    },
-    {
-      "priority": "p3",
-      "id": "litgpt",
-      "type": "project",
-      "path": "content/projects/training-and-alignment/litgpt.md",
-      "enrichment_status": "draft",
-      "last_reviewed": "2026-10-25",
-      "age_days": 49,
-      "stale": false
-    },
-    {
-      "priority": "p3",
       "id": "opik",
       "type": "project",
       "path": "content/projects/benchmarks-and-evals/opik.md",
@@ -9287,12 +6527,32 @@
     },
     {
       "priority": "p3",
-      "id": "qdrant",
-      "type": "project",
-      "path": "content/projects/data-and-retrieval/qdrant.md",
+      "id": "prodigy",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/prodigy.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-10-25",
       "age_days": 49,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "scale-ai",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/scale-ai.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-10-25",
+      "age_days": 49,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ragas",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/ragas.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-10-26",
+      "age_days": 48,
       "stale": false
     },
     {
@@ -9833,6 +7093,16 @@
       "enrichment_status": "draft",
       "last_reviewed": "2026-11-27",
       "age_days": 16,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "orkas",
+      "type": "tool",
+      "path": "content/tools/orchestration/orkas.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-13",
+      "age_days": 0,
       "stale": false
     }
   ]

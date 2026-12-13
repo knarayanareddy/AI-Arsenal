@@ -2,29 +2,40 @@
 id: promptflow
 name: Prompt flow (Microsoft)
 type: tool
-job: [orchestration, evaluation]
+job:
+  - orchestration
+  - evaluation
 description: Microsoft's LLM app development suite — build flows as executable DAGs with a visual trace UI, batch-evaluate them, and deploy the same flow to Azure ML
-url: "https://microsoft.github.io/promptflow/"
+url: https://microsoft.github.io/promptflow/
 cost_model: open-source
 pricing_detail: Open source (MIT); Azure AI integration billed separately if used
-tags: [llm, agents, evaluation]
+tags:
+  - llm
+  - agents
+  - evaluation
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Fully open source locally; Azure services are pay-as-you-go
 self_hostable: true
 open_source: true
-source_url: "https://github.com/microsoft/promptflow"
-docs_url: "https://microsoft.github.io/promptflow/"
-github_url: "https://github.com/microsoft/promptflow"
-alternatives: [langfuse, promptfoo]
-integrates_with: [azure-ai-studio]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/microsoft/promptflow
+docs_url: https://microsoft.github.io/promptflow/
+github_url: https://github.com/microsoft/promptflow
+alternatives:
+  - langfuse
+  - promptfoo
+integrates_with:
+  - azure-ai-studio
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - Your organization is on Azure and wants one artifact from prototype to production — a flow authored locally runs unchanged as an Azure ML/AI Studio managed endpoint, with the same tracing and evaluation attached
   - You want evaluation wired into development, not bolted on — batch runs execute a flow over a dataset and score it with evaluation flows, making prompt changes measurable before deploy
@@ -35,6 +46,7 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: The strongest option for Azure-centric teams because the local-to-managed-endpoint path is real; elsewhere a competent but ecosystem-flavored choice
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

@@ -2,14 +2,18 @@
 id: memoriq
 name: Memoriq
 type: tool
-job: [memory-management]
+job:
+  - memory-management
 description: Private AI memory layer that learns from your conversations and documents
-url: "https://memoriq.ai"
+url: https://memoriq.ai
 cost_model: freemium
 pricing_detail: Free tier plus paid plans
-tags: [memory, agents]
+tags:
+  - memory
+  - agents
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +23,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want a private, personal memory layer that learns from your own conversations and documents
   - Privacy of the memory store is a primary requirement and a closed, vendor-hosted product is acceptable
@@ -32,12 +37,19 @@ avoid_when:
   - You need an open-source or self-hostable memory layer for a multi-tenant production system
   - You need integration guarantees with a specific agent framework (verify compatibility first)
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Memory-layer competition is crowded; compare against Mem0 before adopting
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a memory-management tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a memory-management tool
 ---
 
 ## Overview

@@ -1,18 +1,19 @@
 ---
-id: "context-windows"
-title: "Context Windows"
-entry_type: "guide"
-section: "skills"
-description: "Guide to context window limits, effective context, and budgeting strategies for production prompts"
+id: context-windows
+title: Context Windows
+entry_type: guide
+section: skills
+description: Guide to context window limits, effective context, and budgeting strategies for production prompts
 tags:
   - llm
   - memory
   - chunking
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

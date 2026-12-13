@@ -2,14 +2,19 @@
 id: monako-glass
 name: Monako Glass
 type: tool
-job: [monitoring, evaluation]
+job:
+  - monitoring
+  - evaluation
 description: Visualize and understand AI model outputs with dynamic Pulse Rings and overlays
-url: "https://monako.ai/"
+url: https://monako.ai/
 cost_model: paid
 pricing_detail: Paid plans
-tags: [monitoring, evaluation]
+tags:
+  - monitoring
+  - evaluation
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: false
 free_tier_limits: null
 self_hostable: false
@@ -19,12 +24,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want a visual way to inspect and understand model output patterns rather than reading raw logs
   - You're debugging qualitative output drift and a visual overlay tool would speed up investigation
@@ -32,12 +38,19 @@ avoid_when:
   - You need quantitative, automated evaluation metrics rather than visual inspection (pair with RAGAS/DeepEval/TruLens)
   - You need an open-source or self-hostable observability tool
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Visualization tooling; useful for debugging eval failures
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a monitoring tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a monitoring tool
 ---
 
 ## Overview

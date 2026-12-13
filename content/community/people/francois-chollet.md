@@ -1,22 +1,23 @@
 ---
-id: "francois-chollet"
-name: "François Chollet"
-role: "AI researcher and Keras creator"
-description: "Writes about abstraction, intelligence, benchmarks, and deep learning practice"
-url: "https://fchollet.com"
+id: francois-chollet
+name: François Chollet
+role: AI researcher and Keras creator
+description: Writes about abstraction, intelligence, benchmarks, and deep learning practice
+url: https://fchollet.com
 tags:
   - llm
   - evaluation
   - reasoning
 channels:
-  - type: "github"
-    url: "https://github.com/fchollet"
-  - type: "website"
-    url: "https://fchollet.com"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: github
+    url: https://github.com/fchollet
+  - type: website
+    url: https://fchollet.com
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

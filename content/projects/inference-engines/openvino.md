@@ -8,60 +8,64 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "openvinotoolkit"
+org_or_maintainer: openvinotoolkit
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [nvidia-tensorrt]
+alternatives:
+  - nvidia-tensorrt
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 3350
 trending_score: 55
-added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+added_date: '2026-07-12'
+last_reviewed: '2026-07-12'
 added_by: maintainer
 status: active
 id: openvino
-name: "OpenVINO"
+name: OpenVINO
 artifact_type: framework
 category: tooling
 subcategory: inference-engines
-description: "Intel's open toolkit for optimizing and deploying AI inference across CPUs, integrated GPUs, and NPUs, with model conversion, quantization"
+description: Intel's open toolkit for optimizing and deploying AI inference across CPUs, integrated GPUs, and NPUs, with model conversion, quantization
 github_url: https://github.com/openvinotoolkit/openvino
-license: "Apache-2.0"
-primary_language: "C++"
+license: Apache-2.0
+primary_language: C++
 tags:
-  - "inference"
-  - "self-hosted"
-  - "multimodal"
+  - inference
+  - self-hosted
+  - multimodal
 maturity: production
 cost_model: open-source
 github_stars: 13851
-last_commit: "2026-12-12"
+last_commit: '2026-12-12'
 docs_url: https://docs.openvino.ai/
 phase: inference-engine
 domain:
-  - "general-purpose"
-  - "vision"
-  - "language"
+  - general-purpose
+  - vision
+  - language
 relation_to_stack:
-  - "deploy-as-is"
-  - "build-on-top"
+  - deploy-as-is
+  - build-on-top
 health_signals:
-  - "actively-maintained"
-  - "org-backed"
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "An inference-optimization toolkit that accelerates models on Intel CPUs, GPUs, and NPUs from edge to datacenter."
+  - An inference-optimization toolkit that accelerates models on Intel CPUs, GPUs, and NPUs from edge to datacenter.
 best_for:
-  - "You need to run AI inference efficiently on Intel CPUs, integrated GPUs, or NPUs, including edge devices"
-  - "You want model conversion and quantization to accelerate deployment without dedicated accelerators"
+  - You need to run AI inference efficiently on Intel CPUs, integrated GPUs, or NPUs, including edge devices
+  - You want model conversion and quantization to accelerate deployment without dedicated accelerators
 avoid_if:
-  - "You are deploying on NVIDIA GPUs, where TensorRT and CUDA-native runtimes are the better fit"
-  - "You need training rather than inference optimization"
-enrichment_notes: "Repository, Apache-2.0 license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. Optimized for Intel hardware; benefits are hardware-specific."
+  - You are deploying on NVIDIA GPUs, where TensorRT and CUDA-native runtimes are the better fit
+  - You need training rather than inference optimization
+enrichment_notes: |-
+  Repository, Apache-2.0 license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. Optimized for Intel hardware; benefits are hardware-specific.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

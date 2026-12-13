@@ -1,44 +1,54 @@
 ---
 id: rewardbench
-title: "RewardBench"
+title: RewardBench
 entry_type: benchmark
 category: evaluation-methods
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "How good a reward model (or LLM judge) is at ranking a preferred response above a rejected one, across chat, reasoning, safety, and adversarial 'hard' prompt pairs — evaluating the evaluator that drives RLHF and preference tuning."
+what_it_measures: How good a reward model (or LLM judge) is at ranking a preferred response above a rejected one, across chat, reasoning, safety, and adversarial 'hard' prompt pairs — evaluating the evaluator that drives RLHF and preference tuning.
 metrics:
-  - name: "accuracy"
+  - name: accuracy
     direction: higher
-    notes: "Fraction of prompt pairs where the reward model scores the known-better response higher than the worse one; reported overall and per category (Chat, Chat-Hard, Safety, Reasoning)"
+    notes: Fraction of prompt pairs where the reward model scores the known-better response higher than the worse one; reported overall and per category (Chat, Chat-Hard, Safety, Reasoning)
 protocol:
-  dataset: "RewardBench prompt-chosen-rejected triples across four categories"
-  dataset_url: "https://github.com/allenai/reward-bench"
-  evaluation_setup: "For each (prompt, chosen, rejected) triple, score both responses with the reward model and check whether chosen > rejected; report per-category and overall accuracy. Generative LLM judges are evaluated with the same triples."
-  version: "RewardBench / v2 (2024-2025)"
+  dataset: RewardBench prompt-chosen-rejected triples across four categories
+  dataset_url: https://github.com/allenai/reward-bench
+  evaluation_setup: For each (prompt, chosen, rejected) triple, score both responses with the reward model and check whether chosen > rejected; report per-category and overall accuracy. Generative LLM judges are evaluated with the same triples.
+  version: RewardBench / v2 (2024-2025)
 leaderboards:
-  - name: "RewardBench leaderboard (Hugging Face)"
-    url: "https://huggingface.co/spaces/allenai/reward-bench"
-    last_checked: "2026-07-08"
+  - name: RewardBench leaderboard (Hugging Face)
+    url: https://huggingface.co/spaces/allenai/reward-bench
+    last_checked: '2026-07-08'
 known_issues:
-  - "High RewardBench accuracy does not guarantee better downstream RLHF outcomes — it measures ranking, not policy improvement"
-  - "The Chat-Hard and adversarial slices are where models differ; the overall average can look saturated"
-  - "Category coverage is fixed and may not match your domain's preference distribution"
-  - "Public pairs can be trained against, and judge models can exhibit self-preference bias"
+  - High RewardBench accuracy does not guarantee better downstream RLHF outcomes — it measures ranking, not policy improvement
+  - The Chat-Hard and adversarial slices are where models differ; the overall average can look saturated
+  - Category coverage is fixed and may not match your domain's preference distribution
+  - Public pairs can be trained against, and judge models can exhibit self-preference bias
 recommended_usage:
-  - "Use it to screen reward models / LLM judges before committing them to an RLHF or eval pipeline"
-  - "Read Chat-Hard, Safety, and Reasoning separately — the overall number hides the discriminative slices"
-  - "Confirm with a downstream check: a better ranker should yield a better tuned policy on your data"
-  - "Watch for self-preference when the judge and the policy come from the same model family"
-last_reviewed: "2026-07-08"
+  - Use it to screen reward models / LLM judges before committing them to an RLHF or eval pipeline
+  - Read Chat-Hard, Safety, and Reasoning separately — the overall number hides the discriminative slices
+  - 'Confirm with a downstream check: a better ranker should yield a better tuned policy on your data'
+  - Watch for self-preference when the judge and the policy come from the same model family
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["llm-as-a-judge", "mt-bench"]
-enrichment_status: draft
-enrichment_notes: "Authored from the RewardBench paper (arXiv:2403.13787) and allenai/reward-bench repo + HF leaderboard; URLs verified 2026-07-08."
-tags: [evaluation, alignment, rlhf, benchmark]
+related_benchmarks:
+  - llm-as-a-judge
+  - mt-bench
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the RewardBench paper (arXiv:2403.13787) and allenai/reward-bench repo + HF leaderboard; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - alignment
+  - rlhf
+  - benchmark
 ---
 
 ## Overview

@@ -2,14 +2,18 @@
 id: tabstack
 name: Tabstack
 type: tool
-job: [web-scraping]
+job:
+  - web-scraping
 description: Empower AI systems to autonomously browse, search, and interact with the web via API
-url: "https://console.tabstack.ai"
+url: https://console.tabstack.ai
 cost_model: freemium
 pricing_detail: Free tier (50K credits/mo) plus paid plans
-tags: [retrieval, agents]
+tags:
+  - retrieval
+  - agents
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +23,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want to give an agent autonomous web-browsing/search capability via a managed API rather than building it yourself
   - You're prototyping an agent that needs to interact with arbitrary websites without operating browser infrastructure
@@ -32,12 +37,19 @@ avoid_when:
   - You need full control and auditability over what the agent does in the browser (regulated or high-stakes use cases)
   - You need an open-source or self-hostable browsing layer
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified against production usage.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified against production usage.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Mozilla-backed web layer for agents; useful API for scraping and automation
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a web-scraping tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a web-scraping tool
 ---
 
 ## Overview

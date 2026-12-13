@@ -1,43 +1,61 @@
 ---
 id: open-webui
-name: "Open WebUI"
+name: Open WebUI
 type: tool
-job: [prototyping]
-description: "Self-hosted, extensible chat UI for local and API LLMs with RAG, tools, and multi-user management built in"
-url: "https://openwebui.com"
+job:
+  - prototyping
+description: Self-hosted, extensible chat UI for local and API LLMs with RAG, tools, and multi-user management built in
+url: https://openwebui.com
 cost_model: open-source
-pricing_detail: "Free self-hosted (BSD-3 with branding clause); optional enterprise licensing"
-tags: [llm, self-hosted, rag, local]
+pricing_detail: Free self-hosted (BSD-3 with branding clause); optional enterprise licensing
+tags:
+  - llm
+  - self-hosted
+  - rag
+  - local
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/open-webui/open-webui"
-docs_url: "https://docs.openwebui.com"
-github_url: "https://github.com/open-webui/open-webui"
-alternatives: [lm-studio, jan, chainlit]
-integrates_with: [ollama, litellm]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/open-webui/open-webui
+docs_url: https://docs.openwebui.com
+github_url: https://github.com/open-webui/open-webui
+alternatives:
+  - lm-studio
+  - jan
+  - chainlit
+integrates_with:
+  - ollama
+  - litellm
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "You want a ChatGPT-grade UI over your own models (Ollama, vLLM, any OpenAI-compatible endpoint), fully offline-capable"
-  - "You need multi-user chat with RBAC, document RAG, and tool calling for an internal team deployment"
+  - You want a ChatGPT-grade UI over your own models (Ollama, vLLM, any OpenAI-compatible endpoint), fully offline-capable
+  - You need multi-user chat with RBAC, document RAG, and tool calling for an internal team deployment
 avoid_when:
-  - "You need a strictly OSI-approved license at scale — the branding clause added in 2025 matters to some legal teams"
-  - "You only need a personal desktop runner; LM Studio or Jan are lighter for single-user use"
+  - You need a strictly OSI-approved license at scale — the branding clause added in 2025 matters to some legal teams
+  - You only need a personal desktop runner; LM Studio or Jan are lighter for single-user use
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (144,723), license, and last push (2026-07-02) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (144,723), license, and last push (2026-07-02) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: best-in-class
-verdict_rationale: "The de facto standard self-hosted LLM front-end; unmatched feature breadth for team deployments"
+verdict_rationale: The de facto standard self-hosted LLM front-end; unmatched feature breadth for team deployments
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/open-webui/open-webui", "date": "2026-07-08", "description": "144,723 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/open-webui/open-webui
+    date: '2026-07-08'
+    description: 144,723 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

@@ -2,14 +2,21 @@
 id: pinecone
 name: Pinecone
 type: tool
-job: [vector-search]
+job:
+  - vector-search
 description: A managed vector database for production semantic search applications
-url: "https://www.pinecone.io"
+url: https://www.pinecone.io
 cost_model: freemium
 pricing_detail: Free tier with paid managed usage
-tags: [rag, embeddings, retrieval, cloud]
+tags:
+  - rag
+  - embeddings
+  - retrieval
+  - cloud
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +26,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [production]
+audience:
+  - production
 best_when:
   - You need a fully managed vector database that scales without operating your own infrastructure
   - You want strong production reliability guarantees and don't want to manage indexing/sharding yourself
@@ -35,6 +43,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for vector-search workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

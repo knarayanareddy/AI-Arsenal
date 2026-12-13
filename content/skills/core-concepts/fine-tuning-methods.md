@@ -1,18 +1,19 @@
 ---
-id: "fine-tuning-methods"
-title: "Fine-Tuning Methods"
-entry_type: "guide"
-section: "skills"
-description: "Conceptual guide to full fine-tuning, LoRA/QLoRA, and when tuning beats prompting or retrieval"
+id: fine-tuning-methods
+title: Fine-Tuning Methods
+entry_type: guide
+section: skills
+description: Conceptual guide to full fine-tuning, LoRA/QLoRA, and when tuning beats prompting or retrieval
 tags:
   - fine-tuning
   - training
   - llm
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

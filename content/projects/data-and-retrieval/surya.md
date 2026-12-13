@@ -1,52 +1,66 @@
 ---
 id: surya
-name: "Surya"
-version_tracked: "0.22"
+name: Surya
+version_tracked: '0.22'
 artifact_type: library
 category: computer-vision
 subcategory: document-processing
-description: "650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker"
-github_url: "https://github.com/datalab-to/surya"
-license: "Apache-2.0 (code); OpenRAIL-M weights"
+description: 650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker
+github_url: https://github.com/datalab-to/surya
+license: Apache-2.0 (code); OpenRAIL-M weights
 primary_language: Python
-org_or_maintainer: "Datalab"
-tags: [data, multimodal, llm]
+org_or_maintainer: Datalab
+tags:
+  - data
+  - multimodal
+  - llm
 maturity: production
 cost_model: open-source
 github_stars: 21675
 github_stars_last_30d: 618
 trending_score: 55
-last_commit: "2026-12-11"
-docs_url: "https://github.com/datalab-to/surya#readme"
+last_commit: '2026-12-11'
+docs_url: https://github.com/datalab-to/surya#readme
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [vision, language]
-relation_to_stack: [build-on-top]
-health_signals: [org-backed, actively-maintained]
+domain:
+  - vision
+  - language
+relation_to_stack:
+  - build-on-top
+health_signals:
+  - org-backed
+  - actively-maintained
 ecosystem_role:
-  - "The open model layer under Datalab's document stack: one 650M VLM does page OCR, layout and table structure, with separate small models for line detection and OCR-error detection, and Marker composes it into full document conversion."
+  - 'The open model layer under Datalab''s document stack: one 650M VLM does page OCR, layout and table structure, with separate small models for line detection and OCR-error detection, and Marker composes it into full document conversion.'
 best_for:
-  - "You need OCR blocks rather than a finished Markdown file — per-block labels, HTML, polygons and confidences are what a custom document pipeline actually consumes, and Surya returns them directly"
-  - "You are OCR'ing scanned pages at volume on your own hardware — 5 pages/s on an RTX 5090 with batched vLLM serving, or llama.cpp when there is no GPU"
-  - "You need multilingual coverage without per-language model switching — a 91-language internal benchmark is published alongside the 87.2% score"
+  - You need OCR blocks rather than a finished Markdown file — per-block labels, HTML, polygons and confidences are what a custom document pipeline actually consumes, and Surya returns them directly
+  - You are OCR'ing scanned pages at volume on your own hardware — 5 pages/s on an RTX 5090 with batched vLLM serving, or llama.cpp when there is no GPU
+  - You need multilingual coverage without per-language model switching — a 91-language internal benchmark is published alongside the 87.2% score
 avoid_if:
-  - "You want a finished PDF-to-Markdown conversion — that is Marker, which bundles these models with reading-order assembly and post-processing; using Surya directly means writing that assembly yourself"
-  - "You plan to redistribute the model weights commercially past the threshold — code is Apache-2.0 but weights are modified OpenRAIL-M, free only under $5M funding or revenue"
-  - "Your pages are digital-native text — a PDF text extractor is orders of magnitude cheaper than running a vision model over every page"
+  - You want a finished PDF-to-Markdown conversion — that is Marker, which bundles these models with reading-order assembly and post-processing; using Surya directly means writing that assembly yourself
+  - You plan to redistribute the model weights commercially past the threshold — code is Apache-2.0 but weights are modified OpenRAIL-M, free only under $5M funding or revenue
+  - Your pages are digital-native text — a PDF text extractor is orders of magnitude cheaper than running a vision model over every page
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [paddleocr, marker]
+alternatives:
+  - paddleocr
+  - marker
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Re-verified 2026-10-26: 21,535 stars, 201 open issues, pushed 2026-10-23, latest release v0.22.1 (2026-07-20). Rewritten for Surya v2 — the project is no longer five separately trained task models but a single 650M VLM served by vLLM or llama.cpp, and the licence is now Apache-2.0 code with OpenRAIL-M weights rather than GPL-3.0."
-added_date: "2026-07-08"
-last_reviewed: "2026-10-26"
+enrichment_status: reviewed
+enrichment_notes: 'Re-verified 2026-10-26: 21,535 stars, 201 open issues, pushed 2026-10-23, latest release v0.22.1 (2026-07-20). Rewritten for Surya v2 — the project is no longer five separately trained task models but a single 650M VLM served by vLLM or llama.cpp, and the licence is now Apache-2.0 code with OpenRAIL-M weights rather than GPL-3.0.'
+added_date: '2026-07-08'
+last_reviewed: '2026-10-26'
 added_by: maintainer
 reviewed_by: maintainer
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/datalab-to/surya", "date": "2026-10-26", "description": "21,535 stars on GitHub as of 2026-10-26 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/datalab-to/surya
+    date: '2026-10-26'
+    description: 21,535 stars on GitHub as of 2026-10-26 (GitHub API)
 featured: false
 status: active
 ---

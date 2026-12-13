@@ -2,29 +2,39 @@
 id: guidance
 name: Guidance
 type: tool
-job: [structured-output]
+job:
+  - structured-output
 description: Microsoft guidance library for controlling and constraining language model generation
-url: "https://github.com/guidance-ai/guidance"
+url: https://github.com/guidance-ai/guidance
 cost_model: open-source
 pricing_detail: Open source or free to start
-tags: [structured-output, llm, guardrails]
+tags:
+  - structured-output
+  - llm
+  - guardrails
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/guidance-ai/guidance"
-docs_url: "https://github.com/guidance-ai/guidance"
-github_url: "https://github.com/guidance-ai/guidance"
-alternatives: [instructor, outlines, pydantic-ai-tool]
+source_url: https://github.com/guidance-ai/guidance
+docs_url: https://github.com/guidance-ai/guidance
+github_url: https://github.com/guidance-ai/guidance
+alternatives:
+  - instructor
+  - outlines
+  - pydantic-ai-tool
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [research, prototype]
+audience:
+  - research
+  - prototype
 best_when:
   - You want fine-grained, token-level control over generation structure (interleaving control flow with model output)
   - You're building advanced prompting patterns that need more control than a templating library offers
@@ -35,6 +45,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** the structured-output entry for Guidance. Microsoft guidance library for controlling and constraining language model generation — the deciding factor is operational cost and what you have to run, not the feature list.

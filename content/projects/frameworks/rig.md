@@ -8,59 +8,62 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "0xPlaygrounds"
+org_or_maintainer: 0xPlaygrounds
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1527
 trending_score: 55
-added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+added_date: '2026-07-12'
+last_reviewed: '2026-07-12'
 added_by: maintainer
 status: active
 id: rig
-name: "Rig"
+name: Rig
 artifact_type: library
 category: agents
 subcategory: agent-frameworks
-description: "A Rust library for building modular, scalable LLM applications with typed abstractions for completions, embeddings, vector stores, tools, and agents"
+description: A Rust library for building modular, scalable LLM applications with typed abstractions for completions, embeddings, vector stores, tools, and agents
 github_url: https://github.com/0xPlaygrounds/rig
-license: "MIT"
-primary_language: "Rust"
+license: MIT
+primary_language: Rust
 tags:
-  - "agents"
-  - "rag"
-  - "llm"
-  - "self-hosted"
+  - agents
+  - rag
+  - llm
+  - self-hosted
 maturity: beta
 cost_model: open-source
 github_stars: 9431
-last_commit: "2026-12-12"
+last_commit: '2026-12-12'
 docs_url: https://github.com/0xPlaygrounds/rig
 phase: framework
 domain:
-  - "language"
+  - language
 relation_to_stack:
-  - "build-on-top"
-  - "deploy-as-is"
+  - build-on-top
+  - deploy-as-is
 health_signals:
-  - "actively-maintained"
-  - "community-driven"
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "A Rust-native LLM-application framework bringing typed agents, RAG, and tool calling to systems-level services."
+  - A Rust-native LLM-application framework bringing typed agents, RAG, and tool calling to systems-level services.
 best_for:
-  - "You are building LLM features in Rust and want typed, async-native abstractions for agents and RAG"
-  - "You need the performance, memory safety, and single-binary deployment of Rust for an LLM service"
+  - You are building LLM features in Rust and want typed, async-native abstractions for agents and RAG
+  - You need the performance, memory safety, and single-binary deployment of Rust for an LLM service
 avoid_if:
-  - "Your team is Python-first and values ecosystem breadth over Rust's performance"
-  - "You want a visual or no-code builder rather than a code-first typed library"
-enrichment_notes: "Repository, MIT license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Younger and smaller ecosystem than Python frameworks."
+  - Your team is Python-first and values ecosystem breadth over Rust's performance
+  - You want a visual or no-code builder rather than a code-first typed library
+enrichment_notes: |-
+  Repository, MIT license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Younger and smaller ecosystem than Python frameworks.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

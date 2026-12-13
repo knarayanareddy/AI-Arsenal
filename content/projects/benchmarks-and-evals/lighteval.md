@@ -8,58 +8,61 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "huggingface"
+org_or_maintainer: huggingface
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 129
 trending_score: 25
-added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+added_date: '2026-07-12'
+last_reviewed: '2026-07-12'
 added_by: maintainer
 status: active
 id: lighteval
-name: "LightEval"
+name: LightEval
 artifact_type: library
 category: evaluation
 subcategory: evaluation
-description: "Hugging Face's all-in-one LLM evaluation toolkit for running benchmarks across multiple inference backends with reproducible"
+description: Hugging Face's all-in-one LLM evaluation toolkit for running benchmarks across multiple inference backends with reproducible
 github_url: https://github.com/huggingface/lighteval
-license: "MIT"
-primary_language: "Python"
+license: MIT
+primary_language: Python
 tags:
-  - "evaluation"
-  - "llm"
-  - "self-hosted"
+  - evaluation
+  - llm
+  - self-hosted
 maturity: beta
 cost_model: open-source
 github_stars: 2602
-last_commit: "2026-11-18"
+last_commit: '2026-11-18'
 docs_url: https://huggingface.co/docs/lighteval/
 phase: benchmark-and-eval
 domain:
-  - "language"
+  - language
 relation_to_stack:
-  - "build-on-top"
-  - "deploy-as-is"
+  - build-on-top
+  - deploy-as-is
 health_signals:
-  - "actively-maintained"
-  - "org-backed"
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "A configurable LLM evaluation harness that runs benchmark suites across multiple inference backends."
+  - A configurable LLM evaluation harness that runs benchmark suites across multiple inference backends.
 best_for:
-  - "You need to evaluate LLMs on standard benchmarks reproducibly across different inference backends"
-  - "You want detailed per-sample logging and configurable task suites in the Hugging Face ecosystem"
+  - You need to evaluate LLMs on standard benchmarks reproducibly across different inference backends
+  - You want detailed per-sample logging and configurable task suites in the Hugging Face ecosystem
 avoid_if:
-  - "You need production application-level evaluation (tracing real traffic) rather than benchmark scoring"
-  - "You require a hosted evaluation service rather than a self-run harness"
-enrichment_notes: "Repository, MIT license, and 2026-06-29 activity verified via the GitHub API on 2026-07-12. Benchmark scores depend on prompt formatting and backend choices."
+  - You need production application-level evaluation (tracing real traffic) rather than benchmark scoring
+  - You require a hosted evaluation service rather than a self-run harness
+enrichment_notes: |-
+  Repository, MIT license, and 2026-06-29 activity verified via the GitHub API on 2026-07-12. Benchmark scores depend on prompt formatting and backend choices.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

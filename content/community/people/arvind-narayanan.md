@@ -1,20 +1,21 @@
 ---
-id: "arvind-narayanan"
-name: "Arvind Narayanan"
-role: "AI accountability researcher"
-description: "Writes critically about AI evaluation, policy, risks, and societal impact"
-url: "https://www.cs.princeton.edu/~arvindn/"
+id: arvind-narayanan
+name: Arvind Narayanan
+role: AI accountability researcher
+description: Writes critically about AI evaluation, policy, risks, and societal impact
+url: https://www.cs.princeton.edu/~arvindn/
 tags:
   - evaluation
   - security
   - alignment
 channels:
-  - type: "website"
-    url: "https://www.cs.princeton.edu/~arvindn/"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://www.cs.princeton.edu/~arvindn/
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

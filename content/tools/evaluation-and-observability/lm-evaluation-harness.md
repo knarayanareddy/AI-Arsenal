@@ -2,29 +2,38 @@
 id: lm-evaluation-harness
 name: LM Evaluation Harness (EleutherAI)
 type: tool
-job: [evaluation]
+job:
+  - evaluation
 description: The de facto standard benchmark harness for language models — hundreds of academic tasks behind one CLI, and the backend of the Open LLM Leaderboard
-url: "https://github.com/EleutherAI/lm-evaluation-harness"
+url: https://github.com/EleutherAI/lm-evaluation-harness
 cost_model: open-source
 pricing_detail: Open source (MIT)
-tags: [evaluation, llm, self-hosted]
+tags:
+  - evaluation
+  - llm
+  - self-hosted
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Fully open source; compute costs are your own
 self_hostable: true
 open_source: true
-source_url: "https://github.com/EleutherAI/lm-evaluation-harness"
-docs_url: "https://github.com/EleutherAI/lm-evaluation-harness"
-github_url: "https://github.com/EleutherAI/lm-evaluation-harness"
-alternatives: [openai-evals, deepeval]
+source_url: https://github.com/EleutherAI/lm-evaluation-harness
+docs_url: https://github.com/EleutherAI/lm-evaluation-harness
+github_url: https://github.com/EleutherAI/lm-evaluation-harness
+alternatives:
+  - openai-evals
+  - deepeval
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [research, production]
+audience:
+  - research
+  - production
 best_when:
   - You need standardized, reproducible academic-benchmark numbers (MMLU, GSM8K, HellaSwag, and hundreds more) that are comparable to published results — same prompts, same few-shot format, same metrics
   - You're evaluating base or fine-tuned open models across backends — it drives HF Transformers, vLLM, SGLang, GGUF, and API models through one task interface
@@ -35,6 +44,7 @@ version_tracked: null
 verdict: best-in-class
 verdict_rationale: The shared measurement infrastructure of open LLM research — when a model card cites benchmark numbers, this is usually the code that produced them
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

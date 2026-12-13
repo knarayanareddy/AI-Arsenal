@@ -1,22 +1,23 @@
 ---
-id: "eugene-yan"
-name: "Eugene Yan"
-role: "Applied ML engineer and writer"
-description: "Writes practical essays on retrieval, recommendation, evaluation, and ML systems"
-url: "https://eugeneyan.com"
+id: eugene-yan
+name: Eugene Yan
+role: Applied ML engineer and writer
+description: Writes practical essays on retrieval, recommendation, evaluation, and ML systems
+url: https://eugeneyan.com
 tags:
   - rag
   - evaluation
   - data
 channels:
-  - type: "website"
-    url: "https://eugeneyan.com"
-  - type: "github"
-    url: "https://github.com/eugeneyan"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://eugeneyan.com
+  - type: github
+    url: https://github.com/eugeneyan
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

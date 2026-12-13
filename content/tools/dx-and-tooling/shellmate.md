@@ -2,14 +2,17 @@
 id: shellmate
 name: ShellMate
 type: tool
-job: [production-serving]
+job:
+  - production-serving
 description: AI-powered terminal assistant that suggests commands and explains outputs
-url: "https://github.com/search?q=shellmate.ai"
+url: https://github.com/search?q=shellmate.ai
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [agents]
+tags:
+  - agents
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +22,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want an AI-powered terminal assistant to suggest commands and explain output during day-to-day development
   - You're learning a new CLI tool or environment and want inline explanations
@@ -32,12 +36,19 @@ avoid_when:
   - You need a fully scriptable, auditable command-generation pipeline for production automation (a custom script is safer than an interactive suggestion tool)
   - You need an open-source or self-hostable assistant
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Terminal-assistant category; compare with Warp and Fig
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a production-serving tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a production-serving tool
 ---
 
 ## Overview

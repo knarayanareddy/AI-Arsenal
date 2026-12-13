@@ -1,43 +1,61 @@
 ---
 id: trl
-name: "TRL"
+name: TRL
 type: tool
-job: [fine-tuning]
-description: "Hugging Face's library for post-training LLMs: SFT, DPO, GRPO, PPO, and reward modeling on top of Transformers"
-url: "https://huggingface.co/docs/trl/index"
+job:
+  - fine-tuning
+description: 'Hugging Face''s library for post-training LLMs: SFT, DPO, GRPO, PPO, and reward modeling on top of Transformers'
+url: https://huggingface.co/docs/trl/index
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source"
-tags: [fine-tuning, rlhf, alignment, training, huggingface]
+pricing_detail: Apache-2.0 open source
+tags:
+  - fine-tuning
+  - rlhf
+  - alignment
+  - training
+  - huggingface
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/huggingface/trl"
-docs_url: "https://huggingface.co/docs/trl/index"
-github_url: "https://github.com/huggingface/trl"
-alternatives: [axolotl, llamafactory, unsloth]
-integrates_with: [peft, unsloth]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/huggingface/trl
+docs_url: https://huggingface.co/docs/trl/index
+github_url: https://github.com/huggingface/trl
+alternatives:
+  - axolotl
+  - llamafactory
+  - unsloth
+integrates_with:
+  - peft
+  - unsloth
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [production, research]
+audience:
+  - production
+  - research
 best_when:
-  - "You're implementing preference optimization (DPO/GRPO/PPO) and want the reference implementations the papers themselves cite"
-  - "You want post-training that composes natively with Transformers, PEFT, and Accelerate rather than a separate stack"
+  - You're implementing preference optimization (DPO/GRPO/PPO) and want the reference implementations the papers themselves cite
+  - You want post-training that composes natively with Transformers, PEFT, and Accelerate rather than a separate stack
 avoid_when:
-  - "You want config-file-driven training without writing Python — Axolotl/LlamaFactory wrap this better"
-  - "Maximum single-GPU throughput on a budget; Unsloth's fused kernels are faster for QLoRA-style runs"
+  - You want config-file-driven training without writing Python — Axolotl/LlamaFactory wrap this better
+  - Maximum single-GPU throughput on a budget; Unsloth's fused kernels are faster for QLoRA-style runs
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (18,795), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (18,795), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: best-in-class
-verdict_rationale: "The canonical post-training library; new alignment algorithms typically land here first"
+verdict_rationale: The canonical post-training library; new alignment algorithms typically land here first
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/huggingface/trl", "date": "2026-07-08", "description": "18,795 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/huggingface/trl
+    date: '2026-07-08'
+    description: 18,795 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

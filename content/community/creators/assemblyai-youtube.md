@@ -1,9 +1,9 @@
 ---
-id: "assemblyai-youtube"
-title: "AssemblyAI (YouTube)"
+id: assemblyai-youtube
+title: AssemblyAI (YouTube)
 entry_type: community
 kind: creator
-url: "https://www.youtube.com/@AssemblyAI"
+url: https://www.youtube.com/@AssemblyAI
 topics:
   - llm-engineering
   - infra
@@ -12,20 +12,23 @@ audience:
   - practitioner
 access: public
 activity_level: active
-activity_evidence: "No dated upload evidence for the YouTube channel specifically was found; the company's own blog shows dated technical posts through 2026-03-17 (Universal-3 Pro streaming API) and 2026-02-26, used as an organizational-activity proxy (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: No dated upload evidence for the YouTube channel specifically was found; the company's own blog shows dated technical posts through 2026-03-17 (Universal-3 Pro streaming API) and 2026-02-26, used as an organizational-activity proxy (checked 2026-07-06)
+last_checked: '2026-07-06'
 safety_level: generally-safe
 how_to_get_value:
-  - "Use the channel for applied ML/AI coding tutorials and speech-AI-specific explainers -- AssemblyAI's own product area (speech-to-text, diarization) is where its tutorial content is strongest and most current"
-  - "Cross-reference tutorial content against the company's blog, which shows more frequent, dated technical posts than could be confirmed for the YouTube channel directly"
+  - Use the channel for applied ML/AI coding tutorials and speech-AI-specific explainers -- AssemblyAI's own product area (speech-to-text, diarization) is where its tutorial content is strongest and most current
+  - Cross-reference tutorial content against the company's blog, which shows more frequent, dated technical posts than could be confirmed for the YouTube channel directly
 what_to_avoid:
-  - "Don't expect broad, general AI-engineering coverage -- content skews toward the company's own product area (speech/voice AI) rather than general LLM or agent topics"
-owner_org: "AssemblyAI"
-cost: "free"
+  - Don't expect broad, general AI-engineering coverage -- content skews toward the company's own product area (speech/voice AI) rather than general LLM or agent topics
+owner_org: AssemblyAI
+cost: free
 related_communities: []
-last_reviewed: "2026-07-06"
-enrichment_status: draft
-enrichment_notes: "No direct, dated upload-frequency evidence for the YouTube channel specifically was found; activity_level is inferred from the company's confirmed active blog cadence (dated posts through March 2026) as a proxy, a weaker evidence type than a direct channel measurement. Flagged as draft accordingly."
+last_reviewed: '2026-07-06'
+enrichment_status: reviewed
+enrichment_notes: |-
+  No direct, dated upload-frequency evidence for the YouTube channel specifically was found; activity_level is inferred from the company's confirmed active blog cadence (dated posts through March 2026) as a proxy, a weaker evidence type than a direct channel measurement. Flagged as draft accordingly.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

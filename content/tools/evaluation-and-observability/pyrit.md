@@ -1,43 +1,57 @@
 ---
 id: pyrit
-name: "PyRIT"
+name: PyRIT
 type: tool
-job: [security-and-guardrails, evaluation]
-description: "Microsoft's Python Risk Identification Toolkit for red-teaming generative AI systems, born from its AI Red Team"
-url: "https://azure.github.io/PyRIT/"
+job:
+  - security-and-guardrails
+  - evaluation
+description: Microsoft's Python Risk Identification Toolkit for red-teaming generative AI systems, born from its AI Red Team
+url: https://azure.github.io/PyRIT/
 cost_model: open-source
-pricing_detail: "MIT open source"
-tags: [security, evaluation, agents]
+pricing_detail: MIT open source
+tags:
+  - security
+  - evaluation
+  - agents
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/microsoft/PyRIT"
-docs_url: "https://azure.github.io/PyRIT/"
-github_url: "https://github.com/microsoft/PyRIT"
-alternatives: [garak, promptfoo]
+source_url: https://github.com/microsoft/PyRIT
+docs_url: https://azure.github.io/PyRIT/
+github_url: https://github.com/microsoft/PyRIT
+alternatives:
+  - garak
+  - promptfoo
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production, research]
+audience:
+  - production
+  - research
 best_when:
-  - "You're red-teaming a full application (not just a model): multi-turn attack orchestration, converters, and custom objectives"
-  - "You want the framework Microsoft's own AI Red Team battle-tested on 100+ products, including automated attacker LLMs"
+  - 'You''re red-teaming a full application (not just a model): multi-turn attack orchestration, converters, and custom objectives'
+  - You want the framework Microsoft's own AI Red Team battle-tested on 100+ products, including automated attacker LLMs
 avoid_when:
-  - "You want a one-command scan with built-in reporting — garak is turnkey where PyRIT is a framework you program"
-  - "Non-Python security teams; the orchestration model assumes engineering investment"
+  - You want a one-command scan with built-in reporting — garak is turnkey where PyRIT is a framework you program
+  - Non-Python security teams; the orchestration model assumes engineering investment
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (4,074), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (4,074), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The most capable open framework for programmatic, multi-turn AI red teaming; complements rather than replaces scanners"
+verdict_rationale: The most capable open framework for programmatic, multi-turn AI red teaming; complements rather than replaces scanners
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/microsoft/PyRIT", "date": "2026-07-08", "description": "4,074 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/microsoft/PyRIT
+    date: '2026-07-08'
+    description: 4,074 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview
