@@ -47,12 +47,43 @@ export const AgentModal: React.FC<AgentModalProps> = ({
         }))
       }, null, 2));
     } else if (selectedTool === 'get_entry_dossier') {
-      const found = allDocs.find(d => d.id.toLowerCase() === idInput.toLowerCase()) || allDocs[0];
+      const found = allDocs.find(d => d.id.toLowerCase() === idInput.trim().toLowerCase());
+      if (!found) {
+        setResultJson(JSON.stringify({
+          status: 'error',
+          tool: 'get_entry_dossier',
+          error: `entry "${idInput.trim()}" not found in the loaded catalogue`,
+        }, null, 2));
+        return;
+      }
       setResultJson(JSON.stringify({
         status: 'success',
         tool: 'get_entry_dossier',
         id: found.id,
         dossier: found
+      }, null, 2));
+    } else if (selectedTool === 'compare_entries') {
+      const wanted = idInput.split(/[\s,]+/).map(s => s.trim()).filter(Boolean).slice(0, 2);
+      const found = wanted.map(w =>
+        allDocs.find(d => d.id.toLowerCase() === w.toLowerCase())
+      );
+      if (wanted.length < 2 || found.some(f => !f)) {
+        setResultJson(JSON.stringify({
+          status: 'error',
+          tool: 'compare_entries',
+          error: `compare_entries needs two catalogue ids (got "${idInput}")`,
+          hint: 'example: vllm, sglang',
+        }, null, 2));
+        return;
+      }
+      const [entryA, entryB] = found as EntryItem[];
+      setResultJson(JSON.stringify({
+        status: 'success',
+        tool: 'compare_entries',
+        comparison: {
+          entry_a: { id: entryA.id, name: entryA.name || entryA.title, stars: entryA.github_stars, license: entryA.license, stack: entryA.primary_language },
+          entry_b: { id: entryB.id, name: entryB.name || entryB.title, stars: entryB.github_stars, license: entryB.license, stack: entryB.primary_language },
+        }
       }, null, 2));
     } else if (selectedTool === 'list_architectures') {
       const archs = allDocs.filter(d => !!d.approaches).slice(0, 4);
@@ -67,17 +98,6 @@ export const AgentModal: React.FC<AgentModalProps> = ({
           decision_summary: a.decision_summary,
           approaches_count: a.approaches?.length
         }))
-      }, null, 2));
-    } else if (selectedTool === 'compare_entries') {
-      const entryA = allDocs.find(d => d.id.includes('vllm')) || allDocs[0];
-      const entryB = allDocs.find(d => d.id.includes('llama')) || allDocs[1];
-      setResultJson(JSON.stringify({
-        status: 'success',
-        tool: 'compare_entries',
-        comparison: {
-          entry_a: { id: entryA.id, name: entryA.name || entryA.title, stars: entryA.github_stars, license: entryA.license, stack: entryA.primary_language },
-          entry_b: { id: entryB.id, name: entryB.name || entryB.title, stars: entryB.github_stars, license: entryB.license, stack: entryB.primary_language },
-        }
       }, null, 2));
     }
   };
@@ -127,7 +147,7 @@ export const AgentModal: React.FC<AgentModalProps> = ({
         {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-5">
           <p className="text-body text-ink-2">
-            This console runs the registered WebMCP tools <em>client-side in your browser</em> against the catalog's <code className="text-accent-solid font-mono text-micro">/data/*.json</code> files — real data, no server round-trip and no HTML scraping. A hosted MCP endpoint is on the roadmap; until then this demo shows the exact tool contracts an agent would receive.
+            This console runs the registered WebMCP tools <em>client-side in your browser</em> against the catalog's <code className="text-accent-solid font-mono text-micro">/data/*.json</code> files — real data, no server round-trip and no HTML scraping. The real MCP server ships in <code className="text-accent-solid font-mono text-micro">mcp/server.mjs</code> with <code className="text-accent-solid font-mono text-micro">web/public/mcp.json</code> as its manifest; this console exercises the same tool contracts locally.
           </p>
 
           {/* Tool Selection Tabs */}
@@ -170,21 +190,23 @@ export const AgentModal: React.FC<AgentModalProps> = ({
               </div>
             )}
 
-            {selectedTool === 'get_entry_dossier' && (
+            {(selectedTool === 'get_entry_dossier' || selectedTool === 'compare_entries') && (
               <div>
-                <label className="text-micro text-ink-3 block mb-1">Argument: id</label>
+                <label className="text-micro text-ink-3 block mb-1">
+                  Argument: {selectedTool === 'compare_entries' ? 'entry ids (comma-separated)' : 'id'}
+                </label>
                 <input
                   type="text"
                   value={idInput}
                   onChange={(e) => setIdInput(e.target.value)}
                   className="w-full h-8 px-2.5 rounded bg-surface border border-line text-ink outline-none"
-                  placeholder="e.g. vllm, accelerate, llama-cpp"
+                  placeholder={selectedTool === 'compare_entries' ? 'e.g. vllm, sglang' : 'e.g. vllm, accelerate, llama-cpp'}
                 />
               </div>
             )}
 
             <div className="flex items-center justify-between pt-1">
-              <span className="text-micro text-ink-3">Simulates browser execution of registered WebMCP tool</span>
+              <span className="text-micro text-ink-3">Runs in-browser against loaded /data — same contracts as mcp/server.mjs</span>
               <button
                 type="button"
                 onClick={handleRunTool}

@@ -17,6 +17,7 @@ import {
   Send
 } from 'lucide-react';
 import { EntryItem } from '../types';
+import { getBase } from '../router';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface PreviewModalProps {
@@ -295,7 +296,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
       aria-label={`${item.name} details`}
       className="fixed inset-0 z-50 bg-black/20 dark:bg-black/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-8 animate-fadeIn"
     >
-      {/* Floating circular Close button matching Designeer top right */}
+      {/* Floating circular close button, top right */}
       <button
         onClick={onClose}
         className="absolute top-4 right-4 sm:top-6 sm:right-6 size-10 rounded-full glass-pill text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white shadow-lg flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-all"
@@ -601,6 +602,31 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                       </div>
                     </div>
                   )}
+
+                  {/* Alternatives — links to the generated comparison page */}
+                  {item.alternatives && item.alternatives.length > 0 && (
+                    <div className="space-y-1.5">
+                      <h4 className="font-semibold text-[13px] text-neutral-900 dark:text-neutral-100">
+                        Alternatives
+                      </h4>
+                      <div className="flex flex-wrap gap-1.5 items-center">
+                        {item.alternatives.map((alt) => (
+                          <span
+                            key={alt}
+                            className="px-2 py-0.5 rounded-md text-[13px] font-mono bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
+                          >
+                            {alt}
+                          </span>
+                        ))}
+                        <a
+                          href={`${getBase()}alternatives/${encodeURIComponent(item.id)}/`}
+                          className="px-2 py-0.5 rounded-md text-[13px] font-semibold text-sky-700 dark:text-sky-400 hover:underline"
+                        >
+                          Compare →
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -781,7 +807,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
               </button>
             </div>
 
-            {/* Visit site ↗ pill button matching Designeer */}
+            {/* Visit-site pill button */}
             <a
               href={item.docs_url || item.github_url || '#'}
               target="_blank"

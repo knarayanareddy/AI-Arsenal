@@ -69,7 +69,7 @@ export const ListView: React.FC<ListViewProps> = ({
   activeHoverItem,
   onHoverItemChange,
 }) => {
-  // Group items into Designeer-style numbered sections
+  // Group items into numbered sections
   const sectionGroups: SectionGroup[] = React.useMemo(() => {
     if (items.length === 0) return [];
 
@@ -287,7 +287,7 @@ export const ListView: React.FC<ListViewProps> = ({
     <div className="px-6 py-4 space-y-10 relative">
       {sectionGroups.map((section) => (
         <section key={section.id} id={section.id} className="space-y-2">
-          {/* Section Header matching Designeer: 01 Title Description */}
+          {/* Section header: number, title, description */}
           <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-2.5 pb-2 border-b border-neutral-100 dark:border-neutral-800/80">
             <span className="font-mono text-[13px] text-dim dark:text-neutral-500 font-medium">
               {section.number}
@@ -300,7 +300,7 @@ export const ListView: React.FC<ListViewProps> = ({
             </span>
           </div>
 
-          {/* Section Items: One-line rows matching Designeer */}
+          {/* Section items: one-line rows */}
           <div className="divide-y divide-neutral-100/60 dark:divide-neutral-900/60">
             {section.items.map((item) => {
               const { initial, bg } = getItemIcon(item);

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 
 interface HeaderProps {
+  dataAsOf: string;
   onOpenCommandPalette: () => void;
   onOpenExplorePreview: () => void;
   onOpenSubmitModal: () => void;
@@ -24,6 +25,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({
+  dataAsOf,
   onOpenCommandPalette,
   onOpenExplorePreview,
   onOpenSubmitModal,
@@ -133,6 +135,24 @@ export const Header: React.FC<HeaderProps> = ({
             <LayoutGrid className="size-4" />
           </button>
         </div>
+
+        {/* Data freshness stamp (review finding: surface last data refresh) */}
+        {dataAsOf ? (
+          <span
+            className="hidden lg:inline text-[13px] text-dim dark:text-neutral-500 font-mono"
+            title={`Generated at ${dataAsOf} — data/stats.json`}
+          >
+            data as of{' '}
+            {Number.isNaN(Date.parse(dataAsOf))
+              ? dataAsOf.slice(0, 10)
+              : new Date(dataAsOf).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                  timeZone: 'UTC',
+                })}
+          </span>
+        ) : null}
 
         {/* Theme Toggle */}
         <button
