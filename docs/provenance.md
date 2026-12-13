@@ -46,6 +46,11 @@ not the catalog entry's research depth:
 
 (Controlled vocabulary is defined in [`TAXONOMY.md`](../TAXONOMY.md).)
 
+The backlog is tracked: `pnpm run report:enrichment` writes a prioritised
+queue to `data/enrichment-report.json`, and the monthly workflow refreshes
+that file and upserts a single "Enrichment review queue" tracking issue
+(`scripts/enrichment-report.js` + `scripts/create-enrichment-issue.js`).
+
 ## Trust guidance for consumers
 
 - Prefer `verified` and `reviewed` entries when making production

@@ -19,6 +19,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: write
     steps:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -48,6 +49,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm run triage:stale:report
+      # Enrichment backlog (draft/missing enrichment_status) is measured
+      # separately from age-based staleness: the queue is written into the
+      # monthly PR and upserted into a single tracking issue so it has an
+      # owner loop without spamming a new issue per month.
+      - name: Enrichment review report
+        run: pnpm run report:enrichment
+      - name: Upsert enrichment tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm run file:enrichment-issue
       - name: Generate stats
         run: pnpm run generate:stats
       - name: Open batched monthly PR
@@ -65,4 +76,5 @@ jobs:
             data/stats.json
             data/stale-report.json
             data/freshness-triage.json
+            data/enrichment-report.json
             docs/freshness-worklist.md
