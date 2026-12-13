@@ -62,7 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="space-y-6">
         {/* Brand Orb & Identity */}
         <div>
-          {/* Glowing Mesh Orb Avatar matching Designeer */}
+          {/* Glowing mesh orb avatar */}
           <div className="relative size-16 mb-4 group cursor-pointer" onClick={() => onSelectSection('')}>
             <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-400 via-sky-500 to-blue-600 blur-[6px] opacity-70 group-hover:opacity-100 transition-opacity animate-pulse"></div>
             <div className="relative size-16 rounded-full overflow-hidden border border-white/60 dark:border-white/20 shadow-inner bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-700 flex items-center justify-center">
@@ -206,7 +206,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </a>
         </div>
 
-        {/* Footer Links matching Designeer */}
+        {/* Footer links */}
         <div className="flex items-center justify-between text-[13px] text-muted dark:text-neutral-400 font-medium">
           <button 
             onClick={onOpenSubmitModal} 

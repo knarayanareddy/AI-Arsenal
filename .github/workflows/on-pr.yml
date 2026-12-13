@@ -189,3 +189,33 @@ jobs:
       - name: Annotate broken links
         if: failure()
         run: node scripts/annotate-broken-links.js
+
+  accessibility:
+    name: Accessibility (axe)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'  # jsdom 31 -> undici 8 requires node >=22.19 (zstd APIs)
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          run_install: false
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      # Build the web app so axe runs against the real statically rendered
+      # pages (entry, collection root, alternatives) rather than source.
+      - name: Build web app
+        run: |
+          cd web
+          npm ci
+          npm run build
+      - name: axe accessibility check (WCAG A/AA)
+        run: |
+          echo "node $(node -v)"
+          node scripts/check-a11y.js || { echo "::error::check-a11y failed (see annotations above; raw log has the stack)"; exit 1; }

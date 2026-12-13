@@ -7,7 +7,7 @@
   --black: #060608;
   --cyan: #00bbff;
 
-  /* Designeer Light Theme (Default) */
+  /* Light theme (default) */
   --page: #ffffff;
   --surface: #ffffff;
   --field: #f4f5f7;
@@ -32,7 +32,7 @@
 }
 
 .dark {
-  /* Designeer Dark Theme */
+  /* Dark theme */
   --page: #08080a;
   --surface: #0e0f14;
   --field: #15161d;
@@ -59,6 +59,24 @@
   border-radius: 4px;
 }
 
+/* Skip link: invisible until keyboard-focused (review a11y finding) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0;
+}
+
 @layer base {
   body {
     background-color: #f7f7f8;
@@ -74,7 +92,7 @@
   }
 }
 
-/* Designeer Glassmorphic Surface System */
+/* Glassmorphic surface system */
 .glass-surface {
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(20px) saturate(180%);

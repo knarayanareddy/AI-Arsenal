@@ -28,7 +28,7 @@
     "validate:changed": "node scripts/validate-schema.js --changed-only && node scripts/validate-taxonomy.js --changed-only && node scripts/validate-structure.js --changed-only && node scripts/validate-internal-links.js --changed-only && node scripts/validate-editorial-quality.js --changed-only",
     "fix": "node scripts/fix-format.js",
     "fix:changed": "node scripts/validate-structure.js --changed-only --fix",
-    "validate:all": "pnpm run validate && pnpm run validate:taxonomy && pnpm run validate:structure && pnpm run validate:paths && pnpm run validate:refs && pnpm run validate:internal-links && pnpm run validate:editorial && pnpm run validate:editorial:all",
+    "validate:all": "node scripts/run-validators.js validate validate:taxonomy validate:structure validate:paths validate:refs validate:internal-links validate:editorial validate:editorial:all",
     "generate": "node scripts/generate-data.js",
     "generate:search": "node scripts/generate-search-index.js",
     "generate:toc": "node scripts/generate-toc.js",
@@ -48,6 +48,7 @@
     "report:enrichment": "node scripts/enrichment-report.js",
     "file:enrichment-issue": "node scripts/create-enrichment-issue.js",
     "check:duplicates": "node scripts/check-duplicates.js",
+    "check:a11y": "node scripts/check-a11y.js",
     "check:counts": "node scripts/check-counts.js",
     "report:debt": "node scripts/report-content-debt.js",
     "check:tool-facets": "node scripts/check-tool-facet-guides.js --enforce",
@@ -103,6 +104,8 @@
     "sanitize-html": "^2.17.5"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
     "prettier": "^3.2.5"
   },
   "pnpm": {

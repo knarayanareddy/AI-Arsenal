@@ -122,6 +122,22 @@ export const App: React.FC = () => {
     () => parsePath(window.location.pathname).route
   );
 
+  // Collection-root URLs (SSG: dist/{collection}/index.html): opening
+  // /tools/ directly should land on the Tools vertical, not the default.
+  const [initialCollection] = useState<VerticalId | null>(() => {
+    if (parsePath(window.location.pathname).route) return null;
+    const segs = window.location.pathname.split('/').filter(Boolean);
+    const last = segs[segs.length - 1];
+    const verticals: VerticalId[] = [
+      'projects', 'tools', 'papers', 'architectures',
+      'tips', 'guides', 'benchmarks', 'people',
+    ];
+    return (verticals as string[]).includes(last) ? (last as VerticalId) : null;
+  });
+  useEffect(() => {
+    if (initialCollection) setActiveVertical(initialCollection);
+  }, [initialCollection]);
+
   // Keep the pathname in sync with the open entry (and back to the site root
   // when it closes). Compared against the current pathname so route-driven
   // selections (initial load, popstate) never push a duplicate entry.
@@ -137,7 +153,7 @@ export const App: React.FC = () => {
     }
   }, [selectedItem]);
 
-  // Theme synchronization (Default is Light Mode to match Designeer)
+  // Theme synchronization (light mode is the default)
   useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add('dark');
@@ -270,60 +286,48 @@ export const App: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allLoadedItems]);
 
-  // Normalized search haystack for section matching. Papers carry title/tldr
-  // instead of name/description and tools carry phase/stack/job instead of
-  // category — the old matcher read only name+description and silently
-  // matched "undefined" for half the catalog.
-  const itemHaystack = (item: EntryItem): string =>
-    [
-      item.name,
-      item.title,
-      item.description,
-      item.summary,
-      item.tldr,
-      item.category,
-      item.subcategory,
-      item.phase,
-      ...(item.tags || []),
-      ...(item.stack || []),
-      ...(item.job || []),
-      ...(item.domain || []),
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-
-  // Section definitions: word-boundary matchers over real fields. Counts are
-  // computed from the loaded data below — never hand-typed (review P0).
-  const SECTION_DEFS: Partial<Record<VerticalId, { id: string; name: string; test: (t: string) => boolean }[]>> = {
-    projects: [
-      { id: 'infer', name: 'Inference Engines', test: (t) => /\b(infer\w*|serving|vllm|runtime|quant\w*|batch)\b/.test(t) },
-      { id: 'agents', name: 'Autonomous Agents', test: (t) => /\b(agent\w*|autogen|crew|langgraph|swarm)\b/.test(t) },
-      { id: 'rag', name: 'RAG & Retrieval', test: (t) => /\b(rag|vector|retriev\w*|embed\w*|knowledge)\b/.test(t) },
-      { id: 'train', name: 'Fine-Tuning & Weights', test: (t) => /\b(train\w*|fine-tun\w*|lora|unsloth|weights)\b/.test(t) },
-      { id: 'eval', name: 'Evals & Guardrails', test: (t) => /\b(eval\w*|observ\w*|guard\w*|trace\w*|safety)\b/.test(t) },
-      { id: 'multimodal', name: 'Multimodal & Vision', test: (t) => /\b(vision|multimodal|multi-modal|ocr|image|visual)\b/.test(t) },
-    ],
-    tools: [
-      { id: 'cli', name: 'Developer CLI & IDE', test: (t) => /\b(cli|terminal|ide|lsp|dx)\b/.test(t) },
-      { id: 'observability', name: 'Observability & Tracing', test: (t) => /\b(observ\w*|trace\w*|monitor\w*|logging)\b/.test(t) },
-      { id: 'prompt', name: 'Prompt Engineering', test: (t) => /\b(prompt|dspy)\b/.test(t) },
-      { id: 'orchestration', name: 'Workflow Orchestration', test: (t) => /\b(orchestrat\w*|workflow|dag)\b/.test(t) },
-      { id: 'quant', name: 'Model Registry & Quant', test: (t) => /\b(quant\w*|gguf|ggml|registry)\b/.test(t) },
-    ],
-    papers: [
-      { id: 'reasoning', name: 'Reasoning & CoT', test: (t) => /\b(reason\w*|chain-of-thought|cot|planning)\b/.test(t) },
-      { id: 'attention', name: 'Attention & Architecture', test: (t) => /\b(attention|transformer|mixture-of-experts|moe|architecture)\b/.test(t) },
-      { id: 'alignment', name: 'Alignment & RLHF', test: (t) => /\b(align\w*|rlhf|preference|safety)\b/.test(t) },
-      { id: 'compression', name: 'Quantization & Speed', test: (t) => /\b(quantiz\w*|prun\w*|distill\w*|compression|speculative)\b/.test(t) },
-    ],
-    architectures: [
-      { id: 'agent-patterns', name: 'Agent Workflows', test: (t) => /\b(agent\w*|workflow|planning|tool-use)\b/.test(t) },
-      { id: 'hybrid-rag', name: 'Hybrid RAG', test: (t) => /\b(rag|retriev\w*|hybrid)\b/.test(t) },
-      { id: 'speculative', name: 'Speculative Decoding', test: (t) => /\b(speculative|draft|decoding)\b/.test(t) },
-    ],
+  // Sections are derived from real taxonomy facets (category / phase / job)
+  // instead of substring guesses over titles (review finding: "compute
+  // sidebar sections from taxonomy facets"). Counts come from the loaded
+  // data — never hand-typed.
+  const SECTION_FACET: Partial<Record<VerticalId, 'category' | 'phase' | 'job'>> = {
+    projects: 'category',
+    tools: 'job',
+    papers: 'phase',
+    architectures: 'category',
+    tips: 'phase',
+    benchmarks: 'category',
+    // guides and people carry no shared facet field; they show the neutral
+    // "All" section only rather than a fabricated grouping.
   };
-  const sectionDefs = SECTION_DEFS[activeVertical] || [];
+
+  const facetValues = (item: EntryItem, facet: 'category' | 'phase' | 'job'): string[] => {
+    const raw = item[facet];
+    if (Array.isArray(raw)) return raw.filter((v): v is string => typeof v === 'string');
+    return typeof raw === 'string' && raw ? [raw] : [];
+  };
+
+  const prettyFacet = (value: string): string => {
+    const acronyms: Record<string, string> = {
+      llms: 'LLMs', rag: 'RAG', rlhf: 'RLHF', ai: 'AI', dx: 'DX',
+    };
+    return value
+      .split('-')
+      .map((w) => acronyms[w] || w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ');
+  };
+
+  const sectionDefs = useMemo(() => {
+    const facet = SECTION_FACET[activeVertical];
+    if (!facet) return [];
+    const tally = new Map<string, number>();
+    for (const item of currentItems) {
+      for (const v of facetValues(item, facet)) tally.set(v, (tally.get(v) || 0) + 1);
+    }
+    return [...tally.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([value, count]) => ({ id: value, name: prettyFacet(value), count }));
+  }, [activeVertical, currentItems]);
 
   // Dynamic sections computation for Sidebar based on activeVertical
   const sidebarSections: SectionCategory[] = useMemo(() => {
@@ -340,23 +344,16 @@ export const App: React.FC = () => {
               : `All ${activeVertical.charAt(0).toUpperCase() + activeVertical.slice(1)}`;
     const all = { id: 'all', name: allLabel, count: total };
     if (sectionDefs.length === 0) return [all];
-    return [
-      all,
-      ...sectionDefs.map((sec) => ({
-        id: sec.id,
-        name: sec.name,
-        count: currentItems.filter((item) => sec.test(itemHaystack(item))).length,
-      })),
-    ];
-  }, [activeVertical, counts, currentItems, sectionDefs]);
+    return [all, ...sectionDefs];
+  }, [activeVertical, counts, sectionDefs]);
 
-  // Filter items by activeSection if selected (word-boundary matchers above)
+  // Filter items by the active facet section (real field match)
   const filteredItems = useMemo(() => {
     if (!activeSection || activeSection === 'all') return currentItems;
-    const def = sectionDefs.find((sec) => sec.id === activeSection);
-    if (!def) return currentItems;
-    return currentItems.filter((item) => def.test(itemHaystack(item)));
-  }, [currentItems, activeSection, sectionDefs]);
+    const facet = SECTION_FACET[activeVertical];
+    if (!facet || !sectionDefs.some((sec) => sec.id === activeSection)) return currentItems;
+    return currentItems.filter((item) => facetValues(item, facet).includes(activeSection));
+  }, [currentItems, activeSection, activeVertical, sectionDefs]);
 
   const totalCatalogEntries = useMemo(() => {
     return Object.values(counts).reduce((a, b) => a + b, 0);
@@ -372,7 +369,7 @@ export const App: React.FC = () => {
         />
       )}
 
-      {/* Centered Chassis matching Designeer */}
+      {/* Centered chassis layout */}
       <div className="max-w-[1320px] mx-auto min-h-screen bg-white/95 dark:bg-[#0c0d12]/95 border-x border-black/[0.06] dark:border-white/[0.07] flex shadow-xs relative">
         {/* Left Rail Sidebar */}
         <Sidebar
@@ -393,9 +390,16 @@ export const App: React.FC = () => {
         />
 
         {/* Main Content Area */}
-        <main className="flex-1 flex flex-col min-w-0 min-h-screen bg-white dark:bg-[#0c0d12]">
+        <a
+          href="#main-content"
+          className="skip-link"
+        >
+          Skip to content
+        </a>
+        <main id="main-content" className="flex-1 flex flex-col min-w-0 min-h-screen bg-white dark:bg-[#0c0d12]">
           {/* Top Header Bar */}
           <Header
+            dataAsOf={String((statsData as { generated_at?: string }).generated_at || '')}
             onOpenCommandPalette={() => setCommandPaletteOpen(true)}
             onOpenExplorePreview={() => {
               const currentList = filteredItems.length > 0 ? filteredItems : currentItems;
