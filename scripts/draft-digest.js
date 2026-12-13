@@ -17,7 +17,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DAY = 86_400_000;
 const force = process.argv.includes('--force');
 
 const readJson = (name) => {
@@ -102,7 +101,7 @@ const summary =
 // Schema: summary 20–500 chars.
 const summaryField = summary.length > 500 ? `${summary.slice(0, 497)}...` : summary;
 
-const q = (s) => `"${String(s).replace(/"/g, '\\"')}"`;
+const q = (s) => `"${String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 const yamlList = (arr, indent = '  ') => arr.map((x) => `${indent}- ${q(x)}`).join('\n');
 
 const frontmatter = [

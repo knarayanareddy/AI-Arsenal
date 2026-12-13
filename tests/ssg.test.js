@@ -89,7 +89,7 @@ test('entry pages: canonical, OG tags, static article, base href', () => {
 
   const html = fs.readFileSync(path.join(distDir, 'tools', 'alpha', 'index.html'), 'utf8');
   assert.match(html, /<base href="\.\.\/\.\.\/">/);
-  assert.match(html, new RegExp(`<link rel="canonical" href="${SITE}/tools/alpha/">`));
+  assert.ok(html.includes(`<link rel="canonical" href="${SITE}/tools/alpha/">`), "canonical present");
   assert.match(html, /<meta property="og:title" content="Alpha Tool · AI Arsenal">/);
   assert.match(html, /<meta property="og:image" content="https:\/\/knarayanareddy\.github\.io\/AI-Arsenal\/og-image\.png">/);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
@@ -109,7 +109,7 @@ test('alternatives pages: resolved pairs, self/missing excluded, sorted compare 
   alternativesSsg({ collections: ['tools'], distDir }).closeBundle();
 
   const html = fs.readFileSync(path.join(distDir, 'alternatives', 'alpha', 'index.html'), 'utf8');
-  assert.match(html, new RegExp(`<link rel="canonical" href="${SITE}/alternatives/alpha/">`));
+  assert.ok(html.includes(`<link rel="canonical" href="${SITE}/alternatives/alpha/">`), "canonical present");
   assert.match(html, /<title>Alternatives to Alpha Tool · AI Arsenal<\/title>/);
   // ghost-id does not resolve; alpha must not list itself as an alternative.
   assert.ok(!html.includes('ghost-id'));
@@ -130,7 +130,7 @@ test('site pages: compare pair, radar rings, status, sitemap URL assembly', () =
   sitePagesSsg({ collections: ['tools'], distDir }).closeBundle();
 
   const compare = fs.readFileSync(path.join(distDir, 'compare', 'alpha-vs-beta', 'index.html'), 'utf8');
-  assert.match(compare, new RegExp(`<link rel="canonical" href="${SITE}/compare/alpha-vs-beta/">`));
+  assert.ok(compare.includes(`<link rel="canonical" href="${SITE}/compare/alpha-vs-beta/">`), "canonical present");
   assert.match(compare, /Alpha Tool vs Beta Tool/);
 
   const radar = fs.readFileSync(path.join(distDir, 'radar', 'index.html'), 'utf8');
@@ -164,7 +164,7 @@ test('stack builder page: inline data, controls, match-reason markup, canonical'
   stackPageSsg({ collections: ['tools'], distDir }).closeBundle();
 
   const html = fs.readFileSync(path.join(distDir, 'stack', 'index.html'), 'utf8');
-  assert.match(html, new RegExp(`<link rel="canonical" href="${SITE}/stack/">`));
+  assert.ok(html.includes(`<link rel="canonical" href="${SITE}/stack/">`), "canonical present");
   assert.match(html, /<title>Stack Builder · AI Arsenal<\/title>/);
   assert.match(html, /id="st-category"/);
   assert.match(html, /id="st-tags"/);
