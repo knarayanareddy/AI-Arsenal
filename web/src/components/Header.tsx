@@ -83,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onOpenExplorePreview}
           title="Open interactive preview modal for tools"
-          aria-label="Open interactive preview (Command E)"
+          aria-label="⌘ E — open interactive preview"
           className="h-8 px-3 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-muted dark:text-neutral-300 text-[13px] font-medium flex items-center gap-2 transition-all group"
         >
           <Layers className="size-3.5 text-sky-500 transition-colors" />
@@ -115,7 +115,7 @@ export const Header: React.FC<HeaderProps> = ({
             aria-pressed={viewMode === 'split'}
             className={`p-1.5 rounded-md transition-all flex items-center gap-1 ${
               viewMode === 'split'
-                ? 'text-sky-600 dark:text-sky-400 bg-white/90 dark:bg-white/[0.12] shadow-2xs font-semibold'
+                ? 'text-sky-800 dark:text-sky-400 bg-white/90 dark:bg-white/[0.12] shadow-2xs font-semibold'
                 : 'text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300'
             }`}
           >

@@ -87,7 +87,7 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[13px] font-mono uppercase bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 mb-1.5">
+              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[13px] font-mono uppercase bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-400 border border-sky-200 dark:border-sky-800 mb-1.5">
                 <Sparkles className="size-3" />
                 <span>Submit to Catalog</span>
               </div>

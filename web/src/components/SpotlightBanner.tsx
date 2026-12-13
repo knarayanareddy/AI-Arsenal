@@ -56,12 +56,12 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({ onSelectItem, 
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="size-4 text-sky-600 dark:text-sky-400" />
+                    <Sparkles className="size-4 text-sky-800 dark:text-sky-400" />
                     <span className="font-semibold text-[14px] text-neutral-900 dark:text-neutral-100 group-hover:text-sky-700 dark:group-hover:text-sky-300 transition-colors">
                       {item.name || item.title}
                     </span>
                   </div>
-                  <span className="text-[13px] font-mono font-semibold tracking-wider text-sky-600 dark:text-sky-400 uppercase bg-sky-100/70 dark:bg-sky-950/80 px-1.5 py-0.5 rounded">
+                  <span className="text-[13px] font-mono font-semibold tracking-wider text-sky-800 dark:text-sky-300 uppercase bg-sky-100/70 dark:bg-sky-950/80 px-1.5 py-0.5 rounded">
                     Featured
                   </span>
                 </div>
@@ -72,7 +72,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({ onSelectItem, 
               </div>
 
               <div className="flex items-center justify-between pt-1 text-[13px]">
-                <span className="text-sky-600 dark:text-sky-400 font-medium flex items-center gap-1 group-hover:underline">
+                <span className="text-sky-800 dark:text-sky-400 font-medium flex items-center gap-1 group-hover:underline">
                   Explore preview
                   <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>

@@ -140,7 +140,7 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
         <button
           onClick={() => onOpenFullModal(item)}
           title="Expand to Full Playground (⌘ E)"
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[13px] font-mono text-neutral-600 dark:text-neutral-300 hover:text-sky-600 dark:hover:text-sky-400 glass-pill transition-all"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[13px] font-mono text-neutral-600 dark:text-neutral-300 hover:text-sky-800 dark:hover:text-sky-400 glass-pill transition-all"
         >
           <Maximize2 className="size-3" />
           <span>Full ⌘ E</span>

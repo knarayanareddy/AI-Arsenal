@@ -349,8 +349,8 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
           </div>
 
           {/* Shortcut & Scroll hint */}
-          <div className="hidden md:flex items-center gap-2 text-[13px] font-mono text-neutral-400 dark:text-neutral-500">
-            <span className="text-sky-600 dark:text-sky-400 font-medium">Scroll wheel ↕ or ← →</span>
+          <div className="hidden md:flex items-center gap-2 text-[13px] font-mono text-neutral-600 dark:text-neutral-400">
+            <span className="text-sky-800 dark:text-sky-400 font-medium">Scroll wheel ↕ or ← →</span>
             <span>•</span>
             <span className="bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 rounded text-neutral-600 dark:text-neutral-300">
               {currentIndex + 1} / {allItems.length}
@@ -409,7 +409,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
 
               {/* Live Interactive Terminal Viewport */}
               <div className="flex-1 min-h-[220px] rounded-xl bg-neutral-950 text-neutral-100 p-4 font-mono text-[13px] border border-neutral-800 shadow-inner flex flex-col justify-between">
-                <div data-terminal-scroll className="space-y-1.5 overflow-y-auto max-h-[260px]">
+                <div data-terminal-scroll tabIndex={0} role="region" aria-label="Interactive terminal output" className="space-y-1.5 overflow-y-auto max-h-[260px]">
                   <div className="text-neutral-500 flex items-center justify-between pb-2 border-b border-neutral-900 text-[13px]">
                     <span>● ${name.toLowerCase()}-runtime // interactive tty</span>
                     <span className="text-emerald-400 flex items-center gap-1">
@@ -449,7 +449,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                   <button
                     type="submit"
                     disabled={isRunning || !customPrompt.trim()}
-                    className="px-2.5 py-1 rounded bg-sky-600 text-white hover:bg-sky-500 disabled:opacity-40 transition-colors flex items-center gap-1 text-[13px]"
+                    className="px-2.5 py-1 rounded bg-sky-700 text-white hover:bg-sky-600 disabled:opacity-40 transition-colors flex items-center gap-1 text-[13px]"
                   >
                     <Send className="size-3" />
                     <span>Run</span>
@@ -485,7 +485,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                   </button>
                 </div>
 
-                <pre className="text-[13px] font-mono text-neutral-800 dark:text-neutral-200 overflow-x-auto p-2.5 rounded-lg bg-white dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800/60 leading-relaxed">
+                <pre tabIndex={0} role="region" aria-label="Code example" className="text-[13px] font-mono text-neutral-800 dark:text-neutral-200 overflow-x-auto p-2.5 rounded-lg bg-white dark:bg-neutral-950 border border-neutral-200/60 dark:border-neutral-800/60 leading-relaxed">
                   <code>{getCodeSnippet()}</code>
                 </pre>
               </div>
@@ -524,7 +524,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                         item.enrichment_status === 'verified'
                           ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900'
                           : item.enrichment_status === 'reviewed'
-                            ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-800'
+                            ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-400 border-sky-200 dark:border-sky-800'
                             : 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-900'
                       }`}
                     >
@@ -639,7 +639,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50">
                   <div className="text-[13px] font-mono uppercase text-neutral-400">Latency Score</div>
-                  <div className="text-[20px] font-bold text-sky-600 dark:text-sky-400 mt-1">9.6 / 10</div>
+                  <div className="text-[20px] font-bold text-sky-800 dark:text-sky-400 mt-1">9.6 / 10</div>
                   <div className="w-full bg-neutral-200 dark:bg-neutral-700 h-1.5 rounded-full mt-2 overflow-hidden">
                     <div className="bg-sky-500 h-full rounded-full" style={{ width: '96%' }} />
                   </div>

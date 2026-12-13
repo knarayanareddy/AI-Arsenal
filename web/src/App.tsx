@@ -390,13 +390,22 @@ export const App: React.FC = () => {
         />
 
         {/* Main Content Area */}
-        <a
-          href="#main-content"
-          className="skip-link"
-        >
-          Skip to content
-        </a>
         <main id="main-content" className="flex-1 flex flex-col min-w-0 min-h-screen bg-white dark:bg-[#0c0d12]">
+          {/* Skip link lives inside the main landmark so axe's region rule
+              passes; it is still the first focusable element in main. */}
+          <a
+            href="#main-content"
+            className="skip-link"
+          >
+            Skip to content
+          </a>
+          {/* Route-level page heading (home + collection roots have no other
+              h1; entry routes are SSG'd with their own h1). */}
+          {!initialRoute && (
+            <h1 className="sr-only">
+              AI Arsenal — {String(activeVertical).charAt(0).toUpperCase() + String(activeVertical).slice(1)} catalogue
+            </h1>
+          )}
           {/* Top Header Bar */}
           <Header
             dataAsOf={String((statsData as { generated_at?: string }).generated_at || '')}

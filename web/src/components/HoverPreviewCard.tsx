@@ -194,7 +194,7 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
             <span className="text-neutral-400 truncate max-w-[140px]">
               {category}
             </span>
-            <span className="text-sky-600 dark:text-sky-400 font-medium flex items-center gap-1">
+            <span className="text-sky-800 dark:text-sky-400 font-medium flex items-center gap-1">
               <Layers className="size-3" />
               <span>Click or ⌘ E to inspect</span>
             </span>

@@ -27,19 +27,21 @@ export const FloatingAdPill: React.FC<FloatingAdPillProps> = ({ onSelectItem, al
   return (
     <aside aria-label="Featured recommendation" className="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 animate-pill">
       {/* Main Pill */}
-      <div 
-        role="button"
-        tabIndex={0}
-        onClick={() => onSelectItem(current)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onSelectItem(current);
-          }
-        }}
-        className="group cursor-pointer bg-white dark:bg-[#12131a] border border-neutral-200/90 dark:border-neutral-700/80 shadow-xl hover:shadow-2xl rounded-2xl px-3.5 py-2 flex flex-col items-center gap-1.5 transition-all max-w-[340px] sm:max-w-[400px]"
-      >
-        <div className="flex items-center gap-3 w-full">
+      <div className="group bg-white dark:bg-[#12131a] border border-neutral-200/90 dark:border-neutral-700/80 shadow-xl hover:shadow-2xl rounded-2xl px-3.5 py-2 flex flex-col items-center gap-1.5 transition-all max-w-[340px] sm:max-w-[400px]">
+        {/* Interactive surface: the carousel dots below are siblings, so no
+            interactive control ends up nested inside this button. */}
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => onSelectItem(current)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSelectItem(current);
+            }
+          }}
+          className="flex items-center gap-3 w-full cursor-pointer rounded-xl -mx-1 px-1"
+        >
           {/* Icon */}
           <div className="size-8 rounded-lg bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex items-center justify-center font-mono font-bold text-[13px] shrink-0 shadow-2xs">
             {(current.name || current.title || '?').slice(0, 2).toUpperCase()}
@@ -48,10 +50,10 @@ export const FloatingAdPill: React.FC<FloatingAdPillProps> = ({ onSelectItem, al
           {/* Details */}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-[13px] text-neutral-900 dark:text-neutral-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+              <span className="font-semibold text-[13px] text-neutral-900 dark:text-neutral-100 group-hover:text-sky-800 dark:group-hover:text-sky-400 transition-colors">
                 {current.name || current.title}
               </span>
-              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950 px-1 py-0.2 rounded border border-sky-200 dark:border-sky-800">
+              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-sky-800 dark:text-sky-400 bg-sky-50 dark:bg-sky-950 px-1 py-0.2 rounded border border-sky-200 dark:border-sky-800">
                 Featured
               </span>
             </div>
