@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-13T10:18:28.192Z",
+  "generated_at": "2026-12-13T20:05:15.654Z",
   "tags": [
     {
       "id": "agents",
@@ -615,6 +615,17 @@
         "vllm",
         "vortex",
         "whale"
+      ]
+    },
+    {
+      "id": "catalogue",
+      "label": "Catalogue",
+      "count": 1,
+      "types": {
+        "digest": 1
+      },
+      "entries": [
+        "2026-12"
       ]
     },
     {
@@ -1249,6 +1260,17 @@
         "weaviate",
         "x-anylabeling",
         "zvec"
+      ]
+    },
+    {
+      "id": "enrichment",
+      "label": "Enrichment",
+      "count": 1,
+      "types": {
+        "digest": 1
+      },
+      "entries": [
+        "2026-12"
       ]
     },
     {
@@ -4839,15 +4861,16 @@
     {
       "id": "trending",
       "label": "Trending",
-      "count": 7,
+      "count": 8,
       "types": {
-        "digest": 1,
+        "digest": 2,
         "community": 1,
         "trend": 4,
         "guide": 1
       },
       "entries": [
         "2026-07",
+        "2026-12",
         "ai-weekly",
         "github-trending",
         "hall-of-fame",

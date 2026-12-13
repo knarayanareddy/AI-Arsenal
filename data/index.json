@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generated_at": "2026-12-13T10:18:28.192Z",
+    "generated_at": "2026-12-13T20:05:15.654Z",
     "total_projects": 511,
     "total_tools": 305,
     "total_papers": 138,
     "total_tips": 171,
     "total_people": 25,
-    "total_digests": 1,
+    "total_digests": 2,
     "total_guides": 60,
     "total_build_examples": 11,
     "total_architectures": 29,
@@ -30,6 +30,25 @@
       "path": "content/digests/2026-07/digest.md",
       "url": "content/digests/2026-07/digest",
       "last_updated": "2026-07-07",
+      "category": null,
+      "maturity": null,
+      "cost_model": null,
+      "status": null,
+      "featured": false
+    },
+    {
+      "id": "2026-12",
+      "type": "digest",
+      "name": "AI Arsenal Digest — 2026-12",
+      "description": "2026-12 digest: 2 new entries (2 tools), trending leader 9router, enrichment 647 done / 709 queued. Catalogue total 1356 entries.",
+      "tags": [
+        "trending",
+        "catalogue",
+        "enrichment"
+      ],
+      "path": "content/digests/2026-12/digest.md",
+      "url": "content/digests/2026-12/digest",
+      "last_updated": "2026-12-13",
       "category": null,
       "maturity": null,
       "cost_model": null,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-13T18:01:57.919Z",
+  "generated_at": "2026-12-13T20:05:21.560Z",
   "config": {
     "document": {
       "id": "id",
@@ -53,7 +53,7 @@
       "paper": 138,
       "tip": 171,
       "person": 25,
-      "digest": 1,
+      "digest": 2,
       "guide": 60,
       "build-example": 11,
       "architecture": 29,
@@ -125,7 +125,9 @@
       "serverless": 10,
       "triton": 1,
       "sota": 1,
-      "trending": 7,
+      "trending": 8,
+      "catalogue": 1,
+      "enrichment": 1,
       "new-arrival": 1
     },
     "categories": {
@@ -370,6 +372,21 @@
       "path": "content/digests/2026-07/digest.md",
       "url": "content/digests/2026-07/digest",
       "body": "TL;DR This is the July 2026 Arsenal digest (period 2026 07, published 2026 07 07). By the numbers: Benchmarks: +15 entries this month → 30 total across all 7 categories. Trending: launched as a first class trend vertical (schema + taxonomy + migration guard + CI). Skills: 8 guides across 4 learning paths ; the previously empty by role section now has an entry. Catalog totals: 69 projects, 93 tools, 25 papers, 102 tips, 26 guides, 14 architectures, 23 community, 30 benchmarks, 4 trending. Maintainers should review and extend the \"Top\" selections below before publishing. Top Projects Qdrant — o…"
+    },
+    {
+      "id": "2026-12",
+      "type": "digest",
+      "name": "AI Arsenal Digest — 2026-12",
+      "title": "AI Arsenal Digest — 2026-12",
+      "description": "2026-12 digest: 2 new entries (2 tools), trending leader 9router, enrichment 647 done / 709 queued. Catalogue total 1356 entries.",
+      "tags": [
+        "trending",
+        "catalogue",
+        "enrichment"
+      ],
+      "path": "content/digests/2026-12/digest.md",
+      "url": "content/digests/2026-12/digest",
+      "body": "TL;DR 2026 12 at a glance: 2 new entries this month (2 tools) Trending leader: 9router (55/100 trending score) Enrichment queue: 647 entries done, 709 still need work Catalogue total: 1356 entries across 13 collections Trending projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent rules books — trending 55/100 5. AgentScope — trending 55/100 New tools this month Orkas — MIT licensed desktop app where a Commander coordinates 16 built in specialists plus Claude Code and Codex around projects, to dos and scheduled automations Xquik — Hoste…"
     },
     {
       "id": "2fastlabs-agent-squad",
