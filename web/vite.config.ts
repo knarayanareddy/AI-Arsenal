@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { COLLECTIONS } from './src/collections';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const rootDataDir = path.resolve(here, '../data');
@@ -61,8 +62,77 @@ function serveRootData() {
   };
 }
 
+/**
+ * SSG per-entry URLs: emit dist/{collection}/{id}/index.html for every
+ * entry (1,354 pages) so each one has a stable, shareable, crawlable URL
+ * (/tools/vllm/, /projects/aim/, …) instead of only existing behind the
+ * SPA's client-side state.
+ *
+ * Each page is the app shell with:
+ *  - <base href="../../"> so the relative asset URLs (vite base './')
+ *    resolve back to the site root from the two-level deep path;
+ *  - a per-entry <title> and meta description.
+ *
+ * Runs after serveRootData's closeBundle (plugin order), which copies
+ * data/*.json into dist/data.
+ */
+function entryPageSsg() {
+  const escapeHtml = (s: string) =>
+    s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  return {
+    name: 'entry-page-ssg',
+    closeBundle() {
+      const distDir = path.resolve(here, 'dist');
+      const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+      let count = 0;
+      for (const collection of COLLECTIONS) {
+        const dataFile = path.join(distDir, 'data', `${collection}.json`);
+        if (!fs.existsSync(dataFile)) {
+          console.warn(`[ssg] missing data file for collection "${collection}"`);
+          continue;
+        }
+        const json = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+        const items: Array<Record<string, unknown>> = Array.isArray(json)
+          ? json
+          : json.items || [];
+        for (const item of items) {
+          const id = item.id as string | undefined;
+          if (!id) continue;
+          const title = escapeHtml(
+            String(item.name || item.title || id).replace(/\s+/g, ' ').trim()
+          );
+          const desc = escapeHtml(
+            String(item.summary || item.description || '')
+              .replace(/\s+/g, ' ')
+              .trim()
+          ).slice(0, 200);
+          let html = indexHtml
+            .replace('<head>', '<head>\n    <base href="../../">')
+            .replace(/<title>[^<]*<\/title>/, `<title>${title} · AI Arsenal</title>`);
+          if (desc) {
+            html = html.replace(
+              /(<meta name="description" content=")[^"]*(")/,
+              `$1${desc}$2`
+            );
+          }
+          const dir = path.join(distDir, collection, id);
+          fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(path.join(dir, 'index.html'), html);
+          count++;
+        }
+      }
+      console.log(`[ssg] generated ${count} entry pages under dist/`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), serveRootData()],
+  plugins: [react(), serveRootData(), entryPageSsg()],
   base: './',
   server: {
     port: 3005,

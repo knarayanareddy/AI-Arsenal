@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Sidebar, SectionCategory } from './components/Sidebar';
 import { Header } from './components/Header';
 import { SpotlightBanner } from './components/SpotlightBanner';
@@ -13,22 +13,15 @@ import { AgentModal } from './components/AgentModal';
 import { VerticalId, EntryItem } from './types';
 import { Loader2, AlertTriangle, RefreshCw } from 'lucide-react';
 import Lenis from 'lenis';
+import { parsePath, getBase, entryPath, itemMatchesCollection, EntryRoute } from './router';
 // Single source of truth for every count shown in the UI — imported at build
 // time from the generated data layer so the sidebar can never disagree with
 // data/stats.json (review finding: hand-typed counts drifted to 199/201/200+).
 import statsData from '../../data/stats.json';
 
-const VERTICAL_DATA_FILES: Record<VerticalId, string> = {
-  projects: './data/projects.json',
-  tools: './data/tools.json',
-  papers: './data/papers.json',
-  architectures: './data/architectures.json',
-  tips: './data/tips.json',
-  guides: './data/guides.json',
-  benchmarks: './data/benchmarks.json',
-  people: './data/people.json',
-};
-
+// Collections are loaded through loadCollection() (below) so the vertical
+// loaders, the project/tool prefetch, and deep links all share one in-flight
+// request per file instead of fetching the same JSON two or three times.
 export const App: React.FC = () => {
   const [activeVertical, setActiveVertical] = useState<VerticalId>('projects');
   const [activeSection, setActiveSection] = useState<string>('');
@@ -96,6 +89,54 @@ export const App: React.FC = () => {
   const [submitModalOpen, setSubmitModalOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
+  // ---- Collection loading (shared by verticals, prefetch, deep links) ----
+  const collectionCache = useRef<Record<string, EntryItem[]>>({});
+  const collectionInflight = useRef<Record<string, Promise<EntryItem[]>>>({});
+  const loadCollection = (collection: string): Promise<EntryItem[]> => {
+    const cached = collectionCache.current[collection];
+    if (cached) return Promise.resolve(cached);
+    const inflight = collectionInflight.current[collection];
+    if (inflight) return inflight;
+    const url = `${getBase()}data/${collection}.json`;
+    const promise = fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+        return res.json();
+      })
+      .then((data) => {
+        const items: EntryItem[] = data.items || data;
+        collectionCache.current[collection] = items;
+        delete collectionInflight.current[collection];
+        return items;
+      })
+      .catch((err) => {
+        delete collectionInflight.current[collection];
+        throw err;
+      });
+    collectionInflight.current[collection] = promise;
+    return promise;
+  };
+
+  // ---- Per-entry URLs (SSG: dist/{collection}/{id}/index.html) ----------
+  const [initialRoute] = useState<EntryRoute | null>(
+    () => parsePath(window.location.pathname).route
+  );
+
+  // Keep the pathname in sync with the open entry (and back to the site root
+  // when it closes). Compared against the current pathname so route-driven
+  // selections (initial load, popstate) never push a duplicate entry.
+  useEffect(() => {
+    const { base, route } = parsePath(window.location.pathname);
+    if (selectedItem) {
+      const target = entryPath(selectedItem.entry_type, selectedItem.id);
+      if (target && target !== window.location.pathname) {
+        window.history.pushState({}, '', target);
+      }
+    } else if (route) {
+      window.history.pushState({}, '', base);
+    }
+  }, [selectedItem]);
+
   // Theme synchronization (Default is Light Mode to match Designeer)
   useEffect(() => {
     if (isDark) {
@@ -135,14 +176,8 @@ export const App: React.FC = () => {
 
     setLoading(true);
     setLoadError(null);
-    const file = VERTICAL_DATA_FILES[activeVertical];
-    fetch(file)
-      .then((res) => {
-        if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-        return res.json();
-      })
-      .then((data) => {
-        const items = data.items || data;
+    loadCollection(activeVertical)
+      .then((items) => {
         setVerticalData((prev) => ({
           ...prev,
           [activeVertical]: items,
@@ -150,8 +185,8 @@ export const App: React.FC = () => {
         setLoading(false);
       })
       .catch((err) => {
-        console.error(`Error loading ${file}:`, err);
-        setLoadError(`Could not load the ${activeVertical} dataset (${file}).`);
+        console.error(`Error loading ${activeVertical}:`, err);
+        setLoadError(`Could not load the ${activeVertical} dataset (data/${activeVertical}.json).`);
         setLoading(false);
       });
   }, [activeVertical, reloadTick]);
@@ -159,21 +194,20 @@ export const App: React.FC = () => {
   // Pre-fetch projects and tools for immediate search
   useEffect(() => {
     if (verticalData.projects.length === 0) {
-      fetch(VERTICAL_DATA_FILES.projects)
-        .then((res) => res.json())
-        .then((data) => {
-          setVerticalData((prev) => ({ ...prev, projects: data.items || data }));
+      loadCollection('projects')
+        .then((items) => {
+          setVerticalData((prev) => ({ ...prev, projects: items }));
         })
         .catch((err) => console.warn('Prefetch of projects dataset failed:', err));
     }
     if (verticalData.tools.length === 0) {
-      fetch(VERTICAL_DATA_FILES.tools)
-        .then((res) => res.json())
-        .then((data) => {
-          setVerticalData((prev) => ({ ...prev, tools: data.items || data }));
+      loadCollection('tools')
+        .then((items) => {
+          setVerticalData((prev) => ({ ...prev, tools: items }));
         })
         .catch((err) => console.warn('Prefetch of tools dataset failed:', err));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const allLoadedItems = useMemo(() => {
@@ -181,6 +215,60 @@ export const App: React.FC = () => {
   }, [verticalData]);
 
   const currentItems = verticalData[activeVertical] || [];
+
+  // Deep link: open the entry the URL points at (waits for the prefetch of
+  // vertical collections; loads the file on demand for the other collections).
+  useEffect(() => {
+    if (!initialRoute) return;
+    const find = (items: EntryItem[]) =>
+      items.find(
+        (i) => i.id === initialRoute.id && itemMatchesCollection(i, initialRoute.collection)
+      );
+    const loaded = find(allLoadedItems);
+    if (loaded) {
+      setSelectedItem(loaded);
+      return;
+    }
+    loadCollection(initialRoute.collection)
+      .then((items) => {
+        const found = find(items);
+        if (found) setSelectedItem(found);
+        else
+          console.warn(
+            `Deep link: entry "${initialRoute.id}" not found in ${initialRoute.collection}`
+          );
+      })
+      .catch((err) => console.warn('Deep link: collection load failed', err));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialRoute, allLoadedItems]);
+
+  // Browser back/forward re-applies the route.
+  useEffect(() => {
+    const onPopState = () => {
+      const { route } = parsePath(window.location.pathname);
+      if (!route) {
+        setSelectedItem(null);
+        return;
+      }
+      const find = (items: EntryItem[]) =>
+        items.find((i) => i.id === route.id && itemMatchesCollection(i, route.collection));
+      const loaded = find(allLoadedItems);
+      if (loaded) {
+        setSelectedItem(loaded);
+        return;
+      }
+      loadCollection(route.collection)
+        .then((items) => {
+          const found = find(items);
+          if (found) setSelectedItem(found);
+          else console.warn(`History: entry "${route.id}" not found in ${route.collection}`);
+        })
+        .catch((err) => console.warn('History: collection load failed', err));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allLoadedItems]);
 
   // Normalized search haystack for section matching. Papers carry title/tldr
   // instead of name/description and tools carry phase/stack/job instead of

@@ -24,6 +24,8 @@ export interface Approach {
 
 export interface EntryItem {
   id: string;
+  /** Singular collection type as stored by the data layer ("project", "tool", …). */
+  entry_type?: string;
   name?: string;
   title?: string;
   description?: string;
