@@ -51,7 +51,17 @@ if (fs.existsSync(altDir)) {
 }
 
 const SITE = 'https://knarayanareddy.github.io/AI-Arsenal/';
+const onActions = process.env.GITHUB_ACTIONS === 'true';
+/** Emit a GitHub Actions annotation so violations show up in the check UI
+ *  (the raw job log lives on blob storage that is not always fetchable). */
+const annotate = (msg) => {
+  if (onActions) console.log(`::error::${msg.replace(/\r?\n/g, ' | ')}`);
+};
 let failures = 0;
+
+if (onActions) {
+  console.log(`node ${process.version}; pages under test:`);
+}
 
 for (const file of pages) {
   const rel = path.relative(dist, path.dirname(file)).split(path.sep).join('/');
@@ -63,19 +73,33 @@ for (const file of pages) {
     pretendToBeVisual: true,
   });
   dom.window.eval(axe.source);
-  const results = await dom.window.axe.run(dom.window.document, {
-    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
-    rules: { 'color-contrast': { enabled: false } },
-  });
+  let results;
+  try {
+    results = await dom.window.axe.run(dom.window.document, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+      rules: { 'color-contrast': { enabled: false } },
+    });
+  } catch (err) {
+    annotate(`axe crashed on ${pageUrl}: ${err && err.message ? err.message : err}`);
+    console.error(`axe crashed on ${pageUrl}:`, err);
+    failures++;
+    continue;
+  }
   const relFile = path.relative(path.resolve(here, '..'), file);
+  if (onActions) console.log(`page: ${relFile} (${pageUrl}, ${html.length} bytes)`);
   if (results.violations.length === 0) {
     console.log(`PASS  ${relFile} (${pageUrl})`);
     continue;
   }
   failures += results.violations.length;
   console.error(`FAIL  ${relFile} (${pageUrl})`);
+  annotate(`axe FAIL on ${relFile}`);
   for (const v of results.violations) {
     console.error(`  [${v.impact}] ${v.id}: ${v.help}`);
+    annotate(
+      `axe ${v.id} (${v.impact}) on ${relFile}: ${v.help} — ` +
+        v.nodes.slice(0, 5).map((n) => n.target.join(' ')).join(', ')
+    );
     for (const node of v.nodes.slice(0, 5)) {
       console.error(`    - ${node.target.join(' ')}`);
     }
@@ -85,6 +109,7 @@ for (const file of pages) {
 
 if (failures) {
   console.error(`\ncheck-a11y: ${failures} violation(s) across ${pages.length} page(s).`);
+  annotate(`check-a11y: ${failures} violation(s) across ${pages.length} page(s)`);
   process.exit(1);
 }
 console.log(`\ncheck-a11y: ${pages.length} page(s), no WCAG A/AA violations.`);
