@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-12T20:46:51.259Z",
+  "generated_at": "2026-12-13T09:44:28.160Z",
   "config": {
     "document": {
       "id": "id",
@@ -194,13 +194,13 @@
     "cost_model": {
       "open-source": 662,
       "self-hostable": 24,
-      "freemium": 82,
+      "freemium": 81,
       "usage-based": 34,
-      "paid": 12
+      "paid": 13
     },
     "status": {
-      "active": 960,
-      "archived": 23,
+      "active": 959,
+      "archived": 24,
       "deprecated": 2,
       "watching": 22,
       "reviewed": 3,
@@ -15713,7 +15713,7 @@
       "type": "project",
       "name": "Dify",
       "title": "Dify",
-      "description": "Visual platform for building agentic workflows, RAG apps, chatbots, and AI automations",
+      "description": "Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API",
       "tags": [
         "agents",
         "orchestration",
@@ -15758,8 +15758,8 @@
       "url": "content/projects/frameworks/dify",
       "boost_title": "Dify",
       "boost_tags": "agents orchestration rag cloud",
-      "boost_description": "Visual platform for building agentic workflows, RAG apps, chatbots, and AI automations",
-      "body": "Dify Visual platform for building agentic workflows, RAG apps, chatbots, and AI automations agents orchestration rag cloud agents agent-frameworks Overview An open source platform for building LLM applications through a visual workflow builder, combining RAG pipeline construction, agent orchestration, and prompt management in a single self hostable product. Why it's in the Arsenal The case for Dify rests on its documentation and observed adoption rather than on a controlled comparison here, so the sections below state what it claims to do and what adopting it would commit you to. Architecture Applications are built as node based visual workflows (similar in spirit to a flowchart) connecting LLM calls, retrieval steps, tool calls, and co…"
+      "boost_description": "Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API",
+      "body": "Dify Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API agents orchestration rag cloud agents agent-frameworks Overview An open source platform for building LLM applications through a visual workflow builder, combining RAG pipeline construction, agent orchestration, and prompt management in a single self hostable product. Why it's in the Arsenal Dify is catalogued because it is the platform most often reached for when the person who owns the prompt is not an engineer. That single fact explains both its feature set — canvas, RAG pipeline, model routing, observability — and its licence, which restricts reselling it as a service. Architecture Applications are built as node based visual workflows (similar…"
     },
     {
       "id": "dlt",
@@ -18033,7 +18033,7 @@
       "type": "project",
       "name": "ExLlamaV2",
       "title": "ExLlamaV2",
-      "description": "Consumer-GPU-focused inference library with the EXL2 variable-bitrate quantization format for running large models on limited VRAM",
+      "description": "Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI",
       "tags": [
         "inference",
         "quantization",
@@ -18043,7 +18043,7 @@
       "subcategory": "inference-engines",
       "maturity": "production",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "archived",
       "phase": "inference-engine",
       "audience": null,
       "domain": [
@@ -18076,8 +18076,8 @@
       "url": "content/projects/inference-engines/exllamav2",
       "boost_title": "ExLlamaV2",
       "boost_tags": "inference quantization local",
-      "boost_description": "Consumer-GPU-focused inference library with the EXL2 variable-bitrate quantization format for running large models on limited VRAM",
-      "body": "ExLlamaV2 Consumer-GPU-focused inference library with the EXL2 variable-bitrate quantization format for running large models on limited VRAM inference quantization local llms inference-engines Overview An inference library optimized for running quantized LLMs on consumer GPUs, built around the EXL2 format: weights are quantized with variable bitrates (mixing 2–8 bits within the same model, allocated by measured sensitivity), which delivers better quality at aggressive compression than uniform formats. The successor ExLlamaV3 introduces the QTIP based EXL3 format. Why it's in the Arsenal ExLlamaV2 appears in this catalog as a reference point for the inference engine phase; the useful question is which hardware and load it is good for, since that is what separates runtimes in practic…"
+      "boost_description": "Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI",
+      "body": "ExLlamaV2 Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI inference quantization local llms inference-engines Overview An inference library optimized for running quantized LLMs on consumer GPUs, built around the EXL2 format: weights are quantized with variable bitrates (mixing 2–8 bits within the same model, allocated by measured sensitivity), which delivers better quality at aggressive compression than uniform formats. The successor ExLlamaV3 introduces the QTIP based EXL3 format. Why it's in the Arsenal ExLlamaV2 appears in this catalog as a reference point for the inference engine phase; the useful question is which hardware and load it is good for, since that is what separates runtimes in practic…"
     },
     {
       "id": "exo",
@@ -19634,7 +19634,7 @@
       "type": "project",
       "name": "Flyte",
       "title": "Flyte",
-      "description": "A Kubernetes-native workflow orchestration platform for data and ML, offering strongly-typed, versioned",
+      "description": "Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced",
       "tags": [
         "self-hosted",
         "fine-tuning"
@@ -19676,8 +19676,8 @@
       "url": "content/projects/frameworks/flyte",
       "boost_title": "Flyte",
       "boost_tags": "self-hosted fine-tuning",
-      "boost_description": "A Kubernetes-native workflow orchestration platform for data and ML, offering strongly-typed, versioned",
-      "body": "Flyte A Kubernetes-native workflow orchestration platform for data and ML, offering strongly-typed, versioned self-hosted fine-tuning data-pipelines platforms Overview Flyte is a Kubernetes native workflow orchestration platform for data and machine learning pipelines. Authored in Python (with a Go control plane) it emphasizes strongly typed, versioned, and reproducible workflows: each task declares typed inputs and outputs, results are cached and versioned, and the platform executes tasks as containers on Kubernetes with scaling, retries, and lineage tracking. Why it's in the Arsenal Reproducibility and scale are central to production ML, and Flyte is a mature, Kubernetes native orchestrator built specifically for typed, versioned data/ML workflow…"
+      "boost_description": "Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced",
+      "body": "Flyte Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced self-hosted fine-tuning data-pipelines platforms Overview Flyte is a Kubernetes native workflow orchestration platform for data and machine learning pipelines. Authored in Python (with a Go control plane) it emphasizes strongly typed, versioned, and reproducible workflows: each task declares typed inputs and outputs, results are cached and versioned, and the platform executes tasks as containers on Kubernetes with scaling, retries, and lineage tracking. Why it's in the Arsenal Reproducibility and scale are central to production ML, and Flyte is a mature, Kubernetes native orchestrator built specifically for typed, versioned data/ML workflow…"
     },
     {
       "id": "frames",
@@ -34004,7 +34004,7 @@
       "type": "tool",
       "name": "LoRAX",
       "title": "LoRAX",
-      "description": "Multi-LoRA inference server that serves thousands of fine-tuned adapters on a single base model and GPU",
+      "description": "Archived multi-LoRA inference server that pioneered adapter multiplexing — read it as the reference design; serve adapters with vLLM or SGLang instead",
       "tags": [
         "inference",
         "fine-tuning",
@@ -34045,8 +34045,8 @@
       "url": "content/tools/serving-and-deployment/lorax",
       "boost_title": "LoRAX",
       "boost_tags": "inference fine-tuning self-hosted efficiency",
-      "boost_description": "Multi-LoRA inference server that serves thousands of fine-tuned adapters on a single base model and GPU",
-      "body": "LoRAX Multi-LoRA inference server that serves thousands of fine-tuned adapters on a single base model and GPU inference fine-tuning self-hosted efficiency TL;DR: the production serving entry for LoRAX. Multi LoRA inference server that serves thousands of fine tuned adapters on a single base model and GPU — the deciding factor is operational cost and what you have to run, not the feature list. Overview LoRAX (LoRA eXchange), from Predibase, is an inference server (forked from HF text generation inference) designed around adapter multiplexing: it keeps one base model resident and dynamically loads LoRA adapters per request, batching requests for different adapters into the same forward pass via heterogeneous continuous batching and SGMV kernels (…"
+      "boost_description": "Archived multi-LoRA inference server that pioneered adapter multiplexing — read it as the reference design; serve adapters with vLLM or SGLang instead",
+      "body": "LoRAX Archived multi-LoRA inference server that pioneered adapter multiplexing — read it as the reference design; serve adapters with vLLM or SGLang instead inference fine-tuning self-hosted efficiency TL;DR: the reference design for multi LoRA serving, not a deployment target. The repository is archived: read it to understand adapter multiplexing, then run vLLM or SGLang multi LoRA, which absorbed the technique and are still maintained. Overview LoRAX (LoRA eXchange), from Predibase, is an inference server (forked from HF text generation inference) designed around adapter multiplexing: it keeps one base model resident and dynamically loads LoRA adapters per request, batching requests for different adapters into the same forward pass via heterogeneous continuous batching and SGMV kernels (…"
     },
     {
       "id": "ltx-2",
@@ -34211,7 +34211,7 @@
       "type": "project",
       "name": "Lunary",
       "title": "Lunary",
-      "description": "Open-source LLM observability and analytics platform for chatbots, RAG apps, and prompts",
+      "description": "Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC",
       "tags": [
         "observability",
         "tracing",
@@ -34221,7 +34221,7 @@
       "category": "observability",
       "subcategory": "tracing",
       "maturity": "production",
-      "cost_model": "freemium",
+      "cost_model": "paid",
       "status": "active",
       "phase": "benchmark-and-eval",
       "audience": null,
@@ -34229,8 +34229,8 @@
         "language"
       ],
       "relation_to_stack": [
-        "deploy-as-is",
-        "build-on-top"
+        "build-on-top",
+        "deploy-as-is"
       ],
       "practical_applicability": null,
       "result_status": null,
@@ -34255,8 +34255,8 @@
       "url": "content/projects/benchmarks-and-evals/lunary",
       "boost_title": "Lunary",
       "boost_tags": "observability tracing rag cloud",
-      "boost_description": "Open-source LLM observability and analytics platform for chatbots, RAG apps, and prompts",
-      "body": "Lunary Open-source LLM observability and analytics platform for chatbots, RAG apps, and prompts observability tracing rag cloud observability tracing Overview An open source LLM observability platform offering tracing, analytics, and prompt management, occupying a similar niche to Langfuse and Helicone with a smaller public/community footprint. Why it's in the Arsenal The case for Lunary rests on its documentation and observed adoption rather than on a controlled comparison here, so the sections below state what it claims to do and what adopting it would commit you to. Architecture Provides SDK based instrumentation for capturing traces and analytics from LLM applications, plus prompt management features, following the general pattern of t…"
+      "boost_description": "Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC",
+      "body": "Lunary Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC observability tracing rag cloud observability tracing Overview Lunary is a commercial observability platform for conversational AI products, and its centre of gravity is different from the tracing first platforms it competes with. The screens are chat replays, user satisfaction, topic classification and cost analytics; agent tracing and prompt templates sit alongside them rather than defining the product. Integration is a monitoring wrapper: lunary.monitor(client) around an OpenAI style client captures requests without restructuring application code, and the SDK family spans Python and JavaScript with connectors for the major providers and frame…"
     },
     {
       "id": "madaan-2023-self-refine",
@@ -34642,7 +34642,7 @@
       "type": "project",
       "name": "Marker",
       "title": "Marker",
-      "description": "Deep-learning PDF-to-markdown converter that handles tables, equations, and layout with optional LLM-assisted accuracy boosts",
+      "description": "Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode",
       "tags": [
         "data",
         "rag",
@@ -34686,8 +34686,8 @@
       "url": "content/projects/data-and-retrieval/marker",
       "boost_title": "Marker",
       "boost_tags": "data rag llm",
-      "boost_description": "Deep-learning PDF-to-markdown converter that handles tables, equations, and layout with optional LLM-assisted accuracy boosts",
-      "body": "Marker Deep-learning PDF-to-markdown converter that handles tables, equations, and layout with optional LLM-assisted accuracy boosts data rag llm data-pipelines document-processing Overview A document conversion tool that turns PDFs, images, EPUBs, and office documents into clean Markdown, JSON, or HTML using a pipeline of purpose trained deep learning models: layout detection, OCR, reading order resolution, table structure recovery, and LaTeX equation conversion. An optional use llm mode merges model output with LLM passes for the hardest structures (complex merged cell tables, inline math). Why it's in the Arsenal Marker appears in this catalog as a reference point for the data and retrieval phase; the useful question is what your corpus does to it that its own test d…"
+      "boost_description": "Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode",
+      "body": "Marker Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode data rag llm data-pipelines document-processing Overview A document conversion tool that turns PDFs, images, EPUBs, and office documents into clean Markdown, JSON, or HTML using a pipeline of purpose trained deep learning models: layout detection, OCR, reading order resolution, table structure recovery, and LaTeX equation conversion. An optional use llm mode merges model output with LLM passes for the hardest structures (complex merged cell tables, inline math). Why it's in the Arsenal Marker appears in this catalog as a reference point for the data and retrieval phase; the useful question is what your corpus does to it that its own test d…"
     },
     {
       "id": "markitdown",
@@ -36483,7 +36483,7 @@
       "type": "project",
       "name": "MetaGPT",
       "title": "MetaGPT",
-      "description": "Multi-agent framework that simulates software-company roles for natural-language programming",
+      "description": "Research framework encoding software-team SOPs as role-based agents that turn a one-line requirement into specs and code; last pushed January 2026",
       "tags": [
         "agents",
         "orchestration",
@@ -36528,8 +36528,8 @@
       "url": "content/projects/frameworks/metagpt",
       "boost_title": "MetaGPT",
       "boost_tags": "agents orchestration planning code-gen",
-      "boost_description": "Multi-agent framework that simulates software-company roles for natural-language programming",
-      "body": "MetaGPT Multi-agent framework that simulates software-company roles for natural-language programming agents orchestration planning code-gen agents agent-frameworks Overview A multi agent framework that assigns LLM agents distinct software company roles (product manager, architect, engineer, QA) and has them collaborate through a structured 'standard operating procedure' to turn a one line requirement into working software. Why it's in the Arsenal MetaGPT is catalogued here on the strength of its own documentation and public record, not on independent measurement — treat the claims below as what the project states about itself until you have run it. Architecture Agents are organized into role based pipelines mirroring a software team's division of labor;…"
+      "boost_description": "Research framework encoding software-team SOPs as role-based agents that turn a one-line requirement into specs and code; last pushed January 2026",
+      "body": "MetaGPT Research framework encoding software-team SOPs as role-based agents that turn a one-line requirement into specs and code; last pushed January 2026 agents orchestration planning code-gen agents agent-frameworks Overview A multi agent framework that assigns LLM agents distinct software company roles (product manager, architect, engineer, QA) and has them collaborate through a structured 'standard operating procedure' to turn a one line requirement into working software. Why it's in the Arsenal MetaGPT is catalogued here on the strength of its own documentation and public record, not on independent measurement — treat the claims below as what the project states about itself until you have run it. Architecture Agents are organized into role based pipelines mirroring a software team's division of labor;…"
     },
     {
       "id": "microsoft-agent-framework",
@@ -42422,7 +42422,7 @@
       "type": "project",
       "name": "OpenHands",
       "title": "OpenHands",
-      "description": "AI software engineering agent platform for coding, terminal work, browser actions, and automation",
+      "description": "Self-hosted Agent Canvas that runs OpenHands, Claude Code, Codex or any ACP agent across local, Docker, VM and cloud backends, with Slack/GitHub automations",
       "tags": [
         "agents",
         "code-gen",
@@ -42467,8 +42467,8 @@
       "url": "content/projects/frameworks/openhands",
       "boost_title": "OpenHands",
       "boost_tags": "agents code-gen tool-use planning",
-      "boost_description": "AI software engineering agent platform for coding, terminal work, browser actions, and automation",
-      "body": "OpenHands AI software engineering agent platform for coding, terminal work, browser actions, and automation agents code-gen tool-use planning agents agent-frameworks Overview An open source platform for autonomous AI software engineering agents (formerly named OpenDevin), capable of reading and writing code, executing commands in a sandboxed environment, and browsing the web to complete end to end coding tasks. Why it's in the Arsenal The case for OpenHands rests on its documentation and observed adoption rather than on a controlled comparison here, so the sections below state what it claims to do and what adopting it would commit you to. Architecture An agent loop operates within a sandboxed execution environment (typically a Docker container) with acces…"
+      "boost_description": "Self-hosted Agent Canvas that runs OpenHands, Claude Code, Codex or any ACP agent across local, Docker, VM and cloud backends, with Slack/GitHub automations",
+      "body": "OpenHands Self-hosted Agent Canvas that runs OpenHands, Claude Code, Codex or any ACP agent across local, Docker, VM and cloud backends, with Slack/GitHub automations agents code-gen tool-use planning agents agent-frameworks Overview An open source platform for autonomous AI software engineering agents (formerly named OpenDevin), capable of reading and writing code, executing commands in a sandboxed environment, and browsing the web to complete end to end coding tasks. Why it's in the Arsenal OpenHands is catalogued because it turned a research agent into a self hosted platform for running coding agents, including other vendors'. The interesting question is no longer whether an agent can edit a repository but who operates it, where it runs, and what it is allowed to touch. Architecture An agent loop operates with…"
     },
     {
       "id": "openjudge",
@@ -43969,7 +43969,7 @@
       "type": "project",
       "name": "PaddleOCR",
       "title": "PaddleOCR",
-      "description": "Baidu's industrial OCR and document-AI toolkit: 80+ language text recognition, layout parsing, and lightweight models that run from server to edge",
+      "description": "Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment",
       "tags": [
         "data",
         "multimodal",
@@ -44013,8 +44013,8 @@
       "url": "content/projects/data-and-retrieval/paddleocr",
       "boost_title": "PaddleOCR",
       "boost_tags": "data multimodal llm",
-      "boost_description": "Baidu's industrial OCR and document-AI toolkit: 80+ language text recognition, layout parsing, and lightweight models that run from server to edge",
-      "body": "PaddleOCR Baidu's industrial OCR and document-AI toolkit: 80+ language text recognition, layout parsing, and lightweight models that run from server to edge data multimodal llm computer-vision document-processing Overview Baidu's open source OCR and document AI toolkit built on the PaddlePaddle framework: the PP OCR series provides detection+recognition models spanning ultra lightweight (edge/mobile) to server grade accuracy across 80+ languages, while PP StructureV3 and PP ChatOCR pipelines handle layout analysis, table extraction, and key information extraction for document understanding. Widely deployed in industrial OCR at Chinese scale. Why it's in the Arsenal PaddleOCR appears in this catalog as a reference point for the data and retrieval phase; the useful question is what your corpus does to i…"
+      "boost_description": "Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment",
+      "body": "PaddleOCR Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment data multimodal llm computer-vision document-processing Overview Baidu's open OCR and document parsing toolkit, built on PaddlePaddle. Two product lines share one repository: the PP OCR series, a detector plus recogniser pipeline that has been the default industrial OCR for years and now ships in 1.5M / 7.7M / 34.5M parameter tiers, and the PaddleOCR VL series, a 0.9B vision language model aimed at page level parsing into Markdown and JSON. PP StructureV3 sits between them, chaining layout detection, table recognition and text extraction while keeping coordinates down to the table cell. Why it's in the Arsenal This is the entry that answers \"how c…"
     },
     {
       "id": "paddlepaddle-paddledetection",
@@ -48831,7 +48831,7 @@
       "type": "tool",
       "name": "Ragas",
       "title": "Ragas",
-      "description": "Open-source evaluation framework for LLM applications with reference-free metrics for RAG pipelines",
+      "description": "Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks",
       "tags": [
         "evaluation",
         "rag",
@@ -48872,8 +48872,8 @@
       "url": "content/tools/evaluation-and-observability/ragas",
       "boost_title": "Ragas",
       "boost_tags": "evaluation rag llm",
-      "boost_description": "Open-source evaluation framework for LLM applications with reference-free metrics for RAG pipelines",
-      "body": "Ragas Open-source evaluation framework for LLM applications with reference-free metrics for RAG pipelines evaluation rag llm TL;DR: the evaluation entry for Ragas. Open source evaluation framework for LLM applications with reference free metrics for RAG pipelines — the deciding factor is operational cost and what you have to run, not the feature list. Overview Ragas is an open source framework for evaluating LLM applications, best known for its RAG metric suite: faithfulness (is the answer grounded in retrieved context), answer relevancy, context precision, and context recall — computed reference free by an LLM judge. It also generates synthetic evaluation datasets from a document corpus, addressing the cold start…"
+      "boost_description": "Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks",
+      "body": "Ragas Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks evaluation rag llm TL;DR: the default offline eval harness for RAG. Reference free metrics (faithfulness, context precision and recall) plus synthetic test set generation, at the cost of an LLM judge on every run — check repository activity before standardising, since releases slowed in 2026. Overview Ragas is an open source framework for evaluating LLM applications, best known for its RAG metric suite: faithfulness (is the answer grounded in retrieved context), answer relevancy, context precision, and context recall — computed reference free by an LLM judge. It also generates synthetic evaluation datasets from…"
     },
     {
       "id": "ragas-rag-evaluation",
@@ -57783,7 +57783,7 @@
       "type": "project",
       "name": "Surya",
       "title": "Surya",
-      "description": "Modern OCR toolkit with 90+ language text recognition, layout analysis, reading-order detection, and table recognition — the models behind Marker",
+      "description": "650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker",
       "tags": [
         "data",
         "multimodal",
@@ -57826,8 +57826,8 @@
       "url": "content/projects/data-and-retrieval/surya",
       "boost_title": "Surya",
       "boost_tags": "data multimodal llm",
-      "boost_description": "Modern OCR toolkit with 90+ language text recognition, layout analysis, reading-order detection, and table recognition — the models behind Marker",
-      "body": "Surya Modern OCR toolkit with 90+ language text recognition, layout analysis, reading-order detection, and table recognition — the models behind Marker data multimodal llm computer-vision document-processing Overview An open source OCR toolkit providing the model layer for modern document AI: text detection, text recognition across 90+ languages, layout analysis (tables, images, headers), reading order detection, table structure recognition, and LaTeX OCR. Built by Datalab as the foundation for Marker, but designed for standalone use in custom document processing pipelines. Why it's in the Arsenal Surya is catalogued here on the strength of its own documentation and public record, not on independent measurement — treat the claims below as what the project states about itself until you have run it…"
+      "boost_description": "650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker",
+      "body": "Surya 650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker data multimodal llm computer-vision document-processing Overview An OCR stack built around a single 650M parameter vision language model that reads a page, labels its regions, orders them and returns each block as HTML. Layout analysis, reading order and table structure come from the same model; text line detection and OCR error detection remain separate, smaller models. Datalab uses it as the engine inside Marker, and ships it for direct use when you want the blocks rather than a finished Markdown document. Why it's in the Arsenal Surya matters for a different reason than the converter entries: it is the layer you reach for when the output of a c…"
     },
     {
       "id": "sutskever-2014-seq2seq",

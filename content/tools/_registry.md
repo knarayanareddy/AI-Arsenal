@@ -165,7 +165,7 @@
 | `lm-studio` | [LM Studio](./dx-and-tooling/lm-studio.md) | Desktop app for discovering, downloading, and running local LLMs with chat UI and an OpenAI-compatible local server |
 | `lmcache` | [LMCache](./serving-and-deployment/lmcache.md) | KV cache layer that persists and shares prefix state across vLLM instances and storage tiers |
 | `localai-tool` | [LocalAI](./serving-and-deployment/localai-tool.md) | LocalAI is an open-source, drop-in replacement REST API for OpenAI services. It supports multi-modal inference across LLMs, vision, voice synthesis, audio tran… |
-| `lorax` | [LoRAX](./serving-and-deployment/lorax.md) | Multi-LoRA inference server that serves thousands of fine-tuned adapters on a single base model and GPU |
+| `lorax` | [LoRAX](./serving-and-deployment/lorax.md) | Archived multi-LoRA inference server that pioneered adapter multiplexing — read it as the reference design; serve adapters with vLLM or SGLang instead |
 | `manus` | [Manus](./orchestration/manus.md) | AI-powered platform for building full-stack web applications and automating tasks |
 | `marimo` | [marimo](./dx-and-tooling/marimo.md) | Reactive Python notebook stored as pure Python, reproducible by construction, deployable as scripts and apps |
 | `markitdown` | [MarkItDown](./data-ingestion/markitdown.md) | Microsoft's utility for converting Office files, PDFs, images, and audio into LLM-friendly Markdown |
@@ -233,7 +233,7 @@
 | `pytorch-lightning` | [PyTorch Lightning](./model-layer/pytorch-lightning.md) | The organize-don't-abstract PyTorch training framework — LightningModule structures your code while the Trainer owns distribution and checkpointing |
 | `qursor` | [Qursor](./dx-and-tooling/qursor.md) | AI-powered UI context for faster front-end development with agents |
 | `qwen-3` | [Qwen 3](./model-layer/qwen-3.md) | Alibaba open-weight model family with multimodal and coding variants |
-| `ragas` | [Ragas](./evaluation-and-observability/ragas.md) | Open-source evaluation framework for LLM applications with reference-free metrics for RAG pipelines |
+| `ragas` | [Ragas](./evaluation-and-observability/ragas.md) | Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks |
 | `ragatouille` | [RAGatouille](./data-ingestion/ragatouille.md) | Library that makes ColBERT late-interaction retrieval usable in any RAG pipeline in a few lines |
 | `railway` | [Railway](./serving-and-deployment/railway.md) | Developer-friendly cloud deployment platform for apps, workers, databases, and prototypes |
 | `ramalama` | [RamaLama](./serving-and-deployment/ramalama.md) | Containers-native CLI for pulling, isolating, and serving AI models on local systems |
