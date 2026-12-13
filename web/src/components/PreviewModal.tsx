@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { EntryItem } from '../types';
 import { getBase } from '../router';
+import { freshness } from '../lib/freshness';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface PreviewModalProps {
@@ -91,9 +92,10 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
     } catch {
       // ignore
     }
-    return 'ai-arsenal.xyz';
+    return 'knarayanareddy.github.io';
   };
   const domain = getDomain();
+  const fresh = freshness(item.last_reviewed);
   const category = item.category || item.artifact_type || 'AI Tool';
   const initial = name.slice(0, 2).toUpperCase();
 
@@ -370,7 +372,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                 <div className="flex items-center gap-2">
                   <span className="text-[13px] font-medium text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
                     <Sparkles className="size-3 text-sky-500" />
-                    Simulations:
+                    Illustrative simulations:
                   </span>
                   <button
                     onClick={() => runSimulation('quickstart')}
@@ -411,10 +413,10 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
               <div className="flex-1 min-h-[220px] rounded-xl bg-neutral-950 text-neutral-100 p-4 font-mono text-[13px] border border-neutral-800 shadow-inner flex flex-col justify-between">
                 <div data-terminal-scroll tabIndex={0} role="region" aria-label="Interactive terminal output" className="space-y-1.5 overflow-y-auto max-h-[260px]">
                   <div className="text-neutral-500 flex items-center justify-between pb-2 border-b border-neutral-900 text-[13px]">
-                    <span>● ${name.toLowerCase()}-runtime // interactive tty</span>
-                    <span className="text-emerald-400 flex items-center gap-1">
-                      <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      connected
+                    <span>{'● ' + name.toLowerCase() + '-runtime // illustrative preview'}</span>
+                    <span className="text-amber-400/90 flex items-center gap-1">
+                      <span className="size-1.5 rounded-full bg-amber-400" />
+                      demo — not a live session
                     </span>
                   </div>
                   {terminalLogs.map((line, idx) => (
@@ -504,7 +506,7 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
                     <div className="size-2.5 rounded-full bg-emerald-400" />
                   </div>
                   <div className="flex-1 mx-3 px-3 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 truncate">
-                    https://{domain}/{item.id}
+                    {item.docs_url || item.url || item.github_url || 'no external link yet'}
                   </div>
                   <a
                     href={item.docs_url || item.github_url || '#'}
@@ -756,6 +758,12 @@ ${name.toLowerCase().replace(/\s+/g, '_')} serve mistralai/Mistral-7B-Instruct-v
             {/* Category • Domain */}
             <span className="text-[13px] text-neutral-500 dark:text-neutral-400 hidden md:inline">
               {category} <span className="text-neutral-300 dark:text-neutral-600">•</span> {domain}
+              {fresh.label && (
+                <>
+                  {' '}<span className="text-neutral-300 dark:text-neutral-600">•</span>{' '}
+                  <span title={`Last verified ${item.last_reviewed}`}>{fresh.label}</span>
+                </>
+              )}
             </span>
 
             {/* Content status pill */}

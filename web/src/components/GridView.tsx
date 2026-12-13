@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, ArrowUpRight } from 'lucide-react';
 import { EntryItem } from '../types';
+import { freshness, TONE_TEXT, TONE_DOT } from '../lib/freshness';
 
 interface GridViewProps {
   items: EntryItem[];
@@ -22,6 +23,7 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
         const stars = item.github_stars;
         const initial = name.slice(0, 2).toUpperCase();
         const statusStyle = item.enrichment_status ? STATUS_STYLES[item.enrichment_status] : undefined;
+        const fresh = freshness(item.last_reviewed);
         const bestFor = item.best_for && item.best_for[0];
         const avoidIf = item.avoid_if && item.avoid_if[0];
 
@@ -45,6 +47,15 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
+                  {fresh.days !== null && (
+                    <span
+                      title={`Last verified ${item.last_reviewed}`}
+                      className={`inline-flex items-center gap-1 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${TONE_TEXT[fresh.tone ?? 'fresh']}`}
+                    >
+                      <span className={`size-1.5 rounded-full ${TONE_DOT[fresh.tone ?? 'fresh']}`} />
+                      {fresh.days}d
+                    </span>
+                  )}
                   {statusStyle && (
                     <span
                       className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border ${statusStyle}`}

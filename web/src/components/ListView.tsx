@@ -4,6 +4,7 @@ import {
   Star
 } from 'lucide-react';
 import { EntryItem, VerticalId } from '../types';
+import { freshness, TONE_TEXT, TONE_DOT } from '../lib/freshness';
 import { HoverPreviewCard } from './HoverPreviewCard';
 
 interface SectionGroup {
@@ -309,6 +310,7 @@ export const ListView: React.FC<ListViewProps> = ({
               const stars = item.github_stars;
               const isHovered = (hoveredItem?.id === item.id) || (activeHoverItem?.id === item.id);
               const statusPill = getStatusPill(item.enrichment_status);
+              const fresh = freshness(item.last_reviewed);
               const bestFor = item.best_for && item.best_for[0];
 
               return (
@@ -360,6 +362,16 @@ export const ListView: React.FC<ListViewProps> = ({
 
                   {/* Right: Meta & Preview Trigger on Hover */}
                   <div className="flex items-center gap-2.5 shrink-0">
+                    {fresh.days !== null && (
+                      <span
+                        title={`Last verified ${item.last_reviewed}`}
+                        className={`hidden sm:inline-flex items-center gap-1 text-[13px] font-mono px-2 py-0.5 rounded-md glass-pill ${TONE_TEXT[fresh.tone ?? 'fresh']}`}
+                      >
+                        <span className={`size-1.5 rounded-full ${TONE_DOT[fresh.tone ?? 'fresh']}`} />
+                        {fresh.days}d
+                      </span>
+                    )}
+
                     {stars && stars > 0 && (
                       <span className="hidden sm:inline-flex items-center gap-1 text-[13px] font-mono text-muted dark:text-neutral-400 glass-pill px-2 py-0.5 rounded-md">
                         <Star className="size-3 text-amber-500 fill-amber-500/30" />

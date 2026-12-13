@@ -53,11 +53,10 @@ for (const collection of datasets) {
         safety_level: item.safety_level ?? null,
         path: item.path,
         url: item.url,
-        boost_title: name,
-        boost_tags: tags.join(' '),
-        boost_description: description,
         // S-10 fix: truncate body text in the lightweight index.
-        body: [name, description, tags.join(' '), item.category, item.subcategory, item.section, truncate(item.body_text ?? '', 600)].filter(Boolean).join(' ')
+        // name/description/tags are indexed as their own fields, so `body`
+        // only needs the unique entry text (no duplication in the payload).
+        body: truncate(item.body_text ?? '', 600) || [name, description].filter(Boolean).join(' ')
       });
     }
   } catch {}
@@ -96,6 +95,22 @@ for (const doc of docs) {
   if (doc.safety_level) facets.safety_level[doc.safety_level] = (facets.safety_level[doc.safety_level] ?? 0) + 1;
 }
 
+// Review P0: the client fetches this file on first Cmd+K open, so ship only
+// what the palette displays. Facet statistics live in `facets` above and
+// full row data lives in the (slim) collection JSONs — per-doc facet copies
+// and redundant boost_* strings only bloated the download. The data contract
+// still requires id/type/body on every document.
+const PALETTE_FIELDS = [
+  'id', 'type', 'name', 'title', 'description', 'tags',
+  'category', 'subcategory', 'maturity', 'cost_model', 'status', 'phase',
+  'path', 'url', 'body',
+];
+const slimDocs = docs.map((doc) => {
+  const slim = {};
+  for (const key of PALETTE_FIELDS) if (doc[key] != null) slim[key] = doc[key];
+  return slim;
+});
+
 await writeJson('data/search-index.json', {
   version: '1.0.0',
   engine: 'flexsearch',
@@ -109,10 +124,10 @@ await writeJson('data/search-index.json', {
         { field: 'tags', tokenize: 'strict', resolution: 7 },
         { field: 'body', tokenize: 'strict', resolution: 3 }
       ],
-      store: ['id', 'type', 'name', 'description', 'tags', 'category', 'phase', 'audience', 'domain', 'relation_to_stack', 'practical_applicability', 'result_status', 'reproduction_status', 'effort', 'verification_status', 'impact', 'difficulty', 'scope', 'signal_types', 'data_sensitivity', 'kind', 'topics', 'access', 'activity_level', 'safety_level', 'path', 'url']
+      store: ['id', 'type', 'name', 'title', 'description', 'tags', 'category', 'subcategory', 'maturity', 'cost_model', 'status', 'phase', 'path', 'url', 'body']
     }
   },
   facets,
-  documents: docs.sort((a, b) => a.id.localeCompare(b.id))
+  documents: slimDocs.sort((a, b) => a.id.localeCompare(b.id))
 });
 console.log(chalk.green(`Generated search index with ${docs.length} document(s).`));

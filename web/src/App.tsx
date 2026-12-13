@@ -14,6 +14,8 @@ import { VerticalId, EntryItem } from './types';
 import { Loader2, AlertTriangle, RefreshCw } from 'lucide-react';
 import Lenis from 'lenis';
 import { parsePath, getBase, entryPath, itemMatchesCollection, EntryRoute } from './router';
+import { FilterBar } from './components/FilterBar';
+import { freshness } from './lib/freshness';
 // Single source of truth for every count shown in the UI — imported at build
 // time from the generated data layer so the sidebar can never disagree with
 // data/stats.json (review finding: hand-typed counts drifted to 199/201/200+).
@@ -22,6 +24,24 @@ import statsData from '../../data/stats.json';
 // Collections are loaded through loadCollection() (below) so the vertical
 // loaders, the project/tool prefetch, and deep links all share one in-flight
 // request per file instead of fetching the same JSON two or three times.
+interface CatalogFilters {
+  q: string;
+  maturity: string;
+  language: string;
+  license: string;
+  cost: string;
+  reviewed: string;
+}
+
+const FILTER_PARAMS: Record<keyof CatalogFilters, string> = {
+  q: 'q',
+  maturity: 'maturity',
+  language: 'lang',
+  license: 'license',
+  cost: 'cost',
+  reviewed: 'reviewed',
+};
+
 export const App: React.FC = () => {
   const [activeVertical, setActiveVertical] = useState<VerticalId>('projects');
   const [activeSection, setActiveSection] = useState<string>('');
@@ -97,7 +117,7 @@ export const App: React.FC = () => {
     if (cached) return Promise.resolve(cached);
     const inflight = collectionInflight.current[collection];
     if (inflight) return inflight;
-    const url = `${getBase()}data/${collection}.json`;
+    const url = `${getBase()}data/list/${collection}.json`;
     const promise = fetch(url)
       .then((res) => {
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
@@ -146,10 +166,10 @@ export const App: React.FC = () => {
     if (selectedItem) {
       const target = entryPath(selectedItem.entry_type, selectedItem.id);
       if (target && target !== window.location.pathname) {
-        window.history.pushState({}, '', target);
+        window.history.pushState({}, '', target + window.location.search);
       }
     } else if (route) {
-      window.history.pushState({}, '', base);
+      window.history.pushState({}, '', base + window.location.search);
     }
   }, [selectedItem]);
 
@@ -347,13 +367,87 @@ export const App: React.FC = () => {
     return [all, ...sectionDefs];
   }, [activeVertical, counts, sectionDefs]);
 
-  // Filter items by the active facet section (real field match)
+  // ---- Catalog facet filters (review P0) -----------------------------
+  // State is mirrored into the query string (replaceState) so a filtered
+  // view is shareable; entry navigation preserves the params (see above).
+  const [filters, setFilters] = useState<CatalogFilters>(() => {
+    const sp = new URLSearchParams(window.location.search);
+    return {
+      q: sp.get('q') ?? '',
+      maturity: sp.get('maturity') ?? '',
+      language: sp.get('lang') ?? '',
+      license: sp.get('license') ?? '',
+      cost: sp.get('cost') ?? '',
+      reviewed: sp.get('reviewed') ?? '',
+    };
+  });
+
+  const updateFilters = (patch: Partial<CatalogFilters>) => {
+    setFilters((prev) => {
+      const next = { ...prev, ...patch };
+      const sp = new URLSearchParams(window.location.search);
+      for (const [key, param] of Object.entries(FILTER_PARAMS)) {
+        const value = next[key as keyof CatalogFilters];
+        if (value) sp.set(param, value);
+        else sp.delete(param);
+      }
+      const qs = sp.toString();
+      window.history.replaceState(
+        '',
+        '',
+        window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash
+      );
+      return next;
+    });
+  };
+
+  const clearFilters = () =>
+    updateFilters({ q: '', maturity: '', language: '', license: '', cost: '', reviewed: '' });
+
+  const filterOptions = useMemo(() => {
+    const uniq = (field: 'maturity' | 'primary_language' | 'license' | 'cost_model') =>
+      [...new Set(currentItems.map((i) => i[field]).filter((v): v is string => typeof v === 'string' && v.length > 0))].sort();
+    return {
+      maturities: uniq('maturity'),
+      languages: uniq('primary_language'),
+      licenses: uniq('license'),
+      costs: uniq('cost_model'),
+    };
+  }, [currentItems]);
+
+  // Filter items by the active facet section (real field match) + facet filters
   const filteredItems = useMemo(() => {
-    if (!activeSection || activeSection === 'all') return currentItems;
-    const facet = SECTION_FACET[activeVertical];
-    if (!facet || !sectionDefs.some((sec) => sec.id === activeSection)) return currentItems;
-    return currentItems.filter((item) => facetValues(item, facet).includes(activeSection));
-  }, [currentItems, activeSection, activeVertical, sectionDefs]);
+    let items = currentItems;
+    if (activeSection && activeSection !== 'all') {
+      const facet = SECTION_FACET[activeVertical];
+      if (facet && sectionDefs.some((sec) => sec.id === activeSection)) {
+        items = items.filter((item) => facetValues(item, facet).includes(activeSection));
+      }
+    }
+    const q = filters.q.trim().toLowerCase();
+    if (q) {
+      items = items.filter((item) => {
+        const title = (item.name || item.title || item.id).toLowerCase();
+        const desc = (item.description || item.summary || item.decision_summary || '').toLowerCase();
+        const tags = (item.tags || []).join(' ').toLowerCase();
+        return title.includes(q) || desc.includes(q) || tags.includes(q);
+      });
+    }
+    if (filters.maturity) items = items.filter((i) => i.maturity === filters.maturity);
+    if (filters.language) items = items.filter((i) => i.primary_language === filters.language);
+    if (filters.license) items = items.filter((i) => i.license === filters.license);
+    if (filters.cost) items = items.filter((i) => i.cost_model === filters.cost);
+    if (filters.reviewed) {
+      items = items.filter((item) => {
+        const f = freshness(item.last_reviewed);
+        if (f.days === null) return false;
+        if (filters.reviewed === '30') return f.days <= 30;
+        if (filters.reviewed === '90') return f.days > 30 && f.days <= 90;
+        return f.days > 90;
+      });
+    }
+    return items;
+  }, [currentItems, activeSection, activeVertical, sectionDefs, filters]);
 
   const totalCatalogEntries = useMemo(() => {
     return Object.values(counts).reduce((a, b) => a + b, 0);
@@ -378,6 +472,7 @@ export const App: React.FC = () => {
             setActiveVertical(vert);
             setActiveSection('');
             setMobileMenuOpen(false);
+            clearFilters();
           }}
           activeSection={activeSection}
           onSelectSection={(sec) => setActiveSection(sec)}
@@ -427,6 +522,29 @@ export const App: React.FC = () => {
 
           {/* Subtle Divider */}
           <div className="h-px bg-neutral-200 dark:bg-neutral-800 mx-6" />
+
+          {/* Facet filters — review P0: maturity / license / cost / language /
+              last-reviewed, with URL-synced state (see CatalogFilters). */}
+          <FilterBar
+            searchQuery={filters.q}
+            onSearchChange={(q) => updateFilters({ q })}
+            maturities={filterOptions.maturities}
+            selectedMaturity={filters.maturity}
+            onSelectMaturity={(maturity) => updateFilters({ maturity })}
+            languages={filterOptions.languages}
+            selectedLanguage={filters.language}
+            onSelectLanguage={(language) => updateFilters({ language })}
+            licenses={filterOptions.licenses}
+            selectedLicense={filters.license}
+            onSelectLicense={(license) => updateFilters({ license })}
+            costs={filterOptions.costs}
+            selectedCost={filters.cost}
+            onSelectCost={(cost) => updateFilters({ cost })}
+            selectedReviewed={filters.reviewed}
+            onSelectReviewed={(reviewed) => updateFilters({ reviewed })}
+            onClearFilters={clearFilters}
+            hasActiveFilters={Object.values(filters).some(Boolean)}
+          />
 
           {/* Main List or Split or Grid Section */}
           <div className="flex-1 pb-24">
@@ -513,6 +631,7 @@ export const App: React.FC = () => {
       <CommandPalette
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
+        totalEntries={(statsData as { entries?: { total?: number } }).entries?.total ?? totalCatalogEntries}
         allDocs={allLoadedItems}
         onSelectItem={(it) => setSelectedItem(it)}
       />

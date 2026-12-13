@@ -58,6 +58,9 @@ export interface EntryItem {
   best_for?: string[];
   avoid_if?: string[];
   enrichment_status?: string;
+  last_reviewed?: string;
+  url?: string;
+  path?: string;
   tldr?: string;
   // Architecture specific
   decision_type?: string;
