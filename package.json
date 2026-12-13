@@ -10,7 +10,7 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test 'tests/*.test.js' && pnpm --dir web run test:web",
     "test:watch": "node --test --watch",
     "validate": "node scripts/validate-schema.js",
     "validate:taxonomy": "node scripts/validate-taxonomy.js",
