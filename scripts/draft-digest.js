@@ -206,6 +206,28 @@ const indexContent = [
 ].join('\n');
 
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
-fs.writeFileSync(outFile, frontmatter + body);
-if (!fs.existsSync(indexFile)) fs.writeFileSync(indexFile, indexContent);
+// Without --force the digest is created atomically (O_EXCL): if another
+// process (or a previous run racing this one) created it first, we keep
+// their file instead of clobbering. With --force, overwrite is intended.
+if (force) {
+  fs.writeFileSync(outFile, frontmatter + body);
+} else {
+  try {
+    fs.writeFileSync(outFile, frontmatter + body, { flag: 'wx' });
+  } catch (err) {
+    if (err.code === 'EEXIST') {
+      console.log(`[digest] ${outFile} already exists — leaving it (pass --force to regenerate).`);
+      process.exit(0);
+    }
+    throw err;
+  }
+}
+// Create-if-absent atomically (O_EXCL via flag 'wx') — no existsSync check
+// then write, so there is no TOCTOU window for CodeQL's race detector and
+// an editorialized _index.md can never be clobbered.
+try {
+  fs.writeFileSync(indexFile, indexContent, { flag: 'wx' });
+} catch (err) {
+  if (err.code !== 'EEXIST') throw err;
+}
 console.log(`[digest] wrote ${outFile} + _index.md (${addedTotal} new entries this month, ${highlights.length} highlights)`);
