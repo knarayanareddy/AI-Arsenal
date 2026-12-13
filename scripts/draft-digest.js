@@ -68,11 +68,12 @@ const newTools = itemsOf(tools)
   .filter((i) => String(i.added_date || '').startsWith(monthPrefix))
   .slice(0, 5);
 
+// NOTE: no existsSync(outFile) guard here — CodeQL's js/file-system-race
+// (CWE-367) treats any check that dominates a later writeFileSync(outFile)
+// as a TOCTOU window. The write itself is the guard: O_EXCL via flag 'wx'
+// (see below) fails with EEXIST when the digest already exists, printing
+// the same "already exists — pass --force" message without the race.
 const outFile = path.join('content', 'digests', period, 'digest.md');
-if (fs.existsSync(outFile) && !force) {
-  console.log(`[digest] ${outFile} already exists (editorial may have extended it) — pass --force to regenerate.`);
-  process.exit(0);
-}
 
 const addedBreakdown = Object.entries(addedByCollection)
   .sort((a, b) => b[1] - a[1])
