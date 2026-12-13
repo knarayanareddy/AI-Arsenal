@@ -6,18 +6,18 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [architectures](./architectures/) | 29 entries | 2026-12-12 |
-| [benchmarks](./benchmarks/) | 52 entries | 2026-12-12 |
-| [build examples](./build-examples/) | 11 entries | 2026-12-12 |
-| [community](./community/) | 58 entries | 2026-12-12 |
-| [digests](./digests/) | 1 entries | 2026-12-12 |
-| [observability](./observability/) | 16 entries | 2026-12-12 |
-| [projects](./projects/) | 511 entries | 2026-12-12 |
-| [research](./research/) | 142 entries | 2026-12-12 |
-| [skills](./skills/) | 28 entries | 2026-12-12 |
-| [tips and tricks](./tips-and-tricks/) | 171 entries | 2026-12-12 |
-| [tools](./tools/) | 331 entries | 2026-12-12 |
-| [trending](./trending/) | 4 entries | 2026-12-12 |
+| [architectures](./architectures/) | 29 entries | 2026-12-13 |
+| [benchmarks](./benchmarks/) | 52 entries | 2026-12-13 |
+| [build examples](./build-examples/) | 11 entries | 2026-12-13 |
+| [community](./community/) | 58 entries | 2026-12-13 |
+| [digests](./digests/) | 1 entries | 2026-12-13 |
+| [observability](./observability/) | 16 entries | 2026-12-13 |
+| [projects](./projects/) | 511 entries | 2026-12-13 |
+| [research](./research/) | 142 entries | 2026-12-13 |
+| [skills](./skills/) | 28 entries | 2026-12-13 |
+| [tips and tricks](./tips-and-tricks/) | 171 entries | 2026-12-13 |
+| [tools](./tools/) | 331 entries | 2026-12-13 |
+| [trending](./trending/) | 4 entries | 2026-12-13 |
 
 ## Recently Added
 

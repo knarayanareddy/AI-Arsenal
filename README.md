@@ -487,6 +487,32 @@ Useful docs:
 - [`meta/how-to-use-with-agents.md`](./meta/how-to-use-with-agents.md)
 - [`docs/llm-agent-guide.md`](./docs/llm-agent-guide.md)
 
+### MCP server
+
+[`mcp/server.mjs`](./mcp/server.mjs) is a real [Model Context Protocol](https://modelcontextprotocol.io) server (stdio, zero dependencies) that serves the catalogue to any MCP client. It implements exactly the four tools advertised in [`web/public/mcp.json`](./web/public/mcp.json) — the manifest drives the tool list, so the two cannot drift:
+
+| Tool | What it does |
+|---|---|
+| `search_arsenal` | Keyword search across all 1,354 entries (optional `vertical` and `phase` filters) |
+| `get_entry_dossier` | Full dossier for an entry id, with its canonical site URL |
+| `list_architectures` | The 29 architecture decision trees (optional `category` filter) |
+| `compare_entries` | Side-by-side comparison of two entries |
+
+Register it with an MCP client, for example in Claude Desktop's `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "ai-arsenal": {
+      "command": "node",
+      "args": ["/path/to/AI-Arsenal/mcp/server.mjs"]
+    }
+  }
+}
+```
+
+The server reads `data/*.json` directly (override with `AI_ARSENAL_DATA_DIR`) and is covered by [`tests/mcp-server.test.js`](./tests/mcp-server.test.js).
+
 ---
 
 ## Project Principles
