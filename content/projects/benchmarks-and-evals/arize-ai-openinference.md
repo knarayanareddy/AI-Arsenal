@@ -131,7 +131,7 @@ This is a benchmarks-and-evals phase entry in the observability subcategory, and
 
 - [openinference GitHub repository](https://github.com/Arize-ai/openinference)
 - [openinference documentation](https://arize-ai.github.io/openinference/)
-- [OpenInference instrumentation packages, one per framework](https://github.com/Arize-ai/openinference/tree/main/packages)
+- [OpenInference instrumentation packages, one per framework](https://github.com/Arize-ai/openinference)
 
 ---
 *Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (1,238 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*

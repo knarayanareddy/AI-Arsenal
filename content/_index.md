@@ -16,11 +16,13 @@
 | [research](./research/) | 142 entries | 2026-12-13 |
 | [skills](./skills/) | 28 entries | 2026-12-13 |
 | [tips and tricks](./tips-and-tricks/) | 171 entries | 2026-12-13 |
-| [tools](./tools/) | 331 entries | 2026-12-13 |
+| [tools](./tools/) | 333 entries | 2026-12-13 |
 | [trending](./trending/) | 4 entries | 2026-12-13 |
 
 ## Recently Added
 
+- [Orkas](./tools/orchestration/orkas.md)
+- [Xquik](./tools/data-ingestion/xquik.md)
 - [ante](./tools/orchestration/ante.md)
 - [nvidia_gpu_exporter](./tools/evaluation-and-observability/nvidia-gpu-exporter.md)
 - [rtp-llm](./tools/serving-and-deployment/rtp-llm.md)
@@ -29,8 +31,6 @@
 - [serviette](./tools/orchestration/serviette.md)
 - [awesome-llm-agents](./tools/orchestration/awesome-llm-agents.md)
 - [inference-optimisation-skill](./tools/serving-and-deployment/inference-optimisation-skill.md)
-- [LLM Gateway](./tools/serving-and-deployment/llmgateway.md)
-- [any-llm](./tools/orchestration/any-llm.md)
 
 ## Most Popular
 
@@ -931,6 +931,7 @@
 - [OrchestraML](./tools/orchestration/orchestraml.md) — Automate end-to-end ML workflows from data prep to deployment using AI agents
 - [Orchestration Tools](./tools/by-job/orchestration.md) — Curated tools for orchestration workflows in AI engineering
 - [Order Few-Shot Examples by Similarity to the Actual Task](./tips-and-tricks/prompting/order-few-shot-examples-by-similarity.md) — 
+- [Orkas](./tools/orchestration/orkas.md) — MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations
 - [OSWorld](./benchmarks/agents/osworld.md) — 
 - [Oumi](./projects/training-and-alignment/oumi.md) — An end-to-end open platform to fine-tune, evaluate, and deploy foundation LLMs and VLMs, spanning data prep, training, evaluation
 - [Oumi](./tools/model-layer/oumi-tool.md) — An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…
@@ -1381,6 +1382,7 @@
 - [SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models](./research/inference-and-efficiency/xiao-2022-smoothquant.md) — Enables W8A8 (8-bit weight and activation) quantization of LLMs by migrating the quantization difficulty from hard-to-quantize activation outliers into the weights via a per-channel scaling, so both can use simple integer quantization
 - [Efficient Streaming Language Models with Attention Sinks](./research/inference-and-efficiency/xiao-2023-streamingllm.md) — Discovered 'attention sinks': models dump attention mass on the first few tokens regardless of content, so evicting them collapses windowed attention — keeping just 4 initial tokens plus a sliding window enables stable million-token streaming with no retraining
 - [XiuRouter](./tools/serving-and-deployment/xiurouter.md) — Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records
+- [Xquik](./tools/data-ingestion/xquik.md) — Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors
 - [xtreme1](./projects/data-and-retrieval/xtreme1.md) — An open-source annotation platform for images, 3D LiDAR point clouds, sensor fusion, and LLM preference data with RLHF
 - [XTuner](./projects/training-and-alignment/xtuner.md) — Training engine and toolkit for efficient fine-tuning and large-scale MoE model training
 - [EvoArena: Tracking Memory Evolution for Robust LLM Agents in Dynamic Environments](./research/evaluation-and-safety/xu-2026-evoarena.md) — Benchmarks agents as terminal, software, and social environments change over progressive updates, and evaluates patch-based memory for preserving those changes.

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-13T09:44:21.871Z",
+    "generated_at": "2026-12-13T10:18:28.192Z",
     "total_projects": 511,
-    "total_tools": 303,
+    "total_tools": 305,
     "total_papers": 138,
     "total_tips": 171,
     "total_people": 25,
@@ -16826,6 +16826,26 @@
       "featured": false
     },
     {
+      "id": "orkas",
+      "type": "tool",
+      "name": "Orkas",
+      "description": "MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations",
+      "tags": [
+        "agents",
+        "orchestration",
+        "local",
+        "tool-use"
+      ],
+      "path": "content/tools/orchestration/orkas.md",
+      "url": "content/tools/orchestration/orkas",
+      "last_updated": "2026-12-13",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "open-source",
+      "status": "active",
+      "featured": false
+    },
+    {
       "id": "osworld",
       "type": "benchmark",
       "name": "OSWorld",
@@ -25361,6 +25381,26 @@
       "path": "content/tools/serving-and-deployment/xiurouter.md",
       "url": "content/tools/serving-and-deployment/xiurouter",
       "last_updated": "2026-08-28",
+      "category": null,
+      "maturity": "production",
+      "cost_model": "usage-based",
+      "status": "active",
+      "featured": false
+    },
+    {
+      "id": "xquik",
+      "type": "tool",
+      "name": "Xquik",
+      "description": "Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors",
+      "tags": [
+        "data",
+        "mcp",
+        "monitoring",
+        "tool-use"
+      ],
+      "path": "content/tools/data-ingestion/xquik.md",
+      "url": "content/tools/data-ingestion/xquik",
+      "last_updated": "2026-12-13",
       "category": null,
       "maturity": "production",
       "cost_model": "usage-based",

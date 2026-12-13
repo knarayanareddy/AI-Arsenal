@@ -9,15 +9,17 @@
 | [by cost](./by-cost/) | 5 entries | 2026-12-13 |
 | [by job](./by-job/) | 14 entries | 2026-12-13 |
 | [by stack](./by-stack/) | 9 entries | 2026-12-13 |
-| [data ingestion](./data-ingestion/) | 39 entries | 2026-12-13 |
+| [data ingestion](./data-ingestion/) | 40 entries | 2026-12-13 |
 | [dx and tooling](./dx-and-tooling/) | 59 entries | 2026-12-13 |
 | [evaluation and observability](./evaluation-and-observability/) | 42 entries | 2026-12-13 |
 | [model layer](./model-layer/) | 36 entries | 2026-12-13 |
-| [orchestration](./orchestration/) | 70 entries | 2026-12-13 |
+| [orchestration](./orchestration/) | 71 entries | 2026-12-13 |
 | [serving and deployment](./serving-and-deployment/) | 57 entries | 2026-12-13 |
 
 ## Recently Added
 
+- [Orkas](./orchestration/orkas.md)
+- [Xquik](./data-ingestion/xquik.md)
 - [ante](./orchestration/ante.md)
 - [nvidia_gpu_exporter](./evaluation-and-observability/nvidia-gpu-exporter.md)
 - [rtp-llm](./serving-and-deployment/rtp-llm.md)
@@ -26,8 +28,6 @@
 - [serviette](./orchestration/serviette.md)
 - [awesome-llm-agents](./orchestration/awesome-llm-agents.md)
 - [inference-optimisation-skill](./serving-and-deployment/inference-optimisation-skill.md)
-- [LLM Gateway](./serving-and-deployment/llmgateway.md)
-- [any-llm](./orchestration/any-llm.md)
 
 ## Most Popular
 
@@ -256,6 +256,7 @@ _No star-tracked entries yet._
 - [Orca](./dx-and-tooling/orca.md) — Desktop "agent development environment" for running fleets of coding agents (Codex, Claude Code, OpenCode, Pi) in parallel, each in its own git worktree
 - [OrchestraML](./orchestration/orchestraml.md) — Automate end-to-end ML workflows from data prep to deployment using AI agents
 - [Orchestration Tools](./by-job/orchestration.md) — Curated tools for orchestration workflows in AI engineering
+- [Orkas](./orchestration/orkas.md) — MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations
 - [Oumi](./model-layer/oumi-tool.md) — An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…
 - [Outlines](./model-layer/outlines.md) — A library for constrained generation and structured outputs with LLMs
 - [PageIndex](./orchestration/pageindex-tool.md) — A document indexing framework that replaces vector embedding similarity searches with hierarchical, tree-structured reasoning indices for LLM-driven document r…
@@ -363,6 +364,7 @@ _No star-tracked entries yet._
 - [Weights & Biases](./model-layer/weights-biases.md) — Experiment tracking and model management platform for ML and AI teams
 - [Windsurf](./dx-and-tooling/windsurf.md) — Agentic AI code editor built around Cascade, a context-aware agent that keeps working across your whole repo
 - [XiuRouter](./serving-and-deployment/xiurouter.md) — Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records
+- [Xquik](./data-ingestion/xquik.md) — Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors
 - [ZenML](./orchestration/zenml.md) — ZenML is an open-source, extensible MLOps framework that decouples machine learning workflow code from underlying execution infrastructure, data stores, and tr…
 - [Zep](./orchestration/zep.md) — Zep Cloud's examples and integration packages for temporal knowledge-graph agent memory, with the OSS engine in Graphiti
 - [zerostack](./dx-and-tooling/zerostack.md) — Lightweight coding agent written in Rust, optimized for memory footprint, rapid execution, and low-overhead local tool use

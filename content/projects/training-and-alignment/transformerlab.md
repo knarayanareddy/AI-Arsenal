@@ -42,7 +42,7 @@ maturity: beta
 cost_model: open-source
 github_stars: 5204
 last_commit: "2026-11-05"
-docs_url: https://transformerlab.ai/docs/
+docs_url: https://lab.cloud/docs/
 phase: training-and-alignment
 domain:
   - "language"
@@ -103,4 +103,4 @@ It is an interactive workbench spanning the training-and-alignment and evaluatio
 ## Resources
 
 - [GitHub repository](https://github.com/transformerlab/transformerlab-app)
-- [Documentation](https://transformerlab.ai/docs/)
+- [Documentation](https://lab.cloud/docs/)

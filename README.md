@@ -91,7 +91,7 @@ Current generated stats:
 | Type | Count |
 |---|---:|
 | Projects | 511 |
-| Tools | 303 |
+| Tools | 305 |
 | Papers | 138 |
 | Tips | 171 |
 | Guides | 60 |
@@ -103,7 +103,7 @@ Current generated stats:
 | Observability | 16 |
 | Trends | 4 |
 | Digests | 1 |
-| Total content entries | 1354 |
+| Total content entries | 1356 |
 <!-- /AUTO-GENERATED STATS TABLE -->
 
 Browse the generated statistics in [`data/stats.json`](./data/stats.json). The table above is regenerated from that file by `pnpm run generate:readme-stats`; do not hand-edit it.

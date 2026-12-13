@@ -213,6 +213,7 @@
 | `optillm` | [optillm](./serving-and-deployment/optillm.md) | OpenAI-compatible proxy that applies search, sampling and multi-agent strategies behind a model name |
 | `orca` | [Orca](./dx-and-tooling/orca.md) | Desktop "agent development environment" for running fleets of coding agents (Codex, Claude Code, OpenCode, Pi) in parallel, each in its own git worktree |
 | `orchestraml` | [OrchestraML](./orchestration/orchestraml.md) | Automate end-to-end ML workflows from data prep to deployment using AI agents |
+| `orkas` | [Orkas](./orchestration/orkas.md) | MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations |
 | `oumi-tool` | [Oumi](./model-layer/oumi-tool.md) | An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac… |
 | `outlines` | [Outlines](./model-layer/outlines.md) | A library for constrained generation and structured outputs with LLMs |
 | `pageindex-tool` | [PageIndex](./orchestration/pageindex-tool.md) | A document indexing framework that replaces vector embedding similarity searches with hierarchical, tree-structured reasoning indices for LLM-driven document r… |
@@ -304,6 +305,7 @@
 | `weights-biases` | [Weights & Biases](./model-layer/weights-biases.md) | Experiment tracking and model management platform for ML and AI teams |
 | `windsurf` | [Windsurf](./dx-and-tooling/windsurf.md) | Agentic AI code editor built around Cascade, a context-aware agent that keeps working across your whole repo |
 | `xiurouter` | [XiuRouter](./serving-and-deployment/xiurouter.md) | Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records |
+| `xquik` | [Xquik](./data-ingestion/xquik.md) | Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors |
 | `zenml` | [ZenML](./orchestration/zenml.md) | ZenML is an open-source, extensible MLOps framework that decouples machine learning workflow code from underlying execution infrastructure, data stores, and tr… |
 | `zep` | [Zep](./orchestration/zep.md) | Zep Cloud's examples and integration packages for temporal knowledge-graph agent memory, with the OSS engine in Graphiti |
 | `zerostack` | [zerostack](./dx-and-tooling/zerostack.md) | Lightweight coding agent written in Rust, optimized for memory footprint, rapid execution, and low-overhead local tool use |
