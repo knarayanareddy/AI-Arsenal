@@ -49,6 +49,10 @@ jobs:
           run_install: false
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Install web dependencies
+        run: |
+          cd web
+          npm ci
       - name: Validate
         if: inputs.task == 'validate'
         run: pnpm run ci
