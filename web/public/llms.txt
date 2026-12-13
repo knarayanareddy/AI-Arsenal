@@ -4,7 +4,7 @@
 
 ## Key Features
 
-- **1,356 Curated Entries**: Production tools, open-source projects, seminal research papers, architecture decision trees, benchmarks, and gotchas.
+- **1,357 Curated Entries**: Production tools, open-source projects, seminal research papers, architecture decision trees, benchmarks, and gotchas.
 - **Strict Content Schema**: Every entry validated against JSON Schema and TAXONOMY.md controlled vocabulary.
 - **Generated Data API**: Full static JSON contracts available at `/data/*.json`.
 - **Dual Human & Agent Interface**: High-density engineering UI alongside machine-readable endpoints and WebMCP tool registration.
@@ -23,7 +23,7 @@
 ## Static Data API
 
 - `/data/stats.json`: Aggregate entry counts and generation timestamps.
-- `/data/search-index.json`: Flexsearch-indexed 1,356 documents with 25 facet dimensions.
+- `/data/search-index.json`: Flexsearch-indexed 1,357 documents with 25 facet dimensions.
 - `/data/projects.json`: Full 511 project records with GitHub stars, license, health signals, and stack roles.
 - `/data/tools.json`: Full 305 tool records with alternatives, stack requirements, and pricing models.
 - `/data/papers.json`: Research papers with venues, authors, summaries, and practical applicability.

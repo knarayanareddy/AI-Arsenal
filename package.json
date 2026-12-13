@@ -10,7 +10,7 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test 'tests/*.test.js' && pnpm --dir web run test:web",
     "test:watch": "node --test --watch",
     "validate": "node scripts/validate-schema.js",
     "validate:taxonomy": "node scripts/validate-taxonomy.js",
@@ -35,11 +35,13 @@
     "generate:context": "node scripts/generate-context.js",
     "generate:stats": "node scripts/generate-stats.js",
     "generate:readme-stats": "node scripts/generate-readme-stats.js",
+    "generate:rss": "node scripts/generate-rss.js",
+    "digest": "node scripts/draft-digest.js",
     "generate:changelog": "node scripts/generate-changelog.js",
     "generate:tool-facets": "node scripts/generate-tool-facet-guides.js",
     "generate:tools-by-job": "node scripts/generate-tools-by-job-tables.js",
     "prepare:data-release": "node scripts/prepare-data-release.js",
-    "generate:all": "pnpm run generate && pnpm run generate:search && pnpm run generate:toc && pnpm run generate:context && pnpm run generate:stats && pnpm run generate:readme-stats && pnpm run generate:tool-facets && pnpm run generate:tools-by-job && pnpm run validate:data",
+    "generate:all": "pnpm run generate && pnpm run generate:search && pnpm run generate:toc && pnpm run generate:context && pnpm run generate:stats && pnpm run generate:readme-stats && pnpm run generate:tool-facets && pnpm run generate:tools-by-job && pnpm run validate:data && pnpm run generate:rss",
     "update:stars": "node scripts/update-star-counts.js",
     "update:trending": "node scripts/calculate-trending.js",
     "check:links": "node scripts/check-links.js --all",

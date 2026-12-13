@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI Arsenal</title>
+    <link>https://knarayanareddy.github.io/AI-Arsenal</link>
+    <description>Curated AI tools, projects, papers and architectures — new entries, digests and weekly trends.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 13 Dec 2026 20:28:19 GMT</lastBuildDate>
+    <atom:link href="https://knarayanareddy.github.io/AI-Arsenal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>AI Arsenal Digest — 2026-12</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/digests/2026-12/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/digests/2026-12/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>2026-12 digest: 2 new entries (2 tools), trending leader 9router, enrichment 647 done / 709 queued. Catalogue total 1357 entries.</description>
+    </item>
+    <item>
+      <title>Orkas</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/orkas/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/orkas/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations</description>
+    </item>
+    <item>
+      <title>Xquik</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/xquik/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/xquik/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors</description>
+    </item>
+    <item>
+      <title>ante</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/ante/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/ante/</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Ante is a self-contained, high-performance agent harness written in Rust. Designed as a zero-dependency alternative to complex agent execution frameworks like…</description>
+    </item>
+    <item>
+      <title>nvidia_gpu_exporter</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/nvidia-gpu-exporter/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/nvidia-gpu-exporter/</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings</description>
+    </item>
+    <item>
+      <title>rtp-llm</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/rtp-llm/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/rtp-llm/</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Alibaba's high-performance LLM inference engine supporting PagedAttention, multi-GPU tensor parallelism, and specialized low-latency serving for large language…</description>
+    </item>
+    <item>
+      <title>AnythingLLM</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/anything-llm-tool/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/anything-llm-tool/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience</description>
+    </item>
+    <item>
+      <title>LlamaIndex</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/llama-index/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/llama-index/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>LlamaIndex is a data framework for building context-augmented LLM applications, offering advanced ingestion pipelines, data connectors, composable indexing str…</description>
+    </item>
+    <item>
+      <title>serviette</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/serviette/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/serviette/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A no-code RAG engine built on Pathway that keeps vector indices in sync with streaming documents across 8 vector databases</description>
+    </item>
+    <item>
+      <title>awesome-llm-agents</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/awesome-llm-agents/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/awesome-llm-agents/</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A curated reference directory of Autonomous LLM Agent frameworks, multi-agent systems, memory architectures, and tooling</description>
+    </item>
+    <item>
+      <title>inference-optimisation-skill</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/inference-optimisation-skill/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/inference-optimisation-skill/</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization</description>
+    </item>
+    <item>
+      <title>LLM Gateway</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/llmgateway/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/llmgateway/</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Route, manage, and analyze your LLM requests across multiple providers with a unified API interface</description>
+    </item>
+    <item>
+      <title>any-llm</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/any-llm/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/any-llm/</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Communicate with an LLM provider using a single interface</description>
+    </item>
+    <item>
+      <title>AI Arsenal Digest — 2026-07</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/digests/2026-07/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/digests/2026-07/</guid>
+      <pubDate>Tue, 07 Jul 2026 00:00:00 GMT</pubDate>
+      <description>July 2026 digest: 15 new benchmark entries across all 7 categories, a formal Trending vertical (5 commits), and a rounded-out Skills curriculum with 4 learning paths and 8 guides.</description>
+    </item>
+    <item>
+      <title>This Week in AI Arsenal</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/trending/this-week/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/trending/this-week/</guid>
+      <pubDate>Mon, 06 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Weekly trending snapshot from the catalogue.</description>
+    </item>
+  </channel>
+</rss>

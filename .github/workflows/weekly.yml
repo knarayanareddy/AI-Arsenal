@@ -47,6 +47,8 @@ jobs:
         run: pnpm run generate:package-stats
       - name: Draft weekly trending
         run: node scripts/draft-trending.js
+      - name: Draft monthly digest (no-op once the month exists)
+        run: node scripts/draft-digest.js
       - name: Check all links (non-blocking)
         env:
           # The current catalog contains ~1.4k unique URLs; keep this above

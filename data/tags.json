@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-13T10:18:28.192Z",
+  "generated_at": "2026-12-13T20:26:40.582Z",
   "tags": [
     {
       "id": "agents",
@@ -3004,11 +3004,13 @@
     {
       "id": "new-arrival",
       "label": "New Arrival",
-      "count": 1,
+      "count": 2,
       "types": {
+        "digest": 1,
         "guide": 1
       },
       "entries": [
+        "2026-12",
         "weekly-arxiv-picks"
       ]
     },
@@ -4839,15 +4841,16 @@
     {
       "id": "trending",
       "label": "Trending",
-      "count": 7,
+      "count": 8,
       "types": {
-        "digest": 1,
+        "digest": 2,
         "community": 1,
         "trend": 4,
         "guide": 1
       },
       "entries": [
         "2026-07",
+        "2026-12",
         "ai-weekly",
         "github-trending",
         "hall-of-fame",

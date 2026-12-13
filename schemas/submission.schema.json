@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-arsenal.local/schemas/submission.schema.json",
+  "title": "AI Arsenal Site Submission",
+  "type": "object",
+  "additionalProperties": false,
+  "x-schema-version": "1.0.0",
+  "description": "Fields collected by the site's Submit modal before it prefills a contributor PR or a GitHub issue. Deliberately small: the assembled draft is validated against tool.schema.json by CI on the resulting PR, not in the browser.",
+  "required": ["name", "url", "github", "category", "description"],
+  "properties": {
+    "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+    "url": { "type": "string", "pattern": "^https?://[^\\s/$.?#][^\\s]*$" },
+    "github": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$",
+      "description": "GitHub username — becomes added_by and the PR attribution."
+    },
+    "category": {
+      "enum": [
+        "Inference & Serving",
+        "Autonomous Agents",
+        "RAG & Vector Retrieval",
+        "Fine-Tuning & Training",
+        "Evals & Guardrails",
+        "Multimodal & Vision"
+      ]
+    },
+    "description": { "type": "string", "minLength": 10, "maxLength": 500 }
+  }
+}

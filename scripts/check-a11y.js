@@ -53,6 +53,7 @@ function probePages() {
     '/papers/',
     '/radar/',
     '/status/',
+    '/stack/',
   ];
   const firstExisting = (dir) => {
     const p = path.join(distDir, dir);
