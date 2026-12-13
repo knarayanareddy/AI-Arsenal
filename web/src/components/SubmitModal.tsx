@@ -178,14 +178,17 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
   // Compile the submission schema once (ajv is code-split out of the main
   // bundle; until it lands, required/length checks below still gate submit).
   useEffect(() => {
+    if (!isOpen) return; // compile lazily — the schema never loads for closed modals
     let alive = true;
     import('ajv').then(({ default: Ajv }) => {
       if (!alive) return;
-      const ajv = new Ajv({ allErrors: true });
+      // strict:false — repo schemas carry x-schema-version/x-migration-note
+      // vendor keywords (all schemas/*.json do); ajv strict mode rejects them.
+      const ajv = new Ajv({ allErrors: true, strict: false });
       setValidator(() => ajv.compile(submissionSchema));
     }).catch(() => {/* validator stays null — HTML attrs still gate */});
     return () => { alive = false; };
-  }, []);
+  }, [isOpen]);
 
   const fields = useMemo<SubmissionFields>(
     () => ({ name, url, github, category, description }),
