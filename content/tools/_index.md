@@ -205,7 +205,7 @@ _No star-tracked entries yet._
 - [LM Studio](./dx-and-tooling/lm-studio.md) — Desktop app for discovering, downloading, and running local LLMs with chat UI and an OpenAI-compatible local server
 - [LMCache](./serving-and-deployment/lmcache.md) — KV cache layer that persists and shares prefix state across vLLM instances and storage tiers
 - [LocalAI](./serving-and-deployment/localai-tool.md) — LocalAI is an open-source, drop-in replacement REST API for OpenAI services. It supports multi-modal inference across LLMs, vision, voice synthesis, audio tran…
-- [LoRAX](./serving-and-deployment/lorax.md) — Multi-LoRA inference server that serves thousands of fine-tuned adapters on a single base model and GPU
+- [LoRAX](./serving-and-deployment/lorax.md) — Archived multi-LoRA inference server that pioneered adapter multiplexing — read it as the reference design; serve adapters with vLLM or SGLang instead
 - [Manus](./orchestration/manus.md) — AI-powered platform for building full-stack web applications and automating tasks
 - [marimo](./dx-and-tooling/marimo.md) — Reactive Python notebook stored as pure Python, reproducible by construction, deployable as scripts and apps
 - [MarkItDown](./data-ingestion/markitdown.md) — Microsoft's utility for converting Office files, PDFs, images, and audio into LLM-friendly Markdown
@@ -279,7 +279,7 @@ _No star-tracked entries yet._
 - [PyTorch Lightning](./model-layer/pytorch-lightning.md) — The organize-don't-abstract PyTorch training framework — LightningModule structures your code while the Trainer owns distribution and checkpointing
 - [Qursor](./dx-and-tooling/qursor.md) — AI-powered UI context for faster front-end development with agents
 - [Qwen 3](./model-layer/qwen-3.md) — Alibaba open-weight model family with multimodal and coding variants
-- [Ragas](./evaluation-and-observability/ragas.md) — Open-source evaluation framework for LLM applications with reference-free metrics for RAG pipelines
+- [Ragas](./evaluation-and-observability/ragas.md) — Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks
 - [RAGatouille](./data-ingestion/ragatouille.md) — Library that makes ColBERT late-interaction retrieval usable in any RAG pipeline in a few lines
 - [Railway](./serving-and-deployment/railway.md) — Developer-friendly cloud deployment platform for apps, workers, databases, and prototypes
 - [RamaLama](./serving-and-deployment/ramalama.md) — Containers-native CLI for pulling, isolating, and serving AI models on local systems

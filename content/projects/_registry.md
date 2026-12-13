@@ -113,7 +113,7 @@
 | `deezer-spleeter` | [spleeter](./foundation-models/deezer-spleeter.md) | MIT-licensed TensorFlow library with pretrained models that split a music mix into vocals, drums, bass, and accompaniment |
 | `detectron2` | [Detectron2 (Meta)](./frameworks/detectron2.md) | Meta's modular library for detection, segmentation, and visual recognition — the reference research platform behind a decade of detection work |
 | `dia-tts` | [Dia](./foundation-models/dia-tts.md) | A 1.6B-parameter open dialogue text-to-speech model from Nari Labs that generates multi-speaker conversational audio, including non-verbal cues |
-| `dify` | [Dify](./frameworks/dify.md) | Visual platform for building agentic workflows, RAG apps, chatbots, and AI automations |
+| `dify` | [Dify](./frameworks/dify.md) | Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API |
 | `dmlc-xgboost` | [xgboost](./frameworks/dmlc-xgboost.md) | Apache-2.0 gradient-boosted decision tree library with a scikit-learn API, GPU support, and distributed training |
 | `docext` | [docext](./data-and-retrieval/docext.md) | On-premises document toolkit using vision-language models for image-to-markdown conversion, key information extraction, and IDP benchmarking |
 | `docling` | [Docling](./data-and-retrieval/docling.md) | IBM-originated document parser producing a unified DoclingDocument with layout, tables, formulas and OCR |
@@ -127,7 +127,7 @@
 | `eosphoros-ai-db-gpt` | [DB-GPT](./data-and-retrieval/eosphoros-ai-db-gpt.md) | Agentic data platform connecting LLMs to enterprise databases via text-to-SQL, RAG, and multi-agent roles |
 | `espnet` | [ESPnet](./frameworks/espnet.md) | An end-to-end speech-processing toolkit covering ASR, TTS, speech translation, and enhancement, with Kaldi-style data pipelines and PyTorch models |
 | `evalplus-evalplus` | [evalplus](./benchmarks-and-evals/evalplus-evalplus.md) | Hardened successor to HumanEval and MBPP that adds far more test inputs to catch solutions passing weak tests |
-| `exllamav2` | [ExLlamaV2](./inference-engines/exllamav2.md) | Consumer-GPU-focused inference library with the EXL2 variable-bitrate quantization format for running large models on limited VRAM |
+| `exllamav2` | [ExLlamaV2](./inference-engines/exllamav2.md) | Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI |
 | `exo` | [exo (exo-explore)](./inference-engines/exo.md) | Clusters your everyday devices — phones, laptops, desktops — into one inference pool, sharding a model too big for any single machine |
 | `explosion-spacy` | [spaCy](./frameworks/explosion-spacy.md) | MIT-licensed industrial NLP library with Cython pipelines for tokenization, tagging, NER, parsing, and entity linking |
 | `f5-tts` | [F5-TTS](./foundation-models/f5-tts.md) | Flow-matching open TTS with zero-shot voice cloning from seconds of reference audio — the fully non-autoregressive design that made open cloning fast and simple |
@@ -147,7 +147,7 @@
 | `flashrag` | [FlashRAG](./data-and-retrieval/flashrag.md) | Python toolkit for modular RAG research with retrievers, rerankers, generators, datasets, and benchmark pipelines |
 | `flue` | [flue](./frameworks/flue.md) | A TypeScript agent harness where an agent is a function that composes its own model, sandbox, skills, tools, and durability |
 | `flux` | [FLUX (Black Forest Labs)](./foundation-models/flux.md) | Black Forest Labs' rectified-flow image generation family — FLUX.1 [dev]/[schnell] set the open-weights quality bar after Stable Diffusion's momentum stalled |
-| `flyte` | [Flyte](./frameworks/flyte.md) | A Kubernetes-native workflow orchestration platform for data and ML, offering strongly-typed, versioned |
+| `flyte` | [Flyte](./frameworks/flyte.md) | Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced |
 | `funasr` | [FunASR](./frameworks/funasr.md) | An industrial speech-recognition toolkit from Alibaba DAMO offering ASR, VAD, punctuation, diarization |
 | `gemma` | [Gemma](./foundation-models/gemma.md) | The 2024 Gemma 1 and Gemma 2 open-weight checkpoints (2B-27B, 8K context, text-only) that precede Gemma 3 and Gemma 4 |
 | `gemma-3` | [Gemma 3](./foundation-models/gemma-3.md) | Google open model family with efficient text and multimodal variants for local and hosted use |
@@ -261,10 +261,10 @@
 | `ltx-2` | [LTX-2](./foundation-models/ltx-2.md) | Lightricks' DiT-based synchronized audio-and-video foundation model, released with open weights, a Python package, LoRA training, and an API |
 | `ltx-video` | [LTX-Video](./foundation-models/ltx-video.md) | Lightricks' open DiT-based video-generation model optimized for real-time, high-resolution text-to-video and image-to-video synthesis on a single GPU |
 | `ludwig` | [Ludwig](./frameworks/ludwig.md) | A declarative, low-code framework for building custom models and fine-tuning LLMs from a YAML config, without writing training code |
-| `lunary` | [Lunary](./benchmarks-and-evals/lunary.md) | Open-source LLM observability and analytics platform for chatbots, RAG apps, and prompts |
+| `lunary` | [Lunary](./benchmarks-and-evals/lunary.md) | Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC |
 | `maestro` | [maestro](./training-and-alignment/maestro.md) | Roboflow's fine-tuning toolkit that packages config, data loading and training loops for Florence-2, PaliGemma 2 and Qwen2.5-VL |
 | `magenta-realtime` | [Magenta RealTime 2](./foundation-models/magenta-realtime.md) | Google Magenta open-weight model for real-time and offline live-music generation |
-| `marker` | [Marker](./data-and-retrieval/marker.md) | Deep-learning PDF-to-markdown converter that handles tables, equations, and layout with optional LLM-assisted accuracy boosts |
+| `marker` | [Marker](./data-and-retrieval/marker.md) | Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode |
 | `mastra` | [Mastra](./frameworks/mastra.md) | TypeScript framework for building AI agents, workflows, evals, and application backends |
 | `maxkb` | [MaxKB](./agent-systems/maxkb.md) | Open-source knowledge-base agent platform with built-in RAG chunking, a workflow engine and MCP tool use in one Docker image |
 | `mcp-servers` | [MCP Reference Servers](./frameworks/mcp-servers.md) | Reference implementations of Model Context Protocol servers that expose files, search, and APIs to agents |
@@ -275,7 +275,7 @@
 | `mempalace` | [MemPalace](./agent-systems/mempalace.md) | Local-first memory system that stores conversation history verbatim and retrieves it with scoped semantic search |
 | `memvid` | [Memvid](./agent-systems/memvid.md) | Single-file memory layer for agents that packs content, embeddings and search structure into an append-only sequence of Smart Frames |
 | `metaflow` | [Metaflow](./frameworks/metaflow.md) | Netflix's human-centric framework for building and managing real-life ML/AI systems, structuring workflows as DAGs with versioning, scaling to cloud |
-| `metagpt` | [MetaGPT](./frameworks/metagpt.md) | Multi-agent framework that simulates software-company roles for natural-language programming |
+| `metagpt` | [MetaGPT](./frameworks/metagpt.md) | Research framework encoding software-team SOPs as role-based agents that turn a one-line requirement into specs and code; last pushed January 2026 |
 | `microsoft-agent-framework` | [Microsoft Agent Framework](./frameworks/microsoft-agent-framework.md) | Microsoft framework for Python and .NET agents, workflows, and production orchestration |
 | `microsoft-diskann` | [DiskANN](./data-and-retrieval/microsoft-diskann.md) | Disk-based approximate-nearest-neighbour index with filtered search, built for vector collections larger than one machine's memory |
 | `microsoft-nni` | [NNI (Neural Network Intelligence)](./frameworks/microsoft-nni.md) | Microsoft's AutoML toolkit automating hyperparameter tuning, neural architecture search, and model compression across training frameworks and compute |
@@ -338,7 +338,7 @@
 | `opendataloader-project-opendataloader-pdf` | [opendataloader-pdf](./data-and-retrieval/opendataloader-project-opendataloader-pdf.md) | Apache-2.0 Java PDF parser producing tagged, structured output for LLM ingestion while also repairing PDFs for accessibility |
 | `openenv` | [OpenEnv](./training-and-alignment/openenv.md) | Hugging Face's Gymnasium-style interface library for isolated agent environments used in reinforcement-learning post-training and HF Spaces deployment |
 | `opengui` | [OpenGUI](./agent-systems/opengui.md) | Kotlin backend and Android accessibility client that lets a vision-language agent read and operate real Android app interfaces |
-| `openhands` | [OpenHands](./frameworks/openhands.md) | AI software engineering agent platform for coding, terminal work, browser actions, and automation |
+| `openhands` | [OpenHands](./frameworks/openhands.md) | Self-hosted Agent Canvas that runs OpenHands, Claude Code, Codex or any ACP agent across local, Docker, VM and cloud backends, with Slack/GitHub automations |
 | `openlit` | [OpenLIT](./benchmarks-and-evals/openlit.md) | Apache-2.0, OpenTelemetry-native platform for agent tracing, evals, guardrails, prompt management and GPU cost monitoring |
 | `openllmetry` | [OpenLLMetry](./benchmarks-and-evals/openllmetry.md) | OpenTelemetry instrumentation for GenAI and LLM applications from Traceloop |
 | `openmontage` | [OpenMontage](./agent-systems/openmontage.md) | AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant |
@@ -354,7 +354,7 @@
 | `optuna-optuna` | [optuna](./training-and-alignment/optuna-optuna.md) | Define-by-run hyperparameter optimization with pruning, distributed trials, and a study-based API |
 | `orama` | [Orama](./data-and-retrieval/orama.md) | A tiny TypeScript search engine and RAG pipeline that runs full-text, vector, and hybrid search in the browser, on the server |
 | `oumi` | [Oumi](./training-and-alignment/oumi.md) | An end-to-end open platform to fine-tune, evaluate, and deploy foundation LLMs and VLMs, spanning data prep, training, evaluation |
-| `paddleocr` | [PaddleOCR](./data-and-retrieval/paddleocr.md) | Baidu's industrial OCR and document-AI toolkit: 80+ language text recognition, layout parsing, and lightweight models that run from server to edge |
+| `paddleocr` | [PaddleOCR](./data-and-retrieval/paddleocr.md) | Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment |
 | `paddlepaddle-paddledetection` | [PaddleDetection](./frameworks/paddlepaddle-paddledetection.md) | PaddlePaddle object-detection toolkit covering detection, instance segmentation, tracking, and pose |
 | `paddlepaddle-paddlenlp` | [PaddleNLP](./frameworks/paddlepaddle-paddlenlp.md) | PaddlePaddle library of pretrained NLP and multimodal models with LLM and SLM training and serving paths |
 | `paddlespeech` | [PaddleSpeech](./frameworks/paddlespeech.md) | An easy-to-use speech toolkit on PaddlePaddle covering streaming ASR with punctuation, streaming TTS, speaker verification, speech translation |
@@ -453,7 +453,7 @@
 | `superagi` | [SuperAGI](./agent-systems/superagi.md) | Dev-first autonomous agent platform with a GUI, action console, toolkit marketplace and vector-backed memory |
 | `supervision` | [Supervision](./frameworks/supervision.md) | Roboflow's model-agnostic CV utilities — one Detections API over any detector, plus annotators, zone/line analytics, tracking, and dataset tools |
 | `surrealdb` | [SurrealDB](./data-and-retrieval/surrealdb.md) | Multi-model database combining graph, document, vector, and time-series for AI agents |
-| `surya` | [Surya](./data-and-retrieval/surya.md) | Modern OCR toolkit with 90+ language text recognition, layout analysis, reading-order detection, and table recognition — the models behind Marker |
+| `surya` | [Surya](./data-and-retrieval/surya.md) | 650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker |
 | `swe-agent-swe-agent` | [SWE-agent](./agent-systems/swe-agent-swe-agent.md) | Agent harness that attempts a real fix for a GitHub issue using a chosen LM inside a shell sandbox |
 | `swe-bench-swe-bench` | [SWE-bench](./benchmarks-and-evals/swe-bench-swe-bench.md) | Real GitHub issues paired with hidden fail-to-pass and pass-to-pass test suites, and the harness that turns a patch into a resolution rate |
 | `symphony` | [Symphony](./agent-systems/symphony.md) | OpenAI engineering preview that monitors a work tracker and spawns isolated agent runs that deliver pull requests with proof of work |
