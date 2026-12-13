@@ -2,39 +2,58 @@
 id: chrome-devtools-mcp
 name: Chrome DevTools MCP
 type: tool
-job: [prototyping]
-description: "Google's MCP server that gives a coding agent Chrome DevTools itself: trace recording, network and console inspection, heap snapshots and Puppeteer-driven input"
-url: "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+job:
+  - prototyping
+description: 'Google''s MCP server that gives a coding agent Chrome DevTools itself: trace recording, network and console inspection, heap snapshots and Puppeteer-driven input'
+url: https://github.com/ChromeDevTools/chrome-devtools-mcp
 cost_model: open-source
 pricing_detail: Free and open source (Apache-2.0)
-tags: [tool-use, observability, monitoring, battle-tested]
+tags:
+  - tool-use
+  - observability
+  - monitoring
+  - battle-tested
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: Fully free and self-hostable; no paid tier exists
 self_hostable: true
 open_source: true
-source_url: "https://github.com/ChromeDevTools/chrome-devtools-mcp"
-docs_url: "https://developer.chrome.com/docs/devtools/agents"
-github_url: "https://github.com/ChromeDevTools/chrome-devtools-mcp"
-alternatives: [playwright, puppeteer]
+source_url: https://github.com/ChromeDevTools/chrome-devtools-mcp
+docs_url: https://developer.chrome.com/docs/devtools/agents
+github_url: https://github.com/ChromeDevTools/chrome-devtools-mcp
+alternatives:
+  - playwright
+  - puppeteer
 integrates_with: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
-best_when: ["You are debugging a front-end defect and you want the agent to record a real performance trace and read the network waterfall and console stack traces, not speculate about them.", "You are chasing a memory leak and you want the agent to take heap snapshots, compare them and read dominators, retainers and duplicate strings through tools rather than a manual DevTools session.", "You want browser automation that waits for real results and can be pointed at a Chrome you already have open, and you also need a CLI path for scripting the same inspection without an MCP client."]
-avoid_when: ["You are on anything other than Google Chrome or Chrome for Testing, because the README supports those two only and says other Chromium browsers may work but are unsupported.", "You cannot allow browser content to reach the model, because the disclaimer is explicit that the server exposes page content and any data in the browser or DevTools to the MCP client.", "You have a policy against outbound telemetry to Google, because usage statistics are on by default and performance tools can send trace URLs to the Chrome UX Report API unless you pass the opt-out flags."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You are debugging a front-end defect and you want the agent to record a real performance trace and read the network waterfall and console stack traces, not speculate about them.
+  - You are chasing a memory leak and you want the agent to take heap snapshots, compare them and read dominators, retainers and duplicate strings through tools rather than a manual DevTools session.
+  - You want browser automation that waits for real results and can be pointed at a Chrome you already have open, and you also need a CLI path for scripting the same inspection without an MCP client.
+avoid_when:
+  - You are on anything other than Google Chrome or Chrome for Testing, because the README supports those two only and says other Chromium browsers may work but are unsupported.
+  - You cannot allow browser content to reach the model, because the disclaimer is explicit that the server exposes page content and any data in the browser or DevTools to the MCP client.
+  - You have a policy against outbound telemetry to Google, because usage statistics are on by default and performance tools can send trace URLs to the Chrome UX Report API unless you pass the opt-out flags.
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Star count (46.2k), Apache-2.0 license, Chrome team ownership, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-07; on GitHub weekly trending the same day.
 verdict: recommended
 verdict_rationale: First-party Chrome team MCP server; closes the "agent can't see its own frontend bugs" loop with official DevTools capabilities
 status: active
 buzz_sources:
-  - {"source":"github-trending","url":"https://github.com/trending?since=weekly","date":"2026-07-07","description":"On GitHub weekly trending; 46.2k stars"}
+  - source: github-trending
+    url: https://github.com/trending?since=weekly
+    date: '2026-07-07'
+    description: On GitHub weekly trending; 46.2k stars
 ---
 
 ## Overview

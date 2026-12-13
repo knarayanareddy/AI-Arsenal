@@ -2,37 +2,54 @@
 id: ai-gateway
 name: Envoy AI Gateway
 type: tool
-job: [production-serving, deployment]
-description: "Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally"
-url: "https://aigateway.envoyproxy.io"
+job:
+  - production-serving
+  - deployment
+description: Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally
+url: https://aigateway.envoyproxy.io
 cost_model: open-source
 pricing_detail: Open source (Apache-2.0); infrastructure, provider, and cluster costs are separate
-tags: [kubernetes, agents]
+tags:
+  - kubernetes
+  - agents
 maturity: production
-stack: [go]
+stack:
+  - go
 free_tier: true
 free_tier_limits: The gateway is open source; managed providers and model endpoints have their own charges
 self_hostable: true
 open_source: true
-source_url: "https://github.com/theagentrouter/agent-router"
-docs_url: "https://theagentrouter.ai/docs/getting-started/"
-github_url: "https://github.com/theagentrouter/agent-router"
-alternatives: [litellm]
+source_url: https://github.com/theagentrouter/agent-router
+docs_url: https://theagentrouter.ai/docs/getting-started/
+github_url: https://github.com/theagentrouter/agent-router
+alternatives:
+  - litellm
 integrates_with: []
-added_date: "2026-07-19"
-last_reviewed: "2026-10-24"
+added_date: '2026-07-19'
+last_reviewed: '2026-10-24'
 added_by: maintainer
 reviewed_by: maintainer
 verdict: recommended
 verdict_rationale: A credible cloud-native gateway boundary for teams that already operate Envoy Gateway and Kubernetes
 status: active
 phase: serving-and-deployment
-audience: [production, prototype]
-best_when: ["You already run Kubernetes with Envoy Gateway and want to front several model providers behind one OpenAI-compatible address so application teams stop handling provider credentials.", "You need to attribute usage to teams and enforce quotas centrally, which is a control-plane problem the routing and rate-limit resources solve without touching application code.", "You are migrating off the Envoy AI Gateway name and need to know what breaks, because the project documents exactly which identifiers were preserved and which URLs redirect."]
-avoid_when: ["You are not running Kubernetes with Envoy Gateway, because the data plane is Envoy and the whole design assumes that gateway, so this is not a library you call from a process.", "You want a small single-binary router for a laptop, because a standalone CLI mode exists but the project's centre of gravity is the Kubernetes deployment with custom resources.", "You need deep provider-specific semantics beyond the OpenAI shape, because compatibility is expressed through that one API surface, so providers that diverge from it surface as rough edges rather than handled cases."]
+audience:
+  - production
+  - prototype
+best_when:
+  - You already run Kubernetes with Envoy Gateway and want to front several model providers behind one OpenAI-compatible address so application teams stop handling provider credentials.
+  - You need to attribute usage to teams and enforce quotas centrally, which is a control-plane problem the routing and rate-limit resources solve without touching application code.
+  - You are migrating off the Envoy AI Gateway name and need to know what breaks, because the project documents exactly which identifiers were preserved and which URLs redirect.
+avoid_when:
+  - You are not running Kubernetes with Envoy Gateway, because the data plane is Envoy and the whole design assumes that gateway, so this is not a library you call from a process.
+  - You want a small single-binary router for a laptop, because a standalone CLI mode exists but the project's centre of gravity is the Kubernetes deployment with custom resources.
+  - You need deep provider-specific semantics beyond the OpenAI shape, because compatibility is expressed through that one API surface, so providers that diverge from it surface as rough edges rather than handled cases.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "README and official documentation reviewed 2026-07-19; two-tier gateway and Envoy Gateway dependency are load-bearing placement details."
+enrichment_status: reviewed
+enrichment_notes: |-
+  README and official documentation reviewed 2026-07-19; two-tier gateway and Envoy Gateway dependency are load-bearing placement details.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

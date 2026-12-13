@@ -1,47 +1,56 @@
 ---
 id: alpacaeval
-title: "AlpacaEval 2.0 (Length-Controlled)"
+title: AlpacaEval 2.0 (Length-Controlled)
 entry_type: benchmark
 category: evaluation-methods
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "Automated instruction-following quality via LLM-as-judge – win rate against a reference model on 805 prompts, with a length-controlled correction that neutralizes the verbosity bias of naive judge win rates."
+what_it_measures: Automated instruction-following quality via LLM-as-judge – win rate against a reference model on 805 prompts, with a length-controlled correction that neutralizes the verbosity bias of naive judge win rates.
 metrics:
-  - name: "length-controlled win rate"
+  - name: length-controlled win rate
     direction: higher
-    notes: "Win rate vs. reference (GPT-4-class) after regressing out response-length effects; the headline LC metric"
-  - name: "raw win rate"
+    notes: Win rate vs. reference (GPT-4-class) after regressing out response-length effects; the headline LC metric
+  - name: raw win rate
     direction: higher
-    notes: "Uncorrected judge win rate – retained for comparison, biased toward longer answers"
+    notes: Uncorrected judge win rate – retained for comparison, biased toward longer answers
 protocol:
-  dataset: "AlpacaEval (805 instructions)"
-  dataset_url: "https://github.com/tatsu-lab/alpaca_eval"
-  evaluation_setup: "Generate answers to 805 prompts; a judge model compares each against the reference model's answer; length-controlled regression removes verbosity bias. Reports LC win rate with ~0.98 correlation to Chatbot Arena at the time of release."
-  version: "2.0 with length control (2024)"
+  dataset: AlpacaEval (805 instructions)
+  dataset_url: https://github.com/tatsu-lab/alpaca_eval
+  evaluation_setup: Generate answers to 805 prompts; a judge model compares each against the reference model's answer; length-controlled regression removes verbosity bias. Reports LC win rate with ~0.98 correlation to Chatbot Arena at the time of release.
+  version: 2.0 with length control (2024)
 leaderboards:
-  - name: "AlpacaEval leaderboard"
-    url: "https://tatsu-lab.github.io/alpaca_eval/"
-    last_checked: "2026-07-08"
+  - name: AlpacaEval leaderboard
+    url: https://tatsu-lab.github.io/alpaca_eval/
+    last_checked: '2026-07-08'
 known_issues:
-  - "Judge-model bias: shares blind spots with the judge (style, formatting, self-preference)"
-  - "Length control corrects verbosity but not all stylistic gaming (headers, hedging, flattery)"
-  - "805 single-turn prompts – no multi-turn, no grounded factuality, no reasoning depth"
-  - "Reference-model and judge-model version changes shift the whole leaderboard; numbers are only comparable within a fixed configuration"
+  - 'Judge-model bias: shares blind spots with the judge (style, formatting, self-preference)'
+  - Length control corrects verbosity but not all stylistic gaming (headers, hedging, flattery)
+  - 805 single-turn prompts – no multi-turn, no grounded factuality, no reasoning depth
+  - Reference-model and judge-model version changes shift the whole leaderboard; numbers are only comparable within a fixed configuration
 recommended_usage:
-  - "Always report the length-controlled number, never the raw win rate alone"
-  - "Use for fast, cheap ranking of instruction-tuned/chat models during development"
-  - "Confirm promising models on a human-preference benchmark (Chatbot Arena) before shipping claims"
-  - "Fix judge and reference model versions across all compared runs"
-last_reviewed: "2026-07-08"
+  - Always report the length-controlled number, never the raw win rate alone
+  - Use for fast, cheap ranking of instruction-tuned/chat models during development
+  - Confirm promising models on a human-preference benchmark (Chatbot Arena) before shipping claims
+  - Fix judge and reference model versions across all compared runs
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["mt-bench", "arena-hard", "llm-as-a-judge"]
-enrichment_status: draft
-enrichment_notes: "Authored from the length-controlled AlpacaEval paper (arXiv:2404.04475) and repo/leaderboard; URLs verified 2026-07-08."
-tags: [evaluation, llm]
+related_benchmarks:
+  - mt-bench
+  - arena-hard
+  - llm-as-a-judge
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the length-controlled AlpacaEval paper (arXiv:2404.04475) and repo/leaderboard; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - llm
 ---
 
 ## Overview

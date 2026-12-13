@@ -2,36 +2,45 @@
 id: llmfit
 name: llmfit
 type: tool
-job: [fine-tuning]
-description: "Rust CLI and TUI that profiles your hardware and ranks open-weight models by fit, speed and context for local use"
-url: "https://github.com/AlexsJones/llmfit"
+job:
+  - fine-tuning
+description: Rust CLI and TUI that profiles your hardware and ranks open-weight models by fit, speed and context for local use
+url: https://github.com/AlexsJones/llmfit
 cost_model: open-source
-pricing_detail: "Free and self-hostable; no paid tier required"
-tags: [edge, quantization, local, evaluation, inference]
+pricing_detail: Free and self-hostable; no paid tier required
+tags:
+  - edge
+  - quantization
+  - local
+  - evaluation
+  - inference
 maturity: beta
-stack: [rust]
+stack:
+  - rust
 free_tier: true
-free_tier_limits: "Free while in beta; no hosted seat cap."
+free_tier_limits: Free while in beta; no hosted seat cap.
 self_hostable: true
 open_source: true
-docs_url: "https://github.com/AlexsJones/llmfit"
-github_url: "https://github.com/AlexsJones/llmfit"
-added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+docs_url: https://github.com/AlexsJones/llmfit
+github_url: https://github.com/AlexsJones/llmfit
+added_date: '2026-09-28'
+last_reviewed: '2026-09-28'
 added_by: maintainer
 verdict: recommended
-verdict_rationale: "Turns an undifferentiated model list into a ranked shortlist sized to the exact CPU, RAM, VRAM and unified memory you have."
+verdict_rationale: Turns an undifferentiated model list into a ranked shortlist sized to the exact CPU, RAM, VRAM and unified memory you have.
 status: active
 phase: model-layer
-audience: [prototype]
+audience:
+  - prototype
 best_when:
-  - "You are about to download a model and need to know whether it will actually fit your VRAM or unified memory before spending an hour on the transfer."
-  - "You have mixed hardware, a workstation with several GPUs, or Apple Silicon with a shared memory pool, and you need a planner that understands the difference."
-  - "You are choosing between GGUF, AWQ, GPTQ and EXL2 quantizations and want the memory and throughput tradeoff laid out per option."
+  - You are about to download a model and need to know whether it will actually fit your VRAM or unified memory before spending an hour on the transfer.
+  - You have mixed hardware, a workstation with several GPUs, or Apple Silicon with a shared memory pool, and you need a planner that understands the difference.
+  - You are choosing between GGUF, AWQ, GPTQ and EXL2 quantizations and want the memory and throughput tradeoff laid out per option.
 avoid_when:
-  - "You are selecting a model for a production cluster where a load test, not an estimate, is what determines capacity."
-  - "You need a quality ranking that reflects your own evaluation data, because fit and speed are its own signals and quality is a coarse dimension taken from published sources."
-  - "You cannot tolerate a planning step that depends on a bundled model catalog that goes stale as new releases land."
+  - You are selecting a model for a production cluster where a load test, not an estimate, is what determines capacity.
+  - You need a quality ranking that reflects your own evaluation data, because fit and speed are its own signals and quality is a coarse dimension taken from published sources.
+  - You cannot tolerate a planning step that depends on a bundled model catalog that goes stale as new releases land.
+enrichment_status: draft
 ---
 
 ## Overview

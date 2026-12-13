@@ -1,20 +1,21 @@
 ---
-id: "jay-alammar"
-name: "Jay Alammar"
-role: "Visual AI educator"
-description: "Creates visual explanations of transformers, embeddings, and language models"
-url: "https://jalammar.github.io"
+id: jay-alammar
+name: Jay Alammar
+role: Visual AI educator
+description: Creates visual explanations of transformers, embeddings, and language models
+url: https://jalammar.github.io
 tags:
   - transformers
   - embeddings
   - foundational
 channels:
-  - type: "website"
-    url: "https://jalammar.github.io"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://jalammar.github.io
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

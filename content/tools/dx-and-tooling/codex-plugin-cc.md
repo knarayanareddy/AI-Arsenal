@@ -2,29 +2,37 @@
 id: codex-plugin-cc
 name: Codex Plugin for Claude Code
 type: tool
-job: [prototyping]
+job:
+  - prototyping
 description: Official OpenAI plugin that runs Codex from inside Claude Code for second-opinion code reviews and background task delegation
-url: "https://github.com/openai/codex-plugin-cc"
+url: https://github.com/openai/codex-plugin-cc
 cost_model: freemium
 pricing_detail: Plugin is free and open source (Apache-2.0); Codex usage requires a ChatGPT subscription (including Free tier) or an OpenAI API key and counts against Codex usage limits
-tags: [agents, code-gen, tool-use]
+tags:
+  - agents
+  - code-gen
+  - tool-use
 maturity: beta
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: Works with a free ChatGPT account, subject to Codex free-tier usage limits
 self_hostable: false
 open_source: true
-source_url: "https://github.com/openai/codex-plugin-cc"
-docs_url: "https://github.com/openai/codex-plugin-cc#readme"
-github_url: "https://github.com/openai/codex-plugin-cc"
-alternatives: [claude-code]
+source_url: https://github.com/openai/codex-plugin-cc
+docs_url: https://github.com/openai/codex-plugin-cc#readme
+github_url: https://github.com/openai/codex-plugin-cc
+alternatives:
+  - claude-code
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You work in Claude Code but want an independent second model reviewing your changes — cross-model review (`/codex:review`, `/codex:adversarial-review`) catches blind spots that same-model self-review structurally cannot
   - You want to delegate long-running tasks to a background agent (`/codex:rescue`, `/codex:transfer`) without leaving your Claude Code session
@@ -32,13 +40,16 @@ avoid_when:
   - You don't use Claude Code — this is a Claude Code plugin, not a standalone Codex interface
   - You need air-gapped or fully local workflows — Codex calls OpenAI-hosted models and consumes your Codex usage limits
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Star count (26.8k), Apache-2.0 license, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08; on GitHub weekly trending the same day. Command surface (/codex:review, adversarial-review, rescue, transfer, status, result, cancel) from the official README. Review-quality claims are OpenAI's own framing, not independently benchmarked here.
 verdict: recommended
 verdict_rationale: First-party (OpenAI) tooling that operationalizes cross-model review — a mechanism with real error-decorrelation value — with trivial install and no new infrastructure
 status: active
 buzz_sources:
-  - {"source":"github-trending","url":"https://github.com/trending?since=weekly","date":"2026-07-08","description":"On GitHub weekly trending; 26.8k stars"}
+  - source: github-trending
+    url: https://github.com/trending?since=weekly
+    date: '2026-07-08'
+    description: On GitHub weekly trending; 26.8k stars
 ---
 
 > **TL;DR:** OpenAI's official plugin for running Codex inside Claude Code: `/codex:review` and `/codex:adversarial-review` for cross-model code review, plus background task delegation and session handoff commands. Free plugin (Apache-2.0); Codex usage needs a ChatGPT account or API key. Best as an independent second reviewer — a different model catches errors your primary agent's self-review can't.

@@ -1,39 +1,63 @@
 ---
 id: any-agent
-name: "any-agent"
+name: any-agent
 type: tool
-job: [orchestration, evaluation]
-description: "Mozilla AI's thin adapter layer that runs one agent interface across six different agent frameworks"
-url: "https://mozilla-ai.github.io/any-agent/"
+job:
+  - orchestration
+  - evaluation
+description: Mozilla AI's thin adapter layer that runs one agent interface across six different agent frameworks
+url: https://mozilla-ai.github.io/any-agent/
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source (Mozilla AI); free (you pay your own LLM provider costs)"
-tags: [evaluation, orchestration]
+pricing_detail: Apache-2.0 open source (Mozilla AI); free (you pay your own LLM provider costs)
+tags:
+  - evaluation
+  - orchestration
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open source and free"
+free_tier_limits: Open source and free
 self_hostable: true
 open_source: true
-source_url: "https://github.com/mozilla-ai/any-agent"
-docs_url: "https://docs.mozilla.ai/any-agent/"
-github_url: "https://github.com/mozilla-ai/any-agent"
-alternatives: [openai-agents-sdk, langchain, smolagents]
-integrates_with: [openai-agents-sdk, langchain, smolagents, google-adk]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/mozilla-ai/any-agent
+docs_url: https://docs.mozilla.ai/any-agent/
+github_url: https://github.com/mozilla-ai/any-agent
+alternatives:
+  - openai-agents-sdk
+  - langchain
+  - smolagents
+integrates_with:
+  - openai-agents-sdk
+  - langchain
+  - smolagents
+  - google-adk
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype, research]
-best_when: ["You are choosing between agent frameworks and need the same prompt, tool set and evaluation harness run against every candidate before you commit.", "You maintain an evaluation suite that must produce comparable numbers across LangChain, LlamaIndex and OpenAI Agents SDK runs rather than three bespoke scripts.", "You are a researcher who wants a minimal common surface to diff agent behaviour instead of each framework's own telemetry vocabulary."]
-avoid_when: ["You just need a working agent loop for a new product, because the README explicitly steers new projects to the successor package mozilla-ai-tinyagent.", "You need new features, because the project is in soft deprecation and the maintainers will only take security and bug-fix pull requests.", "You are on Python 3.10, because the stated requirement is 3.11 or newer and the import surface assumes modern typing syntax."]
+audience:
+  - prototype
+  - research
+best_when:
+  - You are choosing between agent frameworks and need the same prompt, tool set and evaluation harness run against every candidate before you commit.
+  - You maintain an evaluation suite that must produce comparable numbers across LangChain, LlamaIndex and OpenAI Agents SDK runs rather than three bespoke scripts.
+  - You are a researcher who wants a minimal common surface to diff agent behaviour instead of each framework's own telemetry vocabulary.
+avoid_when:
+  - You just need a working agent loop for a new product, because the README explicitly steers new projects to the successor package mozilla-ai-tinyagent.
+  - You need new features, because the project is in soft deprecation and the maintainers will only take security and bug-fix pull requests.
+  - You are on Python 3.10, because the stated requirement is 3.11 or newer and the import surface assumes modern typing syntax.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (1,181), Apache-2.0 license, and last push (2026-07-01) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (1,181), Apache-2.0 license, and last push (2026-07-01) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
 verdict: solid-choice
-verdict_rationale: "Useful meta-layer for evaluating and switching agent frameworks; by nature it trails each framework's bleeding edge"
+verdict_rationale: Useful meta-layer for evaluating and switching agent frameworks; by nature it trails each framework's bleeding edge
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/mozilla-ai/any-agent", "date": "2026-07-08", "description": "1,181 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/mozilla-ai/any-agent
+    date: '2026-07-08'
+    description: 1,181 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

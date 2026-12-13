@@ -2,14 +2,19 @@
 id: orchestraml
 name: OrchestraML
 type: tool
-job: [orchestration, fine-tuning]
+job:
+  - orchestration
+  - fine-tuning
 description: Automate end-to-end ML workflows from data prep to deployment using AI agents
-url: "https://orchestraml.com"
+url: https://orchestraml.com
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [orchestration, fine-tuning]
+tags:
+  - orchestration
+  - fine-tuning
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +24,14 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype, research]
+audience:
+  - prototype
+  - research
 best_when:
   - You want AI agents to automate routine ML pipeline steps (data prep through deployment) end to end
   - You are exploring agent-driven AutoML-style workflows rather than hand-coding each pipeline stage
@@ -32,12 +39,19 @@ avoid_when:
   - You need deterministic, auditable pipeline steps for regulated ML workflows (prefer Airflow/Dagster/Prefect)
   - You need an open-source or self-hostable orchestration platform
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified against production usage.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified against production usage.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Agent-driven ML pipelines; verify against existing MLOps platforms
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a orchestration tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a orchestration tool
 ---
 
 ## Overview

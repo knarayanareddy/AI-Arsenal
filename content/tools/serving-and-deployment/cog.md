@@ -2,29 +2,40 @@
 id: cog
 name: Cog (Replicate)
 type: tool
-job: [deployment]
+job:
+  - deployment
 description: Replicate's open tool for packaging ML models into containers — declare Python/CUDA deps and a predict interface, get a served HTTP API with no Dockerfile
-url: "https://github.com/replicate/cog"
+url: https://github.com/replicate/cog
 cost_model: open-source
 pricing_detail: Open source (Apache-2.0); Replicate's hosting platform is a separate paid service
-tags: [inference, self-hosted, llm]
+tags:
+  - inference
+  - self-hosted
+  - llm
 maturity: production
-stack: [python, go]
+stack:
+  - python
+  - go
 free_tier: true
 free_tier_limits: Cog itself is free; running on Replicate's cloud is usage-based
 self_hostable: true
 open_source: true
-source_url: "https://github.com/replicate/cog"
-docs_url: "https://cog.run"
-github_url: "https://github.com/replicate/cog"
-alternatives: [bentoml, modal]
-integrates_with: [replicate]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/replicate/cog
+docs_url: https://cog.run
+github_url: https://github.com/replicate/cog
+alternatives:
+  - bentoml
+  - modal
+integrates_with:
+  - replicate
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You want to containerize a model without writing a Dockerfile — declare Python/system/CUDA deps in cog.yaml and a Predictor class, and Cog builds a reproducible GPU-ready image exposing a standard HTTP prediction API
   - You're deploying to Replicate or want a Replicate-compatible container — Cog is the native packaging format, so local dev and cloud deploy use the same artifact
@@ -35,6 +46,7 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: The lowest-friction way to turn a Python model into a GPU-served container, especially for Replicate; a focused packaging tool, not a full serving framework
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

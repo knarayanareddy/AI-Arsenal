@@ -1,20 +1,21 @@
 ---
-id: "jeremy-howard"
-name: "Jeremy Howard"
-role: "AI educator and fast.ai cofounder"
-description: "Teaches practical deep learning and makes AI education accessible to builders"
-url: "https://www.fast.ai/"
+id: jeremy-howard
+name: Jeremy Howard
+role: AI educator and fast.ai cofounder
+description: Teaches practical deep learning and makes AI education accessible to builders
+url: https://www.fast.ai/
 tags:
   - pytorch
   - training
   - foundational
 channels:
-  - type: "website"
-    url: "https://www.fast.ai/"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://www.fast.ai/
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

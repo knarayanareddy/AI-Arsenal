@@ -2,29 +2,38 @@
 id: cubesandbox
 name: CubeSandbox
 type: tool
-job: [deployment, security-and-guardrails]
+job:
+  - deployment
+  - security-and-guardrails
 description: Self-hostable, hardware-isolated sandbox service for AI agent code execution with tens-of-milliseconds startup and an E2B-compatible API
-url: "https://github.com/TencentCloud/CubeSandbox"
+url: https://github.com/TencentCloud/CubeSandbox
 cost_model: open-source
 pricing_detail: Free and open source; self-hosted on your own infrastructure
-tags: [agents, security, guardrails, self-hosted]
+tags:
+  - agents
+  - security
+  - guardrails
+  - self-hosted
 maturity: beta
-stack: [rust]
+stack:
+  - rust
 free_tier: true
 free_tier_limits: Fully free and self-hostable; no hosted tier documented
 self_hostable: true
 open_source: true
-source_url: "https://github.com/TencentCloud/CubeSandbox"
-docs_url: "https://cubesandbox.com"
-github_url: "https://github.com/TencentCloud/CubeSandbox"
-alternatives: [e2b]
+source_url: https://github.com/TencentCloud/CubeSandbox
+docs_url: https://cubesandbox.com
+github_url: https://github.com/TencentCloud/CubeSandbox
+alternatives:
+  - e2b
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [production]
+audience:
+  - production
 best_when:
   - You run agent-generated code at scale and need hardware-level isolation (microVM-class) rather than container isolation — agent code is untrusted by construction, and container escape is a real threat model
   - You want E2B's sandbox workflow but self-hosted — the API is E2B-compatible, so existing E2B-style integrations port with minimal change while data stays on your infrastructure
@@ -32,13 +41,16 @@ avoid_when:
   - You execute low-risk snippets occasionally — a subprocess with resource limits or a plain container is far less operational burden than running a sandbox service
   - You need a managed, zero-ops sandbox — this is infrastructure you deploy and operate yourself
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Star count (8.8k) and last push (2026-07-08) verified via the GitHub API on 2026-07-08; on GitHub daily/weekly trending same day. GitHub reports license NOASSERTION despite the README's Apache-2.0 badge — verify before adopting. CNCF-landscape listed. Latency/isolation claims are the project's own.
 verdict: watching
 verdict_rationale: Org-backed agent sandbox with a real differentiator (hardware-level isolation plus E2B API compatibility, self-hosted), but young and with license-metadata ambiguity to resolve first
 status: active
 buzz_sources:
-  - {"source":"github-trending","url":"https://github.com/trending?since=daily","date":"2026-07-08","description":"On GitHub daily and weekly trending; 8.8k stars"}
+  - source: github-trending
+    url: https://github.com/trending?since=daily
+    date: '2026-07-08'
+    description: On GitHub daily and weekly trending; 8.8k stars
 ---
 
 > **TL;DR:** Tencent Cloud's open-source sandbox service for AI agent code execution: hardware-level isolation, tens-of-milliseconds startup, high-density concurrency, and an E2B-compatible API — self-hosted. Best when agent-executed code is untrusted at scale and you can't ship it to a managed sandbox vendor. Verify the license file first (GitHub metadata says NOASSERTION despite the Apache-2.0 badge).

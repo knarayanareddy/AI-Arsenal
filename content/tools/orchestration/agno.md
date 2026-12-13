@@ -1,39 +1,58 @@
 ---
 id: agno
-name: "Agno"
+name: Agno
 type: tool
-job: [orchestration]
-description: "Python SDK plus AgentOS runtime for building, serving and operating self-hosted agent platforms"
-url: "https://agno.com"
+job:
+  - orchestration
+description: Python SDK plus AgentOS runtime for building, serving and operating self-hosted agent platforms
+url: https://agno.com
 cost_model: open-source
-pricing_detail: "MPL-2.0 open source; free self-hosted runtime (AgentOS), commercial control-plane options"
-tags: [agents, security, orchestration]
+pricing_detail: MPL-2.0 open source; free self-hosted runtime (AgentOS), commercial control-plane options
+tags:
+  - agents
+  - security
+  - orchestration
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/agno-agi/agno"
-docs_url: "https://docs.agno.com"
-github_url: "https://github.com/agno-agi/agno"
-alternatives: [pydantic-ai-tool, letta]
+source_url: https://github.com/agno-agi/agno
+docs_url: https://docs.agno.com
+github_url: https://github.com/agno-agi/agno
+alternatives:
+  - pydantic-ai-tool
+  - letta
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype, production]
-best_when: ["You own your infrastructure and need multi-tenant agent serving with JWT-based RBAC and per-user session isolation instead of routing every turn through a vendor platform.", "You want a production REST surface for agents — the README advertises 50+ endpoints with SSE and websocket streaming — plus cron scheduling and background jobs with no extra queue infrastructure.", "You need agents reachable from Slack, Telegram, WhatsApp, Discord, AG-UI and A2A, and you would rather write one tool definition than one adapter per surface."]
-avoid_when: ["You only need a chat loop inside one script, because the framework assumes a Postgres schema, an AgentOS process and a UI before you get any benefit from it.", "You need a provider-hosted product with an SLA, because the license is Apache-2.0 and the README's own path to a managed deployment is a set of third-party community templates rather than a first-party service.", "You must avoid the Database and never run Postgres, since the starter templates persist sessions, memory, knowledge and traces in your own SQL database."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You own your infrastructure and need multi-tenant agent serving with JWT-based RBAC and per-user session isolation instead of routing every turn through a vendor platform.
+  - You want a production REST surface for agents — the README advertises 50+ endpoints with SSE and websocket streaming — plus cron scheduling and background jobs with no extra queue infrastructure.
+  - You need agents reachable from Slack, Telegram, WhatsApp, Discord, AG-UI and A2A, and you would rather write one tool definition than one adapter per surface.
+avoid_when:
+  - You only need a chat loop inside one script, because the framework assumes a Postgres schema, an AgentOS process and a UI before you get any benefit from it.
+  - You need a provider-hosted product with an SLA, because the license is Apache-2.0 and the README's own path to a managed deployment is a set of third-party community templates rather than a first-party service.
+  - You must avoid the Database and never run Postgres, since the starter templates persist sessions, memory, knowledge and traces in your own SQL database.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (41,053), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (41,053), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: watching
-verdict_rationale: "Fast-growing full-stack agent framework with strong performance claims; API surface still evolving quickly"
+verdict_rationale: Fast-growing full-stack agent framework with strong performance claims; API surface still evolving quickly
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/agno-agi/agno", "date": "2026-07-08", "description": "41,053 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/agno-agi/agno
+    date: '2026-07-08'
+    description: 41,053 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

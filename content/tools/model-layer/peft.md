@@ -2,29 +2,41 @@
 id: peft
 name: PEFT
 type: tool
-job: [fine-tuning]
+job:
+  - fine-tuning
 description: Hugging Face library for parameter-efficient fine-tuning methods
-url: "https://github.com/huggingface/peft"
+url: https://github.com/huggingface/peft
 cost_model: open-source
 pricing_detail: Open source or free to start
-tags: [fine-tuning, llm, huggingface]
+tags:
+  - fine-tuning
+  - llm
+  - huggingface
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/huggingface/peft"
-docs_url: "https://github.com/huggingface/peft"
-github_url: "https://github.com/huggingface/peft"
-alternatives: [axolotl, llamafactory, mlx-lm, torchtune, unsloth]
+source_url: https://github.com/huggingface/peft
+docs_url: https://github.com/huggingface/peft
+github_url: https://github.com/huggingface/peft
+alternatives:
+  - axolotl
+  - llamafactory
+  - mlx-lm
+  - torchtune
+  - unsloth
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [research, production]
+audience:
+  - research
+  - production
 best_when:
   - You need a well-maintained, low-level Hugging Face library for parameter-efficient methods like LoRA/QLoRA/IA3 inside an existing training script
   - You want fine-grained control to compose PEFT methods directly into a custom training loop
@@ -35,6 +47,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** PEFT, for the fine-tuning job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.

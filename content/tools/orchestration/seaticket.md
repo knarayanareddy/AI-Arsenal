@@ -2,14 +2,18 @@
 id: seaticket
 name: SeaTicket
 type: tool
-job: [orchestration]
+job:
+  - orchestration
 description: Unify and resolve customer-support issues with autonomous AI agents
-url: "https://seaticket.ai"
+url: https://seaticket.ai
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [orchestration, agents]
+tags:
+  - orchestration
+  - agents
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +23,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want autonomous agents to triage and resolve customer-support tickets without building that pipeline yourself
   - You are testing whether agentic automation can reduce support ticket backlog before committing to a custom build
@@ -32,12 +37,19 @@ avoid_when:
   - You need deep, audited control over what an agent is allowed to tell a customer (regulated industries)
   - You need an open-source or self-hostable support-automation platform
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified against production usage.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified against production usage.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: AI support niche; verify against established tools like Intercom Fin
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a orchestration tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a orchestration tool
 ---
 
 ## Overview

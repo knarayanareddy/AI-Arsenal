@@ -2,33 +2,48 @@
 id: exa
 name: Exa
 type: tool
-job: [web-scraping]
-description: "Hosted MCP server exposing Exa web search and page fetch as two default tools for any MCP client"
-url: "https://exa.ai"
+job:
+  - web-scraping
+description: Hosted MCP server exposing Exa web search and page fetch as two default tools for any MCP client
+url: https://exa.ai
 cost_model: usage-based
 pricing_detail: Free API credits to start; usage-based pricing per search/content request above the free allowance
-tags: [data, tool-use, retrieval]
+tags:
+  - data
+  - tool-use
+  - retrieval
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Free starter API credits; usage-based billing beyond them
 self_hostable: false
 open_source: false
-source_url: "https://github.com/exa-labs"
-docs_url: "https://github.com/exa-labs/exa-mcp-server#readme"
-github_url: "https://github.com/exa-labs"
-alternatives: [tavily, jina-reader]
+source_url: https://github.com/exa-labs
+docs_url: https://github.com/exa-labs/exa-mcp-server#readme
+github_url: https://github.com/exa-labs
+alternatives:
+  - tavily
+  - jina-reader
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype, production]
-best_when: ["You want an agent to search the web and read pages without running a browser or maintaining a scraper, because the default tools are one search call and one fetch call.", "You are adding a capability to a client that already speaks MCP, because installation is a URL in a config block and most clients are listed with the exact file to edit.", "You want multi-step research as a single higher-level call, because an optional agent_run tool handles research, list-building and enrichment when you enable it."]
-avoid_when: ["You need the search to run entirely on your infrastructure, because this is a hosted service and every call leaves your process for the vendor's API.", "You need a crawler you control, because the whole integration is a remote endpoint rather than something you can fork, patch or run beside your data.", "You are hitting a rate or budget you cannot predict, because the API key is metered and the README publishes no tier or cost figures."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You want an agent to search the web and read pages without running a browser or maintaining a scraper, because the default tools are one search call and one fetch call.
+  - You are adding a capability to a client that already speaks MCP, because installation is a URL in a config block and most clients are listed with the exact file to edit.
+  - You want multi-step research as a single higher-level call, because an optional agent_run tool handles research, list-building and enrichment when you enable it.
+avoid_when:
+  - You need the search to run entirely on your infrastructure, because this is a hosted service and every call leaves your process for the vendor's API.
+  - You need a crawler you control, because the whole integration is a remote endpoint rather than something you can fork, patch or run beside your data.
+  - You are hitting a rate or budget you cannot predict, because the API key is metered and the README publishes no tier or cost figures.
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Python SDK (exa-labs/exa-py) verified at ~217 stars, MIT, last push 2026-07-08 via GitHub API. Neural-vs-keyword advantage is claimed by the vendor and depends on query type; free-credit amounts are directional (confirm on pricing page).
 verdict: recommended
 verdict_rationale: A distinctive embeddings-native search API whose meaning-based matching and find-similar endpoint fill a gap keyword search APIs cannot, with clean SDKs and content retrieval built in

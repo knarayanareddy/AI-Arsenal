@@ -1,18 +1,19 @@
 ---
-id: "evals-in-production"
-title: "Evals in Production"
-entry_type: "guide"
-section: "skills"
-description: "Operationalizing LLM evaluation: CI gates, online monitoring, feedback loops, and regression discipline"
+id: evals-in-production
+title: Evals in Production
+entry_type: guide
+section: skills
+description: 'Operationalizing LLM evaluation: CI gates, online monitoring, feedback loops, and regression discipline'
 tags:
   - evaluation
   - monitoring
   - tracing
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

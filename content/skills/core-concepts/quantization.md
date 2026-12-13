@@ -1,19 +1,20 @@
 ---
-id: "quantization"
-title: "Quantization"
-entry_type: "guide"
-section: "skills"
-description: "Conceptual guide to model quantization: formats, quality tradeoffs, and when to use int8 vs int4"
+id: quantization
+title: Quantization
+entry_type: guide
+section: skills
+description: 'Conceptual guide to model quantization: formats, quality tradeoffs, and when to use int8 vs int4'
 tags:
   - quantization
   - inference
   - efficiency
   - local
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

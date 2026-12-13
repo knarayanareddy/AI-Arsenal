@@ -2,29 +2,39 @@
 id: baseten
 name: Baseten
 type: tool
-job: [production-serving, deployment]
+job:
+  - production-serving
+  - deployment
 description: Managed platform to deploy and autoscale ML/LLM models in production, built on the open-source Truss packaging format with scale-to-zero
-url: "https://www.baseten.co"
+url: https://www.baseten.co
 cost_model: usage-based
 pricing_detail: Usage-based GPU/compute billing; pay for active inference with autoscaling and scale-to-zero
-tags: [inference, cloud]
+tags:
+  - inference
+  - cloud
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Starter credits for evaluation; usage-based GPU billing thereafter
 self_hostable: false
 open_source: false
-source_url: "https://github.com/basetenlabs/truss"
-docs_url: "https://docs.baseten.co/overview"
-github_url: "https://github.com/basetenlabs/truss"
-alternatives: [modal, replicate, runpod, bentoml]
+source_url: https://github.com/basetenlabs/truss
+docs_url: https://docs.baseten.co/overview
+github_url: https://github.com/basetenlabs/truss
+alternatives:
+  - modal
+  - replicate
+  - runpod
+  - bentoml
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [production]
+audience:
+  - production
 best_when:
   - You want production model serving (LLMs, embeddings, custom models) with GPU autoscaling, scale-to-zero, and observability without operating a Kubernetes GPU cluster yourself
   - You value defining deployments as code via the open Truss format so packaging is portable and version-controlled rather than click-ops
@@ -32,7 +42,7 @@ avoid_when:
   - You need fully on-prem/self-hosted serving in your own cloud account — Baseten is a managed platform (Truss is open, the platform is not)
   - Your workload is a trivial prototype where a simpler hosted inference endpoint or a single always-on box is cheaper and simpler
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Truss (basetenlabs/truss) verified ~1.2k stars, MIT, last push 2026-07-08 via GitHub API. The Baseten platform itself is a closed managed service; performance/autoscaling behavior is vendor-described. Starter-credit amounts are directional.
 verdict: recommended
 verdict_rationale: A strong managed serving layer for teams that want production GPU autoscaling and scale-to-zero with code-defined deployments (Truss), without running their own inference infrastructure

@@ -2,29 +2,38 @@
 id: llamaguard
 name: Llama Guard
 type: tool
-job: [security-and-guardrails]
+job:
+  - security-and-guardrails
 description: Meta safety model family for classifying and moderating LLM inputs and outputs
-url: "https://github.com/meta-llama/PurpleLlama"
+url: https://github.com/meta-llama/PurpleLlama
 cost_model: open-source
 pricing_detail: Open source or free to start
-tags: [security, guardrails, llm]
+tags:
+  - security
+  - guardrails
+  - llm
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/meta-llama/PurpleLlama"
-docs_url: "https://www.llama.com/docs/model-cards-and-prompt-formats/llama-guard-3/"
-github_url: "https://github.com/meta-llama/PurpleLlama"
-alternatives: [guardrails-ai, nemo-guardrails, rebuff]
+source_url: https://github.com/meta-llama/PurpleLlama
+docs_url: https://www.llama.com/docs/model-cards-and-prompt-formats/llama-guard-3/
+github_url: https://github.com/meta-llama/PurpleLlama
+alternatives:
+  - guardrails-ai
+  - nemo-guardrails
+  - rebuff
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
   - You need an open-weight safety classifier to moderate LLM inputs/outputs and can self-host the model
   - You want a model-based moderation layer rather than only keyword/regex filtering
@@ -35,6 +44,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** the security-and-guardrails entry for Llama Guard. Meta safety model family for classifying and moderating LLM inputs and outputs — the deciding factor is operational cost and what you have to run, not the feature list.

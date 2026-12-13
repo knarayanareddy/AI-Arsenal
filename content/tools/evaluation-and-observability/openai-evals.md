@@ -2,29 +2,36 @@
 id: openai-evals
 name: OpenAI Evals
 type: tool
-job: [evaluation]
+job:
+  - evaluation
 description: An open-source framework for evaluating language model behavior
-url: "https://github.com/openai/evals"
+url: https://github.com/openai/evals
 cost_model: open-source
 pricing_detail: Open-source repository
-tags: [evaluation, llm, foundational]
+tags:
+  - evaluation
+  - llm
+  - foundational
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: true
 open_source: true
-source_url: "https://github.com/openai/evals"
+source_url: https://github.com/openai/evals
 docs_url: null
-github_url: "https://github.com/openai/evals"
+github_url: https://github.com/openai/evals
 alternatives: []
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [research, production]
+audience:
+  - research
+  - production
 best_when:
   - You want a free, open-source framework to write and run custom evaluation suites against any model behavior
   - You're comfortable writing eval logic in code rather than using a managed no-code UI
@@ -35,6 +42,7 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: Useful option for evaluation workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

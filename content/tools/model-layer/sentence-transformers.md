@@ -1,43 +1,62 @@
 ---
 id: sentence-transformers
-name: "Sentence Transformers"
+name: Sentence Transformers
 type: tool
-job: [fine-tuning, vector-search]
-description: "The standard Python library for computing, training, and fine-tuning text embedding and reranker models"
-url: "https://sbert.net"
+job:
+  - fine-tuning
+  - vector-search
+description: The standard Python library for computing, training, and fine-tuning text embedding and reranker models
+url: https://sbert.net
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source"
-tags: [embeddings, retrieval, huggingface]
+pricing_detail: Apache-2.0 open source
+tags:
+  - embeddings
+  - retrieval
+  - huggingface
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/huggingface/sentence-transformers"
-docs_url: "https://sbert.net"
-github_url: "https://github.com/huggingface/sentence-transformers"
-alternatives: [voyage-ai, cohere]
-integrates_with: [langchain, llamaindex, qdrant, weaviate]
-added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+source_url: https://github.com/huggingface/sentence-transformers
+docs_url: https://sbert.net
+github_url: https://github.com/huggingface/sentence-transformers
+alternatives:
+  - voyage-ai
+  - cohere
+integrates_with:
+  - langchain
+  - llamaindex
+  - qdrant
+  - weaviate
+added_date: '2026-07-08'
+last_reviewed: '2026-10-24'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [prototype, production, research]
+audience:
+  - prototype
+  - production
+  - research
 best_when:
-  - "You self-host embeddings (BGE, GTE, E5, Qwen-embedding...) — this is the load-and-encode API every tutorial assumes"
-  - "You need to fine-tune an embedding or cross-encoder model on your domain pairs with a few dozen lines of code"
+  - You self-host embeddings (BGE, GTE, E5, Qwen-embedding...) — this is the load-and-encode API every tutorial assumes
+  - You need to fine-tune an embedding or cross-encoder model on your domain pairs with a few dozen lines of code
 avoid_when:
-  - "Highest-throughput production embedding serving — dedicated servers (TEI, Infinity) beat in-process encoding"
-  - "You've standardized on managed embedding APIs and never run models locally"
+  - Highest-throughput production embedding serving — dedicated servers (TEI, Infinity) beat in-process encoding
+  - You've standardized on managed embedding APIs and never run models locally
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (18,887), license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (18,887), license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here.
 verdict: best-in-class
-verdict_rationale: "The foundational library of the open embedding ecosystem; virtually every open embedding model ships SBERT-compatible"
+verdict_rationale: The foundational library of the open embedding ecosystem; virtually every open embedding model ships SBERT-compatible
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/huggingface/sentence-transformers", "date": "2026-07-08", "description": "18,887 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/huggingface/sentence-transformers
+    date: '2026-07-08'
+    description: 18,887 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

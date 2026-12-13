@@ -8,58 +8,63 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "huggingface"
+org_or_maintainer: huggingface
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [tiktoken, sentencepiece]
+alternatives:
+  - tiktoken
+  - sentencepiece
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 575
 trending_score: 55
-added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+added_date: '2026-07-12'
+last_reviewed: '2026-07-12'
 added_by: maintainer
 status: active
 id: hf-tokenizers
-name: "Hugging Face Tokenizers"
+name: Hugging Face Tokenizers
 artifact_type: library
 category: tooling
 subcategory: libraries
-description: "Hugging Face's fast Rust-backed tokenizers library for training and running BPE, WordPiece, and Unigram tokenizers with full alignment tracking"
+description: Hugging Face's fast Rust-backed tokenizers library for training and running BPE, WordPiece, and Unigram tokenizers with full alignment tracking
 github_url: https://github.com/huggingface/tokenizers
-license: "Apache-2.0"
-primary_language: "Rust"
+license: Apache-2.0
+primary_language: Rust
 tags:
-  - "llm"
-  - "self-hosted"
-  - "fine-tuning"
+  - llm
+  - self-hosted
+  - fine-tuning
 maturity: production
 cost_model: open-source
 github_stars: 11453
-last_commit: "2026-12-12"
+last_commit: '2026-12-12'
 docs_url: https://huggingface.co/docs/tokenizers
 phase: data-and-retrieval
 domain:
-  - "language"
+  - language
 relation_to_stack:
-  - "build-on-top"
-  - "deploy-as-is"
+  - build-on-top
+  - deploy-as-is
 health_signals:
-  - "actively-maintained"
-  - "org-backed"
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "The tokenizer engine behind Hugging Face Transformers, offering fast training and inference with offset tracking."
+  - The tokenizer engine behind Hugging Face Transformers, offering fast training and inference with offset tracking.
 best_for:
-  - "You work in the Hugging Face ecosystem and need fast tokenization with alignment/offset information"
-  - "You want to train or customize BPE/WordPiece/Unigram tokenizers with a modern pipeline API"
+  - You work in the Hugging Face ecosystem and need fast tokenization with alignment/offset information
+  - You want to train or customize BPE/WordPiece/Unigram tokenizers with a modern pipeline API
 avoid_if:
-  - "You only need OpenAI token counts, where tiktoken matches those models exactly"
-  - "You need no tokenization control and a model's default `AutoTokenizer` already suffices"
-enrichment_notes: "Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Tightly coupled to the Hugging Face stack."
+  - You only need OpenAI token counts, where tiktoken matches those models exactly
+  - You need no tokenization control and a model's default `AutoTokenizer` already suffices
+enrichment_notes: |-
+  Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Tightly coupled to the Hugging Face stack.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

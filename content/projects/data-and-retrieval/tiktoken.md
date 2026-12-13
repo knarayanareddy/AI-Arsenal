@@ -8,57 +8,60 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "openai"
+org_or_maintainer: openai
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1094
 trending_score: 55
-added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+added_date: '2026-07-12'
+last_reviewed: '2026-07-12'
 added_by: maintainer
 status: active
 id: tiktoken
-name: "tiktoken"
+name: tiktoken
 artifact_type: library
 category: tooling
 subcategory: libraries
-description: "OpenAI's fast BPE tokenizer library for counting and encoding tokens for OpenAI models, essential for context-window budgeting and cost estimation"
+description: OpenAI's fast BPE tokenizer library for counting and encoding tokens for OpenAI models, essential for context-window budgeting and cost estimation
 github_url: https://github.com/openai/tiktoken
-license: "MIT"
-primary_language: "Python"
+license: MIT
+primary_language: Python
 tags:
-  - "llm"
-  - "self-hosted"
+  - llm
+  - self-hosted
 maturity: production
 cost_model: open-source
 github_stars: 19827
-last_commit: "2026-11-08"
+last_commit: '2026-11-08'
 docs_url: https://github.com/openai/tiktoken
 phase: data-and-retrieval
 domain:
-  - "language"
+  - language
 relation_to_stack:
-  - "build-on-top"
-  - "deploy-as-is"
+  - build-on-top
+  - deploy-as-is
 health_signals:
-  - "actively-maintained"
-  - "org-backed"
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "The canonical tokenizer for OpenAI models, used for token counting, cost estimation, and context budgeting."
+  - The canonical tokenizer for OpenAI models, used for token counting, cost estimation, and context budgeting.
 best_for:
-  - "You need accurate token counts for OpenAI models to budget context windows and estimate cost"
-  - "You want a fast, exact BPE encoder/decoder matching OpenAI's model tokenization"
+  - You need accurate token counts for OpenAI models to budget context windows and estimate cost
+  - You want a fast, exact BPE encoder/decoder matching OpenAI's model tokenization
 avoid_if:
-  - "You are targeting non-OpenAI models, whose tokenizers differ and need their own libraries"
-  - "You need to train a new tokenizer, which is not tiktoken's purpose"
-enrichment_notes: "Repository, MIT license, and 2026-05-24 activity verified via the GitHub API on 2026-07-12. Encodings are OpenAI-model-specific."
+  - You are targeting non-OpenAI models, whose tokenizers differ and need their own libraries
+  - You need to train a new tokenizer, which is not tiktoken's purpose
+enrichment_notes: |-
+  Repository, MIT license, and 2026-05-24 activity verified via the GitHub API on 2026-07-12. Encodings are OpenAI-model-specific.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

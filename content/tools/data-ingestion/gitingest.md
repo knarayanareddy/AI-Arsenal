@@ -1,39 +1,58 @@
 ---
 id: gitingest
-name: "Gitingest"
+name: Gitingest
 type: tool
-job: [web-scraping, prototyping]
-description: "Turns a Git repository into a prompt-friendly text digest with file tree, size and token count"
-url: "https://gitingest.com"
+job:
+  - web-scraping
+  - prototyping
+description: Turns a Git repository into a prompt-friendly text digest with file tree, size and token count
+url: https://gitingest.com
 cost_model: open-source
-pricing_detail: "MIT open source; free hosted service"
-tags: [code-gen, data, local, tool-use]
+pricing_detail: MIT open source; free hosted service
+tags:
+  - code-gen
+  - data
+  - local
+  - tool-use
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/coderamp-labs/gitingest"
-docs_url: "https://gitingest.com"
-github_url: "https://github.com/coderamp-labs/gitingest"
-alternatives: [repomix]
+source_url: https://github.com/coderamp-labs/gitingest
+docs_url: https://gitingest.com
+github_url: https://github.com/coderamp-labs/gitingest
+alternatives:
+  - repomix
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype]
-best_when: ["You want to give a model a third-party repository as context and need the result trimmed and formatted for a prompt rather than dumped as a file listing.", "You are sizing a repository against a context window, because the digest reports the size of the extract and the token count alongside the structure.", "You want the fastest possible path with no browser or driver, since it is a Python package with a CLI, and hub becomes ingest in any GitHub URL."]
-avoid_when: ["You need semantic understanding of the code rather than its text, because this produces a textual digest and no structure beyond the file tree.", "You need to read a private repository without credentials, since private repos require a GitHub Personal Access Token, which is an extra secret to manage.", "You want an always-current view of a moving repository, because you generate the digest once and the result goes stale as quickly as the upstream code does."]
+audience:
+  - prototype
+best_when:
+  - You want to give a model a third-party repository as context and need the result trimmed and formatted for a prompt rather than dumped as a file listing.
+  - You are sizing a repository against a context window, because the digest reports the size of the extract and the token count alongside the structure.
+  - You want the fastest possible path with no browser or driver, since it is a Python package with a CLI, and hub becomes ingest in any GitHub URL.
+avoid_when:
+  - You need semantic understanding of the code rather than its text, because this produces a textual digest and no structure beyond the file tree.
+  - You need to read a private repository without credentials, since private repos require a GitHub Personal Access Token, which is an extra secret to manage.
+  - You want an always-current view of a moving repository, because you generate the digest once and the result goes stale as quickly as the upstream code does.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (15,028), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (15,028), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: solid-choice
-verdict_rationale: "The lowest-friction repo-to-prompt tool; Repomix is the more controllable sibling for serious use"
+verdict_rationale: The lowest-friction repo-to-prompt tool; Repomix is the more controllable sibling for serious use
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/coderamp-labs/gitingest", "date": "2026-07-08", "description": "15,028 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/coderamp-labs/gitingest
+    date: '2026-07-08'
+    description: 15,028 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

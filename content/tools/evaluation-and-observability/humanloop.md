@@ -2,14 +2,21 @@
 id: humanloop
 name: Humanloop
 type: tool
-job: [prompt-management, evaluation]
+job:
+  - prompt-management
+  - evaluation
 description: A platform for prompt management, evaluation, and product feedback workflows
-url: "https://humanloop.com"
+url: https://humanloop.com
 cost_model: paid
 pricing_detail: Paid SaaS plans
-tags: [evaluation, llm, cloud]
+tags:
+  - evaluation
+  - llm
+  - cloud
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: false
 free_tier_limits: null
 self_hostable: false
@@ -19,12 +26,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
   - You need prompt management, evaluation, and product feedback loops in one managed platform for a product team
   - You want non-engineers (PMs, domain experts) to be able to edit and test prompts safely
@@ -35,6 +43,7 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: Useful option for prompt-management, evaluation workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

@@ -1,20 +1,21 @@
 ---
-id: "dario-amodei"
-name: "Dario Amodei"
-role: "Anthropic cofounder"
-description: "Leads a major AI lab focused on frontier models and AI safety"
-url: "https://www.anthropic.com/company"
+id: dario-amodei
+name: Dario Amodei
+role: Anthropic cofounder
+description: Leads a major AI lab focused on frontier models and AI safety
+url: https://www.anthropic.com/company
 tags:
   - alignment
   - security
   - llm
 channels:
-  - type: "website"
-    url: "https://www.anthropic.com/company"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://www.anthropic.com/company
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

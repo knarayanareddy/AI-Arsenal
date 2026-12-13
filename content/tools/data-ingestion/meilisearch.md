@@ -1,43 +1,58 @@
 ---
 id: meilisearch
-name: "Meilisearch"
+name: Meilisearch
 type: tool
-job: [vector-search]
-description: "Lightning-fast open-source search engine with built-in hybrid keyword+vector search and typo tolerance"
-url: "https://www.meilisearch.com"
+job:
+  - vector-search
+description: Lightning-fast open-source search engine with built-in hybrid keyword+vector search and typo tolerance
+url: https://www.meilisearch.com
 cost_model: freemium
-pricing_detail: "MIT open source self-hosted; Meilisearch Cloud from ~$30/mo"
-tags: [retrieval, rag, self-hosted]
+pricing_detail: MIT open source self-hosted; Meilisearch Cloud from ~$30/mo
+tags:
+  - retrieval
+  - rag
+  - self-hosted
 maturity: production
-stack: [rust]
+stack:
+  - rust
 free_tier: true
-free_tier_limits: "Self-hosted free; cloud trial available"
+free_tier_limits: Self-hosted free; cloud trial available
 self_hostable: true
 open_source: true
-source_url: "https://github.com/meilisearch/meilisearch"
-docs_url: "https://www.meilisearch.com/docs/getting_started/overview"
-github_url: "https://github.com/meilisearch/meilisearch"
-alternatives: [typesense, qdrant]
-integrates_with: [langchain, llamaindex]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/meilisearch/meilisearch
+docs_url: https://www.meilisearch.com/docs/getting_started/overview
+github_url: https://github.com/meilisearch/meilisearch
+alternatives:
+  - typesense
+  - qdrant
+integrates_with:
+  - langchain
+  - llamaindex
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "You want instant-search UX (sub-50ms, typo-tolerant, faceted) plus vector/hybrid search from one small binary"
-  - "App search + RAG retrieval in one engine for products that don't need a dedicated vector-DB cluster"
+  - You want instant-search UX (sub-50ms, typo-tolerant, faceted) plus vector/hybrid search from one small binary
+  - App search + RAG retrieval in one engine for products that don't need a dedicated vector-DB cluster
 avoid_when:
-  - "Billion-scale vector collections or heavy filtering on vectors — dedicated vector DBs (Qdrant, Milvus) scale further"
-  - "Log analytics/aggregation workloads; that's Elasticsearch/OpenSearch territory"
+  - Billion-scale vector collections or heavy filtering on vectors — dedicated vector DBs (Qdrant, Milvus) scale further
+  - Log analytics/aggregation workloads; that's Elasticsearch/OpenSearch territory
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (58,458), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (58,458), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The best developer-experience search engine at its scale; hybrid search makes it a legitimate RAG retrieval layer"
+verdict_rationale: The best developer-experience search engine at its scale; hybrid search makes it a legitimate RAG retrieval layer
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/meilisearch/meilisearch", "date": "2026-07-08", "description": "58,458 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/meilisearch/meilisearch
+    date: '2026-07-08'
+    description: 58,458 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

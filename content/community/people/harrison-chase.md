@@ -1,22 +1,23 @@
 ---
-id: "harrison-chase"
-name: "Harrison Chase"
-role: "LangChain cofounder"
-description: "Builder behind LangChain and LangGraph ecosystem for LLM apps and agents"
-url: "https://github.com/hwchase17"
+id: harrison-chase
+name: Harrison Chase
+role: LangChain cofounder
+description: Builder behind LangChain and LangGraph ecosystem for LLM apps and agents
+url: https://github.com/hwchase17
 tags:
   - agents
   - rag
   - langchain
 channels:
-  - type: "github"
-    url: "https://github.com/hwchase17"
-  - type: "website"
-    url: "https://www.langchain.com/"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: github
+    url: https://github.com/hwchase17
+  - type: website
+    url: https://www.langchain.com/
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

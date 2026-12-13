@@ -1,22 +1,23 @@
 ---
-id: "andrej-karpathy"
-name: "Andrej Karpathy"
-role: "AI educator and researcher"
-description: "Explains neural networks, transformers, and LLMs with unusually clear engineering intuition"
-url: "https://karpathy.ai"
+id: andrej-karpathy
+name: Andrej Karpathy
+role: AI educator and researcher
+description: Explains neural networks, transformers, and LLMs with unusually clear engineering intuition
+url: https://karpathy.ai
 tags:
   - llm
   - transformers
   - foundational
 channels:
-  - type: "youtube"
-    url: "https://www.youtube.com/@AndrejKarpathy"
-  - type: "github"
-    url: "https://github.com/karpathy"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: youtube
+    url: https://www.youtube.com/@AndrejKarpathy
+  - type: github
+    url: https://github.com/karpathy
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

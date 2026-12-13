@@ -8,57 +8,60 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "flyteorg"
+org_or_maintainer: flyteorg
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 677
 trending_score: 55
-added_date: "2026-07-12"
-last_reviewed: "2026-10-26"
+added_date: '2026-07-12'
+last_reviewed: '2026-10-26'
 added_by: maintainer
 status: active
 id: flyte
-name: "Flyte"
+name: Flyte
 artifact_type: platform
 category: data-pipelines
 subcategory: platforms
-description: "Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced"
+description: Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced
 github_url: https://github.com/flyteorg/flyte
-license: "Apache-2.0"
-primary_language: "Go"
+license: Apache-2.0
+primary_language: Go
 tags:
-  - "self-hosted"
-  - "fine-tuning"
+  - self-hosted
+  - fine-tuning
 maturity: production
 cost_model: open-source
 github_stars: 7812
-last_commit: "2026-12-11"
+last_commit: '2026-12-11'
 docs_url: https://docs.flyte.org/
 phase: framework
 domain:
-  - "general-purpose"
+  - general-purpose
 relation_to_stack:
-  - "deploy-as-is"
-  - "build-on-top"
+  - deploy-as-is
+  - build-on-top
 health_signals:
-  - "actively-maintained"
-  - "org-backed"
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "A Kubernetes-native orchestrator for reproducible, strongly-typed data and ML pipelines at scale."
+  - A Kubernetes-native orchestrator for reproducible, strongly-typed data and ML pipelines at scale.
 best_for:
-  - "You run data/ML pipelines on Kubernetes and want typed, versioned, reproducible workflows with caching"
-  - "You need scalable orchestration with strong lineage and reproducibility for production ML"
+  - You run data/ML pipelines on Kubernetes and want typed, versioned, reproducible workflows with caching
+  - You need scalable orchestration with strong lineage and reproducibility for production ML
 avoid_if:
-  - "You do not have or want a Kubernetes environment to operate"
-  - "You need a lightweight local scheduler rather than a full platform"
-enrichment_notes: "Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Requires Kubernetes and operational investment."
+  - You do not have or want a Kubernetes environment to operate
+  - You need a lightweight local scheduler rather than a full platform
+enrichment_notes: |-
+  Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Requires Kubernetes and operational investment.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

@@ -1,44 +1,54 @@
 ---
 id: frames
-title: "FRAMES (Factuality, Retrieval, And reasoning MEasurement Set)"
+title: FRAMES (Factuality, Retrieval, And reasoning MEasurement Set)
 entry_type: benchmark
 category: retrieval-rag
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "End-to-end RAG quality on questions that require retrieving and synthesizing information from multiple documents (multi-hop), so it tests factuality and multi-document reasoning together rather than single-passage lookup."
+what_it_measures: End-to-end RAG quality on questions that require retrieving and synthesizing information from multiple documents (multi-hop), so it tests factuality and multi-document reasoning together rather than single-passage lookup.
 metrics:
-  - name: "accuracy"
+  - name: accuracy
     direction: higher
-    notes: "Exact/judged correctness of the final answer; reported both in a single-step (all gold docs provided) and multi-step retrieval setting"
+    notes: Exact/judged correctness of the final answer; reported both in a single-step (all gold docs provided) and multi-step retrieval setting
 protocol:
-  dataset: "FRAMES (824 multi-hop questions, each needing 2-15 Wikipedia articles)"
-  dataset_url: "https://huggingface.co/datasets/google/frames-benchmark"
-  evaluation_setup: "Answer 824 questions that require reasoning across multiple retrieved Wikipedia articles; evaluated with gold documents provided (reasoning-only) and with a live retriever (full RAG), scoring final-answer accuracy."
-  version: "2024 release"
+  dataset: FRAMES (824 multi-hop questions, each needing 2-15 Wikipedia articles)
+  dataset_url: https://huggingface.co/datasets/google/frames-benchmark
+  evaluation_setup: Answer 824 questions that require reasoning across multiple retrieved Wikipedia articles; evaluated with gold documents provided (reasoning-only) and with a live retriever (full RAG), scoring final-answer accuracy.
+  version: 2024 release
 leaderboards:
-  - name: "FRAMES dataset card (Hugging Face)"
-    url: "https://huggingface.co/datasets/google/frames-benchmark"
-    last_checked: "2026-07-08"
+  - name: FRAMES dataset card (Hugging Face)
+    url: https://huggingface.co/datasets/google/frames-benchmark
+    last_checked: '2026-07-08'
 known_issues:
-  - "Wikipedia-grounded, so models with strong parametric Wikipedia knowledge can shortcut retrieval on some items"
-  - "Single answer per question with judged correctness — ambiguous or time-sensitive facts can be scored unfairly"
-  - "824 questions is modest; per-category slices (numerical, tabular, multi-constraint) have small support"
-  - "Retriever quality confounds the score in the full-RAG setting; a low score may reflect retrieval, not reasoning"
+  - Wikipedia-grounded, so models with strong parametric Wikipedia knowledge can shortcut retrieval on some items
+  - Single answer per question with judged correctness — ambiguous or time-sensitive facts can be scored unfairly
+  - 824 questions is modest; per-category slices (numerical, tabular, multi-constraint) have small support
+  - Retriever quality confounds the score in the full-RAG setting; a low score may reflect retrieval, not reasoning
 recommended_usage:
-  - "Run both settings — gold-docs (isolates reasoning) and live-retrieval (measures your pipeline) — and compare the gap"
-  - "Use the multi-hop, multi-constraint slices to stress a RAG system beyond single-passage QA"
-  - "Diagnose whether failures come from retrieval or synthesis by holding one side fixed"
-  - "Pair with a single-hop set (e.g. Natural Questions) to separate easy lookups from genuine multi-hop reasoning"
-last_reviewed: "2026-07-08"
+  - Run both settings — gold-docs (isolates reasoning) and live-retrieval (measures your pipeline) — and compare the gap
+  - Use the multi-hop, multi-constraint slices to stress a RAG system beyond single-passage QA
+  - Diagnose whether failures come from retrieval or synthesis by holding one side fixed
+  - Pair with a single-hop set (e.g. Natural Questions) to separate easy lookups from genuine multi-hop reasoning
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["natural-questions", "beir"]
-enrichment_status: draft
-enrichment_notes: "Authored from the FRAMES paper (arXiv:2409.12941) and the google/frames-benchmark dataset card; URLs verified 2026-07-08."
-tags: [evaluation, retrieval, rag, benchmark]
+related_benchmarks:
+  - natural-questions
+  - beir
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the FRAMES paper (arXiv:2409.12941) and the google/frames-benchmark dataset card; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - retrieval
+  - rag
+  - benchmark
 ---
 
 ## Overview

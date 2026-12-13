@@ -2,29 +2,39 @@
 id: mlflow
 name: MLflow
 type: tool
-job: [model-registry]
+job:
+  - model-registry
 description: Open-source platform for experiment tracking, model registry, and ML lifecycle management
-url: "https://github.com/mlflow/mlflow"
+url: https://github.com/mlflow/mlflow
 cost_model: open-source
 pricing_detail: Open source or free to start
-tags: [data, monitoring, cloud]
+tags:
+  - data
+  - monitoring
+  - cloud
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/mlflow/mlflow"
-docs_url: "https://github.com/mlflow/mlflow"
-github_url: "https://github.com/mlflow/mlflow"
-alternatives: [dvc, hugging-face-hub, weights-biases]
+source_url: https://github.com/mlflow/mlflow
+docs_url: https://github.com/mlflow/mlflow
+github_url: https://github.com/mlflow/mlflow
+alternatives:
+  - dvc
+  - hugging-face-hub
+  - weights-biases
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [production, research]
+audience:
+  - production
+  - research
 best_when:
   - You need open-source experiment tracking plus a model registry with stage transitions (staging → production)
   - You want to self-host the entire ML lifecycle tracking system rather than depend on a SaaS vendor
@@ -35,6 +45,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** MLflow covers the model-registry leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

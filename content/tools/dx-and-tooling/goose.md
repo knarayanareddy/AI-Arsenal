@@ -1,43 +1,58 @@
 ---
 id: goose
-name: "Goose"
+name: Goose
 type: tool
-job: [prototyping, orchestration]
-description: "Block's open-source, extensible local AI agent that automates engineering tasks end-to-end via MCP extensions"
-url: "https://block.github.io/goose/"
+job:
+  - prototyping
+  - orchestration
+description: Block's open-source, extensible local AI agent that automates engineering tasks end-to-end via MCP extensions
+url: https://block.github.io/goose/
 cost_model: open-source
-pricing_detail: "Free and open source (Apache-2.0); pay your own model provider"
-tags: [agents, tool-use, code-gen]
+pricing_detail: Free and open source (Apache-2.0); pay your own model provider
+tags:
+  - agents
+  - tool-use
+  - code-gen
 maturity: beta
-stack: [rust]
+stack:
+  - rust
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/aaif-goose/goose"
-docs_url: "https://goose-docs.ai"
-github_url: "https://github.com/aaif-goose/goose"
-alternatives: [claude-code, aider, openai-codex-cli]
+source_url: https://github.com/aaif-goose/goose
+docs_url: https://goose-docs.ai
+github_url: https://github.com/aaif-goose/goose
+alternatives:
+  - claude-code
+  - aider
+  - openai-codex-cli
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+added_date: '2026-07-08'
+last_reviewed: '2026-10-24'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "You want an open-source agent that treats MCP as the native extension mechanism — every capability is an MCP server"
-  - "You need both CLI and desktop-app form factors over the same agent, with any LLM provider"
+  - You want an open-source agent that treats MCP as the native extension mechanism — every capability is an MCP server
+  - You need both CLI and desktop-app form factors over the same agent, with any LLM provider
 avoid_when:
-  - "You want the most battle-tested coding-specific loop; Claude Code and aider have deeper coding refinement"
-  - "Environments where running an agent with broad local permissions is unacceptable without extra sandboxing"
+  - You want the most battle-tested coding-specific loop; Claude Code and aider have deeper coding refinement
+  - Environments where running an agent with broad local permissions is unacceptable without extra sandboxing
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (50,838), license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (50,838), license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The most MCP-native open agent, backed by Block's production usage; general-purpose rather than coding-only"
+verdict_rationale: The most MCP-native open agent, backed by Block's production usage; general-purpose rather than coding-only
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/aaif-goose/goose", "date": "2026-07-08", "description": "50,838 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/aaif-goose/goose
+    date: '2026-07-08'
+    description: 50,838 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

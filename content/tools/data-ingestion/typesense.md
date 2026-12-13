@@ -1,43 +1,57 @@
 ---
 id: typesense
-name: "Typesense"
+name: Typesense
 type: tool
-job: [vector-search]
-description: "Open-source, typo-tolerant search engine — an Algolia alternative with vector and hybrid search built in"
-url: "https://typesense.org"
+job:
+  - vector-search
+description: Open-source, typo-tolerant search engine — an Algolia alternative with vector and hybrid search built in
+url: https://typesense.org
 cost_model: freemium
-pricing_detail: "GPL-3.0 self-hosted free; Typesense Cloud usage-based"
-tags: [retrieval, rag, self-hosted]
+pricing_detail: GPL-3.0 self-hosted free; Typesense Cloud usage-based
+tags:
+  - retrieval
+  - rag
+  - self-hosted
 maturity: production
-stack: [cpp]
+stack:
+  - cpp
 free_tier: true
-free_tier_limits: "Self-hosted free; cloud priced per node-hour"
+free_tier_limits: Self-hosted free; cloud priced per node-hour
 self_hostable: true
 open_source: true
-source_url: "https://github.com/typesense/typesense"
-docs_url: "https://typesense.org/docs/"
-github_url: "https://github.com/typesense/typesense"
-alternatives: [meilisearch, qdrant]
-integrates_with: [langchain, llamaindex]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/typesense/typesense
+docs_url: https://typesense.org/docs/
+github_url: https://github.com/typesense/typesense
+alternatives:
+  - meilisearch
+  - qdrant
+integrates_with:
+  - langchain
+  - llamaindex
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [production]
+audience:
+  - production
 best_when:
-  - "You want Algolia-style instant search you can self-host, with in-memory speed and simple clustering (Raft HA)"
-  - "Hybrid semantic+keyword retrieval with built-in or custom embedding models, without adding a second engine"
+  - You want Algolia-style instant search you can self-host, with in-memory speed and simple clustering (Raft HA)
+  - Hybrid semantic+keyword retrieval with built-in or custom embedding models, without adding a second engine
 avoid_when:
-  - "Memory-constrained deployments with large corpora — the all-in-RAM design gets expensive"
-  - "GPL-3.0 constraints conflict with your distribution model (server-side use is typically fine)"
+  - Memory-constrained deployments with large corpora — the all-in-RAM design gets expensive
+  - GPL-3.0 constraints conflict with your distribution model (server-side use is typically fine)
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (26,252), license, and last push (2026-06-29) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (26,252), license, and last push (2026-06-29) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: solid-choice
-verdict_rationale: "Meilisearch's closest rival with stronger clustering; pick by benchmark on your own corpus"
+verdict_rationale: Meilisearch's closest rival with stronger clustering; pick by benchmark on your own corpus
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/typesense/typesense", "date": "2026-07-08", "description": "26,252 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/typesense/typesense
+    date: '2026-07-08'
+    description: 26,252 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

@@ -2,14 +2,19 @@
 id: agent-browser-shield
 name: Agent Browser Shield
 type: tool
-job: [security-and-guardrails, web-scraping]
+job:
+  - security-and-guardrails
+  - web-scraping
 description: Secure AI web browsing by cleaning content and masking PII during agent runs
-url: "https://github.com/pixiebrix/agent-browser-shield"
+url: https://github.com/pixiebrix/agent-browser-shield
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [security, retrieval]
+tags:
+  - security
+  - retrieval
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +24,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [production]
+audience:
+  - production
 best_when:
   - Your agents browse the web autonomously and you need to mask PII and sanitize content before it reaches the model
   - You need a defensive layer against prompt-injection-via-webpage attacks during agentic browsing
@@ -32,12 +38,19 @@ avoid_when:
   - Your agents never browse untrusted live web content (the risk this tool addresses doesn't apply)
   - You need an open-source or self-hostable security layer
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source security product sourced from a curated newsletter; not independently verified against production usage or third-party security review.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source security product sourced from a curated newsletter; not independently verified against production usage or third-party security review.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: New PII-masking browser layer; verify coverage of your data classes
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a security-and-guardrails tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a security-and-guardrails tool
 ---
 
 ## Overview

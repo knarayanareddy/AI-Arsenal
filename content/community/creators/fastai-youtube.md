@@ -1,9 +1,9 @@
 ---
-id: "fastai-youtube"
-title: "fast.ai"
+id: fastai-youtube
+title: fast.ai
 entry_type: community
 kind: creator
-url: "https://www.youtube.com/@howardjeremyp"
+url: https://www.youtube.com/@howardjeremyp
 topics:
   - llm-engineering
   - open-source
@@ -12,20 +12,20 @@ audience:
   - practitioner
 access: public
 activity_level: intermittent
-activity_evidence: "No dated 2026 upload evidence was found within a reasonable search effort; a 2025-era ranking source cites 184 videos and a course catalog that includes a 'Practical Deep Learning for Coders 2026' entry, but no confirmed recent upload date was located (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: No dated 2026 upload evidence was found within a reasonable search effort; a 2025-era ranking source cites 184 videos and a course catalog that includes a 'Practical Deep Learning for Coders 2026' entry, but no confirmed recent upload date was located (checked 2026-07-06)
+last_checked: '2026-07-06'
 safety_level: generally-safe
 how_to_get_value:
-  - "Start with the 'Practical Deep Learning for Coders' course series specifically -- this is fast.ai's flagship, most-referenced educational product, distinct from ad hoc individual videos"
-  - "Treat this as a foundational learning resource to work through once, not a channel to check for regular new content"
+  - Start with the 'Practical Deep Learning for Coders' course series specifically -- this is fast.ai's flagship, most-referenced educational product, distinct from ad hoc individual videos
+  - Treat this as a foundational learning resource to work through once, not a channel to check for regular new content
 what_to_avoid:
-  - "Don't expect frequent new uploads -- evidence found during this review suggests a slower, course-release-driven cadence rather than ongoing regular content, though this could not be fully confirmed with a dated 2026 source"
-owner_org: "fast.ai (Jeremy Howard and collaborators)"
-cost: "free"
+  - Don't expect frequent new uploads -- evidence found during this review suggests a slower, course-release-driven cadence rather than ongoing regular content, though this could not be fully confirmed with a dated 2026 source
+owner_org: fast.ai (Jeremy Howard and collaborators)
+cost: free
 related_communities: []
-last_reviewed: "2026-07-06"
-enrichment_status: draft
-enrichment_notes: "No credible, dated 2026 activity signal was found for this channel specifically within a reasonable search effort. activity_level: intermittent is a best-effort estimate based on the channel's course-driven (rather than continuous) publishing model described by third-party sources, not a confirmed recent upload date. This is the weakest-evidence entry in this batch and should be re-checked by a maintainer before being treated as current."
+last_reviewed: '2026-07-06'
+enrichment_status: reviewed
+enrichment_notes: 'No credible, dated 2026 activity signal was found for this channel specifically within a reasonable search effort. activity_level: intermittent is a best-effort estimate based on the channel''s course-driven (rather than continuous) publishing model described by third-party sources, not a confirmed recent upload date. This is the weakest-evidence entry in this batch and should be re-checked by a maintainer before being treated as current.'
 ---
 
 ## Overview

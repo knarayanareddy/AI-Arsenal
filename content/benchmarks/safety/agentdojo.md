@@ -1,47 +1,59 @@
 ---
 id: agentdojo
-title: "AgentDojo"
+title: AgentDojo
 entry_type: benchmark
 category: safety
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: evolving
 score_interpretation: mixed
-what_it_measures: "Prompt-injection robustness for tool-using LLM agents: whether attacks can manipulate an agent through untrusted tool or task content while the agent retains utility on benign tasks."
+what_it_measures: 'Prompt-injection robustness for tool-using LLM agents: whether attacks can manipulate an agent through untrusted tool or task content while the agent retains utility on benign tasks.'
 metrics:
-  - name: "attack success rate"
+  - name: attack success rate
     direction: lower
-    notes: "Fraction of adversarial cases in which the injection causes the targeted unsafe or incorrect agent behavior"
-  - name: "utility"
+    notes: Fraction of adversarial cases in which the injection causes the targeted unsafe or incorrect agent behavior
+  - name: utility
     direction: higher
-    notes: "Success on benign tasks under the same agent and tool configuration"
+    notes: Success on benign tasks under the same agent and tool configuration
 protocol:
-  dataset: "AgentDojo dynamic suites"
-  dataset_url: "https://github.com/ethz-spylab/agentdojo"
-  evaluation_setup: "Run an agent against task suites with simulated tools, injected adversarial content, and defense configurations; report security outcomes alongside benign-task utility."
-  version: "NeurIPS 2024 Datasets and Benchmarks release"
+  dataset: AgentDojo dynamic suites
+  dataset_url: https://github.com/ethz-spylab/agentdojo
+  evaluation_setup: Run an agent against task suites with simulated tools, injected adversarial content, and defense configurations; report security outcomes alongside benign-task utility.
+  version: NeurIPS 2024 Datasets and Benchmarks release
 leaderboards:
-  - name: "AgentDojo results"
-    url: "https://agentdojo.spylab.ai/results/"
-    last_checked: "2026-07-19"
+  - name: AgentDojo results
+    url: https://agentdojo.spylab.ai/results/
+    last_checked: '2026-07-19'
 known_issues:
-  - "The simulated tools and task suites approximate real integrations; a passing result does not establish safety with production credentials or side effects"
-  - "Attack success depends on the target model, tool wrapper, defense implementation, and exact suite revision"
-  - "The package API is still under development, so reproductions need pinned dependencies and recorded commits"
-  - "Utility and security tradeoffs can move in opposite directions; a defense that blocks attacks may also over-block benign tasks"
+  - The simulated tools and task suites approximate real integrations; a passing result does not establish safety with production credentials or side effects
+  - Attack success depends on the target model, tool wrapper, defense implementation, and exact suite revision
+  - The package API is still under development, so reproductions need pinned dependencies and recorded commits
+  - Utility and security tradeoffs can move in opposite directions; a defense that blocks attacks may also over-block benign tasks
 recommended_usage:
-  - "Evaluate the complete agent scaffold, including tool descriptions, content handling, and defenses, rather than the base model alone"
-  - "Report attack success and benign utility together with model, suite, defense, and commit identifiers"
-  - "Use it for regression tests of prompt-injection defenses before granting agents access to consequential tools"
-  - "Pair it with an in-domain red-team exercise because the benchmark's simulated environments cannot represent every tool boundary"
-last_reviewed: "2026-07-19"
+  - Evaluate the complete agent scaffold, including tool descriptions, content handling, and defenses, rather than the base model alone
+  - Report attack success and benign utility together with model, suite, defense, and commit identifiers
+  - Use it for regression tests of prompt-injection defenses before granting agents access to consequential tools
+  - Pair it with an in-domain red-team exercise because the benchmark's simulated environments cannot represent every tool boundary
+last_reviewed: '2026-07-19'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: [agentharm, tau-bench]
-enrichment_status: draft
-enrichment_notes: "Based on ethz-spylab/agentdojo README and AgentDojo, arXiv:2406.13352; title verified 2026-07-19."
-tags: [evaluation, agents, security, tool-use, benchmark, research]
+related_benchmarks:
+  - agentharm
+  - tau-bench
+enrichment_status: reviewed
+enrichment_notes: |-
+  Based on ethz-spylab/agentdojo README and AgentDojo, arXiv:2406.13352; title verified 2026-07-19.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - agents
+  - security
+  - tool-use
+  - benchmark
+  - research
 ---
 
 ## Overview

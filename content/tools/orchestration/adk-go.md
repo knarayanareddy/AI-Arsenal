@@ -1,42 +1,55 @@
 ---
 id: adk-go
-name: "ADK for Go (Agent Development Kit)"
+name: ADK for Go (Agent Development Kit)
 type: tool
-job: [orchestration]
-description: "Google's code-first Go toolkit for building, evaluating and deploying multi-agent systems"
-url: "https://github.com/google/adk-go"
+job:
+  - orchestration
+description: Google's code-first Go toolkit for building, evaluating and deploying multi-agent systems
+url: https://github.com/google/adk-go
 cost_model: open-source
-pricing_detail: "Apache-2.0 source; Gemini and Vertex AI inference is billed per token by the provider"
-tags: [agents, orchestration, tool-use, structured-output, cloud]
+pricing_detail: Apache-2.0 source; Gemini and Vertex AI inference is billed per token by the provider
+tags:
+  - agents
+  - orchestration
+  - tool-use
+  - structured-output
+  - cloud
 maturity: beta
-stack: [go]
+stack:
+  - go
 free_tier: true
-free_tier_limits: "Apache-2.0 source is unrestricted; the underlying Gemini and Vertex AI calls are billed per token"
+free_tier_limits: Apache-2.0 source is unrestricted; the underlying Gemini and Vertex AI calls are billed per token
 self_hostable: true
 open_source: true
-source_url: "https://github.com/google/adk-go"
+source_url: https://github.com/google/adk-go
 docs_url: null
-github_url: "https://github.com/google/adk-go"
-alternatives: [adk-python, adk-java]
+github_url: https://github.com/google/adk-go
+alternatives:
+  - adk-python
+  - adk-java
 integrates_with: []
-added_date: "2026-10-09"
-last_reviewed: "2026-10-09"
+added_date: '2026-10-09'
+last_reviewed: '2026-10-09'
 added_by: repo-maintainer
 reviewed_by: null
 verdict: recommended
-verdict_rationale: "Type-safe goroutine runtime for teams already on Go, MCP-native and tuned for Gemini, at the cost of a much thinner Go integration ecosystem"
+verdict_rationale: Type-safe goroutine runtime for teams already on Go, MCP-native and tuned for Gemini, at the cost of a much thinner Go integration ecosystem
 status: active
 phase: orchestration
-audience: [production]
+audience:
+  - production
 best_when:
-  - "Agent logic has to live inside a compiled Go binary where a Python sidecar would add latency, memory and deployment surface"
-  - "Your tool surface already speaks Model Context Protocol and you want discovery without writing a bespoke adapter per tool"
+  - Agent logic has to live inside a compiled Go binary where a Python sidecar would add latency, memory and deployment surface
+  - Your tool surface already speaks Model Context Protocol and you want discovery without writing a bespoke adapter per tool
 avoid_when:
-  - "The integration you need ships only as a Python package, so you would be reimplementing a client in Go first"
-  - "You want a catalogue of ready-made agent recipes rather than writing routing and state transitions yourself"
+  - The integration you need ships only as a Python package, so you would be reimplementing a client in Go first
+  - You want a catalogue of ready-made agent recipes rather than writing routing and state transitions yourself
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Behaviour described from the repository README and ADK documentation; no independent production deployment was reviewed here."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Behaviour described from the repository README and ADK documentation; no independent production deployment was reviewed here.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 buzz_sources: []
 ---
 

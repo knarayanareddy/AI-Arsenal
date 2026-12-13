@@ -1,22 +1,23 @@
 ---
-id: "jason-liu"
-name: "Jason Liu"
-role: "Structured output and eval practitioner"
-description: "Works on structured extraction, Instructor, evals, and practical LLM app patterns"
-url: "https://jxnl.co"
+id: jason-liu
+name: Jason Liu
+role: Structured output and eval practitioner
+description: Works on structured extraction, Instructor, evals, and practical LLM app patterns
+url: https://jxnl.co
 tags:
   - structured-output
   - evaluation
   - llm
 channels:
-  - type: "website"
-    url: "https://jxnl.co"
-  - type: "github"
-    url: "https://github.com/jxnl"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://jxnl.co
+  - type: github
+    url: https://github.com/jxnl
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

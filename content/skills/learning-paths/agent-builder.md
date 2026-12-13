@@ -1,19 +1,20 @@
 ---
-id: "agent-builder"
-title: "Agent Builder Learning Path"
-entry_type: "guide"
-section: "skills"
-description: "Project-first path for building reliable tool-using agents and multi-agent systems"
+id: agent-builder
+title: Agent Builder Learning Path
+entry_type: guide
+section: skills
+description: Project-first path for building reliable tool-using agents and multi-agent systems
 tags:
   - agents
   - tool-use
   - planning
   - memory
 related_entries: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-14"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-14'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

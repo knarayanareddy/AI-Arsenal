@@ -1,18 +1,19 @@
 ---
-id: "must-read-papers"
-title: "Must-Read AI Papers"
-entry_type: "guide"
-section: "research"
-description: "Categorized reading guide for foundational and high-leverage AI papers"
+id: must-read-papers
+title: Must-Read AI Papers
+entry_type: guide
+section: research
+description: Categorized reading guide for foundational and high-leverage AI papers
 tags:
   - foundational
   - llm
   - research
 related_entries: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-14"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-14'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

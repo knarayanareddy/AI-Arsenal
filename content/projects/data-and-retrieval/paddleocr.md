@@ -1,51 +1,68 @@
 ---
 id: paddleocr
-name: "PaddleOCR"
-version_tracked: "3.7"
+name: PaddleOCR
+version_tracked: '3.7'
 artifact_type: library
 category: computer-vision
 subcategory: document-processing
-description: "Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment"
-github_url: "https://github.com/PaddlePaddle/PaddleOCR"
-license: "Apache-2.0"
+description: 'Baidu''s OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment'
+github_url: https://github.com/PaddlePaddle/PaddleOCR
+license: Apache-2.0
 primary_language: Python
-org_or_maintainer: "Baidu PaddlePaddle"
-tags: [data, multimodal, llm]
+org_or_maintainer: Baidu PaddlePaddle
+tags:
+  - data
+  - multimodal
+  - llm
 maturity: production
 cost_model: open-source
 github_stars: 94275
 github_stars_last_30d: 9265
 trending_score: 55
-last_commit: "2026-12-03"
-docs_url: "https://www.paddleocr.ai/latest/en/index.html"
+last_commit: '2026-12-03'
+docs_url: https://www.paddleocr.ai/latest/en/index.html
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [vision, language]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [org-backed, actively-maintained, production-proven]
+domain:
+  - vision
+  - language
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - org-backed
+  - actively-maintained
+  - production-proven
 ecosystem_role:
-  - "The industrial open OCR baseline: PP-OCRv6's 1.5M-34.5M-parameter models run on CPU, mobile and accelerator hardware, while the PaddleOCR-VL line adds a 0.9B document parser that competes with general VLMs on page-level parsing."
+  - 'The industrial open OCR baseline: PP-OCRv6''s 1.5M-34.5M-parameter models run on CPU, mobile and accelerator hardware, while the PaddleOCR-VL line adds a 0.9B document parser that competes with general VLMs on page-level parsing.'
 best_for:
-  - "You need OCR that runs where the data is — the PP-OCRv6 tiers span 1.5M to 34.5M parameters, so the same toolkit covers a browser, a phone and a GPU server without changing framework"
-  - "You want page-level document parsing without a frontier-model budget — PaddleOCR-VL-1.6 is 0.9B parameters and reports 96.3% on OmniDocBench v1.6, with Markdown/JSON output"
-  - "Your documents are multilingual by default — one PP-OCRv6 model covers 50 languages, and the VL line reports 111"
+  - You need OCR that runs where the data is — the PP-OCRv6 tiers span 1.5M to 34.5M parameters, so the same toolkit covers a browser, a phone and a GPU server without changing framework
+  - You want page-level document parsing without a frontier-model budget — PaddleOCR-VL-1.6 is 0.9B parameters and reports 96.3% on OmniDocBench v1.6, with Markdown/JSON output
+  - Your documents are multilingual by default — one PP-OCRv6 model covers 50 languages, and the VL line reports 111
 avoid_if:
-  - "You need maximum-fidelity scientific PDF conversion with equations and citations — Marker and MinerU are built for that corpus specifically, while PaddleOCR's markdown target is a broader document set"
-  - "Your stack is PyTorch-first and nobody wants to own PaddlePaddle — models are Paddle-native; Transformers and ONNX paths exist but become a second ecosystem to support"
+  - You need maximum-fidelity scientific PDF conversion with equations and citations — Marker and MinerU are built for that corpus specifically, while PaddleOCR's markdown target is a broader document set
+  - Your stack is PyTorch-first and nobody wants to own PaddlePaddle — models are Paddle-native; Transformers and ONNX paths exist but become a second ecosystem to support
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [marker, mineru, surya]
+alternatives:
+  - marker
+  - mineru
+  - surya
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Re-verified 2026-10-26 from the README and GitHub API: 91,703 stars, 257 open issues, pushed 2026-09-16, latest release v3.7.0 (2026-06-11). Entry updated from PP-OCRv5-era claims to PP-OCRv6 tiers, PaddleOCR-VL-1.6 (0.9B, 96.3% OmniDocBench v1.6), 111-language coverage, Office-to-Markdown conversion and HPD-Parsing."
-added_date: "2026-07-08"
-last_reviewed: "2026-10-26"
+enrichment_status: reviewed
+enrichment_notes: 'Re-verified 2026-10-26 from the README and GitHub API: 91,703 stars, 257 open issues, pushed 2026-09-16, latest release v3.7.0 (2026-06-11). Entry updated from PP-OCRv5-era claims to PP-OCRv6 tiers, PaddleOCR-VL-1.6 (0.9B, 96.3% OmniDocBench v1.6), 111-language coverage, Office-to-Markdown conversion and HPD-Parsing.'
+added_date: '2026-07-08'
+last_reviewed: '2026-10-26'
 added_by: maintainer
 reviewed_by: maintainer
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/PaddlePaddle/PaddleOCR", "date": "2026-10-26", "description": "91,703 stars on GitHub as of 2026-10-26 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/PaddlePaddle/PaddleOCR
+    date: '2026-10-26'
+    description: 91,703 stars on GitHub as of 2026-10-26 (GitHub API)
 featured: false
 status: active
 ---

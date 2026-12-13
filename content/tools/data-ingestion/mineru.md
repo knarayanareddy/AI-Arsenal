@@ -1,43 +1,56 @@
 ---
 id: mineru
-name: "MinerU"
+name: MinerU
 type: tool
-job: [data-labeling]
-description: "OpenDataLab's high-fidelity PDF-to-Markdown/JSON extraction tool built on layout, formula, and table recognition models"
-url: "https://mineru.net"
+job:
+  - data-labeling
+description: OpenDataLab's high-fidelity PDF-to-Markdown/JSON extraction tool built on layout, formula, and table recognition models
+url: https://mineru.net
 cost_model: open-source
-pricing_detail: "AGPL-3.0 open source; hosted API on mineru.net"
-tags: [data, rag, multimodal]
+pricing_detail: AGPL-3.0 open source; hosted API on mineru.net
+tags:
+  - data
+  - rag
+  - multimodal
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/opendatalab/MinerU"
-docs_url: "https://opendatalab.github.io/MinerU/"
-github_url: "https://github.com/opendatalab/MinerU"
-alternatives: [docling, llamaparse]
+source_url: https://github.com/opendatalab/MinerU
+docs_url: https://opendatalab.github.io/MinerU/
+github_url: https://github.com/opendatalab/MinerU
+alternatives:
+  - docling
+  - llamaparse
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [production, research]
+audience:
+  - production
+  - research
 best_when:
-  - "Scientific/technical PDFs where formulas (to LaTeX), tables (to HTML), and multi-column layouts must survive extraction"
-  - "Corpus-scale document processing on your own GPUs with a permissively usable pipeline (model weights are open)"
+  - Scientific/technical PDFs where formulas (to LaTeX), tables (to HTML), and multi-column layouts must survive extraction
+  - Corpus-scale document processing on your own GPUs with a permissively usable pipeline (model weights are open)
 avoid_when:
-  - "AGPL is a problem for your product's licensing posture"
-  - "Simple digital-native PDFs — lighter converters (MarkItDown, pypdf) are much cheaper to run"
+  - AGPL is a problem for your product's licensing posture
+  - Simple digital-native PDFs — lighter converters (MarkItDown, pypdf) are much cheaper to run
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (73,903), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (73,903), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "Among the strongest open PDF-extraction stacks, especially for scientific documents; AGPL and GPU needs are the tradeoffs"
+verdict_rationale: Among the strongest open PDF-extraction stacks, especially for scientific documents; AGPL and GPU needs are the tradeoffs
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/opendatalab/MinerU", "date": "2026-07-08", "description": "73,903 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/opendatalab/MinerU
+    date: '2026-07-08'
+    description: 73,903 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

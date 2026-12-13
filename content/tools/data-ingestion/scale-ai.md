@@ -2,29 +2,39 @@
 id: scale-ai
 name: Scale AI
 type: tool
-job: [data-labeling]
+job:
+  - data-labeling
 description: Managed annotation and RLHF workforce plus a data engine covering generation, red teaming and model evaluation, sold as enterprise projects
-url: "https://scale.com/"
+url: https://scale.com/
 cost_model: paid
 pricing_detail: Per-project enterprise contracts; no published price list and no self-serve signup — scoping starts with a sales call.
-tags: [data, rlhf, guardrails, cloud]
+tags:
+  - data
+  - rlhf
+  - guardrails
+  - cloud
 maturity: production
-stack: [polyglot]
+stack:
+  - polyglot
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://scale.com/data-engine"
+docs_url: https://scale.com/data-engine
 github_url: null
-alternatives: [argilla, label-studio, prodigy]
+alternatives:
+  - argilla
+  - label-studio
+  - prodigy
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+added_date: '2026-06-13'
+last_reviewed: '2026-10-25'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [production]
+audience:
+  - production
 best_when:
   - You need human annotation capacity you do not want to hire, recruit or manage, including domain specialists for medical, legal, robotics or sensor-fusion data
   - You need RLHF preference data, red-teaming or expert model evaluation rather than labels for a fixed taxonomy, and want the same vendor to collect, label and score
@@ -37,6 +47,7 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: The deepest managed-workforce option for expert and multimodal annotation — but not self-hostable, and after Meta's 2025 stake its neutrality is a procurement question
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** Scale AI sells annotation capacity and a data engine as enterprise projects — collection, labeling, RLHF, red teaming and evaluation across text, image, video and LiDAR. It is the right buy when the constraint is specialist human labour you do not want to employ. It is the wrong buy when the constraint is confidentiality: nothing here is self-hostable, and since Meta took 49% in 2025 the supplier-neutrality argument no longer holds.

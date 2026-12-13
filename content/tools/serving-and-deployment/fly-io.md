@@ -2,29 +2,41 @@
 id: fly-io
 name: Fly.io
 type: tool
-job: [deployment, production-serving]
+job:
+  - deployment
+  - production-serving
 description: Application hosting platform with global machines and GPU options for AI services
-url: "https://fly.io"
+url: https://fly.io
 cost_model: usage-based
 pricing_detail: Usage-based hosting pricing
-tags: [cloud, edge, serverless]
+tags:
+  - cloud
+  - edge
+  - serverless
 maturity: production
-stack: [polyglot]
+stack:
+  - polyglot
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://fly.io/docs/"
+docs_url: https://fly.io/docs/
 github_url: null
-alternatives: [bentoml, modal, railway, replicate]
+alternatives:
+  - bentoml
+  - modal
+  - railway
+  - replicate
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You want fast global deployment of an app or lightweight inference service close to users, with minimal DevOps
   - You need GPU machines for moderate workloads without managing a full Kubernetes cluster
@@ -35,6 +47,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** Fly.io, for the deployment, production-serving job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.

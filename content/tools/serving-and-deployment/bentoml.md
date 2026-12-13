@@ -2,29 +2,40 @@
 id: bentoml
 name: BentoML
 type: tool
-job: [deployment, production-serving]
+job:
+  - deployment
+  - production-serving
 description: A framework for packaging, deploying, and scaling AI model services
-url: "https://www.bentoml.com"
+url: https://www.bentoml.com
 cost_model: freemium
 pricing_detail: Open-source framework with managed platform
-tags: [inference, docker, cloud]
+tags:
+  - inference
+  - docker
+  - cloud
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: true
 open_source: true
-source_url: "https://github.com/bentoml/BentoML"
+source_url: https://github.com/bentoml/BentoML
 docs_url: null
-github_url: "https://github.com/bentoml/BentoML"
-alternatives: [fly-io, modal, railway, replicate]
+github_url: https://github.com/bentoml/BentoML
+alternatives:
+  - fly-io
+  - modal
+  - railway
+  - replicate
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [production]
+audience:
+  - production
 best_when:
   - You need to package a model plus its preprocessing/postprocessing code into a single deployable, versioned artifact
   - You want a serving framework that's cloud-agnostic and can target Kubernetes, Docker, or BentoCloud
@@ -35,6 +46,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for deployment, production-serving workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

@@ -1,43 +1,57 @@
 ---
 id: lm-format-enforcer
-name: "LM Format Enforcer"
+name: LM Format Enforcer
 type: tool
-job: [structured-output]
-description: "Token-filtering library that guarantees LLM output conforms to JSON Schema or regex, integrated into vLLM"
-url: "https://github.com/noamgat/lm-format-enforcer"
+job:
+  - structured-output
+description: Token-filtering library that guarantees LLM output conforms to JSON Schema or regex, integrated into vLLM
+url: https://github.com/noamgat/lm-format-enforcer
 cost_model: open-source
-pricing_detail: "MIT open source"
-tags: [structured-output, inference, llm]
+pricing_detail: MIT open source
+tags:
+  - structured-output
+  - inference
+  - llm
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/noamgat/lm-format-enforcer"
-docs_url: "https://github.com/noamgat/lm-format-enforcer#readme"
-github_url: "https://github.com/noamgat/lm-format-enforcer"
-alternatives: [outlines, guidance, instructor]
-integrates_with: [vllm]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/noamgat/lm-format-enforcer
+docs_url: https://github.com/noamgat/lm-format-enforcer#readme
+github_url: https://github.com/noamgat/lm-format-enforcer
+alternatives:
+  - outlines
+  - guidance
+  - instructor
+integrates_with:
+  - vllm
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [production]
+audience:
+  - production
 best_when:
-  - "You serve open models via vLLM/TGI and need hard structural guarantees with minimal quality distortion — it lets the model control whitespace/field order within the schema"
-  - "Regex- or schema-constrained generation where retry-based approaches (Instructor) are too slow or unreliable"
+  - You serve open models via vLLM/TGI and need hard structural guarantees with minimal quality distortion — it lets the model control whitespace/field order within the schema
+  - Regex- or schema-constrained generation where retry-based approaches (Instructor) are too slow or unreliable
 avoid_when:
-  - "You're calling hosted APIs (OpenAI/Anthropic) — constrained decoding needs logit access; use their native structured outputs or Instructor"
-  - "You need a full grammar/programming model for generation; Outlines and Guidance offer richer languages"
+  - You're calling hosted APIs (OpenAI/Anthropic) — constrained decoding needs logit access; use their native structured outputs or Instructor
+  - You need a full grammar/programming model for generation; Outlines and Guidance offer richer languages
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (2,024), license, and last push (2026-04-04) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (2,024), license, and last push (2026-04-04) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: solid-choice
-verdict_rationale: "A pragmatic, engine-integrated constrained-decoding option; Outlines has more mindshare but LMFE's flexibility approach reduces schema-forcing artifacts"
+verdict_rationale: A pragmatic, engine-integrated constrained-decoding option; Outlines has more mindshare but LMFE's flexibility approach reduces schema-forcing artifacts
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/noamgat/lm-format-enforcer", "date": "2026-07-08", "description": "2,024 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/noamgat/lm-format-enforcer
+    date: '2026-07-08'
+    description: 2,024 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

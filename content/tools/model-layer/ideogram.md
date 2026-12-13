@@ -2,14 +2,17 @@
 id: ideogram
 name: Ideogram
 type: tool
-job: [production-serving]
+job:
+  - production-serving
 description: AI image generation with reliable text rendering in outputs
-url: "https://ideogram.ai"
+url: https://ideogram.ai
 cost_model: freemium
 pricing_detail: Free tier with paid subscriptions
-tags: [multimodal]
+tags:
+  - multimodal
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +22,14 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You need an image generation model with notably reliable in-image text rendering
   - Your use case is marketing/creative assets where typography accuracy in generated images matters
@@ -32,12 +37,19 @@ avoid_when:
   - You need an open-weight image model you can self-host or fine-tune
   - Photorealism or fine-grained pose control matters more than text rendering for your use case
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product; not independently verified beyond public description.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product; not independently verified beyond public description.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Specialized in text-in-image; pair with Flux for diverse image needs
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a production-serving tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a production-serving tool
 ---
 
 ## Overview

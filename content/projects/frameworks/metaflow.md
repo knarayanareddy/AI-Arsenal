@@ -8,57 +8,60 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "Netflix"
+org_or_maintainer: Netflix
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: metaflow-tool
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 229
 trending_score: 33
-added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+added_date: '2026-07-12'
+last_reviewed: '2026-07-12'
 added_by: maintainer
 status: active
 id: metaflow
-name: "Metaflow"
+name: Metaflow
 artifact_type: framework
 category: data-pipelines
 subcategory: frameworks
-description: "Netflix's human-centric framework for building and managing real-life ML/AI systems, structuring workflows as DAGs with versioning, scaling to cloud"
+description: Netflix's human-centric framework for building and managing real-life ML/AI systems, structuring workflows as DAGs with versioning, scaling to cloud
 github_url: https://github.com/Netflix/metaflow
-license: "Apache-2.0"
-primary_language: "Python"
+license: Apache-2.0
+primary_language: Python
 tags:
-  - "self-hosted"
-  - "fine-tuning"
+  - self-hosted
+  - fine-tuning
 maturity: production
 cost_model: open-source
 github_stars: 10394
-last_commit: "2026-12-10"
+last_commit: '2026-12-10'
 docs_url: https://docs.metaflow.org/
 phase: framework
 domain:
-  - "general-purpose"
+  - general-purpose
 relation_to_stack:
-  - "build-on-top"
-  - "deploy-as-is"
+  - build-on-top
+  - deploy-as-is
 health_signals:
-  - "actively-maintained"
-  - "org-backed"
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "An ML workflow framework that takes data-science code from laptop prototyping to scaled, scheduled production."
+  - An ML workflow framework that takes data-science code from laptop prototyping to scaled, scheduled production.
 best_for:
-  - "You want to write ML pipelines as Python DAGs and scale the same code from laptop to cloud"
-  - "You need built-in versioning, artifact tracking, and production scheduling for ML workflows"
+  - You want to write ML pipelines as Python DAGs and scale the same code from laptop to cloud
+  - You need built-in versioning, artifact tracking, and production scheduling for ML workflows
 avoid_if:
-  - "You need a general-purpose data-engineering orchestrator beyond ML, where broader schedulers fit"
-  - "Your workflow is a single script that gains nothing from DAG structure and infrastructure"
-enrichment_notes: "Repository, Apache-2.0 license, and 2026-06-29 activity verified via the GitHub API on 2026-07-12. Cloud scaling relies on configured backends (AWS and others)."
+  - You need a general-purpose data-engineering orchestrator beyond ML, where broader schedulers fit
+  - Your workflow is a single script that gains nothing from DAG structure and infrastructure
+enrichment_notes: |-
+  Repository, Apache-2.0 license, and 2026-06-29 activity verified via the GitHub API on 2026-07-12. Cloud scaling relies on configured backends (AWS and others).
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

@@ -1,20 +1,21 @@
 ---
-id: "logankilpatrick"
-name: "Logan Kilpatrick"
-role: "Developer relations and AI builder"
-description: "Shares practical AI developer ecosystem updates and product-building context"
-url: "https://github.com/logankilpatrick"
+id: logankilpatrick
+name: Logan Kilpatrick
+role: Developer relations and AI builder
+description: Shares practical AI developer ecosystem updates and product-building context
+url: https://github.com/logankilpatrick
 tags:
   - llm
   - agents
   - cloud
 channels:
-  - type: "github"
-    url: "https://github.com/logankilpatrick"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: github
+    url: https://github.com/logankilpatrick
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

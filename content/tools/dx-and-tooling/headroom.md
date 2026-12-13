@@ -2,36 +2,44 @@
 id: headroom
 name: headroom
 type: tool
-job: [prototyping]
-description: "Local compression layer for agent context that shrinks tool output, logs, files and RAG chunks before they hit the model"
-url: "https://docs.headroomlabs.ai/docs"
+job:
+  - prototyping
+description: Local compression layer for agent context that shrinks tool output, logs, files and RAG chunks before they hit the model
+url: https://docs.headroomlabs.ai/docs
 cost_model: open-source
-pricing_detail: "Free and self-hostable; no paid tier required"
-tags: [efficiency, memory, agents, routing]
+pricing_detail: Free and self-hostable; no paid tier required
+tags:
+  - efficiency
+  - memory
+  - agents
+  - routing
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Free while in beta; no hosted seat cap."
+free_tier_limits: Free while in beta; no hosted seat cap.
 self_hostable: true
 open_source: true
-docs_url: "https://docs.headroomlabs.ai/docs"
-github_url: "https://github.com/headroomlabs-ai/headroom"
-added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+docs_url: https://docs.headroomlabs.ai/docs
+github_url: https://github.com/headroomlabs-ai/headroom
+added_date: '2026-09-28'
+last_reviewed: '2026-09-28'
 added_by: maintainer
 verdict: recommended
-verdict_rationale: "Shrinks the largest, most redundant slice of an agent's input tokens at a single chokepoint, locally and reversibly."
+verdict_rationale: Shrinks the largest, most redundant slice of an agent's input tokens at a single chokepoint, locally and reversibly.
 status: active
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
-  - "You run Claude Code, Cursor, Codex or Cline and your input token bill is dominated by tool output rather than by your prompt."
-  - "You are piping long log dumps, JSON responses or file reads into an agent and you need the significant lines to survive while the noise does not."
-  - "You want to cut context cost across several agents at once with one shared store and no changes to your own application code."
+  - You run Claude Code, Cursor, Codex or Cline and your input token bill is dominated by tool output rather than by your prompt.
+  - You are piping long log dumps, JSON responses or file reads into an agent and you need the significant lines to survive while the noise does not.
+  - You want to cut context cost across several agents at once with one shared store and no changes to your own application code.
 avoid_when:
-  - "You cannot host a proxy or sidecar in the request path, since every supported mode either wraps a tool, runs a local listener or imports the library into your code."
-  - "You need provably lossless transformation of every byte, because compression is a lossy judgement call and only some patterns are explicitly protected."
-  - "You are handling regulated data under a strict third-party processing constraint, since the compression model is a separate dependency you must review even though the run itself is local."
+  - You cannot host a proxy or sidecar in the request path, since every supported mode either wraps a tool, runs a local listener or imports the library into your code.
+  - You need provably lossless transformation of every byte, because compression is a lossy judgement call and only some patterns are explicitly protected.
+  - You are handling regulated data under a strict third-party processing constraint, since the compression model is a separate dependency you must review even though the run itself is local.
+enrichment_status: draft
 ---
 
 ## Overview

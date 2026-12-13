@@ -2,14 +2,17 @@
 id: code-arena
 name: Code Arena
 type: tool
-job: [evaluation]
+job:
+  - evaluation
 description: Benchmark and compare AI models in a competitive coding environment
-url: "https://codearena.ai"
+url: https://codearena.ai
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [evaluation]
+tags:
+  - evaluation
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +22,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [research]
+audience:
+  - research
 best_when:
   - You want to benchmark and compare AI models' coding ability head-to-head in a competitive format
   - You're choosing a code-generation model and want comparative signal beyond static leaderboards
@@ -32,12 +36,19 @@ avoid_when:
   - You need a rigorous, reproducible benchmark suite for a research paper (use established academic coding benchmarks instead)
   - You need an open-source or self-hostable evaluation harness
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Benchmarking tool; useful alongside existing evaluation frameworks
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a evaluation tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a evaluation tool
 ---
 
 ## Overview

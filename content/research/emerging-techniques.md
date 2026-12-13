@@ -1,18 +1,19 @@
 ---
-id: "emerging-techniques"
-title: "Emerging AI Techniques"
-entry_type: "guide"
-section: "research"
-description: "Current techniques worth tracking across reasoning, context, inference, and multimodal systems"
+id: emerging-techniques
+title: Emerging AI Techniques
+entry_type: guide
+section: research
+description: Current techniques worth tracking across reasoning, context, inference, and multimodal systems
 tags:
   - research
   - reasoning
   - inference
 related_entries: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-14"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-14'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

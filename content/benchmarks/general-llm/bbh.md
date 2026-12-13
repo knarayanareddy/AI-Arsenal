@@ -1,44 +1,51 @@
 ---
 id: bbh
-title: "BIG-Bench Hard (BBH)"
+title: BIG-Bench Hard (BBH)
 entry_type: benchmark
 category: general-llm
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "Multi-step reasoning across 23 BIG-Bench tasks selected because pre-2022 models scored below the average human rater – the canonical chain-of-thought stress test."
+what_it_measures: Multi-step reasoning across 23 BIG-Bench tasks selected because pre-2022 models scored below the average human rater – the canonical chain-of-thought stress test.
 metrics:
-  - name: "accuracy"
+  - name: accuracy
     direction: higher
-    notes: "Exact match, macro-averaged across the 23 tasks; reported with and without chain-of-thought"
+    notes: Exact match, macro-averaged across the 23 tasks; reported with and without chain-of-thought
 protocol:
-  dataset: "BIG-Bench Hard"
-  dataset_url: "https://github.com/suzgunmirac/BIG-Bench-Hard"
-  evaluation_setup: "3-shot with or without chain-of-thought prompting; exact-match scoring per task, macro average across 23 tasks."
-  version: "2022 release (23 tasks, ~6.5k examples)"
+  dataset: BIG-Bench Hard
+  dataset_url: https://github.com/suzgunmirac/BIG-Bench-Hard
+  evaluation_setup: 3-shot with or without chain-of-thought prompting; exact-match scoring per task, macro average across 23 tasks.
+  version: 2022 release (23 tasks, ~6.5k examples)
 leaderboards:
-  - name: "BBH results (paper + repo)"
-    url: "https://github.com/suzgunmirac/BIG-Bench-Hard"
-    last_checked: "2026-07-08"
+  - name: BBH results (paper + repo)
+    url: https://github.com/suzgunmirac/BIG-Bench-Hard
+    last_checked: '2026-07-08'
 known_issues:
-  - "Effectively saturated: frontier models exceed 90% with CoT as of 2025-2026, so frontier headroom is gone (treat as contested for top models)"
-  - "Contamination is pervasive; BBH has been in training corpora for years"
-  - "CoT vs no-CoT numbers differ by tens of points – undated or protocol-free scores are meaningless"
-  - "Successor BBEH (BIG-Bench Extra Hard, 2025) replaces each task with a harder variant"
+  - 'Effectively saturated: frontier models exceed 90% with CoT as of 2025-2026, so frontier headroom is gone (treat as contested for top models)'
+  - Contamination is pervasive; BBH has been in training corpora for years
+  - CoT vs no-CoT numbers differ by tens of points – undated or protocol-free scores are meaningless
+  - Successor BBEH (BIG-Bench Extra Hard, 2025) replaces each task with a harder variant
 recommended_usage:
-  - "Use for small/edge models where headroom remains, not for frontier comparisons"
-  - "Always state shot count and whether CoT was used"
-  - "For frontier models, prefer BBEH or GPQA Diamond as the reasoning stress test"
-  - "Per-task breakdowns are more informative than the macro average – saturation is uneven"
-last_reviewed: "2026-07-08"
+  - Use for small/edge models where headroom remains, not for frontier comparisons
+  - Always state shot count and whether CoT was used
+  - For frontier models, prefer BBEH or GPQA Diamond as the reasoning stress test
+  - Per-task breakdowns are more informative than the macro average – saturation is uneven
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["gpqa-diamond", "gsm8k", "mmlu-pro"]
-enrichment_status: draft
-enrichment_notes: "Authored from the BBH paper (arXiv:2210.09261) and repo; URLs verified 2026-07-08. status kept active to match the benchmark vertical's taxonomy (Status Values); frontier saturation/contamination documented in known_issues."
-tags: [evaluation, reasoning, benchmark]
+related_benchmarks:
+  - gpqa-diamond
+  - gsm8k
+  - mmlu-pro
+enrichment_status: reviewed
+enrichment_notes: Authored from the BBH paper (arXiv:2210.09261) and repo; URLs verified 2026-07-08. status kept active to match the benchmark vertical's taxonomy (Status Values); frontier saturation/contamination documented in known_issues.
+tags:
+  - evaluation
+  - reasoning
+  - benchmark
 ---
 
 ## Overview

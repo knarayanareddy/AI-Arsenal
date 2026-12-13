@@ -2,29 +2,39 @@
 id: guardrails-ai
 name: Guardrails AI
 type: tool
-job: [security-and-guardrails, structured-output]
+job:
+  - security-and-guardrails
+  - structured-output
 description: A framework for validating, correcting, and constraining LLM outputs
-url: "https://www.guardrailsai.com"
+url: https://github.com/guardrails-ai/guardrails
 cost_model: freemium
 pricing_detail: Open-source framework with hosted services
-tags: [guardrails, security, structured-output]
+tags:
+  - guardrails
+  - security
+  - structured-output
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: true
 open_source: true
-source_url: "https://github.com/guardrails-ai/guardrails"
+source_url: https://github.com/guardrails-ai/guardrails
 docs_url: null
-github_url: "https://github.com/guardrails-ai/guardrails"
-alternatives: [llamaguard, nemo-guardrails, rebuff]
+github_url: https://github.com/guardrails-ai/guardrails
+alternatives:
+  - llamaguard
+  - nemo-guardrails
+  - rebuff
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
   - You need to validate, correct, or constrain LLM outputs against custom rules (PII, format, toxicity) before they reach users
   - You want an open-source, composable validator framework rather than building checks from scratch
@@ -35,6 +45,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for security-and-guardrails, structured-output workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview
@@ -63,7 +74,7 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ```bash
 # Visit the official documentation for installation and setup.
-# URL: https://www.guardrailsai.com
+# URL: https://github.com/guardrails-ai/guardrails
 ```
 
 ## Use Cases
@@ -94,7 +105,7 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ## Resources
 
-- [Official Site](https://www.guardrailsai.com)
+- [Official Repository](https://github.com/guardrails-ai/guardrails)
 
 ## Buzz & Reception
 

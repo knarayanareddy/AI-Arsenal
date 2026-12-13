@@ -2,14 +2,17 @@
 id: recursi
 name: Recursi
 type: tool
-job: [production-serving]
+job:
+  - production-serving
 description: Self-improving system for intuitive and efficient AI-assisted coding
-url: "https://www.producthunt.com/products/recursi-self-improving-vibe-coding-env"
+url: https://www.producthunt.com/products/recursi-self-improving-vibe-coding-env
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [agents]
+tags:
+  - agents
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +22,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want an AI coding assistant that improves itself/its suggestions over a session for iterative development
   - You're exploring self-improving coding-assistant UX patterns
@@ -32,12 +36,19 @@ avoid_when:
   - You need a stable, well-documented coding assistant with a long production track record
   - You need an open-source or self-hostable option
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: New self-improving coding tool; evaluate claims independently
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a production-serving tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a production-serving tool
 ---
 
 ## Overview

@@ -2,29 +2,38 @@
 id: superpowers
 name: Superpowers
 type: tool
-job: [prototyping]
+job:
+  - prototyping
 description: Composable agent-skills framework encoding a full software development methodology (spec, plan, TDD, subagent-driven implementation) for coding agents
-url: "https://github.com/obra/superpowers"
+url: https://github.com/obra/superpowers
 cost_model: open-source
 pricing_detail: Free and open source (MIT); optional commercial support from Prime Radiant
-tags: [agents, code-gen, planning, tool-use]
+tags:
+  - agents
+  - code-gen
+  - planning
+  - tool-use
 maturity: production
-stack: [polyglot]
+stack:
+  - polyglot
 free_tier: true
 free_tier_limits: Fully free and self-hostable; commercial support is optional
 self_hostable: true
 open_source: true
-source_url: "https://github.com/obra/superpowers"
-docs_url: "https://github.com/obra/superpowers#readme"
-github_url: "https://github.com/obra/superpowers"
-alternatives: [addyosmani-agent-skills]
+source_url: https://github.com/obra/superpowers
+docs_url: https://github.com/obra/superpowers#readme
+github_url: https://github.com/obra/superpowers
+alternatives:
+  - addyosmani-agent-skills
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - Your coding agent jumps straight into writing code without a spec or plan and produces sprawling, untested changes — Superpowers front-loads spec extraction, chunked design review, and a plan explicit enough for "a junior engineer with no context" before any code is written
   - You want one methodology that ports across harnesses — it installs into Claude Code, Codex (app and CLI), Cursor, Copilot CLI, OpenCode, and others, so the workflow survives switching agents
@@ -32,13 +41,16 @@ avoid_when:
   - Your tasks are small, one-shot edits — the spec/plan/TDD ceremony adds real overhead that only pays off on multi-step feature work
   - You disagree with its opinions (strict red/green TDD, YAGNI, subagent-driven task execution) — it is a whole methodology, and cherry-picking fragments loses the mechanism that makes it work
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Star count (249.5k), MIT license, and active development (last push 2026-07-06) verified via the GitHub API on 2026-07-08; on GitHub daily and weekly trending the same day. Workflow description (spec extraction, chunked design review, subagent-driven development) from the project README; productivity claims not independently benchmarked here.
 verdict: recommended
 verdict_rationale: The largest agent-skills framework (249k+ stars), marketplace-distributed, with a coherent mechanism (spec-plan-TDD discipline via auto-triggering skills) rather than a loose prompt collection
 status: active
 buzz_sources:
-  - {"source":"github-trending","url":"https://github.com/trending?since=daily","date":"2026-07-08","description":"On GitHub daily and weekly trending; 249.5k stars"}
+  - source: github-trending
+    url: https://github.com/trending?since=daily
+    date: '2026-07-08'
+    description: On GitHub daily and weekly trending; 249.5k stars
 ---
 
 > **TL;DR:** A complete software-development methodology for coding agents, packaged as composable, auto-triggering skills: extract a spec, review the design in digestible chunks, produce an explicit implementation plan, then execute it via subagents with strict red/green TDD. MIT, harness-agnostic (Claude Code, Codex, Cursor, Copilot CLI, OpenCode, and more). Best for multi-step feature work; overkill for one-shot edits.

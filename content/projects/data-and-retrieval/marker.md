@@ -1,50 +1,66 @@
 ---
 id: marker
-name: "Marker"
+name: Marker
 version_tracked: null
 artifact_type: tool
 category: data-pipelines
 subcategory: document-processing
-description: "Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode"
-github_url: "https://github.com/datalab-to/marker"
-license: "Apache-2.0 (code); OpenRAIL-M weights"
+description: 'Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode'
+github_url: https://github.com/datalab-to/marker
+license: Apache-2.0 (code); OpenRAIL-M weights
 primary_language: Python
-org_or_maintainer: "Datalab (Surya lineage)"
-tags: [data, rag, llm]
+org_or_maintainer: Datalab (Surya lineage)
+tags:
+  - data
+  - rag
+  - llm
 maturity: production
 cost_model: open-source
 github_stars: 41244
 github_stars_last_30d: 3964
 trending_score: 55
-last_commit: "2026-12-11"
-docs_url: "https://github.com/datalab-to/marker#readme"
+last_commit: '2026-12-11'
+docs_url: https://github.com/datalab-to/marker#readme
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [language, vision]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [org-backed, actively-maintained]
+domain:
+  - language
+  - vision
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - org-backed
+  - actively-maintained
 ecosystem_role:
-  - "The model-pipeline approach to PDF conversion: purpose-trained layout/OCR models (the Surya stack) rather than heuristics, sitting between fast-but-lossy converters (MarkItDown) and heavy full-service extractors — a standard choice for scientific-PDF RAG ingestion."
+  - 'The model-pipeline approach to PDF conversion: purpose-trained layout/OCR models (the Surya stack) rather than heuristics, sitting between fast-but-lossy converters (MarkItDown) and heavy full-service extractors — a standard choice for scientific-PDF RAG ingestion.'
 best_for:
-  - "You ingest scientific papers or technical PDFs where equations (to LaTeX), tables, and multi-column layout must survive conversion — Marker's benchmark suite specifically targets these failure modes"
-  - "You need batch throughput on GPUs — pages process in parallel with reported ~100+ pages/sec on H100-class hardware in batch mode"
+  - You ingest scientific papers or technical PDFs where equations (to LaTeX), tables, and multi-column layout must survive conversion — Marker's benchmark suite specifically targets these failure modes
+  - You need batch throughput on GPUs — pages process in parallel with reported ~100+ pages/sec on H100-class hardware in batch mode
 avoid_if:
-  - "You need to redistribute the model weights commercially at scale — the code is Apache-2.0, but the weights carry a modified OpenRAIL-M licence that is free only for research, personal use and startups under $5M funding or revenue"
-  - "Your documents are simple digital-native PDFs — pdfplumber-class text extraction is orders of magnitude cheaper than running layout models"
+  - You need to redistribute the model weights commercially at scale — the code is Apache-2.0, but the weights carry a modified OpenRAIL-M licence that is free only for research, personal use and startups under $5M funding or revenue
+  - Your documents are simple digital-native PDFs — pdfplumber-class text extraction is orders of magnitude cheaper than running layout models
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [docling, mineru, markitdown]
+alternatives:
+  - docling
+  - mineru
+  - markitdown
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Re-verified 2026-10-26: 40,650 stars, 494 open issues, pushed 2026-10-22. Licence corrected — the code is Apache-2.0 (the entry claimed GPL-3.0), weights are modified AI Pubs OpenRAIL-M free below $5M funding/revenue. Formats now include PDF, image, PPTX, DOCX, XLSX, HTML and EPUB; olmocr-bench 76.0% balanced, 83.5% born-digital."
-added_date: "2026-07-08"
-last_reviewed: "2026-10-26"
+enrichment_status: reviewed
+enrichment_notes: 'Re-verified 2026-10-26: 40,650 stars, 494 open issues, pushed 2026-10-22. Licence corrected — the code is Apache-2.0 (the entry claimed GPL-3.0), weights are modified AI Pubs OpenRAIL-M free below $5M funding/revenue. Formats now include PDF, image, PPTX, DOCX, XLSX, HTML and EPUB; olmocr-bench 76.0% balanced, 83.5% born-digital.'
+added_date: '2026-07-08'
+last_reviewed: '2026-10-26'
 added_by: maintainer
 reviewed_by: maintainer
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/datalab-to/marker", "date": "2026-07-08", "description": "37,280 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/datalab-to/marker
+    date: '2026-07-08'
+    description: 37,280 stars on GitHub as of 2026-07-08 (GitHub API)
 featured: false
 status: active
 ---

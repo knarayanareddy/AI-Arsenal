@@ -2,29 +2,40 @@
 id: garak
 name: garak (NVIDIA)
 type: tool
-job: [security-and-guardrails, evaluation]
+job:
+  - security-and-guardrails
+  - evaluation
 description: NVIDIA's open LLM vulnerability scanner — nmap for language models, probing deployed systems for jailbreaks, prompt injection, leakage, and toxic generation
-url: "https://github.com/NVIDIA/garak"
+url: https://github.com/NVIDIA/garak
 cost_model: open-source
 pricing_detail: Open source (Apache-2.0)
-tags: [evaluation, llm, self-hosted]
+tags:
+  - evaluation
+  - llm
+  - self-hosted
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Fully open source; compute/API costs are your own
 self_hostable: true
 open_source: true
-source_url: "https://github.com/NVIDIA/garak"
-docs_url: "https://docs.garak.ai/garak"
-github_url: "https://github.com/NVIDIA/garak"
-alternatives: [promptfoo, rebuff]
-integrates_with: [nemo-guardrails]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/NVIDIA/garak
+docs_url: https://docs.garak.ai/garak
+github_url: https://github.com/NVIDIA/garak
+alternatives:
+  - promptfoo
+  - rebuff
+integrates_with:
+  - nemo-guardrails
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production, research]
+audience:
+  - production
+  - research
 best_when:
   - You need a pre-deployment security scan of an LLM system — garak fires curated attack probes (jailbreaks, injection, encoding smuggling, data leakage, malware generation) and scores responses with detectors, producing a vulnerability report
   - You want repeatable red-teaming in CI rather than ad-hoc manual jailbreak testing — probes are versioned modules, so scans are comparable across model versions
@@ -35,6 +46,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The most complete open attack-probe library for LLMs, NVIDIA-backed and actively maintained — the standard first move for LLM security assessment, not a runtime defense
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

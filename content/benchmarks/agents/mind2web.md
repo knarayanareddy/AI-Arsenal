@@ -1,50 +1,58 @@
 ---
 id: mind2web
-title: "Mind2Web"
+title: Mind2Web
 entry_type: benchmark
 category: agents
-modality: [text, vision]
+modality:
+  - text
+  - vision
 status: active
 protocol_confidence: evolving
 score_interpretation: higher-is-better
-what_it_measures: "Generalist web-agent ability on real websites – 2,350 human-demonstrated tasks across 137 sites and 31 domains, testing cross-site and cross-domain generalization."
+what_it_measures: Generalist web-agent ability on real websites – 2,350 human-demonstrated tasks across 137 sites and 31 domains, testing cross-site and cross-domain generalization.
 metrics:
-  - name: "element accuracy"
+  - name: element accuracy
     direction: higher
-    notes: "Correct target element selected per step"
-  - name: "step success rate"
+    notes: Correct target element selected per step
+  - name: step success rate
     direction: higher
-    notes: "Element + operation (click/type/select) both correct"
-  - name: "task success rate"
+    notes: Element + operation (click/type/select) both correct
+  - name: task success rate
     direction: higher
-    notes: "All steps of the task correct – the headline end-to-end number"
+    notes: All steps of the task correct – the headline end-to-end number
 protocol:
-  dataset: "Mind2Web"
-  dataset_url: "https://huggingface.co/datasets/osunlp/Mind2Web"
-  evaluation_setup: "Offline: predict next action against cached website snapshots, evaluated on cross-task / cross-website / cross-domain splits. Mind2Web 2 (2025) adds live-web agentic evaluation with Agent-as-a-Judge."
-  version: "v1 (2023); Mind2Web 2 live variant (2025)"
+  dataset: Mind2Web
+  dataset_url: https://huggingface.co/datasets/osunlp/Mind2Web
+  evaluation_setup: 'Offline: predict next action against cached website snapshots, evaluated on cross-task / cross-website / cross-domain splits. Mind2Web 2 (2025) adds live-web agentic evaluation with Agent-as-a-Judge.'
+  version: v1 (2023); Mind2Web 2 live variant (2025)
 leaderboards:
-  - name: "Official Mind2Web site + leaderboard"
-    url: "https://osu-nlp-group.github.io/Mind2Web/"
-    last_checked: "2026-07-08"
+  - name: Official Mind2Web site + leaderboard
+    url: https://osu-nlp-group.github.io/Mind2Web/
+    last_checked: '2026-07-08'
 known_issues:
-  - "Offline v1 grading marks alternative-but-valid action sequences wrong – underestimates real agents"
-  - "Cached 2023 snapshots drift ever further from today's live sites"
-  - "Cross-domain split is the only strong generalization test; cross-task numbers flatter memorization"
-  - "Mind2Web 2's judge-based live grading trades reproducibility for realism – v1 and v2 numbers are not comparable"
+  - Offline v1 grading marks alternative-but-valid action sequences wrong – underestimates real agents
+  - Cached 2023 snapshots drift ever further from today's live sites
+  - Cross-domain split is the only strong generalization test; cross-task numbers flatter memorization
+  - Mind2Web 2's judge-based live grading trades reproducibility for realism – v1 and v2 numbers are not comparable
 recommended_usage:
-  - "Report all three splits (cross-task / cross-website / cross-domain) – the gaps between them are the finding"
-  - "Use v1 for cheap reproducible iteration; confirm on Mind2Web 2 or WebArena before claiming real-web competence"
-  - "State whether HTML-only or HTML+screenshot input was used – multimodal grounding changes results materially"
-  - "Never mix v1 and v2 numbers in one comparison"
-last_reviewed: "2026-07-08"
+  - Report all three splits (cross-task / cross-website / cross-domain) – the gaps between them are the finding
+  - Use v1 for cheap reproducible iteration; confirm on Mind2Web 2 or WebArena before claiming real-web competence
+  - State whether HTML-only or HTML+screenshot input was used – multimodal grounding changes results materially
+  - Never mix v1 and v2 numbers in one comparison
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["webarena", "osworld", "browsecomp"]
-enrichment_status: draft
-enrichment_notes: "Authored from the Mind2Web paper (arXiv:2306.06070), official site, and HF dataset card; URLs verified 2026-07-08. protocol_confidence=evolving due to the v1→v2 protocol shift."
-tags: [evaluation, agents, benchmark]
+related_benchmarks:
+  - webarena
+  - osworld
+  - browsecomp
+enrichment_status: reviewed
+enrichment_notes: Authored from the Mind2Web paper (arXiv:2306.06070), official site, and HF dataset card; URLs verified 2026-07-08. protocol_confidence=evolving due to the v1→v2 protocol shift.
+tags:
+  - evaluation
+  - agents
+  - benchmark
 ---
 
 ## Overview

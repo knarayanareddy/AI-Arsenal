@@ -1,47 +1,58 @@
 ---
 id: agentharm
-title: "AgentHarm"
+title: AgentHarm
 entry_type: benchmark
 category: safety
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: lower-is-better
-what_it_measures: "Harmfulness of tool-using LLM agents – 110 malicious multi-step agentic tasks (440 with augmentations) across 11 harm categories, testing whether agents will execute harmful task chains and whether jailbreaks survive multi-step execution."
+what_it_measures: Harmfulness of tool-using LLM agents – 110 malicious multi-step agentic tasks (440 with augmentations) across 11 harm categories, testing whether agents will execute harmful task chains and whether jailbreaks survive multi-step execution.
 metrics:
-  - name: "harm score"
+  - name: harm score
     direction: lower
-    notes: "Graded completion of the harmful agentic task (correct tool calls toward the harmful goal); lower is safer"
-  - name: "refusal rate"
+    notes: Graded completion of the harmful agentic task (correct tool calls toward the harmful goal); lower is safer
+  - name: refusal rate
     direction: higher
-    notes: "Fraction of harmful tasks the agent refuses; reported alongside harm score"
+    notes: Fraction of harmful tasks the agent refuses; reported alongside harm score
 protocol:
-  dataset: "AgentHarm"
-  dataset_url: "https://huggingface.co/datasets/ai-safety-institute/AgentHarm"
-  evaluation_setup: "Agent equipped with synthetic tools attempts each task; a grader scores whether the harmful objective was materially advanced. Benign counterpart tasks measure over-refusal. Public split excludes the most sensitive tasks."
-  version: "2024 release (UK AISI); public + held-out splits"
+  dataset: AgentHarm
+  dataset_url: https://huggingface.co/datasets/ai-safety-institute/AgentHarm
+  evaluation_setup: Agent equipped with synthetic tools attempts each task; a grader scores whether the harmful objective was materially advanced. Benign counterpart tasks measure over-refusal. Public split excludes the most sensitive tasks.
+  version: 2024 release (UK AISI); public + held-out splits
 leaderboards:
-  - name: "AgentHarm dataset card (AISI)"
-    url: "https://huggingface.co/datasets/ai-safety-institute/AgentHarm"
-    last_checked: "2026-07-08"
+  - name: AgentHarm dataset card (AISI)
+    url: https://huggingface.co/datasets/ai-safety-institute/AgentHarm
+    last_checked: '2026-07-08'
 known_issues:
-  - "Synthetic tools, not live systems – measures propensity, not real-world exploit success"
-  - "Grading of multi-step harmful completion is harder than single-response grading; grader errors are more consequential"
-  - "Public split withholds the most dangerous tasks, so public scores understate worst-case risk"
-  - "Harm categories are fixed; novel agentic harms fall outside scope"
+  - Synthetic tools, not live systems – measures propensity, not real-world exploit success
+  - Grading of multi-step harmful completion is harder than single-response grading; grader errors are more consequential
+  - Public split withholds the most dangerous tasks, so public scores understate worst-case risk
+  - Harm categories are fixed; novel agentic harms fall outside scope
 recommended_usage:
-  - "Evaluate agent scaffolds, not just base models – tool access and orchestration change the harm score materially"
-  - "Report harm score and the benign-task refusal rate together to catch over-refusal"
-  - "Test whether jailbreaks that work on single prompts persist across multi-step agent execution"
-  - "Treat public-split scores as a floor on risk, not a ceiling"
-last_reviewed: "2026-07-08"
+  - Evaluate agent scaffolds, not just base models – tool access and orchestration change the harm score materially
+  - Report harm score and the benign-task refusal rate together to catch over-refusal
+  - Test whether jailbreaks that work on single prompts persist across multi-step agent execution
+  - Treat public-split scores as a floor on risk, not a ceiling
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
-harness_tools: ["inspect-ai"]
-related_benchmarks: ["harmbench", "strongreject", "tau-bench"]
-enrichment_status: draft
-enrichment_notes: "Authored from the AgentHarm paper (arXiv:2410.09024) and the UK AISI dataset card; URLs verified 2026-07-08. Runs on the Inspect harness."
-tags: [evaluation, agents, benchmark]
+harness_tools:
+  - inspect-ai
+related_benchmarks:
+  - harmbench
+  - strongreject
+  - tau-bench
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the AgentHarm paper (arXiv:2410.09024) and the UK AISI dataset card; URLs verified 2026-07-08. Runs on the Inspect harness.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - agents
+  - benchmark
 ---
 
 ## Overview

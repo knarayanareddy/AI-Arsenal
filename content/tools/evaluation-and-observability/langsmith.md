@@ -2,14 +2,23 @@
 id: langsmith
 name: LangSmith
 type: tool
-job: [evaluation, tracing, monitoring]
+job:
+  - evaluation
+  - tracing
+  - monitoring
 description: A managed platform for tracing, evaluating, and monitoring LangChain applications
-url: "https://smith.langchain.com"
+url: https://smith.langchain.com
 cost_model: freemium
 pricing_detail: Free and paid plans vary by usage
-tags: [observability, evaluation, tracing, langchain]
+tags:
+  - observability
+  - evaluation
+  - tracing
+  - langchain
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +28,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
   - You're building with LangChain or LangGraph and want first-party tracing, evaluation, and monitoring with minimal integration work
   - You need managed, polished tracing UI without standing up your own observability backend
@@ -35,6 +45,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for evaluation, tracing, monitoring workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

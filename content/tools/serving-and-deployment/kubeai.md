@@ -1,43 +1,59 @@
 ---
 id: kubeai
-name: "KubeAI"
+name: KubeAI
 type: tool
-job: [deployment, production-serving]
-description: "Kubernetes operator for serving LLMs and embeddings: an OpenAI-compatible endpoint with autoscaling (scale-from-zero) over vLLM/Ollama backends"
-url: "https://www.kubeai.org"
+job:
+  - deployment
+  - production-serving
+description: 'Kubernetes operator for serving LLMs and embeddings: an OpenAI-compatible endpoint with autoscaling (scale-from-zero) over vLLM/Ollama backends'
+url: https://www.kubeai.org
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source; free (you pay for your own Kubernetes/GPU infrastructure)"
-tags: [inference, self-hosted, kubernetes]
+pricing_detail: Apache-2.0 open source; free (you pay for your own Kubernetes/GPU infrastructure)
+tags:
+  - inference
+  - self-hosted
+  - kubernetes
 maturity: beta
-stack: [go]
+stack:
+  - go
 free_tier: true
-free_tier_limits: "Open source and free; you run it on your own cluster"
+free_tier_limits: Open source and free; you run it on your own cluster
 self_hostable: true
 open_source: true
-source_url: "https://github.com/kubeai-project/kubeai"
-docs_url: "https://www.kubeai.org/"
-github_url: "https://github.com/kubeai-project/kubeai"
-alternatives: [kserve, ray-serve, bentoml]
-integrates_with: [vllm, ollama]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/kubeai-project/kubeai
+docs_url: https://www.kubeai.org/
+github_url: https://github.com/kubeai-project/kubeai
+alternatives:
+  - kserve
+  - ray-serve
+  - bentoml
+integrates_with:
+  - vllm
+  - ollama
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [production]
+audience:
+  - production
 best_when:
-  - "You self-host models on Kubernetes and want an OpenAI-compatible gateway with GPU autoscaling and scale-from-zero without wiring it yourself"
-  - "You want to declare models as K8s custom resources and let an operator manage vLLM/Ollama backends"
+  - You self-host models on Kubernetes and want an OpenAI-compatible gateway with GPU autoscaling and scale-from-zero without wiring it yourself
+  - You want to declare models as K8s custom resources and let an operator manage vLLM/Ollama backends
 avoid_when:
-  - "You're not on Kubernetes — the operator model adds cluster complexity a single-node server (vLLM/Ollama directly) avoids"
-  - "You need a general model-serving platform for arbitrary Python models, not just LLM/embedding backends"
+  - You're not on Kubernetes — the operator model adds cluster complexity a single-node server (vLLM/Ollama directly) avoids
+  - You need a general model-serving platform for arbitrary Python models, not just LLM/embedding backends
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (1,221), Apache-2.0 license, and last push (2026-07-03) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (1,221), Apache-2.0 license, and last push (2026-07-03) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
 verdict: solid-choice
-verdict_rationale: "Focused, ops-friendly way to serve LLMs on K8s with autoscaling; value is tied to already running on Kubernetes"
+verdict_rationale: Focused, ops-friendly way to serve LLMs on K8s with autoscaling; value is tied to already running on Kubernetes
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/kubeai-project/kubeai", "date": "2026-07-08", "description": "1,221 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/kubeai-project/kubeai
+    date: '2026-07-08'
+    description: 1,221 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

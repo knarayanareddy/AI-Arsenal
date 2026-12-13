@@ -1,18 +1,19 @@
 ---
-id: "prompt-patterns-catalog"
-title: "Prompt Patterns Catalog"
-entry_type: "guide"
-section: "skills"
-description: "Catalog of practical prompt patterns for structured LLM application behavior"
+id: prompt-patterns-catalog
+title: Prompt Patterns Catalog
+entry_type: guide
+section: skills
+description: Catalog of practical prompt patterns for structured LLM application behavior
 tags:
   - llm
   - structured-output
   - reasoning
 related_entries: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-14"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-14'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

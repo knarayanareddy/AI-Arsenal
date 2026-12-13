@@ -2,29 +2,41 @@
 id: axolotl
 name: Axolotl
 type: tool
-job: [fine-tuning]
+job:
+  - fine-tuning
 description: Configuration-driven fine-tuning framework for many open-weight LLM families
-url: "https://github.com/axolotl-ai-cloud/axolotl"
+url: https://github.com/axolotl-ai-cloud/axolotl
 cost_model: open-source
 pricing_detail: Open source or free to start
-tags: [fine-tuning, llm, pytorch]
+tags:
+  - fine-tuning
+  - llm
+  - pytorch
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/axolotl-ai-cloud/axolotl"
-docs_url: "https://github.com/axolotl-ai-cloud/axolotl"
-github_url: "https://github.com/axolotl-ai-cloud/axolotl"
-alternatives: [llamafactory, mlx-lm, peft, torchtune, unsloth]
+source_url: https://github.com/axolotl-ai-cloud/axolotl
+docs_url: https://github.com/axolotl-ai-cloud/axolotl
+github_url: https://github.com/axolotl-ai-cloud/axolotl
+alternatives:
+  - llamafactory
+  - mlx-lm
+  - peft
+  - torchtune
+  - unsloth
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [research, production]
+audience:
+  - research
+  - production
 best_when:
   - You want to fine-tune an open-weight LLM via declarative YAML config instead of hand-writing training loops
   - You need to quickly try many fine-tuning methods (LoRA, QLoRA, full fine-tune) across many model families
@@ -36,6 +48,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** the fine-tuning entry for Axolotl. Configuration-driven fine-tuning framework for many open-weight LLM families — the deciding factor is operational cost and what you have to run, not the feature list.

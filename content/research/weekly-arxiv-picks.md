@@ -1,18 +1,19 @@
 ---
-id: "weekly-arxiv-picks"
-title: "Weekly ArXiv Picks"
-entry_type: "guide"
-section: "research"
-description: "Template for weekly AI engineering paper picks and maintainer review"
+id: weekly-arxiv-picks
+title: Weekly ArXiv Picks
+entry_type: guide
+section: research
+description: Template for weekly AI engineering paper picks and maintainer review
 tags:
   - research
   - trending
   - new-arrival
 related_entries: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-14"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-14'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

@@ -1,22 +1,23 @@
 ---
-id: "thomas-wolf"
-name: "Thomas Wolf"
-role: "Hugging Face cofounder"
-description: "Key figure in open-source transformer tooling and model ecosystem development"
-url: "https://huggingface.co/Thomwolf"
+id: thomas-wolf
+name: Thomas Wolf
+role: Hugging Face cofounder
+description: Key figure in open-source transformer tooling and model ecosystem development
+url: https://huggingface.co/Thomwolf
 tags:
   - huggingface
   - transformers
   - llm
 channels:
-  - type: "github"
-    url: "https://github.com/ThomWolf"
-  - type: "website"
-    url: "https://huggingface.co/Thomwolf"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: github
+    url: https://github.com/ThomWolf
+  - type: website
+    url: https://huggingface.co/Thomwolf
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

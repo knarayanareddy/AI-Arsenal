@@ -2,29 +2,39 @@
 id: outlines
 name: Outlines
 type: tool
-job: [structured-output]
+job:
+  - structured-output
 description: A library for constrained generation and structured outputs with LLMs
-url: "https://github.com/dottxt-ai/outlines"
+url: https://github.com/dottxt-ai/outlines
 cost_model: open-source
 pricing_detail: Open-source repository
-tags: [structured-output, llm, inference]
+tags:
+  - structured-output
+  - llm
+  - inference
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: true
 open_source: true
-source_url: "https://github.com/dottxt-ai/outlines"
+source_url: https://github.com/dottxt-ai/outlines
 docs_url: null
-github_url: "https://github.com/dottxt-ai/outlines"
-alternatives: [guidance, instructor, pydantic-ai-tool]
+github_url: https://github.com/dottxt-ai/outlines
+alternatives:
+  - guidance
+  - instructor
+  - pydantic-ai-tool
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [production, prototype]
+audience:
+  - production
+  - prototype
 best_when:
   - You need to guarantee an LLM's output matches a JSON schema, regex, or grammar at generation time (not just via prompting)
   - You're using an open-weight model locally and want constrained decoding integrated into the generation loop
@@ -35,6 +45,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for structured-output workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-10-24T16:02:37.875Z",
+  "generated_at": "2026-12-13T18:57:24.595Z",
   "count": 33,
   "items": [
     {
@@ -216,8 +216,8 @@
       "cost": "free",
       "related_communities": [],
       "last_reviewed": "2026-07-06",
-      "enrichment_status": "draft",
-      "enrichment_notes": "No direct, dated upload-frequency evidence for the YouTube channel specifically was found; activity_level is inferred from the company's confirmed active blog cadence (dated posts through March 2026) as a proxy, a weaker evidence type than a direct channel measurement. Flagged as draft accordingly.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "No direct, dated upload-frequency evidence for the YouTube channel specifically was found; activity_level is inferred from the company's confirmed active blog cadence (dated posts through March 2026) as a proxy, a weaker evidence type than a direct channel measurement. Flagged as draft accordingly.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "path": "content/community/creators/assemblyai-youtube.md",
       "slug": "assemblyai-youtube",
       "section_path": "content/community/creators",
@@ -447,7 +447,7 @@
       "cost": "free",
       "related_communities": [],
       "last_reviewed": "2026-07-06",
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "No credible, dated 2026 activity signal was found for this channel specifically within a reasonable search effort. activity_level: intermittent is a best-effort estimate based on the channel's course-driven (rather than continuous) publishing model described by third-party sources, not a confirmed recent upload date. This is the weakest-evidence entry in this batch and should be re-checked by a maintainer before being treated as current.",
       "path": "content/community/creators/fastai-youtube.md",
       "slug": "fastai-youtube",
@@ -682,7 +682,7 @@
         "hugging-face-hub"
       ],
       "last_reviewed": "2026-07-06",
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "activity_level is a best-effort estimate: Discord does not expose public member/message counts without joining, so this is based on a third-party review's qualitative description plus the adjacent, publicly-browsable Hugging Face forum's confirmed same-day activity as a proxy signal, not a direct measurement of the Discord itself. Downgrade to community-reported-strength evidence rather than a hard number.",
       "path": "content/community/chat/hugging-face-discord.md",
       "slug": "hugging-face-discord",

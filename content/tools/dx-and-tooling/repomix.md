@@ -1,43 +1,55 @@
 ---
 id: repomix
-name: "Repomix"
+name: Repomix
 type: tool
-job: [prototyping]
-description: "CLI that packs an entire repository into a single AI-friendly file for feeding codebases to LLMs"
-url: "https://repomix.com"
+job:
+  - prototyping
+description: CLI that packs an entire repository into a single AI-friendly file for feeding codebases to LLMs
+url: https://repomix.com
 cost_model: open-source
-pricing_detail: "Free and open source (MIT)"
-tags: [code-gen, llm, data]
+pricing_detail: Free and open source (MIT)
+tags:
+  - code-gen
+  - llm
+  - data
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/yamadashy/repomix"
-docs_url: "https://repomix.com/guide/"
-github_url: "https://github.com/yamadashy/repomix"
-alternatives: [gitingest]
+source_url: https://github.com/yamadashy/repomix
+docs_url: https://repomix.com/guide/
+github_url: https://github.com/yamadashy/repomix
+alternatives:
+  - gitingest
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "You want to hand a whole (small-to-medium) codebase to a long-context model in one paste, with token counts per file"
-  - "You need repeatable, configurable packing — include/exclude globs, comment stripping, security scanning of the output"
+  - You want to hand a whole (small-to-medium) codebase to a long-context model in one paste, with token counts per file
+  - You need repeatable, configurable packing — include/exclude globs, comment stripping, security scanning of the output
 avoid_when:
-  - "The repo exceeds the model's context even packed — use retrieval or a repo-map approach (aider) instead"
-  - "You need semantic selection of relevant files; Repomix packs mechanically, it doesn't rank"
+  - The repo exceeds the model's context even packed — use retrieval or a repo-map approach (aider) instead
+  - You need semantic selection of relevant files; Repomix packs mechanically, it doesn't rank
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (26,966), license, and last push (2026-07-05) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (26,966), license, and last push (2026-07-05) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The standard utility for the pack-the-repo workflow; simple, safe (secret scanning), and CI-friendly"
+verdict_rationale: The standard utility for the pack-the-repo workflow; simple, safe (secret scanning), and CI-friendly
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/yamadashy/repomix", "date": "2026-07-08", "description": "26,966 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/yamadashy/repomix
+    date: '2026-07-08'
+    description: 26,966 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

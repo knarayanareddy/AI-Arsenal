@@ -1,39 +1,60 @@
 ---
 id: strands-agents
-name: "Strands Agents SDK"
+name: Strands Agents SDK
 type: tool
-job: [orchestration]
-description: "Model-driven agent SDK in Python and TypeScript that runs in your process with lifecycle limits, hooks, memory and tracing built in"
-url: "https://strandsagents.com"
+job:
+  - orchestration
+description: Model-driven agent SDK in Python and TypeScript that runs in your process with lifecycle limits, hooks, memory and tracing built in
+url: https://strandsagents.com
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source; free (you pay for whatever model provider/hosting you use)"
-tags: [agents, llm]
+pricing_detail: Apache-2.0 open source; free (you pay for whatever model provider/hosting you use)
+tags:
+  - agents
+  - llm
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "SDK is free; model inference billed by your chosen provider"
+free_tier_limits: SDK is free; model inference billed by your chosen provider
 self_hostable: true
 open_source: true
-source_url: "https://github.com/strands-agents/harness-sdk"
-docs_url: "https://strandsagents.com/"
-github_url: "https://github.com/strands-agents/harness-sdk"
-alternatives: [openai-agents-sdk, pydantic-ai-tool, crewai]
-integrates_with: [composio, litellm]
-added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+source_url: https://github.com/strands-agents/harness-sdk
+docs_url: https://strandsagents.com/
+github_url: https://github.com/strands-agents/harness-sdk
+alternatives:
+  - openai-agents-sdk
+  - pydantic-ai-tool
+  - crewai
+integrates_with:
+  - composio
+  - litellm
+added_date: '2026-07-08'
+last_reviewed: '2026-10-24'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype, production]
-best_when: ["You would otherwise write your own agent loop and want turn limits, token budgets, cancellation and stop reasons handled before they become incidents.", "You have both Python and TypeScript services and want one agent SDK across both rather than maintaining two hand-rolled loops.", "You need to intercept or redirect any step of an agent run, because the loop traces every decision by default and hooks let you log, validate or redirect it."]
-avoid_when: ["You want a hosted control plane with a managed runtime, because the README is explicit that the agent runs in your process with no hosted control plane.", "You need a single-language SDK and want the smallest possible dependency, because this monorepo ships Python, TypeScript, a CLI, a harness and a documentation site.", "You are choosing between agent architectures on quality grounds alone, because the SDK is a harness not a model, so output quality still depends on the model you wire in."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You would otherwise write your own agent loop and want turn limits, token budgets, cancellation and stop reasons handled before they become incidents.
+  - You have both Python and TypeScript services and want one agent SDK across both rather than maintaining two hand-rolled loops.
+  - You need to intercept or redirect any step of an agent run, because the loop traces every decision by default and hooks let you log, validate or redirect it.
+avoid_when:
+  - You want a hosted control plane with a managed runtime, because the README is explicit that the agent runs in your process with no hosted control plane.
+  - You need a single-language SDK and want the smallest possible dependency, because this monorepo ships Python, TypeScript, a CLI, a harness and a documentation site.
+  - You are choosing between agent architectures on quality grounds alone, because the SDK is a harness not a model, so output quality still depends on the model you wire in.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (6,483), Apache-2.0 license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24 (repo resolves from strands-agents/sdk-python). Feature claims from official docs; not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (6,483), Apache-2.0 license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24 (repo resolves from strands-agents/sdk-python). Feature claims from official docs; not hands-on verified here.
 verdict: watching
-verdict_rationale: "Clean model-driven agent SDK with strong MCP/provider support and AWS backing; the model-driven-loop category is still consolidating against graph-based frameworks"
+verdict_rationale: Clean model-driven agent SDK with strong MCP/provider support and AWS backing; the model-driven-loop category is still consolidating against graph-based frameworks
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/strands-agents/harness-sdk", "date": "2026-07-08", "description": "6,483 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/strands-agents/harness-sdk
+    date: '2026-07-08'
+    description: 6,483 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

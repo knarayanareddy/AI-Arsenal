@@ -1,39 +1,61 @@
 ---
 id: n8n
-name: "n8n"
+name: n8n
 type: tool
-job: [orchestration, prototyping]
-description: "Fair-code workflow automation canvas with AI nodes, custom code steps and 1500+ integrations"
-url: "https://n8n.io"
+job:
+  - orchestration
+  - prototyping
+description: Fair-code workflow automation canvas with AI nodes, custom code steps and 1500+ integrations
+url: https://n8n.io
 cost_model: self-hostable
-pricing_detail: "Fair-code license: free self-hosted; paid cloud from ~$24/mo"
-tags: [orchestration, agents, self-hosted]
+pricing_detail: 'Fair-code license: free self-hosted; paid cloud from ~$24/mo'
+tags:
+  - orchestration
+  - agents
+  - self-hosted
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Self-hosted community edition is free and unmetered"
+free_tier_limits: Self-hosted community edition is free and unmetered
 self_hostable: true
 open_source: true
-source_url: "https://github.com/n8n-io/n8n"
-docs_url: "https://docs.n8n.io"
-github_url: "https://github.com/n8n-io/n8n"
-alternatives: [langflow, flowise, dify]
-integrates_with: [langchain]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/n8n-io/n8n
+docs_url: https://docs.n8n.io
+github_url: https://github.com/n8n-io/n8n
+alternatives:
+  - langflow
+  - flowise
+  - dify
+integrates_with:
+  - langchain
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype, production]
-best_when: ["You are wiring an LLM into a process that already touches a dozen business systems and you want the orchestration to be something a colleague can open and read, not a Python DAG nobody else can follow.", "You need a human-in-the-loop approval step mid-workflow, because approval nodes and long-running execution are native to the editor rather than something you bolt on.", "You want to self-host the automation tier for compliance and use the AI features alongside deterministic logic, mixing visual nodes with JavaScript or Python and npm packages in the same flow."]
-avoid_when: ["You need an OSI-approved open-source licence, because n8n is fair-code under the Sustainable Use License with an n8n Enterprise License, which is source-available rather than open source.", "You are building a purely programmatic agent and want versioning, diffs and typed interfaces, because the unit of work is a JSON workflow definition edited through a canvas and a community template gallery.", "You need a library to embed in your own service, because this is a full platform with its own execution engine, credential store and editor, not a component you import."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You are wiring an LLM into a process that already touches a dozen business systems and you want the orchestration to be something a colleague can open and read, not a Python DAG nobody else can follow.
+  - You need a human-in-the-loop approval step mid-workflow, because approval nodes and long-running execution are native to the editor rather than something you bolt on.
+  - You want to self-host the automation tier for compliance and use the AI features alongside deterministic logic, mixing visual nodes with JavaScript or Python and npm packages in the same flow.
+avoid_when:
+  - You need an OSI-approved open-source licence, because n8n is fair-code under the Sustainable Use License with an n8n Enterprise License, which is source-available rather than open source.
+  - You are building a purely programmatic agent and want versioning, diffs and typed interfaces, because the unit of work is a JSON workflow definition edited through a canvas and a community template gallery.
+  - You need a library to embed in your own service, because this is a full platform with its own execution engine, credential store and editor, not a component you import.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (195,670), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (195,670), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The workflow-automation platform that captured the AI wave; unmatched integration breadth for glue-plus-agents jobs"
+verdict_rationale: The workflow-automation platform that captured the AI wave; unmatched integration breadth for glue-plus-agents jobs
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/n8n-io/n8n", "date": "2026-07-08", "description": "195,670 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/n8n-io/n8n
+    date: '2026-07-08'
+    description: 195,670 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

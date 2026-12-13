@@ -1,20 +1,21 @@
 ---
-id: "nathan-lambert"
-name: "Nathan Lambert"
-role: "AI researcher and writer"
-description: "Writes about RLHF, post-training, open models, and reasoning systems"
-url: "https://www.interconnects.ai"
+id: nathan-lambert
+name: Nathan Lambert
+role: AI researcher and writer
+description: Writes about RLHF, post-training, open models, and reasoning systems
+url: https://www.interconnects.ai
 tags:
   - alignment
   - rlhf
   - reasoning
 channels:
-  - type: "newsletter"
-    url: "https://www.interconnects.ai"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: newsletter
+    url: https://www.interconnects.ai
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

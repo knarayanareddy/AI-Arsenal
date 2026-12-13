@@ -2,39 +2,56 @@
 id: addyosmani-agent-skills
 name: Agent Skills (Addy Osmani)
 type: tool
-job: [prototyping]
-description: "Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents"
-url: "https://github.com/addyosmani/agent-skills"
+job:
+  - prototyping
+description: Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents
+url: https://github.com/addyosmani/agent-skills
 cost_model: open-source
 pricing_detail: Free and open source (MIT)
-tags: [agents, observability]
+tags:
+  - agents
+  - observability
 maturity: production
-stack: [polyglot]
+stack:
+  - polyglot
 free_tier: true
 free_tier_limits: Fully free; no paid tier exists
 self_hostable: true
 open_source: true
-source_url: "https://github.com/addyosmani/agent-skills"
-docs_url: "https://github.com/addyosmani/agent-skills/blob/main/docs/getting-started.md"
-github_url: "https://github.com/addyosmani/agent-skills"
-alternatives: [claude-code, superpowers]
+source_url: https://github.com/addyosmani/agent-skills
+docs_url: https://github.com/addyosmani/agent-skills/blob/main/docs/getting-started.md
+github_url: https://github.com/addyosmani/agent-skills
+alternatives:
+  - claude-code
+  - superpowers
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
-best_when: ["You want the same spec-first, test-driven, review-gated process in every coding agent you use, and you would rather check process into the repo than re-explain it per tool.", "Your team keeps re-teaching an agent that tests are the proof, that changes should be small, and that review happens before merge, and you want those rules enforced consistently across contributors.", "You are evaluating agent process packs and want a documented side-by-side against Superpowers and Matt Pocock's skills before adopting one, which the repository ships as docs/comparison.md."]
-avoid_when: ["You want runtime control, because these are plain Markdown instructions and nothing here executes, validates or blocks a step on your behalf.", "You plan to install a single skill through the per-skill command, because the README warns that path skips the repository-level references directory and leaves supplementary shared checklists unreachable.", "You are on an agent with no documented integration, because Cursor, Copilot and OpenCode each need manual placement of skill files and rule files in their own directories rather than a plugin install."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You want the same spec-first, test-driven, review-gated process in every coding agent you use, and you would rather check process into the repo than re-explain it per tool.
+  - Your team keeps re-teaching an agent that tests are the proof, that changes should be small, and that review happens before merge, and you want those rules enforced consistently across contributors.
+  - You are evaluating agent process packs and want a documented side-by-side against Superpowers and Matt Pocock's skills before adopting one, which the repository ships as docs/comparison.md.
+avoid_when:
+  - You want runtime control, because these are plain Markdown instructions and nothing here executes, validates or blocks a step on your behalf.
+  - You plan to install a single skill through the per-skill command, because the README warns that path skips the repository-level references directory and leaves supplementary shared checklists unreachable.
+  - You are on an agent with no documented integration, because Cursor, Copilot and OpenCode each need manual placement of skill files and rule files in their own directories rather than a plugin install.
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Star count (73.2k), MIT license, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-08; on GitHub daily trending the same day. Repo created 2026-02 by Addy Osmani (Google Chrome engineering lead). Skill content quality assessed from the README's documented command structure, not independently exercised here.
 verdict: recommended
 verdict_rationale: High-signal single-curator skills pack with a clear mechanism (per-lifecycle-stage slash commands with quality gates) and rapid adoption; deliberately smaller scope than whole-methodology frameworks
 status: active
 buzz_sources:
-  - {"source":"github-trending","url":"https://github.com/trending?since=daily","date":"2026-07-08","description":"On GitHub daily and weekly trending; 73.2k stars"}
+  - source: github-trending
+    url: https://github.com/trending?since=daily
+    date: '2026-07-08'
+    description: On GitHub daily and weekly trending; 73.2k stars
 ---
 
 ## Overview

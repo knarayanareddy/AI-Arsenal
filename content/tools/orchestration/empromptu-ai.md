@@ -2,14 +2,19 @@
 id: empromptu-ai
 name: Empromptu AI
 type: tool
-job: [orchestration, deployment]
+job:
+  - orchestration
+  - deployment
 description: Build, deploy, and manage custom AI applications that improve over time
-url: "https://empromptu.ai"
+url: https://empromptu.ai
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [orchestration, cloud]
+tags:
+  - orchestration
+  - cloud
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +24,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want to spin up a custom AI application quickly without assembling infrastructure yourself
   - You are validating a product idea and value speed over long-term portability
@@ -32,12 +38,19 @@ avoid_when:
   - You need full control over the orchestration layer or want to avoid vendor lock-in
   - You require an open-source or self-hostable deployment model
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; description is vendor-supplied, not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; description is vendor-supplied, not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Custom-app platform; compare with LangChain and Dify
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a orchestration tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a orchestration tool
 ---
 
 ## Overview

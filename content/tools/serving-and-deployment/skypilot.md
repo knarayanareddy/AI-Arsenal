@@ -1,43 +1,59 @@
 ---
 id: skypilot
-name: "SkyPilot"
+name: SkyPilot
 type: tool
-job: [deployment, fine-tuning]
-description: "Run AI workloads on any cloud or Kubernetes with automatic cheapest-GPU selection, spot handling, and one YAML interface"
-url: "https://skypilot.readthedocs.io"
+job:
+  - deployment
+  - fine-tuning
+description: Run AI workloads on any cloud or Kubernetes with automatic cheapest-GPU selection, spot handling, and one YAML interface
+url: https://skypilot.readthedocs.io
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source; you pay only your cloud bills"
-tags: [inference, training, cloud, efficiency]
+pricing_detail: Apache-2.0 open source; you pay only your cloud bills
+tags:
+  - inference
+  - training
+  - cloud
+  - efficiency
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/skypilot-org/skypilot"
-docs_url: "https://docs.skypilot.co"
-github_url: "https://github.com/skypilot-org/skypilot"
-alternatives: [modal, runpod]
-integrates_with: [vllm]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/skypilot-org/skypilot
+docs_url: https://docs.skypilot.co
+github_url: https://github.com/skypilot-org/skypilot
+alternatives:
+  - modal
+  - runpod
+integrates_with:
+  - vllm
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [production, research]
+audience:
+  - production
+  - research
 best_when:
-  - "You want GPU workloads (training, batch inference, serving) portable across AWS/GCP/Azure/K8s/neoclouds with automatic cheapest-region selection"
-  - "Spot-instance economics matter: SkyPilot auto-recovers preempted jobs and can cut GPU costs multiples over on-demand"
+  - You want GPU workloads (training, batch inference, serving) portable across AWS/GCP/Azure/K8s/neoclouds with automatic cheapest-region selection
+  - 'Spot-instance economics matter: SkyPilot auto-recovers preempted jobs and can cut GPU costs multiples over on-demand'
 avoid_when:
-  - "You're single-cloud with mature in-house infra automation — the abstraction adds little there"
-  - "Fully serverless developer experience is the goal; Modal-style platforms hide more infrastructure"
+  - You're single-cloud with mature in-house infra automation — the abstraction adds little there
+  - Fully serverless developer experience is the goal; Modal-style platforms hide more infrastructure
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (10,264), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (10,264), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The best open framework for multi-cloud GPU portability and cost arbitrage; widely used for LLM fine-tuning and serving fleets"
+verdict_rationale: The best open framework for multi-cloud GPU portability and cost arbitrage; widely used for LLM fine-tuning and serving fleets
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/skypilot-org/skypilot", "date": "2026-07-08", "description": "10,264 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/skypilot-org/skypilot
+    date: '2026-07-08'
+    description: 10,264 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

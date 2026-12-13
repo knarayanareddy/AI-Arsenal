@@ -8,59 +8,63 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "h2oai"
+org_or_maintainer: h2oai
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [peft]
+alternatives:
+  - peft
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 159
 trending_score: 28
-added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+added_date: '2026-07-12'
+last_reviewed: '2026-07-12'
 added_by: maintainer
 status: active
 id: h2o-llmstudio
-name: "H2O LLM Studio"
+name: H2O LLM Studio
 artifact_type: platform
 category: llms
 subcategory: fine-tuning
-description: "A framework and no-code GUI from H2O.ai for fine-tuning LLMs, supporting LoRA/QLoRA, RLHF/DPO, and experiment tracking without writing training code"
+description: A framework and no-code GUI from H2O.ai for fine-tuning LLMs, supporting LoRA/QLoRA, RLHF/DPO, and experiment tracking without writing training code
 github_url: https://github.com/h2oai/h2o-llmstudio
-license: "Apache-2.0"
-primary_language: "Python"
+license: Apache-2.0
+primary_language: Python
 tags:
-  - "fine-tuning"
-  - "llm"
-  - "self-hosted"
-  - "evaluation"
+  - fine-tuning
+  - llm
+  - self-hosted
+  - evaluation
 maturity: beta
 cost_model: open-source
 github_stars: 5199
-last_commit: "2026-12-12"
+last_commit: '2026-12-12'
 docs_url: https://docs.h2o.ai/h2o-llmstudio/
 phase: training-and-alignment
 domain:
-  - "language"
+  - language
 relation_to_stack:
-  - "deploy-as-is"
-  - "build-on-top"
+  - deploy-as-is
+  - build-on-top
 health_signals:
-  - "actively-maintained"
-  - "org-backed"
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "A no-code GUI plus framework for fine-tuning open LLMs with modern PEFT and preference-optimization methods."
+  - A no-code GUI plus framework for fine-tuning open LLMs with modern PEFT and preference-optimization methods.
 best_for:
-  - "You want to fine-tune open LLMs through a GUI with experiment tracking rather than writing scripts"
-  - "You need LoRA/QLoRA and DPO/RLHF options with sensible defaults for non-expert users"
+  - You want to fine-tune open LLMs through a GUI with experiment tracking rather than writing scripts
+  - You need LoRA/QLoRA and DPO/RLHF options with sensible defaults for non-expert users
 avoid_if:
-  - "You need to embed training programmatically in a larger automated pipeline, where a library API is better"
-  - "You require the absolute newest training techniques the moment they appear"
-enrichment_notes: "Repository, Apache-2.0 license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. GUI-first; still requires GPU resources for training."
+  - You need to embed training programmatically in a larger automated pipeline, where a library API is better
+  - You require the absolute newest training techniques the moment they appear
+enrichment_notes: |-
+  Repository, Apache-2.0 license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. GUI-first; still requires GPU resources for training.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

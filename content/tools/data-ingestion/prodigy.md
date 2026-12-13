@@ -2,29 +2,39 @@
 id: prodigy
 name: Prodigy
 type: tool
-job: [data-labeling]
+job:
+  - data-labeling
 description: Scriptable annotation tool for NLP, data labeling, and model-in-the-loop workflows
-url: "https://prodi.gy/"
+url: https://prodi.gy/
 cost_model: paid
 pricing_detail: Lifetime per-seat licence, pay once - personal or company tier, 12 months of upgrades included; company tier adds SSO and priority support.
-tags: [data, fine-tuning, transformers]
+tags:
+  - data
+  - fine-tuning
+  - transformers
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: false
 free_tier_limits: null
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://prodi.gy/docs/"
+docs_url: https://prodi.gy/docs/
 github_url: null
-alternatives: [argilla, label-studio, scale-ai]
+alternatives:
+  - argilla
+  - label-studio
+  - scale-ai
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+added_date: '2026-06-13'
+last_reviewed: '2026-10-25'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [research, production]
+audience:
+  - research
+  - production
 best_when:
   - You want the annotator to see only the examples worth labelling, using active learning on a model you control, rather than working through a static queue
   - You are willing to write Python recipes, because that is how data loading, labelling interface, model suggestions and retraining are wired
@@ -37,6 +47,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The best tool in this phase for model-in-the-loop NLP annotation by one or two experts, if a lifetime licence and Python fluency are acceptable
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** Prodigy is a Python package with a bundled web app that runs entirely on your own machines - no cloud, air-gap capable, lifetime licence. Its distinguishing idea is that a recipe script decides what the annotator sees next, so a model's uncertainty picks the examples and each pass retrains. It is a developer tool for a small expert team, not a managed platform for a crowd of annotators.

@@ -1,20 +1,21 @@
 ---
-id: "chip-huyen"
-name: "Chip Huyen"
-role: "ML systems author and engineer"
-description: "Writes about ML systems, data, evaluation, and production AI engineering"
-url: "https://huyenchip.com"
+id: chip-huyen
+name: Chip Huyen
+role: ML systems author and engineer
+description: Writes about ML systems, data, evaluation, and production AI engineering
+url: https://huyenchip.com
 tags:
   - evaluation
   - data
   - monitoring
 channels:
-  - type: "website"
-    url: "https://huyenchip.com"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://huyenchip.com
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

@@ -1,22 +1,23 @@
 ---
-id: "hamel-husain"
-name: "Hamel Husain"
-role: "LLM evaluation practitioner"
-description: "Focuses on practical LLM evaluation, error analysis, and product-quality workflows"
-url: "https://hamel.dev"
+id: hamel-husain
+name: Hamel Husain
+role: LLM evaluation practitioner
+description: Focuses on practical LLM evaluation, error analysis, and product-quality workflows
+url: https://hamel.dev
 tags:
   - evaluation
   - llm
   - observability
 channels:
-  - type: "website"
-    url: "https://hamel.dev"
-  - type: "github"
-    url: "https://github.com/hamelsmu"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: website
+    url: https://hamel.dev
+  - type: github
+    url: https://github.com/hamelsmu
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

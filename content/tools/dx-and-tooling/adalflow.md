@@ -1,39 +1,63 @@
 ---
 id: adalflow
-name: "AdalFlow"
+name: AdalFlow
 type: tool
-job: [prototyping, prompt-management]
-description: "PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted"
-url: "https://adalflow.sylph.ai"
+job:
+  - prototyping
+  - prompt-management
+description: PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted
+url: https://adalflow.sylph.ai
 cost_model: open-source
-pricing_detail: "MIT open source; free (you pay your own LLM provider costs)"
-tags: [rag, pytorch]
+pricing_detail: MIT open source; free (you pay your own LLM provider costs)
+tags:
+  - rag
+  - pytorch
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open source and free"
+free_tier_limits: Open source and free
 self_hostable: true
 open_source: true
-source_url: "https://github.com/SylphAI-Inc/AdalFlow"
-docs_url: "https://adalflow.sylph.ai/"
-github_url: "https://github.com/SylphAI-Inc/AdalFlow"
-alternatives: [dspy, langchain]
-integrates_with: [pytorch, litellm]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/SylphAI-Inc/AdalFlow
+docs_url: https://adalflow.sylph.ai/
+github_url: https://github.com/SylphAI-Inc/AdalFlow
+alternatives:
+  - dspy
+  - langchain
+integrates_with:
+  - pytorch
+  - litellm
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, research]
-best_when: ["You have a labelled set and a RAG pipeline whose prompt is performing poorly, and you want gradient-based optimisation of the prompt text rather than a series of hand-written variants.", "You need one model-agnostic component API across BM25, a vector retriever and a cross-encoder reranker, so you can move from a hosted API to a local endpoint through configuration rather than by rewriting the pipeline.", "You want human-in-the-loop approval and call tracing on an agent you host yourself, because the README lists both as capabilities of the open-source package with no additional API to set up."]
-avoid_when: ["You need only one prompt string and one chat call, because AdalFlow's autograd layer, component model and optimiser set cost a dependency tree and a learning curve you would not otherwise pay.", "You have already moved to a compiled-program approach, because the optimisers here are the classical auto-differentiation and few-shot search methods rather than the program compilation DSPy performs.", "You cannot absorb repeated evaluation calls, because prompt optimisation issues many model calls per candidate and the token bill scales with the size of the search rather than with your traffic."]
+audience:
+  - prototype
+  - research
+best_when:
+  - You have a labelled set and a RAG pipeline whose prompt is performing poorly, and you want gradient-based optimisation of the prompt text rather than a series of hand-written variants.
+  - You need one model-agnostic component API across BM25, a vector retriever and a cross-encoder reranker, so you can move from a hosted API to a local endpoint through configuration rather than by rewriting the pipeline.
+  - You want human-in-the-loop approval and call tracing on an agent you host yourself, because the README lists both as capabilities of the open-source package with no additional API to set up.
+avoid_when:
+  - You need only one prompt string and one chat call, because AdalFlow's autograd layer, component model and optimiser set cost a dependency tree and a learning curve you would not otherwise pay.
+  - You have already moved to a compiled-program approach, because the optimisers here are the classical auto-differentiation and few-shot search methods rather than the program compilation DSPy performs.
+  - You cannot absorb repeated evaluation calls, because prompt optimisation issues many model calls per candidate and the token bill scales with the size of the search rather than with your traffic.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (4,175), MIT license, and last push (2026-05-29) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Star count (4,175), MIT license, and last push (2026-05-29) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
-verdict_rationale: "Compelling 'optimize prompts like weights' approach with a clean component model; alpha-stage and overlaps DSPy on auto-optimization"
+verdict_rationale: Compelling 'optimize prompts like weights' approach with a clean component model; alpha-stage and overlaps DSPy on auto-optimization
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/SylphAI-Inc/AdalFlow", "date": "2026-07-08", "description": "4,175 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/SylphAI-Inc/AdalFlow
+    date: '2026-07-08'
+    description: 4,175 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

@@ -2,29 +2,39 @@
 id: rebuff
 name: Rebuff
 type: tool
-job: [security-and-guardrails]
+job:
+  - security-and-guardrails
 description: Prompt injection detection and guardrail toolkit for LLM applications
-url: "https://github.com/protectai/rebuff"
+url: https://github.com/protectai/rebuff
 cost_model: open-source
 pricing_detail: Open source or free to start
-tags: [security, guardrails, llm]
+tags:
+  - security
+  - guardrails
+  - llm
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/protectai/rebuff"
-docs_url: "https://github.com/protectai/rebuff"
-github_url: "https://github.com/protectai/rebuff"
-alternatives: [guardrails-ai, llamaguard, nemo-guardrails]
+source_url: https://github.com/protectai/rebuff
+docs_url: https://github.com/protectai/rebuff
+github_url: https://github.com/protectai/rebuff
+alternatives:
+  - guardrails-ai
+  - llamaguard
+  - nemo-guardrails
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-10-24"
+added_date: '2026-06-13'
+last_reviewed: '2026-10-24'
 added_by: maintainer
 reviewed_by: maintainer
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
   - You need a dedicated, lightweight toolkit specifically for detecting prompt injection attacks
   - You want to layer injection detection on top of an existing LLM application with minimal integration
@@ -33,8 +43,9 @@ avoid_when:
   - You require active, frequent maintenance guarantees — verify recent commit activity before adopting
 version_tracked: null
 verdict: use-with-caution
-verdict_rationale: "Useful as a worked example of layered injection detection; archived since August 2024, so its pattern list predates everything released since"
+verdict_rationale: Useful as a worked example of layered injection detection; archived since August 2024, so its pattern list predates everything released since
 status: archived
+enrichment_status: draft
 ---
 
 > **TL;DR:** Rebuff covers the security-and-guardrails leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

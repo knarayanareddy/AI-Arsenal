@@ -1,44 +1,54 @@
 ---
 id: hle
-title: "Humanity's Last Exam (HLE)"
+title: Humanity's Last Exam (HLE)
 entry_type: benchmark
 category: general-llm
-modality: [text, multimodal]
+modality:
+  - text
+  - multimodal
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "Frontier-level academic reasoning across 100+ subjects – 2,500 expert-written questions designed to remain hard after MMLU-class benchmarks saturated."
+what_it_measures: Frontier-level academic reasoning across 100+ subjects – 2,500 expert-written questions designed to remain hard after MMLU-class benchmarks saturated.
 metrics:
-  - name: "accuracy"
+  - name: accuracy
     direction: higher
-    notes: "Exact-match / judge-graded accuracy over 2,500 questions; calibration error also reported"
+    notes: Exact-match / judge-graded accuracy over 2,500 questions; calibration error also reported
 protocol:
-  dataset: "Humanity's Last Exam"
-  dataset_url: "https://huggingface.co/datasets/cais/hle"
-  evaluation_setup: "0-shot. Mix of multiple-choice and exact-match short answer; ~14% require image understanding. Official judge prompts in the CAIS repo."
-  version: "2025 release (2,500 public questions; private held-out set retained)"
+  dataset: Humanity's Last Exam
+  dataset_url: https://huggingface.co/datasets/cais/hle
+  evaluation_setup: 0-shot. Mix of multiple-choice and exact-match short answer; ~14% require image understanding. Official judge prompts in the CAIS repo.
+  version: 2025 release (2,500 public questions; private held-out set retained)
 leaderboards:
-  - name: "Official HLE leaderboard"
-    url: "https://lastexam.ai"
-    last_checked: "2026-07-08"
+  - name: Official HLE leaderboard
+    url: https://lastexam.ai
+    last_checked: '2026-07-08'
 known_issues:
-  - "Frontier models progressed from <10% (early 2025) to 25-40%+ within a year – scores stale quickly; always date them"
-  - "A private held-out set guards against contamination, but the 2,500 public questions can leak into training data"
-  - "Judge-graded short answers introduce grader-model dependence for non-multiple-choice items"
-  - "Question difficulty is deliberately adversarial – performance does not translate to everyday task quality"
+  - Frontier models progressed from <10% (early 2025) to 25-40%+ within a year – scores stale quickly; always date them
+  - A private held-out set guards against contamination, but the 2,500 public questions can leak into training data
+  - Judge-graded short answers introduce grader-model dependence for non-multiple-choice items
+  - Question difficulty is deliberately adversarial – performance does not translate to everyday task quality
 recommended_usage:
-  - "Use as a frontier-capability ceiling check, not a product-quality metric"
-  - "Report accuracy and calibration error together – high-confidence wrong answers are the failure mode HLE surfaces"
-  - "Pair with GPQA Diamond and MMLU-Pro to separate 'expert reasoning' from 'knowledge breadth'"
-  - "Always state model version and date – the leaderboard moves monthly"
-last_reviewed: "2026-07-08"
+  - Use as a frontier-capability ceiling check, not a product-quality metric
+  - Report accuracy and calibration error together – high-confidence wrong answers are the failure mode HLE surfaces
+  - Pair with GPQA Diamond and MMLU-Pro to separate 'expert reasoning' from 'knowledge breadth'
+  - Always state model version and date – the leaderboard moves monthly
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["gpqa-diamond", "mmlu-pro"]
-enrichment_status: draft
-enrichment_notes: "Authored from the HLE paper (arXiv:2501.14249), official site, and HF dataset card; URLs verified 2026-07-08."
-tags: [evaluation, reasoning, benchmark]
+related_benchmarks:
+  - gpqa-diamond
+  - mmlu-pro
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the HLE paper (arXiv:2501.14249), official site, and HF dataset card; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - reasoning
+  - benchmark
 ---
 
 ## Overview

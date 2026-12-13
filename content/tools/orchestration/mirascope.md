@@ -1,39 +1,64 @@
 ---
 id: mirascope
-name: "Mirascope"
+name: Mirascope
 type: tool
-job: [orchestration, structured-output]
-description: "Decorator-based LLM interface with typed provider/model strings, Pydantic structured output and resumable tool loops"
-url: "https://mirascope.com"
+job:
+  - orchestration
+  - structured-output
+description: Decorator-based LLM interface with typed provider/model strings, Pydantic structured output and resumable tool loops
+url: https://mirascope.com
 cost_model: open-source
-pricing_detail: "MIT open source; free (you pay your own LLM provider costs)"
-tags: [structured-output, llm]
+pricing_detail: MIT open source; free (you pay your own LLM provider costs)
+tags:
+  - structured-output
+  - llm
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open source and free"
+free_tier_limits: Open source and free
 self_hostable: true
 open_source: true
-source_url: "https://github.com/Mirascope/mirascope"
-docs_url: "https://mirascope.com"
-github_url: "https://github.com/Mirascope/mirascope"
-alternatives: [instructor, langchain, pydantic-ai-tool]
-integrates_with: [openai-agents-sdk, langchain]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+source_url: https://github.com/Mirascope/mirascope
+docs_url: https://mirascope.com
+github_url: https://github.com/Mirascope/mirascope
+alternatives:
+  - instructor
+  - langchain
+  - pydantic-ai-tool
+integrates_with:
+  - openai-agents-sdk
+  - langchain
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [prototype, production]
-best_when: ["You want typed structured output validated with Pydantic and a tool loop you can read in one file, without adopting a graph-based agent runtime.", "You are moving between Anthropic, OpenAI and others and want a single model identifier string so a provider swap is a one-line change.", "You maintain both a Python and a TypeScript service and want the same mental model and comparable APIs in both languages from one vendor."]
-avoid_when: ["You need durable graph state, checkpointing and replay across process restarts, because a decorator call is a single in-process turn loop.", "You want the ecosystem of prebuilt integrations, retrievers and agent templates that a large framework ships, because this is deliberately a thin layer.", "You are on a Node build that cannot accept a Rust-based native toolchain, since the TypeScript package carries its own implementation."]
+audience:
+  - prototype
+  - production
+best_when:
+  - You want typed structured output validated with Pydantic and a tool loop you can read in one file, without adopting a graph-based agent runtime.
+  - You are moving between Anthropic, OpenAI and others and want a single model identifier string so a provider swap is a one-line change.
+  - You maintain both a Python and a TypeScript service and want the same mental model and comparable APIs in both languages from one vendor.
+avoid_when:
+  - You need durable graph state, checkpointing and replay across process restarts, because a decorator call is a single in-process turn loop.
+  - You want the ecosystem of prebuilt integrations, retrievers and agent templates that a large framework ships, because this is deliberately a thin layer.
+  - You are on a Node build that cannot accept a Rust-based native toolchain, since the TypeScript package carries its own implementation.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (1,512), MIT license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Star count (1,512), MIT license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: solid-choice
-verdict_rationale: "Clean, low-abstraction LLM toolkit for teams that want to stay in idiomatic Python; smaller ecosystem than the big frameworks"
+verdict_rationale: Clean, low-abstraction LLM toolkit for teams that want to stay in idiomatic Python; smaller ecosystem than the big frameworks
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/Mirascope/mirascope", "date": "2026-07-08", "description": "1,512 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/Mirascope/mirascope
+    date: '2026-07-08'
+    description: 1,512 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

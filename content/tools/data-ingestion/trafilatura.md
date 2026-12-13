@@ -1,43 +1,57 @@
 ---
 id: trafilatura
-name: "Trafilatura"
+name: Trafilatura
 type: tool
-job: [web-scraping]
-description: "Python library for fast, accurate extraction of main text and metadata from web pages — the standard for LLM corpus building"
-url: "https://trafilatura.readthedocs.io"
+job:
+  - web-scraping
+description: Python library for fast, accurate extraction of main text and metadata from web pages — the standard for LLM corpus building
+url: https://trafilatura.readthedocs.io
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source"
-tags: [data, retrieval, llm]
+pricing_detail: Apache-2.0 open source
+tags:
+  - data
+  - retrieval
+  - llm
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/adbar/trafilatura"
-docs_url: "https://trafilatura.readthedocs.io"
-github_url: "https://github.com/adbar/trafilatura"
-alternatives: [firecrawl, crawl4ai, jina-reader]
+source_url: https://github.com/adbar/trafilatura
+docs_url: https://trafilatura.readthedocs.io
+github_url: https://github.com/adbar/trafilatura
+alternatives:
+  - firecrawl
+  - crawl4ai
+  - jina-reader
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [production, research]
+audience:
+  - production
+  - research
 best_when:
-  - "You need boilerplate-free main-text extraction from HTML at corpus scale — it wins independent benchmarks on precision/recall balance"
-  - "Offline/static HTML processing where an API service (Firecrawl) or headless browser (Crawl4AI) is unnecessary weight"
+  - You need boilerplate-free main-text extraction from HTML at corpus scale — it wins independent benchmarks on precision/recall balance
+  - Offline/static HTML processing where an API service (Firecrawl) or headless browser (Crawl4AI) is unnecessary weight
 avoid_when:
-  - "JavaScript-rendered pages — trafilatura parses static HTML; pair with a headless browser or use Crawl4AI"
-  - "You want ready-to-use LLM-formatted output with screenshots/actions; that's the newer crawler tools' job"
+  - JavaScript-rendered pages — trafilatura parses static HTML; pair with a headless browser or use Crawl4AI
+  - You want ready-to-use LLM-formatted output with screenshots/actions; that's the newer crawler tools' job
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (6,253), license, and last push (2026-07-01) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (6,253), license, and last push (2026-07-01) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: recommended
-verdict_rationale: "The quiet workhorse behind many LLM training corpora; still the accuracy/speed reference for text extraction"
+verdict_rationale: The quiet workhorse behind many LLM training corpora; still the accuracy/speed reference for text extraction
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/adbar/trafilatura", "date": "2026-07-08", "description": "6,253 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/adbar/trafilatura
+    date: '2026-07-08'
+    description: 6,253 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

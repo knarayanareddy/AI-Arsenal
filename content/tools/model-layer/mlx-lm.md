@@ -2,29 +2,41 @@
 id: mlx-lm
 name: MLX-LM
 type: tool
-job: [fine-tuning]
+job:
+  - fine-tuning
 description: Apple MLX library for running and fine-tuning LLMs on Apple Silicon
-url: "https://github.com/ml-explore/mlx-lm"
+url: https://github.com/ml-explore/mlx-lm
 cost_model: open-source
 pricing_detail: Open source or free to start
-tags: [fine-tuning, llm, local]
+tags:
+  - fine-tuning
+  - llm
+  - local
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/ml-explore/mlx-lm"
-docs_url: "https://github.com/ml-explore/mlx-lm"
-github_url: "https://github.com/ml-explore/mlx-lm"
-alternatives: [axolotl, llamafactory, peft, torchtune, unsloth]
+source_url: https://github.com/ml-explore/mlx-lm
+docs_url: https://github.com/ml-explore/mlx-lm
+github_url: https://github.com/ml-explore/mlx-lm
+alternatives:
+  - axolotl
+  - llamafactory
+  - peft
+  - torchtune
+  - unsloth
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [prototype, research]
+audience:
+  - prototype
+  - research
 best_when:
   - You're developing or fine-tuning LLMs locally on Apple Silicon (M-series) hardware and want native performance
   - You want fast local iteration without needing a CUDA GPU or cloud spend
@@ -35,6 +47,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** MLX-LM covers the fine-tuning leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

@@ -1,43 +1,58 @@
 ---
 id: markitdown
-name: "MarkItDown"
+name: MarkItDown
 type: tool
-job: [web-scraping, data-labeling]
-description: "Microsoft's utility for converting Office files, PDFs, images, and audio into LLM-friendly Markdown"
-url: "https://github.com/microsoft/markitdown"
+job:
+  - web-scraping
+  - data-labeling
+description: Microsoft's utility for converting Office files, PDFs, images, and audio into LLM-friendly Markdown
+url: https://github.com/microsoft/markitdown
 cost_model: open-source
-pricing_detail: "MIT open source"
-tags: [data, rag, llm]
+pricing_detail: MIT open source
+tags:
+  - data
+  - rag
+  - llm
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/microsoft/markitdown"
-docs_url: "https://github.com/microsoft/markitdown#readme"
-github_url: "https://github.com/microsoft/markitdown"
-alternatives: [docling, unstructured, llamaparse]
+source_url: https://github.com/microsoft/markitdown
+docs_url: https://github.com/microsoft/markitdown#readme
+github_url: https://github.com/microsoft/markitdown
+alternatives:
+  - docling
+  - unstructured
+  - llamaparse
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "You need one dependency that converts the whole Office zoo (docx/xlsx/pptx), PDFs, HTML, and even audio into Markdown for LLM ingestion"
-  - "Token-efficient conversion where Markdown structure (headings, tables, lists) matters more than pixel-perfect layout"
+  - You need one dependency that converts the whole Office zoo (docx/xlsx/pptx), PDFs, HTML, and even audio into Markdown for LLM ingestion
+  - Token-efficient conversion where Markdown structure (headings, tables, lists) matters more than pixel-perfect layout
 avoid_when:
-  - "Complex PDFs (multi-column, scanned, tables) are your core input — layout-aware parsers (Docling, MinerU, LlamaParse) extract far more faithfully"
-  - "You need chunking, element metadata, or OCR pipelines built in; MarkItDown is conversion-only"
+  - Complex PDFs (multi-column, scanned, tables) are your core input — layout-aware parsers (Docling, MinerU, LlamaParse) extract far more faithfully
+  - You need chunking, element metadata, or OCR pipelines built in; MarkItDown is conversion-only
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (163,979), license, and last push (2026-06-24) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (163,979), license, and last push (2026-06-24) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
 verdict: solid-choice
-verdict_rationale: "The pragmatic default for quick file-to-Markdown conversion; step up to layout-aware parsers when PDF fidelity matters"
+verdict_rationale: The pragmatic default for quick file-to-Markdown conversion; step up to layout-aware parsers when PDF fidelity matters
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/microsoft/markitdown", "date": "2026-07-08", "description": "163,979 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/microsoft/markitdown
+    date: '2026-07-08'
+    description: 163,979 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

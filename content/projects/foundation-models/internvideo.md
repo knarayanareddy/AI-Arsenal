@@ -8,63 +8,67 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "OpenGVLab"
+org_or_maintainer: OpenGVLab
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [temporal]
+alternatives:
+  - temporal
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 98
 trending_score: 23
-added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+added_date: '2026-07-12'
+last_reviewed: '2026-07-12'
 added_by: maintainer
 status: active
 id: internvideo
-name: "InternVideo"
+name: InternVideo
 artifact_type: model
 category: computer-vision
 subcategory: open-source-models
-description: "Open-source family of video foundation models and datasets from OpenGVLab for video understanding, retrieval, and multimodal tasks"
+description: Open-source family of video foundation models and datasets from OpenGVLab for video understanding, retrieval, and multimodal tasks
 github_url: https://github.com/OpenGVLab/InternVideo
-license: "Apache-2.0"
-primary_language: "Python"
+license: Apache-2.0
+primary_language: Python
 tags:
-  - "vision"
-  - "multimodal"
-  - "transformers"
-  - "research"
-  - "foundational"
-  - "embeddings"
+  - vision
+  - multimodal
+  - transformers
+  - research
+  - foundational
+  - embeddings
 maturity: production
 cost_model: open-source
 github_stars: 2427
-last_commit: "2026-07-02"
+last_commit: '2026-07-02'
 docs_url: https://github.com/OpenGVLab/InternVideo
 phase: foundation-model
 domain:
-  - "vision"
-  - "multimodal"
+  - vision
+  - multimodal
 relation_to_stack:
-  - "study-and-reference"
-  - "fork-and-adapt"
+  - study-and-reference
+  - fork-and-adapt
 health_signals:
-  - "research-origin"
-  - "org-backed"
-  - "actively-maintained"
+  - research-origin
+  - org-backed
+  - actively-maintained
 ecosystem_role:
-  - "A video foundation-model family combining masked and contrastive pretraining to produce transferable video representations for understanding and retrieval."
+  - A video foundation-model family combining masked and contrastive pretraining to produce transferable video representations for understanding and retrieval.
 best_for:
-  - "You need pretrained video encoders or video-language models for tasks like action recognition, video retrieval, or video QA."
-  - "You are researching video foundation models and want published checkpoints, datasets, and training recipes to build on."
+  - You need pretrained video encoders or video-language models for tasks like action recognition, video retrieval, or video QA.
+  - You are researching video foundation models and want published checkpoints, datasets, and training recipes to build on.
 avoid_if:
-  - "You only need image or text understanding, where lighter single-modality models are more efficient."
-  - "You require a turnkey hosted video API rather than research checkpoints you must serve yourself."
-enrichment_notes: "Official OpenGVLab repository (ECCV 2024 lineage), Apache-2.0 license, and 2026-07-02 activity were reviewed on 2026-07-12. Benchmark results are paper-reported."
+  - You only need image or text understanding, where lighter single-modality models are more efficient.
+  - You require a turnkey hosted video API rather than research checkpoints you must serve yourself.
+enrichment_notes: |-
+  Official OpenGVLab repository (ECCV 2024 lineage), Apache-2.0 license, and 2026-07-02 activity were reviewed on 2026-07-12. Benchmark results are paper-reported.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

@@ -2,14 +2,19 @@
 id: cloudskill
 name: Cloudskill
 type: tool
-job: [orchestration, prompt-management]
+job:
+  - orchestration
+  - prompt-management
 description: Manage, govern, and distribute skills for AI agents across teams
-url: "https://github.com/search?q=cloudskill.ai"
+url: https://github.com/search?q=cloudskill.ai
 cost_model: paid
 pricing_detail: Paid plans
-tags: [orchestration, routing]
+tags:
+  - orchestration
+  - routing
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: false
 free_tier_limits: null
 self_hostable: false
@@ -19,12 +24,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: orchestration
-audience: [production]
+audience:
+  - production
 best_when:
   - You need to distribute and version reusable agent 'skills' across multiple teams or products
   - Your org requires audit trails over which agent has which capability enabled
@@ -32,12 +38,19 @@ avoid_when:
   - You only run a single agent or a small prototype where ad-hoc tool definitions are simpler
   - You need an open-source or self-hostable skill registry
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; not independently verified against production usage reports.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source product sourced from a curated newsletter; not independently verified against production usage reports.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Agent-skills registry; evaluate fit for multi-team agent deployments
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a orchestration tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a orchestration tool
 ---
 
 ## Overview

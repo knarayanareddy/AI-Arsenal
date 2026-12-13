@@ -1,22 +1,23 @@
 ---
-id: "simon-willison"
-name: "Simon Willison"
-role: "Independent AI engineer and writer"
-description: "Tracks practical LLM tooling, prompt injection, evals, and developer workflows"
-url: "https://simonwillison.net"
+id: simon-willison
+name: Simon Willison
+role: Independent AI engineer and writer
+description: Tracks practical LLM tooling, prompt injection, evals, and developer workflows
+url: https://simonwillison.net
 tags:
   - llm
   - security
   - evaluation
 channels:
-  - type: "github"
-    url: "https://github.com/simonw"
-  - type: "newsletter"
-    url: "https://simonwillison.net/"
-added_date: "2026-06-14"
-added_by: "maintainer"
-last_reviewed: "2026-06-14"
-status: "active"
+  - type: github
+    url: https://github.com/simonw
+  - type: newsletter
+    url: https://simonwillison.net/
+added_date: '2026-06-14'
+added_by: maintainer
+last_reviewed: '2026-06-14'
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

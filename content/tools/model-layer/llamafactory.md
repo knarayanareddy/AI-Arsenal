@@ -2,29 +2,41 @@
 id: llamafactory
 name: LLaMA-Factory
 type: tool
-job: [fine-tuning]
+job:
+  - fine-tuning
 description: Unified fine-tuning framework and UI for many LLMs and training methods
-url: "https://github.com/hiyouga/LlamaFactory"
+url: https://github.com/hiyouga/LlamaFactory
 cost_model: open-source
 pricing_detail: Open source or free to start
-tags: [fine-tuning, llm, pytorch]
+tags:
+  - fine-tuning
+  - llm
+  - pytorch
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/hiyouga/LlamaFactory"
-docs_url: "https://github.com/hiyouga/LlamaFactory"
-github_url: "https://github.com/hiyouga/LlamaFactory"
-alternatives: [axolotl, mlx-lm, peft, torchtune, unsloth]
+source_url: https://github.com/hiyouga/LlamaFactory
+docs_url: https://github.com/hiyouga/LlamaFactory
+github_url: https://github.com/hiyouga/LlamaFactory
+alternatives:
+  - axolotl
+  - mlx-lm
+  - peft
+  - torchtune
+  - unsloth
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-10-24"
+added_date: '2026-06-13'
+last_reviewed: '2026-10-24'
 added_by: maintainer
 reviewed_by: maintainer
 phase: model-layer
-audience: [research, prototype]
+audience:
+  - research
+  - prototype
 best_when:
   - You want a unified UI plus CLI to fine-tune a very wide range of open models without writing custom training code
   - You're prototyping and want to compare fine-tuning methods (LoRA, full, RLHF-style) quickly via the web UI
@@ -35,6 +47,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** the fine-tuning entry for LLaMA-Factory. Unified fine-tuning framework and UI for many LLMs and training methods — the deciding factor is operational cost and what you have to run, not the feature list.

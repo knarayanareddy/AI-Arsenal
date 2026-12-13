@@ -2,29 +2,38 @@
 id: puppeteer
 name: Puppeteer
 type: tool
-job: [web-scraping]
+job:
+  - web-scraping
 description: Node.js browser automation library for Chrome and Chromium workflows
-url: "https://github.com/puppeteer/puppeteer"
+url: https://github.com/puppeteer/puppeteer
 cost_model: open-source
 pricing_detail: Open source or free to start
-tags: [data, cloud]
+tags:
+  - data
+  - cloud
 maturity: production
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: Free/open-source use or free tier; verify current limits before production
 self_hostable: true
 open_source: true
-source_url: "https://github.com/puppeteer/puppeteer"
-docs_url: "https://github.com/puppeteer/puppeteer"
-github_url: "https://github.com/puppeteer/puppeteer"
-alternatives: [crawl4ai-tool, firecrawl-tool, jina-reader, playwright]
+source_url: https://github.com/puppeteer/puppeteer
+docs_url: https://github.com/puppeteer/puppeteer
+github_url: https://github.com/puppeteer/puppeteer
+alternatives:
+  - crawl4ai-tool
+  - firecrawl-tool
+  - jina-reader
+  - playwright
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [production]
+audience:
+  - production
 best_when:
   - Your stack is Node.js and you specifically need Chrome/Chromium automation without multi-browser support
   - You have existing Puppeteer scripts or team expertise and don't need Playwright's cross-browser API
@@ -35,6 +44,7 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
+enrichment_status: draft
 ---
 
 > **TL;DR:** Puppeteer, for the web-scraping job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.

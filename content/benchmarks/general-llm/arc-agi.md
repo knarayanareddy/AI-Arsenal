@@ -1,44 +1,55 @@
 ---
 id: arc-agi
-title: "ARC-AGI (Abstraction and Reasoning Corpus)"
+title: ARC-AGI (Abstraction and Reasoning Corpus)
 entry_type: benchmark
 category: general-llm
-modality: [text, vision]
+modality:
+  - text
+  - vision
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "Fluid intelligence / skill-acquisition efficiency: solving novel grid-transformation puzzles from a handful of examples, designed so that memorized knowledge and training-set patterns do not help — a deliberate contrast to knowledge-heavy benchmarks."
+what_it_measures: 'Fluid intelligence / skill-acquisition efficiency: solving novel grid-transformation puzzles from a handful of examples, designed so that memorized knowledge and training-set patterns do not help — a deliberate contrast to knowledge-heavy benchmarks.'
 metrics:
-  - name: "percent solved"
+  - name: percent solved
     direction: higher
-    notes: "Fraction of held-out tasks solved exactly (the output grid must match); the private evaluation set is the headline number"
+    notes: Fraction of held-out tasks solved exactly (the output grid must match); the private evaluation set is the headline number
 protocol:
-  dataset: "ARC-AGI-1 and ARC-AGI-2 (public training/eval + a secret private eval set)"
-  dataset_url: "https://github.com/fchollet/ARC-AGI"
-  evaluation_setup: "Each task gives a few input→output grid examples; the solver must infer the transformation and produce the correct output grid for test inputs. Official scores use a held-out private set; a compute-limited track underlies the ARC Prize."
-  version: "ARC-AGI-2 (2025)"
+  dataset: ARC-AGI-1 and ARC-AGI-2 (public training/eval + a secret private eval set)
+  dataset_url: https://github.com/fchollet/ARC-AGI
+  evaluation_setup: Each task gives a few input→output grid examples; the solver must infer the transformation and produce the correct output grid for test inputs. Official scores use a held-out private set; a compute-limited track underlies the ARC Prize.
+  version: ARC-AGI-2 (2025)
 leaderboards:
-  - name: "ARC Prize leaderboard"
-    url: "https://arcprize.org/"
-    last_checked: "2026-07-08"
+  - name: ARC Prize leaderboard
+    url: https://arcprize.org/
+    last_checked: '2026-07-08'
 known_issues:
-  - "Exact-match grid scoring is strict; near-correct reasoning earns zero, which can understate partial competence"
-  - "Results are only meaningful with the compute/cost constraints stated — brute-force program search can inflate uncapped scores"
-  - "Public tasks can be trained against; only the private eval set is contamination-safe"
-  - "It is deliberately narrow (abstract grid puzzles) and is not a general capability measure despite the name"
+  - Exact-match grid scoring is strict; near-correct reasoning earns zero, which can understate partial competence
+  - Results are only meaningful with the compute/cost constraints stated — brute-force program search can inflate uncapped scores
+  - Public tasks can be trained against; only the private eval set is contamination-safe
+  - It is deliberately narrow (abstract grid puzzles) and is not a general capability measure despite the name
 recommended_usage:
-  - "Cite it as evidence about fluid reasoning / generalization, not broad knowledge or usefulness"
-  - "Always report the compute/cost regime alongside the score — it is meaningless without it"
-  - "Use ARC-AGI-2 for current frontier comparison; ARC-AGI-1 is largely solved under high compute"
-  - "Treat big jumps skeptically until verified on the private set under the stated budget"
-last_reviewed: "2026-07-08"
+  - Cite it as evidence about fluid reasoning / generalization, not broad knowledge or usefulness
+  - Always report the compute/cost regime alongside the score — it is meaningless without it
+  - Use ARC-AGI-2 for current frontier comparison; ARC-AGI-1 is largely solved under high compute
+  - Treat big jumps skeptically until verified on the private set under the stated budget
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["gpqa-diamond", "mmlu-pro"]
-enrichment_status: draft
-enrichment_notes: "Authored from 'On the Measure of Intelligence' (arXiv:1911.01547), the fchollet/ARC-AGI repo, and arcprize.org; URLs verified 2026-07-08."
-tags: [evaluation, reasoning, benchmark, llm]
+related_benchmarks:
+  - gpqa-diamond
+  - mmlu-pro
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from 'On the Measure of Intelligence' (arXiv:1911.01547), the fchollet/ARC-AGI repo, and arcprize.org; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - reasoning
+  - benchmark
+  - llm
 ---
 
 ## Overview

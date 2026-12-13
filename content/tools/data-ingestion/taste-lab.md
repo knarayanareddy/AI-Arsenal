@@ -2,14 +2,18 @@
 id: taste-lab
 name: Taste Lab
 type: tool
-job: [web-scraping]
+job:
+  - web-scraping
 description: Extracts and analyzes the design DNA of any website for AI agent consumption
-url: "https://taste-lab.com"
+url: https://taste-lab.com
 cost_model: freemium
 pricing_detail: Free tier with paid upgrades
-tags: [agents, retrieval]
+tags:
+  - agents
+  - retrieval
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: See official pricing page; limits may change
 self_hostable: false
@@ -19,12 +23,13 @@ docs_url: null
 github_url: null
 alternatives: []
 integrates_with: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: data-ingestion
-audience: [prototype]
+audience:
+  - prototype
 best_when:
   - You want to extract a website's visual/design system programmatically for an agent to reuse or reference
   - You're building a design-aware agent and need structured 'design DNA' rather than raw screenshots
@@ -32,12 +37,19 @@ avoid_when:
   - You need general-purpose web scraping/crawling (this tool is narrowly scoped to design extraction)
   - You need an open-source or self-hostable option
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source niche product sourced from a curated newsletter; not independently verified.
+enrichment_status: reviewed
+enrichment_notes: |-
+  Closed-source niche product sourced from a curated newsletter; not independently verified.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 verdict: watching
 verdict_rationale: Newly listed on Techpresso; evaluate for design-aware agent pipelines
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a web-scraping tool"}]
+buzz_sources:
+  - source: newsletter
+    url: https://toolradar.com/featured/techpresso
+    date: '2026-06-14'
+    description: Featured in Techpresso as a web-scraping tool
 ---
 
 ## Overview

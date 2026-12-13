@@ -8,58 +8,62 @@ benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
-org_or_maintainer: "Tencent-Hunyuan"
+org_or_maintainer: Tencent-Hunyuan
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [ltx-video]
+alternatives:
+  - ltx-video
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: maintainer
 buzz_sources: []
 featured: false
 github_stars_last_30d: 561
 trending_score: 55
-added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+added_date: '2026-07-12'
+last_reviewed: '2026-07-12'
 added_by: maintainer
 status: active
 id: hunyuanvideo
-name: "HunyuanVideo"
+name: HunyuanVideo
 artifact_type: model
 category: multimodal
 subcategory: open-source-models
-description: "Tencent's large open text-to-video generation model with a diffusion-transformer backbone and a 3D VAE, targeting cinematic-quality clips"
+description: Tencent's large open text-to-video generation model with a diffusion-transformer backbone and a 3D VAE, targeting cinematic-quality clips
 github_url: https://github.com/Tencent-Hunyuan/HunyuanVideo
-license: "NOASSERTION"
-primary_language: "Python"
+license: NOASSERTION
+primary_language: Python
 tags:
-  - "multimodal"
-  - "self-hosted"
-  - "inference"
+  - multimodal
+  - self-hosted
+  - inference
 maturity: beta
 cost_model: open-source
 github_stars: 12891
-last_commit: "2026-10-08"
+last_commit: '2026-10-08'
 docs_url: https://aivideo.hunyuan.tencent.com
 phase: foundation-model
 domain:
-  - "vision"
+  - vision
 relation_to_stack:
-  - "deploy-as-is"
-  - "study-and-reference"
+  - deploy-as-is
+  - study-and-reference
 health_signals:
-  - "actively-maintained"
-  - "org-backed"
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "A large diffusion-transformer video model targeting high-fidelity text-to-video generation you can self-host."
+  - A large diffusion-transformer video model targeting high-fidelity text-to-video generation you can self-host.
 best_for:
-  - "You want one of the highest-quality open text-to-video models and have multi-GPU or high-memory hardware"
-  - "You are researching large-scale video diffusion transformers and their 3D VAE latent design"
+  - You want one of the highest-quality open text-to-video models and have multi-GPU or high-memory hardware
+  - You are researching large-scale video diffusion transformers and their 3D VAE latent design
 avoid_if:
-  - "You need fast generation on a single modest GPU, where lighter models like LTX-Video fit better"
-  - "You cannot verify the model's non-standard license terms for your use case"
-enrichment_notes: "Repository and 2026-06-29 activity verified via the GitHub API on 2026-07-12. License is NOASSERTION (custom Tencent terms); verify before use. Very GPU-heavy."
+  - You need fast generation on a single modest GPU, where lighter models like LTX-Video fit better
+  - You cannot verify the model's non-standard license terms for your use case
+enrichment_notes: |-
+  Repository and 2026-06-29 activity verified via the GitHub API on 2026-07-12. License is NOASSERTION (custom Tencent terms); verify before use. Very GPU-heavy.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
 ---
 
 ## Overview

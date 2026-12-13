@@ -2,36 +2,42 @@
 id: rtk
 name: rtk
 type: tool
-job: [prototyping]
+job:
+  - prototyping
 description: Rust CLI shim that rewrites shell command output into condensed form before a coding agent reads it
-url: "https://www.rtk-ai.app"
+url: https://www.rtk-ai.app
 cost_model: open-source
-pricing_detail: "Free and self-hostable; no paid tier required"
-tags: [efficiency, inference]
+pricing_detail: Free and self-hostable; no paid tier required
+tags:
+  - efficiency
+  - inference
 maturity: beta
-stack: [rust]
+stack:
+  - rust
 free_tier: true
-free_tier_limits: "Free while in beta; no hosted seat cap."
+free_tier_limits: Free while in beta; no hosted seat cap.
 self_hostable: true
 open_source: true
-docs_url: "https://www.rtk-ai.app"
-github_url: "https://github.com/rtk-ai/rtk"
-added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+docs_url: https://www.rtk-ai.app
+github_url: https://github.com/rtk-ai/rtk
+added_date: '2026-09-28'
+last_reviewed: '2026-09-28'
 added_by: maintainer
 verdict: recommended
-verdict_rationale: "Attacks agent token cost at the busiest interface, the shell, with a dependency-free binary and sub-10ms overhead."
+verdict_rationale: Attacks agent token cost at the busiest interface, the shell, with a dependency-free binary and sub-10ms overhead.
 status: active
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
-  - "You run a coding agent that calls ls, grep, git diff and test runners hundreds of times per session and that output dominates your input tokens."
-  - "You want zero-dependency tooling on a work machine, since it is a single static Rust binary with no runtime to install."
-  - "You need test and lint output reduced to just the failures, because passing test names and clean lint lines are pure token cost."
+  - You run a coding agent that calls ls, grep, git diff and test runners hundreds of times per session and that output dominates your input tokens.
+  - You want zero-dependency tooling on a work machine, since it is a single static Rust binary with no runtime to install.
+  - You need test and lint output reduced to just the failures, because passing test names and clean lint lines are pure token cost.
 avoid_when:
-  - "You need the full unfiltered output of a command for correctness reasons, since aggregation and truncation are the entire design and the discarded detail is not recoverable."
-  - "You are working where the agent's commands are audited verbatim, because rewriting the stream changes what the audit log contains."
-  - "You need to cut output tokens or prompt tokens, since rtk addresses one input contributor, bash output, and the README is explicit that this is not a 90% bill reduction."
+  - You need the full unfiltered output of a command for correctness reasons, since aggregation and truncation are the entire design and the discarded detail is not recoverable.
+  - You are working where the agent's commands are audited verbatim, because rewriting the stream changes what the audit log contains.
+  - You need to cut output tokens or prompt tokens, since rtk addresses one input contributor, bash output, and the README is explicit that this is not a 90% bill reduction.
+enrichment_status: draft
 ---
 
 ## Overview

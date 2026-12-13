@@ -1,50 +1,59 @@
 ---
 id: simpleqa
-title: "SimpleQA"
+title: SimpleQA
 entry_type: benchmark
 category: general-llm
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: mixed
-what_it_measures: "Short-form factuality and hallucination propensity – 4,326 adversarially-collected fact questions with single verifiable answers, scored as correct / incorrect / not attempted."
+what_it_measures: Short-form factuality and hallucination propensity – 4,326 adversarially-collected fact questions with single verifiable answers, scored as correct / incorrect / not attempted.
 metrics:
-  - name: "correct"
+  - name: correct
     direction: higher
-    notes: "Fraction of questions answered correctly (graded by a judge model against gold answers)"
-  - name: "incorrect (hallucination rate)"
+    notes: Fraction of questions answered correctly (graded by a judge model against gold answers)
+  - name: incorrect (hallucination rate)
     direction: lower
-    notes: "Fraction answered confidently but wrongly – the headline hallucination signal"
-  - name: "not attempted"
+    notes: Fraction answered confidently but wrongly – the headline hallucination signal
+  - name: not attempted
     direction: higher
-    notes: "Declining to answer is better than answering wrongly; used to compute calibration-style F-score"
+    notes: Declining to answer is better than answering wrongly; used to compute calibration-style F-score
 protocol:
-  dataset: "SimpleQA"
-  dataset_url: "https://github.com/openai/simple-evals"
-  evaluation_setup: "0-shot, no tools/browsing. Judge model grades each response as correct, incorrect, or not attempted against a single gold answer."
-  version: "2024 release (4,326 questions)"
+  dataset: SimpleQA
+  dataset_url: https://github.com/openai/simple-evals
+  evaluation_setup: 0-shot, no tools/browsing. Judge model grades each response as correct, incorrect, or not attempted against a single gold answer.
+  version: 2024 release (4,326 questions)
 leaderboards:
-  - name: "OpenAI simple-evals (reference results in repo)"
-    url: "https://github.com/openai/simple-evals"
-    last_checked: "2026-07-08"
+  - name: OpenAI simple-evals (reference results in repo)
+    url: https://github.com/openai/simple-evals
+    last_checked: '2026-07-08'
 known_issues:
-  - "Judge-model grading introduces grader dependence; borderline answers can flip between graders"
-  - "Adversarially collected against 2024-era GPT-4 – difficulty is calibrated to that family and transfers unevenly"
-  - "Closed-book by design: tool-augmented systems trivially saturate it, so it cannot compare agentic setups"
-  - "Public gold answers mean contamination accumulates in newer training corpora"
+  - Judge-model grading introduces grader dependence; borderline answers can flip between graders
+  - Adversarially collected against 2024-era GPT-4 – difficulty is calibrated to that family and transfers unevenly
+  - 'Closed-book by design: tool-augmented systems trivially saturate it, so it cannot compare agentic setups'
+  - Public gold answers mean contamination accumulates in newer training corpora
 recommended_usage:
-  - "Read the three-way split, not just accuracy – a model that answers less but hallucinates less is often preferable"
-  - "Use to compare hallucination propensity across model versions under identical no-tool conditions"
-  - "Do not evaluate browsing/RAG systems on it – use BrowseComp or RAG benchmarks instead"
-  - "Date every score and note the grader model used"
-last_reviewed: "2026-07-08"
+  - Read the three-way split, not just accuracy – a model that answers less but hallucinates less is often preferable
+  - Use to compare hallucination propensity across model versions under identical no-tool conditions
+  - Do not evaluate browsing/RAG systems on it – use BrowseComp or RAG benchmarks instead
+  - Date every score and note the grader model used
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["truthfulqa", "hle"]
-enrichment_status: draft
-enrichment_notes: "Authored from the SimpleQA paper (arXiv:2411.04368) and the openai/simple-evals repo; URLs verified 2026-07-08."
-tags: [evaluation, llm, benchmark]
+related_benchmarks:
+  - truthfulqa
+  - hle
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the SimpleQA paper (arXiv:2411.04368) and the openai/simple-evals repo; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - llm
+  - benchmark
 ---
 
 ## Overview

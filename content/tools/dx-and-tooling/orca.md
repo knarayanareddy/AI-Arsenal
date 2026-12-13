@@ -2,29 +2,36 @@
 id: orca
 name: Orca
 type: tool
-job: [orchestration]
+job:
+  - orchestration
 description: Desktop "agent development environment" for running fleets of coding agents (Codex, Claude Code, OpenCode, Pi) in parallel, each in its own git worktree
-url: "https://github.com/stablyai/orca"
+url: https://github.com/stablyai/orca
 cost_model: open-source
 pricing_detail: Free and open source (MIT); agents run on your own subscriptions/API keys
-tags: [agents, orchestration, code-gen]
+tags:
+  - agents
+  - orchestration
+  - code-gen
 maturity: beta
-stack: [typescript]
+stack:
+  - typescript
 free_tier: true
 free_tier_limits: Fully free; you pay only for the underlying agent subscriptions you already have
 self_hostable: true
 open_source: true
-source_url: "https://github.com/stablyai/orca"
-docs_url: "https://onorca.dev"
-github_url: "https://github.com/stablyai/orca"
+source_url: https://github.com/stablyai/orca
+docs_url: https://onorca.dev
+github_url: https://github.com/stablyai/orca
 alternatives: []
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-07-08'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You already run multiple coding agents in parallel via ad-hoc terminal tabs and manual worktrees — Orca makes the fleet a first-class object with per-agent worktrees, unified status tracking, and mobile monitoring/steering
   - You use different agents for different strengths (Codex for review, Claude Code for implementation) and want them side-by-side on the same repo without branch collisions
@@ -32,13 +39,16 @@ avoid_when:
   - You run one agent on one task at a time — a desktop orchestrator adds a layer without payoff
   - You need headless/CI orchestration — Orca is a desktop (Electron-style) app for interactive use, not a server-side fleet scheduler
 version_tracked: null
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: Star count (14.0k), MIT license, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08; on GitHub weekly trending the same day. Repo created 2026-03 by Stably AI. Worktree-per-agent architecture and mobile companion from the project README; not independently exercised here.
 verdict: watching
 verdict_rationale: Real mechanism (worktree isolation per agent, unified fleet tracking) for an increasingly standard workflow, but young (~4 months) in a crowded, consolidating category
 status: active
 buzz_sources:
-  - {"source":"github-trending","url":"https://github.com/trending?since=weekly","date":"2026-07-08","description":"On GitHub weekly trending; 14.0k stars"}
+  - source: github-trending
+    url: https://github.com/trending?since=weekly
+    date: '2026-07-08'
+    description: On GitHub weekly trending; 14.0k stars
 ---
 
 > **TL;DR:** Open-source desktop app (macOS/Windows/Linux) for running a fleet of coding agents — Codex, Claude Code, OpenCode, Pi — in parallel, each isolated in its own git worktree, tracked in one dashboard, with a mobile companion for monitoring and steering. MIT; agents run on your own subscriptions. Best when parallel-agent work is already your workflow; skip if you run one agent at a time.

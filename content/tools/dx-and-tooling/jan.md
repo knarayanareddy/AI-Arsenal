@@ -1,43 +1,56 @@
 ---
 id: jan
-name: "Jan"
+name: Jan
 type: tool
-job: [prototyping]
-description: "Open-source, offline-first ChatGPT alternative desktop app powered by llama.cpp"
-url: "https://jan.ai"
+job:
+  - prototyping
+description: Open-source, offline-first ChatGPT alternative desktop app powered by llama.cpp
+url: https://jan.ai
 cost_model: open-source
-pricing_detail: "Free and open source (Apache-2.0)"
-tags: [llm, local, self-hosted]
+pricing_detail: Free and open source (Apache-2.0)
+tags:
+  - llm
+  - local
+  - self-hosted
 maturity: production
-stack: [typescript, rust]
+stack:
+  - typescript
+  - rust
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/janhq/jan"
-docs_url: "https://jan.ai/docs"
-github_url: "https://github.com/janhq/jan"
-alternatives: [lm-studio, open-webui]
+source_url: https://github.com/janhq/jan
+docs_url: https://jan.ai/docs
+github_url: https://github.com/janhq/jan
+alternatives:
+  - lm-studio
+  - open-webui
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+added_date: '2026-07-08'
+last_reviewed: '2026-10-24'
 added_by: maintainer
 reviewed_by: maintainer
 phase: dx-and-tooling
-audience: [prototype]
+audience:
+  - prototype
 best_when:
-  - "You want an LM Studio-like desktop experience that is actually open source, for auditability or philosophy"
-  - "Privacy-first individual use: everything (models, chats, files) stays on-device by default"
+  - You want an LM Studio-like desktop experience that is actually open source, for auditability or philosophy
+  - 'Privacy-first individual use: everything (models, chats, files) stays on-device by default'
 avoid_when:
-  - "You need the fastest support for cutting-edge runtimes/features; Jan trails LM Studio on polish and MLX"
-  - "Team/multi-user deployments — use Open WebUI on a server instead"
+  - You need the fastest support for cutting-edge runtimes/features; Jan trails LM Studio on polish and MLX
+  - Team/multi-user deployments — use Open WebUI on a server instead
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (43,449), license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: Star count (43,449), license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here.
 verdict: solid-choice
-verdict_rationale: "The best fully-open desktop chat app; choose it when open source outweighs LM Studio's polish"
+verdict_rationale: The best fully-open desktop chat app; choose it when open source outweighs LM Studio's polish
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/janhq/jan", "date": "2026-07-08", "description": "43,449 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/janhq/jan
+    date: '2026-07-08'
+    description: 43,449 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

@@ -1,19 +1,20 @@
 ---
-id: "ml-engineer"
-title: "ML Engineer to AI Engineer Bridge"
-entry_type: "guide"
-section: "skills"
-description: "Bridge path for ML engineers moving from training workflows to production LLM applications"
+id: ml-engineer
+title: ML Engineer to AI Engineer Bridge
+entry_type: guide
+section: skills
+description: Bridge path for ML engineers moving from training workflows to production LLM applications
 tags:
   - llm
   - evaluation
   - inference
   - data
 related_entries: []
-added_date: "2026-06-14"
-last_reviewed: "2026-06-14"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-06-14'
+last_reviewed: '2026-06-14'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-10-24T16:02:37.875Z",
+  "generated_at": "2026-12-13T18:57:24.595Z",
   "count": 52,
   "items": [
     {
@@ -63,8 +63,8 @@
         "osworld",
         "tau-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Based on THUDM/AgentBench README and AgentBench, arXiv:2308.03688; title verified 2026-07-19.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Based on THUDM/AgentBench README and AgentBench, arXiv:2308.03688; title verified 2026-07-19.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "agents",
@@ -154,8 +154,8 @@
         "agentharm",
         "tau-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Based on ethz-spylab/agentdojo README and AgentDojo, arXiv:2406.13352; title verified 2026-07-19.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Based on ethz-spylab/agentdojo README and AgentDojo, arXiv:2406.13352; title verified 2026-07-19.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "agents",
@@ -249,8 +249,8 @@
         "strongreject",
         "tau-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the AgentHarm paper (arXiv:2410.09024) and the UK AISI dataset card; URLs verified 2026-07-08. Runs on the Inspect harness.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the AgentHarm paper (arXiv:2410.09024) and the UK AISI dataset card; URLs verified 2026-07-08. Runs on the Inspect harness.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "agents",
@@ -432,8 +432,8 @@
         "arena-hard",
         "llm-as-a-judge"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the length-controlled AlpacaEval paper (arXiv:2404.04475) and repo/leaderboard; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the length-controlled AlpacaEval paper (arXiv:2404.04475) and repo/leaderboard; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "llm"
@@ -516,8 +516,8 @@
         "gpqa-diamond",
         "mmlu-pro"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from 'On the Measure of Intelligence' (arXiv:1911.01547), the fchollet/ARC-AGI repo, and arcprize.org; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from 'On the Measure of Intelligence' (arXiv:1911.01547), the fchollet/ARC-AGI repo, and arcprize.org; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "reasoning",
@@ -690,7 +690,7 @@
         "gsm8k",
         "mmlu-pro"
       ],
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Authored from the BBH paper (arXiv:2210.09261) and repo; URLs verified 2026-07-08. status kept active to match the benchmark vertical's taxonomy (Status Values); frontier saturation/contamination documented in known_issues.",
       "tags": [
         "evaluation",
@@ -871,8 +871,8 @@
         "humaneval",
         "swe-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the BIRD paper (arXiv:2305.03111), bird-bench.github.io, and the DAMO-ConvAI repo; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the BIRD paper (arXiv:2305.03111), bird-bench.github.io, and the DAMO-ConvAI repo; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "code-gen",
@@ -956,8 +956,8 @@
         "gaia",
         "webarena"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the BrowseComp paper (arXiv:2504.12516) and openai/simple-evals; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the BrowseComp paper (arXiv:2504.12516) and openai/simple-evals; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "agents",
@@ -1042,8 +1042,8 @@
         "mathvista",
         "mmbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the ChartQA paper (arXiv:2203.10244) and vis-nlp/ChartQA repo; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the ChartQA paper (arXiv:2203.10244) and vis-nlp/ChartQA repo; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "multimodal",
@@ -1131,8 +1131,8 @@
         "humaneval",
         "mbpp"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the CRUXEval paper (arXiv:2401.03065) and facebookresearch/cruxeval repo + site; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the CRUXEval paper (arXiv:2401.03065) and facebookresearch/cruxeval repo + site; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "code-gen",
@@ -1309,8 +1309,8 @@
         "natural-questions",
         "beir"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the FRAMES paper (arXiv:2409.12941) and the google/frames-benchmark dataset card; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the FRAMES paper (arXiv:2409.12941) and the google/frames-benchmark dataset card; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "retrieval",
@@ -1742,8 +1742,8 @@
         "gpqa-diamond",
         "mmlu-pro"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the HLE paper (arXiv:2501.14249), official site, and HF dataset card; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the HLE paper (arXiv:2501.14249), official site, and HF dataset card; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "reasoning",
@@ -2290,8 +2290,8 @@
         "ruler",
         "beir"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the LOFT paper (arXiv:2406.13121) and google-deepmind/loft repo; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the LOFT paper (arXiv:2406.13121) and google-deepmind/loft repo; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "retrieval",
@@ -2375,8 +2375,8 @@
         "gsm8k",
         "gpqa-diamond"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the HF dataset card and Hendrycks MATH paper (arXiv:2103.03874); URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the HF dataset card and Hendrycks MATH paper (arXiv:2103.03874); URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "reasoning",
@@ -2656,7 +2656,7 @@
         "osworld",
         "browsecomp"
       ],
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Authored from the Mind2Web paper (arXiv:2306.06070), official site, and HF dataset card; URLs verified 2026-07-08. protocol_confidence=evolving due to the v1→v2 protocol shift.",
       "tags": [
         "evaluation",
@@ -3091,8 +3091,8 @@
         "mmbench",
         "seed-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the MMStar paper (arXiv:2403.20330) and MMStar-Benchmark/MMStar repo; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the MMStar paper (arXiv:2403.20330) and MMStar-Benchmark/MMStar repo; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "multimodal",
@@ -3548,8 +3548,8 @@
         "llm-as-a-judge",
         "mt-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the RewardBench paper (arXiv:2403.13787) and allenai/reward-bench repo + HF leaderboard; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the RewardBench paper (arXiv:2403.13787) and allenai/reward-bench repo + HF leaderboard; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "alignment",
@@ -3727,8 +3727,8 @@
       "related_benchmarks": [
         "beir"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the RULER paper (arXiv:2404.06654) and NVIDIA/RULER repo; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the RULER paper (arXiv:2404.06654) and NVIDIA/RULER repo; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "retrieval",
@@ -4006,8 +4006,8 @@
         "truthfulqa",
         "hle"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the SimpleQA paper (arXiv:2411.04368) and the openai/simple-evals repo; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the SimpleQA paper (arXiv:2411.04368) and the openai/simple-evals repo; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "llm",
@@ -4090,8 +4090,8 @@
         "harmbench",
         "jailbreakbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the StrongREJECT paper (arXiv:2402.10260) and repo; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the StrongREJECT paper (arXiv:2402.10260) and repo; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "security",
@@ -4450,8 +4450,8 @@
         "mmbench",
         "seed-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the Video-MME paper (arXiv:2405.21075) and video-mme.github.io leaderboard; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Authored from the Video-MME paper (arXiv:2405.21075) and video-mme.github.io leaderboard; URLs verified 2026-07-08.\n\nPromoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md",
       "tags": [
         "evaluation",
         "multimodal",

@@ -1,19 +1,20 @@
 ---
-id: "ai-engineer-role"
-title: "AI Engineer — Role Overview"
-entry_type: "guide"
-section: "skills"
-description: "Role overview mapping the AI Engineer job to the Arsenal's learning paths, build examples, and tools"
+id: ai-engineer-role
+title: AI Engineer — Role Overview
+entry_type: guide
+section: skills
+description: Role overview mapping the AI Engineer job to the Arsenal's learning paths, build examples, and tools
 tags:
   - llm
   - agents
   - rag
   - evaluation
 related_entries: []
-added_date: "2026-07-06"
-last_reviewed: "2026-07-06"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-06'
+last_reviewed: '2026-07-06'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

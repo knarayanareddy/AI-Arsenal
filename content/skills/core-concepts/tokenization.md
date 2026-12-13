@@ -1,18 +1,19 @@
 ---
-id: "tokenization"
-title: "Tokenization"
-entry_type: "guide"
-section: "skills"
-description: "Practical guide to tokenization and its impact on cost, latency, context limits, and prompt behavior"
+id: tokenization
+title: Tokenization
+entry_type: guide
+section: skills
+description: Practical guide to tokenization and its impact on cost, latency, context limits, and prompt behavior
 tags:
   - llm
   - inference
   - efficiency
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

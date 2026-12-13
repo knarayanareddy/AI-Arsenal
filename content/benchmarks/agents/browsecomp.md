@@ -1,44 +1,53 @@
 ---
 id: browsecomp
-title: "BrowseComp"
+title: BrowseComp
 entry_type: benchmark
 category: agents
-modality: [text]
+modality:
+  - text
 status: active
 protocol_confidence: well-specified
 score_interpretation: higher-is-better
-what_it_measures: "Agentic web-browsing research ability – 1,266 questions whose short factual answers are deliberately hard to find, requiring persistent multi-hop search across many websites."
+what_it_measures: Agentic web-browsing research ability – 1,266 questions whose short factual answers are deliberately hard to find, requiring persistent multi-hop search across many websites.
 metrics:
-  - name: "accuracy"
+  - name: accuracy
     direction: higher
-    notes: "Judge-graded exact match of the short answer; calibration also reported"
+    notes: Judge-graded exact match of the short answer; calibration also reported
 protocol:
-  dataset: "BrowseComp"
-  dataset_url: "https://github.com/openai/simple-evals"
-  evaluation_setup: "Agent with browsing/search tools answers each question; judge model grades against gold answer. Trainers verified answers are hard to find (not solvable by first-page search) but easy to verify."
-  version: "2025 release (1,266 questions)"
+  dataset: BrowseComp
+  dataset_url: https://github.com/openai/simple-evals
+  evaluation_setup: Agent with browsing/search tools answers each question; judge model grades against gold answer. Trainers verified answers are hard to find (not solvable by first-page search) but easy to verify.
+  version: 2025 release (1,266 questions)
 leaderboards:
-  - name: "openai/simple-evals (reference results)"
-    url: "https://github.com/openai/simple-evals"
-    last_checked: "2026-07-08"
+  - name: openai/simple-evals (reference results)
+    url: https://github.com/openai/simple-evals
+    last_checked: '2026-07-08'
 known_issues:
-  - "Scores depend heavily on the scaffold: search backend, browsing budget, and tool design move results more than the base model"
-  - "The live web changes – pages get deleted or created, so answer findability drifts over time"
-  - "Inverted-question design (start from a fact, write an obscuring question) rewards needle-hunting over synthesis or report quality"
-  - "Judge-graded answers add grader dependence"
+  - 'Scores depend heavily on the scaffold: search backend, browsing budget, and tool design move results more than the base model'
+  - The live web changes – pages get deleted or created, so answer findability drifts over time
+  - Inverted-question design (start from a fact, write an obscuring question) rewards needle-hunting over synthesis or report quality
+  - Judge-graded answers add grader dependence
 recommended_usage:
-  - "Use to compare deep-research/browsing agents under a fixed scaffold and browsing budget"
-  - "Report the search/browsing stack alongside the model – numbers are scaffold+model, never model-only"
-  - "Pair with GAIA for general tool-use and with task-completion evals for end-to-end usefulness"
-  - "Re-run baselines periodically; web drift silently shifts difficulty"
-last_reviewed: "2026-07-08"
+  - Use to compare deep-research/browsing agents under a fixed scaffold and browsing budget
+  - Report the search/browsing stack alongside the model – numbers are scaffold+model, never model-only
+  - Pair with GAIA for general tool-use and with task-completion evals for end-to-end usefulness
+  - Re-run baselines periodically; web drift silently shifts difficulty
+last_reviewed: '2026-07-08'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: ["gaia", "webarena"]
-enrichment_status: draft
-enrichment_notes: "Authored from the BrowseComp paper (arXiv:2504.12516) and openai/simple-evals; URLs verified 2026-07-08."
-tags: [evaluation, agents, benchmark]
+related_benchmarks:
+  - gaia
+  - webarena
+enrichment_status: reviewed
+enrichment_notes: |-
+  Authored from the BrowseComp paper (arXiv:2504.12516) and openai/simple-evals; URLs verified 2026-07-08.
+
+  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+tags:
+  - evaluation
+  - agents
+  - benchmark
 ---
 
 ## Overview

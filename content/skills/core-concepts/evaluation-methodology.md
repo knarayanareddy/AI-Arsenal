@@ -1,18 +1,19 @@
 ---
-id: "evaluation-methodology"
-title: "Evaluation Methodology"
-entry_type: "guide"
-section: "skills"
-description: "How to evaluate LLM systems: golden sets, LLM-as-judge, benchmarks vs task evals, and common pitfalls"
+id: evaluation-methodology
+title: Evaluation Methodology
+entry_type: guide
+section: skills
+description: 'How to evaluate LLM systems: golden sets, LLM-as-judge, benchmarks vs task evals, and common pitfalls'
 tags:
   - evaluation
   - llm
   - benchmark
 related_entries: []
-added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
-added_by: "maintainer"
-status: "active"
+added_date: '2026-07-07'
+last_reviewed: '2026-07-07'
+added_by: maintainer
+status: active
+enrichment_status: draft
 ---
 
 ## Overview

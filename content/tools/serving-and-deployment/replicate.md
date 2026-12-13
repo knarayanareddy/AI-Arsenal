@@ -2,14 +2,21 @@
 id: replicate
 name: Replicate
 type: tool
-job: [deployment, production-serving]
+job:
+  - deployment
+  - production-serving
 description: A hosted platform for running and deploying machine learning models via API
-url: "https://replicate.com"
+url: https://replicate.com
 cost_model: usage-based
 pricing_detail: Usage-based model execution pricing
-tags: [cloud, inference, serverless]
+tags:
+  - cloud
+  - inference
+  - serverless
 maturity: production
-stack: [python, typescript]
+stack:
+  - python
+  - typescript
 free_tier: false
 free_tier_limits: null
 self_hostable: false
@@ -17,14 +24,24 @@ open_source: false
 source_url: null
 docs_url: null
 github_url: null
-alternatives: [aws-bedrock, azure-ai-studio, bentoml, fly-io, google-vertex-ai, hf-inference-endpoints, modal, railway]
+alternatives:
+  - aws-bedrock
+  - azure-ai-studio
+  - bentoml
+  - fly-io
+  - google-vertex-ai
+  - hf-inference-endpoints
+  - modal
+  - railway
 integrates_with: []
-added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+added_date: '2026-06-13'
+last_reviewed: '2026-06-30'
 added_by: maintainer
 reviewed_by: maintainer
 phase: serving-and-deployment
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You want to call or deploy open-source models via a simple API without managing GPUs yourself
   - You're prototyping with a variety of community-published models and want pay-per-second billing
@@ -35,6 +52,7 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: Useful option for deployment, production-serving workflows when it matches your stack and cost constraints
 status: active
+enrichment_status: draft
 ---
 
 ## Overview
