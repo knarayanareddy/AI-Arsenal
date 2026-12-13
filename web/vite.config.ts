@@ -614,7 +614,7 @@ ${opts.body}
         }
       }
       let compareCount = 0;
-      for (const [key, [a, b]] of pairs) {
+      for (const [, [a, b]] of pairs) {
         const file = pairFile(a.id, b.id);
         const desc = `Compare ${a.name} and ${b.name}: stars, licence, cost model, maturity and verdict side by side.`;
         const card = (r: Row, other: Row) => `

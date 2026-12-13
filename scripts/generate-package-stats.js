@@ -115,7 +115,7 @@ async function pypiInfo(pkg) {
 async function npmInfo(pkg) {
   try {
     const url = pkg.startsWith('@')
-      ? `https://registry.npmjs.org/${pkg.replace('/', '%2f')}`
+      ? `https://registry.npmjs.org/${pkg.replaceAll('/', '%2f')}`
       : `https://registry.npmjs.org/${encodeURIComponent(pkg)}`;
     const r = await fetchJson(url);
     if (r.notFound) return null;
@@ -137,7 +137,7 @@ async function pool(items, concurrency, worker) {
       results[idx] = await worker(items[idx], idx);
     }
   }
-  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, run));
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => run()));
   return results;
 }
 

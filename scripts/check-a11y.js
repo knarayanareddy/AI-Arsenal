@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
-import { pathToFileURL, fileURLToPath } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -128,10 +128,6 @@ function serveDist() {
 // system packages (this sandbox blocks apt).
 // ---------------------------------------------------------------------------
 async function ensureChromiumLibs() {
-  const marker = '/tmp/al2023/lib';
-  const markerFile = path.join(marker, '.extracted');
-  if (fs.existsSync(markerFile)) return marker;
-
   const entryDir = path.dirname(
     fileURLToPath(import.meta.resolve('@sparticuz/chromium'))
   );
@@ -145,12 +141,17 @@ async function ensureChromiumLibs() {
 
   const zlib = await import('node:zlib');
   const { execFileSync } = await import('node:child_process');
-  const tarPath = '/tmp/al2023-libs.tar';
-  fs.mkdirSync(marker, { recursive: true });
-  fs.writeFileSync(tarPath, zlib.brotliDecompressSync(fs.readFileSync(br)));
-  execFileSync('tar', ['-xf', tarPath, '-C', marker]);
-  fs.writeFileSync(markerFile, 'ok');
-  return marker;
+  const os = await import('node:os');
+  // Private, unpredictably-named temp dir; the decompressed archive is piped
+  // straight into tar's stdin so no world-readable temp file is ever created.
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'al2023-'));
+  // The archive contains a top-level `lib/` directory, so extract into the
+  // temp dir itself and put `<tmp>/lib` on LD_LIBRARY_PATH.
+  execFileSync('tar', ['-xf', '-', '-C', tmp], {
+    input: zlib.brotliDecompressSync(fs.readFileSync(br)),
+  });
+  const libDir = path.join(tmp, 'lib');
+  return fs.existsSync(libDir) ? libDir : null;
 }
 
 // ---------------------------------------------------------------------------
