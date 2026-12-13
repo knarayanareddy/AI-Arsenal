@@ -6,7 +6,7 @@ job:
   - security-and-guardrails
   - structured-output
 description: A framework for validating, correcting, and constraining LLM outputs
-url: https://www.guardrailsai.com
+url: https://github.com/guardrails-ai/guardrails
 cost_model: freemium
 pricing_detail: Open-source framework with hosted services
 tags:
@@ -74,7 +74,7 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ```bash
 # Visit the official documentation for installation and setup.
-# URL: https://www.guardrailsai.com
+# URL: https://github.com/guardrails-ai/guardrails
 ```
 
 ## Use Cases
@@ -105,7 +105,7 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ## Resources
 
-- [Official Site](https://www.guardrailsai.com)
+- [Official Repository](https://github.com/guardrails-ai/guardrails)
 
 ## Buzz & Reception
 
