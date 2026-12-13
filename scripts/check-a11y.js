@@ -18,6 +18,23 @@ import { JSDOM } from 'jsdom';
 import axe from 'axe-core';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+
+/** Any uncaught failure must surface as an annotation in CI, otherwise the
+ *  job just shows a generic "exit code 1" with no clue. */
+process.on('uncaughtException', (err) => {
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    console.log(`::error::check-a11y crashed: ${String(err && err.stack ? err.stack : err).replace(/\r?\n/g, ' | ')}`);
+  }
+  console.error(err);
+  process.exit(1);
+});
+process.on('unhandledRejection', (err) => {
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    console.log(`::error::check-a11y rejected: ${String(err && err.stack ? err.stack : err).replace(/\r?\n/g, ' | ')}`);
+  }
+  console.error(err);
+  process.exit(1);
+});
 const dist = path.resolve(here, '../web/dist');
 
 if (!fs.existsSync(dist)) {
@@ -55,8 +72,16 @@ const onActions = process.env.GITHUB_ACTIONS === 'true';
 /** Emit a GitHub Actions annotation so violations show up in the check UI
  *  (the raw job log lives on blob storage that is not always fetchable). */
 const annotate = (msg) => {
-  if (onActions) console.log(`::error::${msg.replace(/\r?\n/g, ' | ')}`);
+  if (onActions) console.log(`::error::${String(msg).replace(/\r?\n/g, ' | ')}`);
 };
+// Anything written via console.error is a problem worth annotating.
+if (process.env.GITHUB_ACTIONS === 'true') {
+  const origError = console.error.bind(console);
+  console.error = (...args) => {
+    origError(...args);
+    console.log(`::error::${args.map((a) => (typeof a === 'string' ? a : a && a.stack ? a.stack : JSON.stringify(a))).join(' ').replace(/\r?\n/g, ' | ')}`);
+  };
+}
 let failures = 0;
 
 if (onActions) {
