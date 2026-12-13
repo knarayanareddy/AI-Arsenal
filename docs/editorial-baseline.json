@@ -5,7 +5,7 @@
     "generate": "pnpm run editorial:baseline",
     "prune": "pnpm run editorial:baseline:prune",
     "warning": "Do not edit by hand. CI fails on findings not listed here and on stale (resolved) entries.",
-    "count": 319
+    "count": 281
   },
   "entries": [
     {
@@ -19,24 +19,6 @@
       "file": "content/projects/benchmarks-and-evals/bigcodebench.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/benchmarks-and-evals/lunary.md::rejected-boilerplate::2575611e2a567692",
-      "file": "content/projects/benchmarks-and-evals/lunary.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/benchmarks-and-evals/lunary.md::rejected-boilerplate::29a935b74621cfb2",
-      "file": "content/projects/benchmarks-and-evals/lunary.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /rests on its documentation and observed adoption rather than on a controlled comparison here/i"
-    },
-    {
-      "fingerprint": "content/projects/benchmarks-and-evals/lunary.md::rejected-boilerplate::68316ea3e213d3f6",
-      "file": "content/projects/benchmarks-and-evals/lunary.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
     },
     {
       "fingerprint": "content/projects/benchmarks-and-evals/mteb.md::rejected-boilerplate::4650f5ce410e51d9",
@@ -75,36 +57,6 @@
       "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
     },
     {
-      "fingerprint": "content/projects/benchmarks-and-evals/ragas-rag-evaluation.md::rejected-boilerplate::12459f2f7cd96114",
-      "file": "content/projects/benchmarks-and-evals/ragas-rag-evaluation.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
-    },
-    {
-      "fingerprint": "content/projects/benchmarks-and-evals/ragas-rag-evaluation.md::rejected-boilerplate::82ef45b733956774",
-      "file": "content/projects/benchmarks-and-evals/ragas-rag-evaluation.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/benchmarks-and-evals/terminal-bench.md::rejected-boilerplate::18fb48ed38d6779e",
-      "file": "content/projects/benchmarks-and-evals/terminal-bench.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
-    },
-    {
-      "fingerprint": "content/projects/benchmarks-and-evals/terminal-bench.md::rejected-boilerplate::944ce15cc478908b",
-      "file": "content/projects/benchmarks-and-evals/terminal-bench.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /that reading the feature list does not/i"
-    },
-    {
-      "fingerprint": "content/projects/benchmarks-and-evals/terminal-bench.md::rejected-boilerplate::a438b439cadd929c",
-      "file": "content/projects/benchmarks-and-evals/terminal-bench.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part you have to evaluate against your own workload/i"
-    },
-    {
       "fingerprint": "content/projects/data-and-retrieval/easyocr.md::rejected-boilerplate::871e436f8f5927b9",
       "file": "content/projects/data-and-retrieval/easyocr.md",
       "rule": "rejected-boilerplate",
@@ -115,42 +67,6 @@
       "file": "content/projects/data-and-retrieval/lightrag.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /the engineering question with .{#,#} is not whether it works but what it commits you to/i"
-    },
-    {
-      "fingerprint": "content/projects/data-and-retrieval/marker.md::rejected-boilerplate::0cd89c0adc02b965",
-      "file": "content/projects/data-and-retrieval/marker.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part you have to evaluate against your own workload/i"
-    },
-    {
-      "fingerprint": "content/projects/data-and-retrieval/marker.md::rejected-boilerplate::16df409f522a7711",
-      "file": "content/projects/data-and-retrieval/marker.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/data-and-retrieval/marker.md::rejected-boilerplate::adc0b3dcdcc24bd1",
-      "file": "content/projects/data-and-retrieval/marker.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /that reading the feature list does not/i"
-    },
-    {
-      "fingerprint": "content/projects/data-and-retrieval/paddleocr.md::rejected-boilerplate::3245bd3f5c372d17",
-      "file": "content/projects/data-and-retrieval/paddleocr.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/data-and-retrieval/paddleocr.md::rejected-boilerplate::3248bf64376782fe",
-      "file": "content/projects/data-and-retrieval/paddleocr.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /that reading the feature list does not/i"
-    },
-    {
-      "fingerprint": "content/projects/data-and-retrieval/paddleocr.md::rejected-boilerplate::8293c32dc39e75b3",
-      "file": "content/projects/data-and-retrieval/paddleocr.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part you have to evaluate against your own workload/i"
     },
     {
       "fingerprint": "content/projects/data-and-retrieval/pgvector.md::rejected-boilerplate::565d7d5aac1ce35a",
@@ -175,24 +91,6 @@
       "file": "content/projects/data-and-retrieval/surrealdb.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/data-and-retrieval/surya.md::rejected-boilerplate::1c4cac1bd1792702",
-      "file": "content/projects/data-and-retrieval/surya.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part you have to evaluate against your own workload/i"
-    },
-    {
-      "fingerprint": "content/projects/data-and-retrieval/surya.md::rejected-boilerplate::56cdba850ea08780",
-      "file": "content/projects/data-and-retrieval/surya.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/data-and-retrieval/surya.md::rejected-boilerplate::6858e927562721ea",
-      "file": "content/projects/data-and-retrieval/surya.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /that reading the feature list does not/i"
     },
     {
       "fingerprint": "content/projects/data-and-retrieval/unstructured.md::rejected-boilerplate::402d20fa681634ed",
@@ -459,24 +357,6 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
-      "fingerprint": "content/projects/frameworks/dify.md::rejected-boilerplate::25115a7a2e01b783",
-      "file": "content/projects/frameworks/dify.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /rests on its documentation and observed adoption rather than on a controlled comparison here/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/dify.md::rejected-boilerplate::8514ca3144137f08",
-      "file": "content/projects/frameworks/dify.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/dify.md::rejected-boilerplate::e196706c36ec2046",
-      "file": "content/projects/frameworks/dify.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
-    },
-    {
       "fingerprint": "content/projects/frameworks/dspy.md::rejected-boilerplate::128d0a11f0c3e2c7",
       "file": "content/projects/frameworks/dspy.md",
       "rule": "rejected-boilerplate",
@@ -493,24 +373,6 @@
       "file": "content/projects/frameworks/dspy.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /which is the part you have to evaluate against your own workload/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/flyte.md::rejected-boilerplate::07ebb078bfe27fc4",
-      "file": "content/projects/frameworks/flyte.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/flyte.md::rejected-boilerplate::99dd0be3fecc3a5d",
-      "file": "content/projects/frameworks/flyte.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/flyte.md::rejected-boilerplate::e052e078f3f7da83",
-      "file": "content/projects/frameworks/flyte.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
     {
       "fingerprint": "content/projects/frameworks/google-adk.md::rejected-boilerplate::3e3e7c0634dfcb10",
@@ -603,24 +465,6 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
-      "fingerprint": "content/projects/frameworks/metagpt.md::rejected-boilerplate::a5e5259d73129a4d",
-      "file": "content/projects/frameworks/metagpt.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/metagpt.md::rejected-boilerplate::c4345bda41d64c26",
-      "file": "content/projects/frameworks/metagpt.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /that reading the feature list does not/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/metagpt.md::rejected-boilerplate::d21021db7f06bf88",
-      "file": "content/projects/frameworks/metagpt.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part you have to evaluate against your own workload/i"
-    },
-    {
       "fingerprint": "content/projects/frameworks/microsoft-agent-framework.md::rejected-boilerplate::0be57b3e23d3cb82",
       "file": "content/projects/frameworks/microsoft-agent-framework.md",
       "rule": "rejected-boilerplate",
@@ -643,24 +487,6 @@
       "file": "content/projects/frameworks/openai-agents-sdk.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/openhands.md::rejected-boilerplate::87850d5a41cd7e4c",
-      "file": "content/projects/frameworks/openhands.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/openhands.md::rejected-boilerplate::af99056d27098d35",
-      "file": "content/projects/frameworks/openhands.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /rests on its documentation and observed adoption rather than on a controlled comparison here/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/openhands.md::rejected-boilerplate::b53a8ca90cde3fbd",
-      "file": "content/projects/frameworks/openhands.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
     },
     {
       "fingerprint": "content/projects/frameworks/paddlespeech.md::rejected-boilerplate::231e39e99178865e",
@@ -751,24 +577,6 @@
       "file": "content/projects/frameworks/txtai.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/inference-engines/exllamav2.md::rejected-boilerplate::1600ef7f5d382ea1",
-      "file": "content/projects/inference-engines/exllamav2.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part you have to evaluate against your own workload/i"
-    },
-    {
-      "fingerprint": "content/projects/inference-engines/exllamav2.md::rejected-boilerplate::ccbccfbdd3405f22",
-      "file": "content/projects/inference-engines/exllamav2.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/inference-engines/exllamav2.md::rejected-boilerplate::fe97bde892fe12d3",
-      "file": "content/projects/inference-engines/exllamav2.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /that reading the feature list does not/i"
     },
     {
       "fingerprint": "content/projects/inference-engines/litserve.md::rejected-boilerplate::230617d3b21ea49a",
@@ -1353,24 +1161,6 @@
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
     },
     {
-      "fingerprint": "content/tools/evaluation-and-observability/ragas.md::rejected-boilerplate::99f11f77b7855398",
-      "file": "content/tools/evaluation-and-observability/ragas.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /comes down to one question: who runs the process when it breaks/i"
-    },
-    {
-      "fingerprint": "content/tools/evaluation-and-observability/ragas.md::rejected-boilerplate::e4cd46ec76df64b3",
-      "file": "content/tools/evaluation-and-observability/ragas.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /the deciding factor is operational cost and what you have to run, not the feature list/i"
-    },
-    {
-      "fingerprint": "content/tools/evaluation-and-observability/ragas.md::rejected-boilerplate::fa732d675bc06185",
-      "file": "content/tools/evaluation-and-observability/ragas.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
-    },
-    {
       "fingerprint": "content/tools/evaluation-and-observability/rebuff.md::rejected-boilerplate::c2b671cea29e4433",
       "file": "content/tools/evaluation-and-observability/rebuff.md",
       "rule": "rejected-boilerplate",
@@ -1795,24 +1585,6 @@
       "file": "content/tools/serving-and-deployment/litellm.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
-    },
-    {
-      "fingerprint": "content/tools/serving-and-deployment/lorax.md::rejected-boilerplate::b1c86771d8346895",
-      "file": "content/tools/serving-and-deployment/lorax.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
-      "fingerprint": "content/tools/serving-and-deployment/lorax.md::rejected-boilerplate::e85f2f41bc8f4be1",
-      "file": "content/tools/serving-and-deployment/lorax.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /the deciding factor is operational cost and what you have to run, not the feature list/i"
-    },
-    {
-      "fingerprint": "content/tools/serving-and-deployment/lorax.md::rejected-boilerplate::f876a148093b0b69",
-      "file": "content/tools/serving-and-deployment/lorax.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /comes down to one question: who runs the process when it breaks/i"
     },
     {
       "fingerprint": "content/tools/serving-and-deployment/nvidia-nim.md::rejected-boilerplate::1d3f7bb3833ad5a2",
