@@ -6,15 +6,15 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [by cost](./by-cost/) | 5 entries | 2026-12-12 |
-| [by job](./by-job/) | 14 entries | 2026-12-12 |
-| [by stack](./by-stack/) | 9 entries | 2026-12-12 |
-| [data ingestion](./data-ingestion/) | 39 entries | 2026-12-12 |
-| [dx and tooling](./dx-and-tooling/) | 59 entries | 2026-12-12 |
-| [evaluation and observability](./evaluation-and-observability/) | 42 entries | 2026-12-12 |
-| [model layer](./model-layer/) | 36 entries | 2026-12-12 |
-| [orchestration](./orchestration/) | 70 entries | 2026-12-12 |
-| [serving and deployment](./serving-and-deployment/) | 57 entries | 2026-12-12 |
+| [by cost](./by-cost/) | 5 entries | 2026-12-13 |
+| [by job](./by-job/) | 14 entries | 2026-12-13 |
+| [by stack](./by-stack/) | 9 entries | 2026-12-13 |
+| [data ingestion](./data-ingestion/) | 39 entries | 2026-12-13 |
+| [dx and tooling](./dx-and-tooling/) | 59 entries | 2026-12-13 |
+| [evaluation and observability](./evaluation-and-observability/) | 42 entries | 2026-12-13 |
+| [model layer](./model-layer/) | 36 entries | 2026-12-13 |
+| [orchestration](./orchestration/) | 70 entries | 2026-12-13 |
+| [serving and deployment](./serving-and-deployment/) | 57 entries | 2026-12-13 |
 
 ## Recently Added
 

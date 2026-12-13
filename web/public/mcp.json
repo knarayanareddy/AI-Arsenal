@@ -11,7 +11,12 @@
     "tips": 171,
     "guides": 60,
     "benchmarks": 52,
-    "people": 25
+    "people": 25,
+    "community": 33,
+    "observability": 16,
+    "build_examples": 11,
+    "trending": 4,
+    "digests": 1
   },
   "tools": [
     {
