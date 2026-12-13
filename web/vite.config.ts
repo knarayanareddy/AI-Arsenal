@@ -7,6 +7,7 @@ import { COLLECTIONS } from './src/collections';
 import { entryPageSsg } from './ssg/entry-page.js';
 import { alternativesSsg } from './ssg/alternatives.js';
 import { sitePagesSsg } from './ssg/site-pages.js';
+import { stackPageSsg } from './ssg/stack-page.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const rootDataDir = path.resolve(here, '../data');
@@ -129,7 +130,7 @@ function serveRootData() {
  */
 
 export default defineConfig({
-  plugins: [react(), serveRootData(), entryPageSsg({ collections: COLLECTIONS }), alternativesSsg({ collections: COLLECTIONS }), sitePagesSsg({ collections: COLLECTIONS })],
+  plugins: [react(), serveRootData(), entryPageSsg({ collections: COLLECTIONS }), alternativesSsg({ collections: COLLECTIONS }), stackPageSsg({ collections: COLLECTIONS }), sitePagesSsg({ collections: COLLECTIONS })],
   base: './',
   server: {
     port: 3005,

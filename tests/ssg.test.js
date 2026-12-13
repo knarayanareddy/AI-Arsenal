@@ -7,6 +7,7 @@ import { escapeHtml, SITE } from '../web/ssg/shared.js';
 import { entryPageSsg } from '../web/ssg/entry-page.js';
 import { alternativesSsg } from '../web/ssg/alternatives.js';
 import { sitePagesSsg } from '../web/ssg/site-pages.js';
+import { stackPageSsg } from '../web/ssg/stack-page.js';
 
 // The SSG layer was extracted from web/vite.config.ts so these behaviours are
 // testable without a full vite build. Each test runs the real closeBundle
@@ -156,4 +157,29 @@ test('site pages: compare pair, radar rings, status, sitemap URL assembly', () =
     assert.ok(sitemap.includes(`<url><loc>${url}</loc></url>`), `sitemap missing ${url}`);
   }
   assert.ok(!sitemap.includes('ghost-id'));
+});
+
+test('stack builder page: inline data, controls, match-reason markup, canonical', () => {
+  const distDir = makeFixture();
+  stackPageSsg({ collections: ['tools'], distDir }).closeBundle();
+
+  const html = fs.readFileSync(path.join(distDir, 'stack', 'index.html'), 'utf8');
+  assert.match(html, new RegExp(`<link rel="canonical" href="${SITE}/stack/">`));
+  assert.match(html, /<title>Stack Builder · AI Arsenal<\/title>/);
+  assert.match(html, /id="st-category"/);
+  assert.match(html, /id="st-tags"/);
+  assert.match(html, /Matched:/);
+
+  // The inlined data payload parses and carries the fixture catalogue.
+  const m = html.match(/<script type="application\/json" id="st-data">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'st-data script present');
+  const data = JSON.parse(m[1]);
+  assert.equal(data.tools.length, 2);
+  assert.equal(data.architectures.length, 0); // fixture has no architectures.json
+  assert.deepEqual(data.tools.map((t) => t.id).sort(), ['alpha', 'beta']);
+  assert.ok(data.tools.every((t) => Array.isArray(t.tags) || t.tags === undefined));
+
+  // The scoring script is present (vanilla, no external deps).
+  assert.match(html, /var D = JSON\.parse\(document\.getElementById\('st-data'\)\.textContent\)/);
+  assert.ok(!html.includes('src="http'), 'no external script dependencies');
 });

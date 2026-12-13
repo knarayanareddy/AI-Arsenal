@@ -9,6 +9,43 @@ import { SITE, SSG_ARTICLE_CSS, SITE_PAGE_CSS, escapeHtml } from './shared.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.resolve(here, '..');
 
+export function sitePage(opts) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+  <title>${escapeHtml(opts.title)}</title>
+  <meta name="description" content="${escapeHtml(opts.desc)}">
+  <link rel="canonical" href="${opts.canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtml(opts.title)}">
+  <meta property="og:description" content="${escapeHtml(opts.desc)}">
+  <meta property="og:url" content="${opts.canonical}">
+  <meta property="og:image" content="${SITE}/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="${SITE}/og-image.png">
+  <style>${SITE_PAGE_CSS}${opts.extraCss || ''}</style>
+</head>
+<body>
+  <header class="ap-header">
+    <a class="ap-home" href="./">AI Arsenal</a>
+    <span class="ap-tag">${escapeHtml(opts.pathLabel)}</span>
+  </header>
+  <main>
+${opts.body}
+  </main>
+  <footer>
+    Generated from catalogue frontmatter · <a href="./">AI Arsenal</a> ·
+    <a href="./status/">status</a> · <a href="./radar/">radar</a> · <a href="./stack/">stack builder</a>
+  </footer>
+</body>
+</html>
+`;
+}
+
 export function sitePagesSsg({ collections, distDir = path.resolve(webRoot, 'dist') }) {
 
 
@@ -60,40 +97,6 @@ export function sitePagesSsg({ collections, distDir = path.resolve(webRoot, 'dis
       const cell = (v) => escapeHtml(v == null || v === '' ? '—' : String(v));
       const link = (row) => `${row.collection}/${encodeURIComponent(row.id)}/`;
 
-      const page = (opts) => `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <base href="../../">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
-  <title>${escapeHtml(opts.title)}</title>
-  <meta name="description" content="${escapeHtml(opts.desc)}">
-  <link rel="canonical" href="${opts.canonical}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="${escapeHtml(opts.title)}">
-  <meta property="og:description" content="${escapeHtml(opts.desc)}">
-  <meta property="og:url" content="${opts.canonical}">
-  <meta property="og:image" content="${SITE}/og-image.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="${SITE}/og-image.png">
-  <style>${SITE_PAGE_CSS}${opts.extraCss || ''}</style>
-</head>
-<body>
-  <header class="ap-header">
-    <a class="ap-home" href="./">AI Arsenal</a>
-    <span class="ap-tag">${escapeHtml(opts.pathLabel)}</span>
-  </header>
-  <main>
-${opts.body}
-  </main>
-  <footer>
-    Generated from catalogue frontmatter · <a href="./">AI Arsenal</a> ·
-    <a href="./status/">status</a> · <a href="./radar/">radar</a>
-  </footer>
-</body>
-</html>
-`;
 
       const write = (segments, html) => {
         const dir = path.join(distDir, ...segments);
@@ -147,7 +150,7 @@ ${opts.body}
     </section>`;
         write(
           ['compare', file],
-          page({
+          sitePage({
             title: `${a.name} vs ${b.name} · AI Arsenal`,
             desc,
             canonical: `https://knarayanareddy.github.io/AI-Arsenal/compare/${file}/`,
@@ -203,7 +206,7 @@ ${members
       of verdicts and are listed per <a href="./tools/">vertical</a>.</p>`;
       write(
         ['radar'],
-        page({
+        sitePage({
           title: 'Technology Radar · AI Arsenal',
           desc: 'AI Arsenal tools arranged on Adopt/Trial/Assess/Hold/Removed rings by editorial verdict, generated from frontmatter.',
           canonical: 'https://knarayanareddy.github.io/AI-Arsenal/radar/',
@@ -322,11 +325,12 @@ ${countRows}
       </ul>
       <p class="ap-ring-note">Surfaces: <a href="./llms.txt">llms.txt</a> ·
         <a href="./mcp.json">mcp.json</a> · <a href="./skill.md">skill.md</a> ·
-        <a href="./sitemap.xml">sitemap</a> · <a href="./radar/">radar</a></p>
+        <a href="./sitemap.xml">sitemap</a> · <a href="./radar/">radar</a> ·
+        <a href="./stack/">stack builder</a></p>
     </section>`;
       write(
         ['status'],
-        page({
+        sitePage({
           title: 'Catalogue Status · AI Arsenal',
           desc: 'Data freshness, link health, enrichment queue, package release signals and quality gates for the AI Arsenal catalogue.',
           canonical: 'https://knarayanareddy.github.io/AI-Arsenal/status/',
@@ -344,6 +348,7 @@ ${countRows}
         `${SITE}/`,
         `${SITE}/radar/`,
         `${SITE}/status/`,
+        `${SITE}/stack/`,
       ];
       for (const collection of collections) urls.push(`${SITE}/${collection}/`);
       for (const row of allRows) urls.push(`${SITE}/${row.collection}/${encodeURIComponent(row.id)}/`);
