@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Star, ExternalLink, Terminal, Sparkles, Layers, Cpu, Zap } from 'lucide-react';
 import { EntryItem } from '../types';
+import { freshness, TONE_TEXT } from '../lib/freshness';
 
 interface HoverPreviewCardProps {
   item: EntryItem;
@@ -95,9 +96,10 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
         return new URL(item.github_url).hostname.replace('www.', '');
       }
     } catch {}
-    return 'ai-arsenal.xyz';
+    return 'knarayanareddy.github.io';
   };
   const domain = getDomain();
+  const fresh = freshness(item.last_reviewed);
   const pkg = name.toLowerCase().replace(/\s+/g, '-');
 
   return (
@@ -133,11 +135,11 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
           <div className="relative z-10 font-mono text-[13px] leading-relaxed space-y-1 text-neutral-300">
             <div className="text-sky-300 font-semibold truncate">$ pip install {pkg}</div>
             <div className="text-neutral-500 text-[13px] truncate">import {pkg.replace(/-/g, '_')} as engine</div>
-            <div className="text-emerald-400/90 text-[13px] flex items-center gap-1.5 pt-0.5">
-              <span>● latency: 18ms</span>
-              <span>•</span>
-              <span>throughput: 1.8k tps</span>
-            </div>
+            {fresh.label && (
+              <div className={`text-[13px] flex items-center gap-1.5 pt-0.5 ${TONE_TEXT[fresh.tone ?? 'fresh']}`}>
+                <span>● {fresh.label}</span>
+              </div>
+            )}
           </div>
 
           {/* Bottom gradient fade */}
@@ -157,7 +159,7 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
                   {name}
                 </h4>
                 <p className="text-[13px] font-mono text-neutral-400 dark:text-neutral-500 mt-0.5">
-                  {domain}
+                  {domain}{fresh.label ? ` • ${fresh.label}` : ''}
                 </p>
               </div>
             </div>

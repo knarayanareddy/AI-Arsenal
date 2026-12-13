@@ -19,6 +19,28 @@ const rootDataDir = path.resolve(here, '../data');
  */
 function serveRootData() {
   const isJson = (file: string) => file.endsWith('.json');
+
+  // Review P0: list payloads must not ship per-entry bodies. The SPA never
+  // renders body_html/body_text (entry bodies are SSG'd into their own
+  // pages), so /data/list/<collection>.json serves the same rows with the
+  // body fields stripped — ~5x smaller than the full files the SSG reads.
+  const SLIM_FIELDS = ['body_html', 'body_text', 'headings', 'word_count', 'reading_time_minutes'];
+  const slimJson = (raw: string): string | null => {
+    let data: unknown;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      return null;
+    }
+    const items = Array.isArray(data)
+      ? data
+      : (data as { items?: unknown[] })?.items;
+    if (!Array.isArray(items)) return null;
+    for (const item of items as Record<string, unknown>[]) {
+      for (const field of SLIM_FIELDS) delete item[field];
+    }
+    return JSON.stringify(data);
+  };
   return {
     name: 'serve-root-data',
     configureServer(server: {
@@ -39,6 +61,20 @@ function serveRootData() {
       server.middlewares.use((req, res, next) => {
         if (!req.url || !req.url.startsWith('/data/')) return next();
         const rel = decodeURIComponent(req.url.slice('/data/'.length).split('?')[0]);
+        // Slim list variant: /data/list/<collection>.json
+        if (rel.startsWith('list/')) {
+          const base = rel.slice('list/'.length);
+          const full = path.resolve(rootDataDir, base);
+          if (!full.startsWith(rootDataDir + path.sep) || !fs.existsSync(full) || !isJson(full)) {
+            return next();
+          }
+          const slim = slimJson(fs.readFileSync(full, 'utf8'));
+          if (slim === null) return next();
+          res.setHeader('Content-Type', 'application/json');
+          res.setHeader('Cache-Control', 'no-cache');
+          res.end(slim);
+          return;
+        }
         const file = path.resolve(rootDataDir, rel);
         if (!file.startsWith(rootDataDir + path.sep) || !fs.existsSync(file) || !isJson(file)) {
           return next();
@@ -58,13 +94,25 @@ function serveRootData() {
           fs.copyFileSync(path.join(rootDataDir, file), path.join(outDir, file));
         }
       }
+      // Slim list payloads for the SPA (full copies above stay for the SSG
+      // entry pages, which render the bodies at build time).
+      const listDir = path.join(outDir, 'list');
+      fs.mkdirSync(listDir, { recursive: true });
+      for (const collection of COLLECTIONS) {
+        const src = path.join(rootDataDir, `${collection}.json`);
+        if (!fs.existsSync(src)) continue;
+        const slim = slimJson(fs.readFileSync(src, 'utf8'));
+        if (slim !== null) {
+          fs.writeFileSync(path.join(listDir, `${collection}.json`), slim);
+        }
+      }
     },
   };
 }
 
 /**
  * SSG per-entry URLs: emit dist/{collection}/{id}/index.html for every
- * entry (1,354 pages) so each one has a stable, shareable, crawlable URL
+ * entry so each one has a stable, shareable, crawlable URL
  * (/tools/vllm/, /projects/aim/, …) instead of only existing behind the
  * SPA's client-side state.
  *
@@ -190,7 +238,9 @@ function entryPageSsg() {
     <meta property="og:description" content="${desc}">
     <meta property="og:url" content="${canonical}">
     <meta property="og:site_name" content="AI Arsenal">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="${SITE}/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="${SITE}/og-image.png">
     <meta name="twitter:title" content="${title} · AI Arsenal">
     <meta name="twitter:description" content="${desc}">
     <style>${SSG_ARTICLE_CSS}</style>
@@ -255,7 +305,9 @@ function entryPageSsg() {
     <meta property="og:title" content="${label} · AI Arsenal">
     <meta property="og:description" content="${desc}">
     <meta property="og:url" content="${canonical}">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="${SITE}/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="${SITE}/og-image.png">
     <style>${SSG_ARTICLE_CSS}</style>
   </head>`;
         html = html.replace('</head>', headBlock);
@@ -434,7 +486,9 @@ function alternativesSsg() {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${desc}">
   <meta property="og:url" content="${canonical}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="${SITE}/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="${SITE}/og-image.png">
   <style>${SITE_PAGE_CSS}</style>
 </head>
 <body>
@@ -577,7 +631,9 @@ function sitePagesSsg() {
   <meta property="og:title" content="${escapeHtml(opts.title)}">
   <meta property="og:description" content="${escapeHtml(opts.desc)}">
   <meta property="og:url" content="${opts.canonical}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="${SITE}/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="${SITE}/og-image.png">
   <style>${SITE_PAGE_CSS}${opts.extraCss || ''}</style>
 </head>
 <body>

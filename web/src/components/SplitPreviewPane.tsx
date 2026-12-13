@@ -14,6 +14,7 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import { EntryItem } from '../types';
+import { freshness } from '../lib/freshness';
 
 interface SplitPreviewPaneProps {
   item: EntryItem | null;
@@ -56,16 +57,17 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
         return new URL(item.github_url).hostname.replace('www.', '');
       }
     } catch {}
-    return 'ai-arsenal.xyz';
+    return 'knarayanareddy.github.io';
   };
   const domain = getDomain();
+  const fresh = freshness(item.last_reviewed);
 
   // Reset & prepare terminal logs when active item changes
   useEffect(() => {
     setTerminalLogs([
       `[auto-inspect] Scrolled into focus: ${name}`,
       `$ pip install ${name.toLowerCase().replace(/\s+/g, '-')}`,
-      `[status] Connected to ${domain} • Ready for simulation`
+      `[status] ${name} loaded • simulations are illustrative, not a live session`
     ]);
     setIsRunning(false);
   }, [item.id]);
@@ -160,7 +162,7 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
                 {name}
               </h3>
               <p className="text-[13px] font-mono text-neutral-400 dark:text-neutral-500 mt-0.5">
-                {domain}
+                {domain}{fresh.label ? ` • ${fresh.label}` : ''}
               </p>
             </div>
           </div>
