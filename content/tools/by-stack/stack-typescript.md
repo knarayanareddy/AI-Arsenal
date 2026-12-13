@@ -127,6 +127,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [OpenRouter](../model-layer/openrouter.md) | model layer | production-serving, prototyping | usage-based | Yes | No | No | typescript, python, polyglot | recommended |
 | [OpenUI](../dx-and-tooling/openui.md) | dx and tooling | prototyping, structured-output | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Orca](../dx-and-tooling/orca.md) | dx and tooling | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
+| [Orkas](../orchestration/orkas.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Pinecone](../data-ingestion/pinecone.md) | data ingestion | vector-search | freemium | Yes | No | No | python, typescript | recommended |
 | [Playwright](../data-ingestion/playwright.md) | data ingestion | web-scraping | open-source | Yes | Yes | Yes | typescript, python | recommended |
 | [Portkey](../serving-and-deployment/portkey.md) | serving and deployment | prompt-management, monitoring | freemium | Yes | No | No | python, typescript | recommended |
@@ -145,4 +146,5 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Vercel](../serving-and-deployment/vercel.md) | serving and deployment | deployment, production-serving | freemium | Yes | No | No | typescript | best-in-class |
 | [VoltAgent](../orchestration/voltagent.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Windsurf](../dx-and-tooling/windsurf.md) | dx and tooling | prototyping | freemium | Yes | No | No | typescript | solid-choice |
+| [Xquik](../data-ingestion/xquik.md) | data ingestion | web-scraping | usage-based | No | No | No | typescript | use-with-caution |
 | [Zep](../orchestration/zep.md) | orchestration | memory-management | usage-based | Yes | Yes | Yes | python, typescript | recommended |

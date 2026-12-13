@@ -15,7 +15,7 @@ free_tier_limits: Library is free and open source; hosted OpenPipe platform is u
 self_hostable: true
 open_source: true
 source_url: "https://github.com/OpenPipe/ART"
-docs_url: "https://docs.openpipe.ai/introduction"
+docs_url: "https://art.openpipe.ai"
 github_url: "https://github.com/OpenPipe/ART"
 alternatives: [trl, unsloth, llamafactory]
 integrates_with: [trl]
@@ -97,7 +97,7 @@ pip install openpipe-art
 ## Resources
 
 - [Website](https://openpipe.ai)
-- [Documentation](https://docs.openpipe.ai/introduction)
+- [Documentation](https://art.openpipe.ai)
 - [GitHub (OpenPipe/ART)](https://github.com/OpenPipe/ART)
 
 ## Buzz & Reception

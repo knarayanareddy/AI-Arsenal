@@ -27,6 +27,7 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
+- [Xquik](./xquik.md)
 - [turbovec](./turbovec.md)
 - [Screenpipe](./screenpipe.md)
 - [Hugging Face AI Sheets](./aisheets.md)
@@ -36,7 +37,6 @@ Before picking a tool in this phase, consider:
 - [Elasticsearch](./elasticsearch.md)
 - [Exa](./exa.md)
 - [FAISS](./faiss.md)
-- [Gitingest](./gitingest.md)
 
 ### Most Popular
 
@@ -83,3 +83,4 @@ _No star-tracked entries yet._
 - [turbovec](./turbovec.md) — In-process vector index that searches 2- or 4-bit TurboQuant codes directly, at a fraction of float32 memory
 - [Typesense](./typesense.md) — Open-source, typo-tolerant search engine — an Algolia alternative with vector and hybrid search built in
 - [Vespa](./vespa.md) — Open-source search and ranking platform combining vector, lexical, and structured search with on-node ML inference
+- [Xquik](./xquik.md) — Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors

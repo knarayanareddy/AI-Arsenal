@@ -27,6 +27,7 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
+- [Orkas](./orkas.md)
 - [ante](./ante.md)
 - [AnythingLLM](./anything-llm-tool.md)
 - [LlamaIndex](./llama-index.md)
@@ -36,7 +37,6 @@ Before picking a tool in this phase, consider:
 - [Nod](./nod.md)
 - [ZenML](./zenml.md)
 - [agenticSeek](./agenticseek-tool.md)
-- [Atomic Agent](./atomic-agent-tool.md)
 
 ### Most Popular
 
@@ -97,6 +97,7 @@ _No star-tracked entries yet._
 - [OpenAgents](./openagents.md) — TypeScript runtime for peer-to-peer agent networks with capability discovery and task routing
 - [openai-agents-python](./openai-agents-python.md) — A lightweight, powerful framework for multi-agent workflows developed by OpenAI, focusing on explicit handoffs, structured function execution, and seamless int…
 - [OrchestraML](./orchestraml.md) — Automate end-to-end ML workflows from data prep to deployment using AI agents
+- [Orkas](./orkas.md) — MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations
 - [PageIndex](./pageindex-tool.md) — A document indexing framework that replaces vector embedding similarity searches with hierarchical, tree-structured reasoning indices for LLM-driven document r…
 - [PraisonAI](./praisonai-tool.md) — Open-source, privacy-first Python AI agent framework designed for local, air-gapped, and multi-agent enterprise deployments
 - [Prefect](./prefect.md) — Python workflow framework where @flow and @task decorators add scheduling, caching and retries to plain scripts

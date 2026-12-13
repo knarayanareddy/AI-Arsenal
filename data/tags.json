@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-12T20:46:45.503Z",
+  "generated_at": "2026-12-13T10:18:28.192Z",
   "tags": [
     {
       "id": "agents",
       "label": "Agents",
-      "count": 330,
+      "count": 331,
       "types": {
         "project": 137,
         "tip": 23,
-        "tool": 105,
+        "tool": 106,
         "build-example": 3,
         "guide": 7,
         "benchmark": 11,
@@ -245,6 +245,7 @@
         "openscience",
         "openshell",
         "orca",
+        "orkas",
         "osworld",
         "packer-2023-memgpt",
         "page-agent",
@@ -831,9 +832,9 @@
     {
       "id": "data",
       "label": "Data",
-      "count": 139,
+      "count": 140,
       "types": {
-        "tool": 33,
+        "tool": 34,
         "project": 57,
         "person": 4,
         "architecture": 2,
@@ -980,6 +981,7 @@
         "vortex",
         "web-scraping",
         "whisperx",
+        "xquik",
         "zenml-io-zenml",
         "zerox"
       ]
@@ -2585,10 +2587,10 @@
     {
       "id": "local",
       "label": "Local",
-      "count": 78,
+      "count": 79,
       "types": {
         "project": 40,
-        "tool": 26,
+        "tool": 27,
         "tip": 7,
         "architecture": 3,
         "guide": 1,
@@ -2654,6 +2656,7 @@
         "open-webui",
         "openscience",
         "openui",
+        "orkas",
         "parlor",
         "phi-4",
         "phi-cookbook",
@@ -2678,9 +2681,9 @@
     {
       "id": "mcp",
       "label": "Mcp",
-      "count": 9,
+      "count": 10,
       "types": {
-        "tool": 9
+        "tool": 10
       },
       "entries": [
         "atomic-agent-tool",
@@ -2691,7 +2694,8 @@
         "mastra-tool",
         "mcp-toolbox",
         "nod",
-        "voltagent"
+        "voltagent",
+        "xquik"
       ]
     },
     {
@@ -2762,11 +2766,11 @@
     {
       "id": "monitoring",
       "label": "Monitoring",
-      "count": 45,
+      "count": 46,
       "types": {
         "tip": 14,
         "project": 10,
-        "tool": 17,
+        "tool": 18,
         "person": 1,
         "architecture": 1,
         "guide": 2
@@ -2816,7 +2820,8 @@
         "superlog",
         "track-refusal-rates-as-a-regression-signal",
         "verify-tool-side-effects-instead-of-trusting-the-response",
-        "weights-biases"
+        "weights-biases",
+        "xquik"
       ]
     },
     {
@@ -3148,10 +3153,10 @@
     {
       "id": "orchestration",
       "label": "Orchestration",
-      "count": 89,
+      "count": 90,
       "types": {
         "project": 36,
-        "tool": 46,
+        "tool": 47,
         "guide": 2,
         "architecture": 3,
         "tip": 1,
@@ -3223,6 +3228,7 @@
         "openagents",
         "orca",
         "orchestraml",
+        "orkas",
         "pocketflow",
         "polyaxon-polyaxon",
         "praisonai",
@@ -4491,11 +4497,11 @@
     {
       "id": "tool-use",
       "label": "Tool Use",
-      "count": 141,
+      "count": 143,
       "types": {
         "project": 68,
         "tip": 22,
-        "tool": 31,
+        "tool": 33,
         "guide": 6,
         "benchmark": 3,
         "paper": 7,
@@ -4606,6 +4612,7 @@
         "openosint",
         "openphone",
         "optillm",
+        "orkas",
         "page-agent",
         "photo-agents",
         "pipelock",
@@ -4642,6 +4649,7 @@
         "write-tool-descriptions-for-the-model-not-the-codebase",
         "wu-2026-proactive-memory-agent",
         "xi-2026-agentgym2",
+        "xquik",
         "yao-2022-react",
         "zylon-ai-private-gpt"
       ]

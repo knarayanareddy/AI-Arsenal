@@ -168,6 +168,7 @@ This table is exhaustive for tools tagged with job = web-scraping.
 | [Taste Lab](../data-ingestion/taste-lab.md) | data ingestion | freemium | Yes | No | No | python | watching |
 | [Tavily](../data-ingestion/tavily.md) | data ingestion | freemium | Yes | No | No | python | recommended |
 | [Trafilatura](../data-ingestion/trafilatura.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| [Xquik](../data-ingestion/xquik.md) | data ingestion | usage-based | No | No | No | typescript | use-with-caution |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 
 ## Use Cases

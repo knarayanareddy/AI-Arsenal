@@ -16,7 +16,7 @@ github_stars: 126368
 github_stars_last_30d: 18203
 trending_score: 55
 last_commit: "2026-12-08"
-docs_url: "https://docs.caveman.so/docs/quickstart"
+docs_url: "https://docs.caveman.so/caveman/quickstart"
 demo_url: null
 phase: framework
 domain: [general-purpose]

@@ -170,6 +170,7 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [optillm](../serving-and-deployment/optillm.md) | serving and deployment | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Orca](../dx-and-tooling/orca.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |
 | [OrchestraML](../orchestration/orchestraml.md) | orchestration | freemium | Yes | No | No | python | watching |
+| [Orkas](../orchestration/orkas.md) | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [PageIndex](../orchestration/pageindex-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [PraisonAI](../orchestration/praisonai-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [Prefect](../orchestration/prefect.md) | orchestration | freemium | Yes | Yes | Yes | python | recommended |
