@@ -45,6 +45,8 @@
     "check:links": "node scripts/check-links.js --all",
     "check:stale": "node scripts/check-stale.js",
     "file:stale-issues": "node scripts/create-stale-issues.js",
+    "report:enrichment": "node scripts/enrichment-report.js",
+    "file:enrichment-issue": "node scripts/create-enrichment-issue.js",
     "check:duplicates": "node scripts/check-duplicates.js",
     "check:counts": "node scripts/check-counts.js",
     "report:debt": "node scripts/report-content-debt.js",

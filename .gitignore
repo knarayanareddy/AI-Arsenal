@@ -33,6 +33,7 @@ data/*.json
 !data/projects.json
 !data/search-index.json
 !data/stale-report.json
+!data/enrichment-report.json
 !data/stats.json
 !data/tags.json
 !data/tips.json
