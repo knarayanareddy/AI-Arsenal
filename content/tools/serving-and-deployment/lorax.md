@@ -14,9 +14,9 @@ free_tier: true
 free_tier_limits: Fully open source
 self_hostable: true
 open_source: true
-source_url: "https://github.com/predibase/lorax"
+source_url: "https://loraexchange.ai/"
 docs_url: "https://loraexchange.ai/"
-github_url: "https://github.com/predibase/lorax"
+github_url: "https://loraexchange.ai/"
 alternatives: [bentoml, hf-inference-endpoints]
 integrates_with: [huggingface]
 added_date: "2026-07-08"
@@ -38,7 +38,7 @@ status: archived
 enrichment_status: draft
 ---
 
-> **TL;DR:** the reference design for multi-LoRA serving, not a deployment target. The repository is archived: read it to understand adapter multiplexing, then run vLLM or SGLang multi-LoRA, which absorbed the technique and are still maintained.
+> **TL;DR:** the reference design for multi-LoRA serving, not a deployment target. The repository was archived in October 2026 and has since been removed (404): read its documentation to understand adapter multiplexing, then run vLLM or SGLang multi-LoRA, which absorbed the technique and are still maintained.
 
 ## Overview
 
@@ -83,7 +83,7 @@ docker run --gpus all -p 8080:80 ghcr.io/predibase/lorax:main \
 
 ## Limitations / When NOT to Use
 
-- **The repository is archived.** It is not a deployment target in 2026: no fixes, no new model support, no security patches.
+- **The repository was archived, then removed.** It 404s as of December 2026 (archived 2026-10-12): no fixes, no new model support, no security patches, and no source checkout — only the documentation host survives.
 - **The successors absorbed the feature.** vLLM and SGLang both serve many LoRA adapters per base model, with active development and far wider model coverage; the reason to read LoRAX is understanding, not operation.
 - **It is a fork of text-generation-inference**, so its model support stopped where that lineage stopped plus whatever was added before archiving.
 - **Hardware assumptions are dated.** Ampere-or-newer CUDA kernels compiled per architecture; newer GPU generations are not covered.
@@ -98,7 +98,8 @@ docker run --gpus all -p 8080:80 ghcr.io/predibase/lorax:main \
 ## Resources
 
 - [Documentation](https://loraexchange.ai/)
-- [Source](https://github.com/predibase/lorax)
+
+The source repository was archived in October 2026 and has since been removed (404 as of December 2026); the documentation host above is the canonical surviving reference.
 
 ## Buzz & Reception
 
