@@ -141,7 +141,7 @@ export default defineConfig({
     fs: {
       // Allow importing ../../data/stats.json at build time (single source
       // of truth for every count rendered by the app).
-      allow: [here, rootDataDir],
+      allow: [here, rootDataDir, path.resolve(here, '../schemas')],
     },
   },
 });
