@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-13T20:05:15.654Z",
+  "generated_at": "2026-12-13T20:26:40.582Z",
   "tags": [
     {
       "id": "agents",
@@ -615,17 +615,6 @@
         "vllm",
         "vortex",
         "whale"
-      ]
-    },
-    {
-      "id": "catalogue",
-      "label": "Catalogue",
-      "count": 1,
-      "types": {
-        "digest": 1
-      },
-      "entries": [
-        "2026-12"
       ]
     },
     {
@@ -1260,17 +1249,6 @@
         "weaviate",
         "x-anylabeling",
         "zvec"
-      ]
-    },
-    {
-      "id": "enrichment",
-      "label": "Enrichment",
-      "count": 1,
-      "types": {
-        "digest": 1
-      },
-      "entries": [
-        "2026-12"
       ]
     },
     {
@@ -3026,11 +3004,13 @@
     {
       "id": "new-arrival",
       "label": "New Arrival",
-      "count": 1,
+      "count": 2,
       "types": {
+        "digest": 1,
         "guide": 1
       },
       "entries": [
+        "2026-12",
         "weekly-arxiv-picks"
       ]
     },

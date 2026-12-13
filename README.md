@@ -102,8 +102,8 @@ Current generated stats:
 | Build examples | 11 |
 | Observability | 16 |
 | Trends | 4 |
-| Digests | 1 |
-| Total content entries | 1356 |
+| Digests | 2 |
+| Total content entries | 1357 |
 <!-- /AUTO-GENERATED STATS TABLE -->
 
 Browse the generated statistics in [`data/stats.json`](./data/stats.json). The table above is regenerated from that file by `pnpm run generate:readme-stats`; do not hand-edit it.
