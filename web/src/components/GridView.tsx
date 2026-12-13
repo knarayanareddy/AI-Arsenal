@@ -38,7 +38,7 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
                     {initial}
                   </div>
                   <div>
-                    <h3 className="font-semibold text-[14px] text-neutral-900 dark:text-neutral-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                    <h3 className="font-semibold text-[14px] text-neutral-900 dark:text-neutral-100 group-hover:text-sky-800 dark:group-hover:text-sky-400 transition-colors">
                       {name}
                     </h3>
                   </div>
@@ -88,7 +88,7 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
               <span className="text-neutral-400 font-mono text-[13px]">
                 {item.primary_language || item.license || 'open-source'}
               </span>
-              <span className="text-sky-600 dark:text-sky-400 font-medium flex items-center gap-0.5 group-hover:underline">
+              <span className="text-sky-800 dark:text-sky-400 font-medium flex items-center gap-0.5 group-hover:underline">
                 Preview
                 <ArrowUpRight className="size-3" />
               </span>

@@ -37,6 +37,17 @@ export function parsePath(pathname: string): ParsedPath {
       };
     }
   }
+  // Collection root: /{base}/{collection}/ — the last segment is the
+  // collection, everything before it is the mount point. Without this,
+  // getBase() would return e.g. "/papers/" on a collection root and data
+  // fetches would 404 (both locally and on GitHub Pages).
+  if (segs.length && COLLECTION_SET.has(segs[segs.length - 1])) {
+    const baseSegs = segs.slice(0, -1);
+    return {
+      base: baseSegs.length ? `/${baseSegs.join('/')}/` : '/',
+      route: null,
+    };
+  }
   return {
     base: segs.length ? `/${segs.join('/')}/` : '/',
     route: null,

@@ -231,7 +231,7 @@ export const AgentModal: React.FC<AgentModalProps> = ({
                   <span>{copied ? 'Copied' : 'Copy JSON'}</span>
                 </button>
               </div>
-              <pre className="p-3.5 rounded-control bg-inset border border-line font-mono text-micro text-ink-2 overflow-x-auto max-h-56 leading-relaxed">
+              <pre tabIndex={0} role="region" aria-label="Code example" className="p-3.5 rounded-control bg-inset border border-line font-mono text-micro text-ink-2 overflow-x-auto max-h-56 leading-relaxed">
                 {resultJson}
               </pre>
             </div>

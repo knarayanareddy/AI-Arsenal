@@ -28,6 +28,7 @@ data/*.json
 !data/index.json
 !data/link-check-report.json
 !data/observability.json
+!data/package-stats.json
 !data/papers.json
 !data/people.json
 !data/projects.json

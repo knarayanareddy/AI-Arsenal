@@ -51,12 +51,12 @@ function getItemIcon(item: EntryItem) {
   const category = (item.category || item.subcategory || item.phase || '').toLowerCase();
 
   let bg = 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950';
-  if (category.includes('agent')) bg = 'bg-sky-600 text-white';
-  else if (category.includes('infer') || category.includes('runtime')) bg = 'bg-cyan-600 text-white';
-  else if (category.includes('rag') || category.includes('vector')) bg = 'bg-emerald-600 text-white';
-  else if (category.includes('fine') || category.includes('train')) bg = 'bg-violet-600 text-white';
-  else if (category.includes('eval') || category.includes('guard')) bg = 'bg-amber-600 text-white';
-  else if (category.includes('vision') || category.includes('multi')) bg = 'bg-rose-600 text-white';
+  if (category.includes('agent')) bg = 'bg-sky-700 text-white';
+  else if (category.includes('infer') || category.includes('runtime')) bg = 'bg-cyan-700 text-white';
+  else if (category.includes('rag') || category.includes('vector')) bg = 'bg-emerald-700 text-white';
+  else if (category.includes('fine') || category.includes('train')) bg = 'bg-violet-700 text-white';
+  else if (category.includes('eval') || category.includes('guard')) bg = 'bg-amber-700 text-white';
+  else if (category.includes('vision') || category.includes('multi')) bg = 'bg-rose-700 text-white';
 
   return { initial, bg };
 }
@@ -335,8 +335,8 @@ export const ListView: React.FC<ListViewProps> = ({
                     {/* Title */}
                     <span className={`font-semibold text-[14px] shrink-0 transition-colors ${
                       isHovered 
-                        ? 'text-sky-600 dark:text-sky-400' 
-                        : 'text-neutral-900 dark:text-neutral-100 group-hover:text-sky-600 dark:group-hover:text-sky-400'
+                        ? 'text-sky-800 dark:text-sky-400' 
+                        : 'text-neutral-900 dark:text-neutral-100 group-hover:text-sky-800 dark:group-hover:text-sky-400'
                     }`}>
                       {name}
                     </span>
@@ -374,7 +374,7 @@ export const ListView: React.FC<ListViewProps> = ({
                     )}
 
                     {/* Preview Badge hint */}
-                    <span className={`transition-all duration-200 flex items-center gap-1.5 text-[13px] font-mono text-sky-600 dark:text-sky-400 glass-pill px-2.5 py-0.5 rounded-full ${
+                    <span className={`transition-all duration-200 flex items-center gap-1.5 text-[13px] font-mono text-sky-800 dark:text-sky-400 glass-pill px-2.5 py-0.5 rounded-full ${
                       isHovered ? 'opacity-100 scale-100 shadow-2xs' : 'opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100'
                     }`}>
                       <Layers className="size-2.5" />
