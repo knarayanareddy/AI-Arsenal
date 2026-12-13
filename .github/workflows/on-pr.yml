@@ -216,4 +216,6 @@ jobs:
           npm ci
           npm run build
       - name: axe accessibility check (WCAG A/AA)
-        run: pnpm run check:a11y
+        run: |
+          echo "node $(node -v)"
+          node scripts/check-a11y.js || { echo "::error::check-a11y failed (see annotations above; raw log has the stack)"; exit 1; }

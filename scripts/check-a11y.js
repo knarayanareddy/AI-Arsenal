@@ -11,30 +11,30 @@
  *
  * Usage:  node scripts/check-a11y.js          (after `cd web && npm run build`)
  */
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { JSDOM } from 'jsdom';
-import axe from 'axe-core';
+
+// --- CI diagnostics FIRST: register handlers before any import can fail ---
+const onActionsEarly = process.env.GITHUB_ACTIONS === 'true';
+const annotateEarly = (msg) => {
+  if (onActionsEarly) console.log(`::error::${String(msg).replace(/\r?\n/g, ' | ')}`);
+};
+const crash = (kind) => (err) => {
+  annotateEarly(`check-a11y ${kind}: ${err && err.stack ? err.stack : String(err)}`);
+  console.error(err);
+  process.exit(1);
+};
+process.on('uncaughtException', crash('uncaughtException'));
+process.on('unhandledRejection', crash('unhandledRejection'));
+
+// Dynamic imports so a resolution failure lands in the handlers above
+// (static imports are hoisted and would crash before they are registered).
+const { JSDOM } = await import('jsdom');
+const axe = (await import('axe-core')).default;
+const fs = await import('node:fs');
+const path = await import('node:path');
+const { fileURLToPath } = await import('node:url');
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-/** Any uncaught failure must surface as an annotation in CI, otherwise the
- *  job just shows a generic "exit code 1" with no clue. */
-process.on('uncaughtException', (err) => {
-  if (process.env.GITHUB_ACTIONS === 'true') {
-    console.log(`::error::check-a11y crashed: ${String(err && err.stack ? err.stack : err).replace(/\r?\n/g, ' | ')}`);
-  }
-  console.error(err);
-  process.exit(1);
-});
-process.on('unhandledRejection', (err) => {
-  if (process.env.GITHUB_ACTIONS === 'true') {
-    console.log(`::error::check-a11y rejected: ${String(err && err.stack ? err.stack : err).replace(/\r?\n/g, ' | ')}`);
-  }
-  console.error(err);
-  process.exit(1);
-});
 const dist = path.resolve(here, '../web/dist');
 
 if (!fs.existsSync(dist)) {
