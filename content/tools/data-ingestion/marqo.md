@@ -22,7 +22,7 @@ integrates_with: [pytorch, huggingface]
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [prototype, production]
 best_when: ["You are building product search for a retail catalogue and want to know what this class of engine was for, because the README describes clickstream, purchase and event data feeding intent-based ranking and personalisation.", "You are auditing an existing deployment that pinned this package, because the README carries a notice that the open-source project is deprecated and will receive no further updates.", "You are comparing a commercial vertical search product against the self-hosted retrieval engines, since marqo is the clearest example of a company that chose the managed path."]

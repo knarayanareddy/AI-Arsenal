@@ -43,7 +43,7 @@ enrichment_notes: "MetaGPT originated as a paper ('MetaGPT: Meta Programming for
 added_date: "2026-06-13"
 last_reviewed: "2026-10-26"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://docs.deepwisdom.ai/","date":"2026-06-13","description":"Official docs"}
 featured: false

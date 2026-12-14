@@ -43,7 +43,7 @@ enrichment_notes: Dify's very high GitHub star count (145K+) and active document
 added_date: "2026-06-13"
 last_reviewed: "2026-10-26"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://docs.dify.ai/","date":"2026-06-13","description":"Official docs"}
 featured: false

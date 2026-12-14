@@ -51,7 +51,7 @@ enrichment_notes: "Re-verified 2026-10-25: repo is now mozilla-ai/llamafile (26,
 added_date: "2026-06-13"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

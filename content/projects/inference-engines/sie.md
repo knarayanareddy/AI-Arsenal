@@ -15,7 +15,7 @@ alternatives: [vllm, vllm-mlx]
 integrates_with: []
 corresponding_tool_entry: sie-tool
 enrichment_status: draft
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1323

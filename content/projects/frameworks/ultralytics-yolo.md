@@ -45,7 +45,7 @@ enrichment_notes: "Re-verified 2026-10-25: 62,824 stars, 92 open issues, AGPL-3.
 added_date: "2026-07-08"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source": "github-trending", "url": "https://github.com/ultralytics/ultralytics", "date": "2026-07-08", "description": "59,255 stars on GitHub as of 2026-07-08 (GitHub API); 62,824 by 2026-10-25"}
 featured: false

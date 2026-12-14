@@ -52,7 +52,7 @@ enrichment_notes: "Re-verified 2026-10-25 against docs.langchain.com: Cloud/BYOC
 added_date: "2026-06-13"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"conference","url":"https://www.ibm.com/think/topics/langsmith","date":"2025-11-17","description":"IBM documents Factory's production use of LangSmith (integrated with AWS CloudWatch) for secure, reliable LLM operations, doubling iteration speed and reducing open-to-merge time by 20%"}
 featured: false

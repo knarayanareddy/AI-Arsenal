@@ -45,7 +45,7 @@ enrichment_notes: Pinecone was one of the earliest and most widely-cited managed
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"conference","url":"https://www.pinecone.io/blog/serverless-architecture/","date":"2025-11-04","description":"Pinecone case study: Gong's production 'Smart Trackers' system uses Pinecone to store and search embedded conversation sentences at scale"}
 featured: false

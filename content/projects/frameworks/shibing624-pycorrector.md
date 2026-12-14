@@ -45,7 +45,7 @@ enrichment_notes: "Stars (6528), Apache-2.0 license, last commit 2026-07-25, pri
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/shibing624/pycorrector", "date": "2026-09-28", "description": "6,528 stars and last commit 2026-07-25 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

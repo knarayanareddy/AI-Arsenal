@@ -49,7 +49,7 @@ enrichment_notes: deepset (Haystack's maintaining org) publishes case studies an
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"conference","url":"https://en.wikipedia.org/wiki/Deepset","date":"2026-06-15","description":"deepset's enterprise Haystack offerings are documented in production use by the European Commission, Airbus, Intel, NVIDIA, Lufthansa, Netflix, and other Global 500 enterprises"}
 featured: false

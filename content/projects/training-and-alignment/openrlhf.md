@@ -58,7 +58,7 @@ enrichment_notes: Star count (9,769), primary language, license, and last commit
 added_date: '2026-07-08'
 last_reviewed: '2026-07-08'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/OpenRLHF/OpenRLHF

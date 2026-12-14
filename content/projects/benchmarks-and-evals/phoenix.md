@@ -50,7 +50,7 @@ enrichment_notes: Backed by Arize AI, an established ML observability company wi
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

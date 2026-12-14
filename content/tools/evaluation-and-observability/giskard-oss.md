@@ -33,7 +33,7 @@ version_tracked: null
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: Promising open evaluation and red-team surface, but current coverage and workflow fit need hands-on verification
 status: active

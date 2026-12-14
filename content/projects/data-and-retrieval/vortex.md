@@ -16,7 +16,7 @@ integrates_with:
   - "apache-arrow"
 corresponding_tool_entry: null
 enrichment_status: draft
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 111

@@ -59,7 +59,7 @@ enrichment_notes: Stars (5,697), forks (979), licence (BSD-3-Clause), language (
 added_date: '2026-09-03'
 last_reviewed: '2026-09-03'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: arxiv
     url: https://arxiv.org/abs/2410.06511

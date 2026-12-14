@@ -54,7 +54,7 @@ enrichment_notes: Stars (14.9k), MIT code license, active development (last push
 added_date: '2026-07-08'
 last_reviewed: '2026-07-08'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/SWivid/F5-TTS

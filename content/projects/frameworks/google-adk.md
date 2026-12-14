@@ -43,7 +43,7 @@ enrichment_notes: Limited independent third-party production case studies were f
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://google.github.io/adk-docs/","date":"2026-06-13","description":"Official ADK docs"}
 featured: false

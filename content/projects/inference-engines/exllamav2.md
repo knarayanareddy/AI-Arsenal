@@ -52,7 +52,7 @@ enrichment_notes: 'Re-verified 2026-10-26: the repository is archived (4,647 sta
 added_date: '2026-07-08'
 last_reviewed: '2026-10-26'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/turboderp-org/exllamav2

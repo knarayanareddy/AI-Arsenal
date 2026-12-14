@@ -57,7 +57,7 @@ enrichment_notes: Stars (11.9k), MIT, last push 2026-04-22 verified via the GitH
 added_date: '2026-07-08'
 last_reviewed: '2026-07-08'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/FlagOpen/FlagEmbedding

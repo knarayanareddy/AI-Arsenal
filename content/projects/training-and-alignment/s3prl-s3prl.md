@@ -45,7 +45,7 @@ enrichment_notes: "Stars (2566), Apache-2.0 license, last commit 2026-03-12, pri
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/s3prl/s3prl", "date": "2026-09-28", "description": "2,566 stars and last commit 2026-03-12 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

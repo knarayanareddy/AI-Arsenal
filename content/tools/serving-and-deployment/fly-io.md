@@ -32,7 +32,7 @@ integrates_with: []
 added_date: '2026-06-13'
 last_reviewed: '2026-06-30'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: serving-and-deployment
 audience:
   - prototype

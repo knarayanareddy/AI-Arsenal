@@ -49,7 +49,7 @@ enrichment_notes: Weaviate has a well-established managed cloud offering (Weavia
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"conference","url":"https://weaviate.io/case-studies/instabase","date":"2024-05-17","description":"Weaviate case study: Instabase brought Weaviate into production for hybrid dense/sparse search across regulated, on-prem and cloud enterprise deployments"}
 featured: false

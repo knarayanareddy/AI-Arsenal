@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-13T18:57:24.595Z",
+  "generated_at": "2026-12-14T14:41:56.276Z",
   "count": 511,
   "items": [
     {
@@ -69,7 +69,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -170,7 +170,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -267,7 +267,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -364,7 +364,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -422,7 +422,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 574,
@@ -562,7 +562,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -650,7 +650,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -753,7 +753,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -843,7 +843,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -932,7 +932,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -980,7 +980,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 4975,
@@ -1079,7 +1079,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 131,
@@ -1222,7 +1222,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -1319,7 +1319,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -1410,7 +1410,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -1500,7 +1500,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -1550,7 +1550,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -1686,7 +1686,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -1782,7 +1782,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -1881,7 +1881,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -1934,7 +1934,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 437,
@@ -2081,7 +2081,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -2178,7 +2178,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -2263,7 +2263,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -2353,7 +2353,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -2451,7 +2451,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -2556,7 +2556,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -2612,7 +2612,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 337,
@@ -2755,7 +2755,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -2852,7 +2852,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -2905,7 +2905,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 22,
@@ -3045,7 +3045,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -3136,7 +3136,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -3221,7 +3221,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -3310,7 +3310,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "arxiv",
@@ -3402,7 +3402,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -3495,7 +3495,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -3601,7 +3601,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -3702,7 +3702,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -3757,7 +3757,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1625,
@@ -3893,7 +3893,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -3941,7 +3941,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 135,
@@ -4087,7 +4087,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -4187,7 +4187,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -4244,7 +4244,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 574,
@@ -4387,7 +4387,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -4497,7 +4497,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -4587,7 +4587,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -4683,7 +4683,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -4778,7 +4778,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -4876,7 +4876,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -4981,7 +4981,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -5039,7 +5039,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 21,
@@ -5181,7 +5181,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -5275,7 +5275,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -5326,7 +5326,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 501,
@@ -5473,7 +5473,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -5530,7 +5530,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 191,
@@ -5685,7 +5685,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -5792,7 +5792,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -5883,7 +5883,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -5979,7 +5979,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -6068,7 +6068,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "arxiv",
@@ -6168,7 +6168,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -6273,7 +6273,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -6369,7 +6369,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -6460,7 +6460,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -6548,7 +6548,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -6643,7 +6643,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -6699,7 +6699,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -6841,7 +6841,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -6943,7 +6943,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -7041,7 +7041,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -7147,7 +7147,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -7235,7 +7235,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -7288,7 +7288,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 7371,
@@ -7436,7 +7436,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -7492,7 +7492,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": "copilotkit-tool",
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 3311,
@@ -7594,7 +7594,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 202,
@@ -7744,7 +7744,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -7841,7 +7841,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -7941,7 +7941,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -8037,7 +8037,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -8141,7 +8141,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -8236,7 +8236,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -8328,7 +8328,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -8421,7 +8421,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -8476,7 +8476,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 104,
@@ -8616,7 +8616,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -8715,7 +8715,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -8814,7 +8814,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -8905,7 +8905,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -8963,7 +8963,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 15,
@@ -9108,7 +9108,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -9165,7 +9165,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 135,
@@ -9267,7 +9267,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 214,
@@ -9409,7 +9409,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -9505,7 +9505,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -9553,7 +9553,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 36,
@@ -9702,7 +9702,7 @@
       "added_date": "2026-10-24",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -9759,7 +9759,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 637,
@@ -9899,7 +9899,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "archived",
@@ -10007,7 +10007,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "conference",
@@ -10060,7 +10060,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 8,
@@ -10157,7 +10157,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 669,
@@ -10257,7 +10257,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 9564,
@@ -10399,7 +10399,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -10500,7 +10500,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -10555,7 +10555,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 106,
@@ -10699,7 +10699,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-26",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -10799,7 +10799,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -10852,7 +10852,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 4,
@@ -10999,7 +10999,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -11094,7 +11094,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -11145,7 +11145,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2179,
@@ -11242,7 +11242,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1220,
@@ -11347,7 +11347,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 175,
@@ -11487,7 +11487,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -11537,7 +11537,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 62,
@@ -11681,7 +11681,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -11785,7 +11785,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -11840,7 +11840,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 151,
@@ -11982,7 +11982,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -12080,7 +12080,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-26",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -12182,7 +12182,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -12277,7 +12277,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -12377,7 +12377,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -12430,7 +12430,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -12569,7 +12569,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -12678,7 +12678,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -12724,7 +12724,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 247,
@@ -12868,7 +12868,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -12969,7 +12969,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -13024,7 +13024,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 426,
@@ -13123,7 +13123,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1064,
@@ -13265,7 +13265,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -13363,7 +13363,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -13464,7 +13464,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -13517,7 +13517,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2892,
@@ -13660,7 +13660,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -13716,7 +13716,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 106,
@@ -13857,7 +13857,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -13949,7 +13949,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -14002,7 +14002,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 677,
@@ -14099,7 +14099,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2122,
@@ -14245,7 +14245,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -14353,7 +14353,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "conference",
@@ -14408,7 +14408,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 23,
@@ -14508,7 +14508,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": "genkit-tool",
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 520,
@@ -14655,7 +14655,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -14751,7 +14751,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -14841,7 +14841,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -14936,7 +14936,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -14989,7 +14989,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 856,
@@ -15084,7 +15084,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 449,
@@ -15227,7 +15227,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -15324,7 +15324,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -15423,7 +15423,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -15520,7 +15520,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -15619,7 +15619,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -15719,7 +15719,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -15777,7 +15777,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -15875,7 +15875,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 28,
@@ -15969,7 +15969,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 369,
@@ -16113,7 +16113,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -16219,7 +16219,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -16275,7 +16275,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 146,
@@ -16419,7 +16419,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -16517,7 +16517,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -16570,7 +16570,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 98,
@@ -16667,7 +16667,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 159,
@@ -16811,7 +16811,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -16905,7 +16905,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -17005,7 +17005,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "conference",
@@ -17117,7 +17117,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -17168,7 +17168,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 21284,
@@ -17266,7 +17266,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1047,
@@ -17368,7 +17368,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 108,
@@ -17467,7 +17467,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 575,
@@ -17603,7 +17603,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -17701,7 +17701,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -17801,7 +17801,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -17902,7 +17902,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -18001,7 +18001,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -18100,7 +18100,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -18196,7 +18196,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -18299,7 +18299,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -18402,7 +18402,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -18502,7 +18502,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -18601,7 +18601,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -18654,7 +18654,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1539,
@@ -18750,7 +18750,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 561,
@@ -18890,7 +18890,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -18982,7 +18982,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -19035,7 +19035,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 3739,
@@ -19181,7 +19181,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -19281,7 +19281,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -19384,7 +19384,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -19439,7 +19439,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 98,
@@ -19581,7 +19581,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -19634,7 +19634,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 13,
@@ -19773,7 +19773,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -19826,7 +19826,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -19968,7 +19968,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -20065,7 +20065,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -20160,7 +20160,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -20262,7 +20262,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -20318,7 +20318,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 174,
@@ -20454,7 +20454,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -20557,7 +20557,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -20610,7 +20610,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 375,
@@ -20756,7 +20756,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -20856,7 +20856,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -20955,7 +20955,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -21053,7 +21053,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -21153,7 +21153,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -21245,7 +21245,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -21349,7 +21349,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -21451,7 +21451,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "hackernews",
@@ -21507,7 +21507,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 927,
@@ -21602,7 +21602,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2588,
@@ -21759,7 +21759,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "reddit",
@@ -21863,7 +21863,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -21977,7 +21977,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "conference",
@@ -22030,7 +22030,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 51,
@@ -22130,7 +22130,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 904,
@@ -22267,7 +22267,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -22318,7 +22318,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 226,
@@ -22464,7 +22464,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -22561,7 +22561,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -22607,7 +22607,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 129,
@@ -22748,7 +22748,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -22803,7 +22803,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 226,
@@ -22942,7 +22942,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -23048,7 +23048,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -23103,7 +23103,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2211,
@@ -23247,7 +23247,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -23354,7 +23354,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -23458,7 +23458,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -23578,7 +23578,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "hackernews",
@@ -23703,7 +23703,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -23811,7 +23811,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -23912,7 +23912,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "conference",
@@ -24021,7 +24021,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "conference",
@@ -24117,7 +24117,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -24208,7 +24208,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -24265,7 +24265,7 @@
       ],
       "corresponding_tool_entry": "llm-d-tool",
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1651,
@@ -24412,7 +24412,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -24524,7 +24524,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -24573,7 +24573,7 @@
       ],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 228,
@@ -24724,7 +24724,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -24826,7 +24826,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -24921,7 +24921,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -24970,7 +24970,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -25064,7 +25064,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2299,
@@ -25165,7 +25165,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1008,
@@ -25259,7 +25259,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 57,
@@ -25412,7 +25412,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-26",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -25498,7 +25498,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -25544,7 +25544,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 495,
@@ -25686,7 +25686,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-26",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -25785,7 +25785,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -25843,7 +25843,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 417,
@@ -25996,7 +25996,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -26089,7 +26089,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -26174,7 +26174,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -26263,7 +26263,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -26309,7 +26309,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 118,
@@ -26409,7 +26409,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1587,
@@ -26512,7 +26512,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 897,
@@ -26607,7 +26607,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": "metaflow-tool",
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 229,
@@ -26749,7 +26749,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-26",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -26851,7 +26851,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -26963,7 +26963,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -27016,7 +27016,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 5,
@@ -27168,7 +27168,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "conference",
@@ -27269,7 +27269,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -27375,7 +27375,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -27484,7 +27484,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -27596,7 +27596,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "archived",
@@ -27689,7 +27689,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -27747,7 +27747,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 606,
@@ -27885,7 +27885,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -27940,7 +27940,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -28090,7 +28090,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -28143,7 +28143,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 95,
@@ -28244,7 +28244,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 901,
@@ -28345,7 +28345,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 131,
@@ -28445,7 +28445,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 10,
@@ -28542,7 +28542,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 61,
@@ -28642,7 +28642,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 182,
@@ -28794,7 +28794,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -28847,7 +28847,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 697,
@@ -28985,7 +28985,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -29080,7 +29080,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -29182,7 +29182,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -29238,7 +29238,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2073,
@@ -29384,7 +29384,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "watching",
@@ -29430,7 +29430,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 370,
@@ -29576,7 +29576,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -29631,7 +29631,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1057,
@@ -29727,7 +29727,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 10,
@@ -29867,7 +29867,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -29965,7 +29965,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -30018,7 +30018,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 221,
@@ -30160,7 +30160,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -30263,7 +30263,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -30366,7 +30366,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -30466,7 +30466,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -30519,7 +30519,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1419,
@@ -30670,7 +30670,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "hackernews",
@@ -30770,7 +30770,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -30869,7 +30869,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -30915,7 +30915,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 146,
@@ -31059,7 +31059,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -31158,7 +31158,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -31261,7 +31261,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -31364,7 +31364,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -31417,7 +31417,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 939,
@@ -31514,7 +31514,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 17054,
@@ -31654,7 +31654,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -31744,7 +31744,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -31836,7 +31836,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -31941,7 +31941,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -32046,7 +32046,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -32147,7 +32147,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -32203,7 +32203,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 276,
@@ -32348,7 +32348,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -32453,7 +32453,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -32558,7 +32558,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -32657,7 +32657,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -32754,7 +32754,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -32807,7 +32807,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 196,
@@ -32948,7 +32948,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -33043,7 +33043,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-26",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -33154,7 +33154,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -33256,7 +33256,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -33342,7 +33342,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -33431,7 +33431,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -33521,7 +33521,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -33620,7 +33620,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -33714,7 +33714,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -33760,7 +33760,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 14752,
@@ -33901,7 +33901,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -33949,7 +33949,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 3350,
@@ -34045,7 +34045,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 369,
@@ -34197,7 +34197,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -34287,7 +34287,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -34344,7 +34344,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 160,
@@ -34442,7 +34442,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": "oumi-tool",
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 101,
@@ -34588,7 +34588,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-26",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -34688,7 +34688,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -34789,7 +34789,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -34845,7 +34845,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 63,
@@ -34945,7 +34945,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 124,
@@ -35085,7 +35085,7 @@
       "added_date": "2026-07-07",
       "last_reviewed": "2026-07-07",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -35138,7 +35138,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": "pageindex-tool",
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 7077,
@@ -35281,7 +35281,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -35327,7 +35327,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -35481,7 +35481,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "conference",
@@ -35593,7 +35593,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -35690,7 +35690,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -35794,7 +35794,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -35886,7 +35886,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -35988,7 +35988,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "conference",
@@ -36093,7 +36093,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -36146,7 +36146,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 93,
@@ -36244,7 +36244,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 42,
@@ -36382,7 +36382,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -36428,7 +36428,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 70,
@@ -36570,7 +36570,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -36618,7 +36618,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1839,
@@ -36757,7 +36757,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -36854,7 +36854,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -36900,7 +36900,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 410,
@@ -37047,7 +37047,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -37104,7 +37104,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": "praisonai-tool",
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1720,
@@ -37248,7 +37248,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -37348,7 +37348,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -37394,7 +37394,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1097,
@@ -37491,7 +37491,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 209,
@@ -37629,7 +37629,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -37721,7 +37721,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -37822,7 +37822,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -37933,7 +37933,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -38060,7 +38060,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -38170,7 +38170,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "reddit",
@@ -38279,7 +38279,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -38377,7 +38377,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -38423,7 +38423,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 237,
@@ -38522,7 +38522,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2577,
@@ -38670,7 +38670,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -38767,7 +38767,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -38866,7 +38866,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -38966,7 +38966,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -39014,7 +39014,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 24,
@@ -39164,7 +39164,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -39258,7 +39258,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -39306,7 +39306,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -39444,7 +39444,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -39490,7 +39490,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 887,
@@ -39591,7 +39591,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1709,
@@ -39686,7 +39686,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1527,
@@ -39781,7 +39781,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 236,
@@ -39924,7 +39924,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -40020,7 +40020,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -40073,7 +40073,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 696,
@@ -40170,7 +40170,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 216,
@@ -40317,7 +40317,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -40413,7 +40413,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -40512,7 +40512,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -40606,7 +40606,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -40652,7 +40652,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 191,
@@ -40791,7 +40791,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -40841,7 +40841,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": "semantic-router-tool",
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1763,
@@ -40936,7 +40936,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 911,
@@ -41033,7 +41033,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 340,
@@ -41130,7 +41130,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 252,
@@ -41284,7 +41284,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "hackernews",
@@ -41379,7 +41379,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -41434,7 +41434,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 3079,
@@ -41571,7 +41571,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -41628,7 +41628,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 401,
@@ -41729,7 +41729,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": "sie-tool",
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1323,
@@ -41830,7 +41830,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2807,
@@ -41926,7 +41926,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 255,
@@ -42028,7 +42028,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 6704,
@@ -42173,7 +42173,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -42274,7 +42274,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -42377,7 +42377,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -42432,7 +42432,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 422,
@@ -42580,7 +42580,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -42637,7 +42637,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 304,
@@ -42736,7 +42736,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 35,
@@ -42877,7 +42877,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -42976,7 +42976,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -43029,7 +43029,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 145,
@@ -43125,7 +43125,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1234,
@@ -43270,7 +43270,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -43367,7 +43367,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -43465,7 +43465,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -43562,7 +43562,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -43666,7 +43666,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -43765,7 +43765,7 @@
       "added_date": "2026-07-07",
       "last_reviewed": "2026-07-07",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -43820,7 +43820,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 17,
@@ -44013,7 +44013,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 55,
@@ -44157,7 +44157,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -44259,7 +44259,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -44366,7 +44366,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-26",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -44470,7 +44470,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -44570,7 +44570,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -44623,7 +44623,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 940,
@@ -44766,7 +44766,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -44822,7 +44822,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 205,
@@ -44914,7 +44914,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 545,
@@ -45062,7 +45062,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -45166,7 +45166,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -45221,7 +45221,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -45364,7 +45364,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -45418,7 +45418,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 533,
@@ -45513,7 +45513,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2639,
@@ -45669,7 +45669,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "hackernews",
@@ -45770,7 +45770,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -45868,7 +45868,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -45914,7 +45914,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1094,
@@ -46050,7 +46050,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -46143,7 +46143,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -46242,7 +46242,7 @@
       "added_date": "2026-09-03",
       "last_reviewed": "2026-09-03",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "arxiv",
@@ -46295,7 +46295,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 93,
@@ -46434,7 +46434,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "newsletter",
@@ -46487,7 +46487,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 4841,
@@ -46626,7 +46626,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -46674,7 +46674,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 134,
@@ -46825,7 +46825,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -46875,7 +46875,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 458,
@@ -47022,7 +47022,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -47132,7 +47132,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -47185,7 +47185,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 129,
@@ -47285,7 +47285,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 99,
@@ -47433,7 +47433,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -47482,7 +47482,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 21,
@@ -47627,7 +47627,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -47731,7 +47731,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -47777,7 +47777,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 78,
@@ -47932,7 +47932,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "hackernews",
@@ -47988,7 +47988,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 227,
@@ -48086,7 +48086,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 2803,
@@ -48235,7 +48235,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -48292,7 +48292,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 41,
@@ -48392,7 +48392,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 44,
@@ -48496,7 +48496,7 @@
       ],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 111,
@@ -48598,7 +48598,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 387,
@@ -48693,7 +48693,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 10832,
@@ -48828,7 +48828,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -48874,7 +48874,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -49025,7 +49025,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-07-01",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "conference",
@@ -49123,7 +49123,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -49215,7 +49215,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -49310,7 +49310,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -49367,7 +49367,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 4382,
@@ -49512,7 +49512,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -49565,7 +49565,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 1416,
@@ -49699,7 +49699,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -49748,7 +49748,7 @@
       ],
       "corresponding_tool_entry": null,
       "enrichment_status": "draft",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 22,
@@ -49904,7 +49904,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "watching",
@@ -49996,7 +49996,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -50094,7 +50094,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "status": "active",
@@ -50140,7 +50140,7 @@
       "integrates_with": [],
       "corresponding_tool_entry": null,
       "enrichment_status": "reviewed",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [],
       "featured": false,
       "github_stars_last_30d": 0,
@@ -50280,7 +50280,7 @@
       "added_date": "2026-07-07",
       "last_reviewed": "2026-07-07",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",
@@ -50383,7 +50383,7 @@
       "added_date": "2026-09-28",
       "last_reviewed": "2026-09-28",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "buzz_sources": [
         {
           "source": "github-trending",

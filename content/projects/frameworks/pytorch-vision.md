@@ -45,7 +45,7 @@ enrichment_notes: "Stars (17931), BSD-3-Clause license, last commit 2026-09-28, 
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/pytorch/vision", "date": "2026-09-28", "description": "17,931 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

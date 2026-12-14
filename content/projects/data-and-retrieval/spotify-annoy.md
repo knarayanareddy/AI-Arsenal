@@ -45,7 +45,7 @@ enrichment_notes: "Stars (14304), Apache-2.0 license, last commit 2025-10-29, C+
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/spotify/annoy", "date": "2026-09-28", "description": "14,304 stars and last commit 2025-10-29 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

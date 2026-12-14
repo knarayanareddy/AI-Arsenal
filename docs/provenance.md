@@ -51,6 +51,31 @@ queue to `data/enrichment-report.json`, and the monthly workflow refreshes
 that file and upserts a single "Enrichment review queue" tracking issue
 (`scripts/enrichment-report.js` + `scripts/create-enrichment-issue.js`).
 
+## AI-assisted editorial work (disclosure)
+
+Research, enrichment, and re-classification batches in this repository are
+produced with **AI assistance** in the repository's agent workflow. That
+includes the vertical migration batches, the draft-promotion pass
+(`docs/reports/draft-promotion-2026-12-13.md`), verdict assignment, and the
+radar's Adopt-cap regrouping. What that does and does not mean:
+
+- **Claims trace to fields, not to trust in the process.** Every entry's
+  factual claims should point at `source_url`, `buzz_sources`,
+  `github_url`, or a citation in the body. AI-assisted batches add research
+  material; they do not invent provenance.
+- **`reviewed_by: ai-assisted`** marks an entry reviewed by that
+  AI-assisted pipeline. It is a schema-recognised sentinel, **not** a named
+  human reviewer. `reviewed_by: null` means not yet reviewed. A GitHub
+  username means a named **external** human reviewer did the review — no
+  entry currently carries one.
+- **Statuses are claims about checks, not about vibes.** `enrichment_status`
+  levels are defined above; an entry marked `verified` should record the
+  confirming evidence in its `enrichment_notes`. If one does not, treat the
+  status as unconfirmed and open an issue.
+
+The verdict rubric, the review procedure, and the **90-day re-review SLA**
+are published in [`docs/editorial-rubric.md`](editorial-rubric.md).
+
 ## Trust guidance for consumers
 
 - Prefer `verified` and `reviewed` entries when making production

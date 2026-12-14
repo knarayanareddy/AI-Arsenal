@@ -62,7 +62,7 @@ enrichment_notes: '01.AI shows no maintainer activity on 01-ai/Yi since 2024-11-
 added_date: '2026-06-13'
 last_reviewed: '2026-10-24'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: watching

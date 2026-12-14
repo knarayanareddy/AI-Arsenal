@@ -49,7 +49,7 @@ enrichment_notes: vLLM's status as the default recommended engine is corroborate
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"hackernews","url":"https://www.buildmvpfast.com/blog/vllm-vs-tgi-llm-serving-benchmarks-2026","date":"2026-04-23","description":"Independent April 2026 benchmark analysis: 'If you are starting fresh in April 2026, vLLM is the safer default' following Hugging Face's TGI maintenance-mode announcement"}
 featured: false

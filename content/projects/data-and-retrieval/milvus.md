@@ -45,7 +45,7 @@ enrichment_notes: Milvus has a long production track record (predating the LLM/R
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"conference","url":"https://cloud.google.com/customers/zilliz","date":"2025-06-19","description":"Google Cloud case study: Milvus/Zilliz Cloud reported over 10,000 global enterprise customers by end of 2024, running production semantic search, RAG, and agentic workloads"}
 featured: false

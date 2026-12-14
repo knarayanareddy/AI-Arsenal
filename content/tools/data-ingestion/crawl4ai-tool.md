@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-06-30"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [prototype, production]
 best_when: ["You are building a RAG ingestion pipeline and need clean Markdown from arbitrary pages without writing your own boilerplate-stripping and content-selection heuristics.", "You need to handle JavaScript-heavy pages, because the crawler runs a real browser rather than fetching static HTML, and the async API returns a structured result object.", "You want the same interface whether you self-host or delegate, because the README tabulates library, your own Docker server and the cloud API as three ways to call the same scrape, search and extract surface."]

@@ -45,7 +45,7 @@ enrichment_notes: "API-verified: 47720 stars, AGPL-3.0 license, Python primary l
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/oobabooga/textgen", "date": "2026-09-28", "description": "47,720 stars and last commit 2026-08-17 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

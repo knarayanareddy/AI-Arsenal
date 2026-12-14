@@ -57,7 +57,7 @@ enrichment_notes: Stars (13,979), forks (3,681), licence (Apache-2.0), primary l
 added_date: '2026-09-03'
 last_reviewed: '2026-09-03'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/livekit/agents

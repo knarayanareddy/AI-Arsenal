@@ -43,7 +43,7 @@ enrichment_notes: Backed by Hugging Face (a major, well-established AI infrastru
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://huggingface.co/docs/smolagents","date":"2026-06-13","description":"Hugging Face docs"}
 featured: false

@@ -53,7 +53,7 @@ enrichment_notes: Stars (9,641) and last push 2025-08-06 verified via the GitHub
 added_date: '2026-07-08'
 last_reviewed: '2026-10-24'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/hexgrad/kokoro

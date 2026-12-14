@@ -43,7 +43,7 @@ enrichment_notes: Stars (19.6k), Apache-2.0, last push 2026-01-30 verified via t
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"github-trending","url":"https://github.com/QwenLM/Qwen3-VL","date":"2026-07-08","description":"19.6k stars; Alibaba's flagship open VLM family"}
 featured: false

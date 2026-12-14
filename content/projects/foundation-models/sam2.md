@@ -43,7 +43,7 @@ enrichment_notes: Stars (19.4k), Apache-2.0, and repository state (last push 202
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"github-trending","url":"https://github.com/facebookresearch/sam2","date":"2026-07-08","description":"19.4k stars, Apache-2.0 weights + code, Meta research release"}
 featured: false

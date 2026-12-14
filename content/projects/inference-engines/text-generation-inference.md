@@ -49,7 +49,7 @@ enrichment_notes: "Re-verified 2026-10-25: github.com/huggingface/text-generatio
 added_date: "2026-06-13"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"hackernews","url":"https://huggingface.co/docs/inference-endpoints/en/engines/tgi","date":"2025-12-11","description":"Hugging Face's own documentation confirms TGI entered maintenance mode on 12/11/2025, redirecting new inference-engine investment to vLLM, SGLang, llama.cpp, and MLX"}
 featured: false

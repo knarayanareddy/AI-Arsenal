@@ -45,7 +45,7 @@ enrichment_notes: "Re-verified 2026-10-25: 27,506 stars, 1,480 open issues, last
 added_date: "2026-07-08"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

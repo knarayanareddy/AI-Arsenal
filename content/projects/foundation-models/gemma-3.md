@@ -49,7 +49,7 @@ enrichment_notes: "Architecture details (5:1 local:global sliding-window attenti
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"conference","url":"https://infohub.delltechnologies.com/en-us/p/from-lab-to-production-running-gemma-3-using-dell-enterprise-hub-on-openshift/","date":"2026-04-01","description":"Dell Technologies documents production deployment of Gemma 3 12B/27B on PowerEdge XE9680 servers via Dell Enterprise Hub on OpenShift"}
 featured: false

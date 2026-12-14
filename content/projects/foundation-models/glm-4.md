@@ -43,7 +43,7 @@ enrichment_notes: "Star count (4,392), primary language, license, and last commi
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/zai-org/GLM-4.5", "date": "2026-07-08", "description": "4,392 stars on GitHub as of 2026-07-08 (GitHub API)"}]
 featured: false
 status: active

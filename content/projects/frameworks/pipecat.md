@@ -58,7 +58,7 @@ enrichment_notes: Stars (15,163), forks (2,625), licence (BSD-2-Clause), primary
 added_date: '2026-09-03'
 last_reviewed: '2026-09-03'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/pipecat-ai/pipecat

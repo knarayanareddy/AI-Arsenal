@@ -45,7 +45,7 @@ enrichment_notes: "Stars (3941), MIT license, last commit 2025-10-14, and primar
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/stanford-futuredata/ColBERT", "date": "2026-09-28", "description": "3,941 stars and last commit 2025-10-14 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

@@ -54,7 +54,7 @@ enrichment_notes: Stars (33.6k), Rust, and recent activity (last push 2026-06-30
 added_date: '2026-07-08'
 last_reviewed: '2026-07-08'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/TabbyML/tabby

@@ -58,7 +58,7 @@ enrichment_notes: Stars (12,832), forks (1,797), licence (MIT), language (Python
 added_date: '2026-09-03'
 last_reviewed: '2026-09-03'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/The-PR-Agent/pr-agent

@@ -22,7 +22,7 @@ integrates_with: [airflow, dagster, prefect]
 added_date: "2026-07-08"
 last_reviewed: "2026-10-24"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [production]
 best_when: ["You are a data engineer whose pipelines fail downstream because a schema changed, and you want the failure to happen at ingest with a message naming the expectation that broke.", "You need data quality rules to be reviewable like code, because an Expectation Suite is a checked-in artefact that a reviewer can read and diff rather than a dashboard nobody trusts.", "You want validation to run in the same place as your tests, since GX Core installs into a virtual environment and the context object is created in-process alongside the rest of your suite."]

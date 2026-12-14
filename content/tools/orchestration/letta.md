@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-06-30"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: orchestration
 audience: [prototype, research]
 best_when: ["You are building an assistant that should remember a user across weeks of conversations and you are tired of resending history into a context window every session.", "You want a local or self-hosted agent server and you need a terminal UI plus an HTTP App Server to run agents against on your own machine.", "You are wiring an agent into a TypeScript application and you want a documented SDK rather than hand-rolling a memory store around a chat model."]

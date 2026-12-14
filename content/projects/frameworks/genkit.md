@@ -15,7 +15,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: genkit-tool
 enrichment_status: draft
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 520

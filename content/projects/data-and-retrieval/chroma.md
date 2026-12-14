@@ -45,7 +45,7 @@ enrichment_notes: Chroma is the most frequently used vector database in RAG tuto
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

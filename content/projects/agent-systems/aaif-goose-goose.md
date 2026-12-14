@@ -45,7 +45,7 @@ enrichment_notes: "API-verified: 54732 stars, Apache-2.0 license, Rust primary l
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/aaif-goose/goose", "date": "2026-09-28", "description": "54,732 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

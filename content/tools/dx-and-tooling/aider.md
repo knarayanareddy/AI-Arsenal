@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: dx-and-tooling
 audience: [prototype, production]
 best_when: ["You want an AI assistant that works in the terminal alongside your own editor rather than in a chat window where you paste files back and forth manually.", "You are reviewing AI changes in a codebase you must understand, because aider commits each edit separately and you can diff, revert or branch on them with tools you already use.", "You want to work with a model you host yourself, because it connects to local models as well as hosted ones, so the same session runs against a local server or a frontier API."]

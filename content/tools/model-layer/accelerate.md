@@ -22,7 +22,7 @@ integrates_with: [peft, axolotl]
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: model-layer
 audience: [research, production]
 best_when: ["You already have a working PyTorch training loop and you need the same file to run on a TPU pod or a multi-node GPU cluster without rewriting the loop.", "You want fp8 mixed precision through Transformer Engine or MS-AMP and would rather not hand-manage autocast, GradScaler and device placement yourself.", "You debug on a laptop CPU and deploy to a cluster, and you need one script that runs unchanged in both places."]

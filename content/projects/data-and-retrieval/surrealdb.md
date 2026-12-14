@@ -43,7 +43,7 @@ enrichment_notes: SurrealDB raised a $23M Series A extension (total $44M) in Feb
 added_date: "2026-06-14"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso under vector-databases"}
   - {"source":"conference","url":"https://www.finsmes.com/2026/02/surrealdb-raises-23m-in-additional-series-a-funding.html","date":"2026-02-17","description":"SurrealDB raised $23M Series A extension (total $44M) in Feb 2026, reporting 2.3M downloads and 31K GitHub stars; VP of Engineering at Later quoted describing production use for autonomous AI capabilities"}

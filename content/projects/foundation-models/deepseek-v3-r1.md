@@ -49,7 +49,7 @@ enrichment_notes: Architecture figures (671B total/37B active, MLA, DeepSeekMoE 
 added_date: "2026-06-13"
 last_reviewed: "2026-10-24"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"conference","url":"https://www.informationweek.com/machine-learning-ai/will-enterprises-adopt-deepseek-","date":"2025-02-25","description":"InformationWeek reporting on enterprise adoption patterns: mature enterprises deploying private DeepSeek instances for data control while fine-tuning and running inference"}
 featured: false

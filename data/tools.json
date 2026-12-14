@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-13T19:23:30.816Z",
+  "generated_at": "2026-12-14T14:41:56.276Z",
   "count": 305,
   "items": [
     {
@@ -40,7 +40,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "research",
@@ -124,7 +124,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -213,7 +213,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -547,7 +547,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production"
@@ -634,7 +634,7 @@
       "added_date": "2026-07-07",
       "last_reviewed": "2026-07-07",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype"
@@ -724,7 +724,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "research",
@@ -882,7 +882,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "prototype",
@@ -1052,7 +1052,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -1139,7 +1139,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "production"
@@ -1307,7 +1307,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "verdict": "recommended",
       "verdict_rationale": "A credible cloud-native gateway boundary for teams that already operate Envoy Gateway and Kubernetes",
       "status": "active",
@@ -1390,7 +1390,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "research",
@@ -1472,7 +1472,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -1567,7 +1567,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production"
@@ -1656,7 +1656,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "production"
@@ -1739,7 +1739,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -1898,7 +1898,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -2064,7 +2064,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -2221,7 +2221,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "research",
@@ -2299,7 +2299,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -2908,7 +2908,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -2989,7 +2989,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "research",
@@ -3151,7 +3151,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -3234,7 +3234,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -3317,7 +3317,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -3406,7 +3406,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -3572,7 +3572,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -3736,7 +3736,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -3821,7 +3821,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -3902,7 +3902,7 @@
       "added_date": "2026-07-07",
       "last_reviewed": "2026-07-07",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -3987,7 +3987,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -4076,7 +4076,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -4255,7 +4255,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -4346,7 +4346,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -4424,7 +4424,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "production"
@@ -4506,7 +4506,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "research"
@@ -4591,7 +4591,7 @@
       "added_date": "2026-07-07",
       "last_reviewed": "2026-07-07",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -4678,7 +4678,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -4769,7 +4769,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -4852,7 +4852,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "production"
@@ -5006,7 +5006,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -5093,7 +5093,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "prototype"
@@ -5181,7 +5181,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -5420,7 +5420,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -5575,7 +5575,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -5662,7 +5662,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -5741,7 +5741,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "production"
@@ -5977,7 +5977,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -6069,7 +6069,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "production",
@@ -6157,7 +6157,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -6250,7 +6250,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -6422,7 +6422,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -6592,7 +6592,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "production",
@@ -6677,7 +6677,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "production",
@@ -6847,7 +6847,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype"
@@ -6936,7 +6936,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "prototype",
@@ -7019,7 +7019,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -7106,7 +7106,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -7192,7 +7192,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production",
@@ -7285,7 +7285,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -7371,7 +7371,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "verdict": "recommended",
       "verdict_rationale": "A practical low-dependency embedding path for CPU, serverless, and Qdrant-backed retrieval workloads",
       "status": "active",
@@ -7454,7 +7454,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -7534,7 +7534,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -7615,7 +7615,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype"
@@ -7707,7 +7707,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -7791,7 +7791,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "research",
@@ -7874,7 +7874,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -7956,7 +7956,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production",
@@ -8036,7 +8036,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -8266,7 +8266,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production",
@@ -8348,7 +8348,7 @@
       "added_date": "2026-07-11",
       "last_reviewed": "2026-07-11",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "verdict": "watching",
       "verdict_rationale": "Promising open evaluation and red-team surface, but current coverage and workflow fit need hands-on verification",
       "status": "active",
@@ -8430,7 +8430,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -8512,7 +8512,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype"
@@ -8596,7 +8596,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -8686,7 +8686,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -8768,7 +8768,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -9022,7 +9022,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -9102,7 +9102,7 @@
       "added_date": "2026-10-24",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -9196,7 +9196,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production"
@@ -9278,7 +9278,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -9361,7 +9361,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -9440,7 +9440,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "research",
@@ -9823,7 +9823,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -9897,7 +9897,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -9985,7 +9985,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -10066,7 +10066,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -10139,7 +10139,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -10224,7 +10224,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -10456,7 +10456,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "research",
@@ -10540,7 +10540,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "verdict": "watching",
       "verdict_rationale": "A focused alignment-auditing layer for Inspect AI, with useful multi-turn probes but model-dependent evidence",
       "status": "active",
@@ -10624,7 +10624,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -10712,7 +10712,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -10801,7 +10801,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -10881,7 +10881,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -11132,7 +11132,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -11224,7 +11224,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -11312,7 +11312,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "research",
@@ -11398,7 +11398,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "prototype",
@@ -11552,7 +11552,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype"
@@ -11642,7 +11642,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "production"
@@ -11879,7 +11879,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -11958,7 +11958,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "production"
@@ -12040,7 +12040,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "prototype",
@@ -12120,7 +12120,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -12205,7 +12205,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "production",
@@ -12291,7 +12291,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -12449,7 +12449,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "research",
@@ -12529,7 +12529,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -12904,7 +12904,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "research",
@@ -12986,7 +12986,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "production"
@@ -13075,7 +13075,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -13390,7 +13390,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype"
@@ -13476,7 +13476,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -13566,7 +13566,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -13659,7 +13659,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -13827,7 +13827,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -14063,7 +14063,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -14152,7 +14152,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -14229,7 +14229,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype"
@@ -14398,7 +14398,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -14547,7 +14547,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production",
@@ -14639,7 +14639,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -14800,7 +14800,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "production",
@@ -14882,7 +14882,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -15043,7 +15043,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -15119,7 +15119,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "prototype"
@@ -15291,7 +15291,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -15382,7 +15382,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -15602,7 +15602,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -15756,7 +15756,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -15833,7 +15833,7 @@
       "added_date": "2026-07-07",
       "last_reviewed": "2026-07-07",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production",
@@ -16148,7 +16148,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -16393,7 +16393,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -16478,7 +16478,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "research",
@@ -16561,7 +16561,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "prototype",
@@ -16646,7 +16646,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -16737,7 +16737,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "research",
@@ -16822,7 +16822,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -17065,7 +17065,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -17150,7 +17150,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -17242,7 +17242,7 @@
       "added_date": "2026-12-13",
       "last_reviewed": "2026-12-13",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -17396,7 +17396,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "production",
@@ -17549,7 +17549,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "research",
@@ -17627,7 +17627,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production"
@@ -17707,7 +17707,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production",
@@ -17795,7 +17795,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -17944,7 +17944,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -18026,7 +18026,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "research",
@@ -18110,7 +18110,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -18186,7 +18186,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "prototype",
@@ -18266,7 +18266,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "production"
@@ -18351,7 +18351,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -18432,7 +18432,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production"
@@ -18511,7 +18511,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -18594,7 +18594,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production",
@@ -18682,7 +18682,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "research",
@@ -18758,7 +18758,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -18843,7 +18843,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -19018,7 +19018,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "research",
@@ -19108,7 +19108,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -19191,7 +19191,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -19362,7 +19362,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -19451,7 +19451,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -19524,7 +19524,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -19611,7 +19611,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "production"
@@ -19692,7 +19692,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production"
@@ -19859,7 +19859,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -19937,7 +19937,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -20401,7 +20401,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -20484,7 +20484,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production"
@@ -20567,7 +20567,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -20732,7 +20732,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype"
@@ -20899,7 +20899,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -21120,7 +21120,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -21277,7 +21277,7 @@
       "added_date": "2026-07-07",
       "last_reviewed": "2026-07-07",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -21368,7 +21368,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production",
@@ -21453,7 +21453,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -21543,7 +21543,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",
@@ -21635,7 +21635,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -21710,7 +21710,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production"
@@ -21797,7 +21797,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -21885,7 +21885,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "production"
@@ -21968,7 +21968,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype"
@@ -22051,7 +22051,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype"
@@ -22139,7 +22139,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -22224,7 +22224,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "production"
@@ -22311,7 +22311,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -22484,7 +22484,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -22566,7 +22566,7 @@
       "added_date": "2026-07-11",
       "last_reviewed": "2026-07-11",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "verdict": "watching",
       "verdict_rationale": "Relevant MCP isolation and operations layer; deployment and policy details still require hands-on review",
       "status": "active",
@@ -22648,7 +22648,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-10-25",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "research"
@@ -22730,7 +22730,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production",
@@ -22824,7 +22824,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "production"
@@ -22917,7 +22917,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "production",
@@ -23075,7 +23075,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "research",
@@ -23160,7 +23160,7 @@
       "added_date": "2026-10-24",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -23327,7 +23327,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "production"
@@ -23416,7 +23416,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "research",
@@ -23500,7 +23500,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "prototype",
@@ -23580,7 +23580,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-10-24",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "prototype"
@@ -23671,7 +23671,7 @@
       "added_date": "2026-07-19",
       "last_reviewed": "2026-07-19",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "research",
@@ -23817,7 +23817,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype"
@@ -23906,7 +23906,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "production"
@@ -23981,7 +23981,7 @@
       "added_date": "2026-06-14",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "serving-and-deployment",
       "audience": [
         "prototype",
@@ -24361,7 +24361,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "production"
@@ -24441,7 +24441,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "evaluation-and-observability",
       "audience": [
         "production",
@@ -24522,7 +24522,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "model-layer",
       "audience": [
         "production",
@@ -24602,7 +24602,7 @@
       "added_date": "2026-07-08",
       "last_reviewed": "2026-07-08",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "dx-and-tooling",
       "audience": [
         "prototype",
@@ -24768,7 +24768,7 @@
       "added_date": "2026-12-13",
       "last_reviewed": "2026-12-13",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "data-ingestion",
       "audience": [
         "prototype",
@@ -24921,7 +24921,7 @@
       "added_date": "2026-06-13",
       "last_reviewed": "2026-06-30",
       "added_by": "maintainer",
-      "reviewed_by": "maintainer",
+      "reviewed_by": "ai-assisted",
       "phase": "orchestration",
       "audience": [
         "prototype",

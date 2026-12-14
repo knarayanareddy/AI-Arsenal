@@ -43,7 +43,7 @@ enrichment_notes: 23.5k stars, MIT license, last push 2026-03-03 verified via th
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"arxiv","url":"https://arxiv.org/abs/2306.05284","date":"2026-07-08","description":"MusicGen paper (Simple and Controllable Music Generation)"}
 featured: false

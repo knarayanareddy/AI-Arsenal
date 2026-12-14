@@ -45,7 +45,7 @@ enrichment_notes: "Re-verified 2026-10-25: 148,417 stars, 677 open issues, MIT, 
 added_date: "2026-06-13"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"hackernews","url":"https://www.zenml.io/llmops-database/building-enterprise-scale-ai-applications-with-langchain-and-langsmith","date":"2025-01-01","description":"ZenML LLMOps case study: Rakuten Group built and deployed multiple production LLM applications (AI Analyst, AI Agent, AI Librarian) using LangChain and LangSmith"}
 featured: false

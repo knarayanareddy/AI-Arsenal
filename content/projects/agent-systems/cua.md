@@ -57,7 +57,7 @@ enrichment_notes: Stars (22,143), forks (1,523), licence (MIT), and last commit 
 added_date: '2026-09-03'
 last_reviewed: '2026-09-03'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/trycua/cua

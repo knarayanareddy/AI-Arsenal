@@ -39,7 +39,7 @@ enrichment_notes: Architecture (MCP Server + CLI/Skills interface for agent-driv
 added_date: "2026-06-14"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso under coding-agents"}
   - {"source":"github-trending","url":"https://dev.to/carmen_dou/mcpmark-v2-insforge-on-sonnet-46-304j","date":"2026-05-12","description":"Third-party coverage of MCPMark benchmark results showing InsForge 1.6x faster than Supabase with 30% fewer tokens and 1.7x higher accuracy for agent-driven backend operations"}

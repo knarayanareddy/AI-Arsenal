@@ -45,7 +45,7 @@ enrichment_notes: "Stars (260,425), forks (31,458), licence (MIT), primary langu
 added_date: "2026-10-24"
 last_reviewed: "2026-10-24"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/deepseek-ai/deepseek-harness", "date": "2026-10-24", "description": "260,425 stars and 31,458 forks within ten weeks of the 2026-08-13 repository creation (GitHub API)"}]
 featured: false
 status: active

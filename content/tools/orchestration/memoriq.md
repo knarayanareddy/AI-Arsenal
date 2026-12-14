@@ -26,7 +26,7 @@ integrates_with: []
 added_date: '2026-06-14'
 last_reviewed: '2026-06-30'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: orchestration
 audience:
   - prototype
