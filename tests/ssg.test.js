@@ -45,7 +45,21 @@ function makeFixture() {
           cost_model: 'open-source',
           maturity: 'production',
           verdict: 'recommended',
+          enrichment_status: 'reviewed',
+          last_reviewed: '2026-01-01',
           alternatives: ['beta', 'ghost-id', 'alpha'],
+        },
+        {
+          id: 'gamma',
+          name: 'Gamma Tool',
+          summary: 'Draft-status tool with a positive verdict',
+          github_stars: 9000,
+          license: 'MIT',
+          cost_model: 'open-source',
+          maturity: 'production',
+          verdict: 'recommended',
+          enrichment_status: 'draft',
+          alternatives: ['alpha'],
         },
         {
           id: 'beta',
@@ -134,9 +148,18 @@ test('site pages: compare pair, radar rings, status, sitemap URL assembly', () =
   assert.match(compare, /Alpha Tool vs Beta Tool/);
 
   const radar = fs.readFileSync(path.join(distDir, 'radar', 'index.html'), 'utf8');
-  assert.match(radar, /id="adopt"/); // recommended → Adopt
+  assert.match(radar, /id="adopt"/); // reviewed + recommended → Adopt
   assert.match(radar, /id="trial"/); // solid-choice → Trial
   assert.match(radar, />Alpha Tool</);
+  // Adopt ring criteria are published and enforced mechanically:
+  const adoptHtml = radar.split('id="adopt"')[1].split('id="trial"')[0];
+  assert.match(adoptHtml, /Criteria\./);
+  assert.match(adoptHtml, /Capped at 30/);
+  assert.match(adoptHtml, />Alpha Tool</); // reviewed content stays
+  assert.ok(!adoptHtml.includes('Gamma Tool'), 'draft-status content is not Adopt');
+  const trialHtml = radar.split('id="trial"')[1].split('id="assess"')[0];
+  assert.match(trialHtml, />Gamma Tool</, 'Adopt overflow lands in Trial');
+  assert.match(trialHtml, />Beta Tool</, 'solid-choice stays in Trial');
 
   const status = fs.readFileSync(path.join(distDir, 'status', 'index.html'), 'utf8');
   assert.match(status, /Catalogue Status/);
@@ -174,9 +197,9 @@ test('stack builder page: inline data, controls, match-reason markup, canonical'
   const m = html.match(/<script type="application\/json" id="st-data">([\s\S]*?)<\/script>/);
   assert.ok(m, 'st-data script present');
   const data = JSON.parse(m[1]);
-  assert.equal(data.tools.length, 2);
+  assert.equal(data.tools.length, 3);
   assert.equal(data.architectures.length, 0); // fixture has no architectures.json
-  assert.deepEqual(data.tools.map((t) => t.id).sort(), ['alpha', 'beta']);
+  assert.deepEqual(data.tools.map((t) => t.id).sort(), ['alpha', 'beta', 'gamma']);
   assert.ok(data.tools.every((t) => Array.isArray(t.tags) || t.tags === undefined));
 
   // The scoring script is present (vanilla, no external deps).
