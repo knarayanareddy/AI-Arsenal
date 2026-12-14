@@ -2,6 +2,7 @@ import React from 'react';
 import { Star, ArrowUpRight, GitCompare } from 'lucide-react';
 import { EntryItem } from '../types';
 import { freshness, TONE_TEXT, TONE_DOT } from '../lib/freshness';
+import { getQualityPill } from './ListView';
 
 interface GridViewProps {
   items: EntryItem[];
@@ -77,6 +78,7 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem, compare
                       {fresh.days}d
                     </span>
                   )}
+                  {getQualityPill(item)}
                   {statusStyle && (
                     <span
                       className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border ${statusStyle}`}

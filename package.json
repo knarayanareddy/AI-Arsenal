@@ -29,7 +29,7 @@
     "fix": "node scripts/fix-format.js",
     "fix:changed": "node scripts/validate-structure.js --changed-only --fix",
     "validate:all": "node scripts/run-validators.js validate validate:taxonomy validate:structure validate:paths validate:refs validate:internal-links validate:editorial validate:editorial:all",
-    "generate": "node scripts/generate-data.js",
+    "generate": "node scripts/generate-data.js && node scripts/generate-quality-grades.js",
     "generate:search": "node scripts/generate-search-index.js",
     "generate:toc": "node scripts/generate-toc.js",
     "generate:context": "node scripts/generate-context.js",

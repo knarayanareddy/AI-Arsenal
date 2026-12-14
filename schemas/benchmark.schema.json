@@ -290,6 +290,22 @@
         "type": "string"
       },
       "uniqueItems": true
+    },
+    "quality_grade": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "$comment": "Mechanical grade from completeness+freshness+link hygiene (docs/editorial-rubric.md)"
+    },
+    "quality_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
     }
   },
   "$defs": {

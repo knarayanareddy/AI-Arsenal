@@ -68,6 +68,9 @@ export interface EntryItem {
   avoid_when?: string[];
   open_source?: boolean;
   added_date?: string;
+  /** Mechanical quality grade (completeness + freshness + link hygiene). */
+  quality_grade?: 'A' | 'B' | 'C' | 'D' | 'F';
+  quality_score?: number;
   url?: string;
   path?: string;
   tldr?: string;

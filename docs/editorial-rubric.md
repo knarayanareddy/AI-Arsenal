@@ -59,6 +59,29 @@ Backlog mechanics: `pnpm run report:enrichment` writes the prioritised
 queue to `data/enrichment-report.json`, and the monthly workflow refreshes
 the tracking issue.
 
+## Quality grades (data field + badge)
+
+Every entry carries a mechanical **`quality_grade`** (A–F) and
+**`quality_score`** (0–100) in `data/*.json`, rendered as a badge on list
+rows, grid cards, and the preview modal. It is computed by
+`scripts/generate-quality-grades.js` (pure logic in
+`scripts/lib/quality.js`, unit-tested in `tests/quality.test.js`) and
+runs as part of `npm run generate`:
+
+```
+score = 0.40·completeness + 0.35·freshness + 0.25·links
+A ≥90 · B ≥80 · C ≥70 · D ≥55 · F <55
+```
+
+| Factor | What it measures |
+| --- | --- |
+| **Completeness** | Fraction of the collection schema's `required` fields present and non-empty (empty arrays don't count). |
+| **Freshness** | Age of `last_reviewed`: ≤30d = 100 · ≤60d = 80 · ≤90d = 60 · ≤180d = 30 · older = 10 · never = 0. |
+| **Links** | Canonical-link hygiene: primary URL recorded (50) + source/github/paper URL (25) + **not** flagged hard-broken by the last stored link check (`data/link-check-report.json`,25). This factor is *not* a live crawl — the link report is partial (changed-files mode) and can only subtract. |
+
+Grades describe **recorded evidence quality**, not the quality of the
+tool being described. They move only when the underlying fields move.
+
 ## Reviewer attribution
 
 | `reviewed_by` value | Meaning |

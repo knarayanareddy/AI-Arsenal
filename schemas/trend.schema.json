@@ -19,23 +19,49 @@
     "added_by"
   ],
   "properties": {
-    "id": { "$ref": "#/$defs/kebabId" },
-    "title": { "type": "string", "minLength": 1, "maxLength": 160 },
-    "entry_type": { "const": "trend" },
+    "id": {
+      "$ref": "#/$defs/kebabId"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "entry_type": {
+      "const": "trend"
+    },
     "kind": {
-      "enum": ["weekly-snapshot", "hall-of-fame", "source-feed"]
+      "enum": [
+        "weekly-snapshot",
+        "hall-of-fame",
+        "source-feed"
+      ]
     },
     "status": {
-      "enum": ["draft", "reviewed", "published", "deprecated"]
+      "enum": [
+        "draft",
+        "reviewed",
+        "published",
+        "deprecated"
+      ]
     },
-    "as_of": { "$ref": "#/$defs/date" },
+    "as_of": {
+      "$ref": "#/$defs/date"
+    },
     "window": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["start", "end"],
+      "required": [
+        "start",
+        "end"
+      ],
       "properties": {
-        "start": { "$ref": "#/$defs/date" },
-        "end": { "$ref": "#/$defs/date" }
+        "start": {
+          "$ref": "#/$defs/date"
+        },
+        "end": {
+          "$ref": "#/$defs/date"
+        }
       }
     },
     "signals_used": {
@@ -61,7 +87,11 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["source", "url", "last_checked"],
+        "required": [
+          "source",
+          "url",
+          "last_checked"
+        ],
         "properties": {
           "source": {
             "enum": [
@@ -76,9 +106,16 @@
               "other"
             ]
           },
-          "url": { "type": "string", "pattern": "^https?://[^\\s]+$" },
-          "last_checked": { "$ref": "#/$defs/date" },
-          "notes": { "type": "string" }
+          "url": {
+            "type": "string",
+            "pattern": "^https?://[^\\s]+$"
+          },
+          "last_checked": {
+            "$ref": "#/$defs/date"
+          },
+          "notes": {
+            "type": "string"
+          }
         }
       }
     },
@@ -87,51 +124,127 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["rank", "entry_id", "entry_type", "why_here"],
+        "required": [
+          "rank",
+          "entry_id",
+          "entry_type",
+          "why_here"
+        ],
         "properties": {
-          "rank": { "type": "integer", "minimum": 1 },
-          "entry_id": { "type": "string", "minLength": 1 },
-          "entry_type": { "type": "string", "minLength": 1 },
-          "why_here": { "type": "string", "minLength": 1 },
-          "score_snapshot": { "type": "number", "minimum": 0, "maximum": 100 }
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "entry_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entry_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why_here": {
+            "type": "string",
+            "minLength": 1
+          },
+          "score_snapshot": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
         }
       }
     },
-    "last_reviewed": { "$ref": "#/$defs/date" },
-    "added_date": { "$ref": "#/$defs/date" },
-    "added_by": { "$ref": "#/$defs/githubUser" },
+    "last_reviewed": {
+      "$ref": "#/$defs/date"
+    },
+    "added_date": {
+      "$ref": "#/$defs/date"
+    },
+    "added_by": {
+      "$ref": "#/$defs/githubUser"
+    },
     "notable_changes": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "watchlist": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "enrichment_status": {
-      "enum": ["draft", "reviewed", "verified"]
+      "enum": [
+        "draft",
+        "reviewed",
+        "verified"
+      ]
     },
     "tags": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
+    },
+    "quality_grade": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "$comment": "Mechanical grade from completeness+freshness+link hygiene (docs/editorial-rubric.md)"
+    },
+    "quality_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "kind": { "const": "weekly-snapshot" } } },
-      "then": {
-        "required": ["window"],
+      "if": {
         "properties": {
-          "ranked_entries": { "type": "array", "minItems": 1 }
+          "kind": {
+            "const": "weekly-snapshot"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "window"
+        ],
+        "properties": {
+          "ranked_entries": {
+            "type": "array",
+            "minItems": 1
+          }
         }
       }
     },
     {
-      "if": { "properties": { "kind": { "const": "hall-of-fame" } } },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "hall-of-fame"
+          }
+        }
+      },
       "then": {
         "properties": {
-          "ranked_entries": { "type": "array", "minItems": 1 }
+          "ranked_entries": {
+            "type": "array",
+            "minItems": 1
+          }
         }
       }
     }

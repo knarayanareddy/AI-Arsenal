@@ -12,6 +12,7 @@ import {
 import { EntryItem } from '../types';
 import { getBase, entryPath } from '../router';
 import { freshness } from '../lib/freshness';
+import { getQualityPill } from './ListView';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface PreviewModalProps {
@@ -206,6 +207,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
               {/* Status row */}
               <div className="flex items-center gap-2 flex-wrap">
                 {statusPill}
+                {getQualityPill(item)}
                 {fresh.label && (
                   <span
                     title={`Last reviewed ${item.last_reviewed}`}
