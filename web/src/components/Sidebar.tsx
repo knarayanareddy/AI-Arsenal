@@ -82,13 +82,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           {/* Site Title */}
           <h1 className="text-[17px] font-bold tracking-tight text-neutral-900 dark:text-neutral-100 flex items-baseline">
-            <span>ai-arsenal</span>
-            <span className="text-dim dark:text-neutral-500 font-normal ml-0.5">.xyz</span>
+            <span>AI Arsenal</span>
           </h1>
 
           {/* Bio / Description */}
           <p className="text-[13px] text-muted dark:text-neutral-400 leading-snug mt-1.5">
-            A curated collection of interface craft, inference engines, AI tools, and architectures for builders.
+            Schema-first catalogue of AI engineering tools — verdicts, review dates, and agent-readable data.
           </p>
         </div>
 

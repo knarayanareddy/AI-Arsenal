@@ -1,20 +1,17 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Terminal, 
-  ExternalLink, 
-  Play, 
-  Zap, 
-  Cpu, 
-  Copy, 
-  Check, 
-  Star, 
-  Layers, 
-  Maximize2, 
-  Sparkles,
-  ArrowUpRight
+import React from 'react';
+import {
+  ExternalLink,
+  Star,
+  Layers,
+  Maximize2,
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  X
 } from 'lucide-react';
 import { EntryItem } from '../types';
 import { freshness } from '../lib/freshness';
+import { entryPath } from '../router';
 
 interface SplitPreviewPaneProps {
   item: EntryItem | null;
@@ -31,16 +28,11 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
         <Layers className="size-8 text-neutral-300 dark:text-neutral-700 mb-2 animate-bounce" />
         <p className="text-[14px] font-medium text-neutral-600 dark:text-neutral-400">Scroll to preview tools</p>
         <p className="text-[13px] text-neutral-400 mt-1 max-w-[220px]">
-          As you scroll through the list, live previews appear automatically here.
+          As you scroll through the list, previews appear automatically here.
         </p>
       </div>
     );
   }
-
-  const [terminalLogs, setTerminalLogs] = useState<string[]>([]);
-  const [isRunning, setIsRunning] = useState(false);
-  const [copiedCode, setCopiedCode] = useState(false);
-  const terminalEndRef = useRef<HTMLDivElement>(null);
 
   const name = item.name || item.title || item.id || 'AI Tool';
   const desc = item.description || item.summary || item.decision_summary || item.problem || '';
@@ -61,69 +53,11 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
   };
   const domain = getDomain();
   const fresh = freshness(item.last_reviewed);
+  const bestWhen = item.best_when ?? item.best_for;
+  const avoidWhen = item.avoid_when ?? item.avoid_if;
+  const entryHref = entryPath(item.entry_type, item.id);
 
-  // Reset & prepare terminal logs when active item changes
-  useEffect(() => {
-    setTerminalLogs([
-      `[auto-inspect] Scrolled into focus: ${name}`,
-      `$ pip install ${name.toLowerCase().replace(/\s+/g, '-')}`,
-      `[status] ${name} loaded • simulations are illustrative, not a live session`
-    ]);
-    setIsRunning(false);
-  }, [item.id]);
-
-  useEffect(() => {
-    if (terminalEndRef.current && terminalEndRef.current.parentElement) {
-      terminalEndRef.current.parentElement.scrollTop = terminalEndRef.current.parentElement.scrollHeight;
-    }
-  }, [terminalLogs]);
-
-  const runSimulation = (mode: 'quickstart' | 'inference') => {
-    if (isRunning) return;
-    setIsRunning(true);
-
-    if (mode === 'quickstart') {
-      const logs = [
-        `$ pip install ${name.toLowerCase().replace(/\s+/g, '-')}`,
-        `Collecting dependencies: torch, pydantic, huggingface_hub...`,
-        `Successfully loaded ${name} v1.2.0 (CUDA 12.4)`,
-        `[READY] Service active on localhost:8000`
-      ];
-      let i = 0;
-      const interval = setInterval(() => {
-        if (i < logs.length) {
-          setTerminalLogs((prev) => [...prev, logs[i]]);
-          i++;
-        } else {
-          clearInterval(interval);
-          setIsRunning(false);
-        }
-      }, 260);
-    } else {
-      const logs = [
-        `$ python -c "import ${name.toLowerCase().replace(/\s+/g, '_')}; print('Inference test passed')"` ,
-        `[STREAM] "Executing neural pipeline with continuous batching..."`,
-        `[COMPLETE] Generated 64 tokens in 0.28s (228.5 tok/sec)`
-      ];
-      let i = 0;
-      const interval = setInterval(() => {
-        if (i < logs.length) {
-          setTerminalLogs((prev) => [...prev, logs[i]]);
-          i++;
-        } else {
-          clearInterval(interval);
-          setIsRunning(false);
-        }
-      }, 260);
-    }
-  };
-
-  const copySnippet = () => {
-    const snippet = `pip install ${name.toLowerCase().replace(/\s+/g, '-')}\nimport ${name.toLowerCase().replace(/\s+/g, '_')}`;
-    navigator.clipboard.writeText(snippet);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2000);
-  };
+  const licenseLabel = item.license || (item.open_source ? 'Open source' : null);
 
   return (
     <div className="h-[calc(100vh-5.5rem)] glass-card rounded-2xl flex flex-col overflow-hidden relative">
@@ -133,15 +67,14 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
       {/* Top Header of Preview Pane */}
       <div className="h-12 px-4 border-b border-black/[0.06] dark:border-white/[0.08] bg-white/40 dark:bg-white/[0.03] backdrop-blur-md flex items-center justify-between shrink-0 relative z-10">
         <div className="flex items-center gap-2">
-          <div className="size-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
           <span className="text-[13px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-300 font-semibold">
-            Live Preview on Scroll
+            Entry Preview
           </span>
         </div>
 
         <button
           onClick={() => onOpenFullModal(item)}
-          title="Expand to Full Playground (⌘ E)"
+          title="Expand to full preview (⌘ E)"
           className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[13px] font-mono text-neutral-600 dark:text-neutral-300 hover:text-sky-800 dark:hover:text-sky-400 glass-pill transition-all"
         >
           <Maximize2 className="size-3" />
@@ -167,12 +100,28 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
             </div>
           </div>
 
-          {stars && stars > 0 ? (
-            <span className="flex items-center gap-1 text-[13px] font-mono text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded-md">
-              <Star className="size-3 text-amber-500 fill-amber-500" />
-              {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars}
-            </span>
-          ) : null}
+          <div className="flex items-center gap-1.5">
+            {item.enrichment_status && (
+              <span
+                className={`text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${
+                  item.enrichment_status === 'verified'
+                    ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900'
+                    : item.enrichment_status === 'reviewed'
+                      ? 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900'
+                      : 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900'
+                }`}
+                title={`Content status: ${item.enrichment_status}`}
+              >
+                {item.enrichment_status}
+              </span>
+            )}
+            {stars && stars > 0 ? (
+              <span className="flex items-center gap-1 text-[13px] font-mono text-neutral-500 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded-md">
+                <Star className="size-3 text-amber-500 fill-amber-500" />
+                {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars}
+              </span>
+            ) : null}
+          </div>
         </div>
 
         {/* Description */}
@@ -180,51 +129,40 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
           {desc}
         </p>
 
-        {/* Interactive Terminal Sandbox */}
-        <div className="rounded-xl bg-neutral-950 text-neutral-100 p-3.5 font-mono text-[13px] border border-neutral-800 shadow-inner flex flex-col justify-between min-h-[160px]">
-          <div className="flex items-center justify-between pb-2 border-b border-neutral-900 text-[13px] text-neutral-500">
-            <span>● {name.toLowerCase()}-runtime</span>
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={() => runSimulation('quickstart')}
-                disabled={isRunning}
-                className="hover:text-emerald-400 text-neutral-400 flex items-center gap-0.5 transition-colors disabled:opacity-50"
-              >
-                <Play className="size-2.5 fill-current" />
-                <span>Run</span>
-              </button>
-              <span>•</span>
-              <button
-                onClick={() => runSimulation('inference')}
-                disabled={isRunning}
-                className="hover:text-sky-400 text-neutral-400 flex items-center gap-0.5 transition-colors disabled:opacity-50"
-              >
-                <Zap className="size-2.5" />
-                <span>Infer</span>
-              </button>
+        {/* Editorial verdict — real catalogue fields (the old pane showed a
+            simulated terminal with invented CUDA/latency numbers here). */}
+        <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/40 p-3.5 space-y-2.5">
+          {item.verdict ? (
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                Verdict
+              </span>
+              <span className="text-[13px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-950">
+                {item.verdict.replace(/-/g, ' ')}
+              </span>
             </div>
-          </div>
-
-          <div className="space-y-1 py-2 overflow-y-auto max-h-[120px]">
-            {terminalLogs.map((log, i) => (
-              <div 
-                key={i} 
-                className={`truncate ${
-                  log.startsWith('$') ? 'text-sky-300 font-semibold' :
-                  log.startsWith('[READY]') || log.startsWith('[COMPLETE]') ? 'text-emerald-400' :
-                  'text-neutral-400'
-                }`}
-              >
-                {log}
-              </div>
-            ))}
-            <div ref={terminalEndRef} />
-          </div>
-
-          <div className="pt-2 border-t border-neutral-900 flex items-center justify-between text-[13px] text-neutral-500">
-            <span>CUDA 12.4 • H100 SXM5</span>
-            <span>22ms latency</span>
-          </div>
+          ) : (
+            <span className="text-[13px] text-neutral-500 dark:text-neutral-400">
+              No editorial verdict recorded yet.
+            </span>
+          )}
+          {item.verdict_rationale && (
+            <p className="text-[13px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              {item.verdict_rationale}
+            </p>
+          )}
+          {bestWhen && bestWhen[0] && (
+            <p className="text-[13px] text-neutral-700 dark:text-neutral-300 leading-relaxed flex items-start gap-1.5">
+              <Check className="size-3.5 text-emerald-600 mt-0.5 shrink-0" />
+              <span><strong className="font-semibold">Best when:</strong> {bestWhen[0]}</span>
+            </p>
+          )}
+          {avoidWhen && avoidWhen[0] && (
+            <p className="text-[13px] text-neutral-700 dark:text-neutral-300 leading-relaxed flex items-start gap-1.5">
+              <X className="size-3.5 text-rose-600 mt-0.5 shrink-0" />
+              <span><strong className="font-semibold">Avoid when:</strong> {avoidWhen[0]}</span>
+            </p>
+          )}
         </div>
 
         {/* Quick Specs Grid */}
@@ -235,7 +173,9 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
           </div>
           <div className="p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-100 dark:border-neutral-800">
             <span className="text-neutral-400 uppercase font-mono text-[13px]">License</span>
-            <p className="font-semibold text-neutral-800 dark:text-neutral-200 truncate mt-0.5">{item.license || 'Open Source'}</p>
+            <p className="font-semibold text-neutral-800 dark:text-neutral-200 truncate mt-0.5">
+              {licenseLabel || '—'}
+            </p>
           </div>
         </div>
 
@@ -256,23 +196,29 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
 
       {/* Bottom Footer Actions */}
       <div className="h-12 px-4 border-t border-neutral-100 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 flex items-center justify-between shrink-0">
-        <button
-          onClick={copySnippet}
-          className="text-[13px] font-mono text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200 flex items-center gap-1 transition-colors"
-        >
-          {copiedCode ? <Check className="size-3 text-emerald-500" /> : <Copy className="size-3" />}
-          <span>{copiedCode ? 'Copied' : 'Copy Pip'}</span>
-        </button>
+        {entryHref ? (
+          <a
+            href={entryHref}
+            className="text-[13px] font-mono text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 flex items-center gap-1 transition-colors"
+          >
+            <BookOpen className="size-3" />
+            <span>Full entry</span>
+          </a>
+        ) : (
+          <span />
+        )}
 
-        <a
-          href={item.docs_url || item.github_url || '#'}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="h-7 px-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-[13px] font-medium flex items-center gap-1 hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors shadow-2xs"
-        >
-          <span>Visit site</span>
-          <ArrowUpRight className="size-3" />
-        </a>
+        {(item.docs_url || item.github_url) && (
+          <a
+            href={item.docs_url || item.github_url || '#'}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-7 px-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-[13px] font-medium flex items-center gap-1 hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors shadow-2xs"
+          >
+            <span>Visit site</span>
+            <ArrowUpRight className="size-3" />
+          </a>
+        )}
       </div>
     </div>
   );

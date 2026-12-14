@@ -148,19 +148,20 @@ export function stackPageSsg({ collections, distDir = path.resolve(webRoot, 'dis
 
   function score(item, kind) {
     var reasons = [];
+    var filtered = false;
     var s = 0;
     if (kind === 'arch') {
       if (state.category) {
-        if (item.category === state.category) { s += 3; reasons.push('decision area: ' + item.category); }
+        if (item.category === state.category) { s += 3; filtered = true; reasons.push('decision area: ' + item.category); }
         else return null;
       }
     } else {
       if (state.cost) {
-        if (item.cost_model === state.cost) { s += 1; reasons.push('cost: ' + item.cost_model); }
+        if (item.cost_model === state.cost) { s += 1; filtered = true; reasons.push('cost: ' + item.cost_model); }
         else return null;
       }
       if (state.maturity) {
-        if (item.maturity === state.maturity) { s += 1; reasons.push('maturity: ' + item.maturity); }
+        if (item.maturity === state.maturity) { s += 1; filtered = true; reasons.push('maturity: ' + item.maturity); }
         else return null;
       }
     }
@@ -169,12 +170,13 @@ export function stackPageSsg({ collections, distDir = path.resolve(webRoot, 'dis
     if (active.length) {
       if (!hits.length) return null;
       s += hits.length * 2;
+      filtered = true;
       reasons.push('tags: ' + hits.join(', '));
     }
     if (kind === 'arch' && item.confidence) reasons.push('confidence: ' + item.confidence);
     if (kind !== 'arch' && item.license) reasons.push('license: ' + item.license);
     if (!reasons.length) reasons.push('no filters — catalogue order');
-    return { score: s, reasons: reasons };
+    return { score: s, reasons: reasons, filtered: filtered };
   }
 
   function card(item, kind, m) {
@@ -187,7 +189,9 @@ export function stackPageSsg({ collections, distDir = path.resolve(webRoot, 'dis
       '<h3><a href="' + link + '">' + esc(title) + '</a></h3>' +
       (summary ? '<p>' + esc(summary) + '</p>' : '') +
       (kind === 'arch' && item.why ? '<p class="st-why">Deciding factor: ' + esc(item.why) + '</p>' : '') +
-      '<p class="st-reason"><strong>Matched:</strong> ' + esc(m.reasons.join(' · ')) + '</p>' +
+      (m.filtered
+        ? '<p class="st-reason"><strong>Matched:</strong> ' + esc(m.reasons.join(' · ')) + '</p>'
+        : '<p class="st-reason st-unfiltered">Catalogue order — no filters applied' + (m.reasons.length ? ' · ' + esc(m.reasons.join(' · ')) : '') + '</p>') +
       '</article>';
   }
 

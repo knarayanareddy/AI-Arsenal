@@ -6,14 +6,14 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [agents and reasoning](./agents-and-reasoning/) | 20 entries | 2026-12-13 |
-| [architectures](./architectures/) | 16 entries | 2026-12-13 |
-| [evaluation and safety](./evaluation-and-safety/) | 28 entries | 2026-12-13 |
-| [foundational](./foundational/) | 18 entries | 2026-12-13 |
-| [inference and efficiency](./inference-and-efficiency/) | 12 entries | 2026-12-13 |
-| [retrieval and memory](./retrieval-and-memory/) | 22 entries | 2026-12-13 |
-| [surveys](./surveys/) | 3 entries | 2026-12-13 |
-| [training and alignment](./training-and-alignment/) | 19 entries | 2026-12-13 |
+| [agents and reasoning](./agents-and-reasoning/) | 20 entries | 2026-12-14 |
+| [architectures](./architectures/) | 16 entries | 2026-12-14 |
+| [evaluation and safety](./evaluation-and-safety/) | 28 entries | 2026-12-14 |
+| [foundational](./foundational/) | 18 entries | 2026-12-14 |
+| [inference and efficiency](./inference-and-efficiency/) | 12 entries | 2026-12-14 |
+| [retrieval and memory](./retrieval-and-memory/) | 22 entries | 2026-12-14 |
+| [surveys](./surveys/) | 3 entries | 2026-12-14 |
+| [training and alignment](./training-and-alignment/) | 19 entries | 2026-12-14 |
 
 ## Recently Added
 

@@ -59,6 +59,14 @@ export interface EntryItem {
   avoid_if?: string[];
   enrichment_status?: string;
   last_reviewed?: string;
+  reviewed_by?: string;
+  /** Tool entries: editorial verdict + one-line rationale (tool.schema.json). */
+  verdict?: string;
+  verdict_rationale?: string;
+  /** Tools record best_when/avoid_when; projects record best_for/avoid_if. */
+  best_when?: string[];
+  avoid_when?: string[];
+  open_source?: boolean;
   url?: string;
   path?: string;
   tldr?: string;
