@@ -158,7 +158,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
       {/* Main Modal Chassis */}
       <div className="w-full max-w-[1040px] h-[86vh] glass-card rounded-2xl flex flex-col overflow-hidden relative animate-preview-modal">
         {/* Top Control Bar & Tabs inside modal */}
-        <div className="h-12 px-5 border-b border-black/[0.06] dark:border-white/[0.08] bg-white/40 dark:bg-white/[0.03] backdrop-blur-md flex items-center justify-between shrink-0">
+        <div className="h-12 px-5 border-b border-line bg-white/40 dark:bg-white/[0.03] backdrop-blur-md flex items-center justify-between shrink-0">
           {/* Tabs */}
           <div className="flex items-center gap-1 sm:gap-2">
             <button
@@ -199,7 +199,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
         </div>
 
         {/* Modal Body Canvas */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 bg-white dark:bg-[#0c0d14]">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 bg-surface">
           {/* TAB 1: VERDICT & FIT — real editorial fields only */}
           {activeTab === 'verdict' && (
             <div className="space-y-4 max-w-[760px]">
@@ -363,7 +363,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
                 </div>
 
                 {/* Rendered documentation page */}
-                <div className="p-6 bg-white dark:bg-[#0c0d14] space-y-6">
+                <div className="p-6 bg-surface space-y-6">
                   <div>
                     <div className="flex items-center gap-2 mb-2">{statusPill}</div>
                     <h2 className="text-[22px] font-bold text-neutral-900 dark:text-neutral-100">
@@ -464,7 +464,7 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
         </div>
 
         {/* BOTTOM DOCKED ACTION BAR */}
-        <div className="h-14 px-5 border-t border-black/[0.06] dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.03] backdrop-blur-md flex items-center justify-between shrink-0">
+        <div className="h-14 px-5 border-t border-line bg-white/60 dark:bg-white/[0.03] backdrop-blur-md flex items-center justify-between shrink-0">
           {/* Left: Square Icon + Title + Description */}
           <div className="flex items-center gap-3 min-w-0 flex-1 mr-4">
             <div className="size-6 rounded-md bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 flex items-center justify-center font-mono font-bold text-[13px] shrink-0 shadow-2xs">

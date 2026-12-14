@@ -286,7 +286,7 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose }) => 
       aria-label="Submit a resource"
       className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn"
     >
-      <div className="w-full max-w-md bg-white dark:bg-[#0f1016] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 p-6 relative max-h-[92vh] overflow-y-auto">
+      <div className="w-full max-w-md bg-surface rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 p-6 relative max-h-[92vh] overflow-y-auto">
         <button
           onClick={onClose}
           aria-label="Close submit dialog"

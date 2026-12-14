@@ -43,7 +43,7 @@ export const CompareTray: React.FC<CompareTrayProps> = ({
             type="button"
             onClick={() => onRemove(i.id)}
             aria-label={`Remove ${i.name || i.title || i.id} from comparison`}
-            className="p-0.5 rounded-full text-ink-3 hover:text-ink hover:bg-inset tap"
+            className="p-1.5 -m-1 rounded-full text-ink-3 hover:text-ink hover:bg-inset tap"
           >
             <X className="size-3" />
           </button>
@@ -55,7 +55,7 @@ export const CompareTray: React.FC<CompareTrayProps> = ({
         onClick={onCompare}
         disabled={!ready}
         title={ready ? 'Open side-by-side comparison' : 'Pick at least 2 entries'}
-        className="inline-flex items-center gap-1.5 text-caption font-semibold px-3 py-1.5 rounded-control bg-accent-solid text-white disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 tap shrink-0"
+        className="inline-flex items-center gap-1.5 text-caption font-semibold px-3.5 py-2 rounded-control bg-accent-solid text-white disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 tap shrink-0"
       >
         Compare{ready ? ` (${items.length})` : ''}
       </button>
@@ -63,7 +63,7 @@ export const CompareTray: React.FC<CompareTrayProps> = ({
         type="button"
         onClick={onClear}
         aria-label="Clear comparison selection"
-        className="p-1.5 rounded-control text-ink-3 hover:text-ink hover:bg-field tap shrink-0"
+        className="p-2.5 -m-1 rounded-control text-ink-3 hover:text-ink hover:bg-field tap shrink-0"
       >
         <Trash2 className="size-3.5" />
       </button>

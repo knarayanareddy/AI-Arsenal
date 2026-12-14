@@ -58,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   className = '',
 }) => {
   return (
-    <aside className={`w-[260px] sm:w-[270px] border-r border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0c0d12] flex flex-col justify-between shrink-0 h-screen sticky top-0 p-5 overflow-y-auto ${className}`}>
+    <aside className={`w-[260px] sm:w-[270px] border-r border-neutral-200 dark:border-neutral-800 bg-surface flex flex-col justify-between shrink-0 h-screen sticky top-0 p-5 overflow-y-auto ${className}`}>
       <div className="space-y-6">
         {/* Brand Orb & Identity */}
         <div>

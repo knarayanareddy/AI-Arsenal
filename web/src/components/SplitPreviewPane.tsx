@@ -65,7 +65,7 @@ export const SplitPreviewPane: React.FC<SplitPreviewPaneProps> = ({
       <div className="absolute -top-16 -right-16 size-48 bg-sky-500/10 dark:bg-sky-400/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Top Header of Preview Pane */}
-      <div className="h-12 px-4 border-b border-black/[0.06] dark:border-white/[0.08] bg-white/40 dark:bg-white/[0.03] backdrop-blur-md flex items-center justify-between shrink-0 relative z-10">
+      <div className="h-12 px-4 border-b border-line bg-white/40 dark:bg-white/[0.03] backdrop-blur-md flex items-center justify-between shrink-0 relative z-10">
         <div className="flex items-center gap-2">
           <span className="text-[13px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-300 font-semibold">
             Entry Preview
