@@ -6,14 +6,14 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [chat](./chat/) | 6 entries | 2026-12-13 |
-| [creators](./creators/) | 9 entries | 2026-12-13 |
-| [datasets](./datasets/) | 3 entries | 2026-12-13 |
-| [events](./events/) | 2 entries | 2026-12-13 |
-| [forums](./forums/) | 5 entries | 2026-12-13 |
-| [meetups](./meetups/) | 1 entries | 2026-12-13 |
-| [newsletters](./newsletters/) | 7 entries | 2026-12-13 |
-| [people](./people/) | 25 entries | 2026-12-13 |
+| [chat](./chat/) | 6 entries | 2026-12-14 |
+| [creators](./creators/) | 9 entries | 2026-12-14 |
+| [datasets](./datasets/) | 3 entries | 2026-12-14 |
+| [events](./events/) | 2 entries | 2026-12-14 |
+| [forums](./forums/) | 5 entries | 2026-12-14 |
+| [meetups](./meetups/) | 1 entries | 2026-12-14 |
+| [newsletters](./newsletters/) | 7 entries | 2026-12-14 |
+| [people](./people/) | 25 entries | 2026-12-14 |
 
 ## Recently Added
 

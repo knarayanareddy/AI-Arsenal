@@ -2,7 +2,7 @@
 
 > A schema-first, Markdown-native knowledge base for AI engineering tools, projects, papers, architectures, tips, and build examples — designed for humans, LLMs, autonomous agents, and future UI/API consumers.
 
-AI Arsenal is built around one core idea: **structured knowledge is more useful than scattered lists**. Every curated entry is a Markdown file with validated YAML frontmatter, so the repository works as a browsable GitHub knowledge base today and as a generated static data API tomorrow.
+AI Arsenal is built around one core idea: **structured knowledge is more useful than scattered lists**. Every curated entry is a Markdown file with validated YAML frontmatter, so the repository works as a browsable GitHub knowledge base, a deployed static website (this repo's `web/` app, published to GitHub Pages), and a generated JSON data API.
 
 ---
 
@@ -125,10 +125,11 @@ Implemented and hardened:
 - ✅ GitHub workflows for PR validation and scheduled maintenance
 - ✅ Batched generated-data refresh policy to avoid git history pollution
 - ✅ Core content through launch bootstrap
+- ✅ Web UI in-repo (`web/`): three-pane catalogue, per-entry SSG pages, stack builder, RSS, command palette — deployed to GitHub Pages
+- ✅ Agent surface: `llms.txt`, `skill.md`, MCP manifest + zero-dependency server
 
 Intentionally separate/future:
 
-- ⏳ Web UI belongs in a separate future repository consuming `/data/*.json`
 - ⏳ Advanced integrations such as email digest providers, Cloudflare Workers API, VS Code extension, Discord bot, and mobile app are future phases
 
 ---
@@ -557,7 +558,7 @@ These principles guide repository structure, schema choices, automation, and con
 
 ### Is this a website?
 
-Not yet. This repository is the content and data layer. The future UI should be a separate repository that consumes `/data/*.json`.
+Yes — and it lives in this repository. `web/` is a Vite/React app deployed to GitHub Pages (`knarayanareddy.github.io/AI-Arsenal`), with per-entry pages pre-rendered at build time. The content and data layer (`content/`, `data/`) remains the source of truth the site is generated from, so the repo still works as a browsable GitHub knowledge base and a JSON API on its own.
 
 ### Why Markdown instead of a database?
 

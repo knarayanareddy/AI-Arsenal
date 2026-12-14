@@ -100,7 +100,6 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
   };
   const domain = getDomain();
   const fresh = freshness(item.last_reviewed);
-  const pkg = name.toLowerCase().replace(/\s+/g, '-');
 
   return (
     <div
@@ -118,25 +117,33 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
           {/* Subtle grid background */}
           <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:12px_12px]" />
 
-          {/* Mini Window Controls & Status */}
+          {/* Mini Window Controls & Content Status (real fields — the old
+              pane showed a fake "LIVE RUNTIME" badge and name-derived
+              pip/import lines; review P0: fabricated content) */}
           <div className="flex items-center justify-between relative z-10">
             <div className="flex items-center gap-1.5">
               <span className="size-2.5 rounded-full bg-rose-500/80 shadow-[0_0_6px_rgba(244,63,94,0.4)]" />
               <span className="size-2.5 rounded-full bg-amber-500/80 shadow-[0_0_6px_rgba(245,158,11,0.4)]" />
               <span className="size-2.5 rounded-full bg-emerald-500/80 shadow-[0_0_6px_rgba(16,185,129,0.4)]" />
             </div>
-            <div className="flex items-center gap-1.5 text-[13px] font-mono text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-2 py-0.5 rounded-full shadow-2xs">
-              <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>LIVE RUNTIME</span>
-            </div>
+            {item.enrichment_status ? (
+              <div className="text-[13px] font-mono text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-2 py-0.5 rounded-full shadow-2xs uppercase">
+                <span>{item.enrichment_status}</span>
+              </div>
+            ) : null}
           </div>
 
-          {/* Mini Interactive Code Viewport */}
+          {/* Real verdict + freshness instead of simulated code output */}
           <div className="relative z-10 font-mono text-[13px] leading-relaxed space-y-1 text-neutral-300">
-            <div className="text-sky-300 font-semibold truncate">$ pip install {pkg}</div>
-            <div className="text-neutral-500 text-[13px] truncate">import {pkg.replace(/-/g, '_')} as engine</div>
+            {item.verdict ? (
+              <div className="text-sky-300 font-semibold truncate">
+                verdict: {item.verdict.replace(/-/g, ' ')}
+              </div>
+            ) : (
+              <div className="text-neutral-500 truncate">no verdict recorded yet</div>
+            )}
             {fresh.label && (
-              <div className={`text-[13px] flex items-center gap-1.5 pt-0.5 ${TONE_TEXT[fresh.tone ?? 'fresh']}`}>
+              <div className={`text-[13px] flex items-center gap-1.5 ${TONE_TEXT[fresh.tone ?? 'fresh']}`}>
                 <span>● {fresh.label}</span>
               </div>
             )}

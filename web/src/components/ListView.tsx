@@ -286,6 +286,29 @@ export const ListView: React.FC<ListViewProps> = ({
 
   return (
     <div className="px-6 py-4 space-y-10 relative">
+      {/* Freshness legend — the NNd chip is colour-coded; this states what
+          the colours mean and that the date is the last editorial review
+          (review P1: colour-only meaning, unexplained). */}
+      <div
+        className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-mono text-dim dark:text-neutral-500 -mb-6"
+        aria-label="Freshness legend"
+      >
+        <span title="Reviewed within the last 30 days">
+          <span className="inline-block size-1.5 rounded-full bg-emerald-500 mr-1 align-middle" />
+          ≤30d fresh
+        </span>
+        <span title="Reviewed 31–90 days ago">
+          <span className="inline-block size-1.5 rounded-full bg-amber-500 mr-1 align-middle" />
+          31–90d aging
+        </span>
+        <span title="Not reviewed in over 90 days">
+          <span className="inline-block size-1.5 rounded-full bg-rose-500 mr-1 align-middle" />
+          &gt;90d stale
+        </span>
+        <span>
+          · NNd = days since last editorial review
+        </span>
+      </div>
       {sectionGroups.map((section) => (
         <section key={section.id} id={section.id} className="space-y-2">
           {/* Section header: number, title, description */}
@@ -311,7 +334,7 @@ export const ListView: React.FC<ListViewProps> = ({
               const isHovered = (hoveredItem?.id === item.id) || (activeHoverItem?.id === item.id);
               const statusPill = getStatusPill(item.enrichment_status);
               const fresh = freshness(item.last_reviewed);
-              const bestFor = item.best_for && item.best_for[0];
+              const bestFor = (item.best_when ?? item.best_for)?.[0];
 
               return (
                 <div

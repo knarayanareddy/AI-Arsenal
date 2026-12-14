@@ -1,6 +1,5 @@
 import React from 'react';
 import { 
-  User, 
   Plus, 
   Search, 
   Layers, 
@@ -46,15 +45,6 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label="Toggle menu"
         >
           <Menu className="size-4" />
-        </button>
-
-        {/* Log in button */}
-        <button
-          onClick={() => alert('AI Arsenal is an open-source public catalog. No login required to browse, explore, or query via WebMCP!')}
-          className="h-8 px-3 rounded-full glass-pill hover:bg-neutral-100/60 dark:hover:bg-white/[0.08] text-ink-2 dark:text-neutral-200 text-[13px] font-medium flex items-center gap-1.5 transition-all"
-        >
-          <User className="size-3.5 text-dim" />
-          <span>Log in</span>
         </button>
 
         {/* Plus / Submit button */}

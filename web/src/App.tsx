@@ -6,7 +6,6 @@ import { ListView } from './components/ListView';
 import { GridView } from './components/GridView';
 import { SplitPreviewPane } from './components/SplitPreviewPane';
 import { PreviewModal } from './components/PreviewModal';
-import { FloatingAdPill } from './components/FloatingAdPill';
 import { CommandPalette } from './components/CommandPalette';
 import { SubmitModal } from './components/SubmitModal';
 import { AgentModal } from './components/AgentModal';
@@ -623,9 +622,6 @@ export const App: React.FC = () => {
           onSelectItem={(it) => setSelectedItem(it)}
         />
       )}
-
-      {/* Floating Featured Pill */}
-      <FloatingAdPill onSelectItem={(it) => setSelectedItem(it)} allDocs={allLoadedItems} />
 
       {/* Global Cmd+K Search Command Palette */}
       <CommandPalette

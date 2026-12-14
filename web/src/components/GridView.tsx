@@ -24,8 +24,8 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
         const initial = name.slice(0, 2).toUpperCase();
         const statusStyle = item.enrichment_status ? STATUS_STYLES[item.enrichment_status] : undefined;
         const fresh = freshness(item.last_reviewed);
-        const bestFor = item.best_for && item.best_for[0];
-        const avoidIf = item.avoid_if && item.avoid_if[0];
+        const bestFor = (item.best_when ?? item.best_for)?.[0];
+        const avoidIf = (item.avoid_when ?? item.avoid_if)?.[0];
 
         return (
           <div
@@ -97,7 +97,7 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
 
             <div className="flex items-center justify-between pt-2 border-t border-neutral-100 dark:border-neutral-800/80 text-[13px]">
               <span className="text-neutral-400 font-mono text-[13px]">
-                {item.primary_language || item.license || 'open-source'}
+                {item.primary_language || item.license || (item.open_source ? 'open source' : '')}
               </span>
               <span className="text-sky-800 dark:text-sky-400 font-medium flex items-center gap-0.5 group-hover:underline">
                 Preview
