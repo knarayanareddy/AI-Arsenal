@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, SSG_ARTICLE_CSS, SITE_PAGE_CSS, escapeHtml } from './shared.js';
+import { SITE, SSG_ARTICLE_CSS, SITE_PAGE_CSS, escapeHtml, CSP_META } from './shared.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.resolve(here, '..');
@@ -13,6 +13,7 @@ export function sitePage(opts) {
   return `<!doctype html>
 <html lang="en">
 <head>
+  ${CSP_META}
   <meta charset="UTF-8">
   <base href="../../">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">

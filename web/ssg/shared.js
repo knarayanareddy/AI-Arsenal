@@ -4,6 +4,12 @@
 /** Canonical deploy URL (GitHub Pages project site). */
 export const SITE = 'https://knarayanareddy.github.io/AI-Arsenal';
 
+/** Content-Security-Policy for every generated page (review P1:
+ * CSP meta). 'unsafe-inline' covers the theme bootstrap + SSG inline
+ * scripts/styles; everything else is same-origin only. */
+export const CSP_META = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />`;
+
+
 /** Inline styles for the pre-hydration static article on entry pages.
  *  Independent of the Tailwind purge so it always applies, and dark-mode
  *  aware so no-JS crawlers and readers get a finished page. */
