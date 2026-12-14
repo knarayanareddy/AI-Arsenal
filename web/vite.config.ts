@@ -28,7 +28,13 @@ function serveRootData() {
   // renders body_html/body_text (entry bodies are SSG'd into their own
   // pages), so /data/list/<collection>.json serves the same rows with the
   // body fields stripped — ~5x smaller than the full files the SSG reads.
-  const SLIM_FIELDS = ['body_html', 'body_text', 'headings', 'word_count', 'reading_time_minutes'];
+  const SLIM_FIELDS = [
+    'body_html', 'body_text', 'headings', 'word_count', 'reading_time_minutes',
+    // Fields no web/ component reads (audited) — they only bloat the list
+    // payload (projects −18%, tools −10% vs. the previous slim set).
+    'enrichment_notes', 'buzz_sources', 'upstream_dependencies', 'downstream_consumers',
+    'section_path', 'corresponding_tool_entry', 'org_or_maintainer',
+  ];
   const slimJson = (raw: string): string | null => {
     let data: unknown;
     try {
