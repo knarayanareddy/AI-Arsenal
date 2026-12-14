@@ -48,6 +48,31 @@ function getStatusPill(status?: string): React.ReactNode {
   );
 }
 
+// Mechanical quality grade (completeness + freshness + link hygiene —
+// docs/editorial-rubric.md). Letter is the visible text; the score and
+// factor explanation live in the tooltip.
+const QUALITY_STYLES: Record<string, string> = {
+  A: 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900',
+  B: 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-900',
+  C: 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900',
+  D: 'text-orange-700 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/60 border-orange-200 dark:border-orange-900',
+  F: 'text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-900',
+};
+
+export function getQualityPill(entry: { quality_grade?: string; quality_score?: number }): React.ReactNode {
+  const grade = entry.quality_grade;
+  if (!grade || !QUALITY_STYLES[grade]) return null;
+  return (
+    <span
+      title={`Quality grade ${grade}${entry.quality_score != null ? ` · ${entry.quality_score}/100` : ''} — schema completeness, review freshness, link hygiene`}
+      className={`hidden sm:inline-block text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${QUALITY_STYLES[grade]}`}
+    >
+      <span className="sr-only">Quality grade </span>
+      {grade}
+    </span>
+  );
+}
+
 // Map entries to custom color and glyph
 function getItemIcon(item: EntryItem) {
   const name = item.name || item.title || item.id;
@@ -380,6 +405,7 @@ export const ListView: React.FC<ListViewProps> = ({
               const stars = item.github_stars;
               const isHovered = (hoveredItem?.id === item.id) || (activeHoverItem?.id === item.id);
               const statusPill = getStatusPill(item.enrichment_status);
+              const qualityPill = getQualityPill(item);
               const fresh = freshness(item.last_reviewed);
               const bestFor = (item.best_when ?? item.best_for)?.[0];
 
@@ -415,6 +441,7 @@ export const ListView: React.FC<ListViewProps> = ({
 
                     {/* Content status (draft/reviewed/verified) — review quick win */}
                     {statusPill}
+                    {qualityPill}
 
                     {/* Middle dot */}
                     <span className="text-dim dark:text-neutral-600 select-none">•</span>
