@@ -85,7 +85,7 @@ This is the flow-based orchestrator in content/tools/orchestration, sitting besi
 
 - [GitHub — PrefectHQ/prefect](https://github.com/PrefectHQ/prefect)
 - [Docs — docs.prefect.io](https://docs.prefect.io)
-- [Prefect Cloud](https://docs.prefect.io/cloud)
+- [Prefect Cloud](https://www.prefect.io/docs/cloud)
 
 ## Buzz & Reception
 
