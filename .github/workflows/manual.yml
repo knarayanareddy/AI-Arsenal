@@ -52,7 +52,7 @@ jobs:
       - name: Install web dependencies
         run: |
           cd web
-          npm ci
+          pnpm install --frozen-lockfile
       - name: Validate
         if: inputs.task == 'validate'
         run: pnpm run ci

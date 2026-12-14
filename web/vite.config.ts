@@ -135,8 +135,31 @@ function serveRootData() {
  * data/*.json into dist/data.
  */
 
+/**
+ * Build-only Content-Security-Policy meta (review P1: "CSP meta").
+ * Injected only for `vite build` so the dev server keeps its HMR
+ * websocket (connect-src 'self' would block ws:// in dev). Entry pages
+ * inherit the meta because the SSG shells are cut from dist/index.html;
+ * sitePage()/alternatives templates carry the same meta via CSP_META.
+ */
+const CSP_CONTENT =
+  "default-src 'self'; script-src 'self' 'unsafe-inline'; " +
+  "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; " +
+  "font-src 'self' data:; connect-src 'self'; form-action 'self'; " +
+  "base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'";
+function cspBuildOnly() {
+  return {
+    name: 'csp-build-only',
+    transformIndexHtml(html: string, ctx: { server?: unknown }) {
+      if (ctx.server) return html; // dev: no CSP (HMR websocket needs ws:)
+      const meta = `<meta http-equiv="Content-Security-Policy" content="${CSP_CONTENT}" />`;
+      return html.replace('<head>', `<head>\n    ${meta}`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), serveRootData(), entryPageSsg({ collections: COLLECTIONS }), alternativesSsg({ collections: COLLECTIONS }), stackPageSsg({ collections: COLLECTIONS }), sitePagesSsg({ collections: COLLECTIONS })],
+  plugins: [react(), cspBuildOnly(), serveRootData(), entryPageSsg({ collections: COLLECTIONS }), alternativesSsg({ collections: COLLECTIONS }), stackPageSsg({ collections: COLLECTIONS }), sitePagesSsg({ collections: COLLECTIONS })],
   base: './',
   server: {
     port: 3005,
