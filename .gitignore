@@ -144,3 +144,6 @@ data/.star-lock
 *.swp
 *.swo
 *~
+
+# Local working files (review sources) — never commit
+google_drive/

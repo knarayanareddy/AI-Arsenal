@@ -16,6 +16,7 @@ import { parsePath, getBase, entryPath, itemMatchesCollection, EntryRoute } from
 import { FilterBar } from './components/FilterBar';
 import { freshness } from './lib/freshness';
 import { sortItems, SortMode } from './lib/sort';
+import { buildCollectionSearch, searchItems } from './lib/search';
 import { HeroTasks, TaskId } from './components/HeroTasks';
 // Single source of truth for every count shown in the UI — imported at build
 // time from the generated data layer so the sidebar can never disagree with
@@ -228,24 +229,43 @@ export const App: React.FC = () => {
       });
   }, [activeVertical, reloadTick]);
 
-  // Pre-fetch projects and tools for immediate search
+  // Warm projects + tools AFTER first paint (review P1: "both prefetched
+  // on load — ~2.2 MB raw"). First load now fetches only the active
+  // vertical; the idle prefetch keeps Spotlight/palette hydration warm
+  // without competing with the initial render.
+  const prefetchStartedRef = useRef(false);
   useEffect(() => {
-    if (verticalData.projects.length === 0) {
-      loadCollection('projects')
-        .then((items) => {
-          setVerticalData((prev) => ({ ...prev, projects: items }));
-        })
-        .catch((err) => console.warn('Prefetch of projects dataset failed:', err));
-    }
-    if (verticalData.tools.length === 0) {
-      loadCollection('tools')
-        .then((items) => {
-          setVerticalData((prev) => ({ ...prev, tools: items }));
-        })
-        .catch((err) => console.warn('Prefetch of tools dataset failed:', err));
-    }
+    // Wait until the first vertical has actually loaded and painted —
+    // requestIdleCallback alone fires while the first fetch is still in
+    // flight (idle = no CPU work, not "everything loaded").
+    if (loading || prefetchStartedRef.current) return;
+    prefetchStartedRef.current = true;
+    const run = () => {
+      if (verticalData.projects.length === 0) {
+        loadCollection('projects')
+          .then((items) => setVerticalData((prev) => ({ ...prev, projects: items })))
+          .catch((err) => console.warn('Prefetch of projects dataset failed:', err));
+      }
+      if (verticalData.tools.length === 0) {
+        loadCollection('tools')
+          .then((items) => setVerticalData((prev) => ({ ...prev, tools: items })))
+          .catch((err) => console.warn('Prefetch of tools dataset failed:', err));
+      }
+    };
+    const w = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    const hasIdle = typeof w.requestIdleCallback === 'function';
+    const ric = hasIdle
+      ? w.requestIdleCallback!(run, { timeout: 4000 })
+      : window.setTimeout(run, 3000);
+    return () => {
+      if (hasIdle) w.cancelIdleCallback?.(ric);
+      else window.clearTimeout(ric);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [loading]);
 
   const allLoadedItems = useMemo(() => {
     return Object.values(verticalData).flat();
@@ -435,6 +455,10 @@ export const App: React.FC = () => {
     };
   }, [currentItems]);
 
+  // One search engine (review P1): FlexSearch over the loaded collection
+  // with the same tokenizers as the palette's global index.
+  const collectionSearch = useMemo(() => buildCollectionSearch(currentItems), [currentItems]);
+
   // Filter items by the active facet section (real field match) + facet filters
   const filteredItems = useMemo(() => {
     let items = currentItems;
@@ -444,14 +468,9 @@ export const App: React.FC = () => {
         items = items.filter((item) => facetValues(item, facet).includes(activeSection));
       }
     }
-    const q = filters.q.trim().toLowerCase();
+    const q = filters.q.trim();
     if (q) {
-      items = items.filter((item) => {
-        const title = (item.name || item.title || item.id).toLowerCase();
-        const desc = (item.description || item.summary || item.decision_summary || '').toLowerCase();
-        const tags = (item.tags || []).join(' ').toLowerCase();
-        return title.includes(q) || desc.includes(q) || tags.includes(q);
-      });
+      items = searchItems(collectionSearch, items, q);
     }
     if (filters.maturity) items = items.filter((i) => i.maturity === filters.maturity);
     if (filters.language) items = items.filter((i) => i.primary_language === filters.language);
@@ -467,7 +486,7 @@ export const App: React.FC = () => {
       });
     }
     return items;
-  }, [currentItems, activeSection, activeVertical, sectionDefs, filters]);
+  }, [currentItems, collectionSearch, activeSection, activeVertical, sectionDefs, filters]);
 
   const sortedItems = useMemo(() => sortItems(filteredItems, sortMode), [filteredItems, sortMode]);
 

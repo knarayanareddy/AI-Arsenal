@@ -4,6 +4,7 @@ import FlexSearch from 'flexsearch';
 import { EntryItem, VerticalId } from '../types';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { getBase } from '../router';
+import { buildCollectionSearch, searchItems } from '../lib/search';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -43,6 +44,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     () => new Map(allDocs.map((item) => [item.id, item])),
     [allDocs]
   );
+
+  // Same engine as the in-list filter — the pre-index fallback must not
+  // behave differently from the list (review P1: "two search behaviours").
+  const fallbackSearch = useMemo(() => buildCollectionSearch(allDocs), [allDocs]);
 
   // Guarded by a ref (not indexState) so the idle→loading state change
   // cannot re-run the effect and cancel its own in-flight fetch.
@@ -153,12 +158,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     ? allDocs.slice(0, 15)
     : indexState === 'ready'
       ? searchIndex(normalizedQuery).slice(0, 30)
-      : allDocs.filter((doc) => {
-          const title = (doc.name || doc.title || doc.id).toLowerCase();
-          const desc = (doc.description || doc.summary || doc.decision_summary || '').toLowerCase();
-          const tags = (doc.tags || []).join(' ').toLowerCase();
-          return title.includes(normalizedQuery) || desc.includes(normalizedQuery) || tags.includes(normalizedQuery);
-        }).slice(0, 30);
+      : searchItems(fallbackSearch, allDocs, normalizedQuery).slice(0, 30);
 
   const getVerticalIcon = (item: EntryItem) => {
     if (item.approaches) return GitFork;

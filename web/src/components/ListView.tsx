@@ -203,6 +203,48 @@ export const ListView: React.FC<ListViewProps> = ({
     return result;
   }, [items, vertical]);
 
+  // ---- Incremental rendering (review P1: the full list mounted every row
+  // at once — 511 projects, 500+ tools in one pass). Budget the DOM: render
+  // the first CHUNK rows, grow when the sentinel scrolls into view, reset
+  // on every filter/sort change. The data itself stays complete.
+  const CHUNK = 60;
+  const [renderLimit, setRenderLimit] = useState(CHUNK);
+  useEffect(() => {
+    setRenderLimit(CHUNK);
+  }, [items]);
+
+  const { renderGroups, hiddenCount } = React.useMemo(() => {
+    let budget = renderLimit;
+    const groups: SectionGroup[] = [];
+    for (const g of sectionGroups) {
+      if (budget <= 0) break;
+      const slice = g.items.slice(0, budget);
+      budget -= slice.length;
+      groups.push({ ...g, items: slice });
+    }
+    const rendered = groups.reduce((n, g) => n + g.items.length, 0);
+    return { renderGroups: groups, hiddenCount: Math.max(0, items.length - rendered) };
+  }, [sectionGroups, renderLimit, items.length]);
+
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (hiddenCount <= 0) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setRenderLimit(items.length); // no observer: show everything
+      return;
+    }
+    const node = sentinelRef.current;
+    if (!node) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) setRenderLimit((prev) => prev + CHUNK);
+      },
+      { rootMargin: '400px 0px' }
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [hiddenCount, items.length]);
+
   const [hoveredItem, setHoveredItem] = useState<EntryItem | null>(null);
   const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null);
   const hideTimeoutRef = useRef<any>(null);
@@ -309,7 +351,7 @@ export const ListView: React.FC<ListViewProps> = ({
           · NNd = days since last editorial review
         </span>
       </div>
-      {sectionGroups.map((section) => (
+      {renderGroups.map((section) => (
         <section key={section.id} id={section.id} className="space-y-2">
           {/* Section header: number, title, description */}
           <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-2.5 pb-2 border-b border-neutral-100 dark:border-neutral-800/80">
@@ -422,6 +464,16 @@ export const ListView: React.FC<ListViewProps> = ({
           </div>
         </section>
       ))}
+
+      {/* Incremental-render sentinel: intersecting loads the next chunk. */}
+      {hiddenCount > 0 && (
+        <div
+          ref={sentinelRef}
+          className="py-6 text-center text-[13px] font-mono text-dim dark:text-neutral-500"
+        >
+          Showing {items.length - hiddenCount} of {items.length} — scroll for more
+        </div>
+      )}
 
       {/* Floating Hover & Scroll Preview Popover Card */}
       {hoveredItem && (
