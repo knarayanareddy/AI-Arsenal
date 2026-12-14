@@ -22,6 +22,10 @@ function makeProps(overrides: Partial<Parameters<typeof FilterBar>[0]> = {}) {
     onSelectReviewed: vi.fn(),
     onClearFilters: vi.fn(),
     hasActiveFilters: false,
+    resultCount: 3,
+    totalCount: 10,
+    sortMode: 'recommended' as const,
+    onSortChange: vi.fn(),
     ...overrides,
   };
 }
@@ -43,19 +47,57 @@ describe('FilterBar', () => {
     expect(props.onSearchChange).toHaveBeenCalledWith('');
   });
 
-  it('routes facet selections to their callbacks', () => {
+  it('routes facet selections from the chip menu to their callbacks', () => {
     const props = makeProps();
     render(<FilterBar {...props} />);
-    fireEvent.change(screen.getByLabelText('Filter by maturity'), {
-      target: { value: 'production' },
-    });
+    fireEvent.click(screen.getByRole('button', { name: /^Maturity/ }));
+    fireEvent.click(screen.getByRole('option', { name: /Maturity: production/ }));
     expect(props.onSelectMaturity).toHaveBeenCalledWith('production');
+  });
+
+  it('closes the chip menu after choosing', () => {
+    const props = makeProps();
+    render(<FilterBar {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Maturity/ }));
+    expect(screen.getByRole('option', { name: /Maturity: beta/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole('option', { name: /Maturity: beta/ }));
+    expect(screen.queryByRole('option', { name: /Maturity: beta/ })).toBeNull();
   });
 
   it('hides single-option facets (nothing to choose)', () => {
     render(<FilterBar {...makeProps()} />);
-    expect(screen.queryByLabelText('Filter by license')).toBeNull();
-    expect(screen.queryByLabelText('Filter by cost model')).toBeNull();
+    expect(screen.queryByRole('button', { name: /^License/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Cost/ })).toBeNull();
+  });
+
+  it('shows the result count', () => {
+    render(<FilterBar {...makeProps()} />);
+    expect(screen.getByText('3 of 10 shown')).toBeTruthy();
+  });
+
+  it('exposes a sort control that reports the chosen mode', () => {
+    const props = makeProps();
+    render(<FilterBar {...props} />);
+    // default sort always visible with its current value
+    expect(screen.getByText('Sort: Recommended')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Sort: Recommended' }));
+    fireEvent.click(screen.getByRole('option', { name: /Name A–Z/ }));
+    expect(props.onSortChange).toHaveBeenCalledWith('name');
+  });
+
+  it('lists active filters as removable pills', () => {
+    const props = makeProps({
+      selectedMaturity: 'production',
+      selectedReviewed: '30',
+      hasActiveFilters: true,
+    });
+    render(<FilterBar {...props} />);
+    // chip + pill share label text — assert inside the Active filters row
+    const pills = screen.getByLabelText('Active filters');
+    expect(pills.textContent).toContain('Maturity: production');
+    expect(pills.textContent).toContain('Verified ≤30d');
+    fireEvent.click(screen.getByLabelText('Clear maturity filter'));
+    expect(props.onSelectMaturity).toHaveBeenCalledWith('');
   });
 
   it('offers Reset filters only when a filter is active', () => {

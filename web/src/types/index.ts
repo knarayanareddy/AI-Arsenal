@@ -67,6 +67,7 @@ export interface EntryItem {
   best_when?: string[];
   avoid_when?: string[];
   open_source?: boolean;
+  added_date?: string;
   url?: string;
   path?: string;
   tldr?: string;

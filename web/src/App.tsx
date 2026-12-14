@@ -15,6 +15,8 @@ import Lenis from 'lenis';
 import { parsePath, getBase, entryPath, itemMatchesCollection, EntryRoute } from './router';
 import { FilterBar } from './components/FilterBar';
 import { freshness } from './lib/freshness';
+import { sortItems, SortMode } from './lib/sort';
+import { HeroTasks, TaskId } from './components/HeroTasks';
 // Single source of truth for every count shown in the UI — imported at build
 // time from the generated data layer so the sidebar can never disagree with
 // data/stats.json (review finding: hand-typed counts drifted to 199/201/200+).
@@ -403,6 +405,25 @@ export const App: React.FC = () => {
   const clearFilters = () =>
     updateFilters({ q: '', maturity: '', language: '', license: '', cost: '', reviewed: '' });
 
+  // Default ordering (review P1): verdict → freshness → stars, shareable
+  // via ?sort= alongside the filter params.
+  const [sortMode, setSortMode] = useState<SortMode>(() => {
+    const v = new URLSearchParams(window.location.search).get('sort');
+    return v === 'newest' || v === 'name' || v === 'stars' ? v : 'recommended';
+  });
+  const updateSort = (mode: SortMode) => {
+    setSortMode(mode);
+    const sp = new URLSearchParams(window.location.search);
+    if (mode === 'recommended') sp.delete('sort');
+    else sp.set('sort', mode);
+    const qs = sp.toString();
+    window.history.replaceState(
+      '',
+      '',
+      window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash
+    );
+  };
+
   const filterOptions = useMemo(() => {
     const uniq = (field: 'maturity' | 'primary_language' | 'license' | 'cost_model') =>
       [...new Set(currentItems.map((i) => i[field]).filter((v): v is string => typeof v === 'string' && v.length > 0))].sort();
@@ -448,9 +469,23 @@ export const App: React.FC = () => {
     return items;
   }, [currentItems, activeSection, activeVertical, sectionDefs, filters]);
 
+  const sortedItems = useMemo(() => sortItems(filteredItems, sortMode), [filteredItems, sortMode]);
+
   const totalCatalogEntries = useMemo(() => {
     return Object.values(counts).reduce((a, b) => a + b, 0);
   }, [counts]);
+
+  // Task entry points (hero): jump straight into a useful, real slice of
+  // the catalogue — section facet for vector DBs, honest text queries for
+  // the other two (they match title/description/tags like the in-view
+  // filter does).
+  const handleTask = (id: TaskId) => {
+    setActiveVertical('tools');
+    setActiveSection(id === 'vector-db' ? 'vector-search' : '');
+    clearFilters();
+    if (id === 'agent-framework') updateFilters({ q: 'agent' });
+    if (id === 'rag-stack') updateFilters({ q: 'rag' });
+  };
 
   return (
     <div className="min-h-screen text-neutral-900 dark:text-neutral-100 font-sans selection:bg-sky-500 selection:text-white">
@@ -505,7 +540,7 @@ export const App: React.FC = () => {
             dataAsOf={String((statsData as { generated_at?: string }).generated_at || '')}
             onOpenCommandPalette={() => setCommandPaletteOpen(true)}
             onOpenExplorePreview={() => {
-              const currentList = filteredItems.length > 0 ? filteredItems : currentItems;
+              const currentList = sortedItems.length > 0 ? sortedItems : currentItems;
               if (currentList.length > 0) setSelectedItem(currentList[0]);
             }}
             onOpenSubmitModal={() => setSubmitModalOpen(true)}
@@ -515,6 +550,9 @@ export const App: React.FC = () => {
             isDark={isDark}
             onToggleTheme={() => setIsDark((prev) => !prev)}
           />
+
+          {/* Value prop + task entry points (home routes only) */}
+          {!initialRoute && <HeroTasks onTask={handleTask} />}
 
           {/* Top Spotlight Carousel Banner */}
           <SpotlightBanner onSelectItem={(it) => setSelectedItem(it)} allDocs={allLoadedItems} />
@@ -543,6 +581,10 @@ export const App: React.FC = () => {
             onSelectReviewed={(reviewed) => updateFilters({ reviewed })}
             onClearFilters={clearFilters}
             hasActiveFilters={Object.values(filters).some(Boolean)}
+            resultCount={sortedItems.length}
+            totalCount={currentItems.length}
+            sortMode={sortMode}
+            onSortChange={updateSort}
           />
 
           {/* Main List or Split or Grid Section */}
@@ -573,7 +615,7 @@ export const App: React.FC = () => {
                 {/* Left column: List view */}
                 <div className="flex-1 min-w-0">
                   <ListView
-                    items={filteredItems}
+                    items={sortedItems}
                     vertical={activeVertical}
                     activeSection={activeSection}
                     onSelectItem={(it) => setSelectedItem(it)}
@@ -587,14 +629,14 @@ export const App: React.FC = () => {
                 {/* Right column: Sticky live auto-preview pane on scroll */}
                 <div className="hidden xl:block w-[380px] shrink-0 pr-6 pt-3 sticky top-16 self-start">
                   <SplitPreviewPane
-                    item={activeScrollItem || filteredItems[0] || null}
+                    item={activeScrollItem || sortedItems[0] || null}
                     onOpenFullModal={(it) => setSelectedItem(it)}
                   />
                 </div>
               </div>
             ) : viewMode === 'list' ? (
               <ListView
-                items={filteredItems}
+                items={sortedItems}
                 vertical={activeVertical}
                 activeSection={activeSection}
                 onSelectItem={(it) => setSelectedItem(it)}
@@ -605,7 +647,7 @@ export const App: React.FC = () => {
               />
             ) : (
               <GridView
-                items={filteredItems}
+                items={sortedItems}
                 onSelectItem={(it) => setSelectedItem(it)}
               />
             )}
@@ -617,7 +659,7 @@ export const App: React.FC = () => {
       {selectedItem && (
         <PreviewModal
           item={selectedItem}
-          allItems={filteredItems.length > 0 ? filteredItems : currentItems}
+          allItems={sortedItems.length > 0 ? sortedItems : currentItems}
           onClose={() => setSelectedItem(null)}
           onSelectItem={(it) => setSelectedItem(it)}
         />
