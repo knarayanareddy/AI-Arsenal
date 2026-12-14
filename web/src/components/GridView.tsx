@@ -1,11 +1,13 @@
 import React from 'react';
-import { Star, ArrowUpRight } from 'lucide-react';
+import { Star, ArrowUpRight, GitCompare } from 'lucide-react';
 import { EntryItem } from '../types';
 import { freshness, TONE_TEXT, TONE_DOT } from '../lib/freshness';
 
 interface GridViewProps {
   items: EntryItem[];
   onSelectItem: (item: EntryItem) => void;
+  compareIds?: string[];
+  onToggleCompare?: (id: string) => void;
 }
 
 const STATUS_STYLES: Record<string, string> = {
@@ -14,7 +16,7 @@ const STATUS_STYLES: Record<string, string> = {
   verified: 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900',
 };
 
-export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
+export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem, compareIds, onToggleCompare }) => {
   return (
     <div className="px-6 py-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {items.map((item) => {
@@ -47,6 +49,25 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem }) => {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
+                  {onToggleCompare && (
+                    <button
+                      type="button"
+                      aria-pressed={compareIds?.includes(item.id) ?? false}
+                      aria-label={`Compare ${name}`}
+                      title="Add to comparison"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleCompare(item.id);
+                      }}
+                      className={`p-1 rounded border transition-all tap ${
+                        compareIds?.includes(item.id)
+                          ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-300 dark:border-sky-700 text-sky-700 dark:text-sky-300'
+                          : 'border-neutral-200 dark:border-neutral-700 text-neutral-400 dark:text-neutral-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
+                      }`}
+                    >
+                      <GitCompare className="size-3.5" />
+                    </button>
+                  )}
                   {fresh.days !== null && (
                     <span
                       title={`Last verified ${item.last_reviewed}`}

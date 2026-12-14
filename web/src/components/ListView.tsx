@@ -6,6 +6,7 @@ import {
 import { EntryItem, VerticalId } from '../types';
 import { freshness, TONE_TEXT, TONE_DOT } from '../lib/freshness';
 import { HoverPreviewCard } from './HoverPreviewCard';
+import { GitCompare } from 'lucide-react';
 
 interface SectionGroup {
   id: string;
@@ -22,6 +23,8 @@ interface ListViewProps {
   onSelectItem: (item: EntryItem) => void;
   activeHoverItem?: EntryItem | null;
   onHoverItemChange?: (item: EntryItem | null) => void;
+  compareIds?: string[];
+  onToggleCompare?: (id: string) => void;
 }
 
 // Small content-status pill so readers can tell reviewed entries from
@@ -69,6 +72,8 @@ export const ListView: React.FC<ListViewProps> = ({
   onSelectItem,
   activeHoverItem,
   onHoverItemChange,
+  compareIds,
+  onToggleCompare,
 }) => {
   // Group items into numbered sections
   const sectionGroups: SectionGroup[] = React.useMemo(() => {
@@ -448,6 +453,28 @@ export const ListView: React.FC<ListViewProps> = ({
                       <span className="hidden md:inline-block text-[13px] font-mono text-muted dark:text-neutral-400 px-2 py-0.5 rounded-md glass-pill">
                         {item.primary_language}
                       </span>
+                    )}
+
+                    {/* Compare toggle (tray: pick 2–4 → side-by-side) */}
+                    {onToggleCompare && (
+                      <button
+                        type="button"
+                        aria-pressed={compareIds?.includes(item.id) ?? false}
+                        aria-label={`Compare ${name}`}
+                        title="Add to comparison"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleCompare(item.id);
+                        }}
+                        className={`hidden sm:inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-full border transition-all tap ${
+                          compareIds?.includes(item.id)
+                            ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-300 dark:border-sky-700 text-sky-700 dark:text-sky-300'
+                            : 'border-neutral-200 dark:border-neutral-700 text-neutral-400 dark:text-neutral-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
+                        }`}
+                      >
+                        <GitCompare className="size-3" />
+                        {compareIds?.includes(item.id) ? 'Selected' : 'Compare'}
+                      </button>
                     )}
 
                     {/* Preview Badge hint */}

@@ -17,6 +17,9 @@ import { FilterBar } from './components/FilterBar';
 import { freshness } from './lib/freshness';
 import { sortItems, SortMode } from './lib/sort';
 import { buildCollectionSearch, searchItems } from './lib/search';
+import { addCompareSelection, COMPARE_CAP } from './lib/compare';
+import { CompareTray } from './components/CompareTray';
+import { CompareModal } from './components/CompareModal';
 import { HeroTasks, TaskId } from './components/HeroTasks';
 // Single source of truth for every count shown in the UI — imported at build
 // time from the generated data layer so the sidebar can never disagree with
@@ -109,6 +112,10 @@ export const App: React.FC = () => {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
   const [agentModalOpen, setAgentModalOpen] = useState<boolean>(false);
   const [submitModalOpen, setSubmitModalOpen] = useState<boolean>(false);
+  // Compare tray (review: pick 2–4 → side-by-side). Selection is scoped to
+  // the active vertical — switching sections clears it.
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareModalOpen, setCompareModalOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   // ---- Collection loading (shared by verticals, prefetch, deep links) ----
@@ -204,6 +211,11 @@ export const App: React.FC = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeVertical, verticalData]);
+
+  useEffect(() => {
+    setCompareIds([]);
+    setCompareModalOpen(false);
+  }, [activeVertical]);
 
   // Load current vertical data
   useEffect(() => {
@@ -459,6 +471,15 @@ export const App: React.FC = () => {
   // with the same tokenizers as the palette's global index.
   const collectionSearch = useMemo(() => buildCollectionSearch(currentItems), [currentItems]);
 
+  const toggleCompare = (id: string) => {
+    setCompareIds((prev) => addCompareSelection(prev, id, COMPARE_CAP));
+  };
+
+  // Selection order = column order in the modal.
+  const compareItems = compareIds
+    .map((id) => currentItems.find((i) => i.id === id))
+    .filter((i): i is EntryItem => Boolean(i));
+
   // Filter items by the active facet section (real field match) + facet filters
   const filteredItems = useMemo(() => {
     let items = currentItems;
@@ -642,6 +663,8 @@ export const App: React.FC = () => {
                     onHoverItemChange={(it) => {
                       if (it) setActiveScrollItem(it);
                     }}
+                    compareIds={compareIds}
+                    onToggleCompare={toggleCompare}
                   />
                 </div>
 
@@ -663,16 +686,34 @@ export const App: React.FC = () => {
                 onHoverItemChange={(it) => {
                   if (it) setActiveScrollItem(it);
                 }}
+                compareIds={compareIds}
+                onToggleCompare={toggleCompare}
               />
             ) : (
               <GridView
                 items={sortedItems}
                 onSelectItem={(it) => setSelectedItem(it)}
+                compareIds={compareIds}
+                onToggleCompare={toggleCompare}
               />
             )}
           </div>
         </main>
       </div>
+
+      {/* Compare tray + side-by-side modal (review: pick 2–4) */}
+      <CompareTray
+        items={compareItems}
+        onRemove={(id) => setCompareIds((prev) => prev.filter((x) => x !== id))}
+        onCompare={() => setCompareModalOpen(true)}
+        onClear={() => {
+          setCompareIds([]);
+          setCompareModalOpen(false);
+        }}
+      />
+      {compareModalOpen && compareItems.length >= 2 && (
+        <CompareModal items={compareItems} onClose={() => setCompareModalOpen(false)} />
+      )}
 
       {/* Live Interactive Preview Modal (⌘ E / Row Click) */}
       {selectedItem && (
