@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Transferable Visual Models From Natural Language Supervision · AI Arsenal</title>
+    <meta name="description" content="CLIP: contrastive training on 400M web image-text pairs yields a shared vision-language embedding space enabling zero-shot classification — the component that underlies multimodal LLM vision encoders," />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/radford-2021-clip/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Learning Transferable Visual Models From Natural Language Supervision · AI Arsenal">
+    <meta property="og:description" content="CLIP: contrastive training on 400M web image-text pairs yields a shared vision-language embedding space enabling zero-shot classification — the component that underlies multimodal LLM vision encoders,">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/radford-2021-clip/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Learning Transferable Visual Models From Natural Language Supervision · AI Arsenal">
+    <meta name="twitter:description" content="CLIP: contrastive training on 400M web image-text pairs yields a shared vision-language embedding space enabling zero-shot classification — the component that underlies multimodal LLM vision encoders,">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Learning Transferable Visual Models From Natural Language Supervision · AI Arsenal","description":"CLIP: contrastive training on 400M web image-text pairs yields a shared vision-language embedding space enabling zero-shot classification — the component that underlies multimodal LLM vision encoders,","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/radford-2021-clip/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Learning Transferable Visual Models From Natural Language Supervision</h1><p class="ssg-lede">CLIP: contrastive training on 400M web image-text pairs yields a shared vision-language embedding space enabling zero-shot classification — the component that underlies multimodal LLM vision encoders,</p><div class="ssg-body"><h2>Overview</h2>
+<p>CLIP asked whether raw web image-caption pairs could replace hand-labeled datasets as vision supervision, and answered decisively: a simple contrastive objective — align matching image/text embeddings, repel mismatched ones — over 400M pairs produces a model that classifies images zero-shot by comparing them against text prompts ("a photo of a dog"). The resulting joint embedding space, more than the classification result, is why CLIP became infrastructure: it is the standard bridge between pixels and language.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>CLIP-style encoders are the vision front-end of most multimodal LLMs (the LLaVA lineage and many production VLM stacks bolt an LLM onto a CLIP-family encoder), and CLIP guidance/scoring shaped the text-to-image generation era</li>
+<li>For practitioners, CLIP embeddings are the workhorse of cross-modal retrieval — image search by text query in a vector database is usually CLIP or a descendant</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Three tightly coupled ideas: (1) natural language as supervision — captions carry richer, freer signal than class labels; (2) contrastive learning as the scalable objective — predicting which caption goes with which image (batch-level alignment) rather than generating captions, which proved far more compute-efficient; (3) zero-shot transfer via prompting — classification reframed as retrieval against class-name prompts, making the model task-agnostic at inference.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Zero-shot CLIP matched fully supervised ResNet-50 on ImageNet without seeing any ImageNet training labels (2021)</li>
+<li>Across 27 datasets, zero-shot CLIP was competitive with supervised linear probes on task-specific features, with especially strong distribution-shift robustness (ImageNet variants) (2021)</li>
+<li>Prompt engineering and ensembling ("a photo of a {label}") measurably improved zero-shot accuracy — an early, influential demonstration of prompting as a lever (2021)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Dual encoders — an image encoder (ResNet or ViT variants) and a text transformer — trained with a symmetric InfoNCE loss over 32,768-pair batches from WIT-400M, a web-crawled image-text corpus built for the paper. Evaluation centered on zero-shot transfer across 27 classification datasets plus linear-probe comparisons and robustness suites, with the ViT-L/14 variant as the flagship.</p>
+<h2>Practical Applicability</h2>
+<p>Directly usable today: open CLIP variants power production image search, content moderation, dataset curation (LAION was filtered with CLIP scores), and zero-shot labeling pipelines; the encoder family remains the default vision tower when assembling or fine-tuning a VLM. When choosing an embedding model for cross-modal retrieval, CLIP descendants (OpenCLIP, SigLIP) are the standard candidates.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Zero-shot CLIP underperforms on fine-grained, counting, and compositional tasks (its embedding is bag-of-concepts-like — "a red cube on a blue sphere" vs. the reverse is notoriously hard), and inherits web-data biases the paper itself documents. The original WIT-400M corpus was never released, making exact reproduction impossible; open reproductions substituted their own corpora. Later encoders (SigLIP's sigmoid loss) improved on the recipe.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Thoroughly reproduced in the open: OpenCLIP replicated and exceeded the results on public data (LAION-400M/5B), validating the method independently of OpenAI's corpus. Follow-ups span SigLIP (better loss), EVA-CLIP (scaled training), and the entire VLM lineage (Flamingo, LLaVA, and production multimodal models) that consumes CLIP-family encoders; CLIP score became a standard text-image alignment metric.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The architectural bridge behind the multimodal entries: vision-language projects in projects/multimodal/ and the <code>gemma-team-2026-gemma4</code> entry's vision stack (architectures/) descend from this design. Its contrastive dual-encoder pattern is also the conceptual sibling of text embedding models covered in <code>reimers-2019-sentence-bert</code> (retrieval-and-memory/).</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2103.00020" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2103.00020" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/openai/CLIP" rel="noopener noreferrer nofollow" target="_blank">Code (openai/CLIP)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

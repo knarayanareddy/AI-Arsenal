@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenClaw · AI Arsenal</title>
+    <meta name="description" content="Self-hosted personal AI agent that runs on your own hardware and reaches you through messaging channels you already use" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/openclaw/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenClaw · AI Arsenal">
+    <meta property="og:description" content="Self-hosted personal AI agent that runs on your own hardware and reaches you through messaging channels you already use">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/openclaw/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenClaw · AI Arsenal">
+    <meta name="twitter:description" content="Self-hosted personal AI agent that runs on your own hardware and reaches you through messaging channels you already use">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenClaw · AI Arsenal","description":"Self-hosted personal AI agent that runs on your own hardware and reaches you through messaging channels you already use","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/openclaw/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenClaw</h1><p class="ssg-lede">Self-hosted personal AI agent that runs on your own hardware and reaches you through messaging channels you already use</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenClaw is a self-hosted personal AI assistant written in TypeScript that runs as a long-lived process on hardware the operator controls. Its distinguishing design choice is the boundary it draws between the agent core and the surfaces it speaks through: channel adapters translate inbound messages from messaging platforms into a common turn representation, the core reasons over accumulated state, and a skill registry supplies capabilities that are discovered and loaded at runtime instead of being compiled into the binary. The repository carries the <code>own-your-data</code> and <code>personal</code> topics alongside <code>crustacean</code> and <code>molty</code>, and reached roughly 388,700 stars within ten months of its 2025-11-24 creation.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>It is the clearest public example of a category the catalogue otherwise under-documents: the always-on personal agent, as opposed to the session-scoped coding agent or the request-scoped RAG service. Every other agent-system entry here assumes you invoke it and collect a result. OpenClaw assumes the process never stops, which moves the engineering weight onto state persistence, credential handling, and message-channel backpressure — a different problem set from the frameworks in <a href="../frameworks/_index.md" rel="noopener noreferrer nofollow" target="_blank">Frameworks</a>, and one worth having a named reference implementation for.</p>
+<h2>Architecture</h2>
+<p>The runtime is a Node.js process exposing an event loop over channel adapters, one per messaging surface, each normalising delivery receipts, threading, and rate limits into a shared turn abstraction. Conversation state is persisted locally, which is what makes the <code>own-your-data</code> claim structural rather than a privacy policy. Capabilities arrive through a community-contributed skill registry: a skill declares the tools it exposes and the triggers that should route to it, so adding a capability does not require patching the core. Model access is provider-agnostic, which in practice means it is commonly pointed at a local runtime such as Ollama or at a hosted API behind an abstraction that keeps the key in the operator's environment rather than in the agent's code.</p>
+<h2>Ecosystem Position</h2>
+<p>It sits alongside self-hosted chat surfaces like <a href="./anythingllm.md" rel="noopener noreferrer nofollow" target="_blank">AnythingLLM</a>, <a href="./librechat.md" rel="noopener noreferrer nofollow" target="_blank">LibreChat</a>, and <a href="./khoj.md" rel="noopener noreferrer nofollow" target="_blank">Khoj</a> rather than competing with them directly: those are primarily interfaces a human opens, while OpenClaw is a process that initiates and persists across channels. The nearest structural comparison is <a href="../../tools/dx-and-tooling/goose.md" rel="noopener noreferrer nofollow" target="_blank">Goose</a>, which shares the extension-registry idea but targets a developer's terminal session instead of a messaging surface. Its skill registry complements memory layers such as <a href="../../tools/orchestration/mem0.md" rel="noopener noreferrer nofollow" target="_blank">Mem0</a>, which can supply recall without the agent owning a persistence design. It is not a multi-agent orchestration framework — there is no graph runtime or crew abstraction to compare against <a href="../frameworks/langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a>.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">git clone https://github.com/openclaw/openclaw
+cd openclaw
+npm install
+cp .env.example .env   # set model provider credentials and channel tokens
+npm run dev            # starts the long-lived agent process
+</code></pre>
+<p>Channel adapters are configured individually, so a first deployment normally enables one surface before the rest.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Personal assistant on owned infrastructure</strong> — one process reachable from several messaging apps, with transcripts and credentials staying on the host.</li>
+<li><strong>Reference implementation study</strong> — reading the adapter/skill split before designing your own channel-facing agent process.</li>
+<li><strong>Household or small-team automation</strong> — scheduled and triggered tasks that need conversational context to survive restarts.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The channel-adapter abstraction is the genuinely reusable idea: inbound surfaces are isolated behind one turn type, so a new messenger does not touch the reasoning core.</li>
+<li>Runtime-loaded skills keep the binary small and let capability growth happen outside the core release cycle.</li>
+<li>Local-first state means the deployment story is a single process plus a disk, with no managed database in the critical path.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>A single process holding messaging credentials, local file access, and tool execution has one security boundary. There is no per-tenant model, so this is an operator's machine, not a shared service.</li>
+<li>The skill registry is community-supplied, which shifts supply-chain review onto the operator; a malicious skill executes with the agent's privileges.</li>
+<li>Very high star velocity on a young repository means the process model and configuration surface are still moving, so upgrade paths between releases are not yet a settled contract.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Catalogued as an agent-system because it is something you deploy and keep running, not a library you import. For the library side of the same problem, see <a href="../frameworks/_index.md" rel="noopener noreferrer nofollow" target="_blank">Frameworks</a>; for browser automation that an agent like this might call, see <a href="./browser-use.md" rel="noopener noreferrer nofollow" target="_blank">Browser Use</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/openclaw/openclaw" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/openclaw/openclaw#readme" rel="noopener noreferrer nofollow" target="_blank">README and deployment notes</a></li>
+</ul>
+<hr />
+<p><em>Verified 2026-09-03 against the GitHub API by @maintainer — enrichment_status: draft. 388,702 stars, 81,624 forks, TypeScript, last commit 2026-09-03. Licence recorded as MIT from the repository LICENSE file, which the GitHub API reports as NOASSERTION.</em></p>
+</div></article></div>
+  </body>
+</html>

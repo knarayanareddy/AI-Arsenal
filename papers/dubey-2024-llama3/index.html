@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Llama 3 Herd of Models · AI Arsenal</title>
+    <meta name="description" content="Documented Meta's dense 405B-parameter Llama 3 herd as an open-weight family competitive with GPT-4 -- the reference technical report for an open-weight family, though Meta's current line has moved to" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/dubey-2024-llama3/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The Llama 3 Herd of Models · AI Arsenal">
+    <meta property="og:description" content="Documented Meta's dense 405B-parameter Llama 3 herd as an open-weight family competitive with GPT-4 -- the reference technical report for an open-weight family, though Meta's current line has moved to">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/dubey-2024-llama3/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="The Llama 3 Herd of Models · AI Arsenal">
+    <meta name="twitter:description" content="Documented Meta's dense 405B-parameter Llama 3 herd as an open-weight family competitive with GPT-4 -- the reference technical report for an open-weight family, though Meta's current line has moved to">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The Llama 3 Herd of Models · AI Arsenal","description":"Documented Meta's dense 405B-parameter Llama 3 herd as an open-weight family competitive with GPT-4 -- the reference technical report for an open-weight family, though Meta's current line has moved to","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/dubey-2024-llama3/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>The Llama 3 Herd of Models</h1><p class="ssg-lede">Documented Meta's dense 405B-parameter Llama 3 herd as an open-weight family competitive with GPT-4 -- the reference technical report for an open-weight family, though Meta's current line has moved to</p><div class="ssg-body"><h2>Overview</h2>
+<p>This technical report documents the Llama 3 herd — a dense (non-mixture-of-experts) Transformer family topping out at 405B parameters, trained with an emphasis on data quality and scale rather than architectural novelty, that Meta reported as delivering quality comparable to GPT-4 across a broad range of tasks while remaining fully open-weight. <code>result_status: foundational</code> here specifically means "superseded in practice but still required knowledge," not "current state of the art": Meta's own subsequent Llama 4 release (Scout and Maverick, April 2025) introduced Meta's first mixture-of-experts architecture and is the vendor's own recommended path for new projects, as already documented in this catalog's <code>llama-3</code> project entry. This research entry is intentionally not marked <code>result_status: superseded</code> with a fabricated <code>superseded_by</code> ID, since no Llama 4 technical-report paper entry yet exists in this catalog to point to — adding one is future work, not something to invent a placeholder ID for here.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>This is the reference technical report for how a large, dense, open-weight foundation model family is actually built and evaluated end-to-end — training data curation, multi-stage post-training, safety evaluation, and multimodal extension — making it a template worth understanding even for teams not using Llama 3 specifically.</li>
+<li><code>practical_applicability: high</code> reflects that Llama 3.x remains, as of this catalog's own <code>llama-3</code> project entry, the most widely deployed and tooled open-weight generation despite not being Meta's current architecture — the ecosystem depth (inference engine support, quantization tooling, fine-tuning framework compatibility) documented in this paper's release is a genuine, current engineering consideration when choosing a foundation model, not merely historical interest.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Rather than proposing an architectural novelty, this paper's contribution is empirical and methodological: it shows that scaling a standard dense Transformer (not a mixture-of-experts design) to 405B parameters, combined with a heavy emphasis on training-data quality and quantity (Meta reports significantly more effort on data curation than on architecture search) and a straightforward multi-stage post-training pipeline (supervised fine-tuning, rejection sampling, and direct preference optimization), can close the gap with leading closed frontier models. In engineering terms: this paper is evidence that for a team without access to novel architecture research, investing in data quality and post-training recipe design produces more reliable gains than architectural experimentation — a lesson independent of whether you use Llama 3 itself.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Llama 3 405B reported comparable quality to GPT-4 across a broad range of standard benchmarks (2024), per the paper's own extensive empirical evaluation section — this was Meta's headline claim and drove significant adoption of the open-weight family</li>
+<li>The herd spans multiple sizes (8B, 70B, 405B in the original release, later extended down to 1B/3B and up through multimodal 11B/90B variants) with a 128K-token context window at release (2024)</li>
+<li>Later, independent 2026-era benchmark comparisons (used across this catalog's inference-engine entries, e.g. <code>sglang</code>/<code>vllm</code> project entries) treat Llama 3.x as a widely-adopted but no longer frontier baseline, since Meta's own Llama 4 (April 2025) and other vendors' 2025-2026 releases have since surpassed its reported benchmark scores — cite this paper's specific benchmark numbers only as 2024-era reference points, not current state-of-the-art claims</li>
+</ul>
+<h2>Methodology</h2>
+<p>Llama 3 uses a standard dense Transformer decoder architecture (the <code>vaswani-2017-attention</code> lineage, decoder-only branch), deliberately avoiding mixture-of-experts or other architectural novelty in favor of scale and data-quality investment (paper Section 3). Training proceeds in stages: large-scale pretraining on a data mixture Meta reports curating heavily for quality (Section 3.3), followed by multi-round post-training combining supervised fine-tuning, rejection sampling, and Direct Preference Optimization (see <code>rafailov-2023-dpo</code> in this catalog's <code>training-and-alignment/</code> phase, which this paper's post-training pipeline directly uses) rather than full RLHF-with-PPO. Multimodal capability (image, video, and speech understanding) is added via a compositional approach — separately trained encoders adapted onto the pretrained text backbone — rather than joint multimodal pretraining from scratch (paper Section 7), a design choice the paper frames as reducing the risk of degrading the model's core text capability while extending it to new modalities.</p>
+<h2>Practical Applicability</h2>
+<p>If you are choosing an open-weight foundation model for a project prioritizing ecosystem maturity and broad inference/tooling compatibility over having the absolute latest architecture, this paper documents why Llama 3.x remains a defensible choice — the breadth of quantization, fine-tuning, and serving-tool support built up around this specific model family (documented across this catalog's <code>content/tools/model-layer/</code> and inference-engine entries) is a genuine current-day advantage even though the underlying architecture is not Meta's newest. If you are designing your own foundation-model training pipeline, this paper's core lesson — that data curation and post-training recipe investment can matter more than architectural novelty for closing the gap with frontier closed models — is directly actionable regardless of which model family you use. If you specifically need Meta's current-generation architecture (their first mixture-of-experts design, a 10M-token context window on Scout, and EU-specific licensing considerations), see this paper's own successor generation (Llama 4, April 2025) instead, as already flagged in this catalog's <code>llama-3</code> project entry's <code>avoid_if</code> field.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The paper's own safety section is extensive but, like all vendor-authored safety evaluations, is not a substitute for independent red-teaming — this catalog does not have independent evidence beyond Meta's self-reported findings to confirm or challenge those specific safety claims. Llama 3's custom license (not a standard open-source license like Apache/MIT) carries usage restrictions that require review before commercial use, a limitation this paper's own text does not emphasize but that is directly relevant to any engineering decision to adopt it — already flagged in this catalog's corresponding <code>llama-3</code> project entry. The most significant post-publication development is Meta's own supersession: Llama 4 (April 2025) introduced a mixture-of-experts architecture Meta's public materials position as the recommended path for new projects, and reports of an internal "Muse Spark" successor (per Wikipedia, April 2026) suggest Llama 3.x is not Meta's current frontier line as of mid-2026 — though it remains, per the same project entry's health-signal evidence, the most widely deployed and tooled open-weight generation due to ecosystem maturity, not because it is architecturally current.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Llama 3's official weights and code were released by Meta and have been independently validated at scale by the broader open-source ecosystem — every major inference engine in this catalog (<code>llama-cpp</code>, <code>vllm</code>, <code>sglang</code>, <code>ollama</code>, <code>text-generation-inference</code>) serves Llama 3 as a first-class supported model, which constitutes an extensive, ongoing, real-world validation of the release rather than a single controlled reproduction. The most significant follow-up is Meta's own Llama 4 (Scout and Maverick, April 2025), which directly supersedes this paper's architecture with a mixture-of-experts design; no separate research-entry technical report for Llama 4 exists yet in this catalog as of <code>last_reviewed: 2026-07-01</code>.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper builds on <code>vaswani-2017-attention</code> (foundational/) for its core decoder-only architecture and directly uses the post-training technique described in <code>rafailov-2023-dpo</code> (training-and-alignment/) as part of its multi-stage fine-tuning pipeline. Its <code>corresponding_project_entry</code>, <code>llama-3</code> (in <code>content/projects/foundation-models/</code>), documents the model family's ongoing ecosystem position, health signals, and production-deployment evidence — this research entry focuses on the paper's own technical claims and their currency, while the project entry tracks the model's evolving real-world status; the two are intentionally not redundant, per the same frame-decision discipline established in the projects-vertical reorganisation for tool/project pairs. It is grouped in <code>foundational/</code> rather than <code>training-and-alignment/</code> because it documents an entire foundation-model family (architecture, training recipe, safety work, evaluations bundled together as one release), closer in kind to <code>vaswani-2017-attention</code> or <code>devlin-2018-bert</code> than to a single reusable training technique — see the non-obvious placement rationale in <code>.migration/research-audit-report.md</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2407.21783" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2407.21783" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/meta-llama/llama-models" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+<li><a href="https://paperswithcode.com/paper/the-llama-3-herd-of-models" rel="noopener noreferrer nofollow" target="_blank">Papers With Code</a></li>
+<li><a href="https://techcrunch.com/2025/04/05/meta-releases-llama-4-a-new-crop-of-flagship-ai-models/" rel="noopener noreferrer nofollow" target="_blank">Key Reproduction / Analysis</a> — coverage of Llama 4's April 2025 release, confirming Meta's own move to a mixture-of-experts architecture as the successor to this paper's dense-Transformer design</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

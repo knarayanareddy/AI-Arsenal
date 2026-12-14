@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Great Expectations (GX Core) · AI Arsenal</title>
+    <meta name="description" content="Data quality library where Expectations are unit tests for datasets, runnable in a pipeline or in CI" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/great-expectations/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Great Expectations (GX Core) · AI Arsenal">
+    <meta property="og:description" content="Data quality library where Expectations are unit tests for datasets, runnable in a pipeline or in CI">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/great-expectations/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Great Expectations (GX Core) · AI Arsenal">
+    <meta name="twitter:description" content="Data quality library where Expectations are unit tests for datasets, runnable in a pipeline or in CI">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Great Expectations (GX Core) · AI Arsenal","description":"Data quality library where Expectations are unit tests for datasets, runnable in a pipeline or in CI","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/great-expectations/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Great Expectations (GX Core)</h1><p class="ssg-lede">Data quality library where Expectations are unit tests for datasets, runnable in a pipeline or in CI</p><div class="ssg-body"><h2>Overview</h2>
+<p>GX Core is a data quality library whose central abstraction is an Expectation: an expressive, extensible unit test for data. Teams write Expectation Suites describing what a dataset should look like, run them against a data context, and get pass or fail results per expectation along with automatically generated documentation of each run. The framing is explicitly collaborative - the suite is a common language a data engineer, an analyst and a stakeholder can all read - and the documentation output is meant to preserve institutional knowledge about what a table is supposed to contain. GX Core supports Python 3.10 through 3.13 officially, with experimental 3.14 support gated behind an environment variable, and the README points to a compatibility reference for the list of supported data sources and integrations.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The recurring decision is whether a data problem is a code problem. Most teams treat broken data as an incident, investigate by hand, and patch the downstream consumer - which fixes this week's failure and leaves the next one in place. Expectations invert that: they are assertions that fail the build, and because the suite is code, the fix is a reviewable change rather than a tribal-knowledge patch. The documentation output matters for a less obvious reason - the person who leaves needs their knowledge of what a column means to survive them, and a suite is the only artefact that reliably carries that.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Expectations are a shared vocabulary rather than a config format, so a data quality rule is reviewable by the people who own the data.</li>
+<li>Validation results carry generated documentation, which preserves the why behind a column as institutional knowledge.</li>
+<li>In-process context model means it runs in a notebook, a test suite or a pipeline step with no server to deploy.</li>
+<li>Apache-2.0 with a maintained compatibility reference enumerating supported data sources and integrations.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A Data Context is the root object, created with gx.get_context(), and it owns the connection to your data sources plus the store for validation results. Validation runs are described by an Expectation Suite, which is a serialisable set of expectations, and the result carries per-expectation outcomes plus rendered documentation. The design is layered: an expectation is reusable, a suite groups them, and a validation run binds a suite to a batch and produces a result object. Integrations are separated from the core, which is what lets the compatibility reference enumerate supported sources and keeps the expectation vocabulary independent of any one system. The in-process context model is what makes it usable from a notebook, a test suite or a pipeline step without a server.</p>
+<h2>Getting Started</h2>
+<p>Install into a virtual environment, then create a context in-process:</p>
+<pre><code class="language-bash">pip install great_expectations
+</code></pre>
+<pre><code class="language-python">import great_expectations as gx
+
+context = gx.get_context()
+</code></pre>
+<p>GX recommends an empty base directory inside the virtual environment. For anything beyond Python 3.13, set the experimental environment variable at install time.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Pipeline gate: run a suite at the end of an ingest job so a schema drift fails there rather than three joins downstream.</li>
+<li>Contract as code: keep an Expectation Suite next to the pipeline that produces the table, so the contract is reviewed with the code that could break it.</li>
+<li>Change documentation: publish the generated validation documentation so downstream teams can see what the data is supposed to contain without reading the pipeline.</li>
+</ol>
+<h2>Strengths</h2>
+<p>GX competes with the newer data-contract and pipeline-test tools such as Great Expectations' own ecosystem neighbours, and with plain assertion libraries plus a schema registry, which is the honest comparison: a registry checks shape, GX checks meaning. It overlaps with the data-profiling category such as the tools in content/tools/data-ingestion, which tell you what a column looks like rather than what it should look like, and the two compose - profile first, then assert. Compared with dbt tests, which are SQL assertions in a transform, GX is language-agnostic about the data source and produces documentation rather than a red build. It complements rather than replaces the orchestration entry Temporal in content/tools/orchestration, which is what you would use to make a validation run retried and durable.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>This is the current Core, not the earlier Cloud-era product, and the README's framing - a super-simple package for data teams - signals a deliberately narrower scope than the name suggests. It is batch validation, so it cannot stop a bad row entering a live table; that is a database constraint problem. The supported Python range is explicitly 3.10 to 3.13, with 3.14 behind an experimental flag, which narrows where you can run it in a modern environment. Value depends entirely on suite quality, and a suite nobody maintains becomes decoration - there is no mechanism that forces expectations to be revisited when the upstream source legitimately changes.</p>
+<h2>Integration Patterns</h2>
+<p>This is a data-ingestion tool and it is the quality gate in the arsenal, sitting between the ingestion scripts that write data and everything downstream. Pair it with the data-and-retrieval projects such as duckdb and polars, which are where you will actually query the table once the suite passes. The Temporal entry in content/tools/orchestration is the natural host if validation needs to be retried and durable rather than a step in a notebook. For the AI-facing side, retrieval quality depends on the same assumptions these suites encode, so read it alongside the RAG entries in content/projects/data-and-retrieval.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/fivetran/great_expectations" rel="noopener noreferrer nofollow" target="_blank">GitHub - fivetran/great_expectations</a></li>
+<li><a href="https://docs.greatexpectations.io/docs/core/introduction/gx_overview" rel="noopener noreferrer nofollow" target="_blank">Introduction to GX Core documentation</a></li>
+<li><a href="https://docs.greatexpectations.io/" rel="noopener noreferrer nofollow" target="_blank">Compatibility reference for data sources and integrations</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Turns the informal sentence a data team already says about a column into a versioned, runnable assertion with a pass or fail, which is what stops pipeline debt from accumulating silently</p>
+</div></article></div>
+  </body>
+</html>

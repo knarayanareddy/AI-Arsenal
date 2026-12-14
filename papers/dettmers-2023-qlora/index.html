@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QLoRA: Efficient Finetuning of Quantized LLMs · AI Arsenal</title>
+    <meta name="description" content="Showed you can fine-tune a 4-bit-quantized frozen base model with LoRA adapters trained in full precision, meaning you should use QLoRA when you need to fine-tune a large model on a single consumer GP" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/dettmers-2023-qlora/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="QLoRA: Efficient Finetuning of Quantized LLMs · AI Arsenal">
+    <meta property="og:description" content="Showed you can fine-tune a 4-bit-quantized frozen base model with LoRA adapters trained in full precision, meaning you should use QLoRA when you need to fine-tune a large model on a single consumer GP">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/dettmers-2023-qlora/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="QLoRA: Efficient Finetuning of Quantized LLMs · AI Arsenal">
+    <meta name="twitter:description" content="Showed you can fine-tune a 4-bit-quantized frozen base model with LoRA adapters trained in full precision, meaning you should use QLoRA when you need to fine-tune a large model on a single consumer GP">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"QLoRA: Efficient Finetuning of Quantized LLMs · AI Arsenal","description":"Showed you can fine-tune a 4-bit-quantized frozen base model with LoRA adapters trained in full precision, meaning you should use QLoRA when you need to fine-tune a large model on a single consumer GP","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/dettmers-2023-qlora/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>QLoRA: Efficient Finetuning of Quantized LLMs</h1><p class="ssg-lede">Showed you can fine-tune a 4-bit-quantized frozen base model with LoRA adapters trained in full precision, meaning you should use QLoRA when you need to fine-tune a large model on a single consumer GP</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper showed that a large pretrained model can be quantized to 4 bits, frozen, and fine-tuned by training LoRA adapters (see <code>hu-2021-lora</code>) that remain in higher precision — combined with several memory-management innovations, this made it possible to fine-tune a 65B-parameter model on a single 48GB GPU, a scale that previously required a multi-GPU setup. This is still current, default practice for memory-constrained fine-tuning: QLoRA is implemented directly in every major fine-tuning tool in this catalog (<code>peft</code>, <code>axolotl</code>, <code>unsloth</code>, <code>llamafactory</code>), and no successor technique has displaced it as the default answer to "how do I fine-tune a large model on limited hardware."</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>QLoRA is the direct answer to a question every engineer with limited GPU budget eventually asks: how do I fine-tune a model bigger than my hardware seems to allow? Understanding this paper's specific memory-saving techniques (4-bit NormalFloat quantization, double quantization, paged optimizers) is what separates "I ran out of memory" from a working fine-tuning job on consumer or single-GPU hardware.</li>
+<li><code>practical_applicability: high</code> reflects that this is not a theoretical efficiency curiosity — it's the default configuration most practitioners reach for first when fine-tuning anything larger than a few billion parameters on non-datacenter hardware, directly implemented as a checkbox or config flag in every fine-tuning tool in this catalog.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Prior 8-bit and lower-precision quantization approaches for fine-tuning either degraded model quality unacceptably at 4-bit precision or didn't address the memory spikes caused by gradient checkpointing during training. This paper's contribution is a combination of three specific techniques that together make 4-bit fine-tuning viable without quality loss: (1) 4-bit NormalFloat (NF4), an information-theoretically optimal quantization data type for normally-distributed weights (which pretrained neural network weights approximately are); (2) double quantization, quantizing the quantization constants themselves to save additional memory; and (3) paged optimizers, using NVIDIA unified memory to avoid out-of-memory crashes during gradient-checkpointing memory spikes. In engineering terms: the base model's weights are quantized to 4 bits and frozen, while LoRA's small adapter matrices (see <code>hu-2021-lora</code>) are trained in 16-bit precision on top — so you get the memory savings of 4-bit weights for the (large) frozen base model, while the (tiny) trainable parameters retain enough precision to fine-tune effectively.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Enabled fine-tuning a 65B-parameter model on a single 48GB GPU while preserving full 16-bit fine-tuning task performance, based on the paper's own benchmark comparisons (2023) — the paper's headline memory/quality tradeoff claim</li>
+<li>The resulting fine-tuned model family, Guanaco, reportedly reached 99.3% of ChatGPT's performance on the Vicuna benchmark using only 24 hours of fine-tuning on a single GPU (2023) — this specific benchmark and comparison point is now dated (both the Vicuna benchmark and 2023-era ChatGPT are no longer current references), but the underlying memory-efficiency claim about the <em>fine-tuning method itself</em> remains valid and independently verified through years of subsequent adoption</li>
+<li>4-bit NF4 quantization matched full 16-bit fine-tuning performance across the paper's evaluated tasks with no observed degradation (2023) — this specific finding is the reason 4-bit has become a common default rather than a lossy compromise</li>
+</ul>
+<h2>Methodology</h2>
+<p>QLoRA freezes the pretrained base model's weights after quantizing them to 4-bit NormalFloat precision (a quantization scheme designed around the empirical observation that pretrained weights are approximately normally distributed, making it more accurate than uniform 4-bit quantization for this specific case), then trains LoRA adapter matrices (see <code>hu-2021-lora</code>'s <code>A</code> and <code>B</code> decomposition) in 16-bit precision on top, back-propagating gradients through the frozen 4-bit weights into the higher-precision adapters (paper Section 3). Double quantization additionally quantizes the per-block quantization constants used by NF4 itself, saving further memory with a reported average savings of about 0.37 bits per parameter across the model. Paged optimizers use NVIDIA's unified memory feature to automatically page optimizer states between GPU and CPU memory when GPU memory would otherwise be exceeded during the memory spikes caused by gradient checkpointing, preventing out-of-memory failures without requiring the user to manually tune batch size to avoid them.</p>
+<h2>Practical Applicability</h2>
+<p>If you are trying to fine-tune a model whose full-precision or even 8-bit-quantized size doesn't fit your available GPU memory, this paper's specific combination of techniques (4-bit NF4 quantization, double quantization, paged optimizers) is why QLoRA — not full fine-tuning, and not 8-bit quantization alone — is the standard first thing to try, and it is available as a direct configuration option in every fine-tuning tool in this catalog's <code>content/tools/model-layer/</code>. If your hardware can comfortably fit full 16-bit fine-tuning already, the memory savings QLoRA provides may not be worth the (small but nonzero) additional implementation complexity and the very rare edge-case quality tradeoffs some practitioners report with aggressive quantization — see Limitations.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The paper's own evaluation focuses on the specific tasks and model families available at publication (2023); some later practitioner reports have noted that 4-bit quantization can introduce small but measurable quality degradation on tasks requiring precise numerical or highly technical outputs, a nuance the original paper's headline "no degradation" framing does not fully anticipate — this is a known, if modest, caveat rather than a full challenge to the paper's core claims. QLoRA's training speed is typically slower than full-precision or 8-bit fine-tuning on hardware with ample memory, since dequantizing 4-bit weights on the fly during the forward/backward pass adds computational overhead — meaning QLoRA is a memory-for-time tradeoff, not a strict improvement in every dimension, a nuance worth stating explicitly since the paper's framing emphasizes memory savings without equally emphasizing the throughput cost. No known failed-replication challenges to the paper's core method have been identified as of <code>last_reviewed: 2026-07-01</code>.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>QLoRA has been reproduced and integrated directly into the <code>bitsandbytes</code> library (the same team's underlying quantization library) and Hugging Face's <code>peft</code>, and is a standard, well-validated feature in <code>axolotl</code>, <code>unsloth</code>, and <code>llamafactory</code> — this breadth of independent production integration constitutes an extensive real-world validation beyond the original paper's own benchmarks. No significant challenge or failed replication of the core method has been identified; subsequent work has largely extended rather than contradicted it (e.g. further quantization-aware fine-tuning research building on the NF4 data type).</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper builds directly on <code>hu-2021-lora</code> (this phase folder), extending its low-rank adapter technique with quantization of the frozen base weights — read <code>hu-2021-lora</code> first if you have not already, since QLoRA's contribution is specifically the memory-efficiency layer added on top of that base technique. It is implemented in the same four tool entries as LoRA itself: <code>peft</code>, <code>axolotl</code>, <code>unsloth</code>, and <code>llamafactory</code> (all in <code>content/tools/model-layer/</code>), each of which supports QLoRA as a direct configuration option, typically via the shared <code>bitsandbytes</code> quantization backend.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2305.14314" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2305.14314" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/artidoro/qlora" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+<li><a href="https://papers.nips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html" rel="noopener noreferrer nofollow" target="_blank">Venue Proceedings</a></li>
+<li><a href="https://paperswithcode.com/paper/qlora-efficient-finetuning-of-quantized-llms" rel="noopener noreferrer nofollow" target="_blank">Papers With Code</a></li>
+<li><a href="https://github.com/bitsandbytes-foundation/bitsandbytes" rel="noopener noreferrer nofollow" target="_blank">Key Reproduction / Analysis</a> — the bitsandbytes library, maintained by the same research group, is the production-grade reference implementation of QLoRA's quantization techniques used across the fine-tuning ecosystem</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

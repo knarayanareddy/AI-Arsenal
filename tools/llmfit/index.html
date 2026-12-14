@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>llmfit · AI Arsenal</title>
+    <meta name="description" content="Rust CLI and TUI that profiles your hardware and ranks open-weight models by fit, speed and context for local use" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/llmfit/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="llmfit · AI Arsenal">
+    <meta property="og:description" content="Rust CLI and TUI that profiles your hardware and ranks open-weight models by fit, speed and context for local use">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/llmfit/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="llmfit · AI Arsenal">
+    <meta name="twitter:description" content="Rust CLI and TUI that profiles your hardware and ranks open-weight models by fit, speed and context for local use">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"llmfit · AI Arsenal","description":"Rust CLI and TUI that profiles your hardware and ranks open-weight models by fit, speed and context for local use","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/llmfit/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>llmfit</h1><p class="ssg-lede">Rust CLI and TUI that profiles your hardware and ranks open-weight models by fit, speed and context for local use</p><div class="ssg-body"><h2>Overview</h2>
+<p>llmfit is a single Rust binary, published on crates.io and MIT licensed, that answers a narrow question: which open-weight models can this machine run well. It auto-detects CPU cores, system RAM, discrete and integrated GPUs, VRAM, and the unified-memory architecture used by Apple Silicon, covering NVIDIA CUDA, Apple Silicon, AMD ROCm and Intel OneAPI. Its compatibility engine takes parameter counts, context lengths and quantization format, including GGUF, AWQ, GPTQ and EXL2, and projects a memory footprint and tokens-per-second estimate for each. Output is available three ways: a zero-dependency terminal interface, a classic non-interactive CLI mode, and a feature-rich web dashboard, plus a REST API at /api/v1/system and /api/v1/models for wiring into deployment automation. It also understands multi-GPU setups and mixture-of-experts architectures, and it names the local runtimes it plans for, including Ollama, llama.cpp, MLX, Docker Model Runner and LM Studio. A newer benchmarking flow measures real tokens per second on your own machine and files the results back as a pull request from the TUI.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Model selection is usually argued in the abstract, in units of parameter count, when the real constraint is a specific number of gigabytes on a specific interconnect. A 70B model is either obviously fine or obviously impossible until you account for quantization, the KV cache a long context demands, and whether the memory is discrete VRAM or a shared pool. That arithmetic is exactly what goes wrong, and it goes wrong silently right before a multi-gigabyte download. llmfit moves the check to the front of the process and reduces it to a single command. The recurring decision it removes is whether to discover a model's fit by trial and error, having already spent the disk and the bandwidth to find out.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Vendor coverage is broad for a small binary, spanning NVIDIA CUDA, Apple Silicon unified memory, AMD ROCm and Intel OneAPI.</li>
+<li>Understands multiple quantization formats instead of assuming one memory model, so the same model gets four different realistic answers.</li>
+<li>Three output surfaces plus a REST API, so one analysis serves both a human at a terminal and a pipeline reading JSON.</li>
+<li>A measurement path that replaces its own estimates with your tok/s and then feeds the numbers back to everyone else.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The tool is a compiled Rust crate with a detection layer and a projection layer. Detection probes CPU core counts, total and available system RAM, enumerates GPUs and their vendor-specific memory, and distinguishes unified memory architectures from discrete VRAM so the same model size means different things on an M-series Mac and a workstation card. The projection layer consumes a catalog of models with their parameter counts, context windows and available quantization variants, computes resident weight memory per quantization plus a KV cache allowance derived from the context length, and estimates throughput from the memory bandwidth of the detected accelerator and the arithmetic intensity of the chosen format. Scoring combines fit, speed, quality and context dimensions into a ranked table, and the TUI can simulate a different hardware profile before you commit to a download. A benchmark mode replaces the estimates with measured tokens per second, persisting runs locally first so results are yours before they are contributed upstream through a pull request.</p>
+<h2>Getting Started</h2>
+<p>Install from crates.io or build from source, then run the default TUI. Non-interactive use is a flag away, and the same analysis is exposed over REST for automation.</p>
+<pre><code class="language-bash">cargo install llmfit
+llmfit
+</code></pre>
+<pre><code class="language-bash"># non-interactive mode, and the API surface for pipelines
+llmfit --no-ui
+curl -s http://localhost:8080/api/v1/system | jq
+</code></pre>
+<p>The README documents a step-by-step benchmarking guide under docs/benchmarking.md if you want to replace the estimates with measured tokens per second from your own machine and contribute them back to the project.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Pre-download triage: decide which GGUF or AWQ variant of a model will fit in the VRAM you actually have before committing to a large transfer.</li>
+<li>Hardware planning: simulate another machine's memory and accelerator profile to decide whether a planned upgrade changes which models are runnable.</li>
+<li>Pipeline integration: call the REST API from deployment automation so a serving stack can size model selection to the node it lands on.</li>
+</ol>
+<h2>Strengths</h2>
+<p>It overlaps with the local-runtime tooling in the catalogue, notably ollama, llama-cpp, lmdeploy and MLX-based serving, but it is not a runtime: it tells you which model and quantization to hand to one of them. Compared with an LLM leaderboard it answers a different question, since a leaderboard ranks models in the abstract and llmfit ranks them against a machine you can name. It is an alternative to hand-rolling a spreadsheet of parameter counts and VRAM budgets, and it complements rather than duplicates the inference engines in content/projects/inference-engines, which are what will actually load the weights once the fit question is settled. Its own sister projects, covering agent management on Kubernetes and a separate serving TUI, indicate where the author's ambition sits: planning first, serving second.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Every number except the hardware detection is a projection. Throughput estimates come from memory bandwidth and arithmetic intensity rather than from running the model on your card, and quantized kernels vary widely in real performance, so treat tokens per second as a planning aid rather than a benchmark. The quality dimension is derived from published sources rather than your own data, which means two models with equal fit and speed can be ranked on a signal you cannot tune. The catalog is bundled data that goes stale as new releases land, and unlike the model hubs it is not a live query against a registry. It plans for local runtimes rather than measuring them, so it cannot tell you that a particular engine is misconfigured for a particular model. Hardware detection is also least reliable exactly where setups are unusual, such as multi-GPU nodes with non-trivial topology or containers with cgroup memory limits.</p>
+<h2>Integration Patterns</h2>
+<p>This is a model-layer tool, and its natural counterpart is the weight catalogue in content/projects/foundation-models: one says what exists, the other says what will run here. Its output feeds the serving entries in content/projects/inference-engines and the local runtimes, while content/tools/dx-and-tooling handles the surrounding developer loop rather than the hardware question. Where content/tools/serving-and-deployment deals with packaging and orchestration, llmfit is the pre-flight check that precedes it. Read it before the benchmarking entries in content/projects/benchmarks-and-evals if you want to move from estimated tok/s to measured tok/s on your specific node.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/AlexsJones/llmfit" rel="noopener noreferrer nofollow" target="_blank">Repository and usage notes</a></li>
+<li><a href="https://github.com/AlexsJones/llmfit/blob/main/docs/benchmarking.md" rel="noopener noreferrer nofollow" target="_blank">Benchmarking guide</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Turns an undifferentiated model list into a ranked shortlist sized to the exact CPU, RAM, VRAM and unified memory you have.</p>
+</div></article></div>
+  </body>
+</html>

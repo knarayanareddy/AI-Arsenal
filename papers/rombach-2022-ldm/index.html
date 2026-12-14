@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>High-Resolution Image Synthesis with Latent Diffusion Models · AI Arsenal</title>
+    <meta name="description" content="Ran diffusion in a compressed latent space rather than pixel space, cutting compute enough to make high-resolution, text-conditioned image generation practical — the architecture behind Stable Diffusi" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/rombach-2022-ldm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="High-Resolution Image Synthesis with Latent Diffusion Models · AI Arsenal">
+    <meta property="og:description" content="Ran diffusion in a compressed latent space rather than pixel space, cutting compute enough to make high-resolution, text-conditioned image generation practical — the architecture behind Stable Diffusi">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/rombach-2022-ldm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="High-Resolution Image Synthesis with Latent Diffusion Models · AI Arsenal">
+    <meta name="twitter:description" content="Ran diffusion in a compressed latent space rather than pixel space, cutting compute enough to make high-resolution, text-conditioned image generation practical — the architecture behind Stable Diffusi">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"High-Resolution Image Synthesis with Latent Diffusion Models · AI Arsenal","description":"Ran diffusion in a compressed latent space rather than pixel space, cutting compute enough to make high-resolution, text-conditioned image generation practical — the architecture behind Stable Diffusi","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/rombach-2022-ldm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>High-Resolution Image Synthesis with Latent Diffusion Models</h1><p class="ssg-lede">Ran diffusion in a compressed latent space rather than pixel space, cutting compute enough to make high-resolution, text-conditioned image generation practical — the architecture behind Stable Diffusi</p><div class="ssg-body"><h2>Overview</h2>
+<p>Latent Diffusion Models (LDM) made high-resolution, text-to-image diffusion practical, and the released weights became Stable Diffusion. The key move: instead of running the expensive diffusion process directly on pixels (<a href="./ho-2020-ddpm.md" rel="noopener noreferrer nofollow" target="_blank">DDPM</a>-style), first compress images into a much smaller latent space with a trained autoencoder, then run diffusion there, and decode back to pixels at the end. Because most pixel-level detail is perceptually redundant, diffusion in latent space keeps quality while cutting compute by roughly an order of magnitude — which is what put open, high-quality image generation into everyone's hands.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Stable Diffusion (this architecture) is the most widely deployed open image generator; understanding the latent-space + cross-attention conditioning design is essential for anyone building on or fine-tuning it.</li>
+<li>It is the canonical example of a recurring efficiency pattern — move an expensive generative process into a learned compressed space — that generalizes beyond images.</li>
+<li><code>practical_applicability: high</code> — unlike the more theoretical foundational papers, this architecture is something you directly use, fine-tune (LoRA/DreamBooth), and deploy in production multimodal stacks.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper's contribution is an architecture that decouples perceptual compression from generative modeling. Stage one trains an autoencoder (with a KL or VQ regularizer) that maps an image into a lower-dimensional latent and reconstructs it with high perceptual fidelity, removing high-frequency redundancy. Stage two trains a diffusion model in that latent space, so the costly iterative denoising operates on far fewer dimensions. Conditioning (text, layout, class) is injected via cross-attention layers in the denoising U-Net, providing a general mechanism to steer generation from arbitrary modalities. The combination is what makes text-to-image generation both high-quality and computationally affordable, including on consumer GPUs.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Achieved competitive or state-of-the-art FID on several image-generation benchmarks (2022) while using substantially less compute than pixel-space diffusion</li>
+<li>Enabled high-resolution synthesis (e.g. 512×512 and beyond) and flexible conditioning (text-to-image, inpainting, super-resolution, layout) in one framework</li>
+<li>The released model (Stable Diffusion) demonstrated the practical payoff: high-quality open text-to-image generation runnable on a single consumer GPU</li>
+<li>Benchmark FIDs are 2022 academic-dataset numbers; the durable significance is the latent-diffusion architecture and its role in democratizing image generation, not a specific leaderboard position.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The autoencoder is trained first with a perceptual + patch-adversarial objective and a latent regularizer, then frozen. A time-conditioned U-Net diffusion model is trained in the latent space using the standard denoising objective, with cross-attention layers consuming conditioning embeddings (e.g. from a text encoder). Evaluation spanned unconditional generation, class-conditional generation, text-to-image, inpainting, and super-resolution across datasets like ImageNet and LAION-derived data, comparing FID and compute against pixel-space diffusion and GAN baselines.</p>
+<h2>Practical Applicability</h2>
+<p>This is a build-on-it architecture. In practice you use Stable Diffusion through libraries (diffusers), fine-tune it cheaply with LoRA or DreamBooth, control it with ControlNet-style conditioning, and deploy it behind an inference service. Levers that come from the paper: the latent downsampling factor (quality vs speed), the sampler and step count (from DDPM/DDIM lineage), and the cross-attention conditioning that text prompts flow through. If you are building any image-generation feature, this architecture and its ecosystem are the default starting point.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>Quality is bounded by the autoencoder: information lost in latent compression cannot be recovered by the diffusion model, which can cause fine-detail artifacts.</li>
+<li>Like all diffusion, sampling is multi-step and slower than single-pass generators, though faster samplers and distillation mitigate this.</li>
+<li>Trained on large web-scraped datasets (LAION), it inherits their biases and raises well-documented licensing/consent concerns around training data and generated content.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The architecture is extensively reproduced; Stable Diffusion and its many community fine-tunes are direct instantiations. Follow-ups include SDXL and later latent-diffusion variants, ControlNet (added spatial conditioning), and distillation methods (e.g. latent consistency models) that reduce step count. It builds directly on <a href="./ho-2020-ddpm.md" rel="noopener noreferrer nofollow" target="_blank">DDPM</a> and shares conditioning ideas with cross-attention as introduced in the Transformer (<a href="../foundational/vaswani-2017-attention.md" rel="noopener noreferrer nofollow" target="_blank">Attention Is All You Need</a>).</p>
+<h2>Relation to the Arsenal</h2>
+<ul>
+<li>The architecture behind the catalog's image-generation projects and multimodal tooling; the default open text-to-image stack.</li>
+<li>Pairs with <a href="./ho-2020-ddpm.md" rel="noopener noreferrer nofollow" target="_blank">DDPM</a> (the diffusion recipe it accelerates) and with vision-language work like <a href="./radford-2021-clip.md" rel="noopener noreferrer nofollow" target="_blank">CLIP</a>, whose text encoders commonly supply the conditioning embeddings.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2112.10752" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract</a></li>
+<li><a href="https://arxiv.org/pdf/2112.10752" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+<li><a href="https://github.com/CompVis/latent-diffusion" rel="noopener noreferrer nofollow" target="_blank">Reference implementation (CompVis/latent-diffusion)</a></li>
+<li><a href="https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html" rel="noopener noreferrer nofollow" target="_blank">CVPR 2022 paper page</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

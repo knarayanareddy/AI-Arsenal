@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choosing an Agent Framework: State Model, Language, and Provider Constraints · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-agent-framework/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Choosing an Agent Framework: State Model, Language, and Provider Constraints · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-agent-framework/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Choosing an Agent Framework: State Model, Language, and Provider Constraints · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Choosing an Agent Framework: State Model, Language, and Provider Constraints · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-agent-framework/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Choosing an Agent Framework: State Model, Language, and Provider Constraints</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Agent framework choice determines how your team models state, tools, delegation, retries, observability, and human review — the wrong abstraction can make simple systems fragile or complex systems unmaintainable. This decision resolves cleanly by checking primary language and state-control needs before comparing feature lists, since those two factors eliminate most of the option space immediately.</p>
+<h2>The Decision</h2>
+<p>Start with primary language: TypeScript-first teams have a genuinely different, smaller option set than Python-first teams, and forcing a Python-first framework onto a TypeScript codebase (or vice versa) creates friction that outweighs most other feature considerations. Within Python, the next fork is how explicit your control-flow needs are: if you need branching, retries, and human-in-the-loop interruption as first-class, inspectable constructs, an explicit state-graph framework (LangGraph) is the right level of abstraction; if the problem naturally decomposes into roles (planner, researcher, writer, reviewer) and you don't need that level of explicit control, a role-based framework (CrewAI) gets you there with less boilerplate. Provider-native SDKs are the right choice specifically when you are already committed to that provider's ecosystem and want the officially maintained, best-integrated path — not a compromise choice, but a legitimate one when that commitment already exists.</p>
+<h2>Decision Framework</h2>
+<p>The decision tree in this entry's frontmatter encodes the full branching logic; condensed as a quick-reference table:</p>
+<p>| Need | Recommended Start | Canonical Entry |
+|---|---|---|
+| Explicit state graph | LangGraph | <a href="../../projects/frameworks/langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> |
+| Role/task crews | CrewAI | <a href="../../projects/frameworks/crewai.md" rel="noopener noreferrer nofollow" target="_blank">CrewAI</a> |
+| Microsoft/Azure enterprise | Microsoft Agent Framework | <a href="../../projects/frameworks/microsoft-agent-framework.md" rel="noopener noreferrer nofollow" target="_blank">Microsoft Agent Framework</a> |
+| Legacy Microsoft multi-agent apps | AutoGen → migrate | <a href="../../projects/frameworks/autogen.md" rel="noopener noreferrer nofollow" target="_blank">AutoGen</a> |
+| OpenAI-native | OpenAI Agents SDK | <a href="../../projects/frameworks/openai-agents-sdk.md" rel="noopener noreferrer nofollow" target="_blank">OpenAI Agents SDK</a> |
+| Google/Gemini-native | Google ADK | <a href="../../projects/frameworks/google-adk.md" rel="noopener noreferrer nofollow" target="_blank">Google ADK</a> |
+| Hugging Face/open-model code agents | Smolagents | <a href="../../projects/frameworks/smolagents.md" rel="noopener noreferrer nofollow" target="_blank">Smolagents</a> |
+| Visual workflows | Dify | <a href="../../projects/frameworks/dify.md" rel="noopener noreferrer nofollow" target="_blank">Dify</a> |
+| TypeScript app framework | Mastra | <a href="../../projects/frameworks/mastra.md" rel="noopener noreferrer nofollow" target="_blank">Mastra</a> |
+| Coding environment agent | OpenHands | <a href="../../projects/frameworks/openhands.md" rel="noopener noreferrer nofollow" target="_blank">OpenHands</a> |</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Explicit state graphs (LangGraph)</strong> treat state, branching, and interruption as first-class modeling concerns, at the cost of more upfront design work than a simpler abstraction — this is a deliberate tradeoff, appropriate once a workflow genuinely has multiple distinct stages or needs production-durable checkpointing, and overkill for a single-loop agent. <strong>Role-based frameworks (CrewAI, MetaGPT patterns)</strong> fit naturally when a problem decomposes into distinct responsibilities, and reduce boilerplate for that specific shape of problem, but become more awkward than a graph framework once you need fine-grained control that doesn't map onto the role metaphor. <strong>Provider-native SDKs</strong> are the correct default once you're already committed to that provider's ecosystem — they are not a fallback for teams who couldn't decide, but the pragmatic choice for teams optimizing for tight integration and vendor support within an existing commitment. This entry's own catalog explicitly tracks one framework transition worth naming directly: AutoGen is Microsoft's legacy multi-agent framework, and Microsoft Agent Framework is its stated successor — this is not a hypothetical future migration, it is a currently active one.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Choosing AutoGen for new work.</strong> It is legacy; Microsoft Agent Framework is the named successor, and new projects should default there absent a specific reason not to.</li>
+<li><strong>Reaching for LangGraph for a single-prompt or single-tool-loop agent.</strong> This imports state-modeling overhead a simpler abstraction would have avoided.</li>
+<li><strong>Building on a framework API the maintainers have already deprecated</strong>, such as LangGraph's <code>prebuilt.create_react_agent</code> in favor of <code>langchain.agents.create_agent</code> as of LangGraph 1.0 — check current deprecation notices before building on a path the framework is actively moving away from.</li>
+<li><strong>Committing to a provider-native SDK without confirming it supports your specific control-flow needs</strong> (retries, human-in-the-loop, checkpointing) at the maturity level required — these vary significantly across provider SDKs at any given time.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>Confidence is rated <code>evolving</code> because agent framework APIs are changing quickly across the whole ecosystem — the AutoGen-to-Microsoft-Agent-Framework transition and the LangGraph <code>create_react_agent</code> deprecation noted above are both examples of exactly this kind of shift happening within the last year, and this entry's specific framework recommendations should be re-checked against each framework's current changelog/deprecation notices at least every 6 months, not treated as a stable, one-time decision reference.</p>
+<h2>Related Decisions</h2>
+<p>This decision is downstream of <a href="./choose-llm.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Model</a>, since provider-native SDK choice presupposes a model provider commitment, and upstream of <a href="../serving-patterns/choose-deployment-target.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Deployment Target</a>, since agent framework choice affects what serving infrastructure the resulting system needs.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../projects/frameworks/langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a></li>
+<li><a href="../../projects/frameworks/crewai.md" rel="noopener noreferrer nofollow" target="_blank">CrewAI</a></li>
+<li><a href="../../projects/frameworks/microsoft-agent-framework.md" rel="noopener noreferrer nofollow" target="_blank">Microsoft Agent Framework</a></li>
+<li><a href="../../projects/frameworks/openai-agents-sdk.md" rel="noopener noreferrer nofollow" target="_blank">OpenAI Agents SDK</a></li>
+<li><a href="../../projects/frameworks/google-adk.md" rel="noopener noreferrer nofollow" target="_blank">Google ADK</a></li>
+<li><a href="../../projects/frameworks/dify.md" rel="noopener noreferrer nofollow" target="_blank">Dify</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

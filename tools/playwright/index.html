@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playwright · AI Arsenal</title>
+    <meta name="description" content="Microsoft's browser automation framework — one API over Chromium, Firefox and WebKit, with auto-waiting, trace replay and storage-state reuse" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/playwright/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Playwright · AI Arsenal">
+    <meta property="og:description" content="Microsoft's browser automation framework — one API over Chromium, Firefox and WebKit, with auto-waiting, trace replay and storage-state reuse">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/playwright/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Playwright · AI Arsenal">
+    <meta name="twitter:description" content="Microsoft's browser automation framework — one API over Chromium, Firefox and WebKit, with auto-waiting, trace replay and storage-state reuse">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Playwright · AI Arsenal","description":"Microsoft's browser automation framework — one API over Chromium, Firefox and WebKit, with auto-waiting, trace replay and storage-state reuse","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/playwright/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Playwright</h1><p class="ssg-lede">Microsoft's browser automation framework — one API over Chromium, Firefox and WebKit, with auto-waiting, trace replay and storage-state reuse</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> When the content you need only exists after a browser has run, Playwright is the most reliable way to drive one — and its trace viewer is the reason debugging that script is a five-minute job instead of an afternoon.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Playwright is a browser automation framework from Microsoft, shipped as libraries for TypeScript/JavaScript, Python, Java and .NET, driving three engines: Chromium, Firefox and WebKit. The same script runs against all three, which matters because "it works in Chrome" is not a property production web applications have.</p>
+<p>Three design choices distinguish it from older automation tools. Actions are auto-waiting and actionability-checked: clicking waits for the element to be visible, stable, enabled and not obscured, which removes the sleeps and retry wrappers that dominated Selenium-era scripts. Each browser context is an isolated, cheap sandbox with its own storage, so a test or a scrape does not inherit cookies from its predecessor. And every run can record a trace — DOM snapshots, network, console, source — that replays in a viewer afterwards.</p>
+<p>For this catalog it is a data-ingestion tool first and a test framework second, but the two uses are the same library, and that overlap is why it earns its place.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most scraping failures are not parsing failures, they are timing and identity failures. The page had not finished rendering; the request looked like a bot; the session expired mid-run. Playwright's answer to the first is structural (auto-waiting on actionability rather than on arbitrary timeouts), and to the second and third it offers request interception and <code>storageState</code> — a recorded authentication state you can reload into a fresh context instead of logging in on every run.</p>
+<p>The practical consequence for RAG pipelines is that the browser path stops being the fragile one. Teams commonly start with <code>requests</code> plus BeautifulSoup, discover that half their sources return empty bodies, and end up with a Playwright worker anyway — usually with the same sleeps they were trying to avoid. Starting here costs a container image and saves that iteration.</p>
+<p>The trace viewer deserves separate mention. A scrape that returns wrong data at 3 a.m. is diagnosable only if you can see what the browser saw, and a zip file containing DOM snapshots and network logs is a much better incident artifact than a log line saying <code>timeout</code>.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Three engines, one API</strong>: Chromium, Firefox and WebKit, with a driver version pinned per Playwright release so engine behaviour is reproducible.</li>
+<li><strong>Actionability-based auto-waiting</strong>: clicks and fills wait for visible, stable, enabled and unobscured elements rather than for a sleep.</li>
+<li><strong>Isolated browser contexts</strong>: cheap per-run sandboxes with independent cookies and storage, which is what makes concurrency safe.</li>
+<li><strong><code>storageState</code> auth reuse</strong>: log in once, save the state, reload it into every later context — the standard answer to session expiry in long crawls.</li>
+<li><strong>Request interception (<code>page.route</code>)</strong>: block images and fonts to cut bandwidth, mock responses for tests, or rewrite API calls to the JSON endpoint behind the page.</li>
+<li><strong>Trace recording and viewer</strong>: DOM snapshots, screenshots, network waterfall, console and source at every step, replayable offline.</li>
+<li><strong>Codegen</strong>: record an interaction and get runnable code in your language, which is the fastest way to learn the selector strategy that works.</li>
+<li><strong>Test runner with sharding and retries</strong>: projects across engines, parallel shards in CI, and retry-with-trace-on-failure as a default.</li>
+<li><strong>PDF, download and upload handling</strong>, plus multi-tab and popup handling, which most scraping scripts get wrong first.</li>
+<li><strong>MCP server sibling</strong>: <code>@playwright/mcp</code> exposes browser control to agents, which is how this ends up in agent stacks rather than only in test suites.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Playwright speaks a protocol to a browser-specific driver over a websocket. The driver, not the library, talks to the browser's debugging interface, which is why the API can be identical across three engines with different internals. The library side is thin — it serialises commands and maintains element handles as lazy references rather than DOM snapshots.</p>
+<p>Auto-waiting is implemented in that command layer: each action carries a set of preconditions and a polling loop with a timeout, and failures report which precondition was unmet. That is why an error message says the element was not stable rather than "element not clickable", and why the fix is usually a scroll, a wait-for-selector or a different locator rather than a longer timeout.</p>
+<p>Locators are the modern selector API and the one to use: <code>get_by_role</code>, <code>get_by_label</code>, <code>get_by_text</code> resolve against accessible names, so a script survives class-name churn. Chained locators scope a search to a container, and <code>filter</code> by text narrows it further — this is the difference between a scraper that survives a redesign and one that does not.</p>
+<p>Traces are recorded as a zip of snapshots. Because a snapshot is the DOM at that step plus the resource files, the viewer can replay a failing run without re-executing it, which makes trace-on-first-retry a cheap default in CI.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install playwright &amp;&amp; playwright install --with-deps chromium
+# or: npm i -D @playwright/test &amp;&amp; npx playwright install --with-deps
+</code></pre>
+<pre><code class="language-python">from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    ctx = browser.new_context(storage_state="auth.json")   # reuse a saved login
+    page = ctx.new_page()
+    page.route("**/*.{png,jpg,woff2}", lambda route: route.abort())  # cut bandwidth
+    page.goto("https://example.com/articles", wait_until="domcontentloaded")
+    page.get_by_role("button", name="Load more").click()
+    rows = page.locator("article").filter(has_text="release").all_inner_texts()
+    print(len(rows))
+    ctx.close(); browser.close()
+</code></pre>
+<p>Record the login once with <code>playwright codegen --save-storage=auth.json https://example.com</code>, and record a trace on failure with <code>--tracing retain-on-failure</code>. In a container, run headless with <code>--no-sandbox</code> only if you control the image; the browser image Playwright publishes already carries the fonts and shared libraries that a bare <code>python:slim</code> base does not.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Dynamic pages in a RAG corpus</strong>: documentation behind a JS router, dashboards, or infinite-scroll listings, where the text simply is not in the initial HTML.</li>
+<li><strong>Authenticated extraction</strong>: an internal wiki or a customer portal, using <code>storageState</code> so the session is recorded once and reloaded per context.</li>
+<li><strong>Agent browser tool</strong>: give an agent the ability to navigate, click and read a page, directly or through the MCP server, instead of guessing from search snippets.</li>
+<li><strong>Interaction-heavy capture</strong>: forms, multi-step wizards and file uploads where the data only appears after a sequence of actions.</li>
+<li><strong>Regression testing of a scraping pipeline</strong>: the same selectors run as assertions in CI, so a site redesign fails a test rather than quietly emptying an index.</li>
+<li><strong>Replaying failures</strong>: keep traces from failed runs and inspect the DOM snapshot instead of reproducing a race that only happens in production.</li>
+<li><strong>Bandwidth-controlled crawling</strong>: block images, fonts and analytics so a headless crawl costs a fraction of a full render.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Reliability is the whole product: auto-waiting, locator strategies and context isolation remove the three biggest sources of flaky browser automation.</li>
+<li>One API across three engines, which catches WebKit- and Firefox-only breakage before users do.</li>
+<li>The trace viewer is the best debugging artifact in the category — DOM snapshots, network and console in one file.</li>
+<li>Python and TypeScript parity with first-class support in both, which matters more than it sounds when the scraper and the service are different languages.</li>
+<li><code>storageState</code>, request interception and context isolation make authenticated, concurrent crawling tractable without a proxy-and-cookie framework.</li>
+<li>Apache-2.0, Microsoft-backed, active daily development, with 209 open issues — unusually low for a project of this size.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Resource cost is the honest objection.</strong> Each browser is hundreds of megabytes of RAM; a hundred-page crawl is nothing, a million-page crawl is a fleet.</li>
+<li><strong>Maintenance treadmill.</strong> Playwright releases monthly and each release pins new driver versions; a container that is not rebuilt will eventually fail on a site or a Chrome version. Budget for the upgrade cadence.</li>
+<li><strong>Bot detection is an arms race it does not win for you.</strong> Headless Chromium is detectable; residential proxies, stealth patches and patience are separate purchases, and using this against a site that forbids automation is a legal question, not a technical one.</li>
+<li><strong>The test runner is optional but tempting.</strong> Adopting <code>@playwright/test</code> for a scraper pulls in a CI-oriented framework with its own configuration language; a plain script often fits better.</li>
+<li><strong>Synchronous API is a trap under concurrency.</strong> The <code>sync_</code> API blocks its thread and cannot be used inside an async service; async Playwright plus a context pool is the production shape.</li>
+<li><strong>Not a crawler.</strong> No frontier, no politeness scheduling, no deduplication across a domain, no extraction model — those are the crawler frameworks' job.</li>
+<li><strong>Documentation is test-oriented.</strong> Scraping patterns (pooling contexts, retrying navigation, extracting at scale) are left to the reader.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: run the browser in its own container image, drive it from the ingestion worker, and pool contexts — one browser process, many contexts — rather than launching a browser per URL.</li>
+<li><em>Authentication</em>: create the storage state through a manual <code>codegen</code> session or a login script, store it as a secret with an expiry, and fail loudly when it is stale rather than silently returning the login page.</li>
+<li><em>Throughput</em>: block non-content resource types with <code>page.route</code>, reuse contexts, and cap concurrency to the memory budget rather than to the CPU count; browsers are memory-bound, not compute-bound.</li>
+<li><em>Failure handling</em>: retry navigation with backoff on 5xx, treat a successful load with no matched elements as a probable selector regression, and keep the trace from the failing attempt.</li>
+<li><em>Alternatives in the same job</em>: <code>jina-reader</code> for a hosted single-page read with no infrastructure, <code>firecrawl-tool</code> for crawling and extraction at site scale, <code>crawl4ai-tool</code> for a self-hosted crawler that wraps a browser for you, <code>puppeteer</code> for a Chromium-only, Node-only stack.</li>
+<li><em>Before production</em>: label twenty pages from your real sources, measure extraction fidelity and cost per page, and write the selector test that will tell you when a redesign breaks the pipeline.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://playwright.dev" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/microsoft/playwright" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://playwright.dev/python/docs/api/class-playwright" rel="noopener noreferrer nofollow" target="_blank">Python API</a></li>
+<li><a href="https://playwright.dev/docs/trace-viewer" rel="noopener noreferrer nofollow" target="_blank">Trace viewer</a></li>
+<li><a href="https://playwright.dev/docs/docker" rel="noopener noreferrer nofollow" target="_blank">Docker images</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>The default recommendation whenever a scraping task needs a real browser, largely because the trace viewer converts an intractable flake into a replayable artifact.</li>
+<li>The recurring criticism is resource cost and the upgrade cadence, which is the correct trade for a tool whose purpose is fidelity rather than throughput.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-25 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

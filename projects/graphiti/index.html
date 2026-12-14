@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Graphiti · AI Arsenal</title>
+    <meta name="description" content="Framework for temporal knowledge graphs that track how facts change over time with provenance, incremental updates and hybrid retrieval" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/graphiti/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Graphiti · AI Arsenal">
+    <meta property="og:description" content="Framework for temporal knowledge graphs that track how facts change over time with provenance, incremental updates and hybrid retrieval">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/graphiti/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Graphiti · AI Arsenal">
+    <meta name="twitter:description" content="Framework for temporal knowledge graphs that track how facts change over time with provenance, incremental updates and hybrid retrieval">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Graphiti · AI Arsenal","description":"Framework for temporal knowledge graphs that track how facts change over time with provenance, incremental updates and hybrid retrieval","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/graphiti/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Graphiti</h1><p class="ssg-lede">Framework for temporal knowledge graphs that track how facts change over time with provenance, incremental updates and hybrid retrieval</p><div class="ssg-body"><h2>Overview</h2>
+<p>Graphiti is a framework for building and querying temporal context graphs for AI agents. Its distinguishing claim is that unlike static knowledge graphs, the context graph tracks how facts change over time, maintains provenance to source data, and supports both prescribed and learned ontology, which the README says makes it purpose-built for agents operating on evolving real-world data. Against conventional RAG it continuously integrates user interactions, structured and unstructured enterprise data and external information into a coherent, queryable graph. The listed use cases are building temporal knowledge graphs that evolve with every interaction while tracking what is true now and what was true before, representing rich structured context instead of flat document chunks or raw event streams, and querying across time, meaning and relationships with hybrid retrieval combining semantic, keyword and graph traversal. The framework supports incremental data updates, efficient retrieval and precise historical queries without requiring complete graph recomputation.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is what happens to a stored fact when it stops being true. A vector index holds a chunk; when the underlying information changes, the old chunk is either deleted or left to compete with the new one, and the agent can answer with either. A temporal graph records that a fact held from one time to another and invalidates it when contradicted, so both the current state and the history are answerable and the provenance trail explains why. That is what makes it usable for the class of agent that operates on data that actually moves, rather than a fixed corpus that is indexed once.</p>
+<h2>Architecture</h2>
+<p>Ingestion extracts entities and relationships from source data with a model, then writes them as edges carrying a validity interval, a provenance pointer and an ontology assignment. Because edges are time-bounded rather than replaced, a contradicting new fact closes the validity interval of the existing edge and opens a new one, which is the mechanism behind historical queries and incremental update: new information touches the affected subgraph rather than rebuilding the graph. Prescribed versus learned ontology means you can impose a schema or let the extraction define one. Retrieval is hybrid by design, combining semantic vector search over the graph's content, keyword search for exact identifiers, and traversal for relationship and multi-hop questions, which is how a question about a person or an incident becomes a path query rather than a nearest-neighbour guess. The store itself is a graph database with a vector index alongside it, since the two retrieval modes need both.</p>
+<h2>Ecosystem Position</h2>
+<p>Graphiti sits alongside the graph-based retrieval entries in content/projects/data-and-retrieval, and the differentiator is that temporal validity is the data model rather than a timestamp column you add yourself. It compares to LightRAG and GraphRAG, which build derived structure over a corpus, with the distinction that those optimise a static index and this one is designed around a stream of updates, so the answer depends on whether your data changes after you index it. It also overlaps with the agent-memory projects in content/projects/agent-systems such as mem0, where the question is whether you want a memory API or a queryable graph of facts and intervals. Against a plain vector database in the same phase, this wins on provenance and multi-hop and loses on simplicity and operational maturity. It is developed alongside Zep's hosted product, so the open-source library and the commercial offering have different terms.</p>
+<h2>Getting Started</h2>
+<p>Install the library, point it at a Neo4j instance, and ingest a passage so edges with validity intervals are written:</p>
+<pre><code class="language-bash">pip install graphiti-core
+</code></pre>
+<pre><code class="language-python">import asyncio
+from graphiti import Graphiti
+from graphiti_llm.openai import OpenAILLM
+
+async def main():
+    g = Graphiti("bolt://localhost:7687", "neo4j", "neo4j",
+                llm_client=OpenAILLM(model="gpt-4.1"))
+    await g.add_episode(name="meeting-1",
+        episode_body="Acme signed the Zenith contract in Q3 at a 28% discount.")
+    await g.close()
+
+asyncio.run(main())
+</code></pre>
+<p>The library ships a helper to build the graph schema and its constraints before ingestion. Neo4j is the expected graph database, and an LLM client is required for extraction, so this is not a zero-infrastructure deployment.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Question answering over changing facts: ask what a customer's pricing was in a given quarter and get an answer with the validity interval and source behind it.</li>
+<li>Continuous ingestion from interaction logs: feed new conversations, tickets or documents in incrementally so the graph tracks evolution without a full rebuild.</li>
+<li>Multi-hop relationship questions: traverse the graph for questions about who introduced whom or which entities share an incident, which nearest-neighbour retrieval answers badly.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Time-bounded facts with invalidation, so both the current state and the history of a fact are answerable rather than only the latest text.</li>
+<li>Provenance attached to edges, so a claim in an answer traces back to the source data that produced it.</li>
+<li>Incremental update design that touches affected subgraph areas rather than requiring full graph recomputation on every write.</li>
+<li>Hybrid retrieval combining semantic, keyword and traversal, which covers exact identifiers and multi-hop questions that vector search handles poorly.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Extraction is model work per episode, so ingestion cost and latency are real and a bulk backfill is a bill rather than a job, and that cost recurs on every new episode. Running a graph database alongside a vector index is two stores to operate, back up and version, which is more surface than a vector database alone. Temporal edges accumulate, so the graph grows with the history of the data and pruning policy becomes your problem, with the trade that pruning loses exactly the history that was the point. The ontology question has no free answer: prescribed means you must design the schema, learned means you accept whatever the extraction produced and lose the ability to ask precise structural questions. Development is fast-moving, so treat version compatibility between the library, the graph database and the LLM client as a real integration cost, and note that Zep's commercial product sits next to the open-source library with different terms.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/data-and-retrieval as the temporal graph entry, and it is the most direct comparison to the other graph-based retrieval projects in the same phase, where the deciding question is whether your data changes after indexing. It feeds the agent-memory question in content/projects/agent-systems, since a graph of time-bounded facts is a memory model, and the Zep entry there is the same lineage. In a pipeline it consumes extracted text from the ingestion and document-processing entries in the same phase, and its graph database is an operational dependency the vector-store entries do not have. For evaluation, the retrieval-quality tooling in content/projects/benchmark-and-eval is the honest place to compare it against plain vector retrieval on your own corpus.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/getzep/graphiti" rel="noopener noreferrer nofollow" target="_blank">GitHub — getzep/graphiti</a></li>
+<li><a href="https://help.getzep.com/graphiti" rel="noopener noreferrer nofollow" target="_blank">Documentation — help.getzep.com/graphiti</a></li>
+<li><a href="https://www.getzep.com" rel="noopener noreferrer nofollow" target="_blank">Zep platform</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

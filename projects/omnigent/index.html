@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>omnigent · AI Arsenal</title>
+    <meta name="description" content="Python meta-harness giving one orchestration, policy and sandboxing layer over Claude Code, Codex, Cursor, OpenCode, Hermes and custom agents" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/omnigent/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="omnigent · AI Arsenal">
+    <meta property="og:description" content="Python meta-harness giving one orchestration, policy and sandboxing layer over Claude Code, Codex, Cursor, OpenCode, Hermes and custom agents">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/omnigent/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="omnigent · AI Arsenal">
+    <meta name="twitter:description" content="Python meta-harness giving one orchestration, policy and sandboxing layer over Claude Code, Codex, Cursor, OpenCode, Hermes and custom agents">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"omnigent · AI Arsenal","description":"Python meta-harness giving one orchestration, policy and sandboxing layer over Claude Code, Codex, Cursor, OpenCode, Hermes and custom agents","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/omnigent/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>omnigent</h1><p class="ssg-lede">Python meta-harness giving one orchestration, policy and sandboxing layer over Claude Code, Codex, Cursor, OpenCode, Hermes and custom agents</p><div class="ssg-body"><h2>Overview</h2>
+<p>Omnigent is a meta-harness: a common layer above Claude Code, Codex, Cursor, OpenCode, Hermes, Pi, Devin and Kiro, plus agents you write as short YAML files. Custom agents declare a prompt, an executor harness (SDK-based or native), local Python function tools whose schemas are auto-generated from the signature, MCP tools, and sub-agents a supervisor can delegate to, and an agent can author another agent's YAML for you. Governance is three-level: server-wide admin policy, per-agent developer policy, and per-session user policy, with the stricter session rules checked first, and spend caps and access limits as builtins. Sandbox execution spans Modal, Daytona, Blaxel, E2B, CoreWeave, Kubernetes, NVIDIA OpenShell, Boxlite, microsandbox and Databricks, and sessions sync across terminal, browser, phone and a native desktop app.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring problem is that agent tooling fragments: each CLI has its own config, its own permission model and its own idea of what a session is, so supervising more than one means writing glue and auditing boundaries per tool. Omnigent's bet is that the governance and session layer should live above the harness, so you can change harnesses without changing your controls. The tradeoff is that you now depend on a meta-layer with its own alpha surface, and OS-level isolation is genuinely weaker on Windows than on Linux and macOS.</p>
+<h2>Architecture</h2>
+<p>A server hosts sessions and applies policy at three levels before dispatching work to a harness. Harnesses come in SDK form (claude-sdk, cursor, codex, openai-agents) and native form (claude-native, codex-native, cursor-native, hermes-native, pi), the native ones driven through tmux PTY wrappers. Isolation is layered: bwrap on Linux is mandatory for the native wrappers, macOS uses the built-in seatbelt sandbox, and there is an L7 egress proxy for network control; Windows falls back to Job Objects for process-tree containment and resource limits only. Sandbox providers are pluggable and can be provisioned server-side as managed hosts per session, and custom agents are YAML with a typed tool list (function, mcp, agent).</p>
+<h2>Ecosystem Position</h2>
+<p>Omnient competes with Claude Code, Codex and opencode for the coding-agent slot but operates one level above them, so it is closer to a management plane than a competitor; it is an alternative to running each CLI directly when you need uniform policy. Compared with content/projects/frameworks entries such as LangGraph or CrewAI, it orchestrates existing harnesses rather than constructing agents from primitives. It complements entries in content/projects/agent-systems: ECC shapes one host's behaviour, while Omnigent applies policy across several, and the sandbox providers plug into the same class of infrastructure as the inference-engines phase but for execution rather than tokens. The custom-agent YAML overlaps with agent frameworks in spirit, without being a framework.</p>
+<h2>Getting Started</h2>
+<p>One installer line, with extras for optional providers and sandbox backends:</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/omnigent-ai/omnigent/main/scripts/install_oss.sh | sh
+# with extras:
+curl -fsSL https://raw.githubusercontent.com/omnigent-ai/omnigent/main/scripts/install_oss.sh | sh -s -- --extra modal,e2b
+</code></pre>
+<p>Requires Python 3.12+, uv, git, Node 22 LTS with npm and pnpm, and tmux; bubblewrap is required on Linux. Custom agents run with <code>omnigent run path/to/my_agent.yaml</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Cross-harness supervision: put Claude Code, Codex and Cursor in one session, ask one to review another's work, and keep the same policy and audit trail across all three.</li>
+<li>Governed agent access: apply a policy at server, agent or session level that pauses for approval before risky actions, caps spend, or restricts which tools an agent reaches.</li>
+<li>Ephemeral cloud runs: launch a session in a disposable Modal or E2B sandbox, drive it from a phone, and let the machine disappear when you are done.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Uniform policy, spend caps and tool restrictions across every harness, applied at three scopes with the strictest winning.</li>
+<li>Real OS-level isolation on Linux (bwrap) and macOS (seatbelt) with an L7 egress proxy for network control, not just container-shaped sandboxing.</li>
+<li>Custom agents are a YAML file with auto-generated tool schemas, so an agent can author another agent without writing Python glue.</li>
+<li>Sessions follow you across terminal, browser, phone and desktop, and support live collaboration and forking.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Alpha status with telemetry enabled by default is a real adoption consideration for a tool that watches your other agents. Windows is a degraded mode: the native tmux/PTY wrappers are unavailable and Job Objects contain the process tree and enforce resource limits but do not isolate the filesystem or network, so the security story is materially weaker there. The dependency footprint is large (Python 3.12, Node 22, pnpm, tmux, bubblewrap on Linux) and any of these being missing stops native terminals from starting. Twelve sandbox providers is breadth without depth; expect uneven maturity between Modal and a self-hosted Kubernetes path. Roughly 1,500 open issues on a very young repository means expect breakage.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the meta-orchestration and governance layer in content/projects/agent-systems, sitting above the individual harnesses rather than beside them: it does not implement an agent loop, it supervises the ones in Codewhale, ECC's host set, and the OpenAI and Anthropic CLIs. The custom-agent YAML is the natural bridge to content/projects/frameworks, where you would build agent logic directly if you did not want to wrap an existing harness. Sandbox providers overlap with the container and cluster tooling adjacent to content/projects/inference-engines, and for observability of what those sessions did, re-gent in this same phase gives you per-turn attribution you would otherwise reconstruct by hand.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/omnigent-ai/omnigent" rel="noopener noreferrer nofollow" target="_blank">GitHub — omnigent-ai/omnigent</a></li>
+<li><a href="https://github.com/omnigent-ai/omnigent/blob/main/docs/POLICIES.md" rel="noopener noreferrer nofollow" target="_blank">Policy guide — docs/POLICIES.md</a></li>
+<li><a href="https://omnigent.ai" rel="noopener noreferrer nofollow" target="_blank">Project site — omnigent.ai</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

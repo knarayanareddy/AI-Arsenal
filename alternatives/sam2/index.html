@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+  <title>Alternatives to SAM 2 (Segment Anything Model 2) · AI Arsenal</title>
+  <meta name="description" content="Compare SAM 2 (Segment Anything Model 2) with Grounding DINO — stars, licence, cost model, maturity and verdict side by side.">
+  <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/alternatives/sam2/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alternatives to SAM 2 (Segment Anything Model 2) · AI Arsenal">
+  <meta property="og:description" content="Compare SAM 2 (Segment Anything Model 2) with Grounding DINO — stars, licence, cost model, maturity and verdict side by side.">
+  <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/alternatives/sam2/">
+  <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+  <style>
+    :root { --page:#ffffff; --surface:#ffffff; --field:#f4f5f7; --line:rgba(0,0,0,.08);
+      --ink:#111827; --ink-2:#4b5563; --ink-3:#71717a; --accent:#0369a1; --accent-solid:#00bbff; }
+    .dark { --page:#08080a; --surface:#0e0f14; --field:#15161d; --line:rgba(255,255,255,.1);
+      --ink:#e5e7eb; --ink-2:#9ca3af; --ink-3:#8b98ae; --accent:#38bdf8; }
+    @media (prefers-color-scheme: dark) {
+      html:not(.light) { --page:#08080a; --surface:#0e0f14; --field:#15161d; --line:rgba(255,255,255,.1);
+        --ink:#e5e7eb; --ink-2:#9ca3af; --ink-3:#8b98ae; --accent:#38bdf8; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--page); color:var(--ink);
+      font-family:'Funnel Sans',Inter,system-ui,sans-serif; font-size:15px; line-height:1.65; }
+    .ap-header { border-bottom:1px solid var(--line); padding:.8rem 1.25rem;
+      display:flex; align-items:center; gap:.75rem; background:var(--surface); }
+    .ap-home { font-weight:700; font-family:'Funnel Display','Funnel Sans',sans-serif;
+      color:var(--ink); text-decoration:none; letter-spacing:-.01em; }
+    .ap-home:hover { color:var(--accent); }
+    .ap-header .ap-tag { font-size:12px; font-family:'JetBrains Mono',ui-monospace,monospace;
+      color:var(--ink-3); }
+    main { max-width:56rem; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    .ap-crumb { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12px;
+      text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3); margin:0 0 .4rem; }
+    h1 { font-family:'Funnel Display','Funnel Sans',sans-serif; font-size:1.9rem;
+      font-weight:700; line-height:1.2; margin:0 0 .6rem; }
+    .ap-lede { color:var(--ink-2); margin:0 0 .6rem; max-width:44rem; }
+    .ap-self-note { font-size:13px; color:var(--ink-3); margin:0 0 1.5rem; }
+    .ap-self-note a { color:var(--accent); }
+    table { border-collapse:collapse; width:100%; font-size:14px; background:var(--surface);
+      border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    th, td { border-bottom:1px solid var(--line); padding:.55rem .75rem; text-align:left; }
+    th { background:var(--field); font-size:12px; text-transform:uppercase;
+      letter-spacing:.05em; color:var(--ink-2); font-family:'JetBrains Mono',ui-monospace,monospace; }
+    tr.ap-self td { background:color-mix(in srgb, var(--accent-solid) 8%, transparent); }
+    td a, .ap-card a { color:var(--accent); text-decoration:none; font-weight:600; }
+    td a:hover, .ap-card a:hover { text-decoration:underline; }
+    .ap-badge { font-size:11px; font-family:'JetBrains Mono',ui-monospace,monospace;
+      background:var(--field); color:var(--ink-2); border:1px solid var(--line);
+      border-radius:99px; padding:.1rem .45rem; font-weight:600; margin-left:.35rem; }
+    .ap-cards { display:grid; gap:1rem; margin-top:2rem; }
+    .ap-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem 1.15rem; }
+    .ap-card h2 { font-size:1rem; margin:0 0 .35rem; font-family:'Funnel Sans',sans-serif; }
+    .ap-card p { margin:0; color:var(--ink-2); font-size:14px; }
+    footer { max-width:56rem; margin:0 auto; padding:0 1.25rem 2.5rem; color:var(--ink-3);
+      font-size:12px; font-family:'JetBrains Mono',ui-monospace,monospace; }
+    footer a { color:var(--ink-3); }
+    table { display:block; overflow-x:auto; }
+</style>
+</head>
+<body>
+  <header class="ap-header">
+    <a class="ap-home" href="./">AI Arsenal</a>
+    <span class="ap-tag">/alternatives/sam2/</span>
+  </header>
+  <main>
+    <p class="ap-crumb">Alternatives</p>
+    <h1>Alternatives to SAM 2 (Segment Anything Model 2)</h1>
+    <p class="ap-lede">Compare SAM 2 (Segment Anything Model 2) with Grounding DINO — stars, licence, cost model, maturity and verdict side by side.</p>
+    <p class="ap-self-note">Full entry: <a href="projects/sam2/">SAM 2 (Segment Anything Model 2) →</a></p>
+    <table>
+      <thead>
+        <tr><th>Entry</th><th>Stars</th><th>License</th><th>Cost</th><th>Maturity</th><th>Verdict</th></tr>
+      </thead>
+      <tbody>
+        <tr class="ap-self"><td><a href="projects/sam2/">SAM 2 (Segment Anything Model 2) <span class="ap-badge">this entry</span></a></td><td>20,338</td><td>Apache-2.0</td><td>open-source</td><td>production</td><td>—</td></tr>
+        <tr><td><a href="projects/grounding-dino/">Grounding DINO</a></td><td>10,798</td><td>Apache-2.0</td><td>open-source</td><td>production</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <section class="ap-cards">
+      <article class="ap-card"><h2><a href="projects/grounding-dino/">Grounding DINO</a></h2><p>An open-set object detector that localizes arbitrary objects from free-text prompts by fusing language and vision in a DINO-style detection transformer</p><p class="ap-card-links"><a href="compare/grounding-dino-vs-sam2/">SAM 2 (Segment Anything Model 2) vs Grounding DINO →</a></p></article>
+    </section>
+  </main>
+  <footer>
+    Generated from the catalogue's <code>alternatives</code> field ·
+    <a href="./">AI Arsenal</a> · data as of 2026-12-13
+  </footer>
+</body>
+</html>

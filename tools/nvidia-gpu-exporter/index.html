@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nvidia_gpu_exporter · AI Arsenal</title>
+    <meta name="description" content="NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/nvidia-gpu-exporter/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="nvidia_gpu_exporter · AI Arsenal">
+    <meta property="og:description" content="NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/nvidia-gpu-exporter/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="nvidia_gpu_exporter · AI Arsenal">
+    <meta name="twitter:description" content="NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"nvidia_gpu_exporter · AI Arsenal","description":"NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/nvidia-gpu-exporter/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>nvidia_gpu_exporter</h1><p class="ssg-lede">NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings</p><div class="ssg-body"><h2>Overview</h2>
+<p>utkuozdemir/nvidia_gpu_exporter is a dedicated Prometheus exporter written in Go that gathers operational metrics and telemetry from NVIDIA graphics processing units (GPUs). Built to support infrastructure observability across AI training, LLM inference, and graphics-intensive clusters, the tool exposes fine-grained hardware metrics over standard HTTP endpoints formatted for Prometheus scraping.</p>
+<p>Architecturally, the exporter interfaces with the underlying GPU subsystem through two distinct execution modes: direct interaction with the NVIDIA Management Library (NVML) C-API or fallback parsing of XML output generated by the nvidia-smi CLI binary. NVML mode operates with minimal CPU and memory overhead by issuing direct Cgo calls to host libnvidia-ml.so, making it ideal for high-frequency polling. The fallback CLI mode provides compatibility in restricted security environments or non-standard container images where mounting host libraries is prohibited.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The exporter provides a lean, single-purpose alternative to heavy enterprise monitoring agents like NVIDIA DCGM (Data Center GPU Manager) Exporter. While DCGM requires complex host setup and higher system resource allocations, nvidia_gpu_exporter delivers standard compute and thermal metrics through a compiled, zero-dependency Go binary with minimal memory footprint.</p>
+<p>A primary differentiator is its dual-driver telemetry strategy. In environments where dynamic loading of libnvidia-ml.so fails—such as tightly locked-down LXC containers or minimal Docker base images—the exporter smoothly degrades to running <code>nvidia-smi -q -x</code> to capture system state. This prevents complete metric collection outages during host-driver updates or container runtime discrepancies.</p>
+<p>Furthermore, it allows explicit selection and dynamic filtering of monitored metric fields through CLI flags. Cluster operators can exclude volatile or irrelevant metrics to optimize Prometheus TSDB ingestion rates, reducing storage overhead when running large-scale multi-GPU fleets.</p>
+<h2>Key Features</h2>
+<p>Dual Telemetry Engine: Interoperates via direct NVML dynamic linking (libnvidia-ml.so) for low latency or CLI parsing via <code>nvidia-smi</code> when library binding is unavailable.</p>
+<p>Prometheus Standard Formatting: Exposes standard OpenMetrics/Prometheus gauge and counter metrics over standard HTTP endpoints (default <code>:9835/metrics</code>).</p>
+<p>Granular Field Filtering: Exposes flags such as <code>--web.telemetry-path</code> and dynamic query flags to selectively include or drop specific metric categories (e.g., power, clocks, compute utilization, memory, ECC, PCIe).</p>
+<p>Basic Auth &amp; TLS Support: Integrates Prometheus web-config specs, enabling native TLS encryption and basic HTTP authentication directly within the exporter server process.</p>
+<p>Container &amp; Bare-Metal Compatibility: Distributes as a standalone static binary or lightweight OCI image for deployment as a DaemonSet in Kubernetes or a systemd service on bare-metal GPU nodes.</p>
+<h2>Architecture / How It Works</h2>
+<p>The collected metrics span critical hardware vectors including GPU compute utilization, memory usage (free, used, total VRAM), temperature thresholds, power draw against configurable watt limits, fan speeds, PCIe throughput (TX/RX bandwidth), ECC error counters, and clock frequencies (graphics, SM, and memory). This telemetry allows MLOps and SRE teams to set up real-time alerting on GPU thermal throttling, VRAM exhaustion during model loading, power capping degradation, and hardware faults.</p>
+<h2>Getting Started</h2>
+<p>nvidia_gpu_exporter is developed at https://github.com/utkuozdemir/nvidia_gpu_exporter. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is go; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Evaluation &amp; Observability tooling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: work that hinges on dual Telemetry Engine — Interoperates via direct NVML dynamic linking (libnvidia-ml.</li>
+<li><strong>Scenario</strong>: work that hinges on prometheus Standard Formatting — Exposes standard OpenMetrics/Prometheus gauge and counter metrics over standard HTTP endpoints (default <code>:9835/metrics</code>).</li>
+<li><strong>Scenario</strong>: work that hinges on granular Field Filtering — Exposes flags such as `--web.</li>
+<li><strong>Scenario</strong>: work that hinges on basic Auth &amp; TLS Support — Integrates Prometheus web-config specs, enabling native TLS encryption and basic HTTP authentication directly within the exporter server process.</li>
+</ol>
+<h2>Strengths</h2>
+<p>On the recorded stack (go), the concrete case for adopting it is:</p>
+<p>Lightweight, robust Go binary for exposing low-level NVIDIA GPU metrics to Prometheus. Supports both standard NVML bindings and fallback execution via nvidia-smi, making it versatile across edge, container, and bare-metal AI infrastructure.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Lacks Advanced Profiling &amp; MIG Features: Does not natively support fine-grained NVIDIA DCGM features such as Multi-Instance GPU (MIG) slice-level profiling, enterprise health checks, or advanced hardware diagnostic suites.</p>
+<p>NVML Dynamic Linking Overheads: When compiled with Cgo for NVML mode, host glibc and driver library path alignment is required, which can lead to runtime startup failures if libnvidia-ml.so is not correctly mounted into the container.</p>
+<p>Subprocess Overhead in Fallback Mode: Running in <code>nvidia-smi</code> CLI mode spawns a child process per scrape interval, causing spikes in host CPU usage and latency when scraped at high frequencies (e.g., under 1 second).</p>
+<h2>Integration Patterns</h2>
+<p>nvidia_gpu_exporter sits at the Evaluation &amp; Observability layer of an AI stack, where its primary job is to monitoring. It exposes its native API/SDK surface for wiring into surrounding systems, and the implementation is primarily go.</p>
+<p>No vendor-specific ecosystem ties are recorded for nvidia_gpu_exporter yet — see this entry's tags for its general surface.</p>
+<p>Pair it with the alternatives and dependencies recorded on this entry when composing a full stack; nvidia_gpu_exporter's own best-fit and avoid-fit conditions are stated under Use Cases and Limitations above.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/utkuozdemir/nvidia_gpu_exporter" rel="noopener noreferrer nofollow" target="_blank">nvidia_gpu_exporter</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>nvidia_gpu_exporter has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-27 and last reviewed 2026-11-27; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.</p>
+</div></article></div>
+  </body>
+</html>

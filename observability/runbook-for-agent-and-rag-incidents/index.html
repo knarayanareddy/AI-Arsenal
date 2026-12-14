@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triage, Kill-Switch, and Postmortem Runbook for Agent Loops, RAG Regressions, and Cost Blowouts · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/runbook-for-agent-and-rag-incidents/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Triage, Kill-Switch, and Postmortem Runbook for Agent Loops, RAG Regressions, and Cost Blowouts · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/runbook-for-agent-and-rag-incidents/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Triage, Kill-Switch, and Postmortem Runbook for Agent Loops, RAG Regressions, and Cost Blowouts · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Triage, Kill-Switch, and Postmortem Runbook for Agent Loops, RAG Regressions, and Cost Blowouts · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/runbook-for-agent-and-rag-incidents/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Triage, Kill-Switch, and Postmortem Runbook for Agent Loops, RAG Regressions, and Cost Blowouts</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Detection (monitoring-alerting/) tells you something is wrong; this entry is what happens next. AI systems have failure modes that don't map cleanly onto traditional software incident response — a runaway agent tool-calling loop, a silent retrieval-quality regression, or a cost blowout from a routing bug all need a specific triage path, a way to stop the bleeding immediately (a kill-switch), and a postmortem structure that captures not just what broke but what let it ship undetected.</p>
+<h2>What to Capture</h2>
+<ul>
+<li>An <code>incident_id</code> the moment an incident is declared, correlated to the <code>triggering_alert_id</code> from monitoring-alerting/ so every paged alert has a traceable outcome</li>
+<li><code>severity</code>, assigned using a fixed rubric (e.g. user-facing outage vs. degraded quality vs. cost anomaly with no user impact), not an ad hoc judgment call made differently each time</li>
+<li>Whether a kill-switch was activated, and which one — this data is what lets you audit whether kill-switches are actually being used when available, or whether engineers are reaching for a slower manual fix under pressure because the kill-switch isn't trusted or discoverable</li>
+<li>A link to the relevant <code>trace_id</code>(s), not pasted trace content, keeping the incident record itself free of <code>pii</code>-risk data</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>Example <code>incident_declared</code> event:</p>
+<pre><code class="language-json">{
+  "event_name": "incident_declared",
+  "timestamp": "2026-07-06T18:15:00.000Z",
+  "incident_id": "inc_2026_0142",
+  "triggering_alert_id": "alert_7f2a",
+  "feature_name": "support-triage-agent",
+  "severity": "sev2_degraded_quality",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "kill_switch_activated": "agent_tool_execution_disabled"
+}
+</code></pre>
+<h2>Implementation</h2>
+<p>A minimal kill-switch implementation — a feature flag checked at the point of highest leverage (before tool execution, before an expensive retrieval call, before an agent loop's next iteration), not buried deep in application logic where it's easy to miss during an incident:</p>
+<pre><code class="language-python">import os
+
+class KillSwitch:
+    """Checked at the highest-leverage point before a risky action.
+    Backed by a fast-to-flip external flag store (e.g. a feature-flag
+    service or even a simple key-value store), NOT a code deploy --
+    a kill-switch that requires a deploy to activate is too slow."""
+
+    def __init__(self, flag_store):
+        self.flag_store = flag_store
+
+    def is_active(self, switch_name: str) -&gt; bool:
+        return self.flag_store.get(f"kill_switch:{switch_name}", default=False)
+
+
+kill_switch = KillSwitch(flag_store=get_flag_store())
+
+
+def execute_tool(tool_name: str, args: dict):
+    if kill_switch.is_active("agent_tool_execution_disabled"):
+        raise RuntimeError("Tool execution is disabled by kill switch -- see incident channel")
+    return _execute_tool_impl(tool_name, args)
+
+
+def run_agent_step(state):
+    if kill_switch.is_active(f"agent_disabled:{state.agent_name}"):
+        return fallback_response("This assistant is temporarily unavailable.")
+    return _run_agent_step_impl(state)
+</code></pre>
+<h2>Dashboards &amp; Alerts</h2>
+<p>This entry is the response layer, not an additional detection layer — see <a href="../monitoring-alerting/alert-on-quality-and-cost-regressions.md" rel="noopener noreferrer nofollow" target="_blank">Alert on Quality and Cost Regressions</a> for the detection alerts that trigger an incident here.</p>
+<ul>
+<li>Dashboard: incident timeline (declared → kill-switch activated if applicable → mitigated → resolved) with time-to-mitigate as the headline metric</li>
+<li>Dashboard: kill-switch activation history, to audit whether available kill-switches are actually being exercised during incidents or bypassed in favor of slower manual fixes</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>A kill-switch that exists in code but has never been exercised in a drill.</strong> The first real use during an actual incident is also the first time anyone discovers whether it works as expected — schedule periodic drills specifically to avoid this.</li>
+<li><strong>A postmortem that identifies the proximate cause but not the process gap that let it ship.</strong> Fixing only the specific prompt/config that caused an incident, without also asking "what check would have caught this before it reached production," leaves the same class of incident able to recur under a different specific trigger.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p>Postmortem documents must not include raw prompt/response content or other <code>pii</code>-risk data inline — link to the relevant <code>trace_id</code> (itself governed by <a href="../privacy-governance/redact-and-govern-trace-data.md" rel="noopener noreferrer nofollow" target="_blank">Redact and Govern Trace Data</a>'s access controls) rather than pasting content into a postmortem document, which is typically shared more broadly across an organization than the trace store itself and would otherwise become an uncontrolled second copy of sensitive data. Incident records and postmortems are retained indefinitely, since they are a small, high-value corpus for pattern-matching against future incidents, not a raw-volume stream requiring expiry — this is a deliberate exception to the shorter retention windows used for raw trace data.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] Every page-severity alert from monitoring-alerting/ results in a tracked <code>incident_declared</code> event, not an informal, undocumented response</li>
+<li>[ ] Severity is assigned using a fixed, documented rubric, not an ad hoc judgment call</li>
+<li>[ ] At least one kill-switch exists for the highest-risk action in each agent/RAG system (tool execution, autonomous write actions) and has been exercised in a drill within the last quarter</li>
+<li>[ ] Kill-switches are backed by a fast-to-flip flag store, not a code deploy</li>
+<li>[ ] Postmortems link to trace IDs rather than pasting trace content inline</li>
+<li>[ ] Every postmortem identifies both the proximate cause and the process gap that let it ship undetected</li>
+<li>[ ] A postmortem's identified process gap results in a tracked follow-up action (e.g. a new eval-gate case, a new alert rule), not just a written observation with no owner</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>This is the response layer for incidents surfaced by <a href="../monitoring-alerting/alert-on-quality-and-cost-regressions.md" rel="noopener noreferrer nofollow" target="_blank">Alert on Quality and Cost Regressions</a>, and draws on trace data governed by <a href="../privacy-governance/redact-and-govern-trace-data.md" rel="noopener noreferrer nofollow" target="_blank">Redact and Govern Trace Data</a>. Kill-switch and step-budget concepts here are direct operational implementations of <a href="../../tips-and-tricks/agents-and-orchestration/keep-a-kill-switch-for-agent-actions.md" rel="noopener noreferrer nofollow" target="_blank">Keep a Kill Switch for Agent Actions</a>, <a href="../../tips-and-tricks/agents-and-orchestration/require-human-approval-for-irreversible-actions.md" rel="noopener noreferrer nofollow" target="_blank">Require Human Approval for Irreversible Actions</a>, and <a href="../../tips-and-tricks/agents-and-orchestration/add-a-max-step-budget-to-every-agent.md" rel="noopener noreferrer nofollow" target="_blank">Add a Max Step Budget to Every Agent</a> — this entry operationalizes those single interventions into a full incident-response playbook. <a href="../../build-examples/agent-systems/starter-simple-react-agent.md" rel="noopener noreferrer nofollow" target="_blank">Simple ReAct Agent</a> demonstrates the step-budget mechanism this runbook's kill-switch pattern complements.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../tips-and-tricks/agents-and-orchestration/keep-a-kill-switch-for-agent-actions.md" rel="noopener noreferrer nofollow" target="_blank">Keep a Kill Switch for Agent Actions</a></li>
+<li><a href="../../tips-and-tricks/agents-and-orchestration/require-human-approval-for-irreversible-actions.md" rel="noopener noreferrer nofollow" target="_blank">Require Human Approval for Irreversible Actions</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

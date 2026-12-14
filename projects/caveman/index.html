@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>caveman · AI Arsenal</title>
+    <meta name="description" content="A prompt-shrinking skill and proxy that rewrites agent output into clipped caveman grammar to cut billed tokens" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/caveman/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="caveman · AI Arsenal">
+    <meta property="og:description" content="A prompt-shrinking skill and proxy that rewrites agent output into clipped caveman grammar to cut billed tokens">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/caveman/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="caveman · AI Arsenal">
+    <meta name="twitter:description" content="A prompt-shrinking skill and proxy that rewrites agent output into clipped caveman grammar to cut billed tokens">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"caveman · AI Arsenal","description":"A prompt-shrinking skill and proxy that rewrites agent output into clipped caveman grammar to cut billed tokens","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/caveman/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>caveman</h1><p class="ssg-lede">A prompt-shrinking skill and proxy that rewrites agent output into clipped caveman grammar to cut billed tokens</p><div class="ssg-body"><h2>Overview</h2>
+<p>Caveman ships two halves. The first is a skill, installable with npx skills add JuliusBrussee/caveman -g, that instructs the agent to drop articles, auxiliaries, and inflections. The second is a proxy middleware published on npm as @caveman-ai/middleware and on PyPI as caveman-middleware, which sits between your agent host and the model endpoint and rewrites output in transit so you do not have to change prompts. Ten agents are wrapped natively and the README claims compatibility with more than thirty. The license is described as MIT plus BSL. The interesting part is the evidence: an Adobe Research paper cites caveman-style output cutting cost by 1.4x to 2.4x and up to 3x, and JetBrains tested it on 86 real coding tasks reporting no measurable quality cost.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is whether the prose layer of agent output - the connectives, hedges, and restatements - is worth paying for. At frontier pricing a verbose assistant can spend a large fraction of a session's budget saying nothing the tool call did not already convey. Compressing register is the cheapest available intervention because it changes only surface form: no architecture changes, no prompt rewrites, no model swap, and the proxy can be inserted between existing components in an afternoon.</p>
+<h2>Architecture</h2>
+<p>The skill is Markdown installed into a host's skills directory and loaded whenever the agent writes text. The proxy path is the more interesting design: it terminates the model endpoint connection, applies a deterministic text transformation to responses, and forwards the rewritten text onward, which means adoption requires no change to the agent's prompt or tool wiring. Middleware ships for both npm and pip ecosystems, so a Node-based and a Python-based host can both sit behind it. Because the transformation is stylistic and local, it adds latency of roughly a text pass rather than another model call - the README's example contrasts a 69-token normal response against the compressed form.</p>
+<h2>Ecosystem Position</h2>
+<p>Caveman competes with prompt-compression approaches such as LLMLingua, and with structured token-efficient formats like TOON, rather than with any agent framework. Compared with LLMLingua, which compresses input context using a model, Caveman compresses output with a deterministic rewrite, so there is no additional model spend - but also no ability to recover meaning a naive rewrite drops. Compared with Token-Oriented Object Notation, which shrinks structured payloads by dropping redundant syntax, Caveman shrinks prose and is therefore orthogonal: you would use one for your JSON payloads and the other for your chat turns. It overlaps with the token-cost toolkits in content/projects/frameworks that measure usage, and the savings land only if your serving model in content/projects/inference-engines meters output tokens rather than charging a flat subscription.</p>
+<h2>Getting Started</h2>
+<p>Install the skill globally in one command, no account or API key required. For the proxy path, install the middleware package for your stack.</p>
+<pre><code class="language-bash">npx skills add JuliusBrussee/caveman -g
+# or the proxy middleware, Node:
+npm install @caveman-ai/middleware
+# or Python:
+pip install caveman-middleware
+</code></pre>
+<p>Point your agent host at the middleware, then measure billed tokens before and after on your own traffic.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Run a spend experiment: enable the proxy for one week and compare billed output tokens against the previous week on the same workload.</li>
+<li>Trim an expensive fleet: apply the rewrite centrally at the gateway so hundreds of agents change style without a prompt edit each.</li>
+<li>Establish a baseline: before restructuring prompts or swapping models, find out how much of your bill is pure prose overhead.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Deterministic local rewrite, so it adds no model call and no inference cost of its own.</li>
+<li>Proxy placement means zero changes to agent prompts, tools, or harness wiring.</li>
+<li>Published third-party validation: an Adobe Research paper and a JetBrains run across 86 real coding tasks.</li>
+<li>Middleware published on both npm and PyPI, so Node and Python hosts can adopt it identically.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Terseness is lossy by construction. Nuance, hedging, and explicit caveats - precisely the things you want in a security review, a root-cause explanation, or a risk statement - are the first things a compressed register drops. The headline savings come from self-reported benchmarks and one cited paper; the README itself is careful to frame the number as a per-task ceiling rather than an average, which is a warning worth reading. The MIT plus BSL licensing is unusual for a middleware package and deserves a legal read before commercial deployment. It also does nothing about input token cost, which is often the larger half of an agent's bill.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This framework-phase entry is a prompt-and-proxy layer rather than a runtime, so it composes with the agent harnesses in content/projects/frameworks rather than replacing one. It sits at the request boundary, which means its effect on total cost depends on how content/projects/inference-engines meters tokens. Structured payloads it cannot help with belong to the format-level entries in content/projects/data-and-retrieval, such as TOON.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/JuliusBrussee/caveman" rel="noopener noreferrer nofollow" target="_blank">Repository</a></li>
+<li><a href="https://www.npmjs.com/package/@caveman-ai/middleware" rel="noopener noreferrer nofollow" target="_blank">npm middleware package</a></li>
+<li><a href="https://blog.jetbrains.com/ai/2026/07/speak-to-ai-agents-like-cavemen-tosave-tokens/" rel="noopener noreferrer nofollow" target="_blank">JetBrains write-up on the technique</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

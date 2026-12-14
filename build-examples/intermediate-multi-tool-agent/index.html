@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Tool Agent · AI Arsenal</title>
+    <meta name="description" content="A bounded multi-tool agent with validated arguments, Pydantic-typed final answers via Instructor, and Langfuse tracing" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-multi-tool-agent/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Multi-Tool Agent · AI Arsenal">
+    <meta property="og:description" content="A bounded multi-tool agent with validated arguments, Pydantic-typed final answers via Instructor, and Langfuse tracing">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-multi-tool-agent/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Multi-Tool Agent · AI Arsenal">
+    <meta name="twitter:description" content="A bounded multi-tool agent with validated arguments, Pydantic-typed final answers via Instructor, and Langfuse tracing">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Multi-Tool Agent · AI Arsenal","description":"A bounded multi-tool agent with validated arguments, Pydantic-typed final answers via Instructor, and Langfuse tracing","url":"https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-multi-tool-agent/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Multi-Tool Agent</h1><p class="ssg-lede">A bounded multi-tool agent with validated arguments, Pydantic-typed final answers via Instructor, and Langfuse tracing</p><div class="ssg-body"><h2>What You're Building</h2>
+<p>An agent that chooses among multiple validated tools, produces a Pydantic-typed final answer (not free-text), and traces every tool call to Langfuse. This extends <a href="../agent-systems/starter-simple-react-agent.md" rel="noopener noreferrer nofollow" target="_blank">Simple ReAct Agent</a> by adding: a second tool so the model has to route between them, <code>instructor</code> to force the final answer into a typed schema instead of trusting free-text parsing, and Langfuse tracing so a failed run is debuggable after the fact instead of only in your terminal.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>[ ] <a href="../agent-systems/starter-simple-react-agent.md" rel="noopener noreferrer nofollow" target="_blank">Simple ReAct Agent</a> working already — this build assumes that loop is understood</li>
+<li>[ ] Two safe, read-only tools (adding a third makes routing errors easier to spot in testing)</li>
+<li>[ ] Comfort writing a Pydantic <code>BaseModel</code> for the expected final-answer shape</li>
+<li>[ ] A Langfuse API key (cloud free tier at <a href="https://langfuse.com" rel="noopener noreferrer nofollow" target="_blank">langfuse.com</a> or self-hosted)</li>
+<li>[ ] A hard step/tool-call budget decided before running against a real model</li>
+</ul>
+<h2>Architecture Overview</h2>
+<pre><code class="language-mermaid">flowchart TD
+    U[User request] --&gt; AGENT[create_agent controller]
+    AGENT --&gt; ROUTE{Choose tool?}
+    ROUTE --&gt; SEARCH[search_docs tool]
+    ROUTE --&gt; CALC[calculate tool]
+    SEARCH --&gt; VALID[Pydantic arg validation]
+    CALC --&gt; VALID
+    VALID --&gt; AGENT
+    AGENT --&gt; STRUCT[instructor: force final answer into Pydantic schema]
+    AGENT --&gt; OBS[Langfuse trace: every tool call + final answer]
+    STRUCT --&gt; OUT[Typed AgentAnswer]
+    OUT --&gt; U
+</code></pre>
+<h2>Implementation</h2>
+<h3>1. Install pinned dependencies</h3>
+<pre><code class="language-bash">pip install "langchain==1.3.11" "langgraph==1.2.7" "langchain-openai==1.0.5" \
+  "instructor==1.15.4" "langfuse==4.13.0" "pydantic==2.13.4"
+</code></pre>
+<h3>2. Define typed tools and the final-answer schema</h3>
+<pre><code class="language-python"># schema.py
+from pydantic import BaseModel, Field
+from typing import Literal
+
+
+class AgentAnswer(BaseModel):
+    answer: str = Field(description="The final answer to the user's question")
+    tools_used: list[str] = Field(description="Names of tools that contributed to this answer")
+    confidence: Literal["low", "medium", "high"] = Field(description="Self-reported confidence")
+</code></pre>
+<pre><code class="language-python"># tools.py
+from langchain_core.tools import tool
+
+_KB = {"vacation": "15 days per year.", "remote": "Up to 3 days/week without approval."}
+
+
+@tool
+def search_docs(query: str) -&gt; str:
+    """Search company policy docs for a query."""
+    for key, val in _KB.items():
+        if key in query.lower():
+            return val
+    return "No match found."
+
+
+@tool
+def calculate(expression: str) -&gt; float:
+    """Evaluate a simple arithmetic expression, e.g. '15 * 12'."""
+    allowed = set("0123456789+-*/(). ")
+    if not set(expression) &lt;= allowed:
+        raise ValueError(f"Rejected unsafe expression: {expression!r}")
+    return eval(expression, {"__builtins__": {}})
+</code></pre>
+<h3>3. Wire the agent with tracing and structured output</h3>
+<pre><code class="language-python"># agent.py
+import os
+import instructor
+from langfuse import observe
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
+from openai import OpenAI
+from schema import AgentAnswer
+from tools import search_docs, calculate
+
+model = ChatOpenAI(model="gpt-4o-mini", api_key=os.environ["OPENAI_API_KEY"])
+agent = create_agent(model, tools=[search_docs, calculate])
+
+# Separate client for the structured-output extraction pass -- Instructor
+# wraps a raw OpenAI client, not the LangChain ChatOpenAI wrapper.
+structured_client = instructor.from_openai(OpenAI(api_key=os.environ["OPENAI_API_KEY"]))
+
+
+@observe()  # Langfuse: traces this function and every call inside it
+def run(task: str, max_steps: int = 10) -&gt; AgentAnswer:
+    result = agent.invoke(
+        {"messages": [{"role": "user", "content": task}]},
+        config={"recursion_limit": max_steps},
+    )
+    raw_answer = result["messages"][-1].content
+    tool_names = sorted({
+        tc["name"]
+        for m in result["messages"]
+        for tc in (getattr(m, "tool_calls", None) or [])
+    })
+
+    # Force the free-text agent output into a validated, typed shape.
+    structured = structured_client.chat.completions.create(
+        model="gpt-4o-mini",
+        response_model=AgentAnswer,
+        messages=[{
+            "role": "user",
+            "content": f"Tools used: {tool_names}. Raw agent answer: {raw_answer}. "
+                        f"Produce the AgentAnswer.",
+        }],
+    )
+    return structured
+
+
+if __name__ == "__main__":
+    print(run("How many vacation days per year, and what is that times 2?"))
+</code></pre>
+<h2>Verify It Worked</h2>
+<pre><code class="language-python">result = run("How many vacation days per year, and what is that times 2?")
+assert isinstance(result.answer, str) and len(result.answer) &gt; 0
+assert result.confidence in ("low", "medium", "high")
+print(result)
+</code></pre>
+<p>A successful run prints a validated <code>AgentAnswer</code> object — if <code>instructor</code> cannot coerce the model's output into the schema after its internal retries, it raises a <code>pydantic.ValidationError</code> rather than returning malformed data, which is the entire point of using it here instead of parsing free text yourself. Check the Langfuse dashboard for the trace: you should see one top-level span for <code>run</code>, with nested spans for each tool call and the final structured-extraction call.</p>
+<h2>What Can Go Wrong</h2>
+<ul>
+<li><strong><code>calculate</code>'s <code>eval()</code> looks dangerous, and it would be if the character allowlist were missing.</strong> The allowlist (<code>0-9+-*/(). </code>) is not decorative — remove it and this tool becomes an arbitrary-code-execution vector the moment a prompt-injected document or adversarial user reaches it. See <a href="../../tips-and-tricks/agents-and-orchestration/sandbox-code-execution-tools.md" rel="noopener noreferrer nofollow" target="_blank">Sandbox Code Execution Tools</a>.</li>
+<li><strong>Two similarly-named/described tools cause the model to route to the wrong one intermittently.</strong> This is a prompt-engineering problem in the tool docstrings, not a bug in <code>create_agent</code> — tighten the docstrings until routing is consistent across repeated runs before adding a third tool.</li>
+<li><strong>The <code>instructor</code> structured-output call is a second, separate LLM call</strong> from the agent's own reasoning — this doubles latency and cost per run. Do not skip validating whether you actually need typed output, or whether parsing the agent's final message directly is good enough for your use case.</li>
+<li><strong><code>instructor.from_openai()</code> wraps a raw <code>openai.OpenAI</code> client, not <code>langchain_openai.ChatOpenAI</code>.</strong> Passing the LangChain-wrapped client into <code>instructor.from_openai()</code> will fail — they are different client types with different method signatures, confirmed directly against <code>instructor==1.15.4</code>.</li>
+<li><strong>Langfuse's <code>@observe()</code> decorator requires <code>LANGFUSE_PUBLIC_KEY</code>/<code>LANGFUSE_SECRET_KEY</code> env vars set</strong>, or it silently no-ops rather than raising — check your Langfuse dashboard actually received a trace before assuming tracing is working.</li>
+</ul>
+<h2>Cost</h2>
+<p>Two LLM calls per run (the agent loop itself, plus one <code>instructor</code> structured-extraction call) roughly doubles the cost versus <a href="../agent-systems/starter-simple-react-agent.md" rel="noopener noreferrer nofollow" target="_blank">Simple ReAct Agent</a>: expect ~$0.01-0.05 per run with <code>gpt-4o-mini</code> and 2-4 tool calls. Langfuse's free cloud tier covers development-scale tracing volume at no cost.</p>
+<h2>Extensions</h2>
+<p>Add a third tool with an overlapping description on purpose, then use the Langfuse trace to see exactly which reasoning step caused a misroute — this is the fastest way to build intuition for tool-description quality. Add human approval before executing <code>calculate</code> on anything beyond a fixed complexity budget, per <a href="../../tips-and-tricks/agents-and-orchestration/require-human-approval-for-irreversible-actions.md" rel="noopener noreferrer nofollow" target="_blank">Require Human Approval for Irreversible Actions</a>, once tools stop being purely read-only.</p>
+<h2>Related Entries</h2>
+<ul>
+<li>Framework: <a href="../../projects/frameworks/langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a></li>
+<li>Tool: <a href="../../tools/dx-and-tooling/instructor.md" rel="noopener noreferrer nofollow" target="_blank">Instructor</a></li>
+<li>Observability: <a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a></li>
+<li>Tip: <a href="../../tips-and-tricks/agents-and-orchestration/validate-tool-arguments-before-execution.md" rel="noopener noreferrer nofollow" target="_blank">Validate Tool Arguments Before Execution</a></li>
+<li>Tip: <a href="../../tips-and-tricks/agents-and-orchestration/separate-planner-and-executor-permissions.md" rel="noopener noreferrer nofollow" target="_blank">Separate Planner and Executor Permissions</a></li>
+<li>Extends: <a href="../agent-systems/starter-simple-react-agent.md" rel="noopener noreferrer nofollow" target="_blank">Simple ReAct Agent</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

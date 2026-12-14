@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omnilingual ASR · AI Arsenal</title>
+    <meta name="description" content="Meta's speech recognition family covering more than 1,600 languages, including zero-shot adaptation to languages with few paired examples" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/omnilingual-asr/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Omnilingual ASR · AI Arsenal">
+    <meta property="og:description" content="Meta's speech recognition family covering more than 1,600 languages, including zero-shot adaptation to languages with few paired examples">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/omnilingual-asr/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Omnilingual ASR · AI Arsenal">
+    <meta name="twitter:description" content="Meta's speech recognition family covering more than 1,600 languages, including zero-shot adaptation to languages with few paired examples">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Omnilingual ASR · AI Arsenal","description":"Meta's speech recognition family covering more than 1,600 languages, including zero-shot adaptation to languages with few paired examples","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/omnilingual-asr/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Omnilingual ASR</h1><p class="ssg-lede">Meta's speech recognition family covering more than 1,600 languages, including zero-shot adaptation to languages with few paired examples</p><div class="ssg-body"><h2>Overview</h2>
+<p>Omnilingual ASR targets the long tail of speech recognition: more than 1,600 languages, including hundreds without prior ASR coverage. Its value is not merely a large language count; the README describes adding a new language from a few paired examples without requiring a bespoke specialist team or enormous dataset.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Omnilingual ASR earns a slot for addressing the long tail of speech recognition rather than optimizing only the most common languages. Its release combines a 1,600-plus-language ambition, zero-shot expansion from a few paired examples, and both CTC and LLM-ASR model families.</p>
+<h2>Architecture</h2>
+<p>The release spans CTC and LLM-ASR families from roughly 300M to 7B parameters, with a shared corpus and evaluation tooling. A zero-shot path handles unseen languages, while larger checkpoints trade GPU cost for accuracy; the hosted transcription Space is a useful way to inspect behavior before local deployment.</p>
+<h2>Ecosystem Position</h2>
+<p>Omnilingual ASR complements commercial speech APIs and established multilingual ASR engines by prioritizing breadth and low-resource research. It is an alternative to a per-language model zoo, but teams should compare CER, latency, diarization, and punctuation on their own recordings rather than treating the headline language count as universal quality.</p>
+<h2>Getting Started</h2>
+<p>Install the repository's Python dependencies and begin with the hosted Omnilingual transcription Space or the smallest local checkpoint. For experiments, download the model and corpus resources linked in the README, then compare character error rate by language before selecting a 300M-to-7B family member.</p>
+<h2>Key Use Cases</h2>
+<p>Use it to test transcription for languages absent from ordinary commercial ASR catalogs or to bootstrap a low-resource language study from a small paired sample. It is also valuable for measuring language coverage and CER across a multilingual product before committing to per-language model work.</p>
+<h2>Strengths</h2>
+<p>The project covers more than 1,600 languages, includes hundreds with little prior ASR support, and offers both CTC and LLM-ASR approaches. The few-shot language-addition story and released corpus make it useful as a research baseline, not merely a hosted demo.</p>
+<h2>Limitations</h2>
+<p>The repository is not actively maintained by the catalog's date, and the license is recorded as Other. Reported CER varies sharply by language, script, and recording conditions; the model family needs substantial GPU capacity at its upper end and does not by itself solve diarization, translation, or privacy governance.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Omnilingual ASR complements Whisper, FunASR, and other speech entries by prioritizing language breadth and adaptation. It belongs in the foundation-model layer and feeds transcription or retrieval systems; diarization, punctuation, translation, and production monitoring remain separate Arsenal concerns.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/facebookresearch/omnilingual-asr" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://huggingface.co/spaces/facebook/omniasr-transcriptions" rel="noopener noreferrer nofollow" target="_blank">Transcription demo</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

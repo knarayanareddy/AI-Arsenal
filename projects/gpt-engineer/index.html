@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPT Engineer · AI Arsenal</title>
+    <meta name="description" content="Archived Python CLI that specified software in natural language and let a model write and execute it" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/gpt-engineer/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="GPT Engineer · AI Arsenal">
+    <meta property="og:description" content="Archived Python CLI that specified software in natural language and let a model write and execute it">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/gpt-engineer/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="GPT Engineer · AI Arsenal">
+    <meta name="twitter:description" content="Archived Python CLI that specified software in natural language and let a model write and execute it">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GPT Engineer · AI Arsenal","description":"Archived Python CLI that specified software in natural language and let a model write and execute it","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/gpt-engineer/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>GPT Engineer</h1><p class="ssg-lede">Archived Python CLI that specified software in natural language and let a model write and execute it</p><div class="ssg-body"><h2>Overview</h2>
+<p>gpt-engineer is a command-line platform for experimenting with code generation. The workflow is deliberately minimal: you create an empty folder, put a file named prompt in it with natural-language instructions, and run gpte with the folder path. The model then writes and executes code into that folder, and a second mode, gpte -i, points the same machinery at an existing project to implement improvements. A bundled binary called bench gives you a simple harness for scoring your own agent implementations against the APPS and MBPP programming datasets. It requires an OPENAI_API_KEY in the environment or a .env file, and the README notes support for custom models including local ones and Azure.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>It is preserved as a reference point rather than a recommendation. At the time it captured the decision that code generation should be driven by a persisted natural-language spec you can re-run, not by a chat transcript that evaporates. The prompt file is still a good convention: it makes the request reviewable in version control and makes the run reproducible from a clean directory. The failure mode is equally instructive — the project froze into a single-pass loop once better tools shipped tree-sweeping search, diff-aware editing and git integration.</p>
+<h2>Architecture</h2>
+<p>The design is a spec file plus a code-generation loop. The prompt file in the project directory is the entire input; the CLI walks the folder, sends the instructions and the relevant file contents to a chat-completion model, and writes the produced files back to disk, then executes what it generated so the model sees failures. Improvement mode prepends the existing codebase the same way. Configuration is environment-driven — OPENAI_API_KEY via export or a .env copied from .env.template — with optional Docker and browser-based invocation. The bench binary is a separate installed entry point that wires the same agent abstraction into the APPS and MBPP harnesses.</p>
+<h2>Ecosystem Position</h2>
+<p>gpt-engineer is a historical ancestor rather than a live competitor, and it is best read against aider, which the README itself names as the maintained hackable CLI, and against OpenHands, which added the sandboxed execution and parallel editing that this generation lacked. It overlaps with mistral-vibe in the same CLI-coding-agent slot but differs in loop shape: mistral-vibe ships search, subagent delegation and a trust-folder model, while gpt-engineer does a single generate-and-run pass over a prompt file. Compared with a hosted builder such as the successor service the README points at, it is a library you run yourself with your own key. It complements rather than replaces the eval entries such as terminal-bench when you want to score a new loop against a real task suite.</p>
+<h2>Getting Started</h2>
+<p>The archived install path still works from PyPI:</p>
+<pre><code class="language-bash">python -m pip install gpt-engineer
+export OPENAI_API_KEY=[your api key]
+</code></pre>
+<p>Then create a folder, drop a file named prompt into it with your instructions, and run gpte against that folder's path. For a checkout, clone and run poetry install, which the README shows for development.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Historical study of the spec-file convention: see how a single prompt artefact plus an empty directory became a standard scaffolding pattern.</li>
+<li>Benchmark harness reuse: install the bench binary and score a custom agent implementation against APPS and MBPP using the provided template repo.</li>
+<li>Baseline comparison: run a trivial generate-and-execute loop as a control when measuring what tree search and diff editing actually buy you.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>MIT licensed and archived, so the code is frozen and readable as a reference rather than a moving target.</li>
+<li>The prompt-file workflow is trivially reproducible: same folder, same file, same run.</li>
+<li>Ships a working bench binary and an agent template repo, which is more than most codegen experiments offered.</li>
+<li>Small enough to read end to end in an afternoon.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The repository is archived and its last commit is well over a year before the others in this batch, so there are no security patches and no Python version fixes beyond 3.10 to 3.12. The loop has no file search, no diff-aware editing and no git awareness, which caps it on any codebase of real size. It depends on a hosted chat model for everything, with no local fallback in the default path. The bench support is limited to APPS and MBPP, which are competition-style programming tasks and a weak proxy for real repository work. Upstream has been archived since before the clone-and-improve pattern it championed became a product category, so it reads best as the origin story rather than a tool to run today.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This sits in content/projects/agent-systems as the historical root of the codegen-agent category, and the useful comparison set is the live entries in the same phase — OpenHands, mistral-vibe, stagehand — plus the dev-experience tooling in content/tools/developer-experience. If you are assembling a current stack, ignore it and read openhands for execution sandboxing and gpt-neox's ecosystem for evaluation harnesses. Keep it only as the citation for where the prompt-file pattern came from.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/AntonOsika/gpt-engineer" rel="noopener noreferrer nofollow" target="_blank">GitHub — AntonOsika/gpt-engineer</a></li>
+<li><a href="https://pypi.org/project/gpt-engineer/" rel="noopener noreferrer nofollow" target="_blank">PyPI — gpt-engineer</a></li>
+<li><a href="https://github.com/gpt-engineer-org/gpt-engineer" rel="noopener noreferrer nofollow" target="_blank">Benchmark template repo and agent template</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

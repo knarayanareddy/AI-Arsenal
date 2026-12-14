@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ragas · AI Arsenal</title>
+    <meta name="description" content="Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/ragas/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Ragas · AI Arsenal">
+    <meta property="og:description" content="Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/ragas/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Ragas · AI Arsenal">
+    <meta name="twitter:description" content="Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Ragas · AI Arsenal","description":"Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/ragas/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Ragas</h1><p class="ssg-lede">Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> the default offline eval harness for RAG. Reference-free metrics (faithfulness, context precision and recall) plus synthetic test-set generation, at the cost of an LLM judge on every run — check repository activity before standardising, since releases slowed in 2026.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Ragas is an open-source framework for evaluating LLM applications, best known for its RAG metric suite: faithfulness (is the answer grounded in retrieved context), answer relevancy, context precision, and context recall — computed reference-free by an LLM judge. It also generates synthetic evaluation datasets from a document corpus, addressing the cold-start problem of having no test set (14K+ stars, Apache-2.0).</p>
+<h2>Why It's in the Arsenal</h2>
+<p>RAG evaluation has a specific structure — retrieval quality and generation grounding must be scored separately or you can't localize failures — and Ragas is the most widely adopted open-source implementation of that decomposition. It pairs directly with the Arsenal's retrieval tips (measure retrieval recall before answer quality; inspect retrieved chunks beside the answer) by making those measurements runnable.</p>
+<h2>Key Features</h2>
+<ul>
+<li>RAG metric suite: faithfulness, answer relevancy, context precision/recall, noise sensitivity</li>
+<li>Reference-free scoring via configurable LLM judges</li>
+<li>Synthetic test-set generation from your own documents</li>
+<li>Integrations with LangChain, LlamaIndex, and observability platforms (Langfuse, Phoenix)</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Each metric is a structured LLM-judge prompt pipeline: e.g. faithfulness decomposes an answer into claims and verifies each against the retrieved context, producing a ratio rather than a single holistic judgment. Judges and embeddings are pluggable, so scores can run against any provider or local model.</p>
+<h2>Getting Started</h2>
+<p>Install the Python package and its runtime dependencies first, then make one call to confirm the credentials, network path and configuration are reachable before wiring Ragas into anything else. The command below runs against the <code>evaluation</code> job and returns a result you can inspect directly.</p>
+<pre><code class="language-bash">pip install ragas
+</code></pre>
+<p>Follow the official documentation at https://docs.ragas.io/ for the authentication and configuration options, because the defaults in the quickstart are the ones most likely to need changing for real traffic.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Judging a RAG change without a labelled set</strong>: faithfulness and answer-relevance are reference-free, so a retrieval or prompt change can be scored before anyone has written ground truth.</li>
+<li><strong>Generating a test set from your own documents</strong>: synthetic question generation over a corpus is the fastest way to get coverage on the queries you did not anticipate.</li>
+<li><strong>Regression testing a prompt or model swap</strong>: the same metric set before and after, on the same questions, is a defensible comparison where "it looks better" is not.</li>
+<li><strong>Multi-turn and agent traces</strong>: the metric set has expanded beyond single-turn RAG, which matters when the system under test is an agent rather than a Q&amp;A endpoint.</li>
+<li><strong>Wiring evaluation into an existing stack</strong>: LangChain and observability integrations (Langfuse and similar) mean scores can land where traces already are rather than in a spreadsheet.</li>
+<li><strong>Closing the loop from production data</strong>: sampling real traffic into a test set is the mechanism by which an eval suite stops being a toy.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Reference-free metrics are the pragmatic core: <code>faithfulness</code> decomposes an answer into claims and checks each against context, producing a ratio you can act on rather than a vibe.</li>
+<li>Test-set generation from documents removes the blank-page problem that stops most teams from evaluating at all.</li>
+<li>Metrics are LLM-judge pipelines with pluggable judge and embedding providers, so evaluation can run against a local model when data cannot leave the network.</li>
+<li>Integrations with LangChain and the major observability tools mean the scores sit next to traces, which is where they get used.</li>
+<li>Apache-2.0, 16.2k stars, and a metric vocabulary (faithfulness, answer/context relevance, context precision and recall) that the rest of the ecosystem has largely adopted.</li>
+<li><code>pip install ragas</code> and a small API surface: an evaluation can start in an afternoon.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Repository activity has slowed.</strong> The last push was 2026-02-24, eight months before this review, with 637 open issues and an organisation rename to <code>vibrantlabsai</code>. That does not invalidate the metrics; it does mean bug fixes arrive slowly.</li>
+<li><strong>LLM judges are noisy and expensive.</strong> Every score is a batch of model calls; variance between runs can exceed the effect you are trying to measure, so run repeats and fix the judge model.</li>
+<li><strong>Self-reported quality is a ceiling.</strong> A judge scoring its own model family's output shows a known preference bias; cross-check a sample by hand.</li>
+<li><strong>Metric definitions are opinionated.</strong> Faithfulness rewards hedging and short answers; chasing the score can make the product worse. Choose metrics that match the failure you fear.</li>
+<li><strong>Synthetic test sets inherit your documents' blind spots.</strong> Generated questions cluster where the corpus is dense, not where users ask.</li>
+<li><strong>Not a platform.</strong> No hosted dashboards, no scheduling, no trace storage — it produces numbers and expects something else to hold them.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: a pytest or CI job that runs a fixed question set against a pinned judge model and fails on a threshold drop; store results next to the commit.</li>
+<li><em>Alternatives</em>: <code>deepeval</code> for assertion-style tests, <code>promptfoo</code> for prompt-level regression across providers, and <code>langfuse</code> or Phoenix when the need is production observability rather than offline scoring.</li>
+<li><em>Pairs with</em>: <code>langchain</code> and <code>llamaindex</code> pipelines as the system under test, and <code>qdrant</code>, <code>pgvector</code> or <code>weaviate</code> as the retrieval leg whose changes the metrics are meant to catch.</li>
+<li><em>Judges</em>: run against <code>gpt</code>-class APIs for convenience or a local model through <code>vllm</code> when documents are sensitive — the metric code does not care, the numbers do.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://docs.ragas.io/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/vibrantlabsai/ragas" rel="noopener noreferrer nofollow" target="_blank">Source</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Included because Ragas is the most-cited open-source RAG evaluation framework in current LLMOps writeups and ships as a first-class integration in major observability platforms.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

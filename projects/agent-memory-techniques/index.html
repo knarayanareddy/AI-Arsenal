@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent_Memory_Techniques · AI Arsenal</title>
+    <meta name="description" content="Thirty executable notebooks that rebuild one chat assistant on progressively richer memory backends, then score them against the LoCoMo benchmark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/agent-memory-techniques/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent_Memory_Techniques · AI Arsenal">
+    <meta property="og:description" content="Thirty executable notebooks that rebuild one chat assistant on progressively richer memory backends, then score them against the LoCoMo benchmark">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/agent-memory-techniques/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent_Memory_Techniques · AI Arsenal">
+    <meta name="twitter:description" content="Thirty executable notebooks that rebuild one chat assistant on progressively richer memory backends, then score them against the LoCoMo benchmark">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent_Memory_Techniques · AI Arsenal","description":"Thirty executable notebooks that rebuild one chat assistant on progressively richer memory backends, then score them against the LoCoMo benchmark","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/agent-memory-techniques/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent_Memory_Techniques</h1><p class="ssg-lede">Thirty executable notebooks that rebuild one chat assistant on progressively richer memory backends, then score them against the LoCoMo benchmark</p><div class="ssg-body"><h2>Overview</h2>
+<p>The repository is a curriculum, not a library: an all_techniques directory holds one numbered notebook per pattern, starting at 01_conversation_buffer_memory and climbing through sliding-window truncation, vector-store recall, episodic versus semantic separation, working memory, and the MemGPT-style paging loop where context is treated as a scarce resource that gets evicted and reloaded. Later notebooks wrap hosted and open memory services, and a LoCoMo section scores the built systems on question-answering recall over long multi-session conversations. Learning paths and a decision-tree diagram in the README exist because the notebook order encodes a real escalation: add structure only when the simpler version measurably fails.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision it forces you to make is how much conversation to keep verbatim and how to find the part of it that matters next turn. Every notebook implements the same question-answering loop against a different memory substrate, so the marginal cost of moving from a truncated buffer to an embedding index is visible as recall delta and as token-per-turn overhead rather than as an abstract architecture claim.</p>
+<h2>Architecture</h2>
+<p>There is no shared runtime to learn: each notebook is self-contained and defines its own chat loop, so the comparison is between designs rather than between APIs. The vector-store notebooks embed message or document chunks, write them to an index, and retrieve by similarity at answer time; the knowledge-graph notebooks build entities and relations in a graph store and traverse it on recall; the MemGPT-style notebooks implement explicit paging where a controller decides what to evict. That inconsistency is the teaching device - it makes each memory contract visible instead of hiding it behind one abstraction.</p>
+<h2>Ecosystem Position</h2>
+<p>The collection sits above rather than beside Mem0, Zep, Letta, and Graphiti: instead of shipping another memory server, it wraps each one in a notebook so you can read the calling convention each one expects. Compared with LangChain's and LlamaIndex's own memory abstractions, it does not compete on the store, the retrieval, or the agent loop; it isolates them in one place so you can see what a memory provider actually costs in tokens and latency. Every provider in the set is exercised against the same scripted conversation, so a swap is a config change and the comparison is a benchmark you can rerun rather than a claim on a leaderboard.</p>
+<h2>Getting Started</h2>
+<p>Clone the repository, create an isolated environment, and run the notebooks in order. Python 3.10 or newer and Jupyter are the stated requirements.</p>
+<pre><code class="language-bash">git clone https://github.com/NirDiamant/Agent_Memory_Techniques.git
+cd Agent_Memory_Techniques
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install jupyter langchain chromadb openai python-dotenv
+jupyter lab
+</code></pre>
+<p>Then open all_techniques/01_conversation_buffer_memory first, or jump straight to the technique your agent needs.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Prototype a memory strategy: build notebook 01, measure where recall breaks, then escalate only to the pattern that fixes it.</li>
+<li>Justify an architecture choice: paste two notebook outputs into a design review to show the recall-versus-token tradeoff on your own transcript.</li>
+<li>Onboard a team: run the learning path as a workshop so everyone shares one vocabulary for eviction, retrieval, and evidence.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Every pattern is executable code, so claims about a memory design can be rerun against your own transcripts.</li>
+<li>Covers the full escalation from a truncated buffer to graph-backed memory instead of endorsing one vendor.</li>
+<li>Includes benchmark scoring rather than stopping at a qualitative description of each approach.</li>
+<li>Learning paths and a decision tree cut the time it takes to find the one notebook relevant to your stack.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Notebooks drift against upstream packages: LangChain, Mem0, and Zep APIs move quickly and older cells in the collection will break without edits. Many notebooks require paid hosted embedding or chat APIs, so the headline recall numbers are not reproducible on a laptop without keys, and results also depend heavily on the chunking and embedding model you choose rather than on the memory architecture itself. There is no packaging, no tests, and no maintenance commitment, which makes this teaching material rather than something to vendor into a production service.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a framework-phase entry that documents the memory substrate rather than supplying one. For the frameworks you would bolt a chosen memory pattern onto, see the sibling content/projects/frameworks entries; for the vector and graph stores the notebooks call, look at content/projects/data-and-retrieval; for the agent runtimes that own the loop around memory, content/projects/inference-engines covers what happens once context is assembled.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/NirDiamant/Agent_Memory_Techniques" rel="noopener noreferrer nofollow" target="_blank">Repository and notebook index</a></li>
+<li><a href="https://github.com/NirDiamant/Agent_Memory_Techniques/tree/main/all_techniques" rel="noopener noreferrer nofollow" target="_blank">All technique notebooks</a></li>
+<li><a href="https://www.diamant-ai.com/courses" rel="noopener noreferrer nofollow" target="_blank">Author's course companion site</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

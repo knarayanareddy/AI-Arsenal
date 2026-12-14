@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Define Streaming Latency SLOs on TTFT and Inter-Token Time, Not Total Request Duration · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/alert-on-streaming-latency-slos/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Define Streaming Latency SLOs on TTFT and Inter-Token Time, Not Total Request Duration · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/alert-on-streaming-latency-slos/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Define Streaming Latency SLOs on TTFT and Inter-Token Time, Not Total Request Duration · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Define Streaming Latency SLOs on TTFT and Inter-Token Time, Not Total Request Duration · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/alert-on-streaming-latency-slos/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Define Streaming Latency SLOs on TTFT and Inter-Token Time, Not Total Request Duration</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Streaming changes what latency means: users experience time-to-first-token (TTFT) as responsiveness and inter-token time as fluency, while total request duration — the metric most HTTP monitoring gives you by default — is dominated by output length and hides both. This entry defines the latency event, the SLO structure, and the alert rules for streaming LLM endpoints, whether the backend is a managed API or a self-hosted engine.</p>
+<h2>What to Capture</h2>
+<ul>
+<li><code>ttft_ms</code>: time from request dispatch to first content token, measured at the stream consumer (not the provider's claimed server-side number)</li>
+<li><code>mean_inter_token_ms</code> and <code>p95_inter_token_ms</code> within each stream — the fluency metrics; the per-stream p95 catches mid-stream stalls that the mean hides</li>
+<li><code>total_duration_ms</code> and <code>output_tokens</code>, kept for cost/throughput analysis but explicitly not used as the SLO metric</li>
+<li><code>status</code> distinguishing completed / failed / timed-out / stalled-then-completed streams</li>
+<li>Routing metadata: <code>model_id</code>, <code>served_by</code> (provider or replica), and <code>queue_time_ms</code> where the serving engine exposes it (vLLM and similar engines report queue and prefill timing separately)</li>
+<li>Prompt-length bucket (from <code>input_tokens</code>), because TTFT scales with prefill length and every TTFT threshold is only meaningful per bucket</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>One event per LLM call at stream completion, computed from consumer-side timestamps:</p>
+<pre><code class="language-json">{
+  "event_name": "llm_latency_measured",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "model_id": "llama-4-70b",
+  "served_by": "vllm-pool-a/replica-3",
+  "ttft_ms": 412,
+  "mean_inter_token_ms": 28,
+  "p95_inter_token_ms": 55,
+  "input_tokens": 1830,
+  "output_tokens": 512,
+  "queue_time_ms": 90,
+  "total_duration_ms": 14840,
+  "status": "completed"
+}
+</code></pre>
+<h2>Implementation</h2>
+<pre><code class="language-python">import time
+
+def measure_stream(stream, emit, trace_id, model_id, input_tokens):
+    t0 = time.monotonic()
+    first_token_at = None
+    gaps, last = [], None
+    n = 0
+    for chunk in stream:
+        now = time.monotonic()
+        if first_token_at is None:
+            first_token_at = now
+        elif last is not None:
+            gaps.append(now - last)
+        last = now
+        n += 1
+        yield chunk
+    gaps_ms = sorted(g * 1000 for g in gaps)
+    emit({
+        "event_name": "llm_latency_measured",
+        "trace_id": trace_id,
+        "model_id": model_id,
+        "ttft_ms": round((first_token_at - t0) * 1000) if first_token_at else None,
+        "mean_inter_token_ms": round(sum(gaps_ms) / len(gaps_ms)) if gaps_ms else None,
+        "p95_inter_token_ms": round(gaps_ms[int(len(gaps_ms) * 0.95)]) if gaps_ms else None,
+        "input_tokens": input_tokens,
+        "output_tokens": n,
+        "total_duration_ms": round((last - t0) * 1000) if last else None,
+        "status": "completed",
+    })
+</code></pre>
+<p>Gateways and observability SDKs (LiteLLM's callbacks, OpenLIT's and Langfuse's instrumentations) emit TTFT and per-token timing without hand-rolling this wrapper; the wrapper matters when you need consumer-side truth independent of what the provider reports.</p>
+<h2>Dashboards &amp; Alerts</h2>
+<ul>
+<li>Dashboard: p50/p95/p99 <code>ttft_ms</code> per <code>model_id</code> and prompt-length bucket; the same percentiles for <code>mean_inter_token_ms</code></li>
+<li>Dashboard: <code>queue_time_ms</code> and request rate against inter-token p95 for self-hosted pools — the saturation panel that shows batch-queue growth as the cause of fluency regressions</li>
+<li>Alert rule: p95 TTFT over SLO for 10 minutes, per model and length bucket (frontmatter rule 1)</li>
+<li>Alert rule: p95 inter-token time over SLO at normal request rate — saturation before errors (frontmatter rule 2)</li>
+<li>Alert rule: stalled-stream rate above 0.5% over 6 hours as a ticket (frontmatter rule 3)</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>Total-duration SLOs on streaming endpoints.</strong> Output length dominates the number; frozen-UI TTFT regressions never fire, and healthy long generations page on-call for nothing.</li>
+<li><strong>Mean-based alerting on heavy-tailed distributions.</strong> The mean is stable while p99 doubles; percentile SLOs computed from 100% of events are the only faithful representation, which is why this contract samples nothing.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p>This contract is deliberately content-free — timings, token counts, and routing metadata only — which is what makes 100% capture and 13-month rollup retention safe without redaction machinery. The one governance edge: <code>served_by</code> and queue metrics can reveal infrastructure topology, so latency dashboards shared outside the operating team should expose model-level aggregates rather than per-replica detail. Access to raw per-request latency events (which join to full traces via trace_id) follows the trace store's access policy — the serving/on-call team; percentile dashboards are readable org-wide.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] TTFT is measured at the stream consumer and disagrees with provider-reported values by a known, explained margin</li>
+<li>[ ] Every latency panel and alert is segmented by <code>model_id</code> and prompt-length bucket (verified by inspecting alert queries, not dashboard titles)</li>
+<li>[ ] A deliberate load test on the self-hosted pool moves <code>queue_time_ms</code> and inter-token p95 in the expected direction before error rates move</li>
+<li>[ ] Stalled-stream detection fires on a synthetic stream with an injected 15s mid-stream gap</li>
+<li>[ ] Percentiles are computed from unsampled data (confirmed in the metrics pipeline config)</li>
+<li>[ ] SLO thresholds were set from measured baseline distributions (documented before/after), not copied from another team's runbook</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>The latency event extends the per-call record from <a href="../instrumentation/capture-the-llm-call-event.md" rel="noopener noreferrer nofollow" target="_blank">Capture a Structured Event for Every LLM Call</a> with stream-timing fields, and joins the trace tree from <a href="../tracing/trace-every-agent-and-rag-step.md" rel="noopener noreferrer nofollow" target="_blank">Trace Every Retrieval, Tool Call, and Agent Transition</a> so slow requests decompose into queue, prefill, and decode contributions. Quality-side regression alerting is covered by <a href="./alert-on-quality-and-cost-regressions.md" rel="noopener noreferrer nofollow" target="_blank">Alert on Quality and Cost Regressions</a>; the serving-stack decisions that determine achievable TTFT and inter-token floors are in <a href="../../architectures/serving-patterns/choose-serving-stack.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an LLM Serving Stack</a> and the engine entries (<a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a>).</p>
+<h2>Resources</h2>
+<p>Evidence for <code>verification_status: production-verified</code>: TTFT and inter-token time (TPOT) are the standard latency decomposition for production LLM serving — they are the primary metrics in vLLM's own benchmarking and metrics endpoints and in every major serving-engine performance guide, and are first-class fields in the observability platforms in this catalog (OpenLIT, Langfuse) and in LiteLLM's gateway telemetry.</p>
+<ul>
+<li><a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> — exposes TTFT/TPOT and queue-time metrics natively</li>
+<li><a href="../../projects/benchmarks-and-evals/openlit.md" rel="noopener noreferrer nofollow" target="_blank">OpenLIT</a> — OpenTelemetry GenAI metrics including streaming timings</li>
+<li><a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a> — per-generation latency capture with TTFT</li>
+<li><a href="../../tools/serving-and-deployment/litellm.md" rel="noopener noreferrer nofollow" target="_blank">LiteLLM</a> — gateway-level latency callbacks across providers</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-07 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

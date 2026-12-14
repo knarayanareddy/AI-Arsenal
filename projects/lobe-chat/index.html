@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LobeChat (LobeHub) · AI Arsenal</title>
+    <meta name="description" content="Self-hostable chat and agent workspace that hires, schedules and reports on a fleet of configured agents" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/lobe-chat/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LobeChat (LobeHub) · AI Arsenal">
+    <meta property="og:description" content="Self-hostable chat and agent workspace that hires, schedules and reports on a fleet of configured agents">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/lobe-chat/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LobeChat (LobeHub) · AI Arsenal">
+    <meta name="twitter:description" content="Self-hostable chat and agent workspace that hires, schedules and reports on a fleet of configured agents">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LobeChat (LobeHub) · AI Arsenal","description":"Self-hostable chat and agent workspace that hires, schedules and reports on a fleet of configured agents","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/lobe-chat/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LobeChat (LobeHub)</h1><p class="ssg-lede">Self-hostable chat and agent workspace that hires, schedules and reports on a fleet of configured agents</p><div class="ssg-body"><h2>Overview</h2>
+<p>LobeHub is a chat and agent workspace built around the idea that agents are units of work. Rather than a single conversation, the product models hiring an agent, scheduling it, and reporting on what it did — the framing is a Chief Agent Operator running an AI team rather than a chat app with tools bolted on. It ships as a TypeScript app you can deploy with Docker or through hosted platforms, connects to model providers through an OpenAI-compatible configuration, and carries a plugin system for MCP tools, an agent-creation surface, collaboration features for multi-agent setups, and a self-hosting path with documented environment variables. The visual design and i18n (English, Simplified Chinese) are first-class parts of the product.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is supervision of agents that run without you. Once a model can take real actions, the hard question stops being capability and becomes operations: who is on the roster, what ran overnight, and what did it change. LobeHub's answer is to make the agent the schedulable entity and treat the interface as a report surface. The second decision is where the model runs and where the keys live — self-hosting means the OpenAI-compatible configuration and the credentials stay in your deployment rather than in someone else's account.</p>
+<h2>Architecture</h2>
+<p>The front end is TypeScript, typically Next.js-shaped, talking to configured model providers through an API-compatible endpoint and an OpenAI key set in environment variables. Plugins are the extension point: an MCP server is registered as a plugin and its tools become available to agents in the workspace, which is how a generalist chat client becomes a tool-using client. Scheduling and the agent roster are the second structural layer, since the product's core loop is create agent, give it tools, schedule it, read the report. Self-hosting runs the same application under Docker with a data store you control, and the README also documents deployment to Vercel, Zeabur, Sealos and Alibaba Cloud as alternative targets.</p>
+<h2>Ecosystem Position</h2>
+<p>LobeHub competes in the same slot as AnythingLLM and Open WebUI — self-hosted chat clients with tool support — and the differentiator is the operator framing rather than the chat. It overlaps with the agent frameworks in content/projects/frameworks such as mastra and with n8n in content/tools/orchestration, since both are about scheduling and connecting systems, though n8n's unit is a visual workflow and LobeHub's is an agent. Compared with the coding agents OpenHands and mistral-vibe, this is a workspace rather than a terminal loop. It complements the MCP tooling such as context7 and chrome-devtools-mcp, which are consumed as plugins, and it is a client rather than a competitor to the inference engines in content/projects/inference-engines.</p>
+<h2>Getting Started</h2>
+<p>Docker is the self-hosting route; the compose file plus an OpenAI-compatible key is the whole setup:</p>
+<pre><code class="language-bash">git clone https://github.com/lobehub/lobehub.git
+cd lobehub
+docker compose up -d
+</code></pre>
+<p>Set the OpenAI-compatible base URL and key in the environment configuration before first load, then open the web UI and add MCP servers as plugins to give the agents tools.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Unattended agent operation: schedule an agent to run on a cadence and read a report of what it did, instead of triggering it by hand each morning.</li>
+<li>Personal multi-model front end: one client over several providers, with the keys and the traffic on your own deployment.</li>
+<li>MCP tool hub: register a set of MCP servers once and give every agent in the workspace the same tool surface, instead of wiring tools per conversation.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Deployment breadth is unusually practical: Docker plus documented paths to Vercel, Zeabur, Sealos and Alibaba Cloud.</li>
+<li>Agent-first product model with scheduling and reporting, which suits long-running work better than a chat transcript.</li>
+<li>Plugin architecture makes MCP servers first-class tools rather than an integration someone has to write.</li>
+<li>Strong UI and Simplified Chinese localisation, both of which matter for internal rollouts.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The GitHub API reports NOASSERTION for the licence, which for a project you may self-host inside a company is a real question to resolve against the source rather than assume. It is a large application with a broad plugin surface, so a bad plugin or a misconfigured provider is a support surface a lean team has to own. Scheduling and reporting are product features on top of whichever model you point it at, so the reliability you observe is the reliability of that model and provider combination, not of the client. Being under active development means schema changes in stored conversation data are possible.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an agent-systems phase entry, and its closest siblings in that folder are AnythingLLM and open-webui, which solve the same self-hosted-client problem with a different emphasis. Pair it with the MCP server entries — context7, chrome-devtools-mcp — since those are what you plug in, and with mastra or vercel-ai-sdk in content/projects/frameworks if you are also building the application side. The inference engines such as ollama or vllm sit underneath as the endpoint this client will happily point at.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/lobehub/lobehub" rel="noopener noreferrer nofollow" target="_blank">GitHub — lobehub/lobehub</a></li>
+<li><a href="https://lobehub.com" rel="noopener noreferrer nofollow" target="_blank">Project site — lobehub.com</a></li>
+<li><a href="https://lobehub.com/docs" rel="noopener noreferrer nofollow" target="_blank">Self-hosting and plugin documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

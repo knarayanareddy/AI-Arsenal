@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holistic Evaluation of Language Models · AI Arsenal</title>
+    <meta name="description" content="HELM established a reproducible evaluation framework that compares language models across scenarios and multiple quality, robustness, fairness, and efficiency metrics rather than relying on one accura" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/helm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Holistic Evaluation of Language Models · AI Arsenal">
+    <meta property="og:description" content="HELM established a reproducible evaluation framework that compares language models across scenarios and multiple quality, robustness, fairness, and efficiency metrics rather than relying on one accura">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/helm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Holistic Evaluation of Language Models · AI Arsenal">
+    <meta name="twitter:description" content="HELM established a reproducible evaluation framework that compares language models across scenarios and multiple quality, robustness, fairness, and efficiency metrics rather than relying on one accura">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Holistic Evaluation of Language Models · AI Arsenal","description":"HELM established a reproducible evaluation framework that compares language models across scenarios and multiple quality, robustness, fairness, and efficiency metrics rather than relying on one accura","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/helm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Holistic Evaluation of Language Models</h1><p class="ssg-lede">HELM established a reproducible evaluation framework that compares language models across scenarios and multiple quality, robustness, fairness, and efficiency metrics rather than relying on one accura</p><div class="ssg-body"><h2>Overview</h2>
+<p>Holistic Evaluation of Language Models (HELM) proposed evaluating foundation models across a shared set of scenarios and metrics instead of treating one benchmark score as a complete model description. The associated Stanford framework made the paper operational by standardizing model interfaces, prompts, metrics, and public result tables.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>HELM is a foundational reference for anyone designing a model evaluation program: it made the tradeoff between capability, calibration, robustness, fairness, bias, toxicity, and efficiency explicit. The paper remains useful even though the current framework is in maintenance mode, because its scenario-and-metric decomposition is a durable design pattern rather than a claim that its original model rankings remain current.</p>
+<h2>Core Contribution</h2>
+<p>The central contribution is a holistic evaluation matrix. A scenario defines the task, data, and model interaction; standardized adapters run multiple models through comparable prompts; and metric modules score more than task accuracy. The original release covered dozens of scenarios and models and reported the results through reproducible tables and a public leaderboard, exposing where a model's strengths and weaknesses changed with the evaluation dimension.</p>
+<h2>Key Results</h2>
+<p>The paper's evaluation showed that no model dominated across all scenarios and metrics: rankings changed when moving from accuracy to calibration, robustness, fairness, toxicity, or efficiency. It also documented uneven reporting practices and cases where a model that looked strong on a capability task carried meaningful tradeoffs elsewhere. Those conclusions, rather than any single 2022 leaderboard position, are the result most worth carrying into a current evaluation stack.</p>
+<h2>Methodology</h2>
+<p>HELM defines scenario-specific prompts and datasets, routes each model through a common interface, and computes a portfolio of metrics over the resulting outputs. The framework records raw responses and metadata so researchers can inspect metric disagreements and rerun a scenario when a model, prompt, or implementation changes. Baselines are the participating language models evaluated under the same scenario matrix, not a single privileged reference system.</p>
+<h2>Practical Applicability</h2>
+<p>Use HELM's structure when creating an internal model scorecard: select representative scenarios, define quality and risk metrics before testing, preserve prompts and model versions, and publish disaggregated results instead of one weighted number. Its framework is more useful as a blueprint for transparent evaluation than as a turnkey answer for a domain whose data, policies, or providers were not in the original suite.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Scenario coverage and metric choice determine what 'holistic' means; a broad matrix can still omit the failure modes that matter to a particular product. Provider access, prompt formatting, model updates, contamination, and changing safety policies also limit comparability across years. The repository's maintenance-mode notice means current users should verify which scenarios and adapters still run, rather than assuming the original leaderboard is an up-to-date ranking.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The open framework and standardized scenario definitions make partial reproduction feasible, but full reproduction depends on provider access, exact model versions, and expensive inference. A modern follow-up should add agent trajectories, tool-use authorization, retrieval grounding, multimodal interaction, and domain-specific human review while preserving HELM's insistence on raw artifacts and disaggregated metrics.</p>
+<h2>Relation to the Arsenal</h2>
+<p>HELM is the conceptual predecessor to the Arsenal's evaluation tools: EvalScope and OpenJudge provide more current execution paths, while observability tools can supply production traces for the scenario matrix. It belongs in research because its primary contribution is an evaluation methodology and evidence standard, not a serving runtime.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2211.09110" rel="noopener noreferrer nofollow" target="_blank">Paper</a></li>
+<li><a href="https://arxiv.org/pdf/2211.09110" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+<li><a href="https://github.com/stanford-crfm/helm" rel="noopener noreferrer nofollow" target="_blank">HELM framework</a></li>
+<li><a href="https://crfm-helm.readthedocs.io/en/latest/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

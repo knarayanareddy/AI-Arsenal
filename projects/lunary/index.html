@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lunary · AI Arsenal</title>
+    <meta name="description" content="Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at "0/user/month or self-hosted in your VPC" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/lunary/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Lunary · AI Arsenal">
+    <meta property="og:description" content="Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/lunary/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Lunary · AI Arsenal">
+    <meta name="twitter:description" content="Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Lunary · AI Arsenal","description":"Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/lunary/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Lunary</h1><p class="ssg-lede">Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC</p><div class="ssg-body"><h2>Overview</h2>
+<p>Lunary is a commercial observability platform for conversational AI products, and its centre of gravity is different from the tracing-first platforms it competes with. The screens are chat replays, user satisfaction, topic classification and cost analytics; agent tracing and prompt templates sit alongside them rather than defining the product.</p>
+<p>Integration is a monitoring wrapper: <code>lunary.monitor(client)</code> around an OpenAI-style client captures requests without restructuring application code, and the SDK family spans Python and JavaScript with connectors for the major providers and frameworks.</p>
+<p>The commercial terms are explicit and worth stating plainly because they change how the entry should be read: cloud workspaces start at $20 per user per month with payment required to activate, and the platform is sold with SOC 2 Type II and ISO 27001 certifications and a self-hosted deployment option inside your own VPC.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Because the observability problem for a chatbot is not the same as the observability problem for a RAG pipeline, and most platforms solve the second.</p>
+<p>A support bot's failures are conversational: a user asks the same thing every week and gets a different answer, a topic cluster suddenly spikes, satisfaction drops after a prompt change. Lunary's analytics are shaped around those questions — topic classification over real traffic, satisfaction tracking per conversation, replays you can read — and a team whose product is a chat interface will find that closer to their needs than a span explorer with token counts.</p>
+<p>The compliance posture is the second differentiator. SOC 2 Type II and ISO 27001 certifications plus a VPC deployment option answer questions that a self-hosted open-source tool answers differently ("you operate it") and that a hosted-only tool cannot answer at all.</p>
+<p>The trade is documented in the limitations: the open-source repository that this entry originally pointed at is no longer public, so the platform is now verifiable only through documentation and a contract.</p>
+<h2>Architecture</h2>
+<p>Instrumentation is a wrapper around the client you already use. <code>lunary.monitor()</code> patches the provider client to record prompts, responses, latency, token cost and errors, and the SDK exposes explicit tracking calls for users, feedback, tags and prompt templates. The JavaScript SDK has the same shape.</p>
+<p>On the platform side, data lands in a store the vendor operates (or that you operate in a self-hosted deployment) and is presented as logs, traces, analytics dashboards and a prompt template library. Templates are fetched by identifier at runtime, so a prompt change does not require a deploy, and versioning plus A/B testing decide which variant a request receives.</p>
+<p>Self-hosting is documented as Kubernetes or Docker inside your own VPC, which is the deployment shape enterprises ask for when the traces contain customer conversations. PII masking is applied on ingestion, which matters because chat data is full of it.</p>
+<p>The failure modes follow from a hosted dependency: an ingestion gap during an outage is invisible until the dashboards are empty, and the SDK wrapping is version-sensitive to the provider client it patches.</p>
+<h2>Ecosystem Position</h2>
+<p>Against <code>langfuse</code> the boundary is scope and licensing: Langfuse is Apache/MIT-licensed, self-hostable for free, and built around traces, datasets and experiments; Lunary is proprietary, sold per seat, and built around chatbot analytics. A team that wants to own the stack chooses Langfuse; a team that wants certified SaaS with conversational analytics and would rather buy than operate chooses Lunary.</p>
+<p>Against <code>opik</code> and <code>phoenix</code> the difference is similar — both are permissively licensed and evaluation-forward, and both assume you will run them. Against <code>langsmith-platform</code> the comparison is two commercial products with different centres: LangSmith is the tracing-and-eval layer for LangChain-shaped applications, Lunary is analytics for conversational products.</p>
+<p><code>helicone</code> overlaps on the gateway and cost side but is a proxy, not a chatbot analytics product. The honest framing: Lunary competes on the analytics surface and the compliance paperwork, not on feature breadth or openness.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install lunary
+</code></pre>
+<pre><code class="language-python">import lunary
+from openai import OpenAI
+
+lunary.init(app_id="your-app-id", api_key="your-api-key")
+client = OpenAI()
+lunary.monitor(client)      # capture every call through this client
+
+resp = client.chat.completions.create(
+    model="gpt-6-astra",
+    messages=[{"role": "user", "content": "What is the remote work policy?"}],
+)
+
+lunary.track_feedback(message_id=lunary.current_run_id(), feedback="positive")
+lunary.tag_run(tags=["support", "policy"])
+</code></pre>
+<p>Two things to settle before rollout: what PII masking rules apply to your traffic (mask at ingestion, not at query time), and whether the deployment is cloud or in-VPC — the data path differs and so does the retention conversation with your security team.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Support chatbot triage</strong>: cluster incoming conversations by topic to find what the bot is asked most and where it fails, then fix the prompt or the retrieval behind it.</li>
+<li><strong>Satisfaction tracking per conversation</strong>: attach feedback to a message and watch the trend against prompt versions, which is the cheapest quality signal a chatbot has.</li>
+<li><strong>Prompt editing by non-engineers</strong>: templates with versioning and A/B tests let a support lead change wording inside a review process rather than waiting for a deploy.</li>
+<li><strong>Cost and usage analysis per feature</strong>: tag runs by product surface and read model spend per surface rather than as one monthly invoice.</li>
+<li><strong>Agent step tracing</strong>: follow a multi-step agent's tool calls and errors to find the step that failed, with the surrounding conversation as context.</li>
+<li><strong>PII-safe logging</strong>: mask personal data on ingestion so conversation logs can be stored and reviewed without a second redaction project.</li>
+<li><strong>VPC deployment for regulated products</strong>: run the platform inside your own network when conversation data cannot leave it, which is the reason to pay for self-hosting rather than use a free tool.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The analytics surface is shaped for conversational products — topic classification, satisfaction and replays — rather than retrofitted onto a span explorer.</li>
+<li>One-line instrumentation (<code>lunary.monitor(client)</code>) means adoption does not require restructuring the application or rewriting call sites.</li>
+<li>Compliance artefacts are in place and stated: SOC 2 Type II and ISO 27001, plus a VPC deployment path, which shortens a security review considerably.</li>
+<li>Prompt templates with versioning and A/B testing give non-technical stakeholders a real workflow instead of a shared document.</li>
+<li>PII masking at ingestion is the right default for chat data and saves a separate redaction project.</li>
+<li>The product is commercially supported, so a blocker has a vendor behind it rather than a GitHub thread.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The open-source option is gone.</strong> The repository this entry originally linked to now returns 404, and the Python SDK repository is archived — so the "open-source, self-hostable" framing had to be corrected to proprietary and paid. Auditability is now contractual, not technical.</li>
+<li><strong>Seat-based pricing shapes adoption.</strong> At $20 per user per month, cost tracks headcount rather than traffic, which is either cheap (a small team on large volume) or expensive (an organisation where many people need read access).</li>
+<li><strong>Evaluation depth is thinner than the specialists.</strong> Datasets, experiment comparison and programmatic scoring exist but are not the strength; a team that needs rigorous evaluation is pairing this with something else.</li>
+<li><strong>Hosted dependency, self-hosted or not.</strong> Cloud deployment means conversation data leaves your network; VPC deployment means you operate the platform and its database.</li>
+<li><strong>Small vendor, closed code.</strong> No public issue tracker to judge health by, no fork path, and business continuity is a contract question.</li>
+<li><strong>Conversational assumptions are built in.</strong> Batch pipelines and non-interactive workloads get less from the product than a tracing tool would give them.</li>
+<li><strong>Documentation moves without a changelog you can watch.</strong> With no public repository there is no commit history to read when behaviour changes.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Read it against <code>langfuse</code> (open, self-hostable, evaluation-forward), <code>opik</code> (Apache-2.0 with bundled evaluation and optimisation), <code>phoenix</code> (OTel-native, notebook workflow) and <code>langsmith-platform</code> (commercial, LangChain-shaped). <code>helicone</code> is the gateway-side comparison; <code>openlit</code> and <code>openllmetry</code> are the standards-first options when an OTel backend already exists.</p>
+<p>For what to instrument in the application itself, see <code>fastapi</code> and the agent frameworks in <a href="../frameworks/_index.md" rel="noopener noreferrer nofollow" target="_blank">Frameworks</a>; for datasets to evaluate against, <code>label-studio</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://lunary.ai" rel="noopener noreferrer nofollow" target="_blank">Website</a></li>
+<li><a href="https://docs.lunary.ai/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://docs.lunary.ai/features/prompts" rel="noopener noreferrer nofollow" target="_blank">Prompt features</a></li>
+<li><a href="https://lunary.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

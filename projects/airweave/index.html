@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airweave · AI Arsenal</title>
+    <meta name="description" content="Archived context-retrieval layer that continuously syncs apps and databases behind one LLM-friendly search API" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/airweave/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Airweave · AI Arsenal">
+    <meta property="og:description" content="Archived context-retrieval layer that continuously syncs apps and databases behind one LLM-friendly search API">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/airweave/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Airweave · AI Arsenal">
+    <meta name="twitter:description" content="Archived context-retrieval layer that continuously syncs apps and databases behind one LLM-friendly search API">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Airweave · AI Arsenal","description":"Archived context-retrieval layer that continuously syncs apps and databases behind one LLM-friendly search API","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/airweave/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Airweave</h1><p class="ssg-lede">Archived context-retrieval layer that continuously syncs apps and databases behind one LLM-friendly search API</p><div class="ssg-body"><h2>Overview</h2>
+<p>Airweave is positioned as an open-source context retrieval layer for AI agents and RAG systems. It connects to apps, tools and databases, continuously syncs their data, and exposes the result through a unified search interface designed to be LLM-friendly, so an agent can retrieve relevant, grounded and up-to-date context from several sources in one request. The repository is archived, which means the integration catalogue and the sync engine are frozen at whatever state the final commit captured.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring agent problem is retrieval breadth: an assistant that can only read one system is not an assistant, it is a single app with extra steps. Writing a connector per source multiplies the work and the failure modes, and each one needs its own auth handling, pagination logic and freshness semantics. Airweave's bet is that one sync-and-index layer is cheaper than many live connectors, at the price of accepting that synced data is a snapshot rather than the source of truth.</p>
+<h2>Architecture</h2>
+<p>Connectors read from source systems on a schedule, normalise the payloads into Airweave's own schema, and write into a store that is searched through the unified interface. Because indexing happens continuously rather than at query time, a search call is a local index lookup with no per-request fan-out to upstream APIs, which is what makes multi-source retrieval cheap enough to call from inside an agent loop. Entity resolution across sources happens during normalisation so that a record present in a CRM and a database can be returned coherently.</p>
+<h2>Ecosystem Position</h2>
+<p>It competes with Airbyte and Fivetran in the sync-and-index category and with Mem0 and Zep in agent memory, but the axis is retrieval over external systems rather than memory of conversations. It overlaps with the connector tooling in content/tools/data-ingestion such as dlt, which moves data between systems without owning a search API. Compared with a vector database, Airweave owns ingestion and freshness as well as retrieval, which is why the archived status matters more here than it would for a bare index.</p>
+<h2>Getting Started</h2>
+<p>The package is a Python library and the documented path is a local install against a database you already run:</p>
+<pre><code class="language-bash">pip install airweave
+</code></pre>
+<p>Self-hosted deployment runs the API plus its database, then you point connectors at each source and query the unified search endpoint from your agent.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>A support agent that answers from tickets, CRM records and internal docs without three separate retrieval integrations.</li>
+<li>Cross-system research where an entity must be joined across a CRM, a support desk and an internal database before the model sees it.</li>
+<li>Replacing a fleet of per-app MCP tools with one search call, which reduces tool-schema surface in the agent prompt.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One LLM-friendly search interface across many sources, which is what agent tool-calling loops want.</li>
+<li>Continuous sync rather than query-time fetching, so multi-source retrieval does not fan out to every upstream API per call.</li>
+<li>Grounded and up-to-date context by construction, since the index is rebuilt rather than sampled at training time.</li>
+<li>Open-source and self-hostable, so the sync store and the connector output stay inside your environment.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The repository is archived, which is the headline fact: no new connectors, no fixes and no adaptation when a provider changes its API, so an archived connector is a connector that will eventually break silently. Synced data is a snapshot, so any workflow where read-after-write consistency matters is a poor fit. Operational cost is real, because you now run a sync service and an index in addition to the systems you were reading from. And the value is entirely proportional to how many sources you connect, so a single-source deployment is a lot of architecture for little return. The project is archived, which strands the connector layer it was built around: SaaS schemas move and nothing here will follow them.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry in content/projects/data-and-retrieval covers the retrieval layer that an agent queries, and it overlaps with the memory entries in content/tools/orchestration such as mem0 for the shared goal of persistent context. Its ingestion duties sit next to content/tools/data-ingestion entries such as dlt. Because it is archived, treat it as design reference and check whether the successor product or a maintained connector framework covers the same ground before investing in it.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/airweave-ai/airweave" rel="noopener noreferrer nofollow" target="_blank">GitHub — airweave-ai/airweave (archived)</a></li>
+<li><a href="https://airweave.ai" rel="noopener noreferrer nofollow" target="_blank">Site — airweave.ai</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

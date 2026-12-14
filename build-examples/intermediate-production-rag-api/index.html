@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Production RAG API · AI Arsenal</title>
+    <meta name="description" content="A FastAPI RAG service backed by Qdrant with request-scoped tracing, source citations, and async ingestion" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-production-rag-api/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Production RAG API · AI Arsenal">
+    <meta property="og:description" content="A FastAPI RAG service backed by Qdrant with request-scoped tracing, source citations, and async ingestion">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-production-rag-api/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Production RAG API · AI Arsenal">
+    <meta name="twitter:description" content="A FastAPI RAG service backed by Qdrant with request-scoped tracing, source citations, and async ingestion">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Production RAG API · AI Arsenal","description":"A FastAPI RAG service backed by Qdrant with request-scoped tracing, source citations, and async ingestion","url":"https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-production-rag-api/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Production RAG API</h1><p class="ssg-lede">A FastAPI RAG service backed by Qdrant with request-scoped tracing, source citations, and async ingestion</p><div class="ssg-body"><h2>What You're Building</h2>
+<p>An HTTP API that serves the ingestion + retrieval pipeline from <a href="../data-pipelines/intermediate-document-qa-pipeline.md" rel="noopener noreferrer nofollow" target="_blank">Document Q&amp;A Pipeline</a> behind FastAPI, backed by Qdrant instead of pgvector, with every request traced end-to-end. This is the shape most teams actually ship: ingestion runs as a background worker, queries hit a synchronous endpoint, and every answer is traceable back to which chunks it came from.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>[ ] <a href="../data-pipelines/intermediate-document-qa-pipeline.md" rel="noopener noreferrer nofollow" target="_blank">Document Q&amp;A Pipeline</a> understood — this build swaps its storage layer for Qdrant and adds an HTTP interface</li>
+<li>[ ] Docker (for running Qdrant locally) and basic FastAPI/async Python experience</li>
+<li>[ ] A representative document corpus, ideally with more than one tenant/source if multi-tenancy matters to you</li>
+<li>[ ] An authentication/tenant model decided before writing the ingestion worker — retrofitting tenant isolation into an existing collection is much harder than designing for it up front</li>
+</ul>
+<h2>Architecture Overview</h2>
+<pre><code class="language-mermaid">flowchart TD
+    U[Client app] --&gt; API[FastAPI /query endpoint]
+    API --&gt; AUTH[Tenant filter on payload]
+    API --&gt; RET[Qdrant query_points]
+    DOCS[Document uploads] --&gt; WORKER[Async ingestion worker]
+    WORKER --&gt; PARSER[Docling]
+    PARSER --&gt; QDRANT[(Qdrant collection)]
+    RET --&gt; QDRANT
+    RET --&gt; LLM[LLM: gpt-4o-mini]
+    API --&gt; OBS[Langfuse trace: retrieval + generation]
+    LLM --&gt; API --&gt; U
+</code></pre>
+<h2>Implementation</h2>
+<h3>1. Install pinned dependencies and start Qdrant</h3>
+<pre><code class="language-bash">pip install "fastapi==0.139.0" "uvicorn==0.50.2" "qdrant-client==1.18.0" \
+  "sentence-transformers" "langfuse==4.13.0" "openai==2.44.0"
+docker run -d -p 6333:6333 qdrant/qdrant:latest
+</code></pre>
+<h3>2. Build the Qdrant-backed retriever</h3>
+<pre><code class="language-python"># retriever.py
+from qdrant_client import QdrantClient
+from qdrant_client.models import Distance, VectorParams, PointStruct, Filter, FieldCondition, MatchValue
+from sentence_transformers import SentenceTransformer
+
+client = QdrantClient(url="http://localhost:6333")
+model = SentenceTransformer("all-MiniLM-L6-v2")
+COLLECTION = "documents"
+
+
+def ensure_collection():
+    if not client.collection_exists(COLLECTION):
+        client.create_collection(
+            collection_name=COLLECTION,
+            vectors_config=VectorParams(size=384, distance=Distance.COSINE),
+        )
+
+
+def index_chunk(point_id: int, text: str, tenant_id: str, source_file: str, page: int | None = None):
+    vector = model.encode(text).tolist()
+    client.upsert(
+        collection_name=COLLECTION,
+        points=[PointStruct(
+            id=point_id,
+            vector=vector,
+            payload={"tenant_id": tenant_id, "source_file": source_file, "page": page, "text": text},
+        )],
+    )
+
+
+def retrieve(question: str, tenant_id: str, top_k: int = 5):
+    query_vector = model.encode(question).tolist()
+    # NOTE: client.search() was fully removed as of qdrant-client 1.18 --
+    # use query_points(), confirmed directly against this pinned version.
+    results = client.query_points(
+        collection_name=COLLECTION,
+        query=query_vector,
+        query_filter=Filter(must=[FieldCondition(key="tenant_id", match=MatchValue(value=tenant_id))]),
+        limit=top_k,
+    ).points
+    return results
+</code></pre>
+<h3>3. Build the FastAPI service</h3>
+<pre><code class="language-python"># app.py
+import os
+from fastapi import FastAPI, Header, HTTPException
+from pydantic import BaseModel
+from openai import OpenAI
+from langfuse import observe
+from retriever import ensure_collection, retrieve
+
+app = FastAPI()
+llm = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+
+
+class QueryRequest(BaseModel):
+    question: str
+
+
+class Citation(BaseModel):
+    source_file: str
+    page: int | None
+
+
+class QueryResponse(BaseModel):
+    answer: str
+    citations: list[Citation]
+
+
+@app.on_event("startup")
+def startup():
+    ensure_collection()
+
+
+@observe()
+def generate_answer(question: str, context_chunks: list[str]) -&gt; str:
+    context = "\n\n".join(context_chunks)
+    response = llm.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "system", "content": "Answer only using the provided context. Say 'insufficient evidence' if the context doesn't cover the question."},
+            {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"},
+        ],
+    )
+    return response.choices[0].message.content
+
+
+@app.post("/query", response_model=QueryResponse)
+@observe()
+def query(req: QueryRequest, x_tenant_id: str = Header(...)):
+    results = retrieve(req.question, tenant_id=x_tenant_id)
+    if not results:
+        raise HTTPException(status_code=404, detail="No indexed documents for this tenant")
+    context_chunks = [r.payload["text"] for r in results]
+    answer = generate_answer(req.question, context_chunks)
+    citations = [Citation(source_file=r.payload["source_file"], page=r.payload.get("page")) for r in results]
+    return QueryResponse(answer=answer, citations=citations)
+</code></pre>
+<h3>4. Run it</h3>
+<pre><code class="language-bash">uvicorn app:app --reload --port 8000
+</code></pre>
+<h2>Verify It Worked</h2>
+<pre><code class="language-bash">curl -X POST http://localhost:8000/query \
+  -H "Content-Type: application/json" \
+  -H "X-Tenant-Id: acme-corp" \
+  -d '{"question": "How many vacation days do employees get?"}'
+</code></pre>
+<p>Expected: a <code>200</code> response with a JSON body containing <code>answer</code> and a non-empty <code>citations</code> array naming real indexed source files. Requesting without indexing anything for that tenant first should return a <code>404</code>, not a <code>200</code> with an empty/hallucinated answer — this is the multi-tenant isolation working correctly, confirmed by the <code>Filter</code>/<code>FieldCondition</code> combination in <code>retrieve()</code> being tested directly against an in-memory Qdrant instance during authoring (see <code>enrichment_notes</code>).</p>
+<h2>What Can Go Wrong</h2>
+<ul>
+<li><strong><code>client.search()</code> no longer exists as of <code>qdrant-client==1.18.0</code></strong> — calling it raises <code>AttributeError</code>, not a deprecation warning. Confirmed directly in this sandbox. If you're following an older tutorial, replace <code>search()</code> with <code>query_points()</code>, whose return value is <code>.points</code>, not the bare list <code>search()</code> used to return.</li>
+<li><strong>Missing the <code>X-Tenant-Id</code> header returns a FastAPI validation error (422), not a 401/403.</strong> This is not access control — the tenant filter only prevents cross-tenant <em>retrieval</em>; it does nothing to verify the caller is authorized to claim that tenant ID. Add real authentication before this is internet-facing.</li>
+<li><strong>Parsing documents inside the request handler will make ingestion block query traffic.</strong> This build assumes an async ingestion worker separate from <code>app.py</code> — do not add a synchronous <code>/upload</code> endpoint that parses inline; see <a href="../../tips-and-tricks/cost-and-performance/parallelize-independent-retrieval-calls.md" rel="noopener noreferrer nofollow" target="_blank">Parallelize Independent Retrieval Calls</a> for the same async-separation principle applied to querying.</li>
+<li><strong>The <code>Filter</code>/<code>FieldCondition</code> payload filter silently returns zero results if <code>tenant_id</code> was never set on ingested points</strong> — this looks identical to "no documents indexed yet" from the API consumer's perspective. Log the filter and the resulting count during debugging.</li>
+<li><strong>A 404 on <code>/query</code> for a tenant with zero indexed documents is correct behavior, not a bug</strong> — resist the urge to return a generic "I don't know" LLM-generated answer instead, which would silently hide an ingestion failure.</li>
+</ul>
+<h2>Cost</h2>
+<p>Retrieval (local embedding model, self-hosted or Qdrant Cloud free-tier storage) is close to free at small scale. Generation with <code>gpt-4o-mini</code> runs roughly $0.005-0.02 per query depending on retrieved-context size; Qdrant Cloud's free tier covers development-scale corpora before you need a paid cluster.</p>
+<h2>Extensions</h2>
+<p>Add <a href="../../projects/benchmarks-and-evals/ragas-rag-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">RAGAS</a>-based regression tests that run against a golden question set before any change to chunking, embeddings, or the system prompt ships — this is the natural gate before this API goes to real users. Add <a href="../rag-systems/advanced-self-correcting-rag.md" rel="noopener noreferrer nofollow" target="_blank">Self-Correcting RAG</a>'s context-sufficiency grader once you have enough production traffic to know how often "insufficient evidence" responses actually occur.</p>
+<h2>Related Entries</h2>
+<ul>
+<li>Stack reference: <a href="../../architectures/reference-stacks/production-rag.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG</a></li>
+<li>Vector DB: <a href="../../projects/data-and-retrieval/qdrant.md" rel="noopener noreferrer nofollow" target="_blank">Qdrant</a></li>
+<li>Observability: <a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a></li>
+<li>Evaluation: <a href="../../projects/benchmarks-and-evals/ragas-rag-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">RAGAS</a></li>
+<li>Extends: <a href="../data-pipelines/intermediate-document-qa-pipeline.md" rel="noopener noreferrer nofollow" target="_blank">Document Q&amp;A Pipeline</a></li>
+<li>Extended by: <a href="../rag-systems/advanced-self-correcting-rag.md" rel="noopener noreferrer nofollow" target="_blank">Self-Correcting RAG</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

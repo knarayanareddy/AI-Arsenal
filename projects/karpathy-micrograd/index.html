@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>micrograd · AI Arsenal</title>
+    <meta name="description" content="Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/karpathy-micrograd/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="micrograd · AI Arsenal">
+    <meta property="og:description" content="Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/karpathy-micrograd/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="micrograd · AI Arsenal">
+    <meta name="twitter:description" content="Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"micrograd · AI Arsenal","description":"Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/karpathy-micrograd/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>micrograd</h1><p class="ssg-lede">Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines</p><div class="ssg-body"><h2>Overview</h2>
+<p>micrograd contains two pieces. The first is a scalar-valued reverse-mode automatic differentiation engine: Value wraps a float, a list of parents, and a local backward function, and operations such as +, -, *, /, and ** build a DAG by recording how each output depends on each input, so a single backward() pass walks the graph in reverse topological order accumulating gradients into every participating Value. The second is a neural network library layered on top, providing Neuron, Layer, MLP, and a small set of activations (tanh, relu, sigmoid), the SGD, Adam, and AdamW optimizers, and MSE and cross-entropy loss functions, with an nn.Sequential container and parameter printing that mimics PyTorch's repr. The whole package is intentionally a handful of files so a reader can follow a forward pass from data to loss to parameter update without indirection, and every intermediate instance is inspectable, which is what makes the gradient results trustworthy rather than merely plausible.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision this library settles is not an infrastructure question but a comprehension one: whether to keep using gradient descent as an opaque procedure or actually know what backpropagation computes. In practice that opacity produces real bugs, such as mismatched loss reductions, forgotten detach points, or a ReLU that quietly zeroes a whole subgradient, because the engineer has no mental model to debug against. Because the code is short enough to read in one sitting, forward and backward are visible side by side for every layer, which converts an intuition into something you can check by hand on a two-node example. Teams also lift pieces of it directly into interview material and internal docs.</p>
+<h2>Architecture</h2>
+<p>A Value stores data, grad, and a backward closure. When two Values are added, each parent gets a backward function that propagates grad unchanged; when multiplied, each receives the sibling's data as the local derivative; when raised to a power, the exponent times the base raised to one less. Because Python's dunder operators return new Values, ordinary arithmetic assembles the graph with no syntax beyond what you already write. topological_sort uses an ordering function to produce a backprop-safe sequence, and backward seeds the final scalar with grad 1.0 then walks it, summing each node's accumulated gradient from every path that used it, which is exactly why a value used twice accumulates twice. The neural-net layer wraps Value lists in Neuron objects exposing tanh, relu, and sigmoid as explicit methods, Layer holds a weight-plus-bias Neuron per input dimension, and MLP builds layers by consulting a dims list to infer fan-in, so no shape arguments are needed at the call site. SGD and AdamW step parameters using the accumulated grads, and cross_entropy performs log-softmax plus negative log-likelihood in one function.</p>
+<h2>Ecosystem Position</h2>
+<p>micrograd is not a competitor to torch or jax in any functional sense; it is a reading of the same design at a size where nothing is hidden. Where PyTorch's autograd is built for graph tape efficiency and higher-order derivatives over a C++ engine, this is pure Python scalars, so it is an alternative to reading PyTorch internals rather than to using PyTorch. Compared with micrograd-plus, a community fork that adds tensor types and more layers, this repository is deliberately smaller and slower in order to stay readable. It also sits in a family of teaching implementations, alongside tinygrad and a hundred blog-post autograd builds, and the meaningful comparison is pedagogical: it overlaps with the derivatives material in Goodfellow and with Karpathy's later work, but needs no external reading to be complete.</p>
+<h2>Getting Started</h2>
+<p>Clone it, install nothing, and train a small model with plain Python:</p>
+<pre><code class="language-bash">git clone https://github.com/karpathy/micrograd &amp;&amp; cd micrograd
+</code></pre>
+<pre><code class="language-python">from micrograd import MLP
+from micrograd.engine import Value
+
+model = MLP(2, [16, 16, 1], activation='tanh')
+print(model)          # MLP of layers: 2 -&gt; 16 -&gt; 16 -&gt; 1
+
+for step in range(200):
+    pred = model(X)                                  # forward
+    loss = sum((p - y) ** 2 for p, y in zip(pred, y)) / len(y)
+    model.zero_grad()
+    loss.backward()                                  # reverse pass over the DAG
+    model.update()
+    if step % 40 == 0:
+        print("loss", loss.data)
+</code></pre>
+<p>The Value import is where you can inspect <code>.grad</code> on any intermediate and check a derivative by hand.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Deriving a correct implementation of a new op's local derivative, writing the backward closure yourself and validating it against a numerical gradient check.</li>
+<li>Building interview or onboarding material on backpropagation, where a codebase small enough to read beats a slide diagram.</li>
+<li>Debugging a gradient bug in a real framework by first reproducing the shape of the problem at a scale where the full computation graph is printable.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Small enough to read completely, which is the whole design goal and the reason it stays useful years after release.</li>
+<li>A genuinely correct reverse-mode engine: the topological ordering handles diamond-shaped graphs and gradient accumulation properly.</li>
+<li>The API deliberately mirrors PyTorch, so concepts learned here transfer directly rather than being a separate dialect.</li>
+<li>Zero dependencies and no build step, so it runs anywhere Python does and cannot rot with a dependency bump.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Everything is a Python float, so it is several orders of magnitude slower than tensor code and useless for anything resembling real training. There is no batching, no broadcasting, no dtype control, and no GPU path, so a matrix multiply is a nested Python loop. The API is frozen in time: it targets a PyTorch 0.4-era surface, so habits formed here, with no modules, no optim namespaces, and no state_dict, do not match modern frameworks, and it will not teach you about distributed training or memory planning. Maintenance is minimal by design, so there is no issue triage and no compatibility promise if you vendor it internally.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Read this as the conceptual predecessor to every entry in content/projects/frameworks that wraps a real autodiff engine, and as the companion to the training entries in content/projects/training-and-alignment where backprop is normally taken on faith. It also pairs well with the Gymnasium entry in the same folder, since implementing a policy update by hand is the clearest way to understand what an RL library hides. If you need something you can build on rather than read, move to pytorch itself; if you need maximum throughput, the inference-engine entries are the other end of the trade.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/karpathy/micrograd" rel="noopener noreferrer nofollow" target="_blank">micrograd GitHub repository and annotated source</a></li>
+<li><a href="https://www.youtube.com/watch?v=VMj-3S1XkuY" rel="noopener noreferrer nofollow" target="_blank">Karpathy's micrograd video walkthrough</a></li>
+<li><a href="https://www.micrograd.xyz/" rel="noopener noreferrer nofollow" target="_blank">The Micrograd Explained series</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (17,686 stars, last commit 2026-08-03, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choosing an Observability Approach: Integration Model First, Feature List Second · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-observability-tool/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Choosing an Observability Approach: Integration Model First, Feature List Second · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-observability-tool/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Choosing an Observability Approach: Integration Model First, Feature List Second · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Choosing an Observability Approach: Integration Model First, Feature List Second · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-observability-tool/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Choosing an Observability Approach: Integration Model First, Feature List Second</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Observability is the production trust layer for LLM applications, and this decision is easiest to get right by resolving integration model before comparing feature lists — the right tool depends less on which dashboard looks best and more on how telemetry actually enters your system, since that determines your real switching cost if you need to change tools later.</p>
+<h2>The Decision</h2>
+<p>Ask how telemetry should enter the system before anything else. A proxy/gateway approach (Helicone) requires the least code change but can only see request/response boundaries, not internal pipeline steps. A framework-native tool (LangSmith) offers the tightest integration if you're already deep in that framework's ecosystem, at the cost of portability if you migrate away. An OpenTelemetry-native tool (Phoenix, OpenLIT, OpenLLMetry) trades a bit more setup complexity for vendor-neutral instrumentation that can route to any OTel-compatible backend later. A full-lifecycle SDK-native platform (Langfuse, Opik) combines tracing, prompt management, and evaluation, and is worth self-hosting when data residency or cost-at-scale considerations matter. Once integration model is resolved, the remaining choice is largely about whether your primary need is production debugging/tracing or systematic evaluation-driven development, since some tools in this category differentiate specifically on that axis (Braintrust leans evaluation-first; most others lean tracing-first with evaluation as a supporting feature).</p>
+<h2>Decision Framework</h2>
+<p>The decision tree in this entry's frontmatter encodes the full branching logic; condensed as a quick-reference table:</p>
+<p>| Need | Recommended Start | Canonical Entry |
+|---|---|---|
+| Self-hosted full lifecycle | Langfuse | <a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a> |
+| LangChain/LangGraph native | LangSmith | <a href="../../projects/benchmarks-and-evals/langsmith-platform.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a> |
+| RAG eval + OTel | Phoenix | <a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a> |
+| Proxy/gateway logging | Helicone | <a href="../../projects/benchmarks-and-evals/helicone.md" rel="noopener noreferrer nofollow" target="_blank">Helicone</a> |
+| Eval-first workflow | Braintrust / Opik | <a href="../../projects/benchmarks-and-evals/braintrust.md" rel="noopener noreferrer nofollow" target="_blank">Braintrust</a>, <a href="../../projects/benchmarks-and-evals/opik.md" rel="noopener noreferrer nofollow" target="_blank">Opik</a> |
+| OTel instrumentation only | OpenLLMetry | <a href="../../projects/benchmarks-and-evals/openllmetry.md" rel="noopener noreferrer nofollow" target="_blank">OpenLLMetry</a> |
+| OTel + GPU monitoring | OpenLIT | <a href="../../projects/benchmarks-and-evals/openlit.md" rel="noopener noreferrer nofollow" target="_blank">OpenLIT</a> |
+| Prompt collaboration | Agenta | <a href="../../projects/benchmarks-and-evals/agenta.md" rel="noopener noreferrer nofollow" target="_blank">Agenta</a> |</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Self-hosted, full-lifecycle platforms</strong> (Langfuse, Opik) are the right default for teams that want tracing, prompt management, and evaluation without stitching together separate systems, and are worth the self-hosting operational cost specifically when data residency or per-trace SaaS pricing at scale is a real concern. <strong>Framework-native tools</strong> (LangSmith) offer the best integration experience within their specific ecosystem, and that specificity is the whole value proposition — teams outside that ecosystem gain nothing from choosing it. <strong>OpenTelemetry-native tools</strong> are the right choice for organizations optimizing for long-term flexibility over short-term setup speed, since OTel's vendor-neutral format is specifically designed to decouple instrumentation from backend choice. <strong>Proxy/gateway tools</strong> (Helicone) trade internal visibility for near-zero integration friction — appropriate when request/response-level logging (cost, latency, basic content) is genuinely sufficient and multi-step pipeline internals don't need to be traced. <strong>Evaluation-first platforms</strong> (Braintrust, and Opik in its evaluation-centric usage) are differentiated specifically by treating eval datasets and regression scoring as the primary workflow rather than a secondary feature bolted onto tracing.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Choosing by feature checklist before checking integration model.</strong> A proxy-based tool cannot see pipeline internals regardless of dashboard feature count — this limitation is invisible until you need that visibility.</li>
+<li><strong>Adopting a framework-native tool while planning to migrate away from that framework.</strong> The observability tooling doesn't transfer with a framework migration.</li>
+<li><strong>Launching without trace sampling, treating observability as a post-launch addition.</strong> By the time an incident makes this urgent, there is no historical trace data to debug with.</li>
+<li><strong>Choosing an evaluation-first platform for a debugging-primary need, or vice versa.</strong> These are related but distinct primary use cases that the tools in this category differentiate on.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>Confidence is rated <code>emerging-consensus</code> because the observability/eval tooling landscape is still consolidating — several tools in this category have been adding features that blur the original integration-model distinctions (tracing-first tools adding eval features and vice versa), so re-check whether the categorical distinctions in this entry still hold at each review, roughly every 6-12 months.</p>
+<h2>Related Decisions</h2>
+<p>This decision is closely related to <a href="./choose-eval-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Evaluation Strategy</a> — several tools referenced in both entries (Langfuse, Braintrust, Opik) combine tracing and evaluation functionality, so choosing one often resolves both decisions simultaneously, though the underlying decision criteria remain conceptually distinct.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a></li>
+<li><a href="../../projects/benchmarks-and-evals/langsmith-platform.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a></li>
+<li><a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a></li>
+<li><a href="../../projects/benchmarks-and-evals/helicone.md" rel="noopener noreferrer nofollow" target="_blank">Helicone</a></li>
+<li><a href="../../projects/benchmarks-and-evals/braintrust.md" rel="noopener noreferrer nofollow" target="_blank">Braintrust</a></li>
+<li><a href="../../projects/benchmarks-and-evals/opik.md" rel="noopener noreferrer nofollow" target="_blank">Opik</a></li>
+<li><a href="../../projects/benchmarks-and-evals/openlit.md" rel="noopener noreferrer nofollow" target="_blank">OpenLIT</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

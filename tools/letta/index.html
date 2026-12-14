@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Letta · AI Arsenal</title>
+    <meta name="description" content="Stateful agent runtime that gives agents persistent memory and identity, distributed today as a letta-code CLI, App Server and SDK" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/letta/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Letta · AI Arsenal">
+    <meta property="og:description" content="Stateful agent runtime that gives agents persistent memory and identity, distributed today as a letta-code CLI, App Server and SDK">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/letta/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Letta · AI Arsenal">
+    <meta name="twitter:description" content="Stateful agent runtime that gives agents persistent memory and identity, distributed today as a letta-code CLI, App Server and SDK">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Letta · AI Arsenal","description":"Stateful agent runtime that gives agents persistent memory and identity, distributed today as a letta-code CLI, App Server and SDK","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/letta/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Letta</h1><p class="ssg-lede">Stateful agent runtime that gives agents persistent memory and identity, distributed today as a letta-code CLI, App Server and SDK</p><div class="ssg-body"><h2>Overview</h2>
+<p>Letta, formerly MemGPT, builds stateful agents with memory that persists and improves over time. Its repository has been reorganised: the current source lives in letta-ai/letta-code and contains the agent harness, an interactive terminal UI, an App Server, channels, and the runtime behind the desktop and web apps, while the original repository retains an archive branch holding the retired V1 API server. Delivery is a global npm install of @letta-ai/letta-code, which gives you a <code>letta</code> terminal UI and a <code>letta server</code> command for local or self-hosted agents. Beyond that there is a desktop app for macOS, Windows and Linux, a browser client, Slack, Telegram, Discord and custom channel integrations, a TypeScript Agent SDK, and Letta Cloud for keeping agent memory and identity available across machines.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision it addresses is where an agent's long-term memory lives. Prompt-window tricks like summarising old turns degrade information and still cost tokens on every call, whereas Letta makes memory a first-class server-side store the agent reads and writes, with identity as a persistent concept rather than a per-session string. That is what lets a single agent keep a coherent relationship with a user over months, and it is why the project ships channels, a desktop app and a cloud sync rather than just a library. The cost is a service dependency: your agent now needs a reachable memory backend and a defined lifecycle.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Memory and identity are server-side primitives rather than prompt engineering, which is the substantive difference from most chat wrappers.</li>
+<li>A genuinely multi-channel runtime: terminal, desktop, browser, Slack, Telegram, Discord and custom channels against one agent.</li>
+<li>Self-hostable App Server with a programmatic TypeScript SDK, so the deployment and the integration are both first-party.</li>
+<li>Apache-2.0 licensed, with the historical V1 server preserved on an archive branch for reproducible older deployments.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The current code is packaged as letta-code, an npm-distributed runtime that bundles the agent harness, the terminal UI, the App Server and the channel integrations. <code>letta</code> opens the interactive client and <code>letta server</code> starts the HTTP server that hosts agents for local or self-hosted use, which is the piece your applications talk to. A TypeScript Agent SDK provides the programmatic surface for embedding agents, and Letta Cloud adds a hosted store so memory, identity and conversation history survive moving between machines. The channel layer is the multiplexing point: Slack, Telegram, Discord and custom channels feed the same agent runtime, so a conversation started on one surface continues on another. The V1 Python API server still exists in tags and on the archive branch for reproducibility, which matters if you have pinned deployments built against it.</p>
+<h2>Getting Started</h2>
+<p>Install the current runtime globally, then either open the terminal UI or start the server your applications will connect to:</p>
+<pre><code class="language-bash">npm install -g @letta-ai/letta-code
+letta
+</code></pre>
+<pre><code class="language-bash">letta server
+</code></pre>
+<p>You need a model provider or a local OpenAI-compatible endpoint configured before the first agent runs, which the docs cover under installation. The desktop app, chat.letta.com, the channel integrations and the TypeScript SDK are documented as alternative ways in.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Long-lived personal or support agents: let an agent keep a user's preferences, history and identity across weeks of sessions instead of a fresh context each time.</li>
+<li>Cross-surface continuity: reach the same agent from a terminal, the desktop app and a Slack or Telegram channel and have the conversation carry over.</li>
+<li>Self-hosted agent backend: run <code>letta server</code> on your own infrastructure and point the TypeScript SDK at it so no agent state leaves your network.</li>
+</ol>
+<h2>Strengths</h2>
+<p>Letta competes with the other agent-memory platforms in content/projects/agent-systems, notably Mem0, Memvid and Zep, and the difference is architectural: Letta is a full agent server with an identity and channel model, whereas Mem0 and Memvid are primarily memory components you embed in an agent you already run. It also overlaps with the agent frameworks in content/projects/framework, where LangGraph and CrewAI give you a graph or a crew but expect you to supply persistence yourself. Compared with a hosted assistant, the self-hosted App Server is the reason to pick it, and Letta Cloud is the paid path for anyone who wants the memory without running the server. It complements the serving entries in content/projects/serving-and-deployment rather than duplicating them, since Letta stores context rather than hosting model weights.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The repository is a redirect point in practice: the README directs all active work to letta-ai/letta-code, so the code in this repository is not where new features land, and pinning to it is pinning to a moving target. Anyone still on the V1 API server is on an archived branch with no further development, which is an upgrade project rather than a patch. Because the agent now depends on a running server and a memory store, local development means two processes and a datastore, and the cloud option is a separate commercial service with its own terms. The npm-distributed runtime also means your Python-based tooling cannot import it directly, so a Python shop either uses the HTTP server or accepts a JS dependency for the agent layer. The README is thin on operational detail such as backup, migration and multi-tenancy, all of which you must read in the external docs.</p>
+<h2>Integration Patterns</h2>
+<p>This is the memory-and-state entry for content/projects/orchestration and the counterpart to the framework entries there: LangGraph and CrewAI define how agents run, while Letta defines what they remember between runs. Compare it against the memory-projects in content/projects/agent-systems such as mem0 and memvid when deciding between an embeddable memory component and a full agent server. Its model calls land on whatever backend you configure, so the inference entries in content/projects/inference-engines are the downstream half of the same deployment. If you need channels and cross-surface identity, this is the entry that covers them; if you need only tool-calling, a framework entry is lighter.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/letta-ai/letta" rel="noopener noreferrer nofollow" target="_blank">GitHub — letta-ai/letta</a></li>
+<li><a href="https://github.com/letta-ai/letta-code" rel="noopener noreferrer nofollow" target="_blank">Current source — letta-ai/letta-code</a></li>
+<li><a href="https://docs.letta.com" rel="noopener noreferrer nofollow" target="_blank">Documentation — docs.letta.com</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Moves agent memory out of the prompt window into a server-managed store, so an agent accumulates context across sessions instead of restarting blank.</p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisper · AI Arsenal</title>
+    <meta name="description" content="OpenAI's open-source speech recognition model: robust multilingual transcription and translation trained on 680k hours of audio" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/whisper/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Whisper · AI Arsenal">
+    <meta property="og:description" content="OpenAI's open-source speech recognition model: robust multilingual transcription and translation trained on 680k hours of audio">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/whisper/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Whisper · AI Arsenal">
+    <meta name="twitter:description" content="OpenAI's open-source speech recognition model: robust multilingual transcription and translation trained on 680k hours of audio">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Whisper · AI Arsenal","description":"OpenAI's open-source speech recognition model: robust multilingual transcription and translation trained on 680k hours of audio","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/whisper/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Whisper</h1><p class="ssg-lede">OpenAI's open-source speech recognition model: robust multilingual transcription and translation trained on 680k hours of audio</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenAI's open-source automatic speech recognition model, trained with weak supervision on 680,000 hours of multilingual web audio. It transcribes and translates ~100 languages with strong robustness to real-world conditions, and its open MIT release made high-quality ASR a commodity — most open voice stacks today are Whisper plus ecosystem accelerators.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Whisper is catalogued here on the strength of its own documentation and public record, not on independent measurement — treat the claims below as what the project states about itself until you have run it.</p>
+<h2>Architecture</h2>
+<p>An encoder-decoder transformer over 30-second log-Mel spectrogram windows; multitask tokens condition the decoder for transcription, translation-to-English, language ID, and timestamp prediction. Sizes span tiny (39M) to large-v3 (1.5B) plus the distilled large-v3-turbo variant that trades minor accuracy for ~6x decode speed — the practical default for most deployments.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: PyTorch. Downstream: faster-whisper (CTranslate2), whisper.cpp (GGML edge inference), WhisperX (alignment+diarization), and distil-whisper are the de facto production deployment layer; voice-agent stacks (including the speech-to-speech entry in frameworks) use it as the STT stage. It competes with NVIDIA Parakeet/Canary (English speed/accuracy leaders on Open ASR) and, compared to Deepgram-class commercial APIs, trades a managed service for open weights and deployment freedom.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install -U openai-whisper
+whisper audio.mp3 --model turbo
+# or the faster production path:
+pip install faster-whisper
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Taking the dependency</strong>: the weights for Whisper are the small part — the commitment is context behaviour, licensing and hosting, and those three decide whether the checkpoint is usable in your product at all.</li>
+<li><strong>What to measure first</strong>: <code>reliable</code>, <code>transcription</code>, <code>across</code>, <code>languages</code> decide whether Whisper works for you; measure them on your own data because the published numbers are conditioned on someone else's setup.</li>
+<li><strong>Before committing</strong>: pick the criterion that would make you abandon this choice, write it down, and check it against a representative slice of your own data — a catalog entry can tell you what is claimed, only a run tells you what is true.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The implementation detail worth checking before adopting Whisper is specific — an encoder-decoder transformer over 30-second log-Mel spectrogram windows; multitask tokens condition the decoder for transcription, translation-to-English, language ID, and timestamp prediction. Sizes span tiny (39M) to large-v3 (1.5B) plus the distilled large-v3-turbo variant that trades minor accuracy for ~6x decode speed — the practical default for most deployments — because that is where the capability claim either survives contact with your data or does not.</li>
+<li>Sits in the foundation-model phase alongside the alternatives named in its Ecosystem Position section; cross-phase comparison is usually a category error rather than a useful alternative.</li>
+<li>Maturity is recorded as production, so the interface is treated as stable enough to build against — which still says nothing about behaviour at your load, and that is the gap to measure.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The cost this entry cannot quantify for you is operational: the Whisper footprint at your data volume, the failure modes of its dependencies, and who is on call when it degrades.</li>
+<li>Documentation describes intended behaviour, not observed behaviour: latency, memory and failure rates for Whisper at your scale need measuring before this informs a production decision.</li>
+<li>No alternative is catalogued alongside Whisper here, so the entry cannot tell you what it is better than; treat that absence as a gap in the comparison rather than as a verdict.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>As a foundation-model entry this documents Whisper's weights and encoder-decoder architecture, not serving. In practice most deployments run it through ecosystem accelerators (faster-whisper, whisper.cpp) rather than the reference repo; for hosted/managed access paths to models, see <a href="../../tools/model-layer/_index.md" rel="noopener noreferrer nofollow" target="_blank">tools/model-layer/</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/openai/whisper" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/openai/whisper#readme" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer — enrichment_status: draft (104,543 stars, last commit 2026-04-15, verified via GitHub API on 2026-07-08)</em></p>
+</div></article></div>
+  </body>
+</html>

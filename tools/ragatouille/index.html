@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAGatouille · AI Arsenal</title>
+    <meta name="description" content="Library that makes ColBERT late-interaction retrieval usable in any RAG pipeline in a few lines" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/ragatouille/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RAGatouille · AI Arsenal">
+    <meta property="og:description" content="Library that makes ColBERT late-interaction retrieval usable in any RAG pipeline in a few lines">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/ragatouille/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RAGatouille · AI Arsenal">
+    <meta name="twitter:description" content="Library that makes ColBERT late-interaction retrieval usable in any RAG pipeline in a few lines">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RAGatouille · AI Arsenal","description":"Library that makes ColBERT late-interaction retrieval usable in any RAG pipeline in a few lines","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/ragatouille/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RAGatouille</h1><p class="ssg-lede">Library that makes ColBERT late-interaction retrieval usable in any RAG pipeline in a few lines</p><div class="ssg-body"><h2>Overview</h2>
+<p>A usability layer over ColBERT from Answer.AI (Benjamin Clavié): index, search, and train late-interaction retrievers — which embed every token and compute MaxSim interactions, generalizing better than single-vector embeddings on many domains — without wrestling with the research codebase.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The job here is evaluating whether late interaction is worth its storage bill. ColBERT keeps a vector per token instead of one per chunk, which is why it generalizes better out of domain, and RAGatouille is the shortest path to that comparison: index an existing corpus with <code>colbert-ir/colbertv2.0</code> and measure recall against the dense retriever already in place. If late interaction wins, the decision moves to a vector database with native multi-vector support (Qdrant, Vespa) rather than to scaling this library — RAGatouille is the experiment, not the serving layer.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Index and query ColBERT models in ~5 lines</li>
+<li>Fine-tune late-interaction retrievers on your own pairs</li>
+<li>LangChain/LlamaIndex integration as a retriever</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Documents encode into per-token vector matrices stored in a compressed PLAID index; queries encode likewise and score via MaxSim (sum of per-query-token max similarities), preserving token-level matching that single-vector cosine loses — RAGatouille wraps indexing, search, and training loops around this.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install ragatouille
+# RAG = RAGPretrainedModel.from_pretrained('colbert-ir/colbertv2.0'); RAG.index(...)
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>A late-interaction bake-off on your own corpus</strong>: index a few thousand chunks with ColBERTv2 and compare nDCG against the dense retriever you run today before committing to the storage cost.</li>
+<li><strong>Domain fine-tuning of a retriever</strong>: <code>RAGTrainer</code> turns query-document pairs into a ColBERT checkpoint without assembling the original ColBERT training pipeline.</li>
+<li><strong>A ColBERT retriever inside LangChain or LlamaIndex</strong>: both adapters wrap <code>RAGPretrainedModel</code> as a retriever, which is enough for evaluation harnesses and offline analysis.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The PLAID index is the engineering: per-token embeddings are clustered and pruned so a MaxSim query touches a fraction of them, which is what keeps late interaction from being an order of magnitude slower than dense retrieval.</li>
+<li>Three lines from install to a working index: <code>RAGPretrainedModel.from_pretrained("colbert-ir/colbertv2.0")</code>, <code>.index(...)</code>, <code>.search(...)</code>.</li>
+<li>Training is included, not assumed: <code>RAGTrainer</code> handles hard-negative mining and ColBERT fine-tuning on your own pairs.</li>
+<li>It is a plain Python library: no service, no API key, and the index is a local directory you can copy between machines.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Storage is the deal-breaker at scale: one vector per token means roughly two orders of magnitude more index bytes than single-vector embeddings, so a corpus that fits in a small Qdrant collection needs a much larger ColBERT index.</li>
+<li>Upstream cadence is research-project-like — the repository's last push was 2025-05-17 and releases are sparse — so pin the version and expect to own fixes.</li>
+<li>The local index is not a concurrent multi-tenant store: no replication, no live updates, and rebuilds are a batch job.</li>
+<li>It is a Python-only path; serving late interaction to another stack means exporting the index into a vector database that speaks multi-vector queries.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: adopt RAGatouille as a Python dependency or sidecar service against the <code>vector-search</code> job.  For a RAG pipeline this is the retrieval leg: keep the embedding model and the index in separate services so you can re-embed the corpus without touching the query path, and re-run the benchmark after any change to the chunking or the vector store.</li>
+<li><em>Alternatives</em>: <code>sentence-transformers</code>, <code>cohere</code> solve the same job in this phase. The decision between them is usually deployment model and operational cost rather than feature list, so compare what each one asks you to run: a managed service you pay per call, a self-hosted process you operate, or a library you embed in your own service.</li>
+<li><em>Known integrations</em>: <code>llamaindex</code>, <code>langchain</code> are the documented surfaces worth starting from, because they establish the expected request and response contract. Pin the version you build against — a client library upgrade can change default retrieval or batching behaviour without a breaking version bump.</li>
+<li><em>Deployment and cost</em>: The Apache/MIT licence means there is no per-seat or per-call charge to design around; budget for the hosting instead.</li>
+<li><em>Before production</em>: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/AnswerDotAI/RAGatouille" rel="noopener noreferrer nofollow" target="_blank">Official Site</a></li>
+<li><a href="https://ben.clavie.eu/ragatouille/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/AnswerDotAI/RAGatouille" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>3,972 stars on GitHub as of 2026-10-24 (verified via the GitHub API).</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-24 by @maintainer.</em></p>
+</div></article></div>
+  </body>
+</html>

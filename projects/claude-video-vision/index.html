@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>claude-video-vision · AI Arsenal</title>
+    <meta name="description" content="Claude Code plugin that gives it ffmpeg-extracted video frames plus timestamped audio transcriptions from Whisper, Gemini or OpenAI" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/claude-video-vision/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="claude-video-vision · AI Arsenal">
+    <meta property="og:description" content="Claude Code plugin that gives it ffmpeg-extracted video frames plus timestamped audio transcriptions from Whisper, Gemini or OpenAI">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/claude-video-vision/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="claude-video-vision · AI Arsenal">
+    <meta name="twitter:description" content="Claude Code plugin that gives it ffmpeg-extracted video frames plus timestamped audio transcriptions from Whisper, Gemini or OpenAI">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"claude-video-vision · AI Arsenal","description":"Claude Code plugin that gives it ffmpeg-extracted video frames plus timestamped audio transcriptions from Whisper, Gemini or OpenAI","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/claude-video-vision/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>claude-video-vision</h1><p class="ssg-lede">Claude Code plugin that gives it ffmpeg-extracted video frames plus timestamped audio transcriptions from Whisper, Gemini or OpenAI</p><div class="ssg-body"><h2>Overview</h2>
+<p>claude-video-vision is a Claude Code plugin backed by a Node.js MCP server. The server runs ffmpeg to extract frames and, in parallel, hands audio to one of three backends: the Gemini API (free tier of 1,500 requests per day), a local Whisper path via whisper.cpp or Python openai-whisper with models that auto-download on first use, or the OpenAI Whisper API. Frames are delivered to Claude as images and audio as transcription with timestamps. YouTube URLs are handled by yt-dlp inside the MCP server, which preserves source metadata and captions for context, and a slash command plus an interactive wizard cover configuration.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring problem is that a video is opaque to a text-and-image model unless someone decodes it into frames and a transcript. This plugin splits that work at the seam it controls: extraction and transcription are deterministic subprocess work, while interpretation stays with Claude. The design decision that matters operationally is the three-backend audio choice, because it lets the same workflow run fully offline on a Whisper build or lean on a cloud API when the transcript is not sensitive and speed matters.</p>
+<h2>Architecture</h2>
+<p>The slash command /watch-video routes into a skill named video-perception, which invokes the MCP tool video_watch on the Node server. The server fans out: ffmpeg produces image frames while the selected audio backend transcribes concurrently, then both streams are returned to Claude as multimodal content plus timestamped text. Claude chooses the extraction parameters rather than the user specifying them, so phrases like the first second or summarize this one-hour lecture map to different fps, time-range and resolution combinations. Installation is through the Claude Code plugin marketplace, and the MCP server itself is pulled from npm via npx on first use with no build step.</p>
+<h2>Ecosystem Position</h2>
+<p>This overlaps with the transcription entries in content/projects/inference-engines such as whisper and whisper-cpp, but it is not a transcription tool: those produce audio-to-text, this produces frames plus text and hands both to a coding agent. It competes with GPT-4o-style native video understanding in hosted models, where the vendor handles extraction for you, and it is an alternative to a manual ffmpeg-then-prompt workflow you would otherwise script. Compared with the other agent-system entries in this phase, most of which own a control loop, this one contributes a perception tool to someone else's loop, which is why the MCP server shape matters more than the harness choice.</p>
+<h2>Getting Started</h2>
+<p>Add the marketplace and install the plugin inside Claude Code, one command at a time, then run the setup wizard:</p>
+<pre><code class="language-bash"># inside Claude Code
+/plugin marketplace add https://github.com/jordanrendric/claude-video-vision
+/plugin install claude-video-vision
+/claude-video-vision:setup-video-vision
+</code></pre>
+<p>The MCP server auto-installs from npm via npx on first use. For local development, clone the repo and run <code>claude --plugin-dir /path/to/claude-video-vision</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Bug-repro walkthrough: point Claude at a screen recording and ask what text appears on screen at a specific timestamp, answered from high-resolution frames in a narrow time window.</li>
+<li>Offline tutorial analysis: analyse a long lecture with local Whisper for audio and low-fps frames for visuals, keeping the whole media on your machine.</li>
+<li>YouTube summarisation: pass a URL and let yt-dlp fetch the media, preserving captions and metadata so the summary is grounded in the original context.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Three audio backends including a genuinely local whisper.cpp path, so sensitive recordings never leave the machine.</li>
+<li>Claude adapts fps, time range and resolution to the question instead of forcing one extraction setting on every clip.</li>
+<li>YouTube URLs work directly through yt-dlp without a manual download step.</li>
+<li>Installs as a normal Claude Code plugin with an MCP server fetched from npm, no build step or local toolchain needed.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Frame extraction cost scales with duration, fps and resolution, so long or high-resolution footage produces a large multimodal payload even when audio stays local. Only three audio backends exist, and the Gemini path is capped at 1,500 requests per day on the free tier, which a batch job will exhaust quickly. Local Whisper needs whisper.cpp or openai-whisper installed plus a one-off model download. The plugin is Claude-Code-specific by construction: there is no Codex, Cursor or standalone CLI surface, and the repository's last recorded commit is around a month behind several peers in this phase, so upstream API changes are the main breakage risk.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry is the perception-plugin member of content/projects/agent-systems, the one item here that contributes capability to a harness rather than being a harness. Its audio dependencies map directly onto content/projects/inference-engines entries such as whisper-cpp and faster-whisper, and the video frame extraction sits next to the ffmpeg-based tooling you will also find in the data-and-retrieval phase for document parsing. If you want the agent loop as well, the neighbouring coding agents in this phase (Codewhale, Whale, DeepSeek-Reasonix) give you that and would need this MCP server bolted on.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/jordanrendric/claude-video-vision" rel="noopener noreferrer nofollow" target="_blank">GitHub — jordanrendric/claude-video-vision</a></li>
+<li><a href="https://www.npmjs.com/package/claude-video-vision" rel="noopener noreferrer nofollow" target="_blank">npm package — claude-video-vision</a></li>
+<li><a href="https://github.com/jordanrendric/claude-video-vision#architecture" rel="noopener noreferrer nofollow" target="_blank">Architecture and backend notes in the README</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

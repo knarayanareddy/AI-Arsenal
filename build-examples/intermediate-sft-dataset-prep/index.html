@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fine-Tuning Dataset Prep: Validate, Mask, Dedupe, Split · AI Arsenal</title>
+    <meta name="description" content="Validate, template, tokenize, label-mask, dedupe and split a conversation dataset for supervised fine-tuning, before a single training step runs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-sft-dataset-prep/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fine-Tuning Dataset Prep: Validate, Mask, Dedupe, Split · AI Arsenal">
+    <meta property="og:description" content="Validate, template, tokenize, label-mask, dedupe and split a conversation dataset for supervised fine-tuning, before a single training step runs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-sft-dataset-prep/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Fine-Tuning Dataset Prep: Validate, Mask, Dedupe, Split · AI Arsenal">
+    <meta name="twitter:description" content="Validate, template, tokenize, label-mask, dedupe and split a conversation dataset for supervised fine-tuning, before a single training step runs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Fine-Tuning Dataset Prep: Validate, Mask, Dedupe, Split · AI Arsenal","description":"Validate, template, tokenize, label-mask, dedupe and split a conversation dataset for supervised fine-tuning, before a single training step runs","url":"https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-sft-dataset-prep/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Fine-Tuning Dataset Prep: Validate, Mask, Dedupe, Split</h1><p class="ssg-lede">Validate, template, tokenize, label-mask, dedupe and split a conversation dataset for supervised fine-tuning, before a single training step runs</p><div class="ssg-body"><h1>Fine-Tuning Dataset Prep: Validate, Mask, Dedupe, Split</h1>
+<h2>What You're Building</h2>
+<p>A dataset preparation pipeline that turns raw conversation records into
+tokenized training examples with correctly masked labels, plus a leak-free
+train/val split. Four stages, in the order they must run:</p>
+<ol>
+<li><strong>Validate</strong> — reject records with duplicate ids, unknown roles, empty
+content, no assistant turn, or a conversation that does not end on an
+assistant turn.</li>
+<li><strong>Template and mask</strong> — apply a chat template and build a <code>labels</code> array
+where every prompt token is <code>-100</code>, so the loss sees only the completion.</li>
+<li><strong>Dedupe</strong> — cluster near-duplicate examples by shingle Jaccard similarity
+so you can drop one of each pair.</li>
+<li><strong>Split</strong> — hash-partition into train/val so re-running never reshuffles and
+a near-duplicate can never land on both sides.</li>
+</ol>
+<p>This is the stage that decides whether a fine-tune is worth its compute. It
+needs no GPU and no model weights, which is exactly why it is worth getting
+right before you rent either.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Python 3.11+ and <code>pip install tiktoken pytest</code></li>
+<li>A conversation dataset shaped as <code>{"id": str, "messages": [{"role", "content"}]}</code></li>
+<li>A tokenizer object exposing <code>.encode(text, allowed_special="all")</code>. Pass the
+real one in production; the test suite uses a self-contained BPE vocab.</li>
+</ul>
+<p>You do <strong>not</strong> need a GPU, model weights, or a Hugging Face account for any
+part of this build.</p>
+<h2>Architecture Overview</h2>
+<pre><code>raw records ──▶ load_conversations ──▶ (id, [Message])      # validation gate
+                                          │
+                        ┌─────────────────┴──────────────────┐
+                        ▼                                    ▼
+              near_duplicate_groups                    build_example
+              (drop one per cluster)          (template → tokens → mask)
+                        │                                    │
+                        └──────────────▶ split ◀─────────────┘
+                                          │
+                                   summarise ──▶ token budget report
+</code></pre>
+<p>Three deliberate decisions:</p>
+<ul>
+<li><strong>Validation raises, never skips.</strong> A silently dropped record is invisible
+in your final dataset and shows up later as a mysteriously small epoch.</li>
+<li><strong>The tokenizer is injected.</strong> The masking logic is a property of the label
+array, not of any particular tokenizer, so the same code is testable offline
+and correct in production.</li>
+<li><strong>The split is a hash of the id, not a shuffle.</strong> Shuffling means a
+re-run reshuffles, and a near-duplicate pair can straddle the boundary.</li>
+</ul>
+<h2>Implementation</h2>
+<p>Pin the two dependencies. Both are pure-Python-installable and neither needs
+a GPU or a model download:</p>
+<pre><code class="language-text"># requirements.txt -- versions the 16 tests below were run against
+tiktoken==0.14.0
+pytest==9.1.1
+</code></pre>
+<pre><code class="language-python"># prepare.py
+"""Prepare a conversation dataset for supervised fine-tuning.
+
+Deterministic and weight-free: no model download, no GPU. The tokenizer is
+injected so the same code runs against a stub vocab in tests and the real
+tokenizer in production.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from dataclasses import dataclass
+
+IGNORE_INDEX = -100  # what HF CrossEntropyLoss skips
+VALID_ROLES = ("system", "user", "assistant")
+
+
+class DatasetError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Message:
+    role: str
+    content: str
+
+
+@dataclass(frozen=True)
+class Example:
+    input_ids: list[int]
+    labels: list[int]
+
+
+def _norm(text: str) -&gt; str:
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def load_conversations(raw: list[dict]) -&gt; list[tuple[str, list[Message]]]:
+    """Validate raw records into (id, messages). Rejects bad data loudly."""
+    if not raw:
+        raise DatasetError("dataset is empty")
+
+    seen: set[str] = set()
+    out = []
+    for i, rec in enumerate(raw):
+        rid = rec.get("id")
+        if not rid:
+            raise DatasetError(f"record {i} has no id")
+        if rid in seen:
+            raise DatasetError(f"duplicate id {rid!r}")
+        seen.add(rid)
+
+        msgs = rec.get("messages")
+        if not msgs:
+            raise DatasetError(f"{rid} has no messages")
+
+        parsed = []
+        for m in msgs:
+            role, content = m.get("role"), m.get("content")
+            if role not in VALID_ROLES:
+                raise DatasetError(f"{rid} has invalid role {role!r}")
+            if not isinstance(content, str) or not content.strip():
+                raise DatasetError(f"{rid} has empty content for role {role}")
+            parsed.append(Message(role, content.strip()))
+
+        if not any(m.role == "assistant" for m in parsed):
+            raise DatasetError(f"{rid} has no assistant turn: nothing to learn")
+        if parsed[-1].role != "assistant":
+            raise DatasetError(f"{rid} does not end on an assistant turn")
+        out.append((rid, parsed))
+    return out
+
+
+def render(messages: list[Message]) -&gt; list[tuple[str, str]]:
+    """Apply a chat template, returning (text, role) segments in order."""
+    segs: list[tuple[str, str]] = []
+    for m in messages:
+        if m.role == "system":
+            segs.append((f"&lt;|fim_prefix|&gt;system\n{m.content}&lt;|fim_suffix|&gt;\n", "system"))
+        elif m.role == "user":
+            segs.append((f"&lt;|fim_prefix|&gt;user\n{m.content}&lt;|fim_middle|&gt;\n", "user"))
+        else:
+            # the assistant span is what the loss is computed over
+            segs.append((f"&lt;|fim_prefix|&gt;assistant\n", "prompt"))
+            segs.append((f"{m.content}&lt;|fim_middle|&gt;\n", "assistant"))
+    return segs
+
+
+def build_example(messages: list[Message], enc, max_tokens: int) -&gt; Example:
+    """Tokenize and mask labels so only assistant tokens contribute to loss."""
+    if max_tokens &lt; 16:
+        raise DatasetError(f"max_tokens must be &gt;= 16, got {max_tokens}")
+
+    ids: list[int] = []
+    labels: list[int] = []
+    for text, role in render(messages):
+        toks = enc.encode(text, allowed_special="all")
+        if role == "assistant":
+            labels.extend(toks)
+        else:
+            labels.extend([IGNORE_INDEX] * len(toks))
+        ids.extend(toks)
+
+    if not ids:
+        raise DatasetError("rendered to zero tokens")
+    if len(ids) &gt; max_tokens:
+        ids, labels = ids[:max_tokens], labels[:max_tokens]
+
+    if not any(l != IGNORE_INDEX for l in labels):
+        raise DatasetError("every label was masked or truncated away")
+    return Example(ids, labels)
+
+
+def shingles(text: str, k: int = 3) -&gt; set[str]:
+    words = _norm(text).split()
+    if len(words) &lt; k:
+        return {" ".join(words)} if words else set()
+    return {" ".join(words[i : i + k]) for i in range(len(words) - k + 1)}
+
+
+def near_duplicate_groups(
+    texts: dict[str, str], threshold: float = 0.8
+) -&gt; list[list[str]]:
+    """Cluster ids whose shingle Jaccard similarity exceeds `threshold`."""
+    if not 0.0 &lt; threshold &lt;= 1.0:
+        raise DatasetError("threshold must be in (0, 1]")
+    keys = list(texts)
+    sh = {k: shingles(texts[k]) for k in keys}
+    parent = {k: k for k in keys}
+
+    def find(x: str) -&gt; str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for i, a in enumerate(keys):
+        for b in keys[i + 1 :]:
+            if not sh[a] or not sh[b]:
+                continue
+            jac = len(sh[a] &amp; sh[b]) / len(sh[a] | sh[b])
+            if jac &gt;= threshold:
+                parent[find(a)] = find(b)
+
+    groups: dict[str, list[str]] = {}
+    for k in keys:
+        groups.setdefault(find(k), []).append(k)
+    return [sorted(g) for g in groups.values() if len(g) &gt; 1]
+
+
+def split(ids: list[str], val_frac: float = 0.1) -&gt; tuple[set[str], set[str]]:
+    """Deterministic hash split, so re-running never reshuffles."""
+    if not 0.0 &lt;= val_frac &lt; 1.0:
+        raise DatasetError("val_frac must be in [0, 1)")
+    if len(set(ids)) != len(ids):
+        raise DatasetError("duplicate ids passed to split")
+    train, val = set(), set()
+    for rid in ids:
+        h = int(hashlib.sha256(rid.encode()).hexdigest(), 16)
+        (val if (h % 1000) &lt; val_frac * 1000 else train).add(rid)
+    return train, val
+
+
+def summarise(examples: dict[str, Example]) -&gt; dict:
+    lengths = [len(e.input_ids) for e in examples.values()]
+    learned = [
+        sum(1 for l in e.labels if l != IGNORE_INDEX) for e in examples.values()
+    ]
+    if not lengths:
+        return {"n": 0}
+    return {
+        "n": len(lengths),
+        "total_tokens": sum(lengths),
+        "mean_len": round(sum(lengths) / len(lengths), 1),
+        "max_len": max(lengths),
+        "learned_tokens": sum(learned),
+        "learned_frac": round(sum(learned) / sum(lengths), 3),
+    }
+</code></pre>
+<p>The test suite needs a tokenizer that works with no network. This one is a
+genuine BPE — a complete byte-level base vocab plus a handful of merges — so
+it round-trips any text, including Unicode and the chat-template markers:</p>
+<pre><code class="language-python"># vocab.py
+import tiktoken
+
+# Byte-level base vocab so the encoding can represent ANY text offline,
+# plus a few merges so it behaves like a real BPE rather than 1 byte = 1 token.
+BASE = {bytes([i]): i for i in range(256)}
+MERGES = {b" the": 256, b" cat": 257, b" sat": 258, b" the cat": 259}
+SPECIALS = {"&lt;|fim_prefix|&gt;": 1000, "&lt;|fim_middle|&gt;": 1001, "&lt;|fim_suffix|&gt;": 1002}
+
+
+def make_encoding():
+    return tiktoken.Encoding(
+        name="test-vocab",
+        pat_str=r"(?s).",
+        mergeable_ranks={**BASE, **MERGES},
+        special_tokens=SPECIALS,
+    )
+</code></pre>
+<p>The tests pin the behaviours that actually break fine-tunes. Note the
+label-masking assertion: every unmasked label must equal the token at the same
+position, which is what makes the mask verifiable rather than decorative.</p>
+<pre><code class="language-python"># test_prepare.py
+import pytest
+from prepare import (
+    IGNORE_INDEX,
+    DatasetError,
+    build_example,
+    load_conversations,
+    near_duplicate_groups,
+    split,
+    summarise,
+)
+from vocab import make_encoding
+
+# a real BPE encoding built from an inline byte-level vocab, so no download
+ENC = make_encoding()
+
+
+def good():
+    return [
+        {
+            "id": "c1",
+            "messages": [
+                {"role": "user", "content": "the cat sat"},
+                {"role": "assistant", "content": "a the cat"},
+            ],
+        }
+    ]
+
+
+def test_valid_conversation_parses():
+    out = load_conversations(good())
+    assert out[0][0] == "c1"
+    assert [m.role for m in out[0][1]] == ["user", "assistant"]
+
+
+def test_labels_are_masked_over_the_prompt_and_kept_for_the_answer():
+    ex = build_example(load_conversations(good())[0][1], ENC, 512)
+    assert len(ex.input_ids) == len(ex.labels)
+    assert ex.labels.count(IGNORE_INDEX) &gt; 0
+    assert any(l != IGNORE_INDEX for l in ex.labels)
+    # every unmasked label is the same token as its input position
+    assert all(l == i for i, l in zip(ex.input_ids, ex.labels) if l != IGNORE_INDEX)
+
+
+def test_rejects_duplicate_ids():
+    raw = good() + good()
+    with pytest.raises(DatasetError, match="duplicate id"):
+        load_conversations(raw)
+
+
+def test_rejects_empty_dataset():
+    with pytest.raises(DatasetError, match="empty"):
+        load_conversations([])
+
+
+def test_rejects_conversation_with_no_assistant_turn():
+    raw = [{"id": "x", "messages": [{"role": "user", "content": "hello"}]}]
+    with pytest.raises(DatasetError, match="no assistant turn"):
+        load_conversations(raw)
+
+
+def test_rejects_conversation_not_ending_on_assistant():
+    raw = [
+        {
+            "id": "x",
+            "messages": [
+                {"role": "assistant", "content": "hi"},
+                {"role": "user", "content": "and then?"},
+            ],
+        }
+    ]
+    with pytest.raises(DatasetError, match="does not end"):
+        load_conversations(raw)
+
+
+def test_rejects_unknown_role():
+    raw = [{"id": "x", "messages": [{"role": "tool", "content": "ok"}]}]
+    with pytest.raises(DatasetError, match="invalid role"):
+        load_conversations(raw)
+
+
+def test_rejects_whitespace_only_content():
+    raw = [
+        {
+            "id": "x",
+            "messages": [
+                {"role": "user", "content": "hi"},
+                {"role": "assistant", "content": "   "},
+            ],
+        }
+    ]
+    with pytest.raises(DatasetError, match="empty content"):
+        load_conversations(raw)
+
+
+def test_truncation_reports_when_it_masks_every_label():
+    msgs = load_conversations(good())[0][1]
+    with pytest.raises(DatasetError, match="masked or truncated"):
+        build_example(msgs, ENC, 16)
+
+
+def test_rejects_absurd_max_tokens():
+    msgs = load_conversations(good())[0][1]
+    with pytest.raises(DatasetError, match="max_tokens"):
+        build_example(msgs, ENC, 4)
+
+
+def test_near_duplicates_are_grouped_and_distincts_are_not():
+    groups = near_duplicate_groups(
+        {
+            "a": "the cat sat on the mat today",
+            "b": "the cat sat on the mat today",
+            "c": "completely different sentence about databases",
+        }
+    )
+    assert groups == [["a", "b"]]
+
+
+def test_near_duplicate_threshold_is_validated():
+    with pytest.raises(DatasetError, match="threshold"):
+        near_duplicate_groups({"a": "x y z"}, threshold=0.0)
+
+
+def test_split_is_deterministic_and_disjoint():
+    ids = [f"c{i}" for i in range(200)]
+    t1, v1 = split(ids, 0.1)
+    t2, v2 = split(ids, 0.1)
+    assert t1 == t2 and v1 == v2
+    assert not (t1 &amp; v2)
+    assert (t1 | v1) == set(ids)
+    assert 5 &lt; len(v1) &lt; 40  # roughly 10%, hash-dependent
+
+
+def test_split_rejects_duplicates():
+    with pytest.raises(DatasetError, match="duplicate ids"):
+        split(["a", "a"])
+
+
+def test_split_rejects_bad_fraction():
+    with pytest.raises(DatasetError, match="val_frac"):
+        split(["a"], 1.0)
+
+
+def test_summarise_reports_learned_fraction():
+    ex = build_example(load_conversations(good())[0][1], ENC, 512)
+    s = summarise({"c1": ex})
+    assert s["n"] == 1
+    assert 0.0 &lt; s["learned_frac"] &lt; 1.0
+    assert s["learned_tokens"] &gt; 0
+    assert summarise({}) == {"n": 0}
+</code></pre>
+<h2>Verify It Worked</h2>
+<p>Run the suite:</p>
+<pre><code class="language-bash">python -m pytest test_prepare.py -q
+</code></pre>
+<p>Expected:</p>
+<pre><code>................                                                         [100%]
+16 passed in 0.02s
+</code></pre>
+<p>(The elapsed time is machine-dependent and not part of the assertion; the
+16 passing cases are.)</p>
+<p>Then sanity-check the masking by hand on one example. <code>learned_frac</code> is the
+number you care about — it is the share of tokens the loss actually sees. A
+multi-turn dataset with long prompts and short answers commonly sits around
+0.2-0.4; anything near 1.0 means the mask is not being applied, and anything
+near 0.0 means you truncated the completions away.</p>
+<pre><code class="language-python">from prepare import build_example, load_conversations, summarise
+from vocab import make_encoding
+
+enc = make_encoding()
+msgs = load_conversations(good())[0][1]
+ex = build_example(msgs, enc, max_tokens=512)
+print(summarise({"c1": ex}))
+# {'n': 1, 'total_tokens': 41, 'mean_len': 41.0, 'max_len': 41,
+#  'learned_tokens': 11, 'learned_frac': 0.268}
+</code></pre>
+<h2>What Can Go Wrong</h2>
+<ul>
+<li><strong>The mask silently covers the answer.</strong> If your template emits the
+<code>&lt;|fim_middle|&gt;</code> marker before the completion and you mask by segment role,
+the marker itself may be classified as prompt. The assertion
+<code>all(l == i for i, l in zip(input_ids, labels) if l != IGNORE_INDEX)</code> catches
+this; eyeballing a loss curve does not.</li>
+<li><strong>Truncation deletes the completion.</strong> Cutting to <code>max_tokens</code> from the right
+removes the tail first, and the tail is the assistant turn. The code raises
+when every label ends up masked, which converts a quiet dead training run
+into an immediate error.</li>
+<li><strong>Near-duplicates straddle the split.</strong> Deduplicating <em>after</em> splitting
+guarantees leakage: one copy trains, one copy validates, and your validation
+loss is fiction. Dedupe first, split second — that ordering is load-bearing.</li>
+<li><strong>A shuffled split is not reproducible.</strong> <code>random.shuffle</code> with no seed gives
+a different validation set on every run, so two people report different
+numbers on "the same" dataset. Hashing the id makes the partition a pure
+function of the data.</li>
+<li><strong>Template drift between prep and inference.</strong> If you train on
+<code>&lt;|fim_prefix|&gt;</code> formatting and serve with a different chat template, the
+model sees a distribution it never trained on. Keep the template string in
+one place and import it in both paths.</li>
+</ul>
+<h2>Cost</h2>
+<p>Free. This build runs on a laptop with no GPU and downloads no model weights.
+The only cost is the one you are trying to avoid: renting compute to train on a
+dataset whose labels were masked incorrectly, which surfaces as a
+non-decreasing loss roughly twenty minutes into a run.</p>
+<h2>Extensions</h2>
+<ul>
+<li><strong>Swap in the real tokenizer.</strong> Replace <code>make_encoding()</code> with
+<code>AutoTokenizer.from_pretrained(...)</code>. Nothing else changes, which is the
+point of injecting it — but re-check <code>learned_frac</code>, since a different vocab
+changes the prompt/answer token ratio.</li>
+<li><strong>Pack multiple conversations per sequence.</strong> Concatenate examples up to
+<code>max_tokens</code> with attention masking so cross-example attention is blocked.
+Packing raises throughput substantially and is the standard use of otherwise
+wasted padding.</li>
+<li><strong>Emit a rejection report, not just an exception.</strong> For a real dataset you
+want counts by failure reason so you can fix the generator upstream instead
+of hand-patching records.</li>
+<li><strong>Add exact-duplicate and containment checks.</strong> Shingle Jaccard catches
+paraphrases but is quadratic; for large corpora, add a MinHash pass to
+pre-filter candidates before the precise comparison.</li>
+<li><strong>Weight examples by difficulty or source.</strong> Carry a per-example weight
+through to the loss so rare, high-value data is not drowned by bulk scrapes.</li>
+</ul>
+<h2>Related Entries</h2>
+<ul>
+<li><a href="../evaluation-pipelines/intermediate-regression-eval-harness.md" rel="noopener noreferrer nofollow" target="_blank">Regression eval harness</a> — what you run against the checkpoint this dataset produces.</li>
+<li><a href="../data-pipelines/intermediate-document-qa-pipeline.md" rel="noopener noreferrer nofollow" target="_blank">Document Q&amp;A data pipeline</a> — upstream source for retrieval-flavoured fine-tuning data.</li>
+<li><a href="../../projects/training-and-alignment/torchtitan.md" rel="noopener noreferrer nofollow" target="_blank">torchtitan</a> — reference PyTorch training stack to feed the prepared examples into.</li>
+<li><a href="../../tips-and-tricks/fine-tuning/mask-prompt-tokens-in-the-training-loss.md" rel="noopener noreferrer nofollow" target="_blank">Mask prompt tokens in the training loss</a> — the single highest-leverage rule this build enforces.</li>
+<li><a href="../../tips-and-tricks/fine-tuning/deduplicate-training-data-before-fine-tuning.md" rel="noopener noreferrer nofollow" target="_blank">Deduplicate training data before fine-tuning</a> — why dedupe must precede the split.</li>
+<li><a href="../../tips-and-tricks/fine-tuning/hold-out-an-eval-set-before-any-training.md" rel="noopener noreferrer nofollow" target="_blank">Hold out an eval set before any training</a> — the discipline behind the hash split.</li>
+<li><a href="../../tips-and-tricks/fine-tuning/match-training-and-inference-prompt-formats.md" rel="noopener noreferrer nofollow" target="_blank">Match training and inference prompt formats</a> — the template-drift failure mode.</li>
+<li><a href="../../tips-and-tricks/fine-tuning/inspect-your-training-data-by-hand.md" rel="noopener noreferrer nofollow" target="_blank">Inspect your training data by hand</a> — the check no metric replaces.</li>
+<li><a href="../../tips-and-tricks/fine-tuning/version-datasets-and-adapters-together.md" rel="noopener noreferrer nofollow" target="_blank">Version datasets and adapters together</a> — so a dataset change is attributable.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

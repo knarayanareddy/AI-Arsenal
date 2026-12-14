@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ponytail · AI Arsenal</title>
+    <meta name="description" content="An agent skill that pushes agents toward the laziest sufficient solution, with a benchmarked code-volume reduction writeup" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/ponytail/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ponytail · AI Arsenal">
+    <meta property="og:description" content="An agent skill that pushes agents toward the laziest sufficient solution, with a benchmarked code-volume reduction writeup">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/ponytail/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ponytail · AI Arsenal">
+    <meta name="twitter:description" content="An agent skill that pushes agents toward the laziest sufficient solution, with a benchmarked code-volume reduction writeup">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ponytail · AI Arsenal","description":"An agent skill that pushes agents toward the laziest sufficient solution, with a benchmarked code-volume reduction writeup","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/ponytail/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ponytail</h1><p class="ssg-lede">An agent skill that pushes agents toward the laziest sufficient solution, with a benchmarked code-volume reduction writeup</p><div class="ssg-body"><h2>Overview</h2>
+<p>Ponytail is a skill file, installable across roughly twenty agent hosts including Claude Code, Cursor, and Copilot via its plugin and rules formats. The premise is the YAGNI argument applied to agent output: the best code is the code you never wrote. The README's worked example asks for a date picker and shows the failure mode - the agent installs flatpickr, writes a wrapper component, adds a stylesheet, and then discusses timezones - against the answer with ponytail, which uses the browser's native input with an inline comment noting the platform already has one. The measurement section is unusually candid for a skill: about 54 percent less code on average across 12 feature tasks, rising to 94 percent where an agent over-builds, against about 20 percent cheaper and 27 percent faster, measured on real Claude Code sessions editing a FastAPI plus React repository against the same agent with no skill. It also explicitly corrects its own earlier marketing claim, noting that the previously published 80-to-94 percent figure was a per-task ceiling rather than the average.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring engineering problem in agent-assisted coding is not inability but over-production: a model that solves the task and then layers abstraction, dependency, and configuration on top. Reviewers pay for every one of those lines forever, and each abstraction is a future change site. Encoding the constraint as an instruction that loads before the agent starts writing targets the decision at the only point where it is cheap to change - the same point where a human reviewing a diff is already too late to prevent the extra dependency.</p>
+<h2>Architecture</h2>
+<p>There is no runtime. The deliverable is a skill or rules file whose content the host agent reads, distributed in npm, plugin, and cursor-rules formats so the same guidance loads whether the host is Claude Code, Cursor, or Copilot. Behavior is shaped by instruction only, with no linting, no post-hoc diff gate, and no measurement of adherence - so the reduction is statistical rather than enforced. The benchmark harness lives in the repository under benchmarks/, with per-task results and a full writeup at benchmarks/results/2026-06-18-agentic.md so the numbers can be reproduced rather than taken on faith. That reproducibility, plus the published methodology - same agent, same repo, with and without the skill - is what separates this from the many rules packs making the same claim.</p>
+<h2>Ecosystem Position</h2>
+<p>Ponytail competes with other opinionated agent rule packs and with hand-written CLAUDE.md files that express the same engineering taste, and it overlaps with the book-derived rule collections in the sibling framework entries without importing them. Compared with a linter or a code-review checklist, nothing here is machine-checked - it is guidance delivered at generation time rather than verification at merge time, which means a reviewer still has to catch anything the agent ignores. It is an alternative to paying for prompt-engineering work to reduce agent over-engineering, and it is complementary to test and type-check gates: those catch defects, this aims at volume. It composes with the coding harnesses in content/projects/frameworks and touches neither retrieval nor model serving, so content/projects/data-and-retrieval and content/projects/inference-engines are unaffected.</p>
+<h2>Getting Started</h2>
+<p>Install the skill into your agent's plugin or rules directory. npm and a Claude Code plugin are both published.</p>
+<pre><code class="language-bash">npm install @dietrichgebert/ponytail
+# then reference the skill from your agent's plugin or rules config
+</code></pre>
+<p>Reproduce the reported numbers on your own codebase with the harness in the benchmarks/ directory before you rely on the figure.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Cut agent code volume: load the skill during feature work and measure diff size with and without it on real tasks in your repo.</li>
+<li>Stop dependency creep: block the flatpickr-and-a-wrapper pattern where a platform primitive already exists.</li>
+<li>Set engineering taste once: encode the YAGNI posture for every agent working in the repo rather than restating it in review comments.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Publishes the measurement methodology and a per-task results directory, so the claim is reproducible rather than asserted.</li>
+<li>Corrects its own earlier overstated figure in the README, which is a stronger signal of honesty than the number itself.</li>
+<li>Targets a specific, recognizable failure mode - over-building - rather than adding generic advice an agent already follows.</li>
+<li>Distributed in npm, Claude Code plugin, and cursor-rules formats so the same guidance loads in twenty hosts.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The reduction is a mean with a long tail: roughly 94 percent where the agent over-builds and near zero where the code was already minimal, so the headline figure does not transfer to your repository without measuring. n equals 4 at Haiku 4.5 across 12 feature tasks on one FastAPI plus React repository, which is far too small a sample for a general claim, and the harness was authored by the same person publishing the result. Instruction-only delivery means there is no enforcement, so an agent that decides the rule does not apply will ignore it and nothing will catch that. Under-application is the real risk: in a codebase where the next change genuinely requires abstraction, the skill pushes toward the smaller wrong answer, and it has no way to detect that case.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This framework-phase entry is a behavior-shaping instruction layer, which puts it alongside the other skill and rules entries in the sibling content/projects/frameworks phase rather than beside executable runtimes. It presumes a coding agent harness exists to load it and does not provide one. It has no bearing on retrieval or serving, so content/projects/data-and-retrieval and content/projects/inference-engines are unrelated, and any attempt to confirm the reduction held in production needs the instrumentation in content/projects/benchmark-and-eval.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/DietrichGebert/ponytail" rel="noopener noreferrer nofollow" target="_blank">Repository</a></li>
+<li><a href="https://ponytail.dev" rel="noopener noreferrer nofollow" target="_blank">Project site</a></li>
+<li><a href="https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-06-18-agentic.md" rel="noopener noreferrer nofollow" target="_blank">Benchmark writeup</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

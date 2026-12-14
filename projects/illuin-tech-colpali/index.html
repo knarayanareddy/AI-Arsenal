@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>colpali · AI Arsenal</title>
+    <meta name="description" content="Vision-language retrieval models that index document page images directly with one embedding per image patch instead of OCR text" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/illuin-tech-colpali/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="colpali · AI Arsenal">
+    <meta property="og:description" content="Vision-language retrieval models that index document page images directly with one embedding per image patch instead of OCR text">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/illuin-tech-colpali/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="colpali · AI Arsenal">
+    <meta name="twitter:description" content="Vision-language retrieval models that index document page images directly with one embedding per image patch instead of OCR text">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"colpali · AI Arsenal","description":"Vision-language retrieval models that index document page images directly with one embedding per image patch instead of OCR text","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/illuin-tech-colpali/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>colpali</h1><p class="ssg-lede">Vision-language retrieval models that index document page images directly with one embedding per image patch instead of OCR text</p><div class="ssg-body"><h2>Overview</h2>
+<p>ColPali is a family of document retrieval models that operate on page images rather than on extracted text. Built on a vision-language backbone, the model produces contextual embeddings for every image patch, and a query is encoded into a single vector. Retrieval is late interaction: the query vector is compared against every patch embedding of a candidate page and the maxima are summed, exactly the ColBERT scoring rule applied to visual patches. The model is trained directly for retrieval with the page image as the indexed artifact, and page-level proxies such as text renderings and multimodal embeddings are used for indexing a document before the real page is available. The repository ships training and inference code for the model family, including ColPali, ColQwen2, and the smaller ColSmol variant, plus the evaluation harness for retrieval benchmarks.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it resolves is whether the retrieval unit should be text or the page. Every OCR-based pipeline has the same failure mode: the parser disagrees with the reader, and a table flattened into a sequence of cells or a figure with a caption detached from it becomes a chunk that no longer matches the question, so the retriever never surfaces the page that does contain the answer. Indexing the rendered image means the evidence is the artifact a human would look at, and the model learns the reading order and layout structure implicitly from pretraining. The cost is paid honestly: you store many more vectors, and you still need a reader to turn the retrieved page into text, so this changes the retrieval stage rather than eliminating the pipeline.</p>
+<h2>Architecture</h2>
+<p>The backbone is a vision-language encoder, with the image split into patches that pass through a vision tower and then the language decoder layers, and the final-layer patch representations are projected into the retrieval embedding space. The query path encodes text through the same model's language path into a single vector. Because document embeddings are per patch, an index stores roughly a thousand vectors for a typical page rather than one. Scoring uses the ColBERT MaxSim formulation, a matrix product of the query against the page's patch embeddings followed by a max over patches and a sum over query tokens, which is the same operator that makes late interaction expensive on text and is correspondingly expensive here. Training uses a contrastive or ranking objective with hard negatives at the page level, and the multi-vector training scheme is what allows the pooled-looking query to work against patch-level evidence.</p>
+<h2>Ecosystem Position</h2>
+<p>ColPali is an alternative to the OCR-then-embed pipeline that dominates document RAG, and it competes with a plain text retriever rather than with a vector database, since the storage format is the real difference. Compared to text-based late interaction in the ColBERT entry, it is the same MaxSim idea moved from token embeddings to image patches, so the storage blow-up is proportionally worse and the gains are concentrated on visually rich documents rather than on prose. It is a rather than an alternative to a VLM-based extractor: the two compose, with this retrieving the right page and the extractor reading it, and skipping the retrieval step to query every page is what makes a naive document assistant slow and expensive. It is a complement to the OCR entries such as docTR, which remain the right tool when you need text and geometry rather than visual retrieval. The vector database entries in the same phase are the storage choice, and Infinity's tensor columns are a natural fit for the multi-vector layout.</p>
+<h2>Getting Started</h2>
+<p>Load a published checkpoint and score a query against page images:</p>
+<pre><code class="language-bash">pip install colpali-engine
+</code></pre>
+<pre><code class="language-python">import torch
+from PIL import Image
+from colpali_engine.models import ColPali, ColPaliProcessor
+
+model = ColPali.from_pretrained("vidore/colpali-v1.3", dtype=torch.bfloat16).eval()
+processor = ColPaliProcessor()
+
+images = [Image.open("invoice.pdf").convert("RGB")]
+batch = processor.process_images(images)
+with torch.no_grad():
+    doc_embs = model(**batch)      # one embedding per image patch, not one per page
+
+query = processor.process_queries(["total amount due"])
+with torch.no_grad():
+    q = model(**query)            # single query vector
+
+# late interaction: MaxSim over patch embeddings, summed across query tokens
+scores = torch.einsum("bh,bdh-&gt;b", q, doc_embs)
+print(scores)
+</code></pre>
+<pre><code class="language-bash"># evaluate on a standard document retrieval benchmark
+python -m colpali_engine.trainers.eval \
+    --model_name_or_path vidore/colpali-v1.3 --eval_dataset UBEIR
+</code></pre>
+<p>Budget GPU memory for a large batch: encode one page at a time, and cache the patch embeddings rather than recomputing them per query.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Retrieval over document collections with tables, forms, and multi-column layout where a text chunker destroys the evidence.</li>
+<li>A document assistant that must find the right page before spending tokens on a vision-language read of each candidate.</li>
+<li>Replacing a fragile OCR dependency, where a single parser error silently removes the correct answer from the candidate set.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Page image indexing removes OCR as a failure source and preserves layout, tables, and figures that a text chunk cannot.</li>
+<li>The ColSmol variant makes a small-footprint deployment realistic for a document pipeline that cannot afford a large vision backbone.</li>
+<li>One model for retrieval replaces the parser, chunker, and embedder chain, which is several places to go wrong instead of one.</li>
+<li>Late interaction over patch embeddings gives token-level attribution on a page, so a poor match is diagnosable.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Storage and index cost is the headline: a page becomes thousands of vectors, so an index over a document collection is orders of magnitude larger than a text-chunk index and the MaxSim scoring pass is correspondingly heavy. You still need OCR or a vision-language model to produce text for the reader, so this replaces one stage rather than the whole pipeline, and the total cost of retrieval plus reading can exceed a well-tuned text pipeline for simple documents. Page rendering must happen somewhere: if pages are only available as text, the model has to render or use a proxy, which is a real preprocessing pipeline. GPU memory for encoding is substantial, so batch sizes are small and throughput is limited, and the training data recipe is research-grade, meaning domain adaptation for a specialized document type is a project of its own. There is also no free lunch on plain prose, where a small text embedder on good chunks is still cheaper and often as accurate.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval phase entry in the advanced-RAG subcategory, and it is the visual counterpart to the ColBERT entry in the foundation-model phase, which applies the same late-interaction rule to text tokens. Its multi-vector output is the layout that the tensor columns in the Infinity entry were designed for, and it feeds the reader side of a document assistant built from the OCR entries. The foundation-model phase supplies the vision-language backbone, and the benchmarks-and-evals phase is where a retrieval change like this should be scored against a text baseline rather than adopted on intuition.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/illuin-tech/colpali" rel="noopener noreferrer nofollow" target="_blank">ColPali GitHub repository</a></li>
+<li><a href="https://docs.colpali.ai" rel="noopener noreferrer nofollow" target="_blank">ColPali documentation</a></li>
+<li><a href="https://huggingface.co/vidore" rel="noopener noreferrer nofollow" target="_blank">ViDoRe model collection on Hugging Face</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (2,818 stars, last commit 2026-09-21, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

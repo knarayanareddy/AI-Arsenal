@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mcpkernel · AI Arsenal</title>
+    <meta name="description" content="An MCP and A2A gateway that enforces policy, tracks taint, sandboxes tool calls, and signs audit records with Sigstore attestations" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/mcpkernel/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="mcpkernel · AI Arsenal">
+    <meta property="og:description" content="An MCP and A2A gateway that enforces policy, tracks taint, sandboxes tool calls, and signs audit records with Sigstore attestations">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/mcpkernel/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="mcpkernel · AI Arsenal">
+    <meta name="twitter:description" content="An MCP and A2A gateway that enforces policy, tracks taint, sandboxes tool calls, and signs audit records with Sigstore attestations">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"mcpkernel · AI Arsenal","description":"An MCP and A2A gateway that enforces policy, tracks taint, sandboxes tool calls, and signs audit records with Sigstore attestations","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/mcpkernel/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>mcpkernel</h1><p class="ssg-lede">An MCP and A2A gateway that enforces policy, tracks taint, sandboxes tool calls, and signs audit records with Sigstore attestations</p><div class="ssg-body"><h2>Overview</h2>
+<p>MCPKernel sits between an MCP client and its tool servers and claims OWASP ASI 2026 compliance coverage for agentic AI. The v0.3.0 release list describes the mechanism set: post-execution taint scanning that inspects both content and structuredContent for secrets and PII before the agent sees them, with elicitation responses auto-tainted as USER_INPUT; RFC 8707 enforced by default, making audience binding mandatory in OAuth2Auth; Sigstore Bundle v0.3 with DSSE in-toto attestations via mcpkernel.audit.attest_audit_batch, producing SLSA-ready signed statements; a policy-lint command doing static analysis over rule sets under codes PL001 through PL007, catching duplicate IDs, unmatchable rules, ReDoS, shadowed denies, and missing OWASP maps; and supply-chain hardening with a CycloneDX 1.6 SBOM on every release, a committed uv.lock, CodeQL, and Hypothesis fuzz tests on the JSON-RPC parser.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is what to trust once you install third-party MCP servers into an agent. Tool poisoning, rug-pull description changes, prompt injection in tool output, and data exfiltration are all attacks on the boundary between model and tool, and that boundary is usually unguarded. Scanning results rather than only requests is the design choice that matters: a tool that returns a credential in its body has already leaked into the context window by the time a request-side filter runs. Fencing tools behind a policy layer also gives you one place to revoke, which is otherwise impossible across a dozen independently installed servers.</p>
+<h2>Architecture</h2>
+<p>Three deployment shapes cover most cases. Gateway mode runs mcpkernel serve and clients point at http://localhost:8000/mcp, so the proxy sits on every call path. Tool mode installs the kernel itself as an MCP server into an IDE - claude, cursor, vscode, windsurf, zed, openclaw, or goose - exposing scan, taint-check, and policy-validate calls to the agent directly. The Python API offers MCPKernelProxy for programmatic use with upstream lists and a policy level, plus a @protect decorator that applies the same policy and taint handling to a single async function. Data flow is inspect then authorize then execute then scan then log: policy is evaluated against the call, execution happens in a sandbox, results are taint-scanned on the way back, and the record is eligible for batch attestation.</p>
+<h2>Ecosystem Position</h2>
+<p>MCPKernel competes with LLM firewalls and guardrail layers such as Lakera Guard, Protect AI, or the guardrails-style output validators, but at the protocol layer rather than as a model wrapper. Compared with a guardrail library in the agent process, gateway placement covers every tool regardless of which agent process invoked it, which is the property that matters when your tools outnumber your agents. It overlaps with other MCP servers in content/projects/data-and-retrieval in protocol but not in purpose - those extend capability while this constrains it, and the two compose by pointing the gateway at them. It complements content/projects/frameworks by adding an enforcement point beneath any harness, and its OWASP mapping is documentation rather than evaluation, so it does not substitute for content/projects/benchmark-and-eval.</p>
+<h2>Getting Started</h2>
+<p>Install with the all extra, scaffold policy files, and serve the gateway; or install it into a specific IDE as an MCP server.</p>
+<pre><code class="language-bash">pip install "mcpkernel[all]"
+mcpkernel init                  # scaffold .env, policies/, agent.yaml
+mcpkernel serve --host 127.0.0.1 --port 8000
+# or install into a client directly
+pip install mcpkernel &amp;&amp; mcpkernel install claude
+</code></pre>
+<p>Python 3.12 or newer is required. Every setting is configurable through environment variables listed in .env.example.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Gate untrusted tool servers: put the gateway in front of third-party MCP servers so policy, sandboxing, and taint scanning apply to all of them at once.</li>
+<li>Stop context poisoning: have tool results scanned for secrets and PII before the model reads them, and have elicitation answers auto-tainted as user input.</li>
+<li>Produce audit evidence: roll audit records into signed DSSE in-toto attestations with a CycloneDX SBOM attached to each release.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Scans tool output, not just tool calls, which closes the exfiltration path before data reaches the context window.</li>
+<li>Three adoption shapes - gateway proxy, IDE MCP server, Python decorator - so enforcement fits whatever you already run.</li>
+<li>policy-lint catches the rule-set mistakes that silently disable enforcement: duplicate IDs, unmatchable rules, and shadowed denies.</li>
+<li>Real supply-chain hygiene for a security tool: SBOM per release, pinned uv.lock, CodeQL, and Hypothesis fuzzing of the JSON-RPC parser.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Adoption risk is the headline problem: the repository shows 2 GitHub stars and a last commit months behind the rest of this batch, so there is no evidence of production use, no community to report bugs to, and the audit badge claiming 718 passing tests reflects one author's suite. Adding a gateway hop to every tool call adds latency and a new failure mode, and strict policy will block legitimate calls until you tune it. The OWASP ASI 2026 claim is self-assessed against a mapping document rather than audited by anyone else. Sandbox strength depends on the backend chosen, and the README does not specify the isolation primitive. Requiring Python 3.12 narrows where it can run.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This benchmark-and-eval-phase entry is a control point rather than an assessment, sitting in the verification family because it produces the evidence an auditor reads. It constrains the tool surface that content/projects/data-and-retrieval exposes, and it enforces beneath whatever harness in content/projects/frameworks is making the calls. It hosts no model, so content/projects/inference-engines is untouched, and its policy mapping is documentation rather than a measured benchmark.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/piyushptiwari1/mcpkernel" rel="noopener noreferrer nofollow" target="_blank">Repository and threat model</a></li>
+<li><a href="https://piyushptiwari1.github.io/mcpkernel/" rel="noopener noreferrer nofollow" target="_blank">Documentation site</a></li>
+<li><a href="https://pypi.org/project/mcpkernel/" rel="noopener noreferrer nofollow" target="_blank">PyPI package</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

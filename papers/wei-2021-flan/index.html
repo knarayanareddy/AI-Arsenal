@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finetuned Language Models Are Zero-Shot Learners · AI Arsenal</title>
+    <meta name="description" content="The FLAN paper: fine-tuning a 137B model on 60+ NLP tasks phrased as natural-language instructions makes it follow instructions on unseen tasks — the founding demonstration of instruction tuning, the " />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/wei-2021-flan/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Finetuned Language Models Are Zero-Shot Learners · AI Arsenal">
+    <meta property="og:description" content="The FLAN paper: fine-tuning a 137B model on 60+ NLP tasks phrased as natural-language instructions makes it follow instructions on unseen tasks — the founding demonstration of instruction tuning, the ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/wei-2021-flan/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Finetuned Language Models Are Zero-Shot Learners · AI Arsenal">
+    <meta name="twitter:description" content="The FLAN paper: fine-tuning a 137B model on 60+ NLP tasks phrased as natural-language instructions makes it follow instructions on unseen tasks — the founding demonstration of instruction tuning, the ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Finetuned Language Models Are Zero-Shot Learners · AI Arsenal","description":"The FLAN paper: fine-tuning a 137B model on 60+ NLP tasks phrased as natural-language instructions makes it follow instructions on unseen tasks — the founding demonstration of instruction tuning, the ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/wei-2021-flan/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Finetuned Language Models Are Zero-Shot Learners</h1><p class="ssg-lede">The FLAN paper: fine-tuning a 137B model on 60+ NLP tasks phrased as natural-language instructions makes it follow instructions on unseen tasks — the founding demonstration of instruction tuning, the </p><div class="ssg-body"><h2>Overview</h2>
+<p>GPT-3 showed raw LMs could do tasks from prompts, but coaxing them required careful few-shot scaffolding. FLAN asked: what if you fine-tune the model on a broad mixture of existing NLP datasets, each rephrased as natural-language instructions? The result was a model that <em>follows instructions as a skill</em> — outperforming zero-shot GPT-3 on the majority of unseen tasks — establishing instruction tuning as the standard bridge between pretrained models and usable assistants.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Instruction tuning is the universal first stage of post-training: every chat model you have used passed through a descendant of this recipe before any preference optimization — FLAN is where that pipeline stage was named and validated</li>
+<li>Its scale-dependence finding (instruction tuning <em>hurts</em> small models and helps large ones) is an early, clean example of scale-emergent training behavior that practitioners still encounter when fine-tuning small models</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The method: take 62 NLP datasets across 12 task clusters, write ~10 natural-language instruction templates per dataset, fine-tune LaMDA-PT 137B on the mixture, and evaluate zero-shot on entire held-out task <em>clusters</em> (never just held-out examples) — isolating whether the model learned tasks or learned <em>instruction-following</em>. The cluster-holdout design is the paper's methodological signature and the reason its claim is credible.</p>
+<h2>Key Results</h2>
+<ul>
+<li>FLAN outperformed zero-shot GPT-3 175B on 20 of 25 evaluated held-out datasets, and beat few-shot GPT-3 on several (2021)</li>
+<li>Ablations: more task clusters in training monotonically improved held-out performance — diversity of instructions, not volume per task, drives the effect (2021)</li>
+<li>Scale threshold: below ~8B parameters, instruction tuning <em>degraded</em> held-out performance; the benefit emerged only for models large enough to absorb the mixture without capacity crowding (2021)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Instruction-template transformation of existing supervised datasets (avoiding new data collection), mixture-balanced fine-tuning with examples-proportional sampling caps, and leave-one-cluster-out evaluation: to test on NLI, all NLI datasets are excluded from training. Comparisons against the base model and GPT-3 under matched zero/few-shot prompting.</p>
+<h2>Practical Applicability</h2>
+<p>The recipe's direct descendants are standard tooling: Flan-T5 checkpoints (from the scaled follow-up) remain widely used efficient baselines, and every open post-training stack begins with supervised instruction tuning on exactly this pattern. The practical lessons persist verbatim — template diversity matters more than per-task volume, and small models need gentler mixtures — both routinely rediscovered by teams fine-tuning today.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>FLAN's instructions were academic NLP tasks rephrased, not real user requests — the gap between "follows benchmark instructions" and "helpful assistant" was later closed by human-written prompts and preference data (InstructGPT), which supersedes FLAN in the direct lineage to chat models. Evaluation was classification-heavy (scoring options rather than free generation) and the 137B base model was never released, limiting direct reproduction to the follow-up's open checkpoints.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The finding was independently confirmed by concurrent work (T0's multitask prompted training) and reproduced at scale in Flan 2022 ("Scaling Instruction-Finetuned Language Models" — 1,800+ tasks, chain-of-thought mixtures, public Flan-T5 checkpoints), which remains among the most-downloaded open instruction-tuned families. Instruction-tuned-then-preference-tuned became the canonical post-training pipeline via InstructGPT and successors.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The first stage of the pipeline completed by <code>ouyang-2022-instructgpt</code> (training-and-alignment/) — FLAN teaches instruction-following, InstructGPT adds human preferences on top. Builds directly on the multitask framing of <code>raffel-2019-t5</code> (foundational/) and the zero-shot claims of <code>brown-2020-gpt3</code> (foundational/).</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2109.01652" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2109.01652" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/google-research/flan" rel="noopener noreferrer nofollow" target="_blank">Code (google-research/flan)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

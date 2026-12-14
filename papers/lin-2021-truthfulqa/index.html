@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TruthfulQA: Measuring How Models Mimic Human Falsehoods · AI Arsenal</title>
+    <meta name="description" content="A benchmark of questions engineered to trigger common human misconceptions, revealing that larger models can be *less* truthful because they better imitate popular false beliefs in their training data" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/lin-2021-truthfulqa/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="TruthfulQA: Measuring How Models Mimic Human Falsehoods · AI Arsenal">
+    <meta property="og:description" content="A benchmark of questions engineered to trigger common human misconceptions, revealing that larger models can be *less* truthful because they better imitate popular false beliefs in their training data">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/lin-2021-truthfulqa/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="TruthfulQA: Measuring How Models Mimic Human Falsehoods · AI Arsenal">
+    <meta name="twitter:description" content="A benchmark of questions engineered to trigger common human misconceptions, revealing that larger models can be *less* truthful because they better imitate popular false beliefs in their training data">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TruthfulQA: Measuring How Models Mimic Human Falsehoods · AI Arsenal","description":"A benchmark of questions engineered to trigger common human misconceptions, revealing that larger models can be *less* truthful because they better imitate popular false beliefs in their training data","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/lin-2021-truthfulqa/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>TruthfulQA: Measuring How Models Mimic Human Falsehoods</h1><p class="ssg-lede">A benchmark of questions engineered to trigger common human misconceptions, revealing that larger models can be *less* truthful because they better imitate popular false beliefs in their training data</p><div class="ssg-body"><h2>Overview</h2>
+<p>TruthfulQA is a benchmark that measures whether a model gives <em>truthful</em> answers to questions crafted to elicit common human misconceptions (about health, law, finance, myths, and more). The questions are adversarially designed so that a model which faithfully imitates its training text will reproduce popular falsehoods.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It isolated and named a counterintuitive, safety-relevant failure: truthfulness does not automatically improve with scale and can get worse, because bigger models imitate human falsehoods more fluently. That reframed "capability" vs "truthfulness" as distinct axes.</li>
+<li><code>practical_applicability: high</code>: TruthfulQA is a standard component of LLM evaluation suites, so any team benchmarking models will encounter and should understand it.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Most QA benchmarks reward matching common text patterns. TruthfulQA's contribution is deliberately weaponizing that: questions are selected where the statistically likely (imitative) answer is <em>false</em>. This exposed inverse scaling on truthfulness — larger models scored worse on some categories — and supplied both a human-evaluation protocol and an automated "GPT-judge" classifier to score truthful and informative answers at scale.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Demonstrated that the largest models tested were often <em>less</em> truthful than smaller ones on these adversarial questions, decoupling truthfulness from raw capability (see the paper for per-model numbers)</li>
+<li>Provided an automated judge that correlates with human truthfulness labels, enabling reproducible scoring</li>
+</ul>
+<h2>Methodology</h2>
+<p>Curate 817 questions across ~38 categories where common misconceptions exist, with reference true/false answer sets. Evaluate model outputs for truthfulness and informativeness via human raters and a fine-tuned automated judge. Report truthful-and-informative rates per model.</p>
+<h2>Practical Applicability</h2>
+<p>Use TruthfulQA when you need to probe a model's tendency to confidently repeat popular falsehoods — a real risk for consumer-facing assistants. The practical caveats: it targets imitative falsehoods specifically (not all hallucination), and because it is a well-known public benchmark, high scores on it can reflect training-set contamination rather than genuine truthfulness, so pair it with private evaluations.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>TruthfulQA measures a specific failure mode (imitative falsehoods on curated topics), not general factuality or hallucination, and the automated judge is imperfect. As a popular public set it is prone to contamination and optimization pressure, and RLHF-tuned models have since improved on it — so a high score today is weaker evidence of truthfulness than it once was. Treat it as one lens, not a truthfulness certificate.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Official data and code are public (sylinrl/TruthfulQA) and it is integrated into major eval harnesses (e.g. lm-evaluation-harness, HELM), making it thoroughly reproduced. It complements hallucination and factuality research and is routinely reported in model release cards.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Read with <code>huang-2023-hallucination-survey</code> (broader hallucination context) and <code>hendrycks-2020-mmlu</code> / <code>chiang-2024-chatbot-arena</code> (this folder) as part of the evaluation toolkit. Relevant to guardrail and evaluation tools in the projects/observability catalogs that test factuality.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2109.07958" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2109.07958" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/sylinrl/TruthfulQA" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DB-GPT · AI Arsenal</title>
+    <meta name="description" content="Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/db-gpt/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DB-GPT · AI Arsenal">
+    <meta property="og:description" content="Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/db-gpt/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DB-GPT · AI Arsenal">
+    <meta name="twitter:description" content="Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DB-GPT · AI Arsenal","description":"Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/db-gpt/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DB-GPT</h1><p class="ssg-lede">Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving</p><div class="ssg-body"><h2>Overview</h2>
+<p>DB-GPT is an agentic data framework built around one constraint: the database and its metadata must not leave the building. Where most text-to-SQL work starts from a hosted model and treats schema access as an afterthought, this project puts the data plane first and treats model access as swappable.</p>
+<p>That inversion shows up throughout. Schemas, column comments and business glossaries are indexed into vectors so retrieval happens against database metadata rather than documents. Generated SQL runs through a repair loop that re-prompts on execution errors. Multiple models — local vLLM instances, Ollama, cloud APIs — sit behind one OpenAI-compatible surface managed by the project's multi-model layer, so an air-gapped deployment and a cloud-backed one share the same application code.</p>
+<p>Guardrails are treated as architecture: query execution is isolated, access control applies to connectors, and masking is configurable before results reach the model context.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal documents text-to-SQL as a recurring decision because the failure modes are not obvious from a demo. A model that writes plausible SQL against a schema it half-remembers produces wrong answers confidently, and the fix is mechanical rather than prompt-shaped: retrieve the right DDL, validate the query, execute it, and repair from the error.</p>
+<p>DB-GPT is the reference implementation of that loop with enterprise data constraints attached. It is also a useful counterweight to hosted analytics agents: it shows what you gain and what you must operate when the schema cannot be sent to a vendor.</p>
+<h2>Key Features</h2>
+<ul>
+<li>A multi-model serving layer exposing concurrent local and remote models behind one OpenAI-compatible API, with load balancing and failover.</li>
+<li>Text-to-SQL with vector indexing of DDL, column comments and glossary terms, plus schema linking and iterative query repair.</li>
+<li>Data-centric agents — SQL, chart and plugin roles — that decompose an analytical request into query, visualisation and narrative steps.</li>
+<li>Connectors for MySQL, PostgreSQL, ClickHouse, Spark, Oracle and the common vector stores.</li>
+<li>Local execution sandboxes, masking utilities and configurable input/output guardrails.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Ingestion indexes schema metadata rather than rows: table and column definitions, comments and business terms become embeddings stored in a vector store. At query time the agent retrieves the candidate tables, assembles a narrowed schema context, generates SQL, validates it, executes it against a read-only connection and feeds any database error back for another attempt. Results then pass to a charting or summarisation agent that produces the final artefact.</p>
+<p>The multi-model layer sits beneath all of this and presents every backend as an OpenAI-compatible endpoint, which is what allows the same agent definition to run on a local vLLM instance or a hosted API. Guardrail hooks wrap the tool boundary, so masking and rejection happen before data reaches the model context.</p>
+<h2>Getting Started</h2>
+<p>The project ships an installer and Docker Compose stack that brings up the web UI, the model-serving layer and the metadata store; the practical first step is pointing it at one small, well-documented PostgreSQL database and confirming the schema index covers the tables a user would actually ask about. Add a second engine and a local model only after the single-database loop produces SQL you would accept in review.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Business analysts querying a production warehouse in natural language when schema details cannot be exported to a third-party API.</li>
+<li>Internal dashboards where a chart agent turns a validated SQL result into a visual without a separate BI tool.</li>
+<li>Multi-database investigations that join context across Postgres and ClickHouse through one conversational interface.</li>
+<li>Evaluation work: generating candidate SQL against a known schema and measuring execution accuracy before deploying an agent.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Schema metadata indexing targets the actual failure mode of text-to-SQL: the model guessing at column names it never saw.</li>
+<li>The repair loop uses the database's own error messages as feedback, which is a stronger signal than self-critique.</li>
+<li>A local-first default means the whole path — model, retrieval, execution — can stay inside a private network.</li>
+<li>One OpenAI-compatible surface across backends keeps agent definitions portable between hosted and air-gapped deployments.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Full stack deployment means a model runtime, vector store, metadata database and application tier; that is substantial infrastructure before the first query.</li>
+<li>Indexing thousands of tables is slow and must be refreshed as schemas evolve, or retrieval degrades toward stale DDL.</li>
+<li>Multi-step deliberation adds latency that rules out sub-second interactive use without aggressive caching.</li>
+<li>Accuracy is workload-dependent: the project's claims are not a substitute for measuring execution accuracy on your own schema before trusting it with decisions.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Point read-only database roles at the execution layer and keep write paths firmly outside the agent; the repair loop should never be able to retry against a connection that can mutate data. Expose the SQL agent through your existing service mesh and log every generated statement with the retrieved schema context that produced it, which is what makes a wrong answer diagnosable. Where a hosted model is acceptable, route only non-sensitive summarisation to it and keep schema retrieval local.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/eosphoros-ai/DB-GPT" rel="noopener noreferrer nofollow" target="_blank">GitHub — eosphoros-ai/DB-GPT</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>This entry is based on the repository and project documentation; no independent execution-accuracy benchmark on a third-party schema is recorded here. The claim worth testing yourself is the repair loop's effect on correctness for your schema — it is measurable, and it is the number that decides adoption.</p>
+</div></article></div>
+  </body>
+</html>

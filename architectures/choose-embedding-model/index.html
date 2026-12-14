@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choosing an Embedding Model: Managed API, Open-Weight Self-Hosted, or Domain-Adapted · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-embedding-model/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Choosing an Embedding Model: Managed API, Open-Weight Self-Hosted, or Domain-Adapted · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-embedding-model/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Choosing an Embedding Model: Managed API, Open-Weight Self-Hosted, or Domain-Adapted · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Choosing an Embedding Model: Managed API, Open-Weight Self-Hosted, or Domain-Adapted · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-embedding-model/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Choosing an Embedding Model: Managed API, Open-Weight Self-Hosted, or Domain-Adapted</h1><div class="ssg-body"><h2>Overview</h2>
+<p>The embedding model defines the vector space every retrieval decision downstream depends on — and, less obviously, it's the stickiest component in a RAG stack: vectors from different models are mutually incompatible, so changing models means re-embedding the whole corpus. That lock-in, more than benchmark rank, is what makes this a real architecture decision rather than a leaderboard lookup.</p>
+<h2>The Decision</h2>
+<p>Two constraints fork the decision before quality enters the picture. First, residency: embedding requires shipping full document text to the provider, so if your corpus can't leave your infrastructure, open-weight self-hosting is the answer regardless of preference. Second, scale economics: per-token API pricing is negligible for small corpora and compounds painfully for large ones — especially because re-embedding is recurrent (chunker changes, model upgrades, and provider deprecations all force full passes), not a one-time cost. Teams unconstrained by either should default to a managed API for speed and simplicity. Domain adaptation is a third stage, not a third option: it's justified only after a retrieval eval on your own corpus demonstrates general-purpose models actually failing, and only when real relevance pairs exist to train on.</p>
+<h2>Decision Framework</h2>
+<p>| Constraint | Recommended start | Canonical entries |
+|---|---|---|
+| Ship fast, small-to-mid corpus, no residency limits | Managed embedding API (routed via a gateway for portability) | <a href="../../tools/serving-and-deployment/litellm.md" rel="noopener noreferrer nofollow" target="_blank">LiteLLM</a> |
+| Data can't leave infra, or corpus-scale cost dominates | Open-weight model (BGE/GTE/E5-class) self-hosted | — |
+| Proven eval failure on specialized corpus + relevance pairs | Domain-adapted open-weight model | — |</p>
+<p>The frontmatter decision tree adds the gating question most teams skip: <em>does your own eval actually show general models failing?</em></p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Managed APIs</strong> win on everything except the two binding constraints. The underrated risk is deprecation-driven lock-in: when a provider retires an embedding model, your index — built in that model's vector space — must be fully rebuilt on their timeline. Routing embedding calls through a gateway keeps the switch mechanical, but nothing makes it free.</p>
+<p><strong>Open-weight self-hosting</strong> is far more tractable than LLM self-hosting: leaderboard-class open embedding models run in the hundreds-of-millions to low-billions of parameters, and dedicated servers like text-embeddings-inference reduce serving to a well-understood microservice. What you buy beyond cost and residency is version pinning — the guarantee that the exact model behind your index remains available for the index's lifetime, which no API offers.</p>
+<p><strong>Domain adaptation</strong> has the highest ceiling and the highest rate of unjustified adoption. Its mechanism is narrow: it helps where the general model's vector space collapses distinctions your domain depends on (specialized vocabulary, internal jargon, domain-specific relevance notions). Where retrieval fails for other reasons — bad chunking, missing hybrid search, no reranker — adaptation adds a permanent training-and-re-embedding pipeline while fixing nothing. The eval-first gate exists because these failure classes are indistinguishable from anecdotes and cleanly separable with a small frozen eval set.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Leaderboard-rank shopping</strong> without a your-corpus eval — public rankings reorder on private data.</li>
+<li><strong>Ignoring re-embedding lock-in</strong> — the corpus-rebuild cost of any model change is the decision's real economics.</li>
+<li><strong>Fine-tuning before fixing the retrieval stack</strong> — chunking, hybrid search, and reranking move quality more per unit effort.</li>
+<li><strong>Residency-reviewing LLM calls but not embedding calls</strong> — embedding ships the whole corpus out, not just queries.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>Rated <code>context-dependent</code>, and the frontier moves quickly: open-weight embedding quality has repeatedly leapfrogged commercial APIs and vice versa, benchmark suites rotate as older ones saturate and contaminate, and provider prices and deprecation policies shift. The structural claims (vector-space lock-in, residency binding, eval-first gating for adaptation) are durable; any specific model family named here should be re-verified against current retrieval benchmarks — and your own eval set — at decision time.</p>
+<h2>Related Decisions</h2>
+<p>This decision pairs with <a href="./choose-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">Choosing Vector Storage</a> — the two together define the retrieval index, and both changes force rebuilds — and sits downstream of <a href="../system-design/rag-vs-fine-tuning.md" rel="noopener noreferrer nofollow" target="_blank">RAG vs Fine-Tuning</a>, which determines whether a retrieval stack exists at all.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../tools/serving-and-deployment/litellm.md" rel="noopener noreferrer nofollow" target="_blank">LiteLLM</a></li>
+<li><a href="./choose-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">Choosing Vector Storage</a></li>
+<li><a href="../system-design/rag-vs-fine-tuning.md" rel="noopener noreferrer nofollow" target="_blank">RAG vs Fine-Tuning</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics: How Should You Grade Outputs? · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/llm-as-judge-vs-human-evaluation/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics: How Should You Grade Outputs? · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/llm-as-judge-vs-human-evaluation/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics: How Should You Grade Outputs? · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics: How Should You Grade Outputs? · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/llm-as-judge-vs-human-evaluation/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics: How Should You Grade Outputs?</h1><div class="ssg-body"><h2>Overview</h2>
+<p>"How good is the output?" has three fundamentally different answers depending on whether a correct answer is <em>checkable</em>, <em>subjective</em>, or <em>high-stakes</em> — and the biggest evaluation mistakes come from applying one method's tool to another method's problem: grading open-ended summaries with ROUGE, or trusting an LLM judge's scores without ever checking them against a human. This is a <code>composition</code> decision, not a fork: mature evaluation stacks run reference-based metrics where ground truth exists, an LLM judge to scale subjective grading, and human evaluation to calibrate the judge and handle the high-stakes tail.</p>
+<h2>The Decision</h2>
+<p>First ask whether a <strong>checkable ground truth</strong> exists. If it does — classification labels, extraction fields, code that must pass tests, schema that must validate, relevance judgments for retrieval — use <strong>reference-based programmatic metrics</strong>: they are the cheapest correct answer, deterministic, and can gate CI. If quality is <strong>subjective or open-ended</strong> (helpfulness, tone, faithfulness, instruction-following), you need judgment, and the question becomes volume: at CI-frequency or for online monitoring, use an <strong>LLM-as-judge</strong>, but only <em>after</em> measuring its agreement with human labels on your task — an uncalibrated judge produces confident, biased numbers that teams then optimize against. <strong>Human evaluation</strong> is the calibration baseline the judge is validated against, the audit layer that periodically checks the judge hasn't drifted, and the required reviewer for safety-critical or high-stakes outputs. The end state composes all three; the failure mode is betting the whole eval strategy on one.</p>
+<h2>Decision Framework</h2>
+<p>The <code>decision_tree</code> in frontmatter encodes the branching. In plain language:</p>
+<ol>
+<li><strong>Ground-truth check.</strong> Checkable answer? Use reference/programmatic metrics — cheapest, deterministic, CI-gating.</li>
+<li><strong>Subjective → volume check.</strong> No reference? If you must grade at high volume/continuously, use an LLM judge; if it's occasional or high-stakes, use human evaluation.</li>
+<li><strong>Calibrate the judge before trusting it.</strong> Sample outputs, human-label them, measure judge-human agreement, and mitigate position/verbosity/self-preference bias (randomize option order, control for length). An uncalibrated judge is not evidence.</li>
+<li><strong>Compose.</strong> Run the judge at scale for the fast loop, keep a periodic human audit to catch drift, and keep reference metrics wherever a checkable sub-task exists.</li>
+</ol>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Reference-based metrics</strong> are pure computation against a labeled dataset — exact match, F1, code unit tests, schema validity, retrieval recall@k. Correct and free where ground truth exists; actively misleading (ROUGE/BLEU) on open-ended generation. Frameworks like <a href="../../tools/evaluation-and-observability/promptfoo.md" rel="noopener noreferrer nofollow" target="_blank">promptfoo</a>, <a href="../../tools/evaluation-and-observability/openai-evals.md" rel="noopener noreferrer nofollow" target="_blank">OpenAI Evals</a>, and <a href="../../projects/benchmarks-and-evals/deepeval.md" rel="noopener noreferrer nofollow" target="_blank">DeepEval</a> express these as assertions.</p>
+<p><strong>LLM-as-judge</strong> scores outputs against a natural-language rubric (pointwise) or compares two outputs (pairwise). It scales subjective grading to CI frequency, and pairwise preference is generally more reliable than absolute scores. Its Achilles' heel is bias — position bias (favoring the first option), verbosity bias (favoring longer answers), and self-preference (favoring its own family's style) — all of which must be measured and mitigated. <a href="../../tools/evaluation-and-observability/ragas.md" rel="noopener noreferrer nofollow" target="_blank">Ragas</a> (for RAG faithfulness/relevance), <a href="../../projects/benchmarks-and-evals/deepeval.md" rel="noopener noreferrer nofollow" target="_blank">DeepEval</a>, <a href="../../projects/benchmarks-and-evals/braintrust.md" rel="noopener noreferrer nofollow" target="_blank">Braintrust</a>, and <a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a> implement judge-based scoring.</p>
+<p><strong>Human evaluation</strong> — expert review, annotator panels, or real end-user feedback (thumbs, edits, acceptance rate) — is the gold standard for subjective quality and the only acceptable grader for safety-critical outputs. It doesn't scale to continuous grading, so its job is calibration and audit. Feedback-capture platforms like <a href="../../tools/evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a> and <a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a> collect the human signal that calibrates everything else.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Trusting an uncalibrated LLM judge.</strong> Measure judge-human agreement on your task first; otherwise you optimize against confident, biased numbers.</li>
+<li><strong>ROUGE/BLEU/exact-match on open-ended generation.</strong> N-gram overlap penalizes correct-but-differently-phrased answers and correlates poorly with human judgment.</li>
+<li><strong>Ignoring judge biases.</strong> Randomize option order and control for length, or your A/B rankings are systematically skewed.</li>
+<li><strong>Making humans the CI loop.</strong> Humans calibrate and audit; automation gates CI. Human-grading every release doesn't scale.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>The <code>emerging-consensus</code> rating reflects that LLM-as-judge is now standard practice but its reliability envelope is still being mapped. Re-check every 6-12 months: (1) judge models and debiasing techniques improve, widening the set of dimensions a judge can be trusted on; (2) research continues to quantify and mitigate judge biases, so today's mandatory mitigations may be built into tooling tomorrow. The invariant: calibrate against humans on your own task before trusting any automated judge.</p>
+<h2>Related Decisions</h2>
+<p>Which tool executes this is <a href="./choose-eval-framework.md" rel="noopener noreferrer nofollow" target="_blank">choose-eval-framework</a>; the online-monitoring half (capturing user feedback and judge scores in production) overlaps with <a href="./choose-observability-tool.md" rel="noopener noreferrer nofollow" target="_blank">choose-observability-tool</a>. Guardrail and quality monitoring in production consume the same judge/metric machinery.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../tools/evaluation-and-observability/ragas.md" rel="noopener noreferrer nofollow" target="_blank">Ragas</a></li>
+<li><a href="../../tools/evaluation-and-observability/promptfoo.md" rel="noopener noreferrer nofollow" target="_blank">promptfoo</a></li>
+<li><a href="../../projects/benchmarks-and-evals/deepeval.md" rel="noopener noreferrer nofollow" target="_blank">DeepEval</a></li>
+<li><a href="../../projects/benchmarks-and-evals/braintrust.md" rel="noopener noreferrer nofollow" target="_blank">Braintrust</a></li>
+<li><a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a></li>
+<li><a href="../../tools/evaluation-and-observability/openai-evals.md" rel="noopener noreferrer nofollow" target="_blank">OpenAI Evals</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

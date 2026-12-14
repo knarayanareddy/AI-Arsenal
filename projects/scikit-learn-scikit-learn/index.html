@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>scikit-learn · AI Arsenal</title>
+    <meta name="description" content="BSD-3-Clause classical ML library defining the estimator, transformer, and Pipeline contracts that tabular and structured stages still use" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/scikit-learn-scikit-learn/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="scikit-learn · AI Arsenal">
+    <meta property="og:description" content="BSD-3-Clause classical ML library defining the estimator, transformer, and Pipeline contracts that tabular and structured stages still use">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/scikit-learn-scikit-learn/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="scikit-learn · AI Arsenal">
+    <meta name="twitter:description" content="BSD-3-Clause classical ML library defining the estimator, transformer, and Pipeline contracts that tabular and structured stages still use">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"scikit-learn · AI Arsenal","description":"BSD-3-Clause classical ML library defining the estimator, transformer, and Pipeline contracts that tabular and structured stages still use","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/scikit-learn-scikit-learn/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>scikit-learn</h1><p class="ssg-lede">BSD-3-Clause classical ML library defining the estimator, transformer, and Pipeline contracts that tabular and structured stages still use</p><div class="ssg-body"><h2>Overview</h2>
+<p>scikit-learn is the reference implementation of classical machine learning in Python, and its real contribution is the contract layer: every model implements <code>fit</code>, <code>transform</code> or <code>predict</code>, exposes get/set params, and composes with <code>Pipeline</code>, <code>ColumnTransformer</code>, and <code>GridSearchCV</code> without adapters. The estimator catalog spans linear models, SVMs, neighbors, trees, ensembles, naive Bayes, and clustering, plus a full preprocessing library - imputation, scaling, encoding, discretization, text vectorization - and a metrics module where <code>roc_auc</code>, <code>average_precision</code>, and <code>nll_loss</code> are the versions everyone compares against. Estimator tags added in recent releases let meta-estimators and model-selection helpers reason about what each estimator supports.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision scikit-learn resolves is honest comparison. Any claim that a model is better needs the same preprocessing, the same folds, and a metric nobody quietly changed, and the Pipeline plus cross-validation design makes that the default rather than an aspiration. The second decision is leakage: fitting a scaler or encoder on the full dataset before splitting is the single most common way tabular results become fiction, and <code>Pipeline</code> inside <code>cross_val_score</code> makes that mistake structurally impossible. A third, less-discussed value is iteration speed - a fitted logistic regression or random forest on a million rows takes seconds, so you can spend the day on features and the compute budget on the model you actually believe in.</p>
+<h2>Architecture</h2>
+<p>The Cython core is a set of <code>fit</code>, <code>predict</code>, and <code>transform</code> methods compiled against typed memoryviews, which is what makes <code>LogisticRegression.saga</code> and <code>KNeighborsClassifier</code> fast without a runtime dependency on a compiler for the pure-Python layer. Preprocessing is a <code>Transformer</code> contract with <code>fit_transform</code>, and the C API <code>__data__</code>/<code>__features__</code> protocol plus a <code>_get_tags</code> system lets a third-party estimator declare whether it accepts sparse input, multiclass, or sample weights - data that meta-estimators such as <code>Pipeline</code> and <code>GridSearchCV</code> read to validate combinations at fit time. <code>ColumnTransformer</code> holds a per-column-name or per-selector list of transformers and concatenates the results, optionally weighting them, which is why heterogeneous tabular handling is a config object rather than branching code. <code>Pipeline</code> chains steps with caching through <code>joblib.Memory</code> so a repeated fit does not recompute an expensive transform, and joblib's memmapping is what lets a fitted pipeline serialize to disk cheaply enough to ship to an inference container. Incremental learners implement <code>_partial_fit</code> and <code>partial_fit</code>, so <code>SGDClassifier</code> and <code>PassiveAggressiveClassifier</code> can stream from a generator instead of materializing the matrix.</p>
+<h2>Ecosystem Position</h2>
+<p>scikit-learn is the estimator API that gradient-boosting libraries target: XGBoost, which appears in this batch, exposes a scikit-learn-compatible <code>XGBClassifier</code> so it drops into the same <code>Pipeline</code> and <code>GridSearchCV</code> structure, and it is the library the tooling ecosystem builds around. It overlaps with dask-ml for out-of-core and distributed variants of the same estimators, and it is the conventional alternative to writing preprocessing by hand, not to deep frameworks - compared with a neural model on tabular data it is often the one that wins. It is not a GPU library and not a training framework; the MLX and JAX entries in this batch cover the array-programming end. In the Arsenal it is the evaluation-side counterpart to the explainability and RAG tooling, supplying the retrieval-ranking and classifier stages those systems measure with.</p>
+<h2>Getting Started</h2>
+<p>Install the library and fit a leakage-safe pipeline that scales numeric columns and one-hot encodes categoricals inside a cross-validated search:</p>
+<pre><code class="language-bash">python -m pip install scikit-learn pandas
+</code></pre>
+<pre><code class="language-python">from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import GridSearchCV
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+num = ["tenure", "monthly_charge"]
+cat = ["plan", "region"]
+pre = ColumnTransformer([("num", StandardScaler(), num), ("cat", OneHotEncoder(handle_unknown="ignore"), cat)])
+pipe = Pipeline([("pre", pre), ("clf", LogisticRegression(max_iter=2000))])
+
+search = GridSearchCV(pipe, {"clf__C": [0.1, 1.0, 10.0]}, cv=5, scoring="roc_auc")
+search.fit(train[num + cat], train["churn"])
+print(search.best_score_, search.best_params_)
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Ship a churn or demand model where the honest baseline is a gradient-boosted tree over a handful of engineered features, delivered in a week.</li>
+<li>Build the feature stage of a retrieval system: TF-IDF or hashing over text, one-hot over categoricals, scaled numerics, all inside a single fitted Pipeline you version and reload.</li>
+<li>Run model selection as part of CI, using cross-validated scores and <code>permutation_importance</code> as a gate that a candidate model must clear before it replaces the incumbent.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The contract layer is the product: <code>Pipeline</code>, <code>ColumnTransformer</code>, and cross-validation compose correctly with third-party estimators, so nothing is a special case.</li>
+<li>Leakage-safe by construction, since every transform is fitted inside the fold rather than before the split.</li>
+<li>Exceptionally fast iteration: most estimators fit in seconds on a laptop-class dataset, which buys back the days you would otherwise spend waiting on runs.</li>
+<li>A stable, conservative API with a rigorous deprecation process, and documentation that tells you when an algorithm is the wrong choice instead of only how to call it.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Single-process and mostly CPU: most estimators need the full feature matrix in memory, and the out-of-core and distributed paths live in separate projects. There is no autodiff, no GPU kernels, and no model-parallel training, so anything generative or high-dimensional is out of scope. The neural-network story is deliberately thin - <code>MLPClassifier</code> is a research reference implementation rather than something you would deploy - and the <code>partial_fit</code> streaming path covers a narrow set of linear models. Documentation quality varies across estimator families, and a few niche modules still carry a research-project feel. A large but real chunk of the ecosystem is built on older scikit-learn APIs, so version pinning in an existing data platform is a deliberate decision.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The tabular and evaluation baseline that the rest of the Arsenal measures against: content/projects/evaluation/ entries define the LLM-specific metrics it does not cover, and the XGBoost entry in this same batch is its gradient-boosting counterpart with a distributed and GPU story. In content/projects/foundation-models/ and content/projects/training-and-alignment/ the relevant relationship is adversarial - a boosted tree on structured features is the bar a fine-tuned LLM has to clear on mixed-feature tasks. It also supplies the classical scoring and ranking stages that retrieval and ranking pipelines in content/projects/data-and-retrieval/ reuse, and the vector stores there handle the unstructured-feature counterpart.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/scikit-learn/scikit-learn" rel="noopener noreferrer nofollow" target="_blank">GitHub — scikit-learn/scikit-learn</a></li>
+<li><a href="https://scikit-learn.org/stable/user_guide.html" rel="noopener noreferrer nofollow" target="_blank">User guide and API reference</a></li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html" rel="noopener noreferrer nofollow" target="_blank">Common pitfalls and API changes</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (67,407 stars, last commit 2026-09-24, license BSD-3-Clause, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

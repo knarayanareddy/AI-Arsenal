@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qdrant · AI Arsenal</title>
+    <meta name="description" content="Rust vector database for high-performance similarity search with filtering and hybrid search" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/qdrant/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Qdrant · AI Arsenal">
+    <meta property="og:description" content="Rust vector database for high-performance similarity search with filtering and hybrid search">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/qdrant/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Qdrant · AI Arsenal">
+    <meta name="twitter:description" content="Rust vector database for high-performance similarity search with filtering and hybrid search">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Qdrant · AI Arsenal","description":"Rust vector database for high-performance similarity search with filtering and hybrid search","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/qdrant/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Qdrant</h1><p class="ssg-lede">Rust vector database for high-performance similarity search with filtering and hybrid search</p><div class="ssg-body"><h2>Overview</h2>
+<p>Qdrant is an Apache-2.0 vector database written in Rust, distributed as a single binary and offered as a managed cloud. Its differentiating claim is not raw speed on unfiltered nearest-neighbour search — several engines are competitive there — but how it handles the query shape production actually produces: a vector similarity constraint combined with payload conditions that may be highly selective, over a collection that has to be sharded, replicated and kept in memory at a size that fits the budget.</p>
+<p>The second half of the story is what you do when it does not fit: quantization, which Qdrant supports at four levels of aggressiveness and documents as a spectrum with per-level recall guidance rather than a single flag.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Qdrant is the entry that treats filtering as a first-class part of the search problem rather than a post-processing step. Most vector stores retrieve the nearest neighbours and then discard the ones that fail a payload condition, which degrades badly when the filter is selective: you pay for a large candidate set to end up with a handful of results. Qdrant plans the filter into the HNSW traversal, so a query that also requires <code>tenant_id = X AND created_at &gt; Y</code> stays efficient as the filter gets tighter.</p>
+<p>It is also the most deployment-flexible of the self-hosted options in this phase: the same Apache-2.0 binary runs single-node on a laptop, in a sharded and replicated cluster with Raft, and as Qdrant Cloud, so the choice is a configuration rather than a rewrite.</p>
+<h2>Architecture</h2>
+<p>Storage is segmented: a collection is split into shards, each shard holds segments, and each segment has its own HNSW index plus payload indexes and the original vectors on disk or in memory. The query planner inspects the filter before choosing a strategy — for a highly selective filter it may scan the filtered subset exactly instead of traversing the graph, which is why filtered search on a narrow tenant does not collapse.</p>
+<p>Vectors can be quantized to cut memory: 8-bit scalar, 1-2 bit binary, product quantization, and since v1.18 TurboQuant (4x at 8 bits up to 32x at 1 bit) with asymmetric scoring that keeps queries in full precision. Low bit depths rescore against the original vectors by default, which recovers recall at the cost of reading them back — on a disk-backed collection that read is the bottleneck. Hybrid retrieval uses the Query API: a prefetch step retrieves candidates for each vector space (dense and sparse), and a fusion stage combines them, so RRF or DBSF ranks a blended result without a separate search service.</p>
+<h2>Ecosystem Position</h2>
+<p>Against Milvus and Weaviate, the three compete on the same workload — distributed, filtered, hybrid vector search — and the practical split is operational weight versus ecosystem breadth: Qdrant ships as a single binary and manages its own cluster state with Raft, where Milvus brings a dependency stack of etcd, object storage and a message queue. Chroma, LanceDB and pgvector overlap at the small end; if the corpus fits on one node and you already run Postgres, pgvector keeps the vector index inside the database you already operate, and Qdrant's advantage only shows up once filtering and recall tuning become the problem.</p>
+<p>Against hosted-only offerings the boundary is data residency: Qdrant can run in your VPC under Apache-2.0 without a commercial relationship, which is the reason many teams in regulated environments stop the comparison here.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">docker run -p 6333:6333 -p 6334:6334 \
+  -v "$(pwd)/qdrant_storage:/qdrant/storage" qdrant/qdrant
+# REST on :6333, gRPC on :6334, web UI at http://localhost:6333/dashboard
+</code></pre>
+<pre><code class="language-python">from qdrant_client import QdrantClient, models
+
+client = QdrantClient(url="http://localhost:6333")
+client.create_collection(
+    "docs",
+    vectors_config=models.VectorParams(size=1024, distance=models.Distance.COSINE),
+)
+client.create_payload_index("docs", "tenant_id", field_schema=models.PayloadSchemaType.KEYWORD)
+</code></pre>
+<p>Create the payload index before loading data if you intend to filter on it, and size the collection against the quantization level you plan to run — retrofitting compression onto a collection sized for float32 is a re-index, not a config change.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Multi-tenant retrieval with a hard filter</strong>: per-customer collections are wasteful and a shared collection with a <code>tenant_id</code> payload index is the design Qdrant optimises for, including the case where one tenant is far larger than the rest.</li>
+<li><strong>Hybrid dense plus sparse search</strong>: a dense embedding for semantics with BM25-style sparse vectors for exact terms, fused in one Query API call, avoids running a separate lexical engine next to the vector database.</li>
+<li><strong>Memory-constrained deployments</strong>: quantization is the lever — 8-bit scalar at 4x with negligible loss, binary for high-dimensional centred embeddings at up to 32x, and TurboQuant when you want the middle of that range with better recall than binary.</li>
+<li><strong>Scaling past one node</strong>: sharding and replication with snapshot-based recovery, which is what makes it viable as the retrieval tier of a production RAG service rather than a prototype store.</li>
+<li><strong>An embedded-ish local index for development</strong>: the same binary via Docker or a local build, so what you test against mirrors what runs in the cluster.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Filtered search that stays fast as the filter tightens, because the planner can switch from graph traversal to an exact scan of the filtered subset; this is the difference between a demo and a multi-tenant product.</li>
+<li>Quantization is a documented spectrum rather than a switch, with published guidance per compression level and defaults that rescore low-bit vectors — which means you can reason about the memory/recall trade instead of guessing.</li>
+<li>Single binary, Apache-2.0, no etcd or message queue to operate; distributed mode adds Raft-managed sharding and replication rather than an external coordination layer.</li>
+<li>The Query API covers hybrid retrieval and fusion in one request, so dense-plus-sparse does not require a second system and a merge step in application code.</li>
+<li>Snapshots, shard transfers and a documented upgrade path make the operational story complete enough to run without a managed service.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Recall is a tuning exercise, not a setting.</strong> HNSW parameters, quantization bit depth and rescoring interact, and the defaults are chosen for general embeddings. A collection that looks fine on a benchmark of 100k vectors can lose recall on 100M with a different embedding model, so an offline recall measurement against exact search belongs in your release process.</li>
+<li><strong>Quantization trades accuracy for memory, and the vendor's table is a starting point.</strong> The 4-bit TurboQuant default is described as roughly equivalent to scalar quantization at twice the compression, with results varying by dataset and model; only your data says which is right.</li>
+<li><strong>Memory is still the cost driver.</strong> 799 open issues, an aggressive release cadence and a feature surface that grows quickly (TurboQuant arrived in v1.18 and its 8-bit encoding in v1.20) mean version choices matter and quantization features are worth pinning rather than adopting implicitly.</li>
+<li><strong>The cluster is yours to operate.</strong> Raft-based distribution removes an external dependency but not the operational work: snapshots, disk planning, shard balancing and upgrade ordering are on you, and a managed alternative exists precisely because that work is real.</li>
+<li><strong>Not a database in the relational sense.</strong> Payload filtering is not SQL, joins and aggregations are limited, and teams that expect analytical queries over metadata eventually add a second store and a reconciliation job.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Read it beside <code>milvus</code> and <code>weaviate</code> (the other distributed, filtered search engines), <code>chroma</code> and <code>lancedb</code> (embedded and file-based, for corpora that fit on one machine), <code>pgvector</code> (keep vectors in the Postgres you already run) and <code>turbovec</code> in the tools phase (an in-process TurboQuant index without a server). The dividing questions are corpus size, how selective your filters are, and whether you want to operate a distributed system at all.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/qdrant/qdrant" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://qdrant.tech/documentation/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://qdrant.tech/documentation/manage-data/quantization/" rel="noopener noreferrer nofollow" target="_blank">Quantization guide</a></li>
+<li><a href="https://qdrant.tech/documentation/concepts/hybrid-queries/" rel="noopener noreferrer nofollow" target="_blank">Hybrid queries and fusion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

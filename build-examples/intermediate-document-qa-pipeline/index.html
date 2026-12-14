@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document Q&amp;A Pipeline · AI Arsenal</title>
+    <meta name="description" content="Parse, chunk, and index documents into Postgres via pgvector, with provenance metadata and a citation-backed Q&amp;A query" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-document-qa-pipeline/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Document Q&amp;A Pipeline · AI Arsenal">
+    <meta property="og:description" content="Parse, chunk, and index documents into Postgres via pgvector, with provenance metadata and a citation-backed Q&amp;A query">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-document-qa-pipeline/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Document Q&amp;A Pipeline · AI Arsenal">
+    <meta name="twitter:description" content="Parse, chunk, and index documents into Postgres via pgvector, with provenance metadata and a citation-backed Q&amp;A query">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Document Q&amp;A Pipeline · AI Arsenal","description":"Parse, chunk, and index documents into Postgres via pgvector, with provenance metadata and a citation-backed Q&amp;A query","url":"https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-document-qa-pipeline/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Document Q&amp;A Pipeline</h1><p class="ssg-lede">Parse, chunk, and index documents into Postgres via pgvector, with provenance metadata and a citation-backed Q&amp;A query</p><div class="ssg-body"><h2>What You're Building</h2>
+<p>A pipeline that parses real documents (PDFs, Office files, HTML), preserves page/section provenance through chunking, stores embeddings in Postgres via pgvector, and answers questions with citations back to the source location — not just the source filename. This is the data-pipeline half of what <a href="../rag-systems/intermediate-production-rag-api.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG API</a> builds a serving layer on top of.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>[ ] A running PostgreSQL 16+ instance with the <code>vector</code> extension installed (<code>docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres pgvector/pgvector:pg16</code> is the fastest path)</li>
+<li>[ ] Documents with actual layout complexity — a folder of clean <code>.txt</code> files will not surface the parsing bugs this build is designed to catch</li>
+<li>[ ] A decision on citation granularity (page number, section heading, or both) made before writing the chunking code, since retrofitting it later means re-parsing everything</li>
+</ul>
+<h2>Architecture Overview</h2>
+<pre><code class="language-mermaid">flowchart TD
+    DOC[PDF / Office docs] --&gt; PARSE[Docling DocumentConverter]
+    PARSE --&gt; REVIEW[Inspect parsed Markdown before indexing]
+    REVIEW --&gt; CHUNK[Chunk + attach page/section metadata]
+    CHUNK --&gt; EMBED[Local embedding model]
+    EMBED --&gt; PG[(Postgres + pgvector)]
+    U[User question] --&gt; API[Query function]
+    API --&gt; PG
+    API --&gt; ANSWER[Answer + citations: file, page, section]
+</code></pre>
+<h2>Implementation</h2>
+<h3>1. Install pinned dependencies</h3>
+<pre><code class="language-bash">pip install "docling==2.110.0" "psycopg[binary]==3.3.4" "pgvector==0.4.2" \
+  "sentence-transformers"
+</code></pre>
+<h3>2. Set up the Postgres schema</h3>
+<pre><code class="language-python"># setup_db.py
+import psycopg
+from pgvector.psycopg import register_vector
+
+conn = psycopg.connect("postgresql://postgres:postgres@localhost:5432/postgres", autocommit=True)
+conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
+register_vector(conn)
+
+conn.execute("""
+    CREATE TABLE IF NOT EXISTS chunks (
+        id bigserial PRIMARY KEY,
+        source_file text NOT NULL,
+        page_number int,
+        section_heading text,
+        parser_version text NOT NULL,
+        chunk_text text NOT NULL,
+        embedding vector(384)
+    )
+""")
+conn.execute("CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops)")
+print("Schema ready.")
+</code></pre>
+<h3>3. Parse and inspect before indexing</h3>
+<pre><code class="language-python"># parse.py
+from docling.document_converter import DocumentConverter
+
+PARSER_VERSION = "docling-2.110.0"
+
+
+def parse_document(path: str) -&gt; str:
+    converter = DocumentConverter()
+    result = converter.convert(path)
+    markdown = result.document.export_to_markdown()
+    return markdown
+
+
+if __name__ == "__main__":
+    import sys
+    md = parse_document(sys.argv[1])
+    print(md[:1000])  # ALWAYS inspect this before trusting it downstream
+</code></pre>
+<p>Run it and actually read the output before writing a single line of chunking code:</p>
+<pre><code class="language-bash">python parse.py docs/employee_handbook.pdf
+</code></pre>
+<h3>4. Chunk with provenance metadata and embed</h3>
+<pre><code class="language-python"># index_documents.py
+import psycopg
+from pgvector.psycopg import register_vector
+from sentence_transformers import SentenceTransformer
+from parse import parse_document, PARSER_VERSION
+
+model = SentenceTransformer("all-MiniLM-L6-v2")  # 384-dim, matches the schema above
+
+
+def chunk_markdown(markdown: str, source_file: str, chunk_size: int = 800):
+    # Minimal heading-aware chunker: split on level-2 headings, then by size.
+    sections = markdown.split("\n## ")
+    for section in sections:
+        heading = section.split("\n", 1)[0].strip("# ").strip()
+        text = section[len(heading):].strip()
+        for i in range(0, len(text), chunk_size):
+            piece = text[i:i + chunk_size].strip()
+            if piece:
+                yield {"source_file": source_file, "section_heading": heading, "chunk_text": piece}
+
+
+def index_file(path: str, conn):
+    markdown = parse_document(path)
+    chunks = list(chunk_markdown(markdown, source_file=path))
+    embeddings = model.encode([c["chunk_text"] for c in chunks])
+    for chunk, embedding in zip(chunks, embeddings):
+        conn.execute(
+            """INSERT INTO chunks (source_file, section_heading, parser_version, chunk_text, embedding)
+               VALUES (%s, %s, %s, %s, %s)""",
+            (chunk["source_file"], chunk["section_heading"], PARSER_VERSION, chunk["chunk_text"], embedding),
+        )
+    conn.commit()
+    print(f"Indexed {len(chunks)} chunks from {path}")
+
+
+if __name__ == "__main__":
+    import sys
+    conn = psycopg.connect("postgresql://postgres:postgres@localhost:5432/postgres")
+    register_vector(conn)
+    index_file(sys.argv[1], conn)
+</code></pre>
+<h3>5. Query with citations</h3>
+<pre><code class="language-python"># query.py
+import psycopg
+from pgvector.psycopg import register_vector
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+
+def ask(question: str, top_k: int = 3):
+    conn = psycopg.connect("postgresql://postgres:postgres@localhost:5432/postgres")
+    register_vector(conn)
+    query_embedding = model.encode(question)
+    rows = conn.execute(
+        """SELECT source_file, section_heading, chunk_text, embedding &lt;-&gt; %s AS distance
+           FROM chunks ORDER BY distance LIMIT %s""",
+        (query_embedding, top_k),
+    ).fetchall()
+    for source_file, heading, text, distance in rows:
+        print(f"[{source_file} — {heading}] (distance {distance:.3f})\n{text[:200]}\n")
+    return rows
+
+
+if __name__ == "__main__":
+    import sys
+    ask(sys.argv[1])
+</code></pre>
+<h2>Verify It Worked</h2>
+<pre><code class="language-bash">python setup_db.py
+python index_documents.py docs/employee_handbook.pdf
+python query.py "How many vacation days do employees get?"
+</code></pre>
+<p>Expected: the top-ranked result's <code>source_file</code> and <code>section_heading</code> should genuinely be the section of the document that answers the question, and <code>distance</code> should be noticeably lower for it than for unrelated chunks. Run <code>psql -c "SELECT count(*) FROM chunks"</code> independently to confirm the row count matches your expectation from the number/size of documents indexed — a suspiciously low count usually means parsing silently produced near-empty output for some files.</p>
+<h2>What Can Go Wrong</h2>
+<ul>
+<li><strong>Parsing quality dominates retrieval quality, and failures are silent.</strong> A malformed PDF can produce a <code>markdown</code> string with garbled tables or missing sections, and everything downstream (chunking, embedding, retrieval) will run without error on the bad text. This is why Step 3 insists on reading the raw parser output before writing chunking code — see <a href="../../tips-and-tricks/rag-and-retrieval/store-parser-version-with-every-chunk.md" rel="noopener noreferrer nofollow" target="_blank">Store Parser and Chunker Version With Every Chunk</a>.</li>
+<li><strong><code>vector(384)</code> in the schema must match your embedding model's actual output dimension.</strong> <code>all-MiniLM-L6-v2</code> produces 384-dim vectors; swapping to a different model without updating the column dimension raises a Postgres error on insert (dimension mismatch), not a silent truncation.</li>
+<li><strong>The naive heading-based chunker in Step 4 breaks on documents with no <code>## </code> headings</strong>, or where Docling's Markdown export uses a different heading level for the actual content structure — inspect the parsed Markdown's heading levels for your specific document set rather than assuming level-2.</li>
+<li><strong>Missing the <code>HNSW</code> index means every query does a full sequential scan</strong> — fine for a few hundred chunks in development, silently catastrophic at scale. The index in Step 2 is not optional once you have more than a few thousand rows.</li>
+<li><strong>Forgetting <code>register_vector(conn)</code> on a new connection</strong> causes <code>INSERT</code>/<code>SELECT</code> calls involving the <code>embedding</code> column to fail with a type-adaptation error, since Psycopg doesn't know how to serialize/deserialize the <code>vector</code> type without it.</li>
+</ul>
+<h2>Cost</h2>
+<p>Parsing (Docling) and embedding (<code>all-MiniLM-L6-v2</code> via <code>sentence-transformers</code>) both run locally and are free. The only real infrastructure cost is running Postgres itself, which is free to self-host (Docker) or has usage-based pricing on managed providers.</p>
+<h2>Extensions</h2>
+<p>Add row-level security in Postgres if multi-tenant isolation matters — pgvector rows are ordinary Postgres rows and support the same RLS policies as any other table. Wrap this pipeline's <code>ask()</code> function behind a FastAPI endpoint once you need concurrent access — see <a href="../rag-systems/intermediate-production-rag-api.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG API</a>, which builds exactly that layer on top of a Qdrant-backed variant of this pattern.</p>
+<h2>Related Entries</h2>
+<ul>
+<li>Parser: <a href="../../projects/data-and-retrieval/docling.md" rel="noopener noreferrer nofollow" target="_blank">Docling</a></li>
+<li>Parser: <a href="../../projects/data-and-retrieval/unstructured.md" rel="noopener noreferrer nofollow" target="_blank">Unstructured</a></li>
+<li>Vector DB: <a href="../../projects/data-and-retrieval/pgvector.md" rel="noopener noreferrer nofollow" target="_blank">pgvector</a></li>
+<li>Tip: <a href="../../tips-and-tricks/rag-and-retrieval/store-parser-version-with-every-chunk.md" rel="noopener noreferrer nofollow" target="_blank">Store Parser and Chunker Version With Every Chunk</a></li>
+<li>Extends into: <a href="../rag-systems/starter-basic-rag-chatbot.md" rel="noopener noreferrer nofollow" target="_blank">Basic RAG Chatbot</a>, <a href="../rag-systems/intermediate-production-rag-api.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG API</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAMEL · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 multi-agent research framework with ChatAgent, agent societies, synthetic data generation and benchmark suites for studying agent behaviour at scale" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/camel-ai/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CAMEL · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 multi-agent research framework with ChatAgent, agent societies, synthetic data generation and benchmark suites for studying agent behaviour at scale">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/camel-ai/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="CAMEL · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 multi-agent research framework with ChatAgent, agent societies, synthetic data generation and benchmark suites for studying agent behaviour at scale">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CAMEL · AI Arsenal","description":"Apache-2.0 multi-agent research framework with ChatAgent, agent societies, synthetic data generation and benchmark suites for studying agent behaviour at scale","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/camel-ai/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>CAMEL</h1><p class="ssg-lede">Apache-2.0 multi-agent research framework with ChatAgent, agent societies, synthetic data generation and benchmark suites for studying agent behaviour at scale</p><div class="ssg-body"><h2>Overview</h2>
+<p>CAMEL is the Apache-2.0 framework published with the NeurIPS 2023 paper on communicative agents for exploring large language model society, and it is maintained as a research collective of more than a hundred researchers rather than a product team. The module list in the README is the real map: agents, agent societies, data generation, models, tools, memory, storages, benchmarks, interpreters, data loaders, retrievers, runtime and human-in-the-loop tooling. A single unit of work is a <code>ChatAgent</code> built from a model plus tools, obtained through <code>ModelFactory.create(...)</code> and driven with <code>agent.step(...)</code>; above that sit societies such as RolePlaying and Workforce, plus RAG and graph-RAG cookbooks. Published synthetic datasets on Hugging Face cover AI Society, code, math, physics, chemistry and biology in chat and instruction formats, with Nomic Atlas visualisations for instructions and tasks.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision this resolves is whether a multi-agent claim survives contact with a measurement. A framework where you assemble three agents and read their transcript answers nothing about whether more agents help; a framework with society abstractions, stateful memory, built-in benchmarks and a synthetic-data pipeline is set up so the question is answerable. The design principles the README states are the real design: evolvability through data generation, scalability toward millions of agents, statefulness for multi-step interaction, and code-as-prompt. The cost is breadth, since every subsystem you do not use still has to compile, import cleanly and be versioned alongside the parts you do.</p>
+<h2>Architecture</h2>
+<p>A <code>ChatAgent</code> is constructed with a model handle, an optional tool list and a memory policy, and it advances through <code>step()</code> calls that append to a message list you can inspect directly. Societies wrap agents: RolePlaying assigns two agents opposing system prompts and alternates turns, while Workforce assembles a team with a coordinator that decomposes a task and delegates to specialists. Tools are attached at construction time (the quickstart passes <code>SearchToolkit().search_duckduckgo</code> into the agent), and the RAG and graph-RAG cookbooks layer retrievers and a dynamic knowledge graph over the same agent interface. Data generation runs as its own pipeline producing instruction and chat-format corpora, and the benchmarks package runs agent evaluations against standardised tasks. Optional model request/response JSON logging is toggled with <code>CAMEL_MODEL_LOG_ENABLED</code>, <code>CAMEL_MODEL_LOG_MODEL_CONFIG_ENABLED</code> and <code>CAMEL_LOG_DIR</code>, written as UTF-8 JSON so multilingual text survives without escape noise.</p>
+<h2>Ecosystem Position</h2>
+<p>CAMEL competes with CrewAI, AutoGen and LangGraph for the multi-agent orchestration slot, and the split is about what you are optimising for: CrewAI sells role-based crews as a product, LangGraph sells an explicit state graph you control, and CAMEL sells the research substrate, with societies, benchmarks and synthetic data generation sitting underneath either. It also overlaps with MetaGPT and ChatDev, which were built on top of it and are listed as projects built with CAMEL. Compared with entries in content/projects/frameworks that are application-shaped, this one complements them: the datagen and benchmark modules are the pieces you would reuse when training a model on generated instructions, and the model layer it consumes is a hosted provider rather than a self-hosted runtime from content/projects/inference-engines.</p>
+<h2>Getting Started</h2>
+<p>Install from PyPI, add the tool extras, set a provider key and drive a single agent before you assemble a society:</p>
+<pre><code class="language-bash">pip install camel-ai
+pip install 'camel-ai[web_tools]'
+export OPENAI_API_KEY='your_openai_api_key'
+</code></pre>
+<p>Then create a model with ModelFactory, pass a tool to <code>ChatAgent(model=model, tools=[search_tool])</code> and call <code>agent.step("What is CAMEL-AI?")</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Scaling study: spin up a large simulated society, vary the agent count and record emergent behaviour on a standardised benchmark rather than a hand-built scenario.</li>
+<li>Synthetic instruction corpus: drive the CoT, Self-Instruct, Source2Synth or self-improving pipelines to produce instruction-format and chat-format data for fine-tuning.</li>
+<li>Role-specialised workforce: assemble a Workforce society where a coordinator agent splits work across specialists with distinct prompts, tools and memory scopes.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The module set spans agents, societies, memory, storage, retrievers, interpreters and benchmarks in one library, so a society experiment does not require four separate projects.</li>
+<li>A hundred-plus researcher collective publishes synthetic datasets and Atlas visualisations of instructions and tasks, which is unusual depth of released artefacts.</li>
+<li>Statefulness is a first-class design principle, so multi-step environment interaction is supported rather than bolted on.</li>
+<li>Apache-2.0 with README translations into Simplified Chinese and Japanese and a documented citation for the underlying paper.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The library is large and the surface area is the main cost: societies, datagen, memory, retrievers, interpreters, storages, runtime and benchmarks all evolve on the same cadence, so pinning versions and reading changelogs is part of operating it. The quickstart path assumes a hosted provider key, which is at odds with the scalability ambition of millions of agents, since per-agent token cost dominates long simulated runs. Many modules are research contributions rather than hardened products, so API shapes may change as experiments move. Community is strongest in Chinese-language channels (WeChat, QQ) with English support concentrated in Discord, which affects where you will get answers. There is also no first-party hosted tier, so running a large society is entirely on your own budget.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the research-oriented multi-agent framework in content/projects/frameworks, and the most useful thing to read it alongside is the other orchestration entry in the same phase if you are choosing between an explicit graph and a role-based workforce. It differs from content/projects/agent-systems, which are end-user harnesses with chat surfaces: CAMEL has no chat product, it is something you import. Its data-generation and benchmark modules reach down into content/projects/benchmarks-and-evals, its retrievers would sit on a vector store from content/projects/data-and-retrieval, and any self-hosted model it drives comes from content/projects/inference-engines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/camel-ai/camel" rel="noopener noreferrer nofollow" target="_blank">GitHub — camel-ai/camel</a></li>
+<li><a href="https://docs.camel-ai.org/" rel="noopener noreferrer nofollow" target="_blank">Documentation and cookbooks — docs.camel-ai.org</a></li>
+<li><a href="https://arxiv.org/abs/2303.17760" rel="noopener noreferrer nofollow" target="_blank">Underlying paper — arXiv 2303.17760</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

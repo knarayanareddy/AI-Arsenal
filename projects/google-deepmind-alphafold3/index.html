@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>alphafold3 · AI Arsenal</title>
+    <meta name="description" content="AlphaFold 3 inference pipeline for biomolecular complex structure and interaction prediction" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/google-deepmind-alphafold3/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="alphafold3 · AI Arsenal">
+    <meta property="og:description" content="AlphaFold 3 inference pipeline for biomolecular complex structure and interaction prediction">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/google-deepmind-alphafold3/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="alphafold3 · AI Arsenal">
+    <meta name="twitter:description" content="AlphaFold 3 inference pipeline for biomolecular complex structure and interaction prediction">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"alphafold3 · AI Arsenal","description":"AlphaFold 3 inference pipeline for biomolecular complex structure and interaction prediction","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/google-deepmind-alphafold3/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>alphafold3</h1><p class="ssg-lede">AlphaFold 3 inference pipeline for biomolecular complex structure and interaction prediction</p><div class="ssg-body"><h2>Overview</h2>
+<p>alphafold3 is the inference code for AlphaFold 3, which predicts the 3D structure of complexes involving proteins, DNA, RNA, ligands, and ions rather than single proteins. The pipeline has three main pieces. Input parsing turns CIF, mmCIF, PDB, or SDF files into a unified input dict with chain and residue annotations, and a template search aligns sequences against structural databases to find templates. The featurisation step tokenises each residue type, atom, and chain into integer tokens, computes a pseudo-sequence for MSA and template features, and handles covalent modification, so the model sees a uniform integer stream. The model is a diffusion module over atom positions with Pairformer and Triformer blocks for pair and triplet representations and an Evoformer-derived MSA processing stack, taking the token stream and a diffusion time step to predict coordinates; the resulting structure is refined and confidence is reported through predicted lDDT and PAE. Inference is wrapped as a runner that fetches databases, builds the input features, drives the model, ranks samples by confidence, and writes the final CIF.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision in structural biology is whether to run a released method you can actually inspect, or trust a hosted prediction service whose internals you cannot examine. AlphaFold 2 changed practice because both the method and single-chain weights were released; AlphaFold 3 extended the modelling scope to complexes, but its weights are gated and its terms limit use. This repository exists because the method was published without the weights: for a structural biologist needing the pipeline — the featurisation, the tokenisation scheme, the diffusion sampler, the confidence outputs — it is the authoritative implementation, and for a methodologist it is the only way to reproduce the numbers. The honest framing is that it is a research artefact for prediction and analysis, not a tool for a decision.</p>
+<h2>Architecture</h2>
+<p>Input handling is a typed dict-based flow: parsing functions produce an Input with sequences and their chain ids, templates are fetched and aligned against the PDB with a per-residue alignment, and the two are combined. Featurisation converts that into the model's input tensors: each token is an integer encoding of a residue type, atom name, or chain break, and the featuriser emits MSA, template, and pair features at the defined crop sizes. The model is a diffusion architecture: an initial position representation is refined over a denoising process, with Pairformer blocks exchanging pair information in triangle multiplicative and triangle attention updates and Triformer blocks operating on triplet representations, while a downsampling structure keeps MSA and pair tracks at multiple resolutions; the input embedding takes the diffusion time step so the same network handles every step of the trajectory. The output head produces positions and per-token confidence including predicted lDDT and PAE. The inference runner orchestrates database parameterisation, the multiple-sample structure generation the method uses, ranking of samples by predicted confidence, and writing the final CIF with confidences.</p>
+<h2>Ecosystem Position</h2>
+<p>alphafold3 is the reference implementation of diffusion-based complex prediction and competes with RoseTTAFold All-Atom, which is open-weight and closer to a drop-in alternative, and with Chai-1 and Boltz, which released weights and code under permissive terms. Compared with the open AlphaFold 2 repository, this is the multi-modality successor with a diffusion module rather than the structure-module-plus-invariant-point-attention design, and it supersedes it for complexes while remaining harder to run. Against ESMFold and the single-sequence folding tools it is the one that handles ligands and nucleic acids, which is the capability difference rather than a quality one. It is not a general molecular dynamics package: OpenMM and GROMACS are the right tools for simulating a known structure, and this predicts the starting structure. Operationally the tradeoff is a GPU memory budget and a per-complex latency that make batch campaigns over large virtual screens a cluster problem rather than a laptop task.</p>
+<h2>Getting Started</h2>
+<p>Set up the runtime and check the model directory layout before attempting a prediction:</p>
+<pre><code class="language-bash">python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e .
+./run_alphafold.py \
+  --json_path=path/to/input.json \
+  --model_dir=models/ \
+  --output_dir=output/ \
+  --db_dir=databases/ \
+  --cddcdd_path=databases/uniclust30_xxl_8_sig_b80.filtered_identity_based_coverage.h5
+</code></pre>
+<p>The input JSON is the unified Input schema — sequences or CIF paths, plus optional templates and a job name — and the runner needs local copies of the sequence, template, and ligand parameter databases, which is the largest part of the setup. A subsequent run reads output_dir for the predicted CIF and the confidence JSON.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Generating a starting complex structure for a target containing protein, ligand, and nucleic acid when experimental structures do not exist, to inform downstream design or hypothesis generation.</li>
+<li>Method work on diffusion-based coordinate generation, where the Pairformer and Triformer design and the multi-sample ranking are the objects of study.</li>
+<li>Building a benchmark against open-weight complex predictors such as RoseTTAFold All-Atom or Boltz, using this as the reference implementation of the method.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The reference implementation of a state-of-the-art complex prediction method, with the architecture and featurisation fully inspectable in code.</li>
+<li>Unifies proteins, ligands, nucleic acids, and ions in one model, which single-chain folders do not handle.</li>
+<li>Provides calibrated confidence outputs, predicted lDDT and PAE, so a prediction can be triaged rather than trusted blindly.</li>
+<li>The design and release informed much of the field, which makes the code a useful reference even outside its own use.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The weights are not in this repository and are gated behind terms that restrict use to non-commercial research, so a prediction cannot be dropped into a product decision. Running it means hosting several large databases locally, so the setup is a genuine operational commitment. Inference on a large complex is expensive, and the multi-sample generation the method relies on multiplies that. Predicted structures have no experimental validation behind them, so a confident-looking output is still a hypothesis, and a few known failure modes persist, especially on flexible regions, disordered segments, and highly symmetric assemblies. It is also not a simulation package: the predicted coordinates are a starting point for a modelling workflow, not a thermodynamically meaningful conformation.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the structural-prediction entry in content/projects/inference-engines, where it is the only one operating on molecular rather than machine-learning inputs; the accelerator entries in that folder are what you would run it on if you wanted to. Read it alongside the open AlphaFold 2 line of work in the same catalog's model entries if you need the comparison of a diffusion structure module versus the attention-based design. For a ligand-aware pipeline on top of a predicted structure, the RAG and molecular entries in content/projects/data-and-retrieval cover the search side, and the training entries cover fine-tuning a model for a specific complex. Where the code is genuinely useful without the weights, it is as a reference implementation of diffusion coordinate generation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/google-deepmind/alphafold3" rel="noopener noreferrer nofollow" target="_blank">AlphaFold 3 GitHub repository</a></li>
+<li><a href="https://github.com/google-deepmind/alphafold3" rel="noopener noreferrer nofollow" target="_blank">AlphaFold 3 technical report</a></li>
+<li><a href="https://alphafoldserver.com/" rel="noopener noreferrer nofollow" target="_blank">AlphaFold Server, for predictions without local setup</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (8,596 stars, last commit 2026-09-21, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

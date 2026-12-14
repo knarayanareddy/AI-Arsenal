@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemma · AI Arsenal</title>
+    <meta name="description" content="The 2024 Gemma 1 and Gemma 2 open-weight checkpoints (2B-27B, 8K context, text-only) that precede Gemma 3 and Gemma 4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/gemma/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Gemma · AI Arsenal">
+    <meta property="og:description" content="The 2024 Gemma 1 and Gemma 2 open-weight checkpoints (2B-27B, 8K context, text-only) that precede Gemma 3 and Gemma 4">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/gemma/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Gemma · AI Arsenal">
+    <meta name="twitter:description" content="The 2024 Gemma 1 and Gemma 2 open-weight checkpoints (2B-27B, 8K context, text-only) that precede Gemma 3 and Gemma 4">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Gemma · AI Arsenal","description":"The 2024 Gemma 1 and Gemma 2 open-weight checkpoints (2B-27B, 8K context, text-only) that precede Gemma 3 and Gemma 4","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/gemma/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Gemma</h1><p class="ssg-lede">The 2024 Gemma 1 and Gemma 2 open-weight checkpoints (2B-27B, 8K context, text-only) that precede Gemma 3 and Gemma 4</p><div class="ssg-body"><h2>Overview</h2>
+<p>The first generation of Google DeepMind's open-weight small language model family (Gemma 1/2), released in 2024 as dense decoder-only transformer checkpoints and positioned as a lighter-weight, locally-deployable counterpart to the closed Gemini models. It shipped in 2B/7B (Gemma 1) and 2B/9B/27B (Gemma 2) sizes under a custom license.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>This entry exists for the weights, not the generation: a large share of the quantised GGUF releases, LoRA fine-tunes and evaluation numbers circulating in 2026 were produced against <code>gemma-2-9b-it</code> and <code>gemma-2-27b-it</code>, and reproducing or extending any of them means running exactly those checkpoints. Deleting the entry in favour of Gemma 3 or Gemma 4 would break the reference for that work, so it is kept and labelled as the 2024 generation.</p>
+<p>It is also the most instructive generation to read if you want to see how a lab improved a small model with architecture rather than scale: Gemma 2's gains over Gemma 1 came from interleaved local and global attention, grouped-query attention, logit soft-capping, and — for the 2B and 9B models — pretraining by knowledge distillation from a larger teacher instead of next-token prediction.</p>
+<h2>Architecture</h2>
+<p>Gemma 1 (February 2024) is a dense decoder-only transformer in 2B and 7B sizes with an 8,192-token context: multi-head attention, RoPE, GeGLU feed-forward blocks, RMSNorm. Gemma 2 (June 2024, with the 2B following in July) keeps the 8,192-token context but changes the attention: every other layer uses a 4,096-token local sliding window and the layers between use full global attention over the 8,192-token span, which halves the cost of attention while preserving long-range mixing. Gemma 2 also adds grouped-query attention, caps attention and output logits with a scaled tanh to keep training numerically stable, and normalises both the input and output of each sub-layer.</p>
+<p>Two details from the Gemma 2 report are worth carrying into any decision. The 2B and 9B models were pretrained with knowledge distillation — matching a larger teacher's full next-token distribution rather than a one-hot label — while the 27B was trained from scratch; the distilled 2B reportedly beats the same size trained from scratch by roughly seven points on a three-benchmark average. And the sliding-window size is a runtime lever, not a fixed property: shrinking it from 4,096 to 1,024 moved validation perplexity from 1.63 to 1.64 in the report's ablation, which is a cheap latency trade if your serving stack exposes it.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: shares research lineage with Google's Gemini models. Downstream: broad support across Ollama, llama.cpp, vLLM, and Hugging Face Transformers. It competes with Llama 3, Mistral 7B, and Qwen models at comparable sizes; compared to them, Gemma's niche was small, local-friendly Google models. Superseded by: Gemma 3 (longer context, multimodal, more efficient attention) and, as of April 2026, Gemma 4.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install transformers accelerate
+</code></pre>
+<pre><code class="language-python">from transformers import pipeline
+
+# Gemma checkpoints are published under the google org on Hugging Face (gated; see Resources).
+generate = pipeline("text-generation", model="google/gemma-2-9b-it")
+print(generate("Explain retrieval augmented generation in one sentence.", max_new_tokens=64)[0]["generated_text"])
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Reproducing or extending an existing fine-tune</strong>: LoRA adapters, quantised GGUFs and benchmark results that name <code>gemma-2-9b-it</code> or <code>gemma-2-27b-it</code> require those exact weights — a newer generation is a different model with different behaviour, not a drop-in upgrade.</li>
+<li><strong>A small text model on a single accelerator</strong>: the 2B fits in a few GB at 4-bit and the 9B fits a 24GB card comfortably, which is still the practical shape for laptop and edge deployment when you do not need 128K context.</li>
+<li><strong>Studying architecture improvements at fixed scale</strong>: comparing Gemma 1 and Gemma 2 side by side isolates what interleaved attention, GQA and distillation actually bought, which is a cleaner experiment than comparing across labs.</li>
+<li><strong>Research that must cite 2024 baselines</strong>: papers and internal reports from that period use Gemma 2 numbers, and re-running the checkpoints is the only way to compare against them.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The 2B and 9B Gemma 2 models are unusually strong for their size because of the distillation recipe, and the report's own ablation quantifies the effect — that is a documented mechanism rather than a leaderboard claim.</li>
+<li>Interleaved local/global attention gives Gemma 2 a genuinely cheaper attention path than a pure quadratic model at the same context, and the sliding-window size can be halved at inference for a small perplexity cost.</li>
+<li>Tooling support is settled: these checkpoints run in Hugging Face Transformers, llama.cpp, Ollama and vLLM, and quantisations exist for every size, so the integration work is already done by other people.</li>
+<li>The weights are frozen, which is a property worth having: a fine-tune pinned to <code>gemma-2-9b-it</code> will behave the same in 2027, while the current generation will keep receiving new revisions.</li>
+<li>The Gemma 2 report is candid about method and ablations, so the entry can point at why the model behaves as it does instead of only at what it scores.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Three generations have shipped since.</strong> Gemma 3 moved to 128K context and multimodal input across 1B-27B, and the Gemma 4 report describes 2.3B-31B with dense and MoE variants, a thinking mode and an encoder-free 12B that ingests raw audio and image patches. For a new build the honest framing is that this generation costs more per unit of capability.</li>
+<li><strong>8,192 tokens is the ceiling</strong>, and there is no multimodal path. Anything involving long documents, images or audio is out of scope here, not merely suboptimal.</li>
+<li><strong>The licence is not open source.</strong> The Gemma Terms of Use are a custom licence with a prohibited-use policy and redistribution obligations attached; it is open-weight, and the distinction matters to legal review and to anyone repackaging the model.</li>
+<li><strong>The repository and the weights are different artifacts.</strong> <code>google-deepmind/gemma</code> is reference implementation code (JAX), a few thousand stars and a slow cadence; the checkpoints live on Hugging Face under a gated licence with their own download flow. Star counts on the repository say nothing about adoption of the models.</li>
+<li><strong>No published production telemetry exists for either generation</strong>, so latency, memory and quality at your prompt distribution remain measurements you take, and the 2024 benchmark numbers were produced on 2024 evaluation sets with older harnesses.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>As a foundation-model entry this documents the original Gemma 1/2 weights and positioning, not serving. These small dense checkpoints suit local deployment — pair them with an inference stack from <a href="../../tools/serving-and-deployment/_index.md" rel="noopener noreferrer nofollow" target="_blank">content/tools/serving-and-deployment/</a> and <a href="../../tools/model-layer/_index.md" rel="noopener noreferrer nofollow" target="_blank">content/tools/model-layer/</a>; for new work prefer Gemma 3/4.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/google-deepmind/gemma" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/google-deepmind/gemma" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

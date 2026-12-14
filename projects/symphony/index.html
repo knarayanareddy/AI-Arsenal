@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symphony · AI Arsenal</title>
+    <meta name="description" content="OpenAI engineering preview that monitors a work tracker and spawns isolated agent runs that deliver pull requests with proof of work" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/symphony/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Symphony · AI Arsenal">
+    <meta property="og:description" content="OpenAI engineering preview that monitors a work tracker and spawns isolated agent runs that deliver pull requests with proof of work">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/symphony/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Symphony · AI Arsenal">
+    <meta name="twitter:description" content="OpenAI engineering preview that monitors a work tracker and spawns isolated agent runs that deliver pull requests with proof of work">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Symphony · AI Arsenal","description":"OpenAI engineering preview that monitors a work tracker and spawns isolated agent runs that deliver pull requests with proof of work","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/symphony/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Symphony</h1><p class="ssg-lede">OpenAI engineering preview that monitors a work tracker and spawns isolated agent runs that deliver pull requests with proof of work</p><div class="ssg-body"><h2>Overview</h2>
+<p>Symphony turns project work into isolated, autonomous implementation runs so that teams manage work rather than supervising coding agents. In the demonstrated flow it monitors a Linear board, spawns agents to handle the tasks, and the agents complete them while producing proof of work: CI status, PR review feedback, complexity analysis and walkthrough videos. When the work is accepted, the agents land the pull request safely. The repository's own position is explicit about its status: a low-key engineering preview for testing in trusted environments, and the stated prerequisite is a codebase that has already adopted harness engineering, with Symphony framed as the next step from managing coding agents to managing work. It ships a specification and an experimental Elixir reference implementation rather than a single canonical tool.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is the supervision tax. One agent plus one human reviewer does not scale past a handful of parallel tasks, because a human has to watch each run, notice when it has drifted, and decide when it is done. Symphony's answer is to make the unit of work a board item and push the judgement to acceptance: the agent works in isolation, produces artefacts a reviewer can inspect, and the human decision narrows to accept or reject rather than to babysit a session. Proof of work is the load-bearing idea, since an autonomous run that lands a pull request with only a summary is unauditable.</p>
+<h2>Architecture</h2>
+<p>A controller watches a work tracker, in the demonstrated case a Linear board, and maps items to isolated implementation runs. Each run spawns a coding agent in its own working environment, gives it the task, and collects its outputs: a CI status, review feedback, a complexity analysis and a walkthrough video that together constitute the proof of work. Once a reviewer accepts, the run lands the pull request, which is the step the design treats as the safety boundary rather than the agent's own commit. The repository intentionally does not ship one required implementation: SPEC.md is the normative document and the Elixir tree is described as an experimental reference implementation, with both READMEs framing the setup as something a coding agent can do for you. That is a deliberate distribution choice, and it means the concrete scheduler, isolation mechanism and tracker integration in a given deployment come from whoever implemented the spec.</p>
+<h2>Ecosystem Position</h2>
+<p>Symphony is adjacent to the coding agents in content/projects/dx-and-tooling rather than competing with them, because it is the orchestration layer that spawns them and decides what work they get. It overlaps with the workflow orchestrators in content/projects/orchestration on the scheduling question, but with a narrower unit of work, an isolated run per item, and a pull-request-shaped result rather than a DAG of tasks. Compared with a CI platform it is the thing that creates pull requests, not the thing that builds them. It complements rather than replaces the agent frameworks in content/projects/framework, since Symphony assumes an agent that can do implementation work and supplies the work management around it, and it is worth reading next to the Codex-specific tooling in the same developer-tooling phase.</p>
+<h2>Getting Started</h2>
+<p>There is no single install path by design. The documented options are to implement Symphony from the specification, or to run the Elixir reference implementation:</p>
+<pre><code class="language-bash">git clone https://github.com/openai/symphony.git
+cd symphony
+# follow elixir/README.md for environment setup and run instructions
+</code></pre>
+<p>The repository's own suggested workflow is to hand the setup or the implementation to a coding agent: implement Symphony per SPEC.md in a language of your choice, or set up the Elixir implementation per elixir/README.md. Expect to supply your own agent runtime, tracker credentials and repository access.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Board-driven implementation: point it at a Linear board and let isolated agent runs take items through to a reviewable pull request without a human watching each session.</li>
+<li>Harness practice adoption: read SPEC.md and the Elixir reference implementation as a worked example of moving from supervising agents to managing work.</li>
+<li>Custom orchestrator build: use the specification as the contract for implementing a work-item orchestrator in your own language and against your own tracker.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Shifts the human's job from supervising sessions to accepting work, which is the only version of multi-agent development that scales past a few parallel tasks.</li>
+<li>Proof-of-work artefacts, including CI status, complexity analysis and a walkthrough video, make an autonomous run auditable instead of a claim.</li>
+<li>Specification-first distribution means you can implement it in your own language and against your own tracker rather than adopting a fixed runtime.</li>
+<li>Apache-2.0 licensed and explicitly aimed at trusted internal environments, which matches how a team would pilot it.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The README is unambiguous that this is a low-key engineering preview for trusted environments, so nothing here should be read as a supported product with an SLA, a security model or a compatibility promise. It requires write access to your forge and your tracker, and it lets agents land pull requests, so the blast radius of a misconfigured preview is your repository history. The concrete implementation is not a given: with a spec and an experimental Elixir reference, every deployment differs, which makes bugs hard to report and fixes impossible to share. The harness engineering prerequisite means a team without those practices in place gets a workflow that exposes the gaps rather than solving them, and the demonstration relies on a single tracker integration, so Linear is the path of least resistance and others are unspecified.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/agent-systems as the work-management layer above coding agents, and it should be read alongside the coding agents in content/projects/dx-and-tooling that it spawns and the forge and CI tooling it defers to. The batch-oriented orchestrators in content/projects/orchestration are the closest comparison, with the difference that Symphony's unit of work is a pull request rather than a task dependency. It sits downstream of the framework entries in content/projects/framework, which supply the agent implementations it assumes exist. If your question is whether you need this at all, the honest test is whether you already run several agents in parallel and lose time supervising them.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/openai/symphony" rel="noopener noreferrer nofollow" target="_blank">GitHub — openai/symphony</a></li>
+<li><a href="https://github.com/openai/symphony/blob/main/SPEC.md" rel="noopener noreferrer nofollow" target="_blank">Specification — SPEC.md</a></li>
+<li><a href="https://openai.com/index/open-source-codex-orchestration-symphony/" rel="noopener noreferrer nofollow" target="_blank">Announcement — open-source Codex orchestration</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

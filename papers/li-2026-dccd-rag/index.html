@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dual-Confidence Contrastive Decoding for Retrieval-Augmented Generation · AI Arsenal</title>
+    <meta name="description" content="Uses document- and token-level confidence to suppress conflicting retrieved evidence during training-free RAG decoding." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-dccd-rag/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dual-Confidence Contrastive Decoding for Retrieval-Augmented Generation · AI Arsenal">
+    <meta property="og:description" content="Uses document- and token-level confidence to suppress conflicting retrieved evidence during training-free RAG decoding.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-dccd-rag/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Dual-Confidence Contrastive Decoding for Retrieval-Augmented Generation · AI Arsenal">
+    <meta name="twitter:description" content="Uses document- and token-level confidence to suppress conflicting retrieved evidence during training-free RAG decoding.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dual-Confidence Contrastive Decoding for Retrieval-Augmented Generation · AI Arsenal","description":"Uses document- and token-level confidence to suppress conflicting retrieved evidence during training-free RAG decoding.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-dccd-rag/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Dual-Confidence Contrastive Decoding for Retrieval-Augmented Generation</h1><p class="ssg-lede">Uses document- and token-level confidence to suppress conflicting retrieved evidence during training-free RAG decoding.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Dual-Confidence Contrastive Decoding (DCCD) addresses a specific multi-document RAG problem: the retrieved bundle contains stale, noisy, or mutually inconsistent evidence, and the model must decide which document-conditioned continuation to trust. The method changes decoding rather than retraining the retriever or language model.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Many RAG evaluations assume that more retrieved context is harmless. In an enterprise search system, contradictory versions and near-duplicate documents are normal, so a method that makes source conflict explicit is worth tracking. The paper is useful as a hypothesis for conflict-heavy retrieval, not as a reason to add extra decoding passes to every RAG request.</p>
+<h2>Core Contribution</h2>
+<p>The authors introduce DRQA, a factual-conflict QA benchmark whose enterprise-specific facts are not recoverable from the model’s internal knowledge, and DCCD, a training-free decoding method. DCCD estimates whether a document is sufficient at the document level and whether it supports the next token at the token level, then uses the confidence margin to select positive and negative document-conditioned streams.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The paper reports that DCCD has the best average result among the compared full-context and contrastive-decoding baselines on DRQA and its standard multi-document QA tests (2026).</li>
+<li>The largest reported gains occur on DRQA, where the retrieved documents are deliberately constructed to contain factual conflict (2026).</li>
+<li>The result is a decoding comparison within the paper’s setup, not evidence that DCCD dominates on every corpus or model (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>DRQA creates questions over synthetic enterprise facts so the answer must be grounded in the retrieved documents. The study compares full-context generation with contrastive-decoding baselines and the two confidence signals used by DCCD. This isolates intra-context conflict from the separate problem of a model’s parametric knowledge disagreeing with retrieval.</p>
+<h2>Practical Applicability</h2>
+<p>Use the design when a retrieval system has version conflicts, competing sources, or deep-research bundles. First log document identity and contradiction cases; then compare DCCD with reranking, source filtering, and explicit citation selection under the same token, latency, and context budgets.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>DRQA uses synthetic enterprise facts, so its conflict structure may be cleaner than a production corpus. Confidence estimates can be correlated with document length, formatting, or model quirks, and extra document-conditioned streams add latency and memory pressure. The preprint has not been independently reproduced here.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Re-run DRQA with the paper’s exact model and prompts, then test versioned real-world documents containing both corroborating and contradictory evidence. Report answer accuracy, citation correctness, latency, and cases where confidence gating suppresses the only valid minority source.</p>
+<h2>Relation to the Arsenal</h2>
+<p>DCCD complements RAG retrieval, reranking, source governance, and inference-efficiency work. It belongs in the retrieval-and-memory research layer because its main decision is how evidence from the retrieved set is consumed.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.00570" rel="noopener noreferrer nofollow" target="_blank">Primary source</a></li>
+<li><a href="https://arxiv.org/pdf/2607.00570" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

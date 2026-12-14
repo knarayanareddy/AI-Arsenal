@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PocketFlow · AI Arsenal</title>
+    <meta name="description" content="A hundred-line Python LLM framework whose Node, Flow, and nested-Flow primitives express multi-agent, RAG, and workflow patterns" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/pocketflow/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PocketFlow · AI Arsenal">
+    <meta property="og:description" content="A hundred-line Python LLM framework whose Node, Flow, and nested-Flow primitives express multi-agent, RAG, and workflow patterns">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/pocketflow/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="PocketFlow · AI Arsenal">
+    <meta name="twitter:description" content="A hundred-line Python LLM framework whose Node, Flow, and nested-Flow primitives express multi-agent, RAG, and workflow patterns">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PocketFlow · AI Arsenal","description":"A hundred-line Python LLM framework whose Node, Flow, and nested-Flow primitives express multi-agent, RAG, and workflow patterns","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/pocketflow/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>PocketFlow</h1><p class="ssg-lede">A hundred-line Python LLM framework whose Node, Flow, and nested-Flow primitives express multi-agent, RAG, and workflow patterns</p><div class="ssg-body"><h2>Overview</h2>
+<p>PocketFlow is a single Python file of roughly 100 lines containing three concepts: Node, a callable with a parameter plus successor wiring; Flow, which manages the graph by having each node's successor be the next node; and the ability to nest a Flow inside a Node so a subflow behaves as one step. That is the whole abstraction, and the README argues it is sufficient: multi-agent, workflow orchestration, RAG, and agentic coding patterns all compose from connect and two_or_parallel orchestration primitives. The library declares zero dependencies and zero vendor lock-in, and installation is either pip install pocketflow or copying the source file directly into a project - the README treats the copy as a legitimate install path. Port implementations exist for TypeScript, Java, C++, Go, Rust, and PHP as separate repositories.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether a multi-agent pattern warrants a framework. Most agent work that looks like it needs orchestration actually needs five nodes, two edges, and a loop - and a framework adds a dependency, an upgrade surface, and a learning curve to express that. PocketFlow's argument is that the graph abstraction is so thin that composing patterns is reading the source, and that agents can generate correct code against it because there is almost no API to get wrong. Nesting a Flow inside a Node is the load-bearing idea: it is what turns a flat graph into modular sub-workflows without a separate orchestrator concept.</p>
+<h2>Architecture</h2>
+<p>Node is the unit of work: it defines its own logic and holds a successor reference set at instantiation. Flow is a registry of nodes plus the machinery to start from an entry node and follow successors until none remain, and the connect method wires predecessor to successor. Flow exposes two_or_parallel, which runs downstream nodes either sequentially or concurrently, and that single primitive is what expresses branching, fan-out, and aggregation. Nesting works by letting a Flow's run be invoked from inside a Node's exec, so the inner graph is opaque to the outer one and can be reused as a component. Because there is no retry, checkpoint, tracing, or schema layer, the composition happens entirely in your own code, which is the tradeoff the README's comparison table against LangChain-style frameworks is making.</p>
+<h2>Ecosystem Position</h2>
+<p>PocketFlow competes with LangChain, LlamaIndex, CrewAI, and AutoGen on the same agent-orchestration ground while claiming the opposite trade: no wrappers, no abstractions, no dependencies, and a line count roughly two orders of magnitude smaller. Compared with LangChain's agent, chain, and per-provider wrappers, it offers nothing ready-made - you write the provider call, the memory handling, and the error handling yourself. It overlaps with the other minimal-framework entries in content/projects/frameworks, particularly the from-scratch teaching material that makes the same no-abstraction argument, and it is an alternative to importing a framework when your flow genuinely is small. It composes with anything: model access comes from content/projects/inference-engines and tools from content/projects/data-and-retrieval, with no integration layer in between.</p>
+<h2>Getting Started</h2>
+<p>Install from PyPI or copy the single source file into your project; the copy path is an intended usage, not a workaround.</p>
+<pre><code class="language-bash">pip install pocketflow
+# or vendor it directly
+curl -O https://raw.githubusercontent.com/The-Pocket/PocketFlow/main/pocketflow/__init__.py
+</code></pre>
+<p>Then read docs at the-pocket.github.io/PocketFlow, where the design-pattern pages cover agents, multi-agent systems, workflows, and RAG as compositions of the same primitives.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Prototype an agent pattern in an afternoon: express the flow as Node, Flow, and connect, then judge whether a real framework is warranted.</li>
+<li>Ship a small production flow: vendor one file with zero dependencies into a locked-down or audited environment.</li>
+<li>Teach orchestration: show a reader the two_or_parallel primitive and let them build branching, fan-out, and nesting themselves.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The entire abstraction is readable in one sitting, so you can debug an agent by reading its source.</li>
+<li>Zero dependencies and an explicit copy-the-file install path, which solves supply-chain review and air-gapped deployment.</li>
+<li>Flow-in-Node nesting makes modular sub-workflows a language feature rather than an architectural convention.</li>
+<li>Two orchestration primitives cover branching, parallelism, and aggregation, which is a small surface to reason about.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Everything a framework would have provided is your problem: retries, timeouts, state persistence, checkpointing, tracing, structured output validation, and provider error handling are all absent by design. A hundred lines is not a benchmark of fitness, and patterns that genuinely need durability will outgrow it without warning, since there is no layer telling you that you have hit the ceiling. There are no tests to speak of and no semantic versioning guarantee, so an upstream change can alter behavior on a library you thought was settled. The TypeScript, Java, C++, Go, Rust, and PHP versions are separate repositories whose fidelity to the Python original is unverified.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This framework-phase entry occupies the minimal end of the sibling content/projects/frameworks phase, and the contrast with the heavier harnesses catalogued there is the point of including it. It defines no storage, so anything retrieved comes from content/projects/data-and-retrieval, and it hosts nothing, so every model call in your flow resolves through content/projects/inference-engines. With no tracing built in, an agent built on PocketFlow has nothing to evaluate until you add instrumentation from content/projects/benchmark-and-eval yourself.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/The-Pocket/PocketFlow" rel="noopener noreferrer nofollow" target="_blank">Repository</a></li>
+<li><a href="https://the-pocket.github.io/PocketFlow/" rel="noopener noreferrer nofollow" target="_blank">Documentation and design patterns</a></li>
+<li><a href="https://pypi.org/project/pocketflow/" rel="noopener noreferrer nofollow" target="_blank">PyPI package</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

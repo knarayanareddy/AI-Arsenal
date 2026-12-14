@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stagehand · AI Arsenal</title>
+    <meta name="description" content="Browser agent SDK whose observe() returns real CSS selectors so credentials never reach the model" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/stagehand/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Stagehand · AI Arsenal">
+    <meta property="og:description" content="Browser agent SDK whose observe() returns real CSS selectors so credentials never reach the model">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/stagehand/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Stagehand · AI Arsenal">
+    <meta name="twitter:description" content="Browser agent SDK whose observe() returns real CSS selectors so credentials never reach the model">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Stagehand · AI Arsenal","description":"Browser agent SDK whose observe() returns real CSS selectors so credentials never reach the model","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/stagehand/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Stagehand</h1><p class="ssg-lede">Browser agent SDK whose observe() returns real CSS selectors so credentials never reach the model</p><div class="ssg-body"><h2>Overview</h2>
+<p>Stagehand is a browser automation SDK built by Browserbase around three verbs. observe() takes a natural-language description and returns real selectors for the matching elements, which is what lets you keep secrets out of the prompt: you fill a password field with page.locator(...).fill(process.env.APP_PASSWORD) and the credential never becomes a token. act() performs an interaction and re-resolves its target at execution time, so a layout change degrades to a re-plan rather than a crash. extract() takes an instruction plus a Zod or Pydantic schema and returns validated data. The browser handle is yours - a local Chromium launched with a persistent userDataDir, or a hosted browser - and the README shows both TypeScript and Python entry points.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision in browser automation is where the model meets the page. The screenshot-first approach throws away the DOM and is slow and brittle; the pure-selector approach breaks on every redesign and needs constant maintenance. Stagehand splits the two: the model is used to find elements and then real selectors do the work, so the expensive reasoning happens once per target rather than once per pixel. That also fixes the security problem, since a password typed into a field the model only located - rather than one the model read from a screenshot - never has to be in the context window.</p>
+<h2>Architecture</h2>
+<p>The SDK sits on top of a Playwright-compatible browser handle, which is why localBrowser.launch with a userDataDir is enough to get a persistent profile and cookies survive across runs. Stagehand.create attaches a model - the README example uses an openai/gpt-5.4-mini-style identifier with an API key - and each verb issues a request that returns structured data rather than prose. observe() returns selector strings, which you hand straight to page.locator. act() resolves and performs in one step, which is where the self-healing behaviour comes from, because the resolution happens against the current DOM rather than against a cached plan. extract() combines a read of the page with schema validation, so downstream code gets typed fields and a shape failure is a validation error rather than a parsing bug.</p>
+<h2>Ecosystem Position</h2>
+<p>Stagehand competes with Playwright and Puppeteer, which are deterministic drivers where you write the selector yourself, and the trade is explicit: Stagehand re-plans, Playwright replays. It overlaps with browser-use, which also drives a browser from natural language, though that project leans on its own agent loop and element extraction while this one hands you three composable calls. Compared with page-agent, which runs in-page and manipulates text-based DOM without a browser driver, Stagehand needs a real browser session and gets authenticated state and form interaction for free. It complements the ingestion tools such as crawl4ai and firecrawl rather than replacing them, since those target anonymous page reads while this one is built around a signed-in session.</p>
+<h2>Getting Started</h2>
+<p>Install the package and the browser it drives, then resolve a target before acting on it:</p>
+<pre><code class="language-bash">npm install @browserbasehq/stagehand zod
+npx playwright install chromium
+</code></pre>
+<p>The README's opening example launches localBrowser with a userDataDir of ./browser-data, calls Stagehand.create with a model name and API key, then uses observe, act and extract against the live page.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Authenticated extraction: sign in once into a billing portal, keep the session in a userDataDir, then extract invoices on a schedule with a typed schema.</li>
+<li>Form-heavy internal tools: drive a twenty-click ERP or CRM procedure in plain language, with the model only resolving the control at each step.</li>
+<li>Redesign-tolerant scripts: keep a natural-language step when the vendor ships a layout change, because act() re-resolves instead of replaying a stale selector.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>observe() returns real selectors, which keeps credentials and other secrets out of the model context entirely.</li>
+<li>Persistent userDataDir means an authenticated session is a normal run rather than a login-flow re-execution each time.</li>
+<li>extract() validates against a schema, so a shape change surfaces as a typed error rather than a downstream mystery.</li>
+<li>act() re-resolves at call time, which is what makes scripts survive vendor redesigns better than recorded coordinates.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Every verb costs a model call, so a thirty-step procedure is thirty decisions and thirty times the latency and spend; this is not a free replacement for a deterministic Playwright script. Model calls carry the page's text to a provider, so PII handling and data-residency become your decision rather than the SDK's. The Python and TypeScript surfaces are not identical, so porting logic between them is real work. Reliability on ambiguous phrasing is bounded by the underlying model, and there is no published pass rate for the observe step, so self-heals should be read as a design property rather than a guarantee.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an agent-systems phase entry and the closest thing in the folder to an extraction-focused browser tool. Contrast it with browser-use in the same phase, which is a fuller autonomous agent loop, and with page-agent, which needs no browser driver at all. It complements the ingestion layer in content/tools/data-ingestion - crawl4ai, firecrawl, trafilatura - for anonymous page reads, and pairs with the dev-experience MCP servers such as chrome-devtools-mcp when you want raw DevTools data rather than a model in the loop. The inference engines underneath are whatever provider you point the model field at.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/browserbase/stagehand" rel="noopener noreferrer nofollow" target="_blank">GitHub - browserbase/stagehand</a></li>
+<li><a href="https://stagehand.dev" rel="noopener noreferrer nofollow" target="_blank">Docs - stagehand.dev</a></li>
+<li><a href="https://github.com/browserbase/stagehand#readme" rel="noopener noreferrer nofollow" target="_blank">Quickstart and TypeScript/Python examples in the README</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

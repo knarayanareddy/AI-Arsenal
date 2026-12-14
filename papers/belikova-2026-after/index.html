@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation · AI Arsenal</title>
+    <meta name="description" content="Introduces AFTER, a 382-task benchmark for testing whether procedural skills learned by agents transfer across tasks, roles, and model backbones." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/belikova-2026-after/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation · AI Arsenal">
+    <meta property="og:description" content="Introduces AFTER, a 382-task benchmark for testing whether procedural skills learned by agents transfer across tasks, roles, and model backbones.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/belikova-2026-after/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation · AI Arsenal">
+    <meta name="twitter:description" content="Introduces AFTER, a 382-task benchmark for testing whether procedural skills learned by agents transfer across tasks, roles, and model backbones.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation · AI Arsenal","description":"Introduces AFTER, a 382-task benchmark for testing whether procedural skills learned by agents transfer across tasks, roles, and model backbones.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/belikova-2026-after/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation</h1><p class="ssg-lede">Introduces AFTER, a 382-task benchmark for testing whether procedural skills learned by agents transfer across tasks, roles, and model backbones.</p><div class="ssg-body"><h2>Overview</h2>
+<p>AFTER studies procedural memory: reusable skills or instructions that an agent extracts from previous executions and applies to later workplace tasks. The central question is not whether a skill improves the task that created it, but whether it transfers when the task, role, or model backbone changes.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Skill libraries are becoming a common agent architecture, but they can quietly overfit to one model’s traces or one team’s workflow. AFTER gives engineers a vocabulary for measuring portability and specialization before putting an evolved skill into a shared catalog.</p>
+<h2>Core Contribution</h2>
+<p>The benchmark contains 382 realistic enterprise-style tasks across six professional roles and 22 procedural skills. It separates local improvement, cross-task transfer, cross-role transfer, and cross-model generalization, allowing a skill to be useful locally while still being classified as brittle or specialized elsewhere.</p>
+<h2>Key Results</h2>
+<ul>
+<li>A single refinement round improves aggregate performance by 3.7–6.7 points in the reported industrial-workflow experiments (2026).</li>
+<li>Skills evolved from diverse multi-model execution traces reach 73.1% cross-model test accuracy, outperforming the single-model trace sources in the stated setup (2026).</li>
+<li>Some skills transfer broadly while others specialize to role-specific workflows and lose effectiveness under transfer (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The study evolves procedural skills from execution traces, then evaluates them across task, role, and model-backbone splits. This makes trace composition a controlled variable rather than mixing every skill source into one training set. The benchmark’s enterprise framing is practical, but the exact task construction and skill-evolution prompts determine what “transfer” measures.</p>
+<h2>Practical Applicability</h2>
+<p>Evaluate an agent skill library on the task that created each skill, nearby tasks, different roles, and a different model provider. Track success, edits, permissions, stale instructions, and rollback cost. Promote a skill only when its transfer benefit outweighs the risk that it encodes a model- or role-specific shortcut.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The tasks are benchmark instances rather than an organization’s full workflow distribution, and skill transfer can be confounded by trace quality, prompt format, and model familiarity. A skill that transfers behaviorally can still leak sensitive procedures or credentials. The reported results are not independently reproduced here.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Create a held-out organizational task set with role and permission boundaries, then compare single-model, multi-model, and human-authored skills. Measure stale-skill detection, deletion, provenance, and performance under model upgrades as well as raw transfer accuracy.</p>
+<h2>Relation to the Arsenal</h2>
+<p>AFTER connects procedural memory, agent skills, evaluation, and governance. It complements memory systems by testing whether remembered procedures remain useful beyond the trace distribution that produced them.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2606.23127" rel="noopener noreferrer nofollow" target="_blank">Primary source</a></li>
+<li><a href="https://arxiv.org/html/2606.23127v1" rel="noopener noreferrer nofollow" target="_blank">HTML paper</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

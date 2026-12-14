@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>onnx · AI Arsenal</title>
+    <meta name="description" content="Versioned serialization format and operator schema for ML graphs, plus checker and shape-inference tooling" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/onnx-onnx/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="onnx · AI Arsenal">
+    <meta property="og:description" content="Versioned serialization format and operator schema for ML graphs, plus checker and shape-inference tooling">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/onnx-onnx/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="onnx · AI Arsenal">
+    <meta name="twitter:description" content="Versioned serialization format and operator schema for ML graphs, plus checker and shape-inference tooling">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"onnx · AI Arsenal","description":"Versioned serialization format and operator schema for ML graphs, plus checker and shape-inference tooling","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/onnx-onnx/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>onnx</h1><p class="ssg-lede">Versioned serialization format and operator schema for ML graphs, plus checker and shape-inference tooling</p><div class="ssg-body"><h2>Overview</h2>
+<p>onnx defines a protobuf-serialised model format built from a GraphProto of NodeProto operators, ValueInfoProto type/shape annotations, and TensorProto initializers holding the weights, with a top-level ModelProto carrying an opset_import table that pins the operator version each node was written against. The Python package ships onnx.helper for building graphs programmatically, onnx.checker for structural validation, onnx.shape_inference for propagating dimensions, onnx.numpy_helper and onnx.reference for interop with NumPy and a pure-Python operator reference implementation, and the onnxscript package for expressing graphs in Python source. Opset versioning is the central discipline: opset 1.8 is effectively the floor for modern use, 13 introduced a series of shape and Reduce semantics changes, and 17 through 23 cover the quantised linear-algebra operators. Large models must move weights out of the single protobuf into an external data file referenced by TensorProto.external_data.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is artifact portability across a runtime boundary you do not control. Without a shared format, a model trained in framework X has to be re-exported and separately validated for every target runtime, and the failure surfaces late — at the deployment step, on the target hardware, with a different accuracy number. onnx moves that risk to export time: a graph that passes onnx.checker and shape inference is a graph whose structural assumptions every conformant runtime agrees on, so the same bytes can be handed to a server team, an edge device vendor, and a hardware compiler without three separate conversions.</p>
+<h2>Architecture</h2>
+<p>The format is a graph IR, not a runtime. A ModelProto holds a single GraphProto whose nodes reference named values; initializers supply constant tensors, and ValueInfoProto entries attach dtype and shape to every intermediate so consumers can plan memory before executing. The checker walks the graph verifying that every input is produced or declared and that each node's attributes type-check against its operator's schema, including version-conditional field constraints. Shape inference is a separate multi-pass analysis that propagates dimensions through each operator, inserts inferred ValueInfoProto entries, and can expand subgraphs so control flow is analysable. On top of this sits the exporter ecosystem: torch.onnx.export in PyTorch, tf2onnx from TensorFlow, skl2onnx for scikit-learn, and onnxmltools for converters, each of which lowers its framework graph to standard or custom-domain ONNX nodes. Weights above 2 GB must be externalised, and initializers can be re-pointed to a memmap'd file without rewriting the graph.</p>
+<h2>Ecosystem Position</h2>
+<p>onnx is a format, so it does not compete with runtimes; it competes with the older serialisation conventions it replaced. It is a direct alternative to TorchScript, whose Python-bound graph froze a framework version into the artifact, and to TensorFlow SavedModel or the Core ML protobuf schema, which are tied to their own ecosystems. ONNX Runtime is the reference consumer of the format, but onnx.ai/onnxruntime and TensorRT are the deploy-side options where speed matters, and OpenVINO, MNN, ncnn, and Core ML tooling are the other backends. Compared to XLA or NVRTC as a portability target, onnx is a graph interchange standard rather than a just-in-time compiler, and it complements rather than duplicates vllm or sglang, which serve token generation through their own model runners.</p>
+<h2>Getting Started</h2>
+<p>Export a trained PyTorch model, then validate that the graph is structurally sound before anyone tries to run it:</p>
+<pre><code class="language-bash">pip install onnx onnxruntime
+</code></pre>
+<pre><code class="language-python">import torch, onnx
+from onnx.checker import check_model
+
+model = torch.nn.Linear(8, 2).eval()
+dummy = torch.randn(1, 8)
+torch.onnx.export(
+    model, (dummy,), "linear.onnx",
+    input_names=["x"], output_names=["logits"],
+    dynamic_axes={"x": {0: "batch"}, "logits": {0: "batch"}},
+    opset_version=17,
+)
+check_model("linear.onnx")
+</code></pre>
+<p>Then sanity-check numerics against PyTorch with onnxruntime.InferenceSession before optimising for any hardware backend.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Shipping a trained model into a C++ or Java service that has no Python runtime and no framework licence, by exporting once and consuming with ONNX Runtime.</li>
+<li>Building a model registry where a build gate runs onnx.checker plus shape inference to reject exports with dynamic-shape or op-version mismatches before release.</li>
+<li>Handing a graph to hardware tooling for fusion — TensorRT, OpenVINO, or a vendor compiler — which reads ONNX as its canonical input rather than a framework checkpoint.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Operator semantics are pinned by opset version, so an artifact's behaviour is reproducible independent of the exporting framework's release cadence.</li>
+<li>The checker and shape-inference pass catch structural and dimensional errors at export time instead of at the target deployment.</li>
+<li>A large body of converters exists (torch.onnx, tf2onnx, skl2onnx, onnxmltools), making it a common denominator for heterogenous model estates.</li>
+<li>External-data initialisers keep multi-gigabyte weights out of the protobuf and allow memory-mapped loading.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Coverage is the recurring trap. Operators added by a framework faster than the opset absorbs them export as custom-domain nodes that no standard runtime implements, and quantised ops such as the QLinear* and MatMulInteger family have uneven backend coverage, so an INT8 export may load but fall back or fail. Control flow written with Python branching does not map cleanly, and dynamic shapes force an eager-mode contract that many backends optimise poorly. ONNX itself is only the format: there is no execution, scheduling, or serving layer, and you still need ONNX Runtime or a vendor runtime. Converter versions lag framework releases, so you will occasionally pin an older torch during export, and an Apache-2.0 format licence does not clear the licences of the weights inside it.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry is the format contract that sits between content/projects/inference-engines entries such as onnxruntime, nvidia-tensorrt, and openvino — those consume what onnx defines. On the training side, huggingface-transformers and the serving entries in content/projects/inference-engines assume the runtime has already resolved graph semantics. For local CPU inference of language models, llama-cpp and ollama take a different path that bypasses graph IR entirely, which is worth reading next to understand what the format buys and costs.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://onnx.ai/onnx/" rel="noopener noreferrer nofollow" target="_blank">ONNX documentation and operator sets</a></li>
+<li><a href="https://github.com/onnx/onnx" rel="noopener noreferrer nofollow" target="_blank">ONNX GitHub repository</a></li>
+<li><a href="https://onnxruntime.ai/docs/" rel="noopener noreferrer nofollow" target="_blank">ONNX Runtime documentation</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (21,539 stars, last commit 2026-09-27, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

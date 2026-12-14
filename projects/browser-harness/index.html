@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>browser-harness · AI Arsenal</title>
+    <meta name="description" content="Python harness that attaches a coding agent to your real Chrome over an editable CDP websocket and lets the agent write reusable helpers" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/browser-harness/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="browser-harness · AI Arsenal">
+    <meta property="og:description" content="Python harness that attaches a coding agent to your real Chrome over an editable CDP websocket and lets the agent write reusable helpers">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/browser-harness/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="browser-harness · AI Arsenal">
+    <meta name="twitter:description" content="Python harness that attaches a coding agent to your real Chrome over an editable CDP websocket and lets the agent write reusable helpers">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"browser-harness · AI Arsenal","description":"Python harness that attaches a coding agent to your real Chrome over an editable CDP websocket and lets the agent write reusable helpers","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/browser-harness/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>browser-harness</h1><p class="ssg-lede">Python harness that attaches a coding agent to your real Chrome over an editable CDP websocket and lets the agent write reusable helpers</p><div class="ssg-body"><h2>Overview</h2>
+<p>Browser Harness gives a coding agent direct control of your real browser through a single editable Chrome DevTools Protocol websocket rather than a fresh Playwright context. Its distinguishing mechanism is that src/browser_harness/ is protected while the agent writes reusable Python helpers into its own workspace directory, so each task can leave behind a new capability. A SKILL.md teaches the agent the browser workflow, install.md handles the connection, and the helpers are also exposed as MCP tools over stdio by browser-harness-mcp so any MCP client can drive the same helpers without writing a second CDP layer.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The gap this fills is login state. Nearly every real web task depends on an authenticated session, and handing an agent your everyday browser profile is what makes that possible, but it also means the agent has to learn each site's shape. Self-writing helpers convert that learning into accumulating code instead of repeated token spend, which is the design bet behind the project's write-up on web agents that actually learn. The cost is that the agent is modifying its own tooling inside your session, so the protected-source boundary matters.</p>
+<h2>Architecture</h2>
+<p>Installation wires a skill file into the coding agent that instructs it to register <code>browser-harness skill</code> and connect to the browser; the connection itself is a CDP websocket to the running Chrome instance after remote debugging is enabled. The MCP server, exposed as browser-harness-mcp over stdio, surfaces the same control helpers as tools so Claude Code, Cursor, Devin or any other MCP client can consume them. Helper code the agent writes lands in a per-agent workspace path while the library under src/browser_harness/ stays read-only, which is what keeps a buggy generated helper from corrupting the harness itself. Local browser recordings are an opt-in preference preserved across upgrades.</p>
+<h2>Ecosystem Position</h2>
+<p>Where browser-use and Stagehand spawn their own managed browser instances, browser-harness deliberately attaches to yours, so it competes with them on task completion while differing on session model and on whether the tooling is editable at runtime. It overlaps with agent-browser tooling in content/projects/agent-systems because both wrap CDP, but it is an MCP server plus a skill rather than a Python library you import, and it complements the browser entries in that phase by giving a coding agent the driver instead of replacing the coding agent. Compared with content/projects/frameworks entries such as LangGraph, there is no graph here; the loop belongs to whatever agent you paste the setup prompt into.</p>
+<h2>Getting Started</h2>
+<p>The documented path is a setup prompt you paste into Claude Code or Codex, which installs the package with uv under Python 3.12, registers the skill and connects to your browser:</p>
+<pre><code class="language-bash">uv tool install browser-harness
+# then inside your coding agent run: browser-harness skill
+# and open chrome://inspect/#remote-debugging to tick remote debugging
+</code></pre>
+<p>Ask whether local browser recordings should be enabled; the default is no and your choice is preserved on upgrade.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Logged-in personal workflows: pull your own latest posts or download media from an account you are already signed into, with no re-authentication step.</li>
+<li>Accumulating site knowledge: after the agent writes a helper for a specific page structure, subsequent tasks on the same site start from that helper rather than rediscovery.</li>
+<li>Driving the browser from any MCP client: register browser-harness-mcp with stdio and let a non-Python client issue the same CDP operations.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Uses your existing authenticated Chrome profile, which removes the single hardest part of real browser automation.</li>
+<li>Helpers written during one task persist as code, so capability accumulates instead of being re-derived per run.</li>
+<li>The core library is protected while generated helpers live in a workspace, giving a real boundary between tool and tooling.</li>
+<li>Ships an MCP stdio server, so it plugs into clients that are not Python at all.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Attaching to your everyday browser is a genuine security tradeoff: the agent acts with your live sessions and your cookies, so a compromised helper has real reach. Chrome must be started with remote debugging enabled through a manual checkbox, which is a persistent friction point and a documented step people get wrong. Parallelism is explicitly out of scope and is pushed to the paid Browser Use Cloud, so this is a single-session tool by design. A personal profile is also a fragile automation target: site redesigns and anti-bot measures can break helpers generated against yesterday's DOM. There are roughly 400 open issues on an 18k-star repository, which suggests active but noisy development.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the browser-automation member of content/projects/agent-systems, and it differs from the coding agents in the same phase by handing control outward to a real browser rather than inward to a repository. Compare it against browser-use and Stagehand in that phase, and against open-codex-computer-use for desktop-level rather than browser-level control. If the browser work needs to be part of a larger pipeline, the orchestration options live in content/projects/frameworks, while anything you run at scale on many browsers belongs closer to the serving concerns in content/projects/inference-engines and their hosted counterparts.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/browser-use/browser-harness" rel="noopener noreferrer nofollow" target="_blank">GitHub — browser-use/browser-harness</a></li>
+<li><a href="https://github.com/browser-use/browser-harness/blob/main/install.md" rel="noopener noreferrer nofollow" target="_blank">Setup instructions — install.md</a></li>
+<li><a href="https://browser-harness.com" rel="noopener noreferrer nofollow" target="_blank">Project site — browser-harness.com</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

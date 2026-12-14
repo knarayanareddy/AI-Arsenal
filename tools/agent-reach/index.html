@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Reach · AI Arsenal</title>
+    <meta name="description" content="Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/agent-reach/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent Reach · AI Arsenal">
+    <meta property="og:description" content="Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/agent-reach/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent Reach · AI Arsenal">
+    <meta name="twitter:description" content="Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Reach · AI Arsenal","description":"Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/agent-reach/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent Reach</h1><p class="ssg-lede">Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site</p><div class="ssg-body"><h2>Overview</h2>
+<p>Agent Reach installs a command-line tool plus agent-facing skill files so an AI coding assistant can reach the open web. The design principle stated in the README is that the integration method for any platform will change over time, and the project absorbs that churn on the user's behalf - each channel has a preferred path and a fallback, and when one dies the maintainer swaps it. Coverage spans plain web page reading, YouTube subtitles and search, RSS and Atom feeds, semantic web search over MCP, GitHub including private repositories and issue and PR creation, Twitter, Bilibili, Reddit, Facebook, Instagram, Xiaohongshu, LinkedIn, Boss Zhipin, V2EX, Xueqiu and podcast transcription. Installation and update are both delivered as a single prompt aimed at the agent rather than a command you run, and the README explicitly warns against installing the same-named package from PyPI because it is not this project.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The problem is asymmetric effort: making an agent read a tweet takes a day, making it read a platform that blocks datacenter IPs reliably takes weeks of intermittent maintenance, and the breakage is silent until a task fails. Consolidating that behind one CLI means the maintenance cost is paid once by someone who wants to maintain it, and the diagnostic command turns an opaque failure into a list of which channels are down. The tradeoff is that you now depend on a single-maintainer tool for capability you could have built narrowly yourself, and on upstream tools whose interfaces are not contractually stable.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Zero API spend for most channels, since the upstream tools are open source and the documented marginal cost is a low-cost server proxy only when you deploy remotely.</li>
+<li>A preferred-plus-fallback path per platform means a single upstream tool breaking is a maintainer problem rather than a user outage.</li>
+<li>The doctor command turns a class of silent, hard-to-diagnose failures into a status list you can act on directly.</li>
+<li>Cookies and tokens stay local, and the code is MIT licensed so the whole integration path is auditable.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The project is a Python package whose install path writes a CLI plus agent skill files into the directories Claude Code, Cursor and similar tools read. Channels are implemented by delegating to existing open-source tools rather than reimplementing scraping: yt-dlp handles video and subtitles, feedparser handles RSS, gh handles GitHub, Exa supplies semantic search over MCP, and platform-specific CLIs including bili-cli, rdt-cli and OpenCLI cover the Chinese and Western social platforms. Credentials live in a local config directory as cookies or tokens, and the tool deliberately will not perform a login on your behalf where that would mean reading a session it was not given - the README is explicit that users export cookies manually, and that the configure command does not inject cookies into a browser. Diagnosis is a first-class command that probes each configured channel and reports status, which is the mechanism that turns a failed fetch into an actionable message. Uninstall is symmetrical, with a dry-run and a keep-config flag.</p>
+<h2>Getting Started</h2>
+<p>Installation is delivered as a prompt you hand to the agent rather than a command you memorise:</p>
+<pre><code class="language-bash">agent-reach install
+agent-reach doctor
+</code></pre>
+<p>By default install only checks the environment and writes no configuration; pass --system only when you explicitly want system packages installed and Exa wired in over MCP. Update is the same shape through the update prompt in the repository docs.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Cross-platform research from one agent: ask for public sentiment on a product across Twitter, Reddit and Xiaohongshu without provisioning three API keys.</li>
+<li>Video and feed ingestion: pull subtitles from a YouTube or Bilibili tutorial and read RSS or Atom sources so a briefing assembles from mixed media.</li>
+<li>Triage a broken integration: run the doctor command to learn which channel died after a platform change, then act on the specific one instead of debugging the whole stack.</li>
+</ol>
+<h2>Strengths</h2>
+<p>It competes with paid scraping and search APIs - Exa is one of its own dependencies, and services selling the same outcome attach an SLA - and the difference is entirely cost and maintenance responsibility. It overlaps with the ingestion tools in content/tools/data-ingestion such as unstructured or trafilatura for the plain-HTML case, but reaches well past document parsing into the authenticated and anti-bot platforms a general scraper will not touch. Compared with browser-automation entries such as browser-use or stagehand, which drive a real browser for anything, this is a set of purpose-built narrow adapters: cheaper and faster for a known site, hopeless for an unknown one. It complements entries in content/projects/agent-systems by supplying a capability most of them lack rather than replacing the agent itself.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The reliability ceiling is set by platforms that actively resist automation, and the README is candid that several channels have no zero-configuration path at all because anonymous interfaces have been closed. Several integrations depend on reusing a browser session you control, which makes the setup personal rather than reproducible and puts it at odds with unattended or shared deployments. Being a thin layer over upstream tools means breaking changes upstream surface directly, and the project has no compatibility contract to fall back on. There is also a naming hazard the README calls out: a same-named package on PyPI is not this project, and installing it produces a confusing broken state. Sponsor sections in the README name several commercial scraping and model services, which is worth weighing when the incentive structure of a free tool matters to you.</p>
+<h2>Integration Patterns</h2>
+<p>This is the web-reach capability layer in content/tools/data-ingestion, and it differs from the document parsers in the same phase because its unit of work is a platform rather than a file format. Pair it with the retrieval entries in content/projects/data-and-retrieval once the fetched text needs to be indexed, and contrast it against the browser-automation tools in content/projects/agent-systems when the question is whether to drive a real browser or call a narrow adapter.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Panniantong/Agent-Reach" rel="noopener noreferrer nofollow" target="_blank">GitHub — Panniantong/Agent-Reach</a></li>
+<li><a href="https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md" rel="noopener noreferrer nofollow" target="_blank">English README</a></li>
+<li><a href="https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md" rel="noopener noreferrer nofollow" target="_blank">Install and update prompts</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Packages the per-platform scraping work into one CLI with a diagnostic command, so an agent reaches sites that block anonymous server requests without you maintaining site-specific integrations.</p>
+</div></article></div>
+  </body>
+</html>

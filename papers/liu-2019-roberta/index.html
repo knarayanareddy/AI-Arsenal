@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoBERTa: A Robustly Optimized BERT Pretraining Approach · AI Arsenal</title>
+    <meta name="description" content="Shows BERT was significantly undertrained: with more data, longer training, bigger batches, no next-sentence-prediction, and dynamic masking, the same architecture reaches much higher scores -- a less" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2019-roberta/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RoBERTa: A Robustly Optimized BERT Pretraining Approach · AI Arsenal">
+    <meta property="og:description" content="Shows BERT was significantly undertrained: with more data, longer training, bigger batches, no next-sentence-prediction, and dynamic masking, the same architecture reaches much higher scores -- a less">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2019-roberta/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RoBERTa: A Robustly Optimized BERT Pretraining Approach · AI Arsenal">
+    <meta name="twitter:description" content="Shows BERT was significantly undertrained: with more data, longer training, bigger batches, no next-sentence-prediction, and dynamic masking, the same architecture reaches much higher scores -- a less">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RoBERTa: A Robustly Optimized BERT Pretraining Approach · AI Arsenal","description":"Shows BERT was significantly undertrained: with more data, longer training, bigger batches, no next-sentence-prediction, and dynamic masking, the same architecture reaches much higher scores -- a less","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2019-roberta/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RoBERTa: A Robustly Optimized BERT Pretraining Approach</h1><p class="ssg-lede">Shows BERT was significantly undertrained: with more data, longer training, bigger batches, no next-sentence-prediction, and dynamic masking, the same architecture reaches much higher scores -- a less</p><div class="ssg-body"><h2>Overview</h2>
+<p>RoBERTa is a careful re-examination of BERT's pretraining. Keeping BERT's architecture unchanged, the authors varied the training recipe — more data, longer schedules, larger batches, longer sequences, dynamic masking, and dropping the next-sentence-prediction objective — and showed the resulting model substantially outperformed the original BERT across benchmarks.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is the canonical demonstration that <em>how you train</em> can dominate <em>what you train</em>: an identical architecture, better optimized, leapfrogged the original. That lesson underpins the entire scaling-recipe literature the catalog documents.</li>
+<li><code>practical_applicability: high</code> because RoBERTa-style encoders remain widely used for embeddings, classification, and retrieval rerankers, and the recipe insight generalizes to any pretraining effort.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>BERT reported results that many read as an architecture ceiling. RoBERTa's contribution is showing that ceiling was an <em>undertraining</em> artifact. The specific mechanism-level findings: next-sentence prediction was unnecessary (even mildly harmful), static masking wasted signal (dynamic masking helps), and BERT had simply not seen enough data or steps. Fixing these produced large gains with zero architectural novelty.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Outperformed the original BERT on GLUE, SQuAD, and RACE using the same architecture, purely through training-recipe changes (see the paper for the benchmark table)</li>
+<li>Established that next-sentence prediction can be removed and that dynamic masking and scale are the impactful levers</li>
+</ul>
+<h2>Methodology</h2>
+<p>Pretrain the BERT architecture with a masked-language-modeling objective only (no NSP), using dynamic masking regenerated each epoch, an order-of-magnitude more text, larger batches, longer sequences, and longer training. Evaluate by fine-tuning on standard NLU benchmarks.</p>
+<p>The methodology is the part to read for transferability: the dataset, the baseline, the evaluation protocol and the compute budget behind the reported number in the foundational phase; with <code>liu-2019-roberta</code>, <code>title</code>, <code>roberta</code>. A method strong on one benchmark and untested on another tells you about the benchmark, so check which of those four are documented and which are assumed.</p>
+<h2>Practical Applicability</h2>
+<p>The durable takeaway for practitioners is diagnostic discipline: before adding architectural complexity, verify you have trained long enough on enough data with a sound objective. For deployment, RoBERTa and its descendants are strong, cheap encoders for classification and as embedding/reranker backbones where a full generative LLM is overkill.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>RoBERTa is an encoder-only masked LM: it is not generative and has been surpassed for open-ended generation by decoder-only LLMs. Its gains also came partly from substantially more compute/data, so "just train more" is not free. It is foundational for the encoder lineage rather than a current frontier model.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Released in fairseq and reproduced across frameworks (notably Hugging Face Transformers), RoBERTa is among the most independently validated pretraining studies. It informed later encoders (ELECTRA, DeBERTa) and the general "compute-optimal / recipe-first" thinking later formalized by scaling-law work.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Read with <code>devlin-2018-bert</code> (the model it optimizes) and <code>kaplan-2020-scaling-laws</code> / <code>hoffmann-2022-chinchilla</code> (which formalize the train-more insight). RoBERTa-class encoders underpin many embedding tools and rerankers cataloged under data-and-retrieval.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/1907.11692" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/1907.11692" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/facebookresearch/fairseq" rel="noopener noreferrer nofollow" target="_blank">Official Code (fairseq)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

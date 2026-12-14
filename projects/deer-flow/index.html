@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeerFlow · AI Arsenal</title>
+    <meta name="description" content="Open-source deep-research multi-agent framework built on LangChain/LangGraph that plans, searches, codes, and synthesizes long-horizon tasks into reports" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/deer-flow/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeerFlow · AI Arsenal">
+    <meta property="og:description" content="Open-source deep-research multi-agent framework built on LangChain/LangGraph that plans, searches, codes, and synthesizes long-horizon tasks into reports">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/deer-flow/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DeerFlow · AI Arsenal">
+    <meta name="twitter:description" content="Open-source deep-research multi-agent framework built on LangChain/LangGraph that plans, searches, codes, and synthesizes long-horizon tasks into reports">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DeerFlow · AI Arsenal","description":"Open-source deep-research multi-agent framework built on LangChain/LangGraph that plans, searches, codes, and synthesizes long-horizon tasks into reports","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/deer-flow/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DeerFlow</h1><p class="ssg-lede">Open-source deep-research multi-agent framework built on LangChain/LangGraph that plans, searches, codes, and synthesizes long-horizon tasks into reports</p><div class="ssg-body"><h2>Overview</h2>
+<p>DeerFlow is a deep-research framework that coordinates specialized agents—planner, researcher, coder, and reporter—over a LangGraph state machine. It turns an open-ended question into a plan, gathers evidence via search and tools, optionally runs code, and composes a structured report, with human review points along the way.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Long-horizon research is a canonical multi-agent workload, and DeerFlow is an org-backed, widely referenced implementation of it. It is useful for studying how planning, sub-agent delegation, tool use, and report synthesis are wired together on top of LangGraph, and how human checkpoints are inserted into an otherwise autonomous flow.</p>
+<h2>Architecture</h2>
+<p>The framework models the workflow as a LangGraph graph with typed state passed between nodes. A planner decomposes the task; researcher nodes call search and retrieval tools; a coder node executes Python for analysis; and a reporter synthesizes findings. Sub-agents, memory, sandboxed execution, and a message gateway coordinate steps, and interrupts allow human plan approval before execution continues.</p>
+<h2>Ecosystem Position</h2>
+<p>DeerFlow builds on LangGraph and competes with other deep-research stacks (GPT-Researcher, open 'deep research' clones) rather than with the underlying orchestration library. Compared to a single-agent ReAct loop it trades simplicity for structured decomposition and auditability. Evaluate it alongside alternatives on tool breadth, cost per report, and controllability.</p>
+<h2>Getting Started</h2>
+<p>Install the Python package, configure model and search-tool API keys, and run a scoped research query. Inspect the generated plan, approve or edit it at the human checkpoint, and review the intermediate tool calls and final report before granting broader tool or code-execution access.</p>
+<h2>Key Use Cases</h2>
+<ul>
+<li>Automated literature or market research producing sourced reports.</li>
+<li>Multi-step analysis that mixes retrieval with code-based computation.</li>
+<li>A studyable template for planner/worker multi-agent decomposition on LangGraph.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Structured, inspectable multi-agent decomposition with human checkpoints.</li>
+<li>Built on the mature LangChain/LangGraph ecosystem and tooling.</li>
+<li>Org-backed, actively maintained, with broad community attention.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Multi-agent orchestration adds latency, token cost, and failure surface versus a single agent.</li>
+<li>Output quality depends heavily on the underlying models and search tools, and long runs are variable.</li>
+<li>Code execution and web tools require sandboxing and rate/cost controls.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>DeerFlow is a multi-agent counterpart to the single-agent frameworks and orchestration tips in the catalog. Combine it with the Arsenal's guidance on token/cost budgets per run, sandboxed code execution, and agent-reliability evaluation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/bytedance/deer-flow" rel="noopener noreferrer nofollow" target="_blank">Official source</a></li>
+<li><a href="https://deerflow.tech" rel="noopener noreferrer nofollow" target="_blank">Project site</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

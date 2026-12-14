@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models · AI Arsenal</title>
+    <meta name="description" content="Introduced GRPO: group-relative policy optimization drops PPO's value network by baselining rewards against groups of sampled outputs — the algorithm behind DeepSeek-R1 and the reasoning-RL wave — plu" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/shao-2024-deepseekmath/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models · AI Arsenal">
+    <meta property="og:description" content="Introduced GRPO: group-relative policy optimization drops PPO's value network by baselining rewards against groups of sampled outputs — the algorithm behind DeepSeek-R1 and the reasoning-RL wave — plu">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/shao-2024-deepseekmath/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models · AI Arsenal">
+    <meta name="twitter:description" content="Introduced GRPO: group-relative policy optimization drops PPO's value network by baselining rewards against groups of sampled outputs — the algorithm behind DeepSeek-R1 and the reasoning-RL wave — plu">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models · AI Arsenal","description":"Introduced GRPO: group-relative policy optimization drops PPO's value network by baselining rewards against groups of sampled outputs — the algorithm behind DeepSeek-R1 and the reasoning-RL wave — plu","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/shao-2024-deepseekmath/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</h1><p class="ssg-lede">Introduced GRPO: group-relative policy optimization drops PPO's value network by baselining rewards against groups of sampled outputs — the algorithm behind DeepSeek-R1 and the reasoning-RL wave — plu</p><div class="ssg-body"><h2>Overview</h2>
+<p>DeepSeekMath is remembered for a method it introduced almost in passing: GRPO. The paper's stated goal was open-model math reasoning — met via a meticulously mined 120B-token math corpus and a 7B model punching far above its weight — but its lasting contribution is the RL algorithm: instead of PPO's learned value network for advantage estimation, sample a <em>group</em> of responses per prompt and baseline each response's reward against the group mean. That simplification made large-scale reasoning RL cheap enough to become the field's default.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>GRPO is the training algorithm of the reasoning era — DeepSeek-R1 and a large fraction of current open reasoning-RL work run on it, and it ships in standard tooling (TRL and every major post-training framework)</li>
+<li>The data-mining half is an equally practical lesson: an iterative classifier-bootstrapped Common Crawl pipeline produced more high-quality math tokens than any prior open corpus — the template for domain-corpus construction</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>GRPO's mechanism: for each prompt, sample G outputs from the current policy, score them with the reward model, and set each output's advantage to its group-normalized reward (reward minus group mean, over group std) — eliminating the value model (~half the memory), which is especially poorly suited to sparse, outcome-level rewards anyway. Plus the corpus: fastText-classifier iterations over Common Crawl, seeded from OpenWebMath and expanded via domain discovery, yielding 120B math tokens shown to beat prior math corpora at matched budgets.</p>
+<h2>Key Results</h2>
+<ul>
+<li>DeepSeekMath-7B-RL reached 51.7% on competition-level MATH — approaching Gemini-Ultra and GPT-4 performance at 7B scale, unprecedented for open models at the time (2024)</li>
+<li>GRPO improved GSM8K from 82.9% to 88.2% and MATH from 46.8% to 51.7% over the instructed baseline, at roughly half PPO's training memory (2024)</li>
+<li>Corpus ablation: models pretrained on the mined corpus outperformed those trained on MathPile and other open math corpora at equal token budgets (2024)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Three stages: continue pretraining DeepSeek-Coder-Base-7B on the mined 120B-token corpus (math-heavy with code retained — code pretraining measurably helps math); instruction-tune on chain-of-thought and tool-integrated reasoning data; then GRPO with outcome-based rewards. The paper also contributes a unifying analysis framing SFT, rejection sampling, DPO, PPO, and GRPO as variants of one gradient framework — a widely cited conceptual map of post-training methods.</p>
+<h2>Practical Applicability</h2>
+<p>Directly applicable at two levels: GRPO is implemented in TRL and the major open post-training stacks, and is the default choice for outcome-reward reasoning RL where value networks add cost without benefit. The corpus methodology (classifier bootstrapping over Common Crawl with iterative refinement) is the reusable recipe whenever a domain-specialized pretraining corpus is needed.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Group-relative baselining assumes reward comparability within a group and can plateau when all samples fail (zero gradient signal on hard prompts — a known issue that successors patch with curriculum or filtering). Later analyses (e.g. Dr. GRPO) identified biases in the length normalization and std division, proposing corrections; the original formulation can inflate response length without accuracy gains. Outcome-only rewards also inherit reward-hacking risks the paper does not fully explore.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Broadly reproduced: GRPO reimplementations exist across TRL, verl, and OpenRLHF, and the algorithm was validated at scale by <code>deepseek-ai-2025-r1</code>, which made it famous. An active successor literature (DAPO, Dr. GRPO, GSPO) refines its normalization and stability; the mined-corpus approach influenced subsequent open math/code corpora. Model weights and evaluation code are public.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The algorithmic bridge between <code>schulman-2017-ppo</code> (the method it simplifies) and <code>deepseek-ai-2025-r1</code> (training-and-alignment/), which scaled GRPO into the reasoning breakthrough. Complements <code>yang-2024-qwen25-math</code> (training-and-alignment/) in the open-math-model lineage and the reasoning entries in agents-and-reasoning/.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2402.03300" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2402.03300" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/deepseek-ai/DeepSeek-Math" rel="noopener noreferrer nofollow" target="_blank">Code + weights (deepseek-ai/DeepSeek-Math)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

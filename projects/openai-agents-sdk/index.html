@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenAI Agents SDK · AI Arsenal</title>
+    <meta name="description" content="Lightweight Python framework for OpenAI-style agents, tools, handoffs, guardrails, and tracing" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/openai-agents-sdk/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenAI Agents SDK · AI Arsenal">
+    <meta property="og:description" content="Lightweight Python framework for OpenAI-style agents, tools, handoffs, guardrails, and tracing">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/openai-agents-sdk/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenAI Agents SDK · AI Arsenal">
+    <meta name="twitter:description" content="Lightweight Python framework for OpenAI-style agents, tools, handoffs, guardrails, and tracing">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenAI Agents SDK · AI Arsenal","description":"Lightweight Python framework for OpenAI-style agents, tools, handoffs, guardrails, and tracing","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/openai-agents-sdk/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenAI Agents SDK</h1><p class="ssg-lede">Lightweight Python framework for OpenAI-style agents, tools, handoffs, guardrails, and tracing</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenAI's official, lightweight Python SDK for building agentic applications, providing simple primitives for agents, tool use, and handoffs between agents, intended as a production-ready successor to OpenAI's earlier experimental 'Swarm' framework.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The case for OpenAI Agents SDK rests on its documentation and observed adoption rather than on a controlled comparison here, so the sections below state what it claims to do and what adopting it would commit you to.</p>
+<h2>Architecture</h2>
+<p>Built around a small set of primitives: agents (an LLM with instructions and tools), handoffs (explicit transfer of control between agents), and guardrails (input/output validation); orchestration logic is kept intentionally minimal compared to graph-based frameworks.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: tightly coupled to OpenAI's API and model behavior. Downstream: none of particular note. Competing: Anthropic and Google's own agent SDKs, LangGraph, Pydantic AI. Complementary: designed to work with OpenAI's function-calling and structured-output features directly.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install openai-agents-sdk
+</code></pre>
+<pre><code class="language-python"># See the project's official documentation (Resources below) for a
+# runnable quickstart tailored to this framework's specific API.
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Adopting the abstraction</strong>: for OpenAI Agents SDK, the question is whether the control-flow model it imposes is one you want in your codebase permanently, since every step written against it is a step you own later.</li>
+<li><strong>What the OpenAI Agents SDK scenarios have in common</strong>: each separates building your own loop from adopting one, which is the decision this layer actually forces on you.</li>
+<li><strong>Choosing between candidates</strong>: compare OpenAI Agents SDK against <code>langgraph</code>, <code>crewai</code> on the same task with the same data, and record which you would abandon first — that decision, not the feature list, is what this entry should inform.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The implementation detail worth checking before adopting OpenAI Agents SDK is specific — built around a small set of primitives: agents (an LLM with instructions and tools), handoffs (explicit transfer of control between agents), and guardrails (input/output validation); orchestration logic is kept intentionally minimal compared to graph-based frameworks — because that is where the capability claim either survives contact with your data or does not.</li>
+<li>Sits in the framework phase alongside the alternatives named in its Ecosystem Position section; cross-phase comparison is usually a category error rather than a useful alternative.</li>
+<li>Maturity is recorded as production, so the interface is treated as stable enough to build against — which still says nothing about behaviour at your load, and that is the gap to measure.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The cost this entry cannot quantify for you is operational: the OpenAI Agents SDK footprint at your data volume, the failure modes of its dependencies, and who is on call when it degrades.</li>
+<li>Nothing in this entry substitutes for running OpenAI Agents SDK against your own data; the specifics that decide adoption — your corpus, your latency budget, your ops capacity — are not represented here.</li>
+<li>Where OpenAI Agents SDK overlaps <code>langgraph</code>, <code>crewai</code>, the overlap is real and choosing between them on feature lists alone is the mistake; the deciding axis is usually operational.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>The OpenAI Agents SDK is OpenAI's lightweight framework for agents, tools, handoffs, and guardrails. This is a framework entry: it documents the library/SDK you build on top of. For a curated shortlist comparing this and adjacent tools for a specific job, see the relevant <a href="../../tools/orchestration/_index.md" rel="noopener noreferrer nofollow" target="_blank">tools/orchestration/</a> or <a href="../../tools/by-job/_index.md" rel="noopener noreferrer nofollow" target="_blank">tools/by-job/</a> entries.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/openai/openai-agents-python" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://openai.github.io/openai-agents-python/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

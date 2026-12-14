@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dolma · AI Arsenal</title>
+    <meta name="description" content="Toolkit for generating, annotating, and inspecting OLMo pretraining data, with stage-wise tools and a decontamination pass" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/allenai-dolma/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="dolma · AI Arsenal">
+    <meta property="og:description" content="Toolkit for generating, annotating, and inspecting OLMo pretraining data, with stage-wise tools and a decontamination pass">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/allenai-dolma/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="dolma · AI Arsenal">
+    <meta name="twitter:description" content="Toolkit for generating, annotating, and inspecting OLMo pretraining data, with stage-wise tools and a decontamination pass">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"dolma · AI Arsenal","description":"Toolkit for generating, annotating, and inspecting OLMo pretraining data, with stage-wise tools and a decontamination pass","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/allenai-dolma/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>dolma</h1><p class="ssg-lede">Toolkit for generating, annotating, and inspecting OLMo pretraining data, with stage-wise tools and a decontamination pass</p><div class="ssg-body"><h2>Overview</h2>
+<p>Dolma is the data toolkit and corpus released alongside the OLMo models from AI2. It provides a set of tools for processing, annotating, and inspecting text corpora at pretraining scale, organized as a sequence of stages: downloading and extracting text from source documents, cleaning, deduplicating, filtering by quality and language, and finally decontaminating against evaluation benchmarks. A defining design choice is annotation: each processing stage can attach tags or metadata to the documents it touches, so a document carries a record of which filters it passed and which removed it, and documents removed by a stage can still be written out rather than discarded silently. The toolkit also includes an inspection interface so a human can look at a sample of what a stage kept or removed, which is the mechanism that makes the pipeline reviewable rather than merely reproducible. Configs for the OLMo mixture are included as the reference usage.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it resolves is whether corpus construction is reviewable. A pipeline that only emits counts tells you that three percent of documents were removed by the quality filter, which is not enough to notice that the filter was dropping an entire domain, a non-Latin script, or a specific citation style. Annotating each document with the stages that touched it makes the effect of a filter inspectable at the level of individual documents, so a data scientist can sample what was removed and decide whether the filter is doing what was intended. The second motivation is decontamination, which is a correctness requirement for any published benchmark claim and is fiddly to do well: you need to match near-duplicates across a huge corpus and against test sets that have been paraphrased, and a stage designed for that is worth more than a one-off script.</p>
+<h2>Architecture</h2>
+<p>Documents flow through an ordered sequence of stages, each of which takes tagged documents and emits tagged documents. The tagging model is a flat collection of key-value annotations per document, such as a quality score, a language label, a duplicate cluster identifier, or a decontamination verdict, and stages compose by reading the tags present and adding to them. The annotation is what makes stages composable and order-independent in a useful sense, since a later stage can filter on a tag an earlier stage attached, and a document removed by one stage can be retained for inspection because the tag records the reason. A downloader and document extractors handle source formats. Decontamination uses exact and fuzzy matching, including n-gram overlap, to remove documents that resemble benchmark items. An inspection tool renders a sample of the tagged corpus so a human can review a filter's effect, and the OLMo mixture configs are assembled from these stages as the reference configuration.</p>
+<h2>Ecosystem Position</h2>
+<p>Dolma is a genuine alternative to the RedPajama-Data pipeline, and the two differ in philosophy rather than in goal: RedPajama emphasizes a large-scale learned filter that decides retain or drop, while Dolma emphasizes tags and inspection so a human can see and argue with each stage, which is why the OLMo recipe is auditable in a way a classifier output is not. It is a rather than an alternative to a published ready-to-train dataset, since it is a toolkit for building one, and a team that only needs data should take the release. Compared with the data-preparation code embedded in cloud vendor pipelines, it is more inspectable and less turnkey, and the trade is deliberately in that direction. It complements the model entries in the foundation-model phase, since OLMo was trained with it and reproducing that model means reproducing this pipeline, and it is a natural partner to the decontamination tooling the evaluation phase needs to keep benchmarks honest.</p>
+<h2>Getting Started</h2>
+<p>Install the toolkit and run a decontamination stage over a corpus:</p>
+<pre><code class="language-bash">pip install dolma
+# or: git clone https://github.com/allenai/dolma &amp;&amp; pip install -e .
+</code></pre>
+<pre><code class="language-bash"># download, annotate, filter, and decontaminate in sequence
+python -m dolma pipeline \
+    --config config/olmo-mix-1124.yaml \
+    --input ./raw-corpus --output ./processed
+</code></pre>
+<pre><code class="language-bash"># inspect what a filter stage actually removed, which is the point of the tagging model
+python -m dolma inspect ./processed \
+    --tag quality.score \
+    --filter 'quality.score &lt; 0.5' \
+    --sample 20
+</code></pre>
+<pre><code class="language-python"># decontaminate a corpus against a benchmark's test set
+from dolma.io import vrs
+from dolma.task.decontam import Decontamination
+
+# near-duplicate match on n-gram overlap, not just exact hashes
+result = Decontamination(
+    match_threshold=0.5,
+    ngram_length=13,
+).run(input_path="./processed", benchmark_paths=["./benchmarks/mmlu"])
+print(result.num_removed, result.tags)
+</code></pre>
+<pre><code class="language-bash"># build the OLMo mixture from the shipped configuration
+python -m dolma pipeline --config config/olmo-mix-1124.yaml --stage mix --output ./olmo-mix
+</code></pre>
+<p>Set <code>DOLMA_ROOT</code> to control where intermediate data is written, since a full pass writes a great deal of intermediate data.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Auditing a corpus filter before committing to it, by sampling exactly which documents a stage removed and why.</li>
+<li>Decontaminating a training corpus against benchmark test sets, so a reported benchmark number is not inflated by overlap.</li>
+<li>Reproducing the OLMo pretraining mixture, since the configs and stage implementations for that recipe are included as the reference.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Tag-based annotation on every document records which stages touched it, so a filter's effect is inspectable at document level.</li>
+<li>Human review of a sample of what a filter kept or removed, which is the mechanism most pipelines lack and most need.</li>
+<li>Decontamination as a first-class stage with near-duplicate matching, not just exact hashing.</li>
+<li>Stage composition over tags means a new filter is a stage that reads existing annotations rather than a rewrite of the pipeline.</li>
+</ul>
+<h2>Limitations</h2>
+<p>It is a toolkit, not a finished pipeline, so assembling a working mixture is real work and the reference config is a starting point rather than a recipe you can run unchanged for your own sources. The stages are written for research-scale iteration, so a production-scale run wants a distributed system around them, and the tooling is not a replacement for one. The inspect-and-argue workflow depends on someone actually looking at the samples, which is a human process that gets skipped under delivery pressure, and the tags are only as good as the stage that set them. The OLMo configurations reference source documents and URLs whose availability is outside this repository's control, so a reproduction can diverge for reasons unrelated to the pipeline. Version churn across stage interfaces is a real maintenance cost when a config is tightly coupled to the code.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval phase entry in the data-pipelines subcategory and is the inspectability-oriented counterpart to RedPajama-Data in the same catalog, worth reading together since they solve the same problem with opposite emphasis. It is upstream of the model entries in the foundation-model phase, since OLMo was trained with it. The benchmarks-and-evals phase is the natural consumer of its decontamination output, since an uncontaminated benchmark is what makes a reported number meaningful, and the training-and-alignment phase starts from the corpus these stages produce.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/allenai/dolma" rel="noopener noreferrer nofollow" target="_blank">Dolma GitHub repository</a></li>
+<li><a href="https://allenai.github.io/dolma/" rel="noopener noreferrer nofollow" target="_blank">Dolma documentation</a></li>
+<li><a href="https://allenai.org/blog/olmo-open-language-model-87ccfc95f580/" rel="noopener noreferrer nofollow" target="_blank">Dolma toolkit announcement and OLMo data recipes</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (1,548 stars, last commit 2026-08-24, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

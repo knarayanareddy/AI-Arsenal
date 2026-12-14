@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RubyLLM · AI Arsenal</title>
+    <meta name="description" content="Idiomatic Ruby client for multi-provider chat, tool calling, structured output and embeddings" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/ruby-llm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RubyLLM · AI Arsenal">
+    <meta property="og:description" content="Idiomatic Ruby client for multi-provider chat, tool calling, structured output and embeddings">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/ruby-llm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RubyLLM · AI Arsenal">
+    <meta name="twitter:description" content="Idiomatic Ruby client for multi-provider chat, tool calling, structured output and embeddings">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RubyLLM · AI Arsenal","description":"Idiomatic Ruby client for multi-provider chat, tool calling, structured output and embeddings","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/ruby-llm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RubyLLM</h1><p class="ssg-lede">Idiomatic Ruby client for multi-provider chat, tool calling, structured output and embeddings</p><div class="ssg-body"><h2>Overview</h2>
+<p>RubyLLM is a native Ruby client that treats model providers as interchangeable. Chat, streaming, tool calling, structured output, multimodal payloads and embeddings are exposed through one object model, so an application written against Anthropic can move to OpenAI or a local Ollama instance without rewriting its call sites.</p>
+<p>The design goal is to make AI a normal part of a Rails codebase. That means idiomatic Ruby: objects rather than nested hashes, environment-based credential configuration, retries and error normalisation handled inside the client, and streaming surfaced as an enumerator instead of a raw SSE parse loop.</p>
+<p>Provider-specific schema differences are translated internally — tool definitions, JSON response formats and multimodal content blocks all arrive in a canonical shape, which is what keeps a provider swap a configuration change.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal catalogues language ecosystems explicitly because availability, not capability, decides what a team actually ships. For Ruby shops the realistic alternatives have been a hand-rolled HTTP client, an unmaintained gem, or a Python sidecar running a framework the team does not operate.</p>
+<p>This entry is the reference for the third option being unnecessary. It also documents the boundary honestly: orchestration is solved in Ruby, while the surrounding retrieval and training ecosystem is not.</p>
+<h2>Key Features</h2>
+<ul>
+<li>One interface across OpenAI, Anthropic, Gemini and Ollama, configured from environment variables.</li>
+<li>Structured output enforced via JSON schema and provider response formats, returning typed Ruby objects rather than loose hashes.</li>
+<li>Tool calling declared as Ruby classes with argument schemas, invoked in-process with results fed back to the model.</li>
+<li>Multimodal assembly for images, base64 assets and PDFs alongside text.</li>
+<li>Embedding helpers for both hosted models and local Ollama, for teams building retrieval without a second stack.</li>
+<li>Streaming over SSE exposed as idiomatic Ruby enumeration.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Each provider adapter maps a canonical request — system instructions, message history, sampling settings, tools and output format — onto that vendor's wire format, then normalises the response back. Streaming adapters parse server-sent events and yield deltas, which keeps the calling code free of transport concerns while preserving token-level latency.</p>
+<p>Tool invocation is a local concern: the gem validates arguments against the declared schema, calls the Ruby method and returns the result as a tool message, so a failing tool becomes a structured error the model can respond to rather than an exception in the request path. Credentials resolve through environment variables per provider, which makes Rails credentials or a secrets manager the only place keys live.</p>
+<h2>Getting Started</h2>
+<p>Add the gem to the bundle, export the API keys for the providers you intend to use, and make one chat call in a console before wiring anything into a model or controller. Then add a single tool class and a structured-output schema and confirm both in isolation; those two features are where provider differences actually bite, so proving them early is cheaper than debugging them under a request.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>An assistant embedded in a Rails admin panel that answers questions over the application's own records using tool calls into existing models.</li>
+<li>Background enrichment jobs that extract structured fields from support tickets or documents, writing typed results to the database.</li>
+<li>A hybrid deployment where routine classification runs on a local Ollama model and hard cases escalate to a hosted provider through the same interface.</li>
+<li>Retrieval over an internal knowledge base where embeddings are generated locally and stored in whatever vector capability you already run.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Provider translation is centralised, so adding a second model vendor is a configuration change rather than a new client.</li>
+<li>Tool schemas and structured outputs share one declaration style, which keeps validation close to the Ruby method it protects.</li>
+<li>Error normalisation and retries inside the client mean request handlers stay free of provider-specific rescue trees.</li>
+<li>Staying in-process removes a network hop, a deployment unit and a language boundary from the request path.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The surrounding ecosystem is thinner: specialised vector store bindings, advanced chunkers and fine-tuning toolchains are still Python-first, so those become your integrations.</li>
+<li>The GVL limits concurrent streaming throughput; at high volume you will be tuning thread pools or moving work into Sidekiq rather than relying on the web tier.</li>
+<li>New provider features land in official SDKs first, so experimental capabilities — prompt caching flags, proprietary endpoints — may lag in the Ruby surface.</li>
+<li>The gem is beta, so pin versions and read release notes before upgrading a production application.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Call the client from service objects or jobs rather than controllers, so retries and timeouts are decided in one place. Keep tool implementations thin wrappers over existing domain services; that way authorisation and idempotency remain where the rest of the application already enforces them. For streaming, proxy deltas through your own endpoint with a correlation identifier so latency and token counts can be recorded server-side instead of inferred from the browser.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/crmne/ruby_llm" rel="noopener noreferrer nofollow" target="_blank">GitHub — crmne/ruby_llm</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The entry reflects the project README and its visible adoption in the Rails community; no independent throughput benchmark is recorded, and the concurrency characteristics under the GVL are the claim most likely to surprise a team at scale. Measure your own streaming profile before assuming parity with a Python deployment.</p>
+</div></article></div>
+  </body>
+</html>

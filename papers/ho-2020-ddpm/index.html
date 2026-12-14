@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Denoising Diffusion Probabilistic Models · AI Arsenal</title>
+    <meta name="description" content="Made diffusion models practical for high-quality image generation by training a network to reverse a gradual noising process, establishing the denoising-diffusion recipe behind modern image and video " />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/ho-2020-ddpm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Denoising Diffusion Probabilistic Models · AI Arsenal">
+    <meta property="og:description" content="Made diffusion models practical for high-quality image generation by training a network to reverse a gradual noising process, establishing the denoising-diffusion recipe behind modern image and video ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/ho-2020-ddpm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Denoising Diffusion Probabilistic Models · AI Arsenal">
+    <meta name="twitter:description" content="Made diffusion models practical for high-quality image generation by training a network to reverse a gradual noising process, establishing the denoising-diffusion recipe behind modern image and video ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Denoising Diffusion Probabilistic Models · AI Arsenal","description":"Made diffusion models practical for high-quality image generation by training a network to reverse a gradual noising process, establishing the denoising-diffusion recipe behind modern image and video ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/ho-2020-ddpm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Denoising Diffusion Probabilistic Models</h1><p class="ssg-lede">Made diffusion models practical for high-quality image generation by training a network to reverse a gradual noising process, establishing the denoising-diffusion recipe behind modern image and video </p><div class="ssg-body"><h2>Overview</h2>
+<p>DDPM is the paper that made diffusion models work well enough to matter. It defines a generative process as the reverse of a fixed forward process that gradually adds Gaussian noise to data over many steps; a neural network is trained to undo one step of that noising, and repeatedly applying it turns pure noise into a sample. The key practical result was a simplified training objective — predict the noise that was added — that is stable to train and produces high-quality images. This recipe underlies the image and video generators cataloged elsewhere in the Arsenal, most directly <a href="./rombach-2022-ldm.md" rel="noopener noreferrer nofollow" target="_blank">Latent Diffusion / Stable Diffusion</a>.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Every diffusion-based image/video model in the catalog descends from this training recipe. Understanding the forward/reverse process, the noise-prediction objective, and the many-step sampling loop is the vocabulary for reasoning about generation speed, quality, and guidance.</li>
+<li>It explains a core tradeoff you will hit in practice: diffusion sampling is iterative (many denoising steps), which is why inference is comparatively slow and why later work (faster samplers, latent-space diffusion, distillation) exists to accelerate it.</li>
+<li><code>practical_applicability: medium</code> — you rarely re-implement DDPM, but if you fine-tune or deploy diffusion models the mechanism directly informs sampler choice, step count, and quality/latency tuning.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper's contribution is both conceptual and practical. Conceptually, it showed that diffusion probabilistic models are equivalent (up to reweighting) to denoising score matching combined with Langevin-style sampling, unifying two lines of generative modeling. Practically, it derived a training objective that is far simpler than the full variational bound: rather than predicting the mean of the reverse transition directly, the network <code>ε_θ(x_t, t)</code> predicts the noise <code>ε</code> that was added at step <code>t</code>, trained with a plain mean-squared error. This "predict the noise" parameterization, combined with a specific variance schedule, is what made training stable and samples high-fidelity. Generation runs the learned denoiser backward from Gaussian noise through the full chain of timesteps.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Achieved an Inception score of 9.46 and a state-of-the-art FID of 3.17 on unconditional CIFAR-10 image generation (2020)</li>
+<li>Produced high-quality 256×256 samples on LSUN datasets, demonstrating the approach scales beyond small images</li>
+<li>Established diffusion as competitive with GANs on sample quality while avoiding GAN training instabilities like mode collapse</li>
+<li>These are 2020 image-generation benchmark numbers on academic datasets; they are historical context. The lasting contribution is the denoising-diffusion training recipe (see Core Contribution), which has been carried forward and vastly scaled since.</li>
+</ul>
+<h2>Methodology</h2>
+<p>A fixed forward Markov chain adds Gaussian noise to a data sample over <code>T</code> timesteps according to a variance schedule until it is approximately pure noise. A time-conditioned U-Net is trained to predict the noise added at a randomly sampled timestep, minimizing MSE between predicted and true noise. Sampling starts from Gaussian noise and iteratively applies the learned reverse step for all <code>T</code> timesteps. Experiments on CIFAR-10 and LSUN compared FID/Inception scores against contemporaneous GAN and likelihood-based baselines, isolating the effect of the simplified objective and variance schedule.</p>
+<h2>Practical Applicability</h2>
+<p>If you work with image/video generation you will encounter this mechanism constantly, even through higher-level libraries (diffusers). Practical levers that come straight from DDPM: the number of denoising steps (quality vs latency), the sampler/scheduler (DDPM vs faster deterministic samplers), and the noise schedule. When you fine-tune a diffusion model or debug slow or low-quality generation, you are reasoning about this forward/reverse process. For pure text-LLM work its applicability is lower, but diffusion is increasingly relevant to multimodal stacks.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>Sampling is slow: high-quality generation requires many sequential denoising steps, a limitation later addressed by faster samplers, latent diffusion, and distillation.</li>
+<li>The original formulation operates in pixel space, which is memory- and compute-heavy at high resolution — the motivation for latent-space diffusion.</li>
+<li>It is unconditional/class-conditional; text-to-image control (classifier-free guidance, cross-attention conditioning) came from follow-up work.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>DDPM has been reproduced and extended extensively. Directly relevant follow-ups include improved DDPM training/schedules, DDIM (deterministic, fewer-step sampling), classifier-free guidance for conditioning, and — most important for the catalog — <a href="./rombach-2022-ldm.md" rel="noopener noreferrer nofollow" target="_blank">Latent Diffusion Models / Stable Diffusion</a>, which moved diffusion into a compressed latent space to make high-resolution text-to-image generation efficient.</p>
+<h2>Relation to the Arsenal</h2>
+<ul>
+<li>Foundational to the catalog's multimodal/image-generation entries; the mechanism behind diffusion-based generators.</li>
+<li>Pairs directly with <a href="./rombach-2022-ldm.md" rel="noopener noreferrer nofollow" target="_blank">Latent Diffusion / Stable Diffusion</a>, which is the efficient, text-conditioned realization of this recipe used in practice.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2006.11239" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract</a></li>
+<li><a href="https://arxiv.org/pdf/2006.11239" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+<li><a href="https://github.com/hojonathanho/diffusion" rel="noopener noreferrer nofollow" target="_blank">Reference implementation (hojonathanho/diffusion)</a></li>
+<li><a href="https://papers.nips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html" rel="noopener noreferrer nofollow" target="_blank">NeurIPS 2020 paper page</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

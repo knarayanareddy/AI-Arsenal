@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temporal · AI Arsenal</title>
+    <meta name="description" content="Durable execution server that replays workflow history so long-running processes survive crashes" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/temporal/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Temporal · AI Arsenal">
+    <meta property="og:description" content="Durable execution server that replays workflow history so long-running processes survive crashes">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/temporal/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Temporal · AI Arsenal">
+    <meta name="twitter:description" content="Durable execution server that replays workflow history so long-running processes survive crashes">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Temporal · AI Arsenal","description":"Durable execution server that replays workflow history so long-running processes survive crashes","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/temporal/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Temporal</h1><p class="ssg-lede">Durable execution server that replays workflow history so long-running processes survive crashes</p><div class="ssg-body"><h2>Overview</h2>
+<p>Temporal is a durable execution platform. You write a Workflow function containing your application logic and Activities containing the side-effecting calls, then register them with a Worker. The server executes workflows resiliently, retrying failed operations and surviving intermittent failures, because it does not hold your process's state in memory: it holds an append-only event history and replays it whenever a worker picks the workflow back up. The technology is a fork of Uber's Cadence, developed by Temporal Technologies, and the server is Go while SDKs exist for Go, Java, TypeScript, Python and others. A local dev server plus a CLI and a Web UI on port 8233 make the loop inspectable during development.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The recurring decision is whether you can hold program state across a process boundary. A naive agent loop keeps its cursor in a Python variable, so a deploy loses it, a worker restart loses it, and a retry after a partial failure repeats the side effect that already happened. Temporal's answer is to make the state external and the execution a function of history: replay reconstructs the in-memory state, and a completed activity's result is read from history rather than re-executed. For anything that spends money or calls an external API on a human timescale, that is the difference between a retry policy and a correct system.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Event-history replay makes retries safe for side effects, which is the property queue-based orchestration cannot give you.</li>
+<li>Long-running by design, so a multi-hour process and a multi-day approval wait are the same mechanism rather than a workaround.</li>
+<li>Language SDKs across Go, Java, TypeScript and Python, so the workflow can live where the rest of your service does.</li>
+<li>Local dev server plus CLI and Web UI, which makes workflow debugging an inspection exercise rather than log archaeology.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A Workflow is a deterministic function - no direct I/O, no wall-clock reads, no random - whose body replays identically each time. Side effects live in Activities, which run on workers, can be retried independently, and have their results written into the event history. The Go server stores that history per workflow execution, schedules activities, and hands pending work to workers through long polling; a worker crash simply causes a replay from the last recorded event. The CLI exposes namespace and workflow operations, and the Web UI renders live executions, which is where you watch a stuck workflow and see exactly which activity has been retrying.</p>
+<h2>Getting Started</h2>
+<p>Install the CLI and start the development server, which brings its own dependencies:</p>
+<pre><code class="language-bash">brew install temporal
+temporal server start-dev
+</code></pre>
+<p>Then clone a Go or Java sample and run it against the local server. The Web UI is at http://localhost:8233, and the CLI lists namespaces and workflows for inspection.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Long agent runs: a research or code agent that takes an hour survives a deploy because the cursor is in event history, not in a worker process.</li>
+<li>Human-in-the-loop approvals: a workflow waits on a signal for days while the rest of the business process stays durable and auditable.</li>
+<li>Exactly-once-effect patterns: a payment or booking activity that already completed is read back from history on replay rather than re-executed after a failure.</li>
+</ol>
+<h2>Strengths</h2>
+<p>Temporal competes with Airflow and Dagster as the orchestration layer under data and AI pipelines, and the decisive difference is unit of work: Airflow schedules DAGs of tasks, while Temporal drives a single long-lived process through interruptions. It overlaps with n8n in the same batch's orchestration phase, where n8n describes a flow on a canvas and Temporal encodes it in code with durable replay. Compared with a hand-rolled queue plus idempotency keys, Temporal gives you the history and the replay for free at the cost of a service to run and a determinism discipline in your workflow code. It complements rather than replaces the agent frameworks in content/projects/frameworks, which usually need a durable host precisely because their loops can be interrupted.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Workflow code must be deterministic, and that constraint bites: no direct database reads, no wall-clock reads, no unseeded randomness inside a workflow, or replay diverges. You are adopting a stateful service with its own persistence, upgrade path and capacity planning, which is a real operational commitment rather than a library. Activity latency and event storage grow the bill for high-fan-out workflows, and the cost model is not a flat licence you can budget from a pricing page. The Go server plus a multi-language SDK surface means debugging a production incident means understanding the server's internals, not just your own code.</p>
+<h2>Integration Patterns</h2>
+<p>This is an orchestration-phase tool and the durable-execution counterpart to n8n in the same phase, which is worth reading as a pair: one is a canvas, one is a coded history. It sits under the agent frameworks in content/projects/frameworks - LangGraph and AutoGen among them - as the host that makes their loops survivable, and under the workflow-automation usage in content/tools/data-ingestion. When you pick an inference engine such as vLLM from content/projects/inference-engines, Temporal is what keeps the job alive while that engine is being restarted.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/temporalio/temporal" rel="noopener noreferrer nofollow" target="_blank">GitHub - temporalio/temporal</a></li>
+<li><a href="https://docs.temporal.io" rel="noopener noreferrer nofollow" target="_blank">Documentation - docs.temporal.io</a></li>
+<li><a href="https://docs.temporal.io/develop/go" rel="noopener noreferrer nofollow" target="_blank">Temporal CLI and dev server quick start</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Replaces in-memory continuation state with an event history the server can replay, which is the only way a multi-hour agent or payment workflow survives a deploy without double-charging a customer</p>
+</div></article></div>
+  </body>
+</html>

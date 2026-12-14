@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fine Tuning Tools · AI Arsenal</title>
+    <meta name="description" content="Curated tools for fine tuning workflows in AI engineering" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/fine-tuning/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fine Tuning Tools · AI Arsenal">
+    <meta property="og:description" content="Curated tools for fine tuning workflows in AI engineering">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/fine-tuning/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Fine Tuning Tools · AI Arsenal">
+    <meta name="twitter:description" content="Curated tools for fine tuning workflows in AI engineering">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Fine Tuning Tools · AI Arsenal","description":"Curated tools for fine tuning workflows in AI engineering","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/fine-tuning/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Fine Tuning Tools</h1><p class="ssg-lede">Curated tools for fine tuning workflows in AI engineering</p><div class="ssg-body"><h2>Overview</h2>
+<p>This guide compares tools for the <code>fine-tuning</code> job. Use it as a routing page, then open the linked canonical project or tool entry for full details.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Fine-tuning is reached for when prompting has plateaued, and it is easy to reach for before that plateau has actually been established. Grouping by this job makes the method and its resource cost visible at the decision point, including the VRAM and time figures that usually rule a method out.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Every entry records the VRAM and time cost, because that constraint usually decides the method before quality does.</li>
+<li>Parameter-efficient and alignment methods are listed together, since the practical choice is often between them.</li>
+<li>Each entry distinguishes behaviour on a demonstrated distribution from general capability, which the demos blur.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The shortlist is derived from the training and model-layer facets on each tool entry. The comparison axis is the resource cost and the method's interaction with your model and dataset size, since a benchmark delta is not the constraint that decides this choice in practice.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Pick one tool from the shortlist and validate it with a small proof of concept.
+</code></pre>
+<h2>Tool Shortlist</h2>
+<h3>Unsloth — 🏠</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Unsloth is a candidate for <code>fine-tuning</code> workflows. Full details: <a href="../model-layer/unsloth.md" rel="noopener noreferrer nofollow" target="_blank">Unsloth</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../model-layer/unsloth.md" rel="noopener noreferrer nofollow" target="_blank">Unsloth</a>
+<strong>Alternatives:</strong> Axolotl, LLaMA-Factory, torchtune, PEFT, MLX-LM</p>
+<h3>Axolotl — 🏠</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Axolotl is a candidate for <code>fine-tuning</code> workflows. Full details: <a href="../model-layer/axolotl.md" rel="noopener noreferrer nofollow" target="_blank">Axolotl</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../model-layer/axolotl.md" rel="noopener noreferrer nofollow" target="_blank">Axolotl</a>
+<strong>Alternatives:</strong> Unsloth, LLaMA-Factory, torchtune, PEFT, MLX-LM</p>
+<h3>LLaMA-Factory — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> LLaMA-Factory is a candidate for <code>fine-tuning</code> workflows. Full details: <a href="../model-layer/llamafactory.md" rel="noopener noreferrer nofollow" target="_blank">LLaMA-Factory</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../model-layer/llamafactory.md" rel="noopener noreferrer nofollow" target="_blank">LLaMA-Factory</a>
+<strong>Alternatives:</strong> Unsloth, Axolotl, torchtune, PEFT, MLX-LM</p>
+<h3>torchtune — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> torchtune is a candidate for <code>fine-tuning</code> workflows. Full details: <a href="../model-layer/torchtune.md" rel="noopener noreferrer nofollow" target="_blank">torchtune</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../model-layer/torchtune.md" rel="noopener noreferrer nofollow" target="_blank">torchtune</a>
+<strong>Alternatives:</strong> Unsloth, Axolotl, LLaMA-Factory, PEFT, MLX-LM</p>
+<h3>PEFT — 🏠</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> PEFT is a candidate for <code>fine-tuning</code> workflows. Full details: <a href="../model-layer/peft.md" rel="noopener noreferrer nofollow" target="_blank">PEFT</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../model-layer/peft.md" rel="noopener noreferrer nofollow" target="_blank">PEFT</a>
+<strong>Alternatives:</strong> Unsloth, Axolotl, LLaMA-Factory, torchtune, MLX-LM</p>
+<h3>MLX-LM — 🏠</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> MLX-LM is a candidate for <code>fine-tuning</code> workflows. Full details: <a href="../model-layer/mlx-lm.md" rel="noopener noreferrer nofollow" target="_blank">MLX-LM</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../model-layer/mlx-lm.md" rel="noopener noreferrer nofollow" target="_blank">MLX-LM</a>
+<strong>Alternatives:</strong> Unsloth, Axolotl, LLaMA-Factory, torchtune, PEFT</p>
+<p>This table is exhaustive for tools tagged with job = fine-tuning.</p>
+<p>| Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
+|---|---|---|---|---|---|---|---|
+| <a href="../model-layer/accelerate.md" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Accelerate</a> | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/axolotl.md" rel="noopener noreferrer nofollow" target="_blank">Axolotl</a> | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/deepspeed.md" rel="noopener noreferrer nofollow" target="_blank">DeepSpeed</a> | model layer | open-source | Yes | Yes | Yes | python, cpp | recommended |
+| <a href="../model-layer/liger-kernel.md" rel="noopener noreferrer nofollow" target="_blank">Liger Kernel</a> | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/llamafactory.md" rel="noopener noreferrer nofollow" target="_blank">LLaMA-Factory</a> | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/llmfit.md" rel="noopener noreferrer nofollow" target="_blank">llmfit</a> | model layer | open-source | Yes | Yes | Yes | rust | recommended |
+| <a href="../model-layer/megatron-lm.md" rel="noopener noreferrer nofollow" target="_blank">Megatron-LM</a> | model layer | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../model-layer/mlx-lm.md" rel="noopener noreferrer nofollow" target="_blank">MLX-LM</a> | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/onednn.md" rel="noopener noreferrer nofollow" target="_blank">oneDNN</a> | model layer | open-source | Yes | Yes | Yes | cpp | best-in-class |
+| <a href="../model-layer/openpipe-art.md" rel="noopener noreferrer nofollow" target="_blank">OpenPipe ART</a> | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/orchestraml.md" rel="noopener noreferrer nofollow" target="_blank">OrchestraML</a> | orchestration | freemium | Yes | No | No | python | watching |
+| <a href="../model-layer/oumi-tool.md" rel="noopener noreferrer nofollow" target="_blank">Oumi</a> | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/peft.md" rel="noopener noreferrer nofollow" target="_blank">PEFT</a> | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/pytorch-lightning.md" rel="noopener noreferrer nofollow" target="_blank">PyTorch Lightning</a> | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/ray.md" rel="noopener noreferrer nofollow" target="_blank">Ray</a> | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/reef.md" rel="noopener noreferrer nofollow" target="_blank">REEF</a> | orchestration | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../serving-and-deployment/runpod.md" rel="noopener noreferrer nofollow" target="_blank">RunPod</a> | serving and deployment | usage-based | No | No | No | python, polyglot | solid-choice |
+| <a href="../model-layer/sentence-transformers.md" rel="noopener noreferrer nofollow" target="_blank">Sentence Transformers</a> | model layer | open-source | Yes | Yes | Yes | python | best-in-class |
+| <a href="../serving-and-deployment/skypilot.md" rel="noopener noreferrer nofollow" target="_blank">SkyPilot</a> | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/together-ai.md" rel="noopener noreferrer nofollow" target="_blank">Together AI</a> | model layer | usage-based | Yes | No | No | python, polyglot | recommended |
+| <a href="../model-layer/torchtune.md" rel="noopener noreferrer nofollow" target="_blank">torchtune</a> | model layer | open-source | Yes | Yes | Yes | python | deprecated |
+| <a href="../model-layer/trl.md" rel="noopener noreferrer nofollow" target="_blank">TRL</a> | model layer | open-source | Yes | Yes | Yes | python | best-in-class |
+| <a href="../model-layer/unsloth.md" rel="noopener noreferrer nofollow" target="_blank">Unsloth</a> | model layer | open-source | Yes | Yes | Yes | python | recommended |</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: you have prompt-based performance problems and need to know whether fine-tuning is the right lever or a premature one.</li>
+<li><strong>Scenario</strong>: you are comparing parameter-efficient methods and need to know which one your model size and dataset size actually support.</li>
+<li><strong>Scenario</strong>: you are budgeting a fine-tuning run and need to know what the VRAM and time costs are before requesting the hardware.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Distinguishes parameter-efficient methods by what they actually change, which is more useful than a leaderboard of benchmark deltas.</li>
+<li>Puts the VRAM and time cost up front, since that is the constraint that usually decides the method.</li>
+<li>Includes the alignment methods alongside classic fine-tuning, because the practical choice is often between them.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Fine-tuning improves behaviour on a distribution you can demonstrate, not general capability, and the demos rarely make that boundary visible.</li>
+<li>Method choice interacts with model size and dataset size in ways the comparison tables flatten; small models with small datasets are a different regime.</li>
+<li>Every framework here has a specific failure mode around memory, and your sequence length is the variable that decides which.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Link a fine-tuning entry here from a project entry that offers training, and from a model entry whose published recipe uses one of these methods.</li>
+<li>When a build example fine-tunes a model, reference the method here so the resource claims can be checked against the same numbers.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="../model-layer/unsloth.md" rel="noopener noreferrer nofollow" target="_blank">Unsloth</a></li>
+<li><a href="../model-layer/axolotl.md" rel="noopener noreferrer nofollow" target="_blank">Axolotl</a></li>
+<li><a href="../model-layer/llamafactory.md" rel="noopener noreferrer nofollow" target="_blank">LLaMA-Factory</a></li>
+<li><a href="../model-layer/torchtune.md" rel="noopener noreferrer nofollow" target="_blank">torchtune</a></li>
+<li><a href="../model-layer/peft.md" rel="noopener noreferrer nofollow" target="_blank">PEFT</a></li>
+<li><a href="../model-layer/mlx-lm.md" rel="noopener noreferrer nofollow" target="_blank">MLX-LM</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>This page is maintained as a curated shortlist, not a popularity ranking.</p>
+<hr />
+<p><em>Last reviewed: 2026-06-13 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

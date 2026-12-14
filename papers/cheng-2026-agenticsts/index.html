@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgenticSTS: A Bounded-Memory Testbed for Long-Horizon LLM Agents · AI Arsenal</title>
+    <meta name="description" content="Tests a bounded-memory contract in which a long-horizon agent receives typed retrieval in a fresh prompt instead of an ever-growing raw transcript." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/cheng-2026-agenticsts/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AgenticSTS: A Bounded-Memory Testbed for Long-Horizon LLM Agents · AI Arsenal">
+    <meta property="og:description" content="Tests a bounded-memory contract in which a long-horizon agent receives typed retrieval in a fresh prompt instead of an ever-growing raw transcript.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/cheng-2026-agenticsts/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AgenticSTS: A Bounded-Memory Testbed for Long-Horizon LLM Agents · AI Arsenal">
+    <meta name="twitter:description" content="Tests a bounded-memory contract in which a long-horizon agent receives typed retrieval in a fresh prompt instead of an ever-growing raw transcript.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AgenticSTS: A Bounded-Memory Testbed for Long-Horizon LLM Agents · AI Arsenal","description":"Tests a bounded-memory contract in which a long-horizon agent receives typed retrieval in a fresh prompt instead of an ever-growing raw transcript.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/cheng-2026-agenticsts/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AgenticSTS: A Bounded-Memory Testbed for Long-Horizon LLM Agents</h1><p class="ssg-lede">Tests a bounded-memory contract in which a long-horizon agent receives typed retrieval in a fresh prompt instead of an ever-growing raw transcript.</p><div class="ssg-body"><h2>Overview</h2>
+<p>AgenticSTS studies a common confound in long-running agents: the agent may appear to “use memory” simply because the prompt keeps accumulating the entire transcript. The paper replaces that accumulation with a bounded contract. Each decision starts from a fresh user message assembled from typed retrieval, so the contribution of a memory or skill layer can be ablated without also changing the prompt’s growth curve.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>This is a useful evaluation design even if Slay the Spire 2 is not an application workload. It turns context management into an experimental variable and makes a negative result easier to interpret. The paper belongs beside memory systems and long-horizon agent benchmarks because it asks whether a memory mechanism changes decisions, not merely whether it can retrieve a past string.</p>
+<h2>Core Contribution</h2>
+<p>The paper defines a bounded prompt contract and an instrumented harness around a closed-rule, stochastic deck-building game. The harness separates stored observations, triggered skills, and other memory layers, then records the prompt and state conditions for each action. That structure lets an experimenter compare “no store” with an explicitly enabled layer without silently changing the raw transcript available to the model.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The authors release 298 completed trajectories with condition tags, frozen memory/skill snapshots, and prompt records (2026).</li>
+<li>In the highlighted fixed-A0 ablation, the no-store condition wins 3/10 games while adding the triggered skill layer wins 6/10 (2026).</li>
+<li>The authors report Fisher exact p approximately 0.37 for that small comparison, so the result is directional rather than statistically decisive (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The environment requires hundreds of tactical and strategic decisions. The harness assembles each decision from typed retrieval rather than appending the full cross-decision transcript, then compares memory and skill conditions with operational baselines. The evaluation also probes another backbone, but the paper is careful that these comparisons do not isolate the contract variable as cleanly as the main ablation.</p>
+<h2>Practical Applicability</h2>
+<p>Use the contract as a design for memory experiments: cap the prompt, label every injected component, freeze the retrieved snapshot, and record the action-level evidence. For a coding or business agent, replace the game with tasks that contain state updates and delayed consequences, then measure success, context tokens, and intervention frequency together.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The game is narrow and difficult, the main ablation has only ten runs per condition, and the reported p-value does not support a broad claim about memory quality. A triggered skill may encode useful game strategy rather than demonstrate a generally better memory architecture. The bounded contract also changes the agent’s information interface, so it should be compared with realistic accumulating-context baselines.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Re-run the conditions over more seeds and model backbones, preregister the primary outcome, and report confidence intervals. Then port the same instrumentation to repository tasks, browser tasks, and changing factual environments while keeping prompt budgets and tool access matched.</p>
+<h2>Relation to the Arsenal</h2>
+<p>AgenticSTS complements memory projects and long-horizon benchmarks by supplying an experimental-control pattern. It should inform the evaluation design of agent systems, not be read as evidence that one memory layer is ready for production.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.02255" rel="noopener noreferrer nofollow" target="_blank">Primary source</a></li>
+<li><a href="https://arxiv.org/pdf/2607.02255" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

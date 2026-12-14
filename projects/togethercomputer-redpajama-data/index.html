@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RedPajama-Data · AI Arsenal</title>
+    <meta name="description" content="Preparation pipeline and filter configurations for assembling open web-scale pretraining corpora, released alongside the RedPajama V1 and V2 datasets" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/togethercomputer-redpajama-data/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RedPajama-Data · AI Arsenal">
+    <meta property="og:description" content="Preparation pipeline and filter configurations for assembling open web-scale pretraining corpora, released alongside the RedPajama V1 and V2 datasets">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/togethercomputer-redpajama-data/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RedPajama-Data · AI Arsenal">
+    <meta name="twitter:description" content="Preparation pipeline and filter configurations for assembling open web-scale pretraining corpora, released alongside the RedPajama V1 and V2 datasets">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RedPajama-Data · AI Arsenal","description":"Preparation pipeline and filter configurations for assembling open web-scale pretraining corpora, released alongside the RedPajama V1 and V2 datasets","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/togethercomputer-redpajama-data/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RedPajama-Data</h1><p class="ssg-lede">Preparation pipeline and filter configurations for assembling open web-scale pretraining corpora, released alongside the RedPajama V1 and V2 datasets</p><div class="ssg-body"><h2>Overview</h2>
+<p>RedPajama-Data is the code release from Together AI's open pretraining data project. It documents how the V1 corpus was assembled from Common Crawl, GitHub, books, arXiv, Wikipedia, and StackExchange, and it ships the tooling to do it: downloaders that fetch and normalize each source, extractors that pull text out of web archives, and a filter library implementing the quality signals used to assemble the mixture. V2 extended the project toward a training-ready data mix, adding a curriculum formulation and a much larger deduplication effort, with a classifier trained on the retained versus filtered examples so the filter itself becomes a learned component rather than a fixed rule set. The repository is the reference implementation of those stages, released under Apache-2.0.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it resolves is whether a pretraining corpus can be defended. When a model is trained on a mixture described only in a blog post, nobody can reproduce it, audit it for contamination, or explain a regression found six months later. Publishing each stage as code turns the mixture into a versioned artifact: change the Common Crawl snapshot, change the dedup threshold, change the quality filter, and the difference in resulting model is attributable. The second use is more common than the first, since most teams borrow the filter implementations, especially the fuzzy deduplication and the language and quality classifiers, because those are the parts where a subtle bug quietly costs quality.</p>
+<h2>Architecture</h2>
+<p>The pipeline is a sequence of stages over an abstractly-sharded corpus. Common Crawl records are fetched from the WARC files, HTML is extracted and normalized, and the shards are filtered by source-specific heuristics. Deduplication runs at two granularities: exact hashing on normalized document content, and fuzzy matching using MinHash signatures with LSH banding to catch near-duplicate documents and boilerplate templates, which is what removes the web's high duplication rate without dropping genuinely distinct pages. Quality filtering combines rule-based heuristics with a trained classifier that scores a document as retain or filter, and the V2 work adds a data curriculum that varies the mixture over training rather than fixing it. Languages are separated with a fast text classifier so multilingual proportions are controlled explicitly. Each stage is sharded and independently restartable, which is a hard requirement at this scale.</p>
+<h2>Ecosystem Position</h2>
+<p>RedPajama-Data overlaps with Dolma, which releases the OLMo pretraining data tools, and the two are genuine alternatives: RedPajama leans on a learned retain-or-filter classifier and a large-scale dedup pass, while Dolma emphasizes inspectability, tag-based provenance, and step-by-step corpus inspection so a data scientist can see what a filter removed. It also differs from the FineWeb and RefinedWeb releases, which ship data plus lighter processing code, so if you want a ready corpus you should take those instead. It is a rather than an alternative to datatrove or the same filtering work embedded in a cloud vendor's pipeline: those are more turnkey, and this is more inspectable. Both it and Dolma sit upstream of the model entries in the foundation-model phase, since every base model listed there was trained on a mixture built with tooling of this kind.</p>
+<h2>Getting Started</h2>
+<p>Clone the repository and inspect the stage implementations:</p>
+<pre><code class="language-bash">git clone https://github.com/togethercomputer/RedPajama-Data.git
+cd RedPajama-Data
+python -m pip install -r requirements.txt
+</code></pre>
+<pre><code class="language-python"># the deduplication stage: MinHash signatures, LSH banding, near-duplicate removal
+from red_pajama.dedup import get_minhash, fuzzy_deduplicate
+
+sig = get_minhash(normalized_documents, num_perm=128)
+kept = fuzzy_deduplicate(sig, threshold=0.8, bands=32)
+</code></pre>
+<pre><code class="language-bash"># the V1 corpus and its data card are on Hugging Face
+huggingface-cli download togethercomputer/RedPajama-Data-V1 \
+    --repo-type dataset --local-dir ./redpajama-v1
+</code></pre>
+<pre><code class="language-bash"># V2 training mix, with the curriculum configuration
+huggingface-cli download togethercomputer/RedPajama-Data-V2 \
+    --repo-type dataset --local-dir ./redpajama-v2
+</code></pre>
+<p>Filter configurations and per-source extraction recipes are documented in the repository README and its per-directory notes.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Assembling a custom web corpus where you need to justify every filter choice to a review or an audit.</li>
+<li>Decontamination against benchmark test sets, reusing the MinHash and normalization stages to detect overlap before training.</li>
+<li>Reproducing a published pretraining mixture as a control when evaluating a new tokenizer or data-mixing method.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Every filter stage is published as code, so a mixture can be re-run and changed rather than argued about.</li>
+<li>The MinHash and LSH deduplication implementation is the single most reusable piece here, since near-duplicate web pages dominate an unfiltered crawl.</li>
+<li>The V2 retain-or-filter classifier turns quality filtering into a learned, inspectable model rather than a threshold list.</li>
+<li>Apache-2.0 licensing, so commercial teams can use the tooling without a separate agreement.</li>
+</ul>
+<h2>Limitations</h2>
+<p>This is pipeline code written for a specific scale, so running it means owning multi-terabyte storage, a cluster with a large number of shards, and a Common Crawl fetch that is slow and bandwidth-hungry. A serious caveat is that the stages were tuned for English-dominant web text, and the language-balance control is coarse for multilingual or code-heavy mixtures. The learned classifier embeds the authors' preferences about what good text looks like, and inheriting it wholesale means inheriting their biases, including a general bias toward easily parseable prose. There is no test suite covering corpus outputs, so a configuration typo shows up as a quietly worse model rather than an error, and the repository is not actively developed alongside the datasets it produced.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This sits in the data-and-retrieval phase as a data-pipelines entry, upstream of everything in the foundation-model phase, and is best read next to Dolma, which solves the same problem with a different emphasis. The DALI entry in the same catalog handles the throughput side of loading a prepared corpus during training, so the two concerns meet at the training loop. For corpus construction aimed at retrieval rather than pretraining, the chunking and embedding entries in this phase cover the downstream half of the pipeline.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/togethercomputer/RedPajama-Data" rel="noopener noreferrer nofollow" target="_blank">RedPajama-Data GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/togethercomputer/RedPajama-Data-V1" rel="noopener noreferrer nofollow" target="_blank">RedPajama-Data-V1 on Hugging Face</a></li>
+<li><a href="https://github.com/togethercomputer/RedPajama-Data/blob/main/RedPajama-V2.pdf" rel="noopener noreferrer nofollow" target="_blank">RedPajama V2 technical report</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (4,992 stars, last commit 2026-06-03, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

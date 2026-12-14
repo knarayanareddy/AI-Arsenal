@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LMCache · AI Arsenal</title>
+    <meta name="description" content="KV cache layer that persists and shares prefix state across vLLM instances and storage tiers" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/lmcache/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LMCache · AI Arsenal">
+    <meta property="og:description" content="KV cache layer that persists and shares prefix state across vLLM instances and storage tiers">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/lmcache/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LMCache · AI Arsenal">
+    <meta name="twitter:description" content="KV cache layer that persists and shares prefix state across vLLM instances and storage tiers">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LMCache · AI Arsenal","description":"KV cache layer that persists and shares prefix state across vLLM instances and storage tiers","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/lmcache/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LMCache</h1><p class="ssg-lede">KV cache layer that persists and shares prefix state across vLLM instances and storage tiers</p><div class="ssg-body"><h2>Overview</h2>
+<p>LMCache stores key-value cache state outside the engine that produced it. Normally a vLLM instance computes the cache for a prompt, uses it, and discards it when the request ends; a second instance handling the same system prompt pays the entire prefill cost again.</p>
+<p>This layer chunks token sequences into fixed blocks, hashes each block by content, and offloads the corresponding tensors asynchronously to GPU memory, host DRAM, local NVMe or a remote store such as Redis. A later request whose prefix hashes to a known block skips the prefill and streams the tensors back into the engine's attention path.</p>
+<p>Because the offload uses dedicated CUDA streams, transfer overlaps generation rather than pausing it, which is what makes the technique useful in production rather than only in benchmarks.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Agent deployments spend a surprising share of compute re-processing text that has not changed. A tool loop with a 30,000-token system prompt re-prefills that prompt on every turn unless the engine happens to keep it resident.</p>
+<p>Cataloguing LMCache records the cheapest structural fix: turn repeated prefill into a lookup. It is also the smaller-grained sibling of disaggregated serving — one reuses cache, the other separates whole stages — and the two compose.</p>
+<h2>Key Features</h2>
+<ul>
+<li>A tiered cache spanning GPU HBM, host memory, NVMe and remote stores, with configurable promotion between them.</li>
+<li>Content-addressed prefix matching at block granularity, so partial prefixes reuse whatever blocks match.</li>
+<li>Asynchronous transfers on dedicated streams, overlapping data movement with token generation.</li>
+<li>Optional KV quantisation to shrink transfer payloads at a measured quality cost.</li>
+<li>Integration with vLLM's paged memory layout, and CUDA/ROCm support for multi-vendor fleets.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The engine's memory manager calls into LMCache when a request arrives and when a block completes. On arrival, block hashes are looked up across tiers; hits are fetched and installed into the paged KV buffers, misses fall through to normal prefill. On completion, new blocks are written back asynchronously.</p>
+<p>Remote sharing works because hashes are deterministic across instances of the same model and tokenizer — a cache built by one replica is addressable by another. That property is also the constraint: a different model, quantisation or rope configuration produces incompatible tensors under the same token ids, so caches cannot be shared across those boundaries.</p>
+<h2>Getting Started</h2>
+<p>Instrument prefill time and cache hit rate before enabling anything; without a baseline the change is unmeasurable. Start with host-memory offload on one instance and a workload that genuinely repeats a prefix, then add the remote tier once the single-node hit rate justifies the network dependency.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Agent loops with long, stable system prompts and tool definitions reused across many turns.</li>
+<li>RAG pipelines where the same retrieved documents answer many questions.</li>
+<li>Multi-turn assistants whose history is re-sent each turn and re-prefilled per request.</li>
+<li>Serving a document over and over for extraction tasks, where only the instruction changes.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Converts repeated prefill into cache retrieval, cutting time-to-first-token for prompt-heavy workloads.</li>
+<li>Works across instances, so a cache survives scale-out and load balancing rather than being tied to one replica.</li>
+<li>Offload is asynchronous, so generation is not blocked while tensors move.</li>
+<li>Reuses existing storage infrastructure — DRAM, NVMe or Redis — instead of mandating a new system.</li>
+<li>Quantisation options let operators trade a measured quality delta for bandwidth.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Adds a stateful data plane: cache nodes, eviction policy and capacity planning join your operational surface.</li>
+<li>Gains depend on interconnect; saturated PCIe or a slow network erases the benefit while still costing complexity.</li>
+<li>Aggressive KV quantisation degrades long-context recall in ways that appear late and are hard to attribute.</li>
+<li>Tightly coupled to engine internals — version mismatches or custom attention patches need adaptation.</li>
+<li>Sharing is only valid within the same model and tokenizer configuration, which limits reuse in multi-model deployments.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Treat the cache tier as a cache, not a store: no durability guarantees, aggressive eviction, and a miss path that must remain fast. Co-locate remote cache nodes close to the serving replicas, size host memory for the working set rather than the corpus, and record hit rate per prefix length in the same dashboard as time-to-first-token. Roll model changes out with cache flushes, since stale blocks from a previous configuration are worse than no cache.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/LMCache/LMCache" rel="noopener noreferrer nofollow" target="_blank">GitHub — LMCache/LMCache</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Reception is driven by vLLM ecosystem adoption and the project's published cache-hit benchmarks; independent measurements on third-party clusters are not recorded here. The figure that matters is hit rate on your own traffic mix.</p>
+</div></article></div>
+  </body>
+</html>

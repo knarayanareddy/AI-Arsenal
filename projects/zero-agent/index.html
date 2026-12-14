@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>zero · AI Arsenal</title>
+    <meta name="description" content="Go terminal coding agent supporting 25+ providers, scriptable exec mode, permission policies and durable local sessions" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/zero-agent/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="zero · AI Arsenal">
+    <meta property="og:description" content="Go terminal coding agent supporting 25+ providers, scriptable exec mode, permission policies and durable local sessions">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/zero-agent/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="zero · AI Arsenal">
+    <meta name="twitter:description" content="Go terminal coding agent supporting 25+ providers, scriptable exec mode, permission policies and durable local sessions">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"zero · AI Arsenal","description":"Go terminal coding agent supporting 25+ providers, scriptable exec mode, permission policies and durable local sessions","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/zero-agent/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>zero</h1><p class="ssg-lede">Go terminal coding agent supporting 25+ providers, scriptable exec mode, permission policies and durable local sessions</p><div class="ssg-body"><h2>Overview</h2>
+<p>Zero is a Go coding agent for the terminal that inspects a repository, edits files, runs commands, uses browser and terminal control helpers, and keeps durable local sessions. Its distinguishing feature is provider breadth: 25+ providers including first-party OpenAI and Anthropic, Gemini, Groq, OpenRouter, DeepSeek, Mistral, xAI, Qwen, Kimi, GitHub Models, and local runtimes through Ollama and LM Studio, plus anything OpenAI- or Anthropic-compatible. Control is explicit: file writes, shell commands, network access and out-of-workspace writes all pass through a permission and sandbox policy, and the Linux build compiles a sandbox helper plus an optional seccomp wrapper. Extensibility comes from MCP servers, skills, plugins, hooks and specialist subagents, and sessions are stored on disk, searchable, resumable and never uploaded as telemetry.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The engineering decision is that model choice and tooling should be independent. Most coding agents are effectively coupled to one vendor's pricing and availability; Zero's design treats the provider as a config value and invests the engineering budget in control instead: a permission stack that covers network and out-of-workspace writes, worktree isolation for exec, and sessions that stay local. The cost is breadth over depth, and a real risk in that many providers means many provider-specific edge cases.</p>
+<h2>Architecture</h2>
+<p>The Go binary implements the agent loop and dispatches tools; permission and sandbox policy is evaluated before any file write, shell command, network access or out-of-workspace write, which is a stricter gate than most tools apply. On Linux an extra zero-linux-sandbox binary (and optionally zero-seccomp) provides native containment, compiled from source and placed next to the main binary on PATH; macOS needs no helper and Windows can reuse the main executable. The TUI carries model and provider pickers, image input, slash commands, live plan and tool rendering, scrollback, themes and resume/fork, while zero exec bypasses the TUI for scripting with typed output, isolated worktrees and exit codes. Sessions persist on disk; MCP servers, skills, plugins, hooks and subagents extend the tool surface.</p>
+<h2>Ecosystem Position</h2>
+<p>Zero competes directly with Claude Code and with the provider-neutral entries in content/projects/agent-systems such as Codewhale, and it is the most explicitly multi-provider of the set: where Codewhale lists Ollama, vLLM and SGLang, Zero names 25+ endpoints. Compared with content/projects/frameworks entries such as LangChain or CrewAI it is an application rather than a library, and compared with content/projects/inference-engines it consumes those runtimes rather than reimplementing them. The Linux sandbox plus worktree-isolated exec is closer to a CI agent than most entries here, which puts it alongside the devops tooling in other phases rather than purely beside the coding CLIs.</p>
+<h2>Getting Started</h2>
+<p>npm, an install script, or a source build (Go 1.26.6+). The npm wrapper fetches a platform build as an optional dependency:</p>
+<pre><code class="language-bash">npm install -g @gitlawb/zero
+zero
+zero exec "fix the failing test in ./pkg"
+zero exec --output-format stream-json &lt; turns.jsonl
+</code></pre>
+<p>For native Linux sandboxing from source, also build the helper and seccomp wrapper and place both next to zero on PATH.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Model switching without tool switching: move a task from a frontier API to a local Ollama model mid-project and keep the same session, skills and MCP servers.</li>
+<li>CI integration: run zero exec in a pipeline with stream-JSON output, an isolated worktree, and exit codes you can branch on.</li>
+<li>Contained local execution: let the agent write and run code on Linux with the sandbox helper enforcing process and network boundaries.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>25+ providers plus any OpenAI- or Anthropic-compatible endpoint, so the model is a config value rather than a commitment.</li>
+<li>A real Linux sandbox helper and optional seccomp wrapper, which is stronger than a permission dialog alone.</li>
+<li>Exec mode designed for CI: text/JSON/stream-JSON output, isolated worktrees, spec-first runs and meaningful exit codes.</li>
+<li>Sessions stored locally, searchable and resumable, with no telemetry upload, and a clean uninstall path.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Broad provider support means broad surface for provider-specific failures: an edge case in one vendor's tool-call format can cost you time debugging Zero rather than your agent. Windows on ARM runs the x64 build under emulation, so it is not a first-class target. Source builds need Go 1.26.6+, which is a specific and fairly recent toolchain requirement, and the installers depend on published GitHub Release assets existing. The sandbox helper is a separate binary you must build and place on PATH, and macOS users get weaker isolation than Linux users as a result. It is a terminal tool with no GUI, and at roughly 1,700 stars with 110 open issues it is young and actively changing.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the provider-neutral reference point in content/projects/agent-systems: read it against Codewhale (also neutral, also Rust, also multi-model) and against the DeepSeek-locked entries dao-code, Whale and DeepSeek-Reasonix, which make the opposite bet. Its local-model support points at content/projects/inference-engines, where Ollama and the vLLM/SGLang tier are what you would actually run behind it. For CI and pipeline usage it overlaps with the workflow tooling in other phases, and where ECC in this phase installs discipline into a host, Zero ships the whole loop with the discipline built in as permission and sandbox policy.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Gitlawb/zero" rel="noopener noreferrer nofollow" target="_blank">GitHub — Gitlawb/zero</a></li>
+<li><a href="https://github.com/Gitlawb/zero/blob/main/docs/INSTALL.md" rel="noopener noreferrer nofollow" target="_blank">Install guide — docs/INSTALL.md</a></li>
+<li><a href="https://github.com/Gitlawb/zero/blob/main/docs/NPM_PACKAGING.md" rel="noopener noreferrer nofollow" target="_blank">npm packaging notes — docs/NPM_PACKAGING.md</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

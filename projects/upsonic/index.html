@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upsonic · AI Arsenal</title>
+    <meta name="description" content="Python framework for autonomous and traditional agents with workspace-confined file and shell access plus a layered OCR interface" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/upsonic/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Upsonic · AI Arsenal">
+    <meta property="og:description" content="Python framework for autonomous and traditional agents with workspace-confined file and shell access plus a layered OCR interface">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/upsonic/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Upsonic · AI Arsenal">
+    <meta name="twitter:description" content="Python framework for autonomous and traditional agents with workspace-confined file and shell access plus a layered OCR interface">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Upsonic · AI Arsenal","description":"Python framework for autonomous and traditional agents with workspace-confined file and shell access plus a layered OCR interface","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/upsonic/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Upsonic</h1><p class="ssg-lede">Python framework for autonomous and traditional agents with workspace-confined file and shell access plus a layered OCR interface</p><div class="ssg-body"><h2>Overview</h2>
+<p>Upsonic is a Python framework for building autonomous agents in the style it names as OpenClaw and Claude Cowork, as well as more traditional agent systems. Two agent classes are documented. An AutonomousAgent takes a model, a workspace path and a Task, then executes the task with file and shell operations restricted to that workspace, with path traversal and dangerous commands blocked; the documented next step is attaching a sandbox provider such as E2B for isolated cloud execution. A traditional Agent takes a model, a name and a Task, and supports custom tools declared with a decorator and passed into the task. A prebuilt collection packages a skill, system prompt and first message per agent so a runnable agent is close to install, and the collection is open to community pull requests. The framework also ships a unified OCR interface built as a layered pipeline, with Layer 0 handling document preparation such as PDF to image conversion and preprocessing and Layer 1 running the OCR engine, with EasyOCR named as an engine.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is how much freedom an agent that touches your filesystem should have. A coding agent that can run shell commands anywhere is convenient and dangerous, so the framework makes the boundary a constructor argument: the workspace is where file and shell operations are allowed to land, and traversal and dangerous commands are refused. That is a coarser, more legible model than a per-tool permission system, and it is well suited to a defined project directory. The second choice is offering an autonomous agent and a traditional tool-calling agent in one package, so the same team can prototype a long-running task and then tighten it into explicit tools.</p>
+<h2>Architecture</h2>
+<p>The Python package exposes an Agent class that takes a model identifier and an optional name, and a Task object carrying a description plus a tool list; tools are ordinary Python functions decorated with a tool marker and supplied to the task, and the agent executes them as the model requests. The AutonomousAgent variant adds a workspace parameter that becomes the enforcement boundary for its file and shell operations, with path traversal and dangerous commands blocked rather than merely discouraged, and the documented extension is a sandbox provider for isolated remote execution. Model identifiers are strings such as a provider-prefixed model name, so provider choice is configuration. The OCR subsystem is separate but shipped in the same package: a unified OCR interface over a pipeline where Layer 0 prepares documents by rasterising and preprocessing and Layer 1 dispatches to a concrete engine, with EasyOCR shown as one implementation. Install extras, such as the OCR extra, gate which parts you pull in.</p>
+<h2>Ecosystem Position</h2>
+<p>Upsonic overlaps with the agent frameworks in content/projects/framework, and the closest comparison is against the general tool-calling designs: where those tend to give you a configurable loop and a memory layer, Upsonic's distinctive surface is a workspace-jailed autonomous agent with a matching traditional agent in the same package. It competes with the coding agents in content/projects/dx-and-tooling at the point where an agent operates on a project directory, but it is a library you import rather than a tool you run. The bundled OCR pipeline meets the document-processing entries in content/projects/data-and-retrieval, which would otherwise be a separate dependency in the same pipeline. MCP tool support is documented as a next step rather than a first-class surface here, so treat MCP-native tools in content/projects/agent-systems as the comparison point if that matters.</p>
+<h2>Getting Started</h2>
+<p>Install the package, construct an agent with a model and a workspace, and run a task:</p>
+<pre><code class="language-bash">uv pip install upsonic
+# or: pip install upsonic
+</code></pre>
+<pre><code class="language-python">from upsonic import AutonomousAgent, Task
+
+agent = AutonomousAgent(
+    model="anthropic/claude-sonnet-4-5",
+    workspace="/path/to/logs",
+)
+result = agent.print_do(Task("Analyze server logs and detect anomaly patterns"))
+</code></pre>
+<p>Add the OCR extra with <code>uv pip install "upsonic[ocr]"</code> when you need the layered document pipeline, and attach a sandbox provider if you want execution isolated from your machine.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Confined log and file analysis: point an autonomous agent at a log directory and have it hunt anomalies without giving it the rest of the filesystem.</li>
+<li>Tool-augmented task agents: declare small Python functions as tools and hand them to a traditional agent for repeatable analysis tasks rather than open-ended work.</li>
+<li>Document-heavy agent pipelines: run the layered OCR interface over PDFs to get text into a task before the agent reasons over it, without adding a separate OCR dependency.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Workspace-scoped autonomy is the default rather than an opt-in, so an agent that runs shell commands has a stated boundary.</li>
+<li>Both an autonomous and a traditional agent in one package, letting a long-running task graduate into explicit tool calls.</li>
+<li>Layered OCR pipeline with a document-preparation stage, so rasterising and preprocessing are separated from the OCR engine.</li>
+<li>Prebuilt agent collection with skill, system prompt and first message packaged per agent, so a working runnable agent is close to install.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The project is young and small, with roughly eight thousand stars and a last commit in mid-2026, so the ecosystem, examples and maintenance cadence behind it are thinner than the established frameworks it resembles. Workspace confinement is coarse: a single directory boundary is easier to reason about than a per-tool permission model, and it is not a substitute for a real sandbox, which the project itself points at as a separate provider. The autonomous agent still calls a hosted model in the documented example, so autonomy is not free even though execution is local. Documentation and examples live on a separate docs site rather than in the repository, and the OCR subsystem is a nice consolidation that is unrelated to the agent core, so treat the package as two products sharing a distribution.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/agent-systems as the workspace-jailed autonomous agent and compares against the coding agents in content/projects/dx-and-tooling, which is where the same directory-scoped execution shows up as a shipped tool rather than a library. The framework entries in content/projects/framework are the alternative when you want a configurable loop you control explicitly. Its bundled OCR meets the document-processing entries in content/projects/data-and-retrieval, and the sandbox provider it points at for isolation is the kind of boundary the agent-system entries in the same phase also rely on. If your requirement is typed model output rather than a task-and-tool API, read the pydantic-ai entries instead.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Upsonic/Upsonic" rel="noopener noreferrer nofollow" target="_blank">GitHub — Upsonic/Upsonic</a></li>
+<li><a href="https://docs.upsonic.ai" rel="noopener noreferrer nofollow" target="_blank">Documentation — docs.upsonic.ai</a></li>
+<li><a href="https://docs.upsonic.ai/llms-full.txt" rel="noopener noreferrer nofollow" target="_blank">llms-full.txt for IDE indexing</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

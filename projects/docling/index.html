@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docling · AI Arsenal</title>
+    <meta name="description" content="IBM-originated document parser producing a unified DoclingDocument with layout, tables, formulas and OCR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/docling/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Docling · AI Arsenal">
+    <meta property="og:description" content="IBM-originated document parser producing a unified DoclingDocument with layout, tables, formulas and OCR">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/docling/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Docling · AI Arsenal">
+    <meta name="twitter:description" content="IBM-originated document parser producing a unified DoclingDocument with layout, tables, formulas and OCR">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Docling · AI Arsenal","description":"IBM-originated document parser producing a unified DoclingDocument with layout, tables, formulas and OCR","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/docling/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Docling</h1><p class="ssg-lede">IBM-originated document parser producing a unified DoclingDocument with layout, tables, formulas and OCR</p><div class="ssg-body"><h2>Overview</h2>
+<p>Docling parses a wide range of formats, including advanced PDF understanding, and integrates with the generative AI ecosystem. Supported inputs include PDF, DOCX, PPTX, XLSX, HTML, EPUB, Apple Pages, WAV, MP3, WebVTT, Box Notes, email formats such as EML and MSG, images, LaTeX, DocLang and plain text. The advanced PDF path covers page layout, reading order, table structure, code, formulas and image classification. Everything is normalised into a single DoclingDocument representation, which exports to Markdown, HTML, WebVTT, DocLang, DocTags and lossless JSON, with support for application XML schemas including USPTO patents, JATS articles and XBRL financial reports.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it removes is how much of a document's meaning survives extraction. Text-only parsing flattens a two-column layout into the wrong order and turns a financial table into a run of numbers with no row structure, which is then silently misread by a model. Docling keeps layout and table structure as first-class attributes in one intermediate representation, so the chunker downstream has something meaningful to split and the retrieval team can reason about what it lost.</p>
+<h2>Architecture</h2>
+<p>Each input format has a reader that produces the common DoclingDocument model, which carries text, layout regions, table structure, code blocks and formulas as structured content rather than as a flattened string. For PDFs and images, layout analysis identifies regions and their reading order, table-structure recognition reconstructs cells, and OCR fills in scanned pages, with those models optionally running locally. Serialisation is many-to-one, so the same document can be exported to Markdown for a RAG pipeline or to lossless JSON when you need the structure preserved.</p>
+<h2>Ecosystem Position</h2>
+<p>It competes with Unstructured, Marker and the cloud parsing APIs, and the axis is structure fidelity and local execution: Docling emphasises layout, tables and formulas plus an air-gapped mode, while hosted parsers trade that for managed scale. It overlaps with content/projects/data-and-retrieval entries like MarkItDown, which converts to Markdown without the same layout modelling, and with the OCR entries such as PaddleOCR, which Docling calls as its OCR path. It complements the ingestion tools in content/tools/data-ingestion and ships ready integrations for LangChain, LlamaIndex, CrewAI and Haystack.</p>
+<h2>Getting Started</h2>
+<p>Install from PyPI, with uv recommended, and convert a document:</p>
+<pre><code class="language-bash">pip install docling
+</code></pre>
+<pre><code class="language-python">from docling.document_converter import DocumentConverter
+converter = DocumentConverter()
+result = converter.convert("paper.pdf")
+print(result.document.export_to_markdown())
+</code></pre>
+<p>The README lists PyPI, uv and source installs with a badge per option.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Financial and regulatory ingestion: parse XBRL reports and PDFs where table structure carries the meaning, not just the text.</li>
+<li>Air-gapped document pipelines: run parsing entirely locally when documents cannot leave the environment.</li>
+<li>Unified extraction across formats: point one converter at a mixed corpus of PDFs, decks, spreadsheets and emails and get one representation out.</li>
+<li>RAG over scholarly or patent collections: reading order and formula recognition make chunking defensible on documents that defeat flat-text pipelines.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Layout, reading order and table structure are modelled, which is what most extractors throw away.</li>
+<li>One representation and many exports, so downstream consumers can pick Markdown or lossless JSON from the same parse.</li>
+<li>Broad format coverage including audio, video captions and email alongside the usual office formats.</li>
+<li>Local execution for sensitive and air-gapped data, plus plug-and-play integrations with the major agent frameworks.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Layout and table models are the accurate path and they are also the expensive path, so per-page GPU cost becomes the dominant line item on a large corpus. Model coverage is uneven by document type, and a novel layout can still degrade where a human would read it correctly. The unified representation is the project's own model, which means you adopt its abstractions rather than a standard interchange format, and round-tripping through a different tool later is work. Model downloads on first use also matter for the air-gapped claim: plan the artefact transfer.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the document-parsing entry in content/projects/data-and-retrieval and the counterpart to the web crawlers in the same folder. It sits next to MarkItDown for lightweight conversion and to the OCR entries such as PaddleOCR for the scanned-document path, and its output feeds the ingestion tools in content/tools/data-ingestion. Its framework integrations connect it to content/projects/frameworks, which is often the fastest way to get a parsed document into a retrieval chain.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/docling-project/docling" rel="noopener noreferrer nofollow" target="_blank">GitHub — docling-project/docling</a></li>
+<li><a href="https://docling-project.github.io/docling" rel="noopener noreferrer nofollow" target="_blank">Docs — docling-project.github.io/docling</a></li>
+<li><a href="https://docling-project.github.io/docling" rel="noopener noreferrer nofollow" target="_blank">Supported formats and integrations</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPUStack · AI Arsenal</title>
+    <meta name="description" content="Cluster manager that pools NVIDIA, AMD and Ascend GPUs and serves models through vLLM or SGLang" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/gpustack/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="GPUStack · AI Arsenal">
+    <meta property="og:description" content="Cluster manager that pools NVIDIA, AMD and Ascend GPUs and serves models through vLLM or SGLang">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/gpustack/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="GPUStack · AI Arsenal">
+    <meta name="twitter:description" content="Cluster manager that pools NVIDIA, AMD and Ascend GPUs and serves models through vLLM or SGLang">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GPUStack · AI Arsenal","description":"Cluster manager that pools NVIDIA, AMD and Ascend GPUs and serves models through vLLM or SGLang","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/gpustack/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>GPUStack</h1><p class="ssg-lede">Cluster manager that pools NVIDIA, AMD and Ascend GPUs and serves models through vLLM or SGLang</p><div class="ssg-body"><h2>Overview</h2>
+<p>GPUStack manages GPU nodes for model serving. An agent process on each worker reports driver version, VRAM and topology; a server process owns model placement, routing and authentication, and turns the pool into an OpenAI-compatible endpoint. Deployments are launched into whichever nodes can satisfy the memory and topology constraints the model requires.</p>
+<p>The problem it targets is real for teams without a platform group: provisioning vLLM or SGLang across a handful of heterogeneous boxes means writing host scripts, choosing tensor-parallel sizes by hand and keeping the flags consistent as hardware changes. GPUStack makes the engine a managed workload with structured parameters.</p>
+<p>It also provisions SSH-accessible developer instances on the same nodes, which is how research and production share one pool without one starving the other.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal separates serving engines from the infrastructure that schedules them. This entry is the scheduler side: it assumes vLLM or SGLang does the inference and takes on placement, discovery and access.</p>
+<p>The multi-vendor angle is why it is catalogued rather than folded into a Kubernetes note. Mixed estates — NVIDIA for production, AMD or Ascend where procurement landed — are common in practice and poorly served by tooling that assumes one runtime.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Automatic discovery of GPU architecture, driver, VRAM and interconnect per node across CUDA, ROCm and Ascend.</li>
+<li>Structured engine parameters — tensor-parallel size, GPU memory utilisation, KV-cache quantisation — applied per deployment.</li>
+<li>An OpenAI-compatible surface for chat, completions and embeddings with model aliasing and load balancing.</li>
+<li>On-demand SSH instances on selected GPU nodes for debugging, fine-tuning and benchmarking.</li>
+<li>Autoscaling of worker replicas driven by queue depth and token latency rather than raw CPU.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The server holds a registry of nodes and models and exposes an API and UI; each worker runs an agent that heartbeats telemetry and executes placement decisions by starting or stopping engine containers. When a model is deployed, the scheduler filters nodes by VRAM, accelerator type and requested parallelism, then launches the engine with flags derived from that topology.</p>
+<p>Inference requests hit the server, which resolves the model alias to a healthy replica and proxies the call. Because the engine is a child process of the worker agent, engine upgrades are a control-plane operation instead of a host visit — the same property that makes a scheduler failure visible across every model at once.</p>
+<h2>Getting Started</h2>
+<p>Install the server on one host and join a single worker first, deploy a small model, and confirm the reported VRAM matches reality before adding capacity. The failure to catch early is misreported VRAM, since it produces placements that start and then fail during model load. Add the second accelerator vendor only after the single-vendor path is stable.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>A laboratory with mixed GPUs wanting one internal endpoint instead of one URL per workstation.</li>
+<li>Internal model hosting where each team deploys its own model but capacity is centrally accounted.</li>
+<li>Developer access to GPU hardware through short-lived SSH instances rather than permanent allocations.</li>
+<li>Serving several quantised models side by side, routing by alias, on a pool smaller than the sum of their full-precision footprints.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Hardware discovery across three accelerator vendors removes the host-script tax that accumulates in mixed estates.</li>
+<li>Engine parameters become structured fields, which makes tensor-parallel and memory settings reviewable in a diff.</li>
+<li>The OpenAI-compatible gateway means existing clients need no new SDK.</li>
+<li>Developer instances and production serving share one inventory, so capacity is not siloed by accident.</li>
+<li>Autoscaling on queue depth and token latency targets the metrics that actually predict saturation.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>A younger management plane than Kubernetes operators: thinner RBAC granularity, fewer GitOps integrations and a smaller plugin ecosystem.</li>
+<li>Multi-node model loading leans on shared storage such as NFS or Ceph; a cold cache turns a scale-out into a long model-load stall.</li>
+<li>Optimised for autoregressive LLM inference, not general batch compute or custom training jobs.</li>
+<li>The server is a single logical control plane — losing it stops new placements and routing changes.</li>
+<li>Vendor drivers remain your problem: ROCm and Ascend stacks version differently from CUDA and will drift.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Treat the server as tier-one: run it with a backed-up database, put it behind your normal ingress, and alert on worker heartbeat loss. Pin engine versions per model so a control-plane upgrade does not silently change inference behaviour, and keep model artefacts in a registry the workers can reach quickly. Front it with your LLM gateway if you need per-tenant budgets, since accounting here is capacity-oriented rather than billing-oriented.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/gpustack/gpustack" rel="noopener noreferrer nofollow" target="_blank">GitHub — gpustack/gpustack</a></li>
+<li><a href="https://docs.gpustack.ai/" rel="noopener noreferrer nofollow" target="_blank">GPUStack documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Attention comes from repository activity and from teams operating mixed-vendor clusters; no independent benchmark of its scheduling under contention is recorded here. The number to measure is model cold-start time on your shared storage, which decides whether autoscaling is useful or merely noisy.</p>
+</div></article></div>
+  </body>
+</html>

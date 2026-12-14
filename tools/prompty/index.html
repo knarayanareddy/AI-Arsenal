@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompty · AI Arsenal</title>
+    <meta name="description" content="Microsoft prompt asset format and SDKs for managing, debugging, and evaluating LLM prompts" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/prompty/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Prompty · AI Arsenal">
+    <meta property="og:description" content="Microsoft prompt asset format and SDKs for managing, debugging, and evaluating LLM prompts">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/prompty/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Prompty · AI Arsenal">
+    <meta name="twitter:description" content="Microsoft prompt asset format and SDKs for managing, debugging, and evaluating LLM prompts">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Prompty · AI Arsenal","description":"Microsoft prompt asset format and SDKs for managing, debugging, and evaluating LLM prompts","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/prompty/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Prompty</h1><p class="ssg-lede">Microsoft prompt asset format and SDKs for managing, debugging, and evaluating LLM prompts</p><div class="ssg-body"><h2>Overview</h2>
+<p>Prompty is Microsoft's prompt asset format and runtime tooling for making prompts portable, inspectable, and easier to evaluate. A <code>.prompty</code> file can carry templating, model connection details, and prompt content, while Python and TypeScript packages render it against supported providers or self-hosted endpoints.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Prompty earns a slot because prompt text often lives in application code, notebooks, and vendor consoles with no common review or execution boundary. A versionable asset format gives teams a place to diff prompt changes, attach model settings, and run the same artifact through different SDKs without copying the entire application around an experiment.</p>
+<h2>Key Features</h2>
+<p>The repository provides a core format, Jinja-style templating, provider packages for Python and npm, connection metadata, a VS Code extension, and examples for OpenAI, Microsoft Foundry, Anthropic, gateways, and self-hosted servers. The format is designed to support debugging and evaluation as well as final prompt execution.</p>
+<h2>Architecture / How It Works</h2>
+<p>A Prompty asset separates frontmatter-like connection metadata from the templated prompt body. The runtime resolves variables, selects a provider adapter, and sends the rendered messages to the configured endpoint. The file remains a portable source artifact, while provider packages handle the details of authentication and request construction.</p>
+<h2>Getting Started</h2>
+<p>Install the runtime for the provider you want to test:</p>
+<pre><code class="language-bash">pip install "prompty[jinja2,openai]"
+# or
+npm install @prompty/core @prompty/openai
+</code></pre>
+<p>Create a <code>.prompty</code> file with the model connection and template variables shown in the README, set the provider credentials, and render it through the Python or TypeScript API before adding it to a prompt regression suite.</p>
+<h2>Use Cases</h2>
+<p>Use Prompty to review a customer-support system prompt as a normal repository artifact, to run one templated prompt against OpenAI and Anthropic during a provider migration, or to let a product and engineering team share a prompt with explicit input fields. It is also a useful bridge between an IDE authoring workflow and automated evaluation.</p>
+<h2>Strengths</h2>
+<p>The format makes prompt provenance and provider configuration visible without forcing every prompt to become a bespoke Python class. First-party TypeScript and Python packages, plus an editor experience, give the same asset a path from experimentation to an application repository.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Portability ends where provider-specific features begin: tool schemas, safety settings, streaming semantics, and error behavior still differ across endpoints. Teams must also decide how secrets, rendered prompts, and user data are kept out of the asset repository and whether the editor extension's lifecycle matches the core format.</p>
+<h2>Integration Patterns</h2>
+<p>Store Prompty files beside the evaluation fixtures that exercise them, render them in CI against mock or low-cost endpoints, and promote a version only after checking output structure and provider-specific behavior. Pair the format with an observability tool for runtime traces and with a secrets manager rather than embedding credentials in frontmatter.</p>
+<h2>Buzz &amp; Reception</h2>
+<p>1,231 GitHub stars verified during the 2026-07-19 discovery sweep; Microsoft open-source format with Python, npm, and VS Code integrations.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/microsoft/prompty" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://pypi.org/project/prompty/" rel="noopener noreferrer nofollow" target="_blank">Python package</a></li>
+<li><a href="https://www.npmjs.com/package/@prompty/core" rel="noopener noreferrer nofollow" target="_blank">TypeScript core package</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

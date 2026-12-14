@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval · AI Arsenal</title>
+    <meta name="description" content="Showed recursively clustering and summarizing chunks into a multi-level tree lets retrieval pull both fine details and high-level themes -- reach for RAPTOR when queries need cross-document synthesis," />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/sarthi-2024-raptor/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval · AI Arsenal">
+    <meta property="og:description" content="Showed recursively clustering and summarizing chunks into a multi-level tree lets retrieval pull both fine details and high-level themes -- reach for RAPTOR when queries need cross-document synthesis,">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/sarthi-2024-raptor/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval · AI Arsenal">
+    <meta name="twitter:description" content="Showed recursively clustering and summarizing chunks into a multi-level tree lets retrieval pull both fine details and high-level themes -- reach for RAPTOR when queries need cross-document synthesis,">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval · AI Arsenal","description":"Showed recursively clustering and summarizing chunks into a multi-level tree lets retrieval pull both fine details and high-level themes -- reach for RAPTOR when queries need cross-document synthesis,","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/sarthi-2024-raptor/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval</h1><p class="ssg-lede">Showed recursively clustering and summarizing chunks into a multi-level tree lets retrieval pull both fine details and high-level themes -- reach for RAPTOR when queries need cross-document synthesis,</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper showed that recursively clustering and summarizing text chunks into a multi-level tree structure — rather than retrieving only flat, fixed-size chunks — lets a retrieval system pull information at whatever level of granularity a query actually needs, from specific details in leaf-level chunks to broad themes captured in higher-level generated summaries. This remains current practice for a specific class of retrieval problem: queries requiring synthesis or understanding across a long document, where flat chunk retrieval alone tends to miss information that only becomes apparent when chunks are considered together.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Most RAG systems in this catalog and elsewhere default to flat chunk retrieval (split a document into fixed-size pieces, embed and retrieve each independently), which structurally cannot answer questions that require synthesizing information spread across many chunks — RAPTOR's tree-based approach is a direct, validated answer to exactly this gap, integrated into LlamaIndex as a retrieval strategy.</li>
+<li><code>practical_applicability: medium</code> is an honest classification: this is valuable specifically for long-document, synthesis-requiring use cases, not a universal replacement for flat retrieval — most queries most of the time are well-served by simpler flat chunking, and RAPTOR's added indexing complexity is only worth it when your actual query distribution needs cross-chunk synthesis.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Prior recursive-summarization approaches to document retrieval either summarized only adjacent chunks (missing distant but related content) or retained only top-level summaries (losing fine-grained detail needed for specific factual queries). This paper's contribution is a tree construction process that recursively clusters <em>semantically similar</em> chunks (not just adjacent ones, which is the key difference from prior recursive-summarization work), summarizes each cluster, and repeats this clustering-and-summarizing process on the resulting summaries to build multiple levels of abstraction — with both the original leaf-level chunks and every level of generated summary available for retrieval. In engineering terms: this means retrieval can pull from whichever level of the tree best matches the query's granularity, and because clustering is similarity-based rather than adjacency-based, RAPTOR can group and summarize related content that appears in different, non-adjacent parts of a document — a capability flat or purely-adjacent-chunk approaches structurally lack.</p>
+<h2>Key Results</h2>
+<ul>
+<li>RAPTOR outperformed established baselines BM25 and Dense Passage Retrieval (DPR) across all tested language models (GPT-3, GPT-4, UnifiedQA-3B) on the QASPER dataset, with F1 scores at least 1.8 points higher than DPR and at least 5.3 points higher than the "title + abstract only" baseline (2024) — the paper's central comparative evaluation</li>
+<li>These specific QASPER benchmark numbers are 2024-era comparisons against specific retrieval baselines; RAPTOR's positioning relative to newer retrieval techniques and embedding models released since should be checked against current comparative literature before being cited as a current-state benchmark</li>
+<li>The paper's own results are strongest on tasks requiring broader document understanding rather than narrow factual lookup, consistent with the technique's design goal of capturing multiple levels of abstraction</li>
+</ul>
+<h2>Methodology</h2>
+<p>RAPTOR first splits a document into small text chunks and embeds each using a standard dense embedding model (paper Section 3). It then clusters chunks by embedding similarity (using Gaussian Mixture Models, not simple adjacency) — critically, chunks that are semantically related but located in different parts of the document can end up in the same cluster, unlike prior work that only grouped adjacent chunks. Each cluster is summarized using an LLM, producing a new, higher-level "node" in the tree; this clustering-and-summarizing process is then repeated recursively on the resulting summary nodes, building successive levels of abstraction until a single root-level summary remains. At retrieval time, RAPTOR supports two strategies: tree traversal (starting at the root and descending into the most relevant branches) or collapsed-tree retrieval (treating every node at every level — original chunks and all levels of generated summaries — as a single flat pool to search directly), with the paper reporting collapsed-tree retrieval as generally more effective in their evaluation (paper Section 4).</p>
+<h2>Practical Applicability</h2>
+<p>If your RAG use case involves queries that require synthesizing or understanding information spread across a long document — "what are the main themes of this report" rather than "what is the value in this specific table" — RAPTOR's tree-based indexing is a validated technique worth adopting, and it's directly available as a retrieval strategy in LlamaIndex rather than requiring you to implement the paper from scratch. If your queries are predominantly narrow factual lookups well-served by matching a query to a single relevant chunk, RAPTOR's additional indexing complexity and cost (building and maintaining a multi-level tree, including re-summarization when documents change) is likely not worth it compared to simpler flat chunk retrieval — evaluate your actual query distribution before adopting this pattern.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The clustering-based tree structure is sensitive to updates: adding or removing documents can require recomputing significant portions of the tree, since new content may change which existing chunks cluster together — a limitation independent follow-up work (proposing "adRAP," an adaptive extension of RAPTOR specifically addressing this) directly identifies as a practical barrier for dynamic, frequently-updated datasets, a scenario the original paper's evaluation (static document sets) does not stress-test. Independent analysis has also noted RAPTOR can produce relatively flat tree structures in some cases, potentially missing some of the intended multi-level abstraction benefit depending on the input document's structure and the clustering algorithm's behavior on it. The technique's indexing cost (embedding, clustering, and LLM-based summarization at every tree level) is higher than flat chunking, a tradeoff the original paper's framing emphasizes less than its retrieval-quality gains — teams should weigh this against the narrower benefit RAPTOR provides for non-synthesis-requiring queries. No independent, credible failed-replication challenge to the paper's core empirical claims has been identified as of <code>last_reviewed: 2026-07-01</code>; the critiques that have emerged (update-sensitivity, tree-flatness in some cases) are refinements and extensions, not challenges to the core result.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>RAPTOR's authors released official code, and the technique has been integrated into LlamaIndex as a documented, ready-to-use retrieval strategy — a direct, practical validation beyond the paper's own academic benchmarks. "adRAP" (adaptive Recursive Abstractive Processing) is a notable independent follow-up specifically addressing RAPTOR's dynamic-dataset update-sensitivity limitation, incrementally adjusting the tree structure rather than requiring full recomputation after each document change.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper builds on <code>lewis-2020-rag</code> (foundational/), operating within the retrieve-then-generate framing that paper established, applied specifically to the multi-level document-summarization retrieval problem. It is grouped alongside <code>gao-2022-hyde</code> and <code>edge-2024-graphrag</code> in this phase folder — all three address different specific retrieval-shape problems (zero-shot retrieval without labels, hierarchical tree-based summarization here, and global graph-based summarization respectively) rather than being interchangeable general-purpose RAG techniques.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2401.18059" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2401.18059" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/parthsarthi03/raptor" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+<li><a href="https://openreview.net/forum?id=GN921JHCRw" rel="noopener noreferrer nofollow" target="_blank">Venue Proceedings</a></li>
+<li><a href="https://paperswithcode.com/paper/raptor-recursive-abstractive-processing-for" rel="noopener noreferrer nofollow" target="_blank">Papers With Code</a></li>
+<li><a href="https://www.educative.io/blog/mastering-rag-with-raptor" rel="noopener noreferrer nofollow" target="_blank">Key Reproduction / Analysis</a> — practitioner guide to RAPTOR's LlamaIndex integration, including its tree-traversal and collapsed-tree retrieval mechanisms</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

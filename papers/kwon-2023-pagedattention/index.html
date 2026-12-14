@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Efficient Memory Management for Large Language Model Serving with PagedAttention · AI Arsenal</title>
+    <meta name="description" content="Applied OS virtual-memory paging to the KV cache: non-contiguous fixed-size blocks eliminate the 60-80% memory waste of contiguous allocation, enabling 2-4x serving throughput — this is the vLLM paper" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/kwon-2023-pagedattention/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Efficient Memory Management for Large Language Model Serving with PagedAttention · AI Arsenal">
+    <meta property="og:description" content="Applied OS virtual-memory paging to the KV cache: non-contiguous fixed-size blocks eliminate the 60-80% memory waste of contiguous allocation, enabling 2-4x serving throughput — this is the vLLM paper">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/kwon-2023-pagedattention/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Efficient Memory Management for Large Language Model Serving with PagedAttention · AI Arsenal">
+    <meta name="twitter:description" content="Applied OS virtual-memory paging to the KV cache: non-contiguous fixed-size blocks eliminate the 60-80% memory waste of contiguous allocation, enabling 2-4x serving throughput — this is the vLLM paper">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Efficient Memory Management for Large Language Model Serving with PagedAttention · AI Arsenal","description":"Applied OS virtual-memory paging to the KV cache: non-contiguous fixed-size blocks eliminate the 60-80% memory waste of contiguous allocation, enabling 2-4x serving throughput — this is the vLLM paper","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/kwon-2023-pagedattention/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Efficient Memory Management for Large Language Model Serving with PagedAttention</h1><p class="ssg-lede">Applied OS virtual-memory paging to the KV cache: non-contiguous fixed-size blocks eliminate the 60-80% memory waste of contiguous allocation, enabling 2-4x serving throughput — this is the vLLM paper</p><div class="ssg-body"><h2>Overview</h2>
+<p>The vLLM paper: it measured that production LLM serving systems wasted 60-80% of KV-cache memory through contiguous pre-allocation (reserving max-length buffers per request, internal/external fragmentation) and fixed it by transplanting OS virtual memory: the KV cache is stored in fixed-size blocks, logically contiguous but physically scattered, indexed by per-sequence block tables. Freed memory means bigger batches, which means 2-4x throughput at equal latency — and the open-source system built around it became the default open serving engine.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>This is the founding paper of vLLM — the most-deployed open serving engine and a catalog staple — and paged KV management is now table stakes in every serving stack (TensorRT-LLM, SGLang, TGI)</li>
+<li>Serving-cost reasoning (why batch size is memory-bound, why prefix caching is nearly free, what 'gpu-memory-utilization' actually allocates) follows directly from this paper's memory model</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The virtual-memory mapping itself: block tables give each sequence the illusion of contiguous KV memory while physical blocks are allocated on demand, shared across sequences (prefix caching, parallel sampling) with copy-on-write semantics, and evicted/swapped under pressure. This turned KV-cache management from a static allocation problem into a dynamic paging problem, unlocking continuous batching at high occupancy — the systems pattern every subsequent serving engine adopted.</p>
+<h2>Key Results</h2>
+<ul>
+<li>2-4x throughput versus FasterTransformer and Orca baselines at equal latency, with larger gains on longer sequences and beam search (paper Section 6, 2023)</li>
+<li>KV-cache memory waste reduced from 60-80% to under 4% (near-optimal utilization) (2023)</li>
+<li>Copy-on-write block sharing cut memory for parallel sampling/beam search by up to 55%, translating to up to 2.2x further throughput (2023)</li>
+</ul>
+<h2>Methodology</h2>
+<p>KV cache is divided into fixed-size blocks (e.g. 16 tokens); a per-request block table maps logical to physical blocks, allocated only as generation proceeds. The attention kernel gathers K/V through the block table (fused lookup), sharing physical blocks across sequences with identical prefixes and copying on divergence. Evaluation serves OPT/Llama-class models on production-trace workloads (ShareGPT, Alpaca) against FasterTransformer/Orca, sweeping request rates and measuring normalized latency and throughput.</p>
+<h2>Practical Applicability</h2>
+<p>If you serve open models, you are almost certainly running this: vLLM's scheduling, prefix caching, and memory-utilization knobs are direct expressions of the paged design. Operationally, it explains why max concurrent requests scales with (VRAM − weights)/KV-per-token, why shared system prompts are nearly free, and why long-context requests crowd out batchmates — the block-table model is the correct mental model for capacity planning on any modern engine, not just vLLM.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Paging adds indirection: attention kernels must gather through block tables, costing some kernel efficiency versus contiguous layouts (later engines like SGLang's RadixAttention and TensorRT-LLM refined this trade), and block-size choice trades internal fragmentation against lookup overhead. The paper targets single-model, single-GPU-group serving; disaggregated prefill/decode, multi-LoRA, and cross-node KV transfer arrived in follow-up systems. None of this challenges the core result — paged KV management remains unchallenged as the standard.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>vLLM became one of the most-adopted open ML systems ever (now a Linux Foundation-hosted project with massive contributor base); every major serving stack adopted paged KV caches (TensorRT-LLM, TGI, SGLang — the latter extending prefix sharing into radix trees). Research successors include disaggregated serving (DistServe, Mooncake) and KV-transfer architectures, all assuming paged caches as the substrate.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Builds on <code>dao-2022-flashattention</code> (kernel-level efficiency) and completes the serving-memory story: FlashAttention makes attention computation linear-memory, PagedAttention makes the KV cache waste-free. The direct foundation of the <code>vllm</code> project entry and pattern-setter for <code>sglang</code> and <code>tensorrt-llm</code> (projects/inference-engines/).</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2309.06180" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2309.06180" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/vllm-project/vllm" rel="noopener noreferrer nofollow" target="_blank">Code</a></li>
+<li><a href="https://dl.acm.org/doi/10.1145/3600006.3613165" rel="noopener noreferrer nofollow" target="_blank">Venue</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

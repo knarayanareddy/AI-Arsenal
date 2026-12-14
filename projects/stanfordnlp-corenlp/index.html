@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CoreNLP · AI Arsenal</title>
+    <meta name="description" content="Java NLP suite of tokenizers, parsers, and annotators behind a stable pipeline API" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/stanfordnlp-corenlp/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CoreNLP · AI Arsenal">
+    <meta property="og:description" content="Java NLP suite of tokenizers, parsers, and annotators behind a stable pipeline API">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/stanfordnlp-corenlp/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="CoreNLP · AI Arsenal">
+    <meta name="twitter:description" content="Java NLP suite of tokenizers, parsers, and annotators behind a stable pipeline API">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CoreNLP · AI Arsenal","description":"Java NLP suite of tokenizers, parsers, and annotators behind a stable pipeline API","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/stanfordnlp-corenlp/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>CoreNLP</h1><p class="ssg-lede">Java NLP suite of tokenizers, parsers, and annotators behind a stable pipeline API</p><div class="ssg-body"><h2>Overview</h2>
+<p>CoreNLP is a Java pipeline of annotators, and the pipeline itself is the API: you declare which annotators — tokenize, ssplit, pos, lemma, ner, depparse, parse, coref, sentiment — are needed, and the returned object exposes them as chained getters for tokens, sentences, a tree, entities, and coreference chains. A pipeline can be built once, serialised, and run in a long-lived server process, which is how it is used in production: an Annotation object in, an Annotation out, with the pipeline and its models resident. Annotators compose by consuming earlier ones, so the tokeniser's output feeds POS, the POS tags feed the parser, and the parser feeds coreference. The suite includes the Stanford Parser and the shift-reduce neural dependency parser, a tokeniser with language-specific rules and a treebank mode, a maximum-entropy tagger, named entity models, Morpha for morphology, a sentiment model, and several coreference resolvers. The Python stanza library re-exports the same models over a Java server, and there is a REST API and command-line interface for everything else.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether one annotation format is worth standardising on across a codebase. Text processing code rots through format drift: a tokeniser that splits differently, a POS tag set that changes, a coreference output keyed by sentence index rather than token, and every downstream rule needs a shim. CoreNLP has been stable long enough that the format is effectively a fixed point — pipelines written against its output a decade ago still run. On the JVM that stability, plus the ability to keep the whole thing in-process with no service boundary, is the deciding factor, and it is why the library survives in dependency graphs of pipelines nobody chose it for and nobody has the budget to migrate off it.</p>
+<h2>Architecture</h2>
+<p>A pipeline is a directed acyclic graph of annotators, and building one constructs the objects and wires each annotator's output as the next one's input. Annotate creates an Annotation, sets the document text, and calls each annotator in dependency order, each mutating the shared Annotation in place with its own key. The tokeniser is language-specific and rule-based with a mode selector for treebank conventions, splitting text into sentences and tokens with position offsets. The POS tagger is a maximum-entropy classifier over a richer lexical feature space, and Morpha supplies morphological analysis, a lemma, and a stem. The constituency parser builds a shifted-reduce or PCFG parse, and the neural dependency parser produces a projective dependency tree; both attach to the tokens so downstream annotation is by token index. NER models are token classifiers with a token-shape and gazetteer feature set, and coreference runs sequence-labelling stages followed by a statistical or deterministic clustering of mentions into chains. The neural components execute through TensorFlow Lite inside the JVM process. The Python interface starts a Java server and calls the same pipeline over a socket, so annotation runs in a subprocess rather than a different process entirely.</p>
+<h2>Ecosystem Position</h2>
+<p>CoreNLP is the long-standing JVM NLP suite and the direct predecessor of stanza, so within Stanford NLP it competes with its own successor: stanza is the modern client with better documentation and a pip install, while CoreNLP is the older in-process server API. It overlaps with OpenNLP, which is also Java and more focused on classification and tagging, and with Lucene's analyzers for tokenization only. Against spaCy it loses on Python ergonomics and modern tooling while keeping an advantage for pure-JVM services and for its parser coverage across many languages. It is a complement rather than a replacement for a modern LLM-based extraction pipeline — its value is deterministic, cheap, CPU-only structural analysis that needs no model API call. Compared with a transformer-based pipeline it is far cheaper and far less accurate on semantics, which is the trade the licence and the language coverage make acceptable.</p>
+<h2>Getting Started</h2>
+<p>Build a server pipeline and query it over HTTP:</p>
+<pre><code class="language-bash">git clone https://github.com/stanfordnlp/CoreNLP
+cd CoreNLP &amp;&amp; mvn compile
+java -mx4g -cp "target/*:" edu.stanford.nlp.pipeline.StanfordCoreNLPServer \
+    -port 9000 -timeout 30000 -annotators tokenize,ssplit,pos,lemma,depparse,ner
+</code></pre>
+<pre><code class="language-bash">curl -X POST --data 'My name is Barack Obama and I live in Hawaii.' \
+  'http://localhost:9000/?properties={"annotators":"tokenize,ssplit,pos,depparse,ner","outputFormat":"json"}'
+</code></pre>
+<p>From Java, build the pipeline once and reuse it for every request:</p>
+<pre><code class="language-java">Properties props = new Properties();
+props.setProperty("annotators", "tokenize,ssplit,pos,lemma,depparse,ner");
+StanfordCoreNLP pipeline = new StanfordCoreNLP(props);
+Annotation doc = new Annotation(text);
+pipeline.annotate(doc);
+System.out.println(doc.get("sentences").get(0).get("ner").get(0));
+</code></pre>
+<p>From Python, use stanza, which starts the same models over a server and hands you more usable objects.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>A JVM service that needs parsing, NER, or lemmatisation in-process, where adding a Python sidecar would be a larger architectural cost than the model itself.</li>
+<li>Maintaining an existing annotation pipeline whose downstream rules depend on the CoreNLP token and POS format, where a migration would touch a lot of code for little gain.</li>
+<li>Structural preprocessing for a downstream system — chunking, parse trees for relation extraction, coreference for entity linking — where deterministic cheap analysis is the right first stage.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Extremely stable annotation format, so pipelines built on it keep running across library versions, which is unusual in NLP tooling.</li>
+<li>One in-process pipeline covering tokenisation, tagging, morphology, parsing, NER, coreference, and sentiment under a single API.</li>
+<li>CPU-only and deterministic, with no GPU requirement and reproducible output for the same input and model versions.</li>
+<li>Language coverage for tagging, parsing, and tokenisation well beyond English, in a uniform annotation format.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The GPL-3.0 licence is a genuine constraint in many commercial products, and the model licences have their own terms, so legal review is not optional. The neural components run on CPU through TensorFlow Lite, so inference is slow on long documents and there is no GPU path to speed it up. As a research library it is effectively in maintenance mode: stanza is the forward-looking client, and improvements to English NLP land elsewhere first. Memory footprint per pipeline with many annotators is large, so loading several pipelines in one process needs care. And for anything semantics-heavy, an LLM-based or transformer-based approach will be more accurate — the library's remaining strength is deterministic structure at low cost, not understanding.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the Java NLP entry in content/projects/frameworks, and the useful reading order is against stanza, its own successor, plus spaCy as the modern Python equivalent. In content/projects/data-and-retrieval, its chunking, tokenisation, and NER are the preprocessing steps that a document pipeline like docling or unstructured may replace, and the vector entries downstream only need text and offsets, which is what this supplies. For the modern alternative, the LLM extraction path is covered by the agent-framework entries; for licensing-constrained situations, the onnx and onnxruntime entries in content/projects/inference-engines are where a permissive-licence model would be deployed instead. Stanza is the same models with a better client, which is why the migration path is not a rewrite.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://stanfordnlp.github.io/CoreNLP/" rel="noopener noreferrer nofollow" target="_blank">CoreNLP documentation and pipeline reference</a></li>
+<li><a href="https://github.com/stanfordnlp/CoreNLP" rel="noopener noreferrer nofollow" target="_blank">CoreNLP GitHub repository</a></li>
+<li><a href="https://github.com/stanfordnlp/stanza" rel="noopener noreferrer nofollow" target="_blank">Stanza, the modern successor client</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (10,122 stars, last commit 2026-09-28, license GPL-3.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Llamafile · AI Arsenal</title>
+    <meta name="description" content="Single-file LLM distribution: llama.cpp plus Cosmopolitan Libc in one executable that runs uninstalled on Windows, macOS, Linux and BSD" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/llamafile/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Llamafile · AI Arsenal">
+    <meta property="og:description" content="Single-file LLM distribution: llama.cpp plus Cosmopolitan Libc in one executable that runs uninstalled on Windows, macOS, Linux and BSD">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/llamafile/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Llamafile · AI Arsenal">
+    <meta name="twitter:description" content="Single-file LLM distribution: llama.cpp plus Cosmopolitan Libc in one executable that runs uninstalled on Windows, macOS, Linux and BSD">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Llamafile · AI Arsenal","description":"Single-file LLM distribution: llama.cpp plus Cosmopolitan Libc in one executable that runs uninstalled on Windows, macOS, Linux and BSD","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/llamafile/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Llamafile</h1><p class="ssg-lede">Single-file LLM distribution: llama.cpp plus Cosmopolitan Libc in one executable that runs uninstalled on Windows, macOS, Linux and BSD</p><div class="ssg-body"><h2>Overview</h2>
+<p>Llamafile is a packaging idea with an inference engine inside it. Take llama.cpp, link it against Cosmopolitan Libc — a libc that emits a single binary addressing several operating systems and CPU architectures — and append the quantised weights. The output is one file that runs on Windows, macOS, Linux and BSD, on x86-64 or ARM64, with no installation step and no runtime dependencies.</p>
+<p>The project began under Mozilla Builders in 2023 and has since been revamped by Mozilla.ai, which is now the canonical home. The current 0.10 line rebuilt the packaging against a recent llama.cpp commit rather than carrying a long-lived fork, so new models and features arrive sooner, at the cost of a few older conveniences. Whisperfile, the same trick applied to whisper.cpp, ships alongside it and does speech-to-text and translation from a single executable.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The catalog has plenty of engines that are better at serving. Llamafile is here because it solves a different problem, and it is the only entry that solves it: how to give somebody a model.</p>
+<p>Every other runtime assumes an environment. <code>ollama</code> assumes a daemon and a model pull. <code>vllm</code> assumes CUDA, Python and a model cache. <code>llama-cpp</code> assumes a compiled binary and a GGUF path. A llamafile assumes nothing — double-click it and it serves an OpenAI-compatible endpoint on port 8080. That is the difference between a demo that survives being emailed to a colleague and one that dies at <code>pip install</code>.</p>
+<p>It is also the most direct answer to the offline question. Once the file is on disk, no network call is made: no model download, no telemetry, no licence check. For a regulated environment where the review board wants to know exactly what crosses the boundary, "one file, here is its hash" is an unusually clean answer.</p>
+<h2>Architecture</h2>
+<p>Cosmopolitan Libc is the unusual part. Rather than cross-compiling a binary per platform, it produces an executable that carries enough of an operating-system abstraction to load natively on several — the same APE (Actually Portable Executable) format that makes a single artifact runnable without a container. Weights are appended to the executable as a ZIP archive, and llama.cpp's loader reads them from that archive rather than from a separate path.</p>
+<p>The served surface is llama.cpp's HTTP API — an OpenAI-compatible <code>/v1/chat/completions</code> route with token streaming — so application code does not need to know it is talking to a packaged file, though CPU inference latency, not protocol, is what bounds throughput. Version transparency was designed into distribution: every pre-built llamafile records which server build is bundled inside it, so a download from six months ago is identifiable rather than a mystery blob. Mozilla.ai publishes pre-built files per release under a Hugging Face org, and the 0.10 line lists which llama.cpp commit it is based on in the project badge.</p>
+<p>Whisperfile reuses the same machinery for audio: whisper.cpp plus Cosmopolitan, one file, transcription and translation, no install. Having both means an offline box can transcribe a recording and then answer questions about it with no shared runtime beyond the two executables.</p>
+<h2>Ecosystem Position</h2>
+<p>Against <code>llama-cpp</code> this is a distribution layer, not a competitor — the inference core is the same code, and llamafile adds portability and a bundled artifact. If you control the machine and can install a binary, llama.cpp alone is smaller and more current.</p>
+<p>Against <code>ollama</code> the boundary is architecture: Ollama runs a background daemon with a model registry and a Docker-like workflow, which is better for a developer machine that will pull many models, and worse for anything that must be self-contained or offline by construction. Against <code>localai</code> the difference is scope — LocalAI aims to be a drop-in API server with many backends; llamafile is one model, one file, no service to manage.</p>
+<p>The Windows constraint is the sharpest boundary in the comparison: executables above 4GB cannot run there, so a 7B model at Q8 or anything larger forces the external-GGUF path, at which point <code>llama-cpp</code> with a separate weights file is the simpler deployment and llamafile's packaging advantage evaporates.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># small enough to run anywhere, including Windows
+curl -LO https://huggingface.co/mozilla-ai/llamafile_0.10/resolve/main/Qwen3.5-0.8B-Q8_0.llamafile
+chmod +x Qwen3.5-0.8B-Q8_0.llamafile
+./Qwen3.5-0.8B-Q8_0.llamafile        # OpenAI-compatible server on http://localhost:8080
+</code></pre>
+<p>On Windows, rename to add <code>.exe</code> before running. For a model over 4GB on Windows, download the <code>llamafile</code> binary from the releases instead and pass external GGUF weights — the single-file property does not survive that route.</p>
+<p>Two flags are worth knowing immediately: <code>--chat</code> drops into an interactive session instead of serving, and <code>--gpu</code> (with the accelerator's runtime present) offloads layers; without it you are on CPU. Creating your own llamafile from an existing GGUF is documented and works, but it requires building the toolchain on the target OS family, which is where most people stop.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Emailed demos</strong>: an executable that a product manager can run on a locked-down laptop, with the model, the runtime and the weights in one attachment-able file.</li>
+<li><strong>Air-gapped review</strong>: a security team can hash a single file, run it in a sandbox, and know nothing else was fetched — a simpler audit story than a Python environment with transitive downloads.</li>
+<li><strong>Offline transcription then analysis</strong>: whisperfile turns an audio file into text on the same machine, and a second llamafile summarises it, with no service dependency between them.</li>
+<li><strong>Kiosk and field deployment</strong>: a Windows or BSD machine that nobody administers can carry a fixed model version indefinitely, because the executable pins the runtime as well as the weights.</li>
+<li><strong>Reproducible model distribution</strong>: because the server build is recorded in the artifact, a support engineer can identify exactly which inference version produced an output months later.</li>
+<li><strong>Teaching and workshops</strong>: every participant ends up with the same running endpoint regardless of laptop OS, which removes the setup failure that eats the first hour of a tutorial.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One file really does run on Windows, macOS, Linux and BSD on both x86-64 and ARM64 — an engineering claim most "portable" tools do not meet.</li>
+<li>Zero dependency, zero network: the model, the runtime and the libc are all inside the artifact, which is the strongest offline story in the catalog.</li>
+<li>Version transparency is baked into distribution; each pre-built llamafile names the bundled server build rather than appearing as an anonymous binary.</li>
+<li>The OpenAI-compatible endpoint means application code does not need to know it is running against a packaged file.</li>
+<li>Whisperfile extends the same approach to speech, which makes an offline audio pipeline two downloads rather than a dependency tree.</li>
+<li>Genuinely MIT/Apache-licensed and Mozilla-backed through two organisational homes, so it has outlived the average single-file-model project.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The 4GB Windows ceiling is structural.</strong> Bigger models cannot be a single executable there, so the flagship use case — here is one file, run it — fails exactly when the model gets interesting.</li>
+<li><strong>0.10 traded features for currency.</strong> The rebuild against upstream llama.cpp supports newer models but dropped some of the 0.9 experience; releases document it, and anyone upgrading a working 0.9 deployment should read that note first.</li>
+<li><strong>Single-process, no batching.</strong> One model, one queue; concurrency behaviour is llama.cpp's, with no scheduler to tune. Do not put this behind a team.</li>
+<li><strong>Building your own requires the target platform toolchain.</strong> The distribution artifact is portable; producing it is not, and cross-building is not the supported path.</li>
+<li><strong>Model choice is whatever has been packaged.</strong> The pre-built set is curated and lags the GGUF ecosystem; anything unusual means building it yourself.</li>
+<li><strong>Six-hundred-plus open issues against a small team.</strong> Mozilla.ai's revamp revived activity, but support bandwidth is limited and the issue tracker reflects it.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Read it as the distribution counterpart to <code>llama-cpp</code>, which supplies the inference core, and as the offline extreme of the local-serving cluster that includes <code>ollama</code> and <code>localai</code>. Whisperfile pairs with <code>whisper-cpp</code> for the speech path.</p>
+<p>For weights worth packaging, see <a href="../foundation-models/_index.md" rel="noopener noreferrer nofollow" target="_blank">Foundation Models</a>; for the general engine comparison, see <a href="../inference-engines/_index.md" rel="noopener noreferrer nofollow" target="_blank">Inference Engines</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/mozilla-ai/llamafile" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://docs.mozilla.ai/llamafile" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://huggingface.co/mozilla-ai/llamafile_0.10" rel="noopener noreferrer nofollow" target="_blank">Pre-built llamafiles</a></li>
+<li><a href="https://docs.mozilla.ai/llamafile/getting-started/quickstart" rel="noopener noreferrer nofollow" target="_blank">Quickstart</a></li>
+<li><a href="https://hacks.mozilla.org/2023/11/introducing-llamafile/" rel="noopener noreferrer nofollow" target="_blank">Introducing llamafile (Mozilla Hacks)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

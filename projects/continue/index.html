@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Continue · AI Arsenal</title>
+    <meta name="description" content="Open-source coding agent shipped as a CLI, VS Code extension and JetBrains plugin, now frozen at a final 2.0.0 release" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/continue/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Continue · AI Arsenal">
+    <meta property="og:description" content="Open-source coding agent shipped as a CLI, VS Code extension and JetBrains plugin, now frozen at a final 2.0.0 release">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/continue/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Continue · AI Arsenal">
+    <meta name="twitter:description" content="Open-source coding agent shipped as a CLI, VS Code extension and JetBrains plugin, now frozen at a final 2.0.0 release">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Continue · AI Arsenal","description":"Open-source coding agent shipped as a CLI, VS Code extension and JetBrains plugin, now frozen at a final 2.0.0 release","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/continue/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Continue</h1><p class="ssg-lede">Open-source coding agent shipped as a CLI, VS Code extension and JetBrains plugin, now frozen at a final 2.0.0 release</p><div class="ssg-body"><h2>Overview</h2>
+<p>Continue is a coding agent delivered as three surfaces over one codebase: a CLI, a VS Code extension and a JetBrains plugin. The README documents the final 2.0.0 release of all three, describing the work as a polish pass that removed anonymous telemetry, pulled authentication out of the project, and fixed a set of accumulated bugs. The repository itself now carries an explicit maintenance notice stating it is no longer actively maintained and is read-only for all users, and the maintainers frame the artifact as a foundation the community built that others can carry forward. Configuration and customisation detail moved to the hosted documentation site rather than the repository.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The pattern this resolved was provider neutrality at the editor layer: an open-source coding agent that a team could point at whichever model provider it had credentials for, and that did not require surrendering the editor to a vendor's own assistant. The 2.0.0 pass then resolved the two things that most often stop a team adopting such a tool, anonymous telemetry and built-in authentication, by removing both from the open-source artifact. The decision is now inverted: because the repository is frozen, the relevant question for a new adopter is migration, not evaluation of roadmap.</p>
+<h2>Architecture</h2>
+<p>The repository is a TypeScript monorepo with a per-surface layout visible in the README structure, holding the CLI, the extensions/vscode package and the JetBrains plugin, each released together as version 2.0.0. The CLI is published to npm as @continuedev/cli and the VS Code extension is distributed through the Visual Studio Code Marketplace and OpenVSX. Removing authentication from the repository moved credential handling to the user's own environment or the hosted service, and removing anonymous telemetry means the open-source build collects nothing by default. The internal agent loop, provider adapters and context assembly are documented on the Continue Docs site rather than in this repository's README, so anyone reverse-engineering the design should read the docs and the 2.0.0 tag directly.</p>
+<h2>Ecosystem Position</h2>
+<p>Continue is a direct alternative to the vendor-locked coding assistants in content/projects/dx-and-tooling, and it now sits alongside them as a frozen option rather than a live competitor. It overlaps with Gemini CLI and Claude Code on the terminal-agent surface, but those ship with an active release cadence and a first-party model, whereas Continue's distinguishing property was working against providers you chose yourself. Compared with the framework entries in content/projects/framework, Continue is an end-user developer tool rather than a library you embed, so the two rarely appear in the same stack. It is worth remembering for its packaging decisions rather than for a feature race, and the maintainers' own recommendation points new JetBrains users at the CLI instead.</p>
+<h2>Getting Started</h2>
+<p>The released CLI installs globally from npm, and the editor surfaces come from their marketplaces rather than from a build of this repository:</p>
+<pre><code class="language-bash">npm install -g @continuedev/cli
+continue --help
+</code></pre>
+<p>For the editor experience, install the Continue extension from the VS Code Marketplace or OpenVSX, or the plugin from the JetBrains marketplace, then point it at your model provider using the configuration guide in the docs. Note that the repository is read-only, so any local edits are your own fork from the moment you clone it.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Editor agent in an air-gapped or provider-restricted team: point the extension at a self-hosted OpenAI-compatible endpoint and keep model choice independent of the editor vendor.</li>
+<li>Reference implementation study: read the TypeScript monorepo to see one agent loop packaged consistently across CLI, VS Code and JetBrains surfaces.</li>
+<li>Migration planning: enumerate the configuration surface of a 2.0.0 install and decide what a maintained successor must reproduce before you move off it.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Provider neutrality: the agent was designed to run against whichever model backend a team already had access to.</li>
+<li>Three surfaces from one codebase, so behaviour does not drift badly between the CLI and the editor plugins.</li>
+<li>Telemetry and authentication were both removed from the 2.0.0 open-source build, which removes two common procurement objections.</li>
+<li>Apache-2.0 licensed, so the frozen code remains usable as a starting point for an internal fork.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The defining limitation is that the project is finished: the README states the repository is no longer actively maintained and is read-only, and the 2.0.0 release is the final one, so there are no upstream security patches, provider updates or bug fixes. The JetBrains plugin is explicitly deprioritised by the project's own note recommending the CLI instead, so IDE parity is already uneven. Configuration and customisation knowledge now lives on an external documentation site rather than in the repository, which means the in-repo self-service story a self-hosting team would want is thinner than it was. Anyone starting fresh should treat this as a codebase to read or fork, not a tool to deploy and depend on.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This sits in content/projects/dx-and-tooling as the sunset reference point for open-source coding agents, and reads most usefully next to the actively maintained terminal agents in the same phase such as Gemini CLI or Claude Code. It is also a useful comparison against the agent frameworks in content/projects/framework: Continue is a shipped end-user tool, while those are libraries you embed and own the loop for. If you are building an editor integration today, the packaging and telemetry-removal decisions are the parts worth extracting. For model serving and provider routing behind whatever agent you choose, the entries in content/projects/agent-systems and content/projects/serving-and-deployment are the ones that stay in the path.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/continuedev/continue" rel="noopener noreferrer nofollow" target="_blank">GitHub — continuedev/continue</a></li>
+<li><a href="https://docs.continue.dev" rel="noopener noreferrer nofollow" target="_blank">Documentation — docs.continue.dev</a></li>
+<li><a href="https://www.npmjs.com/package/@continuedev/cli" rel="noopener noreferrer nofollow" target="_blank">Continue CLI on npm — @continuedev/cli</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marker · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/marker/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Marker · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/marker/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Marker · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Marker · AI Arsenal","description":"Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/marker/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Marker</h1><p class="ssg-lede">Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode</p><div class="ssg-body"><h2>Overview</h2>
+<p>A document-conversion tool that turns PDFs, images, EPUBs, and office documents into clean Markdown, JSON, or HTML using a pipeline of purpose-trained deep-learning models: layout detection, OCR, reading-order resolution, table structure recovery, and LaTeX equation conversion. An optional --use_llm mode merges model output with LLM passes for the hardest structures (complex merged-cell tables, inline math).</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Marker appears in this catalog as a reference point for the data-and-retrieval phase; the useful question is what your corpus does to it that its own test data does not. The sections below state what it claims to do and what adopting it would commit you to.</p>
+<h2>Architecture</h2>
+<p>Built on the Surya model family (detection, recognition, layout, table-rec): pages are segmented into typed blocks, each processed by specialized models, then assembled by a reading-order and post-processing stage into structured output with extracted images. Hybrid mode routes low-confidence blocks to an LLM (Gemini/local) for correction; a FastAPI server and Python API cover service and library use.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: PyTorch, the Surya OCR/layout models (same maintainer). Competing: MinerU (closest in scope), Docling (IBM, MIT-licensed, RAG-framework integrations), MarkItDown (fast heuristics, no layout models). Complementary: output feeds chunkers in any RAG stack; Datalab offers a hosted platform (running a newer model, Chandra) with a batch service for teams that outgrow self-hosting — which also means the open tool is the on-ramp to a paid product.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install marker-pdf          # PDFs and images
+pip install "marker-pdf[full]"  # adds Office, HTML and EPUB support
+marker_single document.pdf --output_format markdown
+# batch a folder, with LLM correction on the hard pages:
+marker in_folder/ --workers 4 --use_llm
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Scientific-paper corpora</strong>: equations to LaTeX, multi-column reading order and table structure are the failure modes that matter for arXiv-shaped PDFs, and they are what the model pipeline is trained on.</li>
+<li><strong>Mixed-format document estates</strong>: one tool for PDF, DOCX, PPTX, XLSX, HTML and EPUB means a corpus does not need a format-dispatch layer in front of the converter.</li>
+<li><strong>Table recovery for structured extraction</strong>: tables come out as structured output rather than flattened text, which is the precondition for turning a filing into rows.</li>
+<li><strong>Hybrid accuracy where it pays</strong>: routing only the low-confidence regions through an LLM keeps most pages on the cheap local path, which is the difference between a per-page cost of cents and one of fractions of a cent.</li>
+<li><strong>Batch backfills on a GPU node</strong>: pages process in parallel, so a corpus rebuild is a job that finishes rather than a queue that grows.</li>
+<li><strong>Chunking-aware output</strong>: JSON output with block structure lets a RAG pipeline chunk on semantic boundaries instead of on character counts.</li>
+<li><strong>Scanned-document ingestion</strong>: the OCR path handles image-only pages that a text-extraction tool returns empty for.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Model-based layout beats heuristics on the hard cases: multi-column papers, tables that span pages and inline maths survive conversion in a way rule-based extractors do not manage.</li>
+<li>The code licence is a genuine change in adoptability — Apache-2.0 means it can be embedded in a commercial product without a copyleft review, which was not true when this entry first recorded the project as GPL-3.0.</li>
+<li>Output is not just Markdown: JSON with typed blocks and extracted images gives downstream chunking something to work with.</li>
+<li>Format coverage beyond PDF (Office, HTML, EPUB) removes a dispatch layer from a document pipeline.</li>
+<li>Hybrid mode is opt-in and provider-agnostic (Gemini, Claude, OpenAI-compatible, Azure, Vertex, OpenRouter, Ollama), so LLM correction is a configuration rather than a vendor commitment.</li>
+<li>CPU, GPU and Apple Metal all work, so the same pipeline runs on a laptop and on a batch node.</li>
+<li>Third-party benchmark reporting (olmocr-bench, 1,403 PDFs) is more useful than a vendor suite, and it publishes per-category numbers rather than one average.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The weights are not Apache-2.0.</strong> The code is free to use commercially; the models are modified OpenRAIL-M, free only below $5M in funding or revenue. A product that grows past that threshold inherits a licensing decision it did not make, and the licence is on the weights, not the repository.</li>
+<li><strong>Accuracy is benchmark-shaped.</strong> 76.0% overall on olmocr-bench is good and still means roughly one page in four has a defect somewhere; the born-digital figure (83.5%) is higher than the scan figure for a reason.</li>
+<li><strong>Model downloads and GPU memory are a real footprint.</strong> First run pulls a model stack measured in gigabytes, and a CPU-only deployment is slow enough to change how you batch.</li>
+<li><strong>Hybrid mode sends content to an LLM provider.</strong> The accuracy gain is real; so is the data-residency question, and a local Ollama endpoint is the only answer that keeps pages inside your network.</li>
+<li><strong>The commercial pull is explicit.</strong> The managed platform runs a newer model (Chandra) with a documented accuracy advantage, plus a batch service at billion-page scale — so the open tool is the on-ramp, and that is worth knowing before standardising on it.</li>
+<li><strong>494 open issues.</strong> Fast-moving project with a substantial bug surface; pin the version and test on your own corpus rather than trusting a changelog.</li>
+<li><strong>Layout models drift between releases.</strong> A version bump can change chunk boundaries, which silently changes what the RAG index contains — re-run a fixed sample after every upgrade.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Compare with <code>docling</code> (IBM, permissively licensed, similar model-based approach), <code>mineru</code> (strong on scientific PDFs), and <code>markitdown</code> (fast, heuristic, far cheaper for simple digital-native files). <code>surya</code> is the underlying OCR and layout model family, published separately.</p>
+<p>Downstream, it feeds the chunking and indexing layers: <code>llamaindex</code> and <code>langchain</code> for pipelines, <code>qdrant</code> and <code>chroma</code> for the stores, and <code>ragas</code> for checking that the conversion actually improved retrieval rather than only the text.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/datalab-to/marker" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/datalab-to/marker#readme" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-26 by @maintainer; github_stars 40,650 as of 2026-10-26; last commit 2026-10-22; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaddleNLP · AI Arsenal</title>
+    <meta name="description" content="PaddlePaddle library of pretrained NLP and multimodal models with LLM and SLM training and serving paths" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/paddlepaddle-paddlenlp/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PaddleNLP · AI Arsenal">
+    <meta property="og:description" content="PaddlePaddle library of pretrained NLP and multimodal models with LLM and SLM training and serving paths">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/paddlepaddle-paddlenlp/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="PaddleNLP · AI Arsenal">
+    <meta name="twitter:description" content="PaddlePaddle library of pretrained NLP and multimodal models with LLM and SLM training and serving paths">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PaddleNLP · AI Arsenal","description":"PaddlePaddle library of pretrained NLP and multimodal models with LLM and SLM training and serving paths","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/paddlepaddle-paddlenlp/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>PaddleNLP</h1><p class="ssg-lede">PaddlePaddle library of pretrained NLP and multimodal models with LLM and SLM training and serving paths</p><div class="ssg-body"><h2>Overview</h2>
+<p>PaddleNLP is PaddlePaddle's natural-language and large-model library. Under its ai-nlp and legacy nlp module groups it provides pretrained models and task heads for text classification, token classification, sequence labelling, question answering, semantic similarity and retrieval, and generation, plus a document-intelligence set built on UIE-style extraction and a retrieval stack with dense, lexical, and hybrid components. Its large-model side is separate and explicit: LLM collection classes for continued pretraining, supervised fine-tuning, and alignment, a model zoo of supported architectures, an inference library that serves a loaded model behind HTTP or gRPC with streaming generation, a smaller-model path, and compression utilities for pruning and quantisation. AutoTokenizer, AutoModel, and AutoModelForCausalLM style classes give the familiar transformers-shaped entry points, so moving to a new model family is a config change rather than a rewrite.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision in a large model project is whether to keep training and deployment inside one framework's supported paths or convert at the boundary. Conversion is where LLM deployments quietly lose support: a fused kernel you rely on may not exist in the runtime, a quantisation scheme may round differently, and a tokenizer's special-token handling can differ. This library resolves the decision by keeping the whole path — continued pretraining, fine-tuning, compression, and serving — in Paddle format with the model zoo and inference library covering the transition, so a team already committed to Paddle Inference can move from a fine-tune to a served endpoint without a conversion step and its accuracy risk. The secondary value is breadth of task models behind one consistent API.</p>
+<h2>Architecture</h2>
+<p>The library is layered by task. Base building blocks are tokenizers, embeddings, encoders, decoders, and pooling, wrapped by AutoModel factories that assemble an architecture from a pretrained checkpoint's config. Task modules add a head and a loss on top, with loaders yielding the padded id sequences and label tensors a head expects. The LLM side mirrors that pattern with a collection class per architecture: it owns the model definition, the data pipeline, and the training configuration, so fine-tuning and continued pretraining run through the same object the inference library later loads. The inference library holds a loaded model in memory, tokenises and batches incoming requests, decodes with a configurable sampling strategy, and streams partial results through a queue when streaming is requested, which is what makes it a server rather than a Python API. Compression utilities sit between training and serving, applying post-training quantisation or structured pruning to a checkpoint and re-saving it in the format the server accepts. Retrieval components embed documents with a trained bi-encoder, build a dense index, and rerank lexical and vector hits together for hybrid search.</p>
+<h2>Ecosystem Position</h2>
+<p>PaddleNLP competes with Hugging Face transformers and its ecosystem, and the split is largely a question of framework commitment: transformers is the default because the tooling, the model zoo, and the fine-tuning libraries around it are broader, while PaddleNLP wins when your deployment target is Paddle. It overlaps with FastChat and other serving frameworks, but the differentiator here is that the model zoo, the training code, and the server are one project, which is unusual. Against LangChain and LlamaIndex it is a model-layer rather than application-framework component, so it is a complement to them where they support Paddle models. Compared to ONNX export plus onnxruntime, which is more portable and lower-friction, this stack is the better fit only when Paddle Inference is a stated deployment requirement rather than a default.</p>
+<h2>Getting Started</h2>
+<p>Install the Paddle stack and run a supported model through the inference server:</p>
+<pre><code class="language-bash">python -m pip install paddlepaddle-gpu paddlenlp
+paddlenlp_server --model_name_or_path &lt;model-dir&gt; --port 8080 --device gpu:0
+</code></pre>
+<pre><code class="language-python"># then talk to it like any HTTP generate endpoint
+import requests
+resp = requests.post("http://127.0.0.1:8080/generate", json={
+    "prompt": "Summarise this contract in one line:",
+    "max_new_tokens": 128,
+    "temperature": 0.3,
+})
+print(resp.json())
+</code></pre>
+<p>For a task model, the shortest path is the transformers-shaped class: <code>from paddlenlp import AutoModelForSequenceClassification</code> then <code>from_pretrained(...)</code> on a checkpoint from the model zoo.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Serving a fine-tuned open LLM on Paddle Inference in a deployment where the runtime is fixed and cross-framework conversion is not acceptable.</li>
+<li>Building a domain model across several task types — classification, extraction, retrieval — from one zoo with a consistent API rather than separate libraries.</li>
+<li>Compressing a checkpoint to meet a device or latency budget through the provided quantisation or pruning utilities before handing it to the serving library.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One project covers the LLM model zoo, the training recipes, compression, and the inference server, so a Paddle deployment avoids a conversion step.</li>
+<li>Transformers-shaped AutoModel factories keep the transition between frameworks small when swapping model families.</li>
+<li>Broad task coverage for classic NLP and document intelligence, beyond the LLM focus of most of the field.</li>
+<li>Streaming generation and an HTTP or gRPC service in the box, so a serving path exists without writing a custom loop.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Framework commitment is the real cost: outside PyTorch the surrounding tooling, examples, and community support are thinner, and onboarding is harder. New open models usually appear in transformers first, so support lags and you may fine-tune a slightly older architecture. The inference server, model zoo, and compression utilities are maintained at different rates, so feature sets are not perfectly aligned across them, and the GPU support matrix is narrower than the CUDA ecosystem generally. The community and documentation are primarily Chinese-language, which is a practical obstacle for many teams, and the release cadence is slower than the frameworks it parallels.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the language-model entry in content/projects/frameworks for the Paddle stack, and it is the natural companion to the PaddleDetection entry in the same folder: one for language, one for vision, same underlying framework. The model families it serves are catalogued in content/projects/foundation-models, and the serving library is the Paddle counterpart to the vllm and sglang entries in content/projects/inference-engines. For the portable alternative, read the onnx and onnxruntime entries — exporting to ONNX is how a Paddle-trained model reaches a non-Paddle runtime — and for evaluating what you fine-tune, the entries in content/projects/evaluation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://paddlenlp.readthedocs.io" rel="noopener noreferrer nofollow" target="_blank">PaddleNLP documentation</a></li>
+<li><a href="https://github.com/PaddlePaddle/PaddleNLP" rel="noopener noreferrer nofollow" target="_blank">PaddleNLP GitHub repository</a></li>
+<li><a href="https://paddlenlp.readthedocs.io/zh/latest/" rel="noopener noreferrer nofollow" target="_blank">PaddleNLP large model development guide</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (12,979 stars, last commit 2026-05-23, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

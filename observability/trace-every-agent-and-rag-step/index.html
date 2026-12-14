@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trace Every Retrieval, Tool Call, and Agent Transition as a Child Span, Not Just the Final Answer · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/trace-every-agent-and-rag-step/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Trace Every Retrieval, Tool Call, and Agent Transition as a Child Span, Not Just the Final Answer · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/trace-every-agent-and-rag-step/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Trace Every Retrieval, Tool Call, and Agent Transition as a Child Span, Not Just the Final Answer · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Trace Every Retrieval, Tool Call, and Agent Transition as a Child Span, Not Just the Final Answer · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/trace-every-agent-and-rag-step/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Trace Every Retrieval, Tool Call, and Agent Transition as a Child Span, Not Just the Final Answer</h1><div class="ssg-body"><h2>Overview</h2>
+<p>AI failures are frequently distributed across retrieval, tool calls, and model reasoning, and the fastest way to isolate which layer actually failed is a trace that shows every step as its own span, not a single opaque "agent ran, here's the answer" record. This entry defines how to structure that trace for agent and RAG systems specifically, building on <a href="../instrumentation/capture-the-llm-call-event.md" rel="noopener noreferrer nofollow" target="_blank">Capture a Structured Event for Every LLM Call</a>'s per-call event as one of several child spans.</p>
+<h2>What to Capture</h2>
+<ul>
+<li>One <code>invoke_agent</code> span per top-level agent execution, as the root of everything that agent does for a single user request</li>
+<li>One <code>execute_tool</code> span per tool call, with clear start/end timestamps and a status distinguishing success/failure/timeout</li>
+<li>One <code>retrieve</code> span per retrieval call, capturing retrieved-item count and (optionally, behind the same content-capture gating as prompts) the retrieved content itself</li>
+<li>Every span's <code>trace_id</code> and <code>parent_span_id</code>, so the full call tree can be reconstructed and rendered as a waterfall, not just a flat list of unconnected events</li>
+<li>The step budget and steps actually used, so a run that terminated due to hitting its step limit is distinguishable from one that terminated normally</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>Each event type above (<code>invoke_agent</code>, <code>execute_tool</code>, <code>retrieve</code>) is a span in the OpenTelemetry sense, related to its parent via <code>parent_span_id</code> under a shared <code>trace_id</code>. Example trace fragment for a single user request that triggers one retrieval and one tool call before answering:</p>
+<pre><code class="language-json">{
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "spans": [
+    {
+      "span_id": "a1",
+      "parent_span_id": null,
+      "event_name": "invoke_agent",
+      "gen_ai.agent.name": "support-triage-agent",
+      "start_timestamp": "2026-07-06T14:32:00.100Z",
+      "status": "success",
+      "max_steps_budget": 8,
+      "steps_used": 3
+    },
+    {
+      "span_id": "a2",
+      "parent_span_id": "a1",
+      "event_name": "retrieve",
+      "query_text_hash": "sha256:9f2a...",
+      "retrieved_count": 4,
+      "duration_ms": 142
+    },
+    {
+      "span_id": "a3",
+      "parent_span_id": "a1",
+      "event_name": "execute_tool",
+      "tool_name": "lookup_order_status",
+      "duration_ms": 88,
+      "status": "success"
+    },
+    {
+      "span_id": "a4",
+      "parent_span_id": "a1",
+      "event_name": "gen_ai.client.inference.operation.details",
+      "gen_ai.request.model": "gpt-4o-mini",
+      "latency_ms": 1284,
+      "status": "success"
+    }
+  ]
+}
+</code></pre>
+<h2>Implementation</h2>
+<pre><code class="language-python">from opentelemetry import trace
+
+tracer = trace.get_tracer("agent-service", "1.0.0")
+
+
+def run_agent(user_request: str, agent_name: str, max_steps: int = 8):
+    with tracer.start_as_current_span("invoke_agent") as agent_span:
+        agent_span.set_attribute("gen_ai.agent.name", agent_name)
+        agent_span.set_attribute("max_steps_budget", max_steps)
+
+        steps_used = 0
+        # ... agent loop ...
+        for step in agent_loop(user_request, max_steps):
+            steps_used += 1
+            if step.kind == "retrieve":
+                with tracer.start_as_current_span("retrieve") as span:
+                    span.set_attribute("query_text_hash", hash_query(step.query))
+                    span.set_attribute("retrieved_count", len(step.results))
+                    span.set_attribute("duration_ms", step.duration_ms)
+            elif step.kind == "tool_call":
+                with tracer.start_as_current_span("execute_tool") as span:
+                    span.set_attribute("tool_name", step.tool_name)
+                    span.set_attribute("duration_ms", step.duration_ms)
+                    span.set_attribute("status", step.status)
+
+        agent_span.set_attribute("steps_used", steps_used)
+        agent_span.set_attribute("status", "success")
+</code></pre>
+<h2>Dashboards &amp; Alerts</h2>
+<ul>
+<li>Dashboard: trace waterfall view for any single request, showing the full <code>invoke_agent</code> → <code>retrieve</code>/<code>execute_tool</code> → <code>gen_ai.client.inference.operation.details</code> tree with per-span duration</li>
+<li>Dashboard: step-count distribution per agent type, to establish a normal baseline before setting anomaly thresholds</li>
+<li>Alert rule: any single trace's total span count exceeds 3x the 7-day rolling median for its agent type — a strong signal of a near-infinite or runaway tool-calling loop, per <a href="../../tips-and-tricks/agents-and-orchestration/add-a-max-step-budget-to-every-agent.md" rel="noopener noreferrer nofollow" target="_blank">Add a Max Step Budget to Every Agent</a></li>
+<li>Alert rule: <code>retrieve</code> span <code>retrieved_count</code> is 0 for more than 10% of traces over a 1-hour window, indicating a possible retrieval-pipeline regression</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>Tracing only the top-level agent invocation and the final answer, with no child spans.</strong> This makes it impossible to tell whether a bad answer came from bad retrieval, a failed tool call, or the model misusing correct inputs — exactly the debugging speed problem this vertical exists to solve.</li>
+<li><strong>Using one span for an entire multi-step run instead of one span per step.</strong> This collapses the timing breakdown that would otherwise show which specific step consumed the latency or produced the failure.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p>Retrieved document content and tool call arguments/results are <code>pii</code>-risk data by default (documents may contain user data; tool arguments may contain account identifiers or, in the worst case, credentials passed as parameters) and are redacted for known secret patterns before being attached as span attributes, per <a href="../../tips-and-tricks/debugging-and-observability/redact-secrets-before-tracing.md" rel="noopener noreferrer nofollow" target="_blank">Redact Secrets and Sensitive Data Before Writing to Traces</a>. Full trace trees with content are retained for 30 days; after that, traces are rolled up to summary form (duration, step count, status) with content fields stripped, retained for 90 days. Access to full, content-carrying trace trees is restricted to engineers actively debugging a specific incident or conducting a scheduled eval-dataset review, via the trace store's project-level access controls — not open by default to the whole engineering organization.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] Every retrieval call produces its own <code>retrieve</code> span, not just a mention in the final <code>invoke_agent</code> span's attributes</li>
+<li>[ ] Every tool call produces its own <code>execute_tool</code> span with accurate start/end timestamps</li>
+<li>[ ] All spans within one user request share the same <code>trace_id</code> and correctly nest via <code>parent_span_id</code></li>
+<li>[ ] A trace where the agent hits its step budget is distinguishable in the data from one that terminated normally</li>
+<li>[ ] Retrieved content and tool arguments are redacted before being attached as span attributes</li>
+<li>[ ] The trace waterfall view actually renders a readable call tree from this data, not a flat unordered list</li>
+<li>[ ] Span-count anomaly alerting is tuned against real baseline data, not an arbitrary guessed threshold</li>
+<li>[ ] Full-content trace retention actually expires at 30 days (verified against store contents, not just the stated policy)</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Builds directly on <a href="../instrumentation/capture-the-llm-call-event.md" rel="noopener noreferrer nofollow" target="_blank">Capture a Structured Event for Every LLM Call</a>, treating that event as one of several child span types within a larger trace tree. <a href="../monitoring-alerting/alert-on-quality-and-cost-regressions.md" rel="noopener noreferrer nofollow" target="_blank">Alert on Quality and Cost Regressions</a> consumes this trace data to build its regression monitors. Demonstrated concretely in <a href="../../build-examples/agent-systems/advanced-multi-agent-research.md" rel="noopener noreferrer nofollow" target="_blank">Multi-Agent Research System</a> and <a href="../../build-examples/rag-systems/advanced-self-correcting-rag.md" rel="noopener noreferrer nofollow" target="_blank">Self-Correcting RAG</a>, both of which have multi-step control flow that this tracing pattern is designed to make debuggable. Complementary tips: <a href="../../tips-and-tricks/debugging-and-observability/trace-tool-inputs-and-outputs.md" rel="noopener noreferrer nofollow" target="_blank">Trace Tool Call Arguments and Return Values</a> and <a href="../../tips-and-tricks/debugging-and-observability/log-retrieved-context.md" rel="noopener noreferrer nofollow" target="_blank">Log Retrieved Context Beside Every Answer</a>.</p>
+<h2>Resources</h2>
+<p>Evidence for <code>verification_status: production-verified</code>: per-step span tracing (one span per retrieval call, one per tool call) is a standard, widely documented production observability pattern for agent and RAG systems, corroborated by the OpenTelemetry GenAI Semantic Conventions SIG's own <code>invoke_agent</code>/<code>execute_tool</code> span definitions (in active use by frameworks including LangChain, CrewAI, AutoGen, and AG2 as of early 2026) and by multiple named observability platforms in this catalog (Phoenix, Opik, OpenLIT) that render exactly this span-tree shape as their core trace-waterfall UI.</p>
+<ul>
+<li><a href="https://zylos.ai/research/2026-02-28-opentelemetry-ai-agent-observability" rel="noopener noreferrer nofollow" target="_blank">OpenTelemetry for AI Agents (2026)</a> — describes <code>invoke_agent</code>/<code>execute_tool</code> span conventions this entry follows</li>
+<li><a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a></li>
+<li><a href="../../projects/benchmarks-and-evals/opik.md" rel="noopener noreferrer nofollow" target="_blank">Opik</a></li>
+<li><a href="../../projects/benchmarks-and-evals/openlit.md" rel="noopener noreferrer nofollow" target="_blank">OpenLIT</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

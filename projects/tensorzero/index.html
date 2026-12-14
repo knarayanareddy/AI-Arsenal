@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TensorZero · AI Arsenal</title>
+    <meta name="description" content="Rust LLMOps platform unifying a unified LLM gateway, observability, evaluation, optimization and experimentation in one deployment" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/tensorzero/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="TensorZero · AI Arsenal">
+    <meta property="og:description" content="Rust LLMOps platform unifying a unified LLM gateway, observability, evaluation, optimization and experimentation in one deployment">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/tensorzero/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="TensorZero · AI Arsenal">
+    <meta name="twitter:description" content="Rust LLMOps platform unifying a unified LLM gateway, observability, evaluation, optimization and experimentation in one deployment">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TensorZero · AI Arsenal","description":"Rust LLMOps platform unifying a unified LLM gateway, observability, evaluation, optimization and experimentation in one deployment","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/tensorzero/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>TensorZero</h1><p class="ssg-lede">Rust LLMOps platform unifying a unified LLM gateway, observability, evaluation, optimization and experimentation in one deployment</p><div class="ssg-body"><h2>Overview</h2>
+<p>TensorZero is an open-source LLMOps platform that unifies an LLM gateway, observability, evaluation, optimization and experimentation. The gateway exposes a single unified API to every major provider, hosted or self-hosted, and supports tool use, structured JSON output, batch inference, embeddings, multimodal image and file input, and inference caching. It also provides prompt templates and schemas to enforce a structured interface between an application and its models, and the README states a sub-millisecond p99 latency overhead at 10k+ QPS, attributed to the Rust implementation. On top of the gateway sits an automated-engineer capability, described as analyzing observability data, setting up evals, optimizing prompts and models and running A/B tests, which is the mechanism that turns traffic into improvements. The repository is Apache-2.0, and the GitHub API reports it as archived with the most recent commit in June 2026, so the current state deserves checking before adopting.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it removes is splitting the request path from the learning loop. A typical stack has a proxy for routing and retries, a tracing vendor for logs, an eval framework for tests, and a spreadsheet for comparing prompt variants, and none of them share a schema, so connecting production traffic to an experiment means hand-mapping identifiers. TensorZero's premise is that the gateway already sees every request and response, so the eval and A/B surface can be built on that same record rather than a parallel instrumentation story. The cost of that coherence is that it is a platform: you deploy and version one system rather than picking the best tool per layer.</p>
+<h2>Architecture</h2>
+<p>The gateway is a Rust service that terminates a unified inference API and fans out to providers, with tool use, JSON-schema-constrained output, batching, embeddings, multimodal input and caching handled in the proxy rather than in each client. Prompt templates and schemas live in the gateway, so the contract between an application and a model is versioned configuration rather than string concatenation in application code. Every call and response is recorded, which is what makes observability a property of the system instead of an SDK you must adopt in each service; ClickHouse-style analytical storage is the pattern the platform's data layer follows. Evaluation and experimentation then run against those records: variants of a prompt or model are compared with the same schema, and an automated-engineer component analyses the observability data, proposes evals, optimises prompts and models and runs A/B tests. The Rust proxy is the reason the latency claim is plausible, since the gateway sits in the hot path of every request.</p>
+<h2>Ecosystem Position</h2>
+<p>TensorZero competes most directly with the Portkey gateway entry in this same batch: both are Rust or TypeScript proxies in front of many providers with retries and fallbacks, and the difference is that TensorZero extends past routing into a data-driven optimisation loop while Portkey leads with catalogue breadth and guardrails. It overlaps with the observability and eval entries in content/projects/benchmark-and-eval and content/projects/evaluation-and-observability, but by owning both rather than integrating, which is the interesting part of the design and also the part that makes it heavier than a focused tracer. Compared with a model-serving engine in content/projects/inference-engines, it sits in front of them rather than replacing them. Its archived repository status is the real differentiator in practice: it is the strongest signal in the entry list that you should read the current project state before planning around it.</p>
+<h2>Getting Started</h2>
+<p>The documented path is a container that brings up the gateway and its data store, then a call through the unified endpoint:</p>
+<pre><code class="language-bash">docker run -d --name tensorzero -p 3000:3000 -v ./data:/app/data \
+  ghcr.io/tensorzero/tensorzero
+</code></pre>
+<p>Point an OpenAI-compatible client at the local endpoint and send a request. A five-minute quick start, a deployment guide, an API reference and a configuration reference are all linked from the README, and the configuration file is where providers, models, prompt templates and schemas are declared. Because the repository is archived, read the current project documentation for the release you install.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Production-to-eval loop: point the gateway at your traffic, then build evals and A/B tests from the recorded calls instead of re-instrumenting a separate dataset.</li>
+<li>Structured model interface: define a prompt template plus a JSON schema in the gateway so every client gets validated output rather than ad-hoc parsing.</li>
+<li>High-throughput self-hosted routing: proxy many providers behind one API with retries, caching, batching and a low overhead budget on latency-sensitive paths.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Gateway and improvement loop share one schema, so observability data is directly usable as eval and experimentation input.</li>
+<li>Rust proxy with a published sub-millisecond p99 overhead claim at 10k+ QPS, which is unusual specificity for a gateway.</li>
+<li>Prompt templates and JSON schemas as first-class gateway features, so the model interface is versioned configuration rather than application string work.</li>
+<li>Apache-2.0 and self-hostable, with the gateway, data layer and optimisation tooling deployable as one system.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The GitHub API reports this repository as archived, with the last commit in June 2026, which is a substantial caution: the code, the docs and the container images you find here may no longer be what the project ships, and anyone planning a deployment needs to establish the current state from the project's own site first. Even setting that aside, the platform scope is wide, and a team that only needs a proxy is taking on a data store and an optimisation surface along with it. The sub-millisecond overhead figure is a vendor benchmark on the project's own hardware, and your routing rules, caching and analytics load will change it. The automated-engineer component is the newest and least documented part, so treat its A/B and optimisation claims as unproven until you have run it on your own traffic. Upstream is archived, so the gateway that unified inference, observability and experimentation is frozen mid-flight — a strong design reference and a poor bet for a new deployment.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/agent-systems as the combined gateway and optimisation platform, and its closest sibling in this batch is the portkey-gateway entry, which solves routing with a different emphasis. It sits in front of the serving entries in content/projects/inference-engines rather than replacing them, and it overlaps the eval and observability entries in content/projects/benchmark-and-eval and content/projects/evaluation-and-observability by absorbing part of their role. For agent memory and routing within an agent, the memory entries in the same phase are complementary. The archived status is worth weighing against the active gateway alternatives before you plan a build on it.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/tensorzero/tensorzero" rel="noopener noreferrer nofollow" target="_blank">GitHub — tensorzero/tensorzero (archived)</a></li>
+<li><a href="https://www.tensorzero.com/docs/" rel="noopener noreferrer nofollow" target="_blank">Documentation — tensorzero.com/docs</a></li>
+<li><a href="https://tensorzero.com" rel="noopener noreferrer nofollow" target="_blank">Project site — tensorzero.com</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Management Tools · AI Arsenal</title>
+    <meta name="description" content="Curated tools for memory management workflows in AI engineering" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/memory-management/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Memory Management Tools · AI Arsenal">
+    <meta property="og:description" content="Curated tools for memory management workflows in AI engineering">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/memory-management/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Memory Management Tools · AI Arsenal">
+    <meta name="twitter:description" content="Curated tools for memory management workflows in AI engineering">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Memory Management Tools · AI Arsenal","description":"Curated tools for memory management workflows in AI engineering","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/memory-management/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Memory Management Tools</h1><p class="ssg-lede">Curated tools for memory management workflows in AI engineering</p><div class="ssg-body"><h2>Overview</h2>
+<p>This guide compares tools for the <code>memory-management</code> job. Use it as a routing page, then open the linked canonical project or tool entry for full details.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>An agent that forgets is a support ticket, and one that recalls the wrong fact is worse than one that recalls nothing. Grouping by this job keeps the retrieval trade-offs, the eviction problem and the deletion requirement in one place, because all three are production requirements rather than refinements.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Every option is framed as a retrieval system, because that is where its failure modes come from: stale entries, irrelevant recall, unbounded growth.</li>
+<li>Eviction and deletion are listed as requirements, not refinements.</li>
+<li>In-context window management is distinguished from external memory, since they trade off differently.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The shortlist is derived from the memory and agent-framework facets on each tool entry. The comparison axis is where state lives and who evicts it, because an unbounded memory store is a production incident rather than a tuning decision.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Pick one tool from the shortlist and validate it with a small proof of concept.
+</code></pre>
+<h2>Tool Shortlist</h2>
+<h3>Mem0 — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Mem0 is a candidate for <code>memory-management</code> workflows. Full details: <a href="../orchestration/mem0.md" rel="noopener noreferrer nofollow" target="_blank">Mem0</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../orchestration/mem0.md" rel="noopener noreferrer nofollow" target="_blank">Mem0</a>
+<strong>Alternatives:</strong> Zep, Letta, Redis</p>
+<h3>Zep — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Zep is a candidate for <code>memory-management</code> workflows. Full details: <a href="../orchestration/zep.md" rel="noopener noreferrer nofollow" target="_blank">Zep</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../orchestration/zep.md" rel="noopener noreferrer nofollow" target="_blank">Zep</a>
+<strong>Alternatives:</strong> Mem0, Letta, Redis</p>
+<h3>Letta — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Letta is a candidate for <code>memory-management</code> workflows. Full details: <a href="../orchestration/letta.md" rel="noopener noreferrer nofollow" target="_blank">Letta</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../orchestration/letta.md" rel="noopener noreferrer nofollow" target="_blank">Letta</a>
+<strong>Alternatives:</strong> Mem0, Zep, Redis</p>
+<h3>Redis — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Redis is a candidate for <code>memory-management</code> workflows. Full details: <a href="../orchestration/redis-memory.md" rel="noopener noreferrer nofollow" target="_blank">Redis</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../orchestration/redis-memory.md" rel="noopener noreferrer nofollow" target="_blank">Redis</a>
+<strong>Alternatives:</strong> Mem0, Zep, Letta</p>
+<p>This table is exhaustive for tools tagged with job = memory-management.</p>
+<p>| Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
+|---|---|---|---|---|---|---|---|
+| <a href="../dx-and-tooling/codebase-memory-mcp.md" rel="noopener noreferrer nofollow" target="_blank">Codebase Memory MCP</a> | dx and tooling | open-source | Yes | Yes | Yes | cpp | use-with-caution |
+| <a href="../dx-and-tooling/graphify.md" rel="noopener noreferrer nofollow" target="_blank">Graphify</a> | dx and tooling | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../orchestration/letta.md" rel="noopener noreferrer nofollow" target="_blank">Letta</a> | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/mem0.md" rel="noopener noreferrer nofollow" target="_blank">Mem0</a> | orchestration | freemium | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../orchestration/memoriq.md" rel="noopener noreferrer nofollow" target="_blank">Memoriq</a> | orchestration | freemium | Yes | No | No | python | watching |
+| <a href="../orchestration/redis-memory.md" rel="noopener noreferrer nofollow" target="_blank">Redis</a> | orchestration | self-hostable | Yes | Yes | Yes | polyglot | recommended |
+| <a href="../data-ingestion/screenpipe.md" rel="noopener noreferrer nofollow" target="_blank">Screenpipe</a> | data ingestion | open-source | Yes | Yes | Yes | rust | solid-choice |
+| <a href="../dx-and-tooling/tencentdb-agent-memory.md" rel="noopener noreferrer nofollow" target="_blank">TencentDB Agent Memory</a> | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |
+| <a href="../orchestration/zep.md" rel="noopener noreferrer nofollow" target="_blank">Zep</a> | orchestration | usage-based | Yes | Yes | Yes | python, typescript | recommended |</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: your agent loses context across a long task and you need to decide between truncation, summarisation and external memory.</li>
+<li><strong>Scenario</strong>: you are adding memory to an agent and need to know which failure modes retrieval introduces.</li>
+<li><strong>Scenario</strong>: you are deciding what an agent should remember across sessions and what it must not, given your data retention constraints.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Frames every option as a retrieval system with retrieval's failure modes, which is the framing that actually predicts bugs.</li>
+<li>Covers the eviction and deletion problem, which is a production requirement and not an optional extra.</li>
+<li>Distinguishes in-context window management from external memory, because they trade off differently.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Memory is a retrieval system, so it inherits retrieval's failure modes: stale entries, irrelevant recall and unbounded growth.</li>
+<li>More memory is not better; an agent that recalls the wrong fact is harder to debug than one that recalls nothing.</li>
+<li>Every option here needs an eviction policy and a deletion path, and neither is automatic.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Link a memory tool here from any agent entry that claims multi-turn or cross-session continuity.</li>
+<li>When a build example implements memory, link the entry here so its retention and deletion behaviour is documented in one place.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="../orchestration/mem0.md" rel="noopener noreferrer nofollow" target="_blank">Mem0</a></li>
+<li><a href="../orchestration/zep.md" rel="noopener noreferrer nofollow" target="_blank">Zep</a></li>
+<li><a href="../orchestration/letta.md" rel="noopener noreferrer nofollow" target="_blank">Letta</a></li>
+<li><a href="../orchestration/redis-memory.md" rel="noopener noreferrer nofollow" target="_blank">Redis</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>This page is maintained as a curated shortlist, not a popularity ranking.</p>
+<hr />
+<p><em>Last reviewed: 2026-06-13 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

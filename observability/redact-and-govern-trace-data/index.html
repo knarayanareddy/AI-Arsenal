@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detect and Redact PII in Traces at the Gateway Boundary, Before It Reaches Any Store · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/redact-and-govern-trace-data/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Detect and Redact PII in Traces at the Gateway Boundary, Before It Reaches Any Store · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/redact-and-govern-trace-data/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Detect and Redact PII in Traces at the Gateway Boundary, Before It Reaches Any Store · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Detect and Redact PII in Traces at the Gateway Boundary, Before It Reaches Any Store · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/redact-and-govern-trace-data/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Detect and Redact PII in Traces at the Gateway Boundary, Before It Reaches Any Store</h1><div class="ssg-body"><h2>Overview</h2>
+<p>An observability system that captures prompts, tool calls, and user data for debugging can become a second, ungoverned copy of sensitive production data if its own handling of that data isn't itself governed — this is the gap the Phase 1 audit of this vertical found across every pre-existing entry (none of them mentioned redaction, retention, or access control despite discussing exactly this kind of capture). This entry is the redaction and governance mechanism that every other observability category in this catalog references rather than re-describes.</p>
+<h2>What to Capture</h2>
+<ul>
+<li>A <code>redaction_policy_version</code> on every redaction pass, so a change in redaction behavior (a new entity type added, a detector upgrade) is traceable</li>
+<li><code>entities_detected_count</code> and, optionally, <code>entity_types_detected</code> — not the entities themselves, which would defeat the purpose, but metadata about what was found and removed</li>
+<li>A <code>status</code> field (<code>success</code>/<code>failed</code>) for the redaction pass itself — a failed redaction pass must never result in the underlying trace being persisted anyway</li>
+<li>The <code>detection_method</code> (regex, NER, LLM-based) when multiple layers are used, since different methods have different false-negative profiles worth tracking separately</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>Example <code>redaction_pass</code> event:</p>
+<pre><code class="language-json">{
+  "event_name": "redaction_pass",
+  "timestamp": "2026-07-06T17:02:00.000Z",
+  "request_id": "req_8f3a1c2b",
+  "redaction_policy_version": "policy-v7",
+  "entities_detected_count": 2,
+  "entity_types_detected": ["EMAIL_ADDRESS", "PHONE_NUMBER"],
+  "detection_method": "regex+ner",
+  "status": "success"
+}
+</code></pre>
+<h2>Implementation</h2>
+<p>The redaction pass runs at the gateway/middleware boundary — before a prompt, tool argument, or response reaches any persistence layer — using a layered detection approach (regex for structured patterns like emails/API keys, NER for free-text PII like names and addresses):</p>
+<pre><code class="language-python">from presidio_analyzer import AnalyzerEngine
+from presidio_anonymizer import AnonymizerEngine
+
+analyzer = AnalyzerEngine()
+anonymizer = AnonymizerEngine()
+
+SECRET_PATTERNS = {
+    "API_KEY": r"\b(sk|pk)-[A-Za-z0-9]{20,}\b",
+    "AWS_KEY": r"\bAKIA[0-9A-Z]{16}\b",
+}
+
+
+def redact_before_persist(text: str, policy_version: str = "policy-v7") -&gt; tuple[str, dict]:
+    """Runs before ANY write to a trace/logging store. Never called after."""
+    import re
+    entities_found = []
+
+    # Layer 1: regex for secrets and structured identifiers.
+    for name, pattern in SECRET_PATTERNS.items():
+        if re.search(pattern, text):
+            text = re.sub(pattern, f"[REDACTED:{name}]", text)
+            entities_found.append(name)
+
+    # Layer 2: NER for free-text PII (names, addresses, phone numbers).
+    results = analyzer.analyze(text=text, language="en")
+    if results:
+        anonymized = anonymizer.anonymize(text=text, analyzer_results=results)
+        text = anonymized.text
+        entities_found.extend([r.entity_type for r in results])
+
+    redaction_event = {
+        "event_name": "redaction_pass",
+        "redaction_policy_version": policy_version,
+        "entities_detected_count": len(entities_found),
+        "entity_types_detected": list(set(entities_found)),
+        "detection_method": "regex+ner",
+        "status": "success",
+    }
+    emit_event(redaction_event)
+    return text, redaction_event
+
+
+def persist_trace(request_id: str, raw_prompt: str, raw_response: str):
+    # Redact BEFORE persisting -- never the other order.
+    safe_prompt, _ = redact_before_persist(raw_prompt)
+    safe_response, _ = redact_before_persist(raw_response)
+    trace_store.write(request_id=request_id, prompt=safe_prompt, response=safe_response)
+</code></pre>
+<h2>Dashboards &amp; Alerts</h2>
+<ul>
+<li>Dashboard: redaction pass volume and entity-type breakdown over time, to spot shifts in what kind of sensitive data is flowing through the system</li>
+<li>Dashboard: redaction pass failure rate — should be effectively zero; any nonzero rate needs investigation</li>
+<li>Alert rule: <code>entities_detected_count</code> is 0 across an entire deployment for more than 24 hours while traffic is nonzero — treat this as a likely detector-health failure, not good news, since real traffic almost always contains some detectable PII/secrets over that time window</li>
+<li>Alert rule (page): any <code>redaction_pass</code> event with <code>status: failed</code> where the corresponding trace was persisted anyway — a direct instance of this entry's core failure mode</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>Redacting after data is already written to the trace store instead of before.</strong> A bug or outage in the redaction step then results in raw sensitive data landing in storage regardless, and deleting it after the fact is unreliable — replicated copies, backups, and cached reads can all retain the original. Redaction must happen at the gateway boundary, before persistence, with no code path that persists first and redacts later.</li>
+<li><strong>Relying on regex-only detection.</strong> Regex catches structured patterns (emails, API keys, national ID formats) reliably but misses free-text PII — names, addresses, indirect identifiers — that requires an NER-based detector layered on top, per the implementation above.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p>This entry is itself the redaction and retention mechanism, so its own governance is about the redaction pipeline's integrity rather than a downstream policy referencing it: the redaction pass runs on 100% of traces (not sampled), before any persistence, using a layered regex-plus-NER detection approach; a failed redaction pass must block persistence of the corresponding trace rather than allow it through unredacted; and retention of the resulting redacted data follows whatever the consuming category specifies (14 days for content-carrying instrumentation events per <a href="../instrumentation/capture-the-llm-call-event.md" rel="noopener noreferrer nofollow" target="_blank">Capture a Structured Event for Every LLM Call</a>, 30 days for full trace trees per <a href="../tracing/trace-every-agent-and-rag-step.md" rel="noopener noreferrer nofollow" target="_blank">Trace Every Agent and RAG Step</a>, indefinitely for the redacted golden eval dataset per <a href="../evaluation-quality/gate-releases-on-eval-regression.md" rel="noopener noreferrer nofollow" target="_blank">Gate Releases on Eval Regression</a>). Access to the brief, in-memory pre-redaction buffer (which exists only for seconds to low minutes during the detect-and-redact pass and is never durably persisted in raw form) is restricted to the redaction service process itself — no human access path exists to this buffer by design, which is a stronger control than access-controlling a durable raw copy.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] No code path exists that persists a trace, prompt, or response before the redaction pass runs</li>
+<li>[ ] A failed redaction pass blocks persistence of the corresponding data, verified by a test that simulates a detector failure</li>
+<li>[ ] Both regex (structured patterns) and NER (free-text PII) detection layers are active, not regex alone</li>
+<li>[ ] <code>entities_detected_count</code> is tracked and dashboarded, with an alert for suspicious zero-detection periods</li>
+<li>[ ] The raw pre-redaction buffer is confirmed to be in-memory/short-lived only, verified by checking it does not appear in any durable store</li>
+<li>[ ] A redaction policy version is recorded on every pass, so a policy change is traceable to a specific before/after detection-rate shift</li>
+<li>[ ] A sample of redacted output is periodically reviewed by a human to check for both false negatives (missed PII) and false positives (over-redaction destroying debugging value)</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>This entry is referenced by, rather than duplicated in, every other observability category that captures potentially sensitive content: <a href="../instrumentation/capture-the-llm-call-event.md" rel="noopener noreferrer nofollow" target="_blank">Capture a Structured Event for Every LLM Call</a>, <a href="../tracing/trace-every-agent-and-rag-step.md" rel="noopener noreferrer nofollow" target="_blank">Trace Every Agent and RAG Step</a>, and <a href="../evaluation-quality/gate-releases-on-eval-regression.md" rel="noopener noreferrer nofollow" target="_blank">Gate Releases on Eval Regression</a> each point back here for the redaction mechanics rather than restating them. Complementary tips: <a href="../../tips-and-tricks/debugging-and-observability/redact-secrets-before-tracing.md" rel="noopener noreferrer nofollow" target="_blank">Redact Secrets and Sensitive Data Before Writing to Traces</a> and <a href="../../tips-and-tricks/debugging-and-observability/review-data-retention-for-prompts.md" rel="noopener noreferrer nofollow" target="_blank">Set an Explicit Data Retention Policy for Stored Prompts Before Launch</a>, both of which this entry operationalizes into a full playbook.</p>
+<h2>Resources</h2>
+<p>Evidence for <code>verification_status: production-verified</code>: gateway-boundary PII detection and redaction using a layered regex-plus-NER approach (commonly implemented with Microsoft Presidio, an MIT-licensed, widely adopted open-source tool with 8,800+ GitHub stars as of 2026) is a standard, extensively documented production pattern for LLM systems handling user data, cited across multiple independent 2026 practitioner sources.</p>
+<ul>
+<li><a href="https://explainx.ai/blog/microsoft-presidio-pii-detection-anonymization-guide-2026" rel="noopener noreferrer nofollow" target="_blank">Microsoft Presidio PII Detection Guide (2026)</a> — the detection/anonymization library this entry's implementation is based on</li>
+<li><a href="https://pctechmag.com/2026/06/pii-redaction-for-llms-in-2026-how-to-strip-sensitive-data-before-it-leaves-your-perimeter/" rel="noopener noreferrer nofollow" target="_blank">PII Redaction for LLMs in 2026</a> — corroborates the gateway-boundary-before-persistence pattern this entry follows</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

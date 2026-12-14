@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AiSOC · AI Arsenal</title>
+    <meta name="description" content="A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/aisoc/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AiSOC · AI Arsenal">
+    <meta property="og:description" content="A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/aisoc/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AiSOC · AI Arsenal">
+    <meta name="twitter:description" content="A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AiSOC · AI Arsenal","description":"A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/aisoc/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AiSOC</h1><p class="ssg-lede">A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step</p><div class="ssg-body"><h2>Overview</h2>
+<p>AiSOC is versioned software with CI, CodeQL, and OpenSSF Scorecard badges, and its own docs include a page titled what actually works, which sets expectations honestly. Telemetry arrives from your security tools, gets normalized, passes through a 6991-rule library of which 2603 rules are executable, and what fires is grouped into incidents. Each incident is investigated by an AI agent whose prompts and tool calls are recorded, and the agent proposes a response that a human approves before anything executes. Threat intelligence such as the CISA KEV catalog arrives minutes after boot with no API key, and new intelligence re-sweeps history already collected. An MCP server exposes the console to Claude, Cursor, and Continue, and a cost dashboard reports the tokens triage actually spent.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether to let a model close alerts autonomously when the model may be unreachable, and how a reviewer reconstructs the reasoning after the fact. Putting the model on the same host as the data removes the API dependency from the incident path, which is the difference between an assistant that helps and an assistant that dies when the internet does. Recording prompts and tool calls converts triage from an opaque verdict into a ledger you can audit, re-run, or use as evidence in a post-incident review.</p>
+<h2>Architecture</h2>
+<p>The pipeline is connectors to normalization to rule evaluation to correlation into incidents to agent investigation to proposed action. Rules are compiled content, so the library and the executable subset are deliberately different numbers, and the correlation step groups multiple firings before an agent spends tokens on any of them. The agent layer is LangGraph-based, which is what makes the recorded step sequence replayable rather than a flat chat log. State lives in the Compose stack alongside the roughly 2 GB language model dropped into a named volume on first run, and make up writes a .env with six generated secrets covering the credential vault, the session signing key, and four service-to-service secrets.</p>
+<h2>Ecosystem Position</h2>
+<p>AiSOC overlaps with Wazuh and Security Onion as a self-hosted detection stack, and competes with Elastic Security and Splunk where a commercial SIEM is the alternative. Compared with an SOAR such as TheHive or Shuffle, the difference is that the responder is a recorded agent rather than a deterministic playbook, so approvals and token spend become first-class operational objects. It complements rather than replaces a SIEM, and the audit trail is a differentiator against rule-only tools where nothing explains why an incident was grouped the way it was. Its MCP surface sits alongside the MCP servers catalogued in content/projects/data-and-retrieval, and its agent construction follows patterns from content/projects/frameworks.</p>
+<h2>Getting Started</h2>
+<p>Clone and bring the stack up. <code>make doctor</code> verifies Docker Compose v2, 8 GB of memory, and 20 GB free in the Docker VM before you spend the model download.</p>
+<pre><code class="language-bash">git clone https://github.com/beenuar/AiSOC &amp;&amp; cd AiSOC
+make doctor
+make up
+</code></pre>
+<p><code>make up</code> creates the .env file and generates the six secrets itself. The first run pulls a roughly 2 GB model into a named volume; only <code>make clean</code> fetches it again.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Stand up detection and triage on one host: normalize incoming telemetry, evaluate the executable rule set, and let the agent produce a verdict with a human approving any response.</li>
+<li>Re-investigate after new intelligence: push a CISA KEV entry and let the stack re-sweep the history you already collected rather than starting from scratch.</li>
+<li>Review agent decisions: read the recorded prompt and tool-call sequence for an incident to see whether the escalation was justified.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Runs with no API key, using a local model, so triage survives the outages when you most need it.</li>
+<li>Every prompt and tool call is recorded, which makes the ledger replayable and usable as audit evidence.</li>
+<li>Ships a 6991-rule library with 2603 executable rules, giving a new team detection content to fork.</li>
+<li><code>make doctor</code> and the what-actually-works documentation page state limits instead of hiding them.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The floor is real: 8 GB of RAM and 20 GB of free disk inside the Docker VM, plus a one-time 2 GB model download, so this will not fit a small CI container. Everything runs as a single Compose deployment with no clustering, no multi-tenant isolation, and no documented high-availability path, which rules out enterprise SOC tiers. Triage quality is bounded by the bundled local model's reasoning, and the cost dashboard will show that spend whether or not the verdicts improve on a written playbook. Rule quality also inherits every false-positive problem inherent to the imported detection content, and the connector set is finite.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This benchmark-and-eval-phase entry grades nothing and defends nothing; it is the operations layer where agent decisions get made and audited. Its agent-investigation patterns come from content/projects/frameworks, the KEV and telemetry feeds resemble the retrieval connectors in content/projects/data-and-retrieval, and the local model it runs sits in the same serving category as content/projects/inference-engines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/beenuar/AiSOC" rel="noopener noreferrer nofollow" target="_blank">Repository</a></li>
+<li><a href="https://beenuar.github.io/AiSOC/" rel="noopener noreferrer nofollow" target="_blank">Documentation site</a></li>
+<li><a href="https://github.com/beenuar/AiSOC/blob/main/docs/architecture/README.md" rel="noopener noreferrer nofollow" target="_blank">Architecture overview</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

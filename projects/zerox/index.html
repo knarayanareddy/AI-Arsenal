@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zerox OCR · AI Arsenal</title>
+    <meta name="description" content="A document-extraction library that renders each page to an image and asks a vision LLM to return clean Markdown, handling complex layouts model-agnostically" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/zerox/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Zerox OCR · AI Arsenal">
+    <meta property="og:description" content="A document-extraction library that renders each page to an image and asks a vision LLM to return clean Markdown, handling complex layouts model-agnostically">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/zerox/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Zerox OCR · AI Arsenal">
+    <meta name="twitter:description" content="A document-extraction library that renders each page to an image and asks a vision LLM to return clean Markdown, handling complex layouts model-agnostically">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Zerox OCR · AI Arsenal","description":"A document-extraction library that renders each page to an image and asks a vision LLM to return clean Markdown, handling complex layouts model-agnostically","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/zerox/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Zerox OCR</h1><p class="ssg-lede">A document-extraction library that renders each page to an image and asks a vision LLM to return clean Markdown, handling complex layouts model-agnostically</p><div class="ssg-body"><h2>Overview</h2>
+<p>Zerox is a document-extraction library that takes a different approach to OCR: it renders each page of a PDF or document to an image and sends it to a vision-capable large language model with an instruction to return clean Markdown. Because a multimodal LLM does the reading, it copes with tables, columns, and mixed layouts that trip classic OCR engines.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>It exemplifies the shift from dedicated OCR engines to vision-LLM extraction, and its model-agnostic, Markdown-first design is a pragmatic pattern for feeding documents into RAG systems. It is catalogued as a pattern rather than a dependency: the upstream repository has not been pushed to since 2025-05-20, and OmniAI, the company that built it, now trades as Monumint and sells a conversational-AI product for lenders — so the OCR demo and platform links the library promoted no longer lead anywhere relevant to it.</p>
+<h2>Architecture</h2>
+<p>The pipeline converts pages to images, then issues a per-page prompt to a configured vision model (OpenAI, Anthropic, or a local endpoint) asking for Markdown that preserves structure like tables and headings; results are concatenated into a document. It handles image resizing, concurrency across pages, and provider selection, treating the LLM as a swappable backend rather than shipping its own recognizer.</p>
+<h2>Ecosystem Position</h2>
+<p>Zerox competes with layout-aware OCR models and libraries like the document models cataloged nearby, differentiating by delegating recognition to general vision LLMs rather than a trained OCR network. Compared with Tesseract-based pipelines it is far better on complex layouts but costs tokens and latency per page, so it complements cheap offline OCR rather than replacing it universally.</p>
+<h2>Getting Started</h2>
+<p>Install with <code>npm install zerox</code> (or the Python port), set the API key for your chosen vision provider, and call <code>zerox({ filePath, model })</code> to receive Markdown; concurrency and model parameters are configurable.</p>
+<h2>Key Use Cases</h2>
+<p>Converting complex PDFs to Markdown for RAG; extracting tables and forms from mixed layouts; quick document-to-text for LLM apps; provider-flexible OCR experimentation.</p>
+<h2>Strengths</h2>
+<p>Handles complex layouts and tables well, model-agnostic across vision providers, Markdown output ideal for retrieval, simple API, and an MIT license.</p>
+<h2>Limitations</h2>
+<p>Per-page vision-LLM calls incur token cost and latency, output is nondeterministic and can hallucinate, quality tracks the chosen model, and it is unsuitable for very high-volume or strictly offline workloads without a local model. Maintenance is the larger constraint: 91 issues are open and the last push was 2025-05-20, so provider API changes after that date are unhandled upstream and you would carry the fixes yourself.</p>
+<h2>Relation to the Arsenal</h2>
+<p>It represents the vision-LLM OCR pattern in the document-processing area and connects to RAG-ingestion tips.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/getomni-ai/zerox" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/getomni-ai/zerox#readme" rel="noopener noreferrer nofollow" target="_blank">README</a> — the only documentation that still describes this library; the vendor site now serves a different product.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

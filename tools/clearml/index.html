@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClearML · AI Arsenal</title>
+    <meta name="description" content="Open-source MLOps suite bundling experiment tracking, dataset versioning, remote execution, pipelines, orchestration, Triton-backed serving and fractional GPUs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/clearml/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ClearML · AI Arsenal">
+    <meta property="og:description" content="Open-source MLOps suite bundling experiment tracking, dataset versioning, remote execution, pipelines, orchestration, Triton-backed serving and fractional GPUs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/clearml/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ClearML · AI Arsenal">
+    <meta name="twitter:description" content="Open-source MLOps suite bundling experiment tracking, dataset versioning, remote execution, pipelines, orchestration, Triton-backed serving and fractional GPUs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ClearML · AI Arsenal","description":"Open-source MLOps suite bundling experiment tracking, dataset versioning, remote execution, pipelines, orchestration, Triton-backed serving and fractional GPUs","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/clearml/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ClearML</h1><p class="ssg-lede">Open-source MLOps suite bundling experiment tracking, dataset versioning, remote execution, pipelines, orchestration, Triton-backed serving and fractional GPUs</p><div class="ssg-body"><h2>Overview</h2>
+<p>ClearML is an Apache-2.0 ML and DL development and production suite organised as five modules plus extras. The Experiment Manager claims automagical tracking from two added lines: <code>Task.init(project_name=..., task_name=...)</code> followed by a Logger, and the SDK hooks stdout and the framework callback to capture environments, metrics and artifacts. MLOps/LLMOps orchestration and pipelines live in the separate clearml-agent repository and run tasks on Kubernetes, cloud or bare metal. Data management provides versioned, differentiable datasets on S3, GCS, Azure or NAS. Model serving is the clearml-serving project, which claims new endpoints in under five minutes with NVIDIA Triton-backed GPU serving and out-of-the-box model monitoring. Reports produce shareable Markdown documents, an orchestration dashboard shows the whole compute cluster, and a fractional-GPU project adds container-based, driver-level VRAM limitation. Configuration runs through <code>clearml-init</code>, which writes credentials, and <code>clearml-agent init</code> for worker hosts; the package is on PyPI, Conda and Artifact Hub, and Optuna integration is advertised.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The recurring failure in applied ML is not the model, it is the loss of provenance: which data version, which hyperparameter set and which code state produced the artefact you are now debugging. ClearML's design bet is that this is solved at the instrumentation layer rather than by discipline, because a two-line diff in an existing script is a much lower adoption barrier than porting the script to a framework-native trainer. The cost is scope. Once ClearML is in, the server becomes your metadata store, the agent becomes your execution path, and the data model becomes how you version everything, which is a lot of surface for a team that only wanted a metrics dashboard.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Adoption cost is genuinely two lines, so existing scripts keep their structure and framework rather than being ported.</li>
+<li>The agent executes on real remote hardware with per-task environment resolution, which turns a validated config into a reproducible one.</li>
+<li>One product covers tracking, data version control, pipelines, orchestration visibility, serving and fractional GPU limits.</li>
+<li>Apache-2.0 throughout, with a self-hosting path, PyPI, Conda and Artifact Hub distribution, and a stated backward-compatibility promise for existing logs and pipelines.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Three runtime components carry the design. The SDK is imported into your process; <code>Task.init</code> registers the run with the server, captures the git revision and pip environment, and opens a logging channel that the framework callback fills with scalars, plots, artifacts and hyperparameters, which is why arbitrary frameworks can be supported without a native integration. clearml-agent is a daemon on each compute host; it polls the queue, resolves the declared package requirements (falling back to the repo's requirements.txt when the Python Packages section is empty), and runs the task inside a container, so the execution environment is defined by the agent rather than by the developer's laptop. The server stores the metadata, artifacts and the data-version graph, and is the piece you self-host; the serving module sits in front of it and exposes Triton-backed endpoints with monitoring.</p>
+<h2>Getting Started</h2>
+<p>Install the SDK, run the credential wizard once, then let a remote agent pick the task up:</p>
+<pre><code class="language-bash">pip install clearml
+clearml-init              # writes credentials for your hosted or self-hosted server
+pip install clearml-agent &amp;&amp; clearml-agent init
+</code></pre>
+<p>In code it is two lines: <code>from clearml import Task</code> then <code>task = Task.init(project_name='my project', task_name='first run')</code>. Set <code>CLEARML_NO_DEFAULT_SERVER=0</code> to fall back to the legacy demo server, whose experiments are public.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Two-line tracking of an existing script: wrap a training loop you already have and get metrics, logs, git revision and artifacts attached to a named run in the web app.</li>
+<li>Remote GPU execution: queue a task from a laptop and let a clearml-agent on a Kubernetes or bare-metal host install the declared packages and run it, with the result in the same experiment view.</li>
+<li>Dataset versioning for RAG corpora: register a document set as a versioned dataset and have training and eval jobs point at an explicit version rather than a mutable path.</li>
+</ol>
+<h2>Strengths</h2>
+<p>ClearML competes with MLflow, Weights &amp; Biases and DVC in content/tools/model-layer, and the axis of difference is breadth and the execution agent: MLflow is a tracking-and-registry centre, W&amp;B is a hosted-first experience with a strong UI, DVC is version control for data, and ClearML ships all three plus a queue that actually runs your code on remote GPUs. It also overlaps with the orchestration entries in the same phase, where a scheduler owns the DAG and a tracking tool observes it, except that here the same product does both and the pipeline abstraction is ClearML's own. Compared with the eval tooling in content/projects/benchmarks-and-evals, an experiment record is a different artefact from a scored eval, so the two coexist rather than substitute. Where content/projects/inference-engines serves a model, clearml-serving is the packaging and monitoring layer in front of it.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The cost model is mixed, which is the first thing to settle: the code is Apache-2.0 but the default experience is a hosted ClearML service, and even the fallback demo server publishes launched experiments publicly, so anything sensitive needs a self-hosted ClearML Server. Self-hosting that server is a real operational commitment with database, storage and upgrade paths that you own, and the feature list only partly overlaps the open-source modules, since serving, orchestration and the dashboard each live in their own repository. Five modules plus reports, dashboard and fractional GPU is a wide surface with its own opinions about how you structure projects and pipelines, and adopting part of it means resisting the rest. Two-line instrumentation also means the captured environment is whatever ClearML can introspect, so provenance gaps (unpinned data, unseeded dataloaders) remain your responsibility.</p>
+<h2>Integration Patterns</h2>
+<p>This is the experiment-and-workflow tracking tool in content/tools/model-layer, and it sits below everything that produces results: fine-tuning work in content/projects/training-and-alignment, eval runs in content/projects/benchmarks-and-evals, and serving in content/projects/inference-engines all report through it if you adopt it. Read it beside the model-layer entries it overlaps with, where tracking and orchestration are usually separate products, and pair it with the data-versioning concerns in content/projects/data-and-retrieval if your training set is a document corpus. Once a model is trained, the deployment path and its monitoring belong to content/tools/serving-and-deployment rather than here.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/clearml/clearml" rel="noopener noreferrer nofollow" target="_blank">GitHub — clearml/clearml</a></li>
+<li><a href="https://clear.ml/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation — clear.ml/docs</a></li>
+<li><a href="https://github.com/clearml/clearml-agent" rel="noopener noreferrer nofollow" target="_blank">Remote execution agent — clearml/clearml-agent</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Instrumentation is two lines in your existing script and execution moves to a queue, so a notebook experiment and a scheduled pipeline share one control surface.</p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>audio · AI Arsenal</title>
+    <meta name="description" content="TorchAudio's audio I/O, transforms, and metrics, covering backends, effects, and functional DSP for PyTorch pipelines" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/pytorch-audio/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="audio · AI Arsenal">
+    <meta property="og:description" content="TorchAudio's audio I/O, transforms, and metrics, covering backends, effects, and functional DSP for PyTorch pipelines">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/pytorch-audio/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="audio · AI Arsenal">
+    <meta name="twitter:description" content="TorchAudio's audio I/O, transforms, and metrics, covering backends, effects, and functional DSP for PyTorch pipelines">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"audio · AI Arsenal","description":"TorchAudio's audio I/O, transforms, and metrics, covering backends, effects, and functional DSP for PyTorch pipelines","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/pytorch-audio/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>audio</h1><p class="ssg-lede">TorchAudio's audio I/O, transforms, and metrics, covering backends, effects, and functional DSP for PyTorch pipelines</p><div class="ssg-body"><h2>Overview</h2>
+<p>Torchaudio is the PyTorch-maintained audio library, serving as the audio counterpart to torchvision. It provides backend-agnostic audio I/O with automatic resolution across soundfile, sox, FFmpeg, and others, a resampling and dithering layer, a functional DSP module with waveform transforms, pitch and frequency analysis, and a transformations module that mirrors the torchvision pattern with a composable pipeline object. It ships learnable components including source separation, speech enhancement, and voice activity detection pipelines, standard objective functions such as a multi-resolution STFT loss and a perceptual loss, and a set of metrics. The library deliberately moved away from a bundled decoder implementation toward pluggable backends, so what decodes depends on what you install.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is where audio preprocessing lives relative to the model. A typical project ends up with a small private module of resample, preemphasis, and spectrogram functions, half of them on NumPy and half copied from a tutorial, and those become the part of the pipeline nobody tests and everybody depends on. Torchaudio makes them batched, differentiable torch ops, which means augmentation composes into the training graph, the same transform is reused at inference, and no CPU-to-GPU copy sits between the disk and the batch. The second benefit is conditional reproducibility: because the functional API is small and the backend choice is explicit, an input pipeline is portable to another machine in a way a bespoke decode-and-resample script is not.</p>
+<h2>Architecture</h2>
+<p>The functional module is the low-level core: every operation is a pure function over tensors, so a waveform in and a waveform out with no state and no object lifecycle. The transformations module wraps those functions in objects configured with a sample rate and parameters, chained through an apply method, which is what allows transforms to be composed and to know whether they have already run. The I/O layer is backend-dispatching: it probes the installed backends, and a single call like load reads a file through whichever one is available, with backend_index forcing a specific one. Learnable pipelines wrap published pretrained architectures, so source separation and enhancement return separated tensors or masks rather than raw audio. Losses and metrics are implemented as torch modules so they participate in autograd and can be used inside a compiled loop. For realtime use, batching and streaming helpers operate on chunks with an explicit cache of state between calls, so a waveform never has to be fully resident before decoding starts.</p>
+<h2>Ecosystem Position</h2>
+<p>Torchaudio is a rather than an alternative to a speech model package: Kaldi, WeNet, and ESPnet handle acoustic modelling and decoding, while this handles the signal in and out, so the two compose rather than compete. It competes with librosa, and the choice is largely about where your pipeline already lives, since torchaudio keeps audio ops inside the same autograd and device context as the model while librosa is NumPy-first and forces a boundary. It is a complement to the speech recognition entries in the voice-audio phase, which consume exactly the features this produces, and it overlaps with DALI on the decode side, where DALI does the work on the GPU in a training pipeline and torchaudio does it as torch ops with autograd. Against the previous torchaudio 2.0 torchaudio backend, the current functional and transform API is the deliberate replacement rather than a synonym.</p>
+<h2>Getting Started</h2>
+<p>Install with an audio backend and build a differentiable transform pipeline:</p>
+<pre><code class="language-bash">pip install torchaudio
+# a decode backend: pip install soundfile sox
+</code></pre>
+<pre><code class="language-python">import torch, torchaudio
+
+waveform, sr = torchaudio.load("speech.wav")          # backend-dispatching read
+waveform = torchaudio.functional.resample(waveform, sr, 16_000)
+
+transforms = torchaudio.transforms.Compose([
+    torchaudio.transforms.AudioLambda(lambda w: w * (1.0 + 0.1 * torch.randn(1))),
+    torchaudio.transforms.Spectrogram(n_fft=400, hop_length=160),
+    torchaudio.transforms.AmplitudeToDB(),
+])
+features = transforms(waveform).to("cuda")             # stays in the training graph
+</code></pre>
+<pre><code class="language-bash"># inspect which backend actually loaded the file, and force one when it matters
+python -c "import torchaudio; print(torchaudio.info('speech.wav'), torchaudio.list_audio_backends())"
+</code></pre>
+<pre><code class="language-python"># or stay fully functional and compose by hand
+spec = torchaudio.transforms.Spectrogram(n_fft=400, hop_length=160)
+S = torchaudio.functional.spectrogram(waveform, n_fft=400, hop_length=160)
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li>A PyTorch speech training loop where augmentation and feature extraction must be batched, differentiable, and on the same device as the model.</li>
+<li>Loading heterogeneous audio formats from a training corpus, where backend-dispatching reads remove per-format decoder code.</li>
+<li>Preprocessing for a k-means or diarization pipeline, using the learnable separation and voice activity detection components rather than hand-written masking.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Batch-as-tensor audio ops that keep augmentation inside the autograd graph and on the training device.</li>
+<li>Backend-dispatching I/O, so WAV, FLAC, MP3, and video-container audio load without per-format decoder code.</li>
+<li>Composable transform objects plus a pure functional layer, so pipelines can be configured once and reused at inference.</li>
+<li>Learnable audio components and perceptual losses that are awkward to implement well, and are much better sourced than hand-rolled.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Decoding depends entirely on what you installed, so a missing backend surfaces as an import-time surprise rather than a clear feature list, and the previous bundled torchaudio backend no longer exists, which breaks a lot of older code on upgrade. The library is not a model zoo: it will not give you ASR, TTS, or diarization quality comparable to a dedicated package, and its own examples lean on external model implementations. The functional API is broad but unevenly documented, so the less common transforms are read from source. Version compatibility with torch and the backends is version-coupled, and features that assume a sample rate silently produce wrong results if you forget to set it.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a framework-phase entry in the voice-audio category, and it is the signal-processing substrate the speech entries in that same phase sit on rather than a competitor to them. The visual equivalent of its role is torchvision for images, and the DALI entry in the inference-engine phase addresses the same throughput problem on the GPU data path instead. The pretraining entry s3prl consumes exactly the frame-level features this library produces, and the eval entries in the benchmarks-and-evals phase are where a preprocessing change should be measured rather than assumed.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/pytorch/audio" rel="noopener noreferrer nofollow" target="_blank">Torchaudio GitHub repository</a></li>
+<li><a href="https://pytorch.org/audio" rel="noopener noreferrer nofollow" target="_blank">Torchaudio documentation</a></li>
+<li><a href="https://docs.pytorch.org/audio/stable/" rel="noopener noreferrer nofollow" target="_blank">Torchaudio audio backends guide</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (2,949 stars, last commit 2026-09-28, license BSD-2-Clause, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

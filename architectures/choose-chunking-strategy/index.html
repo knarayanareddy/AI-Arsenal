@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choosing a Chunking Strategy: Fixed, Structure-Aware, Parent-Child, or Semantic · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-chunking-strategy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Choosing a Chunking Strategy: Fixed, Structure-Aware, Parent-Child, or Semantic · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-chunking-strategy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Choosing a Chunking Strategy: Fixed, Structure-Aware, Parent-Child, or Semantic · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Choosing a Chunking Strategy: Fixed, Structure-Aware, Parent-Child, or Semantic · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-chunking-strategy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Choosing a Chunking Strategy: Fixed, Structure-Aware, Parent-Child, or Semantic</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Chunking determines what a RAG system can retrieve: the chunk is the atomic unit of matching, so boundaries drawn badly make some answers unreachable no matter how good the embedding model or reranker is. It is also the most over-tuned knob in RAG practice — the strategies form a spectrum of increasing cost whose gains are corpus-dependent, which makes measurement infrastructure, not strategy sophistication, the actual differentiator.</p>
+<h2>The Decision</h2>
+<p>This is a spectrum decision: it depends on these specific factors: document structure quality, typical answer-span length, reindexing economics, and whether a retrieval-recall benchmark exists to adjudicate. The practical progression: start structure-aware (or fixed-size where structure is absent) at a few hundred tokens; measure recall on representative queries; then apply the targeted fix the measurement indicates — parent-child when retrieval is precise but context fragmentary, semantic strategies when boundaries demonstrably fail on topic-drifting prose, or no chunking change at all when the bottleneck is elsewhere in retrieval. The most common correct outcome of measuring is discovering chunking was not the problem.</p>
+<h2>Decision Framework</h2>
+<p>The frontmatter tree encodes the progression; the key discipline is that every edge out of the "measure" node is a different fix — chunking iteration without measurement collapses them into guesswork. Quick reference:</p>
+<p>| Symptom (measured) | Indicated strategy |
+|---|---|
+| No benchmark yet | Structure-aware default; build the benchmark first |
+| Recall fine, answers lack surrounding context | Parent-child (small-to-big) |
+| Recall fails on boundary-straddling spans in unstructured prose | Semantic / LLM-assisted trial |
+| Recall poor across the board | Embeddings / hybrid search / reranking — not chunking |</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Fixed-size</strong> is the honest baseline: its boundary damage is real but quantifiable, and starting with zero overlap (per <a href="../../tips-and-tricks/rag-and-retrieval/start-with-zero-chunk-overlap.md" rel="noopener noreferrer nofollow" target="_blank">Start With Zero Chunk Overlap</a>) keeps the index minimal until measurement justifies more. <strong>Structure-aware</strong> splitting gets its advantage from parsers, not splitters: <a href="../../projects/data-and-retrieval/unstructured.md" rel="noopener noreferrer nofollow" target="_blank">Unstructured</a> and <a href="../../projects/data-and-retrieval/docling.md" rel="noopener noreferrer nofollow" target="_blank">Docling</a> recover the headings, tables, and reading order that make boundary-respecting cuts possible on PDFs and office formats, and the recovered heading metadata doubles as a filter dimension at query time. <strong>Parent-child</strong> is the strategy most often misdiagnosed as "need bigger chunks": it fixes the retrieval/generation tension structurally by letting small units match and large units answer — <a href="../../projects/frameworks/llamaindex.md" rel="noopener noreferrer nofollow" target="_blank">LlamaIndex</a>'s hierarchical node parsers and sentence-window retrieval are the canonical implementations (see <a href="../../tips-and-tricks/rag-and-retrieval/use-parent-child-chunking-for-long-documents.md" rel="noopener noreferrer nofollow" target="_blank">Use Parent-Child Chunking for Long Documents</a>). <strong>Semantic and LLM-assisted</strong> strategies — embedding-breakpoint splitting, LLM-drawn boundaries, and contextual-retrieval variants that prepend generated context to each chunk — buy better boundaries at per-chunk indexing cost; published results range from meaningful recall gains to no improvement over recursive splitting depending on corpus, which is precisely why they sit at the measured-upgrade end of the spectrum rather than the default end.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Tuning before measuring.</strong> Without a recall benchmark, chunking iteration is unfalsifiable; per <a href="../../tips-and-tricks/rag-and-retrieval/measure-retrieval-recall-before-answer-quality.md" rel="noopener noreferrer nofollow" target="_blank">Measure Retrieval Recall Before Answer Quality</a>, the benchmark comes first.</li>
+<li><strong>Sizing chunks by context window.</strong> Answer-span length in your own QA data is the correct sizing input (see <a href="../../tips-and-tricks/rag-and-retrieval/choose-chunk-size-by-answer-span-length.md" rel="noopener noreferrer nofollow" target="_blank">Choose Chunk Size by Answer Span Length</a>).</li>
+<li><strong>Global chunk enlargement for fragmentary answers.</strong> It trades retrieval precision for context; parent-child makes the trade locally instead.</li>
+<li><strong>Semantic chunking as default.</strong> Unconditional cost, conditional gain — trial it against the baseline.</li>
+<li><strong>Unversioned chunking changes.</strong> Store parser and chunker versions with every chunk (see <a href="../../tips-and-tricks/rag-and-retrieval/store-parser-version-with-every-chunk.md" rel="noopener noreferrer nofollow" target="_blank">Store Parser Version With Every Chunk</a>); mixed-generation indexes are a debugging tarpit.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>The spectrum's structure-aware default is <code>established</code>, but two developments could rebalance it: contextual/LLM-assisted indexing costs keep falling with cheaper small models, which moves the semantic end of the spectrum toward affordability for larger corpora; and long-context models plus late-chunking embedding techniques (embedding full documents, then pooling per chunk) reduce boundary damage directly, potentially shrinking the penalty of simpler strategies. Re-verify the cost side annually; the measurement-first discipline does not expire.</p>
+<h2>Related Decisions</h2>
+<p>Downstream of <a href="../system-design/rag-vs-fine-tuning.md" rel="noopener noreferrer nofollow" target="_blank">RAG vs Fine-Tuning</a> — chunking only exists once retrieval is chosen — and a sibling of <a href="./choose-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">Choosing Vector Storage</a>: chunk granularity determines index size and metadata-filtering needs, which feed directly into that decision's scale thresholds.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../projects/data-and-retrieval/unstructured.md" rel="noopener noreferrer nofollow" target="_blank">Unstructured</a></li>
+<li><a href="../../projects/data-and-retrieval/docling.md" rel="noopener noreferrer nofollow" target="_blank">Docling</a></li>
+<li><a href="../../projects/frameworks/llamaindex.md" rel="noopener noreferrer nofollow" target="_blank">LlamaIndex</a></li>
+<li><a href="../../projects/frameworks/langchain.md" rel="noopener noreferrer nofollow" target="_blank">LangChain</a></li>
+<li><a href="../../tips-and-tricks/rag-and-retrieval/start-with-zero-chunk-overlap.md" rel="noopener noreferrer nofollow" target="_blank">Start With Zero Chunk Overlap</a></li>
+<li><a href="../../tips-and-tricks/rag-and-retrieval/choose-chunk-size-by-answer-span-length.md" rel="noopener noreferrer nofollow" target="_blank">Choose Chunk Size by Answer Span Length</a></li>
+<li><a href="../../tips-and-tricks/rag-and-retrieval/use-parent-child-chunking-for-long-documents.md" rel="noopener noreferrer nofollow" target="_blank">Use Parent-Child Chunking for Long Documents</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-07 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

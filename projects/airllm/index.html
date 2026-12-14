@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>airllm · AI Arsenal</title>
+    <meta name="description" content="Runs 70B-plus checkpoints by streaming transformer layers from host RAM into a few GB of VRAM instead of quantizing weights" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/airllm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="airllm · AI Arsenal">
+    <meta property="og:description" content="Runs 70B-plus checkpoints by streaming transformer layers from host RAM into a few GB of VRAM instead of quantizing weights">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/airllm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="airllm · AI Arsenal">
+    <meta name="twitter:description" content="Runs 70B-plus checkpoints by streaming transformer layers from host RAM into a few GB of VRAM instead of quantizing weights">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"airllm · AI Arsenal","description":"Runs 70B-plus checkpoints by streaming transformer layers from host RAM into a few GB of VRAM instead of quantizing weights","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/airllm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>airllm</h1><p class="ssg-lede">Runs 70B-plus checkpoints by streaming transformer layers from host RAM into a few GB of VRAM instead of quantizing weights</p><div class="ssg-body"><h2>Overview</h2>
+<p>AirLLM is a Python library that changes where weights live rather than what they weigh. The checkpoint is split on disk into per-layer blocks, and during a forward pass only the layers needed for the current computation are resident in VRAM; everything else is read from host RAM or memory-mapped storage on demand. The README reports end-to-end measurements of Kimi K3 at 2.8T parameters running in 3.72GB of VRAM on an RTX 6000 Ada, Qwen3.8-Flash-Next at 125B in 5.95GB on an RTX 4090, and DeepSeek-V3 at 671B in roughly 12GB. For mixture-of-experts models it applies per-expert streaming, loading only the experts a token actually routes to. Since the 2026/09 release the same streaming strategy extends to training: frozen base weights are streamed one layer at a time while trainable adapters stay on the GPU, which the project reports lets Qwen3.8-27B train in about 2GB of VRAM at sequence length 512.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The default answer to a model that will not fit is quantization: round weights to four bits, or distill, or prune. All three change the model's numerics, and on a release day a new checkpoint may have no conversion available at all. AirLLM takes the other route and treats host RAM as an extension of VRAM, accepting slow execution in exchange for exact full-precision weights. That trade is worth making in a narrow band of situations: evaluating a model you cannot afford to serve, confirming that a quantization did not damage a capability you care about, or getting a first training signal from a checkpoint that no accelerator can hold. The recurring decision it removes is the false choice between not running the model and running a degraded copy.</p>
+<h2>Architecture</h2>
+<p>The pipeline starts offline, where a checkpoint is split into sequential layer blocks written as separate files; the README notes that roughly 360GB of disk is involved for a 125B-class model and that a delete_original option reclaims the source files after splitting. At inference time a scheduler walks the model's layer graph, issuing host-to-device copies for the weights a layer needs, executing that layer's matmuls, and evicting the block once the layer completes. Mixture-of-experts models take a more selective path: the router selects top-k experts per token and only those expert weight blocks are streamed, so activation parameters scale with the number of routed experts rather than total parameters. Large embedding tables are handled by file-mapping them on the host instead of loading them. The training path reuses the same machinery with a different residency policy: the frozen backbone is streamed layer by layer and gradients accumulate only into adapter parameters that stay resident in VRAM.</p>
+<h2>Ecosystem Position</h2>
+<p>It is an alternative to the quantization-first path that llama.cpp, ollama and gguf take, and to the hardware-first path that vLLM and SGLang take. Those runtimes buy speed by shrinking or parallelizing weights; AirLLM buys reach by accepting a full-precision checkpoint on undersized hardware, so it competes with them only when the model does not fit under any quantization you would accept. It overlaps with candle for the small-model case and with LM Studio for the interactive case, but it is not a server: there is no HTTP surface to compare against vLLM's OpenAI-compatible endpoint. In practice it complements rather than replaces the serving engines in content/projects/inference-engines, since the interesting question is often whether a model passes a capability test at all before you spend GPU weeks on the compressed deployment path.</p>
+<h2>Getting Started</h2>
+<p>Install the package, place the checkpoint where the library can split it, and load the model. The split step writes per-layer files and is the slow, disk-hungry part of the workflow.</p>
+<pre><code class="language-bash">pip install airllm
+</code></pre>
+<pre><code class="language-python">from airllm import AutoModel
+
+model = AutoModel.from_pretrained(
+    "openai-community/gpt2-large",
+    load_in_4bit=False,
+    compression_level=None,
+)
+out = model.generate(prompt=[{"role": "user", "content": "hello"}], max_length=64)
+print(out[0]["choices"][0]["message"]["content"])
+</code></pre>
+<p>Note the pin requirements in the README: Kimi K3 needs compressed-tensors and flash-attn, a CUDA 12 build of torch, and transformers 4.56.x, while Qwen3.8 support needs transformers 5.8 or newer. A Jupyter notebook is the primary artifact in the repository, so expect to work from the example notebooks first.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Capability triage on a brand-new release: confirm a 70B or larger checkpoint behaves as its model card claims before committing GPU time to a quantized deployment.</li>
+<li>Memory-constrained research laptops: execute a large model on a 4GB consumer card by accepting host-RAM and disk I/O as the bottleneck.</li>
+<li>Adapter-only experimentation: train small adapters against a 125B-class backbone that never fully resides on the GPU, keeping only trainable parameters in device memory.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>No quantization, distillation or pruning, so results reflect the released weights rather than a lossy derivative.</li>
+<li>Per-expert streaming makes mixture-of-experts models tractable, since only routed experts are fetched.</li>
+<li>Host RAM and disk become the scaling axis, which is the resource most workstations have in surplus.</li>
+<li>The same streaming machinery now covers training, letting adapters be fit against backbones that no single accelerator can hold.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Speed is the trade you pay, and it is severe: each layer block crosses the PCIe bus on every forward pass, so generation is bound by storage bandwidth rather than FLOPs, making interactive use impractical. AirLLM is a library, not a serving system, so there is no continuous batching, no paged KV cache, no multi-client endpoint and no tensor or pipeline parallelism to recover throughput. The operational profile is unpleasant: hundreds of gigabytes of intermediate checkpoint files, host RAM sized to the whole model, and a per-model matrix of dependency pins that frequently conflict, since the README lists different transformers versions for different checkpoints. Version support is reactive, and anything not yet on the update list simply does not run. There is no quantization path to fall back on when even host RAM is insufficient.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry belongs next to the serving engines in content/projects/inference-engines, where vLLM and SGLang assume weights are resident and fast, and next to content/projects/foundation-models, where the checkpoint being streamed usually lives. In the model-layer tooling that content/tools/model-layer covers, tools like llmfit answer which quantized model fits your hardware, while AirLLM answers a narrower question: what runs at all when the answer is none of them. Compare it with the training entries in content/projects/training-and-alignment when the streamed-backbone adapter path is the real interest, since mainstream trainers assume a different memory hierarchy.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/lyogavin/airllm" rel="noopener noreferrer nofollow" target="_blank">Repository and quickstart</a></li>
+<li><a href="https://pypi.org/project/airllm/" rel="noopener noreferrer nofollow" target="_blank">PyPI package airllm</a></li>
+<li><a href="https://github.com/lyogavin/airllm#faq" rel="noopener noreferrer nofollow" target="_blank">FAQ and configuration notes in the README</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

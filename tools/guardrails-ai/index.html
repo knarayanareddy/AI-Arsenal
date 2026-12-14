@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guardrails AI · AI Arsenal</title>
+    <meta name="description" content="A framework for validating, correcting, and constraining LLM outputs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/guardrails-ai/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Guardrails AI · AI Arsenal">
+    <meta property="og:description" content="A framework for validating, correcting, and constraining LLM outputs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/guardrails-ai/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Guardrails AI · AI Arsenal">
+    <meta name="twitter:description" content="A framework for validating, correcting, and constraining LLM outputs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Guardrails AI · AI Arsenal","description":"A framework for validating, correcting, and constraining LLM outputs","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/guardrails-ai/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Guardrails AI</h1><p class="ssg-lede">A framework for validating, correcting, and constraining LLM outputs</p><div class="ssg-body"><h2>Overview</h2>
+<p>An open-source framework for validating, correcting, or constraining LLM outputs against custom rules (PII, format, toxicity) before they reach end users, composable from reusable validators.</p>
+<p>The integration surface is an API rather than a vendored library unlike <code>llamaguard</code>, <code>nemo-guardrails</code>; on the security-and-guardrails, structured-output path; under a freemium cost model; with <code>guardrails-ai</code>, <code>name</code>, <code>guardrails</code>. What you actually depend on is the request and response schema and the authentication scheme, so keep the call behind your own adapter: that boundary is what makes a provider change a config change rather than a refactor of every call site.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The case for Guardrails AI rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Composable, reusable output validators</li>
+<li>Supports both validation and automatic correction</li>
+<li>Open-source, integrable into any LLM call path</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A 'guard' wraps an LLM call with a configured set of validators; failing outputs can be rejected, corrected via re-prompting, or flagged depending on configuration.</p>
+<p>The flow is request to span to aggregate: spans are written asynchronously, so a dashboard can lag the request that produced it, and any sampling or batching setting changes what the aggregate score represents. Internally the work is request to normalisation to result: the input is transformed into the shape the backend expects and returned in a form your code can parse unlike <code>llamaguard</code>, <code>nemo-guardrails</code>; on the security-and-guardrails, structured-output path; under a freemium cost model; with <code>guardrails-ai</code>, <code>name</code>, <code>guardrails</code>. That intermediate representation is the thing to log when the output is wrong, because a silent transformation is the usual reason a result cannot be reproduced.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Visit the official documentation for installation and setup.
+# URL: https://github.com/guardrails-ai/guardrails
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Integrating Guardrails AI</strong>: the security-and-guardrails, structured-output call is a dependency with its own failure modes, not a library call — settle timeout, retry and what happens when it is unavailable before the first request goes through.</li>
+<li><strong>Measuring it</strong>: the two numbers this entry does not give you are end-to-end latency at your real request shape and the error rate when the upstream is degraded; both are worth recording before you depend on Guardrails AI.</li>
+<li><strong>Choosing between candidates</strong>: Guardrails AI's comparison set is <code>llamaguard</code>, <code>nemo-guardrails</code>, <code>rebuff</code>; the axis that separates them is what you operate, so answer that before reading the feature lists.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Beyond the marketing, Guardrails AI's own notes are the useful part: a 'guard' wraps an LLM call with a configured set of validators; failing outputs can be rejected, corrected via re-prompting, or flagged depending on configuration.</li>
+<li>Weighing Guardrails AI against <code>llamaguard</code>, <code>nemo-guardrails</code>, <code>rebuff</code> comes down to one question: who runs the process when it breaks — you or the vendor.</li>
+<li>Guardrails AI is reached over an API rather than vendored, so replacing it is a client swap; the offset is that its availability and pricing are the vendor's to change.</li>
+<li>What this entry cannot give you is measured behaviour: measure Guardrails AI's latency and its error rate under a degraded upstream before it carries production traffic.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Depending on Guardrails AI means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.</li>
+<li>Documentation for Guardrails AI describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.</li>
+<li>Where Guardrails AI overlaps <code>llamaguard</code>, <code>nemo-guardrails</code>, <code>rebuff</code>, choosing on feature lists alone is the mistake; the deciding axis is operational.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: adopt Guardrails AI as a Python dependency or sidecar service against the <code>security-and-guardrails, structured-output</code> job.  Wire it behind a thin adapter so the rest of your system depends on your interface rather than on this tool's API surface, which keeps a swap or a rollback cheap.</li>
+<li><em>Alternatives</em>: <code>llamaguard</code>, <code>nemo-guardrails</code>, <code>rebuff</code> solve the same job in this phase. The decision between them is usually deployment model and operational cost rather than feature list, so compare what each one asks you to run: a managed service you pay per call, a self-hosted process you operate, or a library you embed in your own service.</li>
+<li><em>Deployment and cost</em>: Confirm which tier you are on before committing: free-tier limits change, and a self-hosted option usually exists if the hosted quota becomes the constraint.</li>
+<li><em>Before production</em>: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/guardrails-ai/guardrails" rel="noopener noreferrer nofollow" target="_blank">Official Repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Reception should be updated with verified sources during regular content reviews.</p>
+<hr />
+<p><em>Last reviewed: 2026-06-30 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

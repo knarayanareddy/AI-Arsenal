@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenOSINT · AI Arsenal</title>
+    <meta name="description" content="Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/openosint/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenOSINT · AI Arsenal">
+    <meta property="og:description" content="Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/openosint/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenOSINT · AI Arsenal">
+    <meta name="twitter:description" content="Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenOSINT · AI Arsenal","description":"Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/openosint/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenOSINT</h1><p class="ssg-lede">Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenOSINT exposes twenty investigation tools (including wrappers around Sherlock for username search, holehe for email enumeration, maigret and whois/DNS-style lookups) behind four surfaces: an interactive Python REPL, a direct CLI, an MCP server, and a browser web UI. Its correctness argument is structural rather than prompt-level: the model can only issue hard-stop tool calls, and a real subprocess produces each result, so an invented finding is not reachable. Beyond single lookups it maintains a statement-layer entity graph where two datasets observing the same organisation are linked by a same_as candidate edge with a score, and a human review card compares the two records field by field before the reviewer accepts the merge. It is MIT, published to the MCP registry, with a paid Apify-hosted variant for teams who do not want to install anything.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>In OSINT the dangerous failure is a confident invention, and LLMs make it easy to produce one that looks exactly like a real finding. OpenOSINT's answer is architectural: the model never writes the answer, it chooses a tool, and the tool's real output becomes the answer. That is why the tool list is deliberately curated and wrapped at the subprocess level rather than reimplemented. The cost is that the tool surface is fixed, and enrichment quality depends entirely on the underlying binaries and on network access to their targets.</p>
+<h2>Architecture</h2>
+<p>Each tool is a thin Python wrapper around an installed binary or library; invoking it shells out and captures stdout, so the model never fabricates tool output. A statement layer records what each extractor asserted (dataset, extractor, run id, confidence) rather than a single merged record, which is what allows two independent observations of the same entity to be compared. The graph UI renders those statements as nodes with candidate same_as edges scored by a feature match; accepting an edge clusters the pair and converts the dashed candidate into a solid verified link. Four front ends (REPL, CLI, MCP server, web UI) all sit on that same tool layer.</p>
+<h2>Ecosystem Position</h2>
+<p>It is a natural-language and agentic layer over the existing OSINT toolchain rather than a replacement for it: Sherlock, holehe, maigret and whois still do the work, so it competes with the plain CLIs only on usability, not on coverage. Compared with SpiderFoot and theHarvester, which are Python tools with their own collectors, OpenOSINT adds an LLM interface plus the statement-level provenance graph, which is the distinguishing feature. It complements content/projects/agent-systems entries by being an MCP server any agent can call, and its graph and provenance model overlaps with the data-and-retrieval phase, where entity resolution is otherwise handled by dedicated tooling.</p>
+<h2>Getting Started</h2>
+<p>pip install, then pick a surface. The REPL is the default and the CLI bypasses the model entirely:</p>
+<pre><code class="language-bash">pip install openosint
+# interactive AI REPL
+openosint
+# web interface
+openosint web
+# direct tool, no AI involved
+openosint email target@example.com
+</code></pre>
+<p>Bring an Anthropic, OpenRouter or Ollama key. A live demo exists if you would rather not install first.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Authorised account enumeration: investigate whether a username exists across platforms or an email appears in breaches, through natural language instead of tool-specific flags.</li>
+<li>Provenance-first entity research: build an entity graph from two independent datasets and review the candidate merge field by field before treating it as fact.</li>
+<li>Agent-driven reconnaissance: register the MCP server with Claude or Cursor and call the tool set from inside an existing investigation workflow.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Hard-stop tool calls with real subprocess execution make hallucinated findings structurally impossible rather than merely discouraged.</li>
+<li>Statement-layer provenance records dataset, extractor, run id and confidence per assertion, which is rare in this category.</li>
+<li>Four surfaces over one tool layer, including an MCP server so no OpenOSINT-specific client is required.</li>
+<li>MIT licensed with a published MCP registry entry and a no-install hosted option for evaluation.</li>
+</ul>
+<h2>Limitations</h2>
+<p>This is for authorised research only, and the tool set includes username and email enumeration, so misuse is a legal rather than a technical problem; the constraint is on the operator. Coverage is a curated twenty tools, which will be narrower than a full collection pipeline. Usability gains depend on the wrapper binaries being installed and on network reachability of their targets, and many OSINT sites rate-limit aggressively, so results degrade under repeated querying. Attribution claims from third-party datasets inherit whatever those datasets are worth, and the provenance graph tells you where a fact came from without telling you whether it is true. The hosted Apify variant is priced per run, which changes the cost model for teams that would otherwise self-host for free.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the security-research agent in content/projects/agent-systems, and the only entry with an explicit dual-use framing and an authorised-use requirement. Its MCP packaging puts it alongside browser-harness and open-codex-computer-use as capability servers other agents call, and its entity-resolution provenance model has more in common with the data-and-retrieval phase than with the other agent-system entries. The underlying tools are the same ones a practitioner would run by hand; what this adds is a model interface and an audit trail, not new collection capability.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/OpenOSINT/OpenOSINT" rel="noopener noreferrer nofollow" target="_blank">GitHub — OpenOSINT/OpenOSINT</a></li>
+<li><a href="https://openosint.tech" rel="noopener noreferrer nofollow" target="_blank">Project site — openosint.tech</a></li>
+<li><a href="https://github.com/OpenOSINT" rel="noopener noreferrer nofollow" target="_blank">MCP registry entry</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

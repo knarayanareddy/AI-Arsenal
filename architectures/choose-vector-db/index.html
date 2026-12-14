@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choosing Vector Storage: Postgres-Native, Embedded, Self-Hosted, or Managed · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-vector-db/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Choosing Vector Storage: Postgres-Native, Embedded, Self-Hosted, or Managed · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-vector-db/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Choosing Vector Storage: Postgres-Native, Embedded, Self-Hosted, or Managed · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Choosing Vector Storage: Postgres-Native, Embedded, Self-Hosted, or Managed · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-vector-db/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Choosing Vector Storage: Postgres-Native, Embedded, Self-Hosted, or Managed</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Vector database choice is one of the most common RAG architecture decisions, and it is also one of the easier ones to overthink: the right starting point is usually determined by two questions — what database infrastructure do you already operate, and what scale do you actually expect — not by a feature-by-feature comparison of every available engine.</p>
+<h2>The Decision</h2>
+<p>Start with operational reality, not features. If your team already runs Postgres in production, pgvector removes an entire category of new-system operational risk and is the right default up to a meaningful scale (roughly 10 million vectors). If you don't have that starting point, the next fork is scale: prototypes and small applications are well served by embedded options with zero operational overhead, production workloads in the 1-100 million vector range justify a dedicated self-hosted engine with production features, and workloads beyond that scale justify the added complexity of a distributed system. Managed services are a valid choice at any scale point where minimizing operational ownership is worth a cost premium — this is a genuine, defensible tradeoff, not a fallback for teams who "couldn't figure out" self-hosting.</p>
+<h2>Decision Framework</h2>
+<p>The decision tree in this entry's frontmatter encodes the full branching logic; condensed as a quick-reference table:</p>
+<p>| Constraint | Recommended Start | Canonical Entry |
+|---|---|---|
+| Existing Postgres, moderate scale | pgvector | <a href="../../projects/data-and-retrieval/pgvector.md" rel="noopener noreferrer nofollow" target="_blank">pgvector</a> |
+| Fast local prototype | Chroma or LanceDB | <a href="../../projects/data-and-retrieval/chroma.md" rel="noopener noreferrer nofollow" target="_blank">Chroma</a>, <a href="../../projects/data-and-retrieval/lancedb.md" rel="noopener noreferrer nofollow" target="_blank">LanceDB</a> |
+| Self-hosted production, performance-critical filtering | Qdrant | <a href="../../projects/data-and-retrieval/qdrant.md" rel="noopener noreferrer nofollow" target="_blank">Qdrant</a> |
+| Self-hosted production, schema-rich hybrid search | Weaviate | <a href="../../projects/data-and-retrieval/weaviate.md" rel="noopener noreferrer nofollow" target="_blank">Weaviate</a> |
+| Managed, minimum ops | Pinecone / Qdrant Cloud / Weaviate Cloud | <a href="../../projects/data-and-retrieval/pinecone-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">Pinecone</a> |
+| Large distributed scale (100M+ vectors) | Milvus / Zilliz | <a href="../../projects/data-and-retrieval/milvus.md" rel="noopener noreferrer nofollow" target="_blank">Milvus</a> |</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Postgres-native (pgvector)</strong> is the most operationally conservative choice for teams already running Postgres, and its ceiling (roughly 10M vectors on typical hardware) covers a large share of real-world RAG workloads — teams often overestimate how much scale they actually need before reaching for a dedicated engine. <strong>Embedded/local options</strong> (Chroma, LanceDB) exist specifically to remove setup friction for prototypes; they are not designed for concurrent production write throughput and should not be pushed past that boundary. <strong>Self-hosted production engines</strong> (Qdrant, Weaviate) earn their operational complexity when advanced filtering, hybrid search, or multitenancy are genuine requirements, not aspirational ones. <strong>Managed services</strong> trade a real cost premium for near-zero operational ownership — a legitimate choice for teams whose engineering capacity is better spent elsewhere, but one worth costing out explicitly against self-hosting at your actual projected scale. <strong>Distributed systems</strong> (Milvus/Zilliz) are justified specifically by scale beyond what a single-node engine handles well; adopting one earlier imports meaningful operational complexity for no corresponding benefit.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Adopting a dedicated vector database before validating pgvector would have been insufficient.</strong> This is the most common overinvestment in this decision — many workloads fit comfortably in infrastructure teams already operate.</li>
+<li><strong>Choosing managed for cost reasons at large sustained scale</strong>, where the managed premium compounds significantly and self-hosting the equivalent engine would be cheaper — calculate the actual crossover point rather than assuming managed is simpler and therefore cheaper.</li>
+<li><strong>Selecting a distributed system (Milvus) for a workload well under 100M vectors</strong>, importing operational complexity the scale doesn't justify.</li>
+<li><strong>Deciding on a managed vendor before checking data residency/compliance constraints</strong>, then discovering the constraint rules the vendor out after commitment.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>Confidence is rated <code>established</code> because the underlying tradeoffs (operational cost of self-hosting vs. managed premium, feature differentiation between engines) are relatively stable industry patterns rather than a fast-moving frontier — but the specific scale thresholds (10M for pgvector, 100M for distributed systems) are hardware- and version-dependent and should be re-verified against current pgvector/engine benchmarks roughly annually, since indexing algorithm improvements (HNSW tuning, quantization) can shift these numbers meaningfully over a year or two.</p>
+<h2>Related Decisions</h2>
+<p>This decision is directly downstream of <a href="../system-design/rag-vs-fine-tuning.md" rel="noopener noreferrer nofollow" target="_blank">RAG vs Fine-Tuning</a> — vector storage only matters once RAG (or the hybrid approach) is chosen. It shares infrastructure concerns with <a href="../system-design/choose-memory-solution.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Memory Architecture</a>, since semantic/vector memory uses the same class of storage as RAG retrieval, just with a different data lifecycle.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../projects/data-and-retrieval/pgvector.md" rel="noopener noreferrer nofollow" target="_blank">pgvector</a></li>
+<li><a href="../../projects/data-and-retrieval/chroma.md" rel="noopener noreferrer nofollow" target="_blank">Chroma</a></li>
+<li><a href="../../projects/data-and-retrieval/lancedb.md" rel="noopener noreferrer nofollow" target="_blank">LanceDB</a></li>
+<li><a href="../../projects/data-and-retrieval/qdrant.md" rel="noopener noreferrer nofollow" target="_blank">Qdrant</a></li>
+<li><a href="../../projects/data-and-retrieval/weaviate.md" rel="noopener noreferrer nofollow" target="_blank">Weaviate</a></li>
+<li><a href="../../projects/data-and-retrieval/pinecone-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">Pinecone</a></li>
+<li><a href="../../projects/data-and-retrieval/milvus.md" rel="noopener noreferrer nofollow" target="_blank">Milvus</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

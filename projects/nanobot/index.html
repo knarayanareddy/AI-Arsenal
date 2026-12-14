@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nanobot · AI Arsenal</title>
+    <meta name="description" content="Lightweight self-hosted Python agent runtime with WebUI, chat channels, MCP tools, memory and an OpenAI-compatible API in one small core" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/nanobot/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="nanobot · AI Arsenal">
+    <meta property="og:description" content="Lightweight self-hosted Python agent runtime with WebUI, chat channels, MCP tools, memory and an OpenAI-compatible API in one small core">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/nanobot/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="nanobot · AI Arsenal">
+    <meta name="twitter:description" content="Lightweight self-hosted Python agent runtime with WebUI, chat channels, MCP tools, memory and an OpenAI-compatible API in one small core">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"nanobot · AI Arsenal","description":"Lightweight self-hosted Python agent runtime with WebUI, chat channels, MCP tools, memory and an OpenAI-compatible API in one small core","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/nanobot/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>nanobot</h1><p class="ssg-lede">Lightweight self-hosted Python agent runtime with WebUI, chat channels, MCP tools, memory and an OpenAI-compatible API in one small core</p><div class="ssg-body"><h2>Overview</h2>
+<p>nanobot is described in the README as an ultra-lightweight, open-source, self-hosted personal AI agent framework written in Python, running in a browser WebUI, a terminal, or chat apps. Its feature set combines tools, long-term memory, MCP integrations, model routing, multi-agent delegation, scheduled automation, and an OpenAI-compatible API in a small, readable core. The channel list is broad: Telegram, Discord, Slack, WeChat, Email, Mattermost and Linear, alongside a WebUI and terminal. Tools named explicitly include files, shell, web search, web fetch, MCP, cron, image generation and subagents, and session history plus long-term memory are handled through a component called Dream. The documentation is organised by audience, with separate pages for getting started, configuration, architecture, development and deployment.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is whether a personal assistant has to be a subscription tied to one vendor's model. nanobot runs on your machine, talks to whatever model you point it at, and exposes the same agent over chat platforms you already use, so the assistant is present where you are rather than in a separate tab. The other recurring decision is tool integration: naming MCP alongside built-in shell, file, search and fetch means external systems attach through a protocol rather than a bespoke plugin each. The small readable core is the deliberate trade against frameworks that grow a large surface you have to learn.</p>
+<h2>Architecture</h2>
+<p>A Python runtime hosts the agent loop and dispatches to tools: files, shell, web search, web fetch, MCP servers, cron, image generation and subagents for delegation. Model routing is a first-class concern rather than a hard-coded client, which is what lets the same runtime sit on a local model or a hosted API. Session history and long-term memory are managed through Dream, giving an agent continuity beyond a single conversation, and scheduled automation plus a cron tool let long-horizon goals run without a human present. Front ends are thin: a browser WebUI, a terminal, and channel adapters for Telegram, Discord, Slack, WeChat, Email, Mattermost and Linear, all speaking to the same runtime. An OpenAI-compatible API exposes the agent outward, so existing clients can drive it as if it were a model endpoint.</p>
+<h2>Ecosystem Position</h2>
+<p>nanobot sits in the same personal-assistant space as Khoj and Open WebUI-style self-hosted assistants, and it competes with them on breadth of channels and tool surface rather than on retrieval quality. Where Khoj's differentiator is a personal document corpus with editor clients, nanobot's is a chat-first runtime that reaches you on the messaging apps you already use, plus model routing and delegation. It overlaps with the agent frameworks in content/projects/framework, but as a runnable runtime with a UI and channel connectors rather than a library you import into your own application, which is a closer cousin to the coding agents in content/projects/dx-and-tooling. Its MCP support means it consumes the tool servers that the content/projects/agent-systems entries expose, and it needs a model backend from content/projects/inference-engines to be useful.</p>
+<h2>Getting Started</h2>
+<p>Clone the repository, create a virtual environment, install the package, and start the runtime, which brings up the WebUI and terminal surfaces:</p>
+<pre><code class="language-bash">git clone https://github.com/HKUDS/nanobot.git
+cd nanobot
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e .
+nanobot
+</code></pre>
+<p>Configure a model provider before your first message; the repository's docs/configuration.md covers the provider keys, and docs/deployment.md covers running it as a long-lived service rather than a foreground process.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Multi-channel personal assistant: reach the same agent from Telegram, Discord or Slack with the same tools and memory rather than a separate bot per platform.</li>
+<li>Scheduled personal automation: define a long-horizon goal or cron-driven job that runs unattended and reports back into your chat surface.</li>
+<li>Prototype an agent service: use the OpenAI-compatible API to point an existing client or tool at a self-hosted agent with MCP tools attached.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Small, readable Python core that you can read end to end before committing, which is rare in agent frameworks.</li>
+<li>Very broad channel coverage in one runtime, including WeChat, Mattermost and Linear alongside the usual Telegram and Discord.</li>
+<li>MCP alongside built-in tools, so external systems attach by protocol rather than a per-tool integration.</li>
+<li>MIT licensed, actively developed, and shipped with model routing so the same code works against local and hosted models.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The feature list is long and the project is young, so the honest reading is that breadth and depth trade against each other here: channels, tools, memory, delegation, automation and an API surface in a deliberately small core means each area is likely thinner than a focused project that does one of them. An OpenAI-compatible endpoint and chat-platform adapters add compatibility surfaces that drift, because each upstream messaging API and model provider changes. Self-hosting is a real operational commitment, since a service that must stay up to serve Telegram and Slack is not a laptop experiment. The documentation is organised and multi-lingual, which helps, but there is no published evidence in the README about reliability, load behaviour, or how Dream's long-term memory scales over months of sessions.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/agent-systems as the self-hosted, channel-first personal agent, and it is the natural counterweight to the hosted assistants in the same phase. Read it against khoj in the same phase for document-corpus retrieval versus chat reach, and against the agent frameworks in content/projects/framework when you want to embed an agent in your own product instead of running one. Its MCP tools connect to whatever servers the content/projects/agent-systems entries publish, and it needs a model from content/projects/inference-engines, so those two phases are its dependencies. If your requirement is batch pipeline scheduling rather than an always-on assistant, the orchestration entries are the right place to look instead.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/HKUDS/nanobot" rel="noopener noreferrer nofollow" target="_blank">GitHub — HKUDS/nanobot</a></li>
+<li><a href="https://nanobot.wiki" rel="noopener noreferrer nofollow" target="_blank">Documentation site — nanobot.wiki</a></li>
+<li><a href="https://github.com/HKUDS/nanobot/blob/main/docs/configuration.md" rel="noopener noreferrer nofollow" target="_blank">Configuration reference</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

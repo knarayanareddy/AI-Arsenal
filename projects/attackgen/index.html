@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>attackgen · AI Arsenal</title>
+    <meta name="description" content="Generates tailored incident-response exercise scenarios from threat-actor profiles and MITRE ATT&amp;CK or ATLAS technique sets" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/attackgen/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="attackgen · AI Arsenal">
+    <meta property="og:description" content="Generates tailored incident-response exercise scenarios from threat-actor profiles and MITRE ATT&amp;CK or ATLAS technique sets">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/attackgen/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="attackgen · AI Arsenal">
+    <meta name="twitter:description" content="Generates tailored incident-response exercise scenarios from threat-actor profiles and MITRE ATT&amp;CK or ATLAS technique sets">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"attackgen · AI Arsenal","description":"Generates tailored incident-response exercise scenarios from threat-actor profiles and MITRE ATT&amp;CK or ATLAS technique sets","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/attackgen/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>attackgen</h1><p class="ssg-lede">Generates tailored incident-response exercise scenarios from threat-actor profiles and MITRE ATT&amp;CK or ATLAS technique sets</p><div class="ssg-body"><h2>Overview</h2>
+<p>AttackGen takes a chosen threat-actor group or an ATLAS case study, plus your organisation's size and industry, and produces a full incident-response scenario. You can also start from a hand-picked set of ATT&amp;CK or ATLAS techniques or from templates covering common incident types including AI/ML attack patterns. It supports the Enterprise, ICS, and ATLAS frameworks, shows the technique list behind the chosen actor so a facilitator can sanity-check it, and ships a newer AI Insider Threat mode where a frontier agent inside your organisation behaves as the insider, shaped by the agent's deployment archetype, threat category, STRIDE category, and an optional free-text seed. A chat Assistant can revise a generated scenario and apply refinements to the download, results persist per page across reruns, and there is a mandatory Setup sidebar that keeps Generate disabled until every requirement is satisfied.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is where to spend the limited hours of an exercise: on realistic adversary behaviour or on workshop mechanics. Hand-written scenarios are usually generic and get solved from memory by experienced attendees, which wastes the session. Grounding generation in a real actor's technique list removes that escape hatch, and the guarded setup flow plus persisted inputs fix the other common failure, where a facilitator spends the first twenty minutes re-entering their organisation's profile and losing the generated result by navigating away.</p>
+<h2>Architecture</h2>
+<p>A Streamlit front end drives a LangChain-based generation path where every provider - OpenAI, Anthropic, Google AI, Mistral, Groq, or any OpenAI-compatible endpoint such as Ollama, LM Studio, Azure OpenAI, or OpenRouter - is routed through LiteLLM behind a single internal wrapper, so adding a model is described as a one-line change. Credentials live in a .env file rather than the UI. The scenario document itself is assembled in sections: a compact summary with navigation for long scenarios, plus injects, success criteria, metrics, artefacts, and rules of engagement. Docker images are published for deployment, LangSmith integration is optional for tracing model calls, and an MCP server plus Agent Skills packaging extend the tool to agentic clients.</p>
+<h2>Ecosystem Position</h2>
+<p>AttackGen overlaps with MITRE's own ATT&amp;CK and ATLAS data, consuming those technique libraries rather than replacing them, and competes with manual scenario writing done in Confluence or with commercial exercise platforms such as ThreatInject or Prelude. Compared with a purple-team orchestration tool like MITRE Caldera or VECTR, AttackGen produces a document a human facilitates rather than executing adversary commands against live systems, which is a meaningfully different cost and risk profile. It is an alternative to paying a consultant to author an exercise, and it complements content/projects/data-and-retrieval, where the ATT&amp;CK technique corpus would otherwise live behind its own retrieval stack. Its model-routing design follows the same LiteLLM pattern seen across content/projects/frameworks entries, and the provider abstraction keeps it independent of any particular entry in content/projects/inference-engines.</p>
+<h2>Getting Started</h2>
+<p>Clone the repository, install dependencies, put a provider API key in .env, load the ATT&amp;CK and ATLAS data, then run the Streamlit app.</p>
+<pre><code class="language-bash">git clone https://github.com/mrwadams/attackgen.git
+cd attackgen
+pip install -r requirements.txt
+cp .env.example .env   # then add your provider API key
+streamlit run app/attackgen_app.py
+</code></pre>
+<p>The app refuses to enable Generate until the Setup sidebar reports every requirement satisfied.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Run a realistic tabletop: pick a threat actor, supply industry and headcount, and get a scenario whose techniques actually match that group's tradecraft.</li>
+<li>Test AI-system exposure: generate an insider-threat exercise in which a deployed agent misbehaves at a chosen autonomy level against specified STRIDE threats.</li>
+<li>Rehearse ICS or AI-specific incidents: generate against ATT&amp;CK ICS or ATLAS rather than the default Enterprise matrix, then download the scenario for offline facilitation.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Scenarios are anchored to real threat-actor technique usage, which makes them harder to dismiss as unrealistic.</li>
+<li>LiteLLM routing means any OpenAI-compatible endpoint works, including a local Ollama or LM Studio instance for sensitive exercises.</li>
+<li>The AI Insider Threat mode encodes a published frontier-agent threat model rather than inventing one.</li>
+<li>Persisted per-page results and an always-present Setup sidebar remove two facilitator time sinks that plague browser-based generators.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Generated scenarios inherit the model's quality: an LLM will produce plausible but occasionally technically wrong attack chains, and there is no technical validator checking that a proposed technique sequence would actually work. Everything is GPL-3.0, so linking it into a proprietary toolchain carries copyleft obligations. Exercise content and your organisation's profile travel to whichever provider you configure, which matters for regulated environments even when you point at a self-hosted model. The tool produces documents, so you still need a facilitator, a room, and participants; it does not deliver the exercise itself.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This benchmark-and-eval-phase entry measures readiness rather than model quality - it generates the scenario against which you test detection and response. The agentic access paths it exposes, an MCP server and Agent Skills, connect to content/projects/frameworks runtimes, the threat-actor and technique corpus resembles data assembled by content/projects/data-and-retrieval, and provider routing through LiteLLM is the same abstraction used when selecting a serving stack in content/projects/inference-engines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/mrwadams/attackgen" rel="noopener noreferrer nofollow" target="_blank">Repository</a></li>
+<li><a href="https://atlas.mitre.org/" rel="noopener noreferrer nofollow" target="_blank">MITRE ATLAS framework</a></li>
+<li><a href="https://attack.mitre.org/" rel="noopener noreferrer nofollow" target="_blank">MITRE ATT&amp;CK Enterprise</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

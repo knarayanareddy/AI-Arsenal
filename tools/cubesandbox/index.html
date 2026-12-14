@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CubeSandbox · AI Arsenal</title>
+    <meta name="description" content="Self-hostable, hardware-isolated sandbox service for AI agent code execution with tens-of-milliseconds startup and an E2B-compatible API" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/cubesandbox/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CubeSandbox · AI Arsenal">
+    <meta property="og:description" content="Self-hostable, hardware-isolated sandbox service for AI agent code execution with tens-of-milliseconds startup and an E2B-compatible API">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/cubesandbox/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="CubeSandbox · AI Arsenal">
+    <meta name="twitter:description" content="Self-hostable, hardware-isolated sandbox service for AI agent code execution with tens-of-milliseconds startup and an E2B-compatible API">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CubeSandbox · AI Arsenal","description":"Self-hostable, hardware-isolated sandbox service for AI agent code execution with tens-of-milliseconds startup and an E2B-compatible API","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/cubesandbox/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>CubeSandbox</h1><p class="ssg-lede">Self-hostable, hardware-isolated sandbox service for AI agent code execution with tens-of-milliseconds startup and an E2B-compatible API</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> Tencent Cloud's open-source sandbox service for AI agent code execution: hardware-level isolation, tens-of-milliseconds startup, high-density concurrency, and an E2B-compatible API — self-hosted. Best when agent-executed code is untrusted at scale and you can't ship it to a managed sandbox vendor. Verify the license file first (GitHub metadata says NOASSERTION despite the Apache-2.0 badge).</p>
+</blockquote>
+<h2>Overview</h2>
+<p>CubeSandbox is a sandbox service purpose-built for AI agents that execute code: it provisions isolated execution environments with hardware-level (microVM-class) isolation, startup in tens of milliseconds, and high-concurrency, high-density deployment. Its API is E2B-compatible, positioning it as a self-hosted drop-in for the managed sandbox workflow, with a Python SDK on PyPI.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Code execution is the highest-risk tool you can hand an agent — generated code is untrusted by construction, and the common fallback (containers) shares a kernel with the host. CubeSandbox attacks the actual trade-off in this category: hardware-level isolation normally costs seconds of VM startup, which breaks interactive agent loops; getting microVM-class isolation at tens-of-milliseconds startup is the mechanism that makes strong isolation compatible with agent latency budgets. Self-hostability plus E2B API compatibility also gives teams an exit path from managed sandbox lock-in.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Hardware-level isolation per sandbox, not shared-kernel containers</li>
+<li>Tens-of-milliseconds sandbox startup; designed for high-concurrency, high-density fleets</li>
+<li>E2B-compatible API — existing E2B-style integrations port with minimal change</li>
+<li>Python SDK (<code>cubesandbox</code> on PyPI); listed on the CNCF landscape as an AI-native workload runtime</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A Rust-based sandbox service: agents (or your orchestration layer) request sandboxes via the API, execute code inside hardware-isolated instances, and tear them down. The fast-startup/high-density design keeps a pool of lightweight VMs cheap enough to give every agent task its own isolated environment rather than reusing shared executors.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install cubesandbox
+# Deployment of the sandbox service itself: see the official docs
+# (Resources below) for the current self-hosting guide.
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: a code-interpreter tool in a production agent product, where every user-triggered execution gets a fresh hardware-isolated sandbox</li>
+<li><strong>Scenario</strong>: migrating an E2B-based agent stack in-house for data-residency reasons, reusing the same API integration against self-hosted CubeSandbox</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Resolves the isolation-vs-latency trade-off that defines this category, rather than picking one side</li>
+<li>Org-backed (Tencent Cloud), actively developed, CNCF-landscape-listed (8.8k stars as of 2026-07-08)</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>License ambiguity: GitHub metadata reports NOASSERTION while the README shows an Apache-2.0 badge — resolve before production use</li>
+<li>Young project (~3 months public); operating a sandbox fleet is real infrastructure work compared to a managed vendor</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Wire it in as the execution backend for your agent's code-interpreter tool; keep the agent-facing tool schema unchanged and swap only the executor</li>
+<li>For the threat-model side of agent code execution, see the <a href="../by-job/security-and-guardrails.md" rel="noopener noreferrer nofollow" target="_blank">security-and-guardrails tools shortlist</a></li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/TencentCloud/CubeSandbox" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://cubesandbox.com" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>On GitHub daily and weekly trending with 8.8k stars as of 2026-07-08, roughly three months after creation — part of the 2026 surge of interest in agent execution sandboxes as code-running agents move into production.</p>
+</div></article></div>
+  </body>
+</html>

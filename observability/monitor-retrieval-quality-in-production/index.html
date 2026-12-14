@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitor Retrieval Quality Continuously with Reference-Free Signals, Not Just Offline Benchmarks · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/monitor-retrieval-quality-in-production/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Monitor Retrieval Quality Continuously with Reference-Free Signals, Not Just Offline Benchmarks · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/monitor-retrieval-quality-in-production/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Monitor Retrieval Quality Continuously with Reference-Free Signals, Not Just Offline Benchmarks · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Monitor Retrieval Quality Continuously with Reference-Free Signals, Not Just Offline Benchmarks · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/monitor-retrieval-quality-in-production/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Monitor Retrieval Quality Continuously with Reference-Free Signals, Not Just Offline Benchmarks</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Offline retrieval benchmarks answer "did this work when we built it"; production retrieval quality is a different, time-varying quantity — query distributions drift, documents go stale, and re-embedding rollouts silently change score semantics. This entry defines the reference-free signals that make retrieval degradation visible from live traffic, building on the per-call <code>retrieve</code> span from <a href="../tracing/trace-every-agent-and-rag-step.md" rel="noopener noreferrer nofollow" target="_blank">Trace Every Retrieval, Tool Call, and Agent Transition</a> and complementing offline recall measurement per <a href="../../tips-and-tricks/rag-and-retrieval/measure-retrieval-recall-before-answer-quality.md" rel="noopener noreferrer nofollow" target="_blank">Measure Retrieval Recall Before Answer Quality</a>.</p>
+<h2>What to Capture</h2>
+<ul>
+<li>Per retrieval call: <code>retrieved_count</code>, <code>top_similarity</code>, <code>mean_similarity</code>, and retrieval latency — cheap structural fields captured on 100% of calls</li>
+<li>The <code>index_version</code> (embedding model + chunker + index build identifier) on every retrieval event, so all quality metrics can be segmented by version</li>
+<li>On a sampled fraction of traces: LLM-judged <code>judged_context_relevance</code> (were retrieved chunks relevant to the query?) and <code>judged_groundedness</code> (was the answer supported by the retrieved chunks?), with the <code>judge_model_id</code> recorded so judge upgrades are distinguishable from quality shifts</li>
+<li><code>query_text_hash</code> on all events, with verbatim query text retained only for the sampled/judged subset after PII scrubbing</li>
+<li>User-feedback linkage: any explicit feedback event on the final answer joined to the retrieval span via <code>trace_id</code>, so feedback can be attributed to retrieval versus generation</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>Each sampled retrieval produces one <code>retrieval_quality_scored</code> event; heuristic fields are synchronous, judged fields arrive asynchronously and update the same event:</p>
+<pre><code class="language-json">{
+  "event_name": "retrieval_quality_scored",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retrieval_span_id": "a2",
+  "index_version": "bge-m3__chunker-v4__2026-07-01",
+  "retrieved_count": 4,
+  "top_similarity": 0.83,
+  "mean_similarity": 0.71,
+  "query_text_hash": "sha256:9f2a...",
+  "judged_context_relevance": 0.75,
+  "judged_groundedness": 1.0,
+  "judge_model_id": "gpt-4o-mini-2026-05"
+}
+</code></pre>
+<h2>Implementation</h2>
+<pre><code class="language-python">import hashlib, random
+
+SAMPLE_RATE = 0.05
+
+def score_retrieval(trace_id, span_id, query, results, index_version, emit, judge_queue):
+    scores = [r.similarity for r in results]
+    event = {
+        "event_name": "retrieval_quality_scored",
+        "trace_id": trace_id,
+        "retrieval_span_id": span_id,
+        "index_version": index_version,
+        "retrieved_count": len(results),
+        "top_similarity": max(scores, default=None),
+        "mean_similarity": sum(scores) / len(scores) if scores else None,
+        "query_text_hash": "sha256:" + hashlib.sha256(query.encode()).hexdigest()[:12],
+    }
+    emit(event)
+    if random.random() &lt; SAMPLE_RATE:
+        # async LLM-as-judge scoring; judge prompt scores context relevance
+        # and groundedness on the scrubbed query + retrieved chunks
+        judge_queue.enqueue(trace_id=trace_id, span_id=span_id,
+                            query=scrub_pii(query),
+                            chunks=[scrub_pii(r.text) for r in results])
+</code></pre>
+<p>The async judge worker writes <code>judged_context_relevance</code>, <code>judged_groundedness</code>, and <code>judge_model_id</code> back onto the event. Phoenix, Langfuse, and DeepEval all ship managed versions of this sampled-judging loop if you'd rather not run the queue yourself.</p>
+<h2>Dashboards &amp; Alerts</h2>
+<ul>
+<li>Dashboard: <code>retrieved_count = 0</code> rate, top/mean similarity distributions, and judged relevance/groundedness over time — every panel segmented by <code>index_version</code></li>
+<li>Dashboard: judged-groundedness versus user-feedback rate on the same time axis, to see whether retrieval degradation predicts user-visible quality drops</li>
+<li>Alert rule: zero-result rate above 5% over 1 hour (frontmatter rule 1) — the cheapest, highest-signal detector of index or filter regressions</li>
+<li>Alert rule: judged context relevance below its per-index-version 7-day baseline for two consecutive windows (frontmatter rule 2)</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>Trusting offline benchmarks as production monitoring.</strong> The benchmark distribution freezes at eval-set creation time; production queries drift within weeks, and stale-document or embedding-mismatch degradation never appears in the offline number.</li>
+<li><strong>Comparing similarity scores across index versions.</strong> Scores are only meaningful within one embedding model and index build; unsegmented metrics turn every re-embedding rollout into a phantom quality cliff — or hide a real one.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p>Query text is <code>pii</code>-risk by default (users paste account details and personal context into search boxes) and is therefore stored hashed on the 100% path; only the sampled judging path retains verbatim text, scrubbed for known PII patterns before storage and subject to the trace store's 30-day content retention. Judged scores and structural metrics contain no content and are retained 90 days. LLM-as-judge calls send scrubbed query and chunk text to the judge model — if the judge is a third-party API, that egress must be reviewed under the same data-processing rules as the primary model traffic, not treated as invisible internal plumbing. Access to raw judged samples (verbatim queries and chunks) is restricted to the on-call engineering team operating the RAG system; aggregate scores and dashboards are readable org-wide.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] Every retrieval event carries <code>index_version</code>, and dashboards refuse to aggregate across versions by default</li>
+<li>[ ] Zero-result-rate alert fires in a staging test when a bad metadata filter is deployed deliberately</li>
+<li>[ ] Judged scores are reproducible: re-judging a fixed trace sample with the pinned <code>judge_model_id</code> yields scores within tolerance</li>
+<li>[ ] Verbatim query retention is confirmed to occur only on the sampled path, and PII scrubbing runs before storage (verified against stored samples, not just the code path)</li>
+<li>[ ] A deliberate stale-index test (serving last month's index in staging) is visible in judged relevance within one evaluation window</li>
+<li>[ ] Feedback events join to retrieval spans via <code>trace_id</code> in the analytics store, enabling retrieval-vs-generation attribution</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Consumes the <code>retrieve</code> spans defined in <a href="../tracing/trace-every-agent-and-rag-step.md" rel="noopener noreferrer nofollow" target="_blank">Trace Every Retrieval, Tool Call, and Agent Transition</a> and feeds the regression gates in <a href="./gate-releases-on-eval-regression.md" rel="noopener noreferrer nofollow" target="_blank">Gate Releases on Eval Regression</a> — sampled production traces judged here are the natural source of fresh eval-dataset examples. The offline counterpart is <a href="../../tips-and-tricks/rag-and-retrieval/measure-retrieval-recall-before-answer-quality.md" rel="noopener noreferrer nofollow" target="_blank">Measure Retrieval Recall Before Answer Quality</a>; the index-versioning discipline this entry depends on is <a href="../../tips-and-tricks/rag-and-retrieval/store-parser-version-with-every-chunk.md" rel="noopener noreferrer nofollow" target="_blank">Store Parser Version With Every Chunk</a>. Implemented as managed features in <a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a>, <a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a>, and <a href="../../projects/benchmarks-and-evals/deepeval.md" rel="noopener noreferrer nofollow" target="_blank">DeepEval</a>.</p>
+<h2>Resources</h2>
+<p>Evidence for <code>verification_status: production-verified</code>: sampled reference-free RAG evaluation on live traffic (context relevance + groundedness, the RAG-triad pattern) is the core production workflow of multiple named systems in this catalog — Phoenix's online evals, Langfuse's model-based evaluations on sampled traces, and DeepEval's RAG metrics — all of which document exactly this sampled-judging deployment shape for production monitoring.</p>
+<ul>
+<li><a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a> — online LLM-judged evals over sampled production traces</li>
+<li><a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a> — model-based evaluation pipelines on trace samples</li>
+<li><a href="../../projects/benchmarks-and-evals/deepeval.md" rel="noopener noreferrer nofollow" target="_blank">DeepEval</a> — contextual relevance / faithfulness metrics usable in the judge worker</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-07 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

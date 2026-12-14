@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text Generation Inference · AI Arsenal</title>
+    <meta name="description" content="Hugging Face's Rust-and-Python LLM server, now archived after entering maintenance mode in December 2025" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/text-generation-inference/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Text Generation Inference · AI Arsenal">
+    <meta property="og:description" content="Hugging Face's Rust-and-Python LLM server, now archived after entering maintenance mode in December 2025">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/text-generation-inference/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Text Generation Inference · AI Arsenal">
+    <meta name="twitter:description" content="Hugging Face's Rust-and-Python LLM server, now archived after entering maintenance mode in December 2025">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Text Generation Inference · AI Arsenal","description":"Hugging Face's Rust-and-Python LLM server, now archived after entering maintenance mode in December 2025","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/text-generation-inference/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Text Generation Inference</h1><p class="ssg-lede">Hugging Face's Rust-and-Python LLM server, now archived after entering maintenance mode in December 2025</p><div class="ssg-body"><h2>Overview</h2>
+<p>Text Generation Inference was Hugging Face's production server for large language models: a Rust router in front of Python model shards, speaking HTTP and gRPC, streaming tokens, and batching requests continuously so that a GPU stays busy across users. It powered Hugging Chat, the Inference API and Inference Endpoints, and for a period around 2023–2024 it was the default way to put a Hugging Face model behind an endpoint.</p>
+<p>Its life ended slowly and then formally. On 11 December 2025 Hugging Face put the project into maintenance mode, accepting only minor bug fixes, documentation changes and lightweight maintenance. The repository is now archived; the last push was 21 March 2026.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Not because it is a good deployment target in 2026 — it is not — but because the reason it was retired is the most useful inference lesson of the period.</p>
+<p>TGI's own retirement note credits the project with pushing optimized engines to load <code>transformers</code> model architectures directly, instead of maintaining a separate architecture implementation per engine. That idea won: vLLM, SGLang, llama.cpp and MLX all read Hugging Face architecture definitions now. The consequence is that a catalog reader evaluating engines can stop asking "which one supports model X" and start asking which one schedules work the way their workload needs, because architecture support converged.</p>
+<p>An archived entry also does real work in a catalog: it stops people adopting something because it has ten thousand stars and a familiar name. Stars do not decay when a project is archived — 10,882 of them still sit on a repository that will never support the model you just downloaded.</p>
+<h2>Architecture</h2>
+<p>Three layers, and the split is still visible in its successors.</p>
+<p>A Rust HTTP and gRPC router accepts requests, queues them, and handles the token stream back to the client — including the SSE framing that made an OpenAI-compatible endpoint feel instantaneous. Behind it, Python processes hold shards of the model, with tensor parallelism splitting a single model across GPUs and each shard running a <code>transformers</code>-defined architecture. Continuous batching lives in the scheduler: a finished sequence leaves the batch and a queued one joins it, rather than waiting for the slowest request in a fixed batch. Quantization was handled at load time, with GPTQ, AWQ and bits-and-bytes families among the supported paths.</p>
+<p>The economics it established — that batching is the difference between a GPU at 15% and 85% utilisation — remain the reason every successor exists.</p>
+<h2>Ecosystem Position</h2>
+<p>Superseded, explicitly and by its own maintainers. Hugging Face's maintenance note names vLLM and SGLang as the engines it contributes to and recommends, with llama.cpp and MLX for local and Apple-silicon use. That is not a hedge: the repository is archived and the loader is frozen.</p>
+<p>Against <code>vllm</code> the loss is PagedAttention and prefix caching, which changed memory behaviour rather than just throughput. Against <code>sglang</code> it is structured generation and a faster frontend. Against <code>llama-cpp</code> the boundary is hardware class — llama.cpp serves quantised models on CPUs and consumer GPUs where TGI assumed datacentre accelerators.</p>
+<p>Teams that still run TGI usually inherited it through Hugging Face Inference Endpoints or an internal template. The migration question is not whether to move but which successor matches the hardware, and the answer is almost always vLLM on NVIDIA, SGLang where constrained decoding or agent workloads dominate, and llama.cpp when the deployment left the datacentre.</p>
+<h2>Getting Started</h2>
+<p>Only as a reproduction of an existing deployment. The container still pulls:</p>
+<pre><code class="language-bash">docker run --gpus all -p 8080:80 \
+  -v $PWD/data:/data \
+  ghcr.io/huggingface/text-generation-inference:latest \
+  --model-id HuggingFaceH4/zephyr-7b-beta
+</code></pre>
+<pre><code class="language-bash">curl localhost:8080/generate_stream \
+  -X POST -d '{"inputs":"Explain continuous batching.","parameters":{"max_new_tokens":128}}' \
+  -H 'Content-Type: application/json'
+</code></pre>
+<p>Pin the image tag rather than using <code>latest</code>; no further tags are coming, and a floating tag on an archived project is a reproducibility problem with no fix upstream. If you are migrating, the equivalent <code>vllm serve HuggingFaceH4/zephyr-7b-beta</code> is a single command with the same OpenAI-compatible surface.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Keeping an inherited deployment alive</strong>: if a service still points at port 8080 on a TGI container, this entry documents what will and will not be fixed, and why pinning the image is the only maintenance strategy left.</li>
+<li><strong>Understanding why serving engines converged</strong>: the retirement note is a primary source for the shift from per-engine architecture implementations to shared <code>transformers</code> definitions.</li>
+<li><strong>Benchmark archaeology</strong>: throughput comparisons published 2023–2024 were mostly against TGI, and knowing its batching design is what makes those tables readable.</li>
+<li><strong>A migration checklist</strong>: every behaviour TGI had — streaming, OpenAI-compatible route, tensor parallelism — has a named equivalent in the successor engines, which makes the port mechanical.</li>
+<li><strong>Teaching inference internals</strong>: the Rust-router-plus-Python-shards split is the clearest worked example of where the scheduler belongs and why it is not in Python.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>It made continuous batching and token streaming the baseline expectation for an inference server, and the industry never went back.</li>
+<li>A genuinely OpenAI-compatible HTTP surface plus gRPC, which is why so many internal platforms still carry its route shape in their client code.</li>
+<li>Its advocacy for <code>transformers</code>-native architecture loading is the reason engine choice is now about scheduling rather than model support.</li>
+<li>The design is documented and small enough to read, which makes it a better teaching artifact than a live dependency.</li>
+<li>Ten thousand stars of issue history: most failure modes you will hit on a successor engine were first diagnosed in a TGI issue thread.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Archived, not merely quiet.</strong> No security fixes, no new model architectures, no compatibility work for anything released after early 2026. Open issues stay open.</li>
+<li><strong>The model support window is closed.</strong> Anything whose architecture postdates the freeze will fail at load time; there is no supported workaround short of a fork.</li>
+<li><strong>Forking is a trap.</strong> A fork inherits a Rust router and a Python shard layer that must track upstream <code>transformers</code> changes indefinitely — a permanent maintenance obligation for a project the original maintainer judged not worth continuing.</li>
+<li><strong>Performance figures are historical.</strong> Published throughput comparisons predate PagedAttention-era scheduling and prefix caching, so treating them as current guidance will pick the wrong engine.</li>
+<li><strong>Memory behaviour was its weakest point even when current.</strong> Without paged KV allocation, long-context concurrency fragmented badly, which is precisely the problem vLLM was built to solve.</li>
+<li><strong>Stars mislead here more than anywhere.</strong> 10,882 stars and a Hugging Face logo make it look maintained; the archived banner and a last push in March 2026 say otherwise.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>This is the entry to read before choosing among the engines in <a href="../inference-engines/_index.md" rel="noopener noreferrer nofollow" target="_blank">Inference Engines</a>: <code>vllm</code>, <code>sglang</code>, <code>llama-cpp</code> and <code>mlx</code> are the named successors. For the weights it served, see <a href="../foundation-models/_index.md" rel="noopener noreferrer nofollow" target="_blank">Foundation Models</a>. For managed endpoints that abstracted it, see <a href="../../tools/serving-and-deployment/_index.md" rel="noopener noreferrer nofollow" target="_blank">tools/serving-and-deployment/</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/huggingface/text-generation-inference" rel="noopener noreferrer nofollow" target="_blank">GitHub (archived)</a></li>
+<li><a href="https://huggingface.co/docs/text-generation-inference" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://huggingface.co/docs/inference-endpoints/en/engines/tgi" rel="noopener noreferrer nofollow" target="_blank">Maintenance-mode notice</a></li>
+<li><a href="https://github.com/vllm-project/vllm" rel="noopener noreferrer nofollow" target="_blank">vLLM</a></li>
+<li><a href="https://github.com/sgl-project/sglang" rel="noopener noreferrer nofollow" target="_blank">SGLang</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

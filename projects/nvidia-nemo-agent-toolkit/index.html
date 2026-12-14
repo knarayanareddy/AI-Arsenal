@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeMo-Agent-Toolkit · AI Arsenal</title>
+    <meta name="description" content="NVIDIA's library for connecting LLMs to tools and data, with profiling, guardrails, and evaluation built into the agent workflow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/nvidia-nemo-agent-toolkit/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="NeMo-Agent-Toolkit · AI Arsenal">
+    <meta property="og:description" content="NVIDIA's library for connecting LLMs to tools and data, with profiling, guardrails, and evaluation built into the agent workflow">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/nvidia-nemo-agent-toolkit/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="NeMo-Agent-Toolkit · AI Arsenal">
+    <meta name="twitter:description" content="NVIDIA's library for connecting LLMs to tools and data, with profiling, guardrails, and evaluation built into the agent workflow">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NeMo-Agent-Toolkit · AI Arsenal","description":"NVIDIA's library for connecting LLMs to tools and data, with profiling, guardrails, and evaluation built into the agent workflow","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/nvidia-nemo-agent-toolkit/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>NeMo-Agent-Toolkit</h1><p class="ssg-lede">NVIDIA's library for connecting LLMs to tools and data, with profiling, guardrails, and evaluation built into the agent workflow</p><div class="ssg-body"><h2>Overview</h2>
+<p>The NeMo Agent toolkit is an open-source library for building agents and tool-using workflows on top of large language models. It provides connectors to data sources and enterprise systems, a tool interface for wrapping functions and services, and support for multi-agent setups where specialists hand work to each other. Its distinguishing features are operational: built-in profiling of each agent step and tool call, integration with guardrails for input and output filtering, and evaluation tooling so a change to a prompt or a tool can be measured rather than argued about. It fits into the wider NeMo ecosystem, so retrieval, guard models, and alignment tooling are available as components, and it is designed to run against both hosted models and self-hosted ones on NVIDIA infrastructure.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it resolves is that agent quality is an engineering problem, not a prompting problem. When an agent is slow or wrong, the usual response is to change the prompt, which produces a change with no measurement attached and no way to know whether it helped. Putting profiling, evaluation, and guardrails at the framework level means every step's token count, latency, and tool-call outcome is recorded as data, so tuning becomes a loop against a metric. The second reason is integration cost: connecting an LLM to a real enterprise system involves authentication, retries, schema handling, and rate limits, and a maintained connector library absorbs that once instead of per project. The third is that guardrails applied outside the agent loop are easy to bypass, whereas a hook inside the framework sees every input and output.</p>
+<h2>Architecture</h2>
+<p>The toolkit is a Python library with a configuration-driven runtime. Agents and tools are defined as classes or functions registered with the framework, and a tool call is marshalled through a schema that validates arguments, handles errors, and records the result. The agent loop is instrumented: each turn records model input and output tokens, wall-clock latency per step and per tool, and the tool arguments and return, which are the fields the profiler aggregates. Guardrails attach as middleware around model calls and tool calls, so a filter can inspect or rewrite content at both boundaries. Multi-agent workflows are expressed as a graph of agents with explicit handoffs, and the evaluation layer runs a defined question set through the agent and scores outputs with metrics or a judge model. The runtime targets NVIDIA inference stacks but can call any OpenAI-compatible endpoint, and profiling output can be shipped to an observability backend for aggregation.</p>
+<h2>Ecosystem Position</h2>
+<p>The toolkit overlaps with the language-specific agent frameworks in the same phase, and it competes with general-purpose evaluation platforms by making profiling, guardrails, and evaluation part of the framework rather than a separate product. It is a rather than an alternative to an in-house agent wrapper, since the connectors absorb the authentication and schema work that every enterprise tool call otherwise repeats. It complements the inference-engine phase, where the endpoint it calls is served, and the observability phase, where its profiler output is aggregated. Its main rival in practice is doing none of this and calling the provider SDK directly, which is cheaper until the first incident.</p>
+<h2>Getting Started</h2>
+<p>Install the toolkit and run a tool-using agent with profiling enabled:</p>
+<pre><code class="language-bash">pip install nemo-agent-toolkit
+# provider credentials and, if using NeMo services, an NGC API key
+export OPENAI_API_KEY=...
+</code></pre>
+<pre><code class="language-bash"># run the included example agent
+python examples/getting_started/agent_with_tool.py \
+    --profiling --output-dir ./agent_profile
+</code></pre>
+<pre><code class="language-python"># define a tool, then an agent that may call it
+@function_tool
+def lookup_inventory(sku: str) -&gt; dict:
+    """Return stock levels for a SKU."""
+    return {"sku": sku, "on_hand": 12}
+
+agent = Agent(
+    name="inventory-agent",
+    llm="gpt-4o",
+    tools=[lookup_inventory],
+    profiler=Profiler(enabled=True, output_dir="./agent_profile"),
+)
+
+result = await agent.run("How many units of SKU A-4472 are in stock?")
+print(result.output, result.usage)   # tokens and per-step latency recorded
+</code></pre>
+<pre><code class="language-bash"># evaluate a prompt or tool change against a question set
+python -m nemo_agent_toolkit.eval \
+    --agent-config ./config.yaml --dataset ./eval_questions.jsonl
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Diagnosing an agent that is slow or expensive, using per-step and per-tool latency and token records rather than guesswork.</li>
+<li>Connecting an LLM to an internal system through a typed tool schema, so argument validation and error handling live in one place.</li>
+<li>Adding input and output guardrails to a production agent at the framework layer, so the filter cannot be bypassed by a code path that forgot it.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Profiling, guardrails, and evaluation are part of the framework, so measuring and hardening an agent is a config change rather than a side project.</li>
+<li>Typed tool schemas with validation and error handling absorb the integration work that every enterprise tool call repeats.</li>
+<li>Explicit multi-agent handoffs, which makes a multi-agent topology reviewable instead of emergent.</li>
+<li>Connector coverage for common enterprise data sources, so authentication and schema handling are solved once.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The framework carries real weight: configuration, plugin registration, and its own conventions are a day of reading before the first tool call, which is a poor trade for a simple two-step agent. The NVIDIA orientation means parts of the wider ecosystem assume NeMo services or NVIDIA hardware, and while the model call is OpenAI-compatible, the surrounding tooling is less portable than a framework that is vendor-neutral by construction. The evaluation story is only as good as the question set you write, so an agent can look well-evaluated against thirty easy questions while failing in production. Profilers and middleware add latency and can mask the behavior you are trying to measure, and a large plugin surface is where version upgrades tend to break things. It is also young enough that its APIs have moved between releases.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a framework-phase entry in the agent-systems category, and it is the NVIDIA-ecosystem counterpart to the language-specific agent frameworks in the same phase rather than a replacement for them. It pulls in the retrieval entries for grounding, the observability entries for tracing where its profiler output is aggregated, and the model entries in foundation-models for the endpoint it calls. Because it also touches the benchmarks-and-evals phase through its evaluation layer, it is one of the few entries here that spans framework and eval concerns, which is exactly the point of the design.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/NVIDIA/NeMo-Agent-Toolkit" rel="noopener noreferrer nofollow" target="_blank">NeMo Agent toolkit GitHub repository</a></li>
+<li><a href="https://docs.nvidia.com/nemo/agent-toolkit/latest/" rel="noopener noreferrer nofollow" target="_blank">NeMo Agent toolkit documentation</a></li>
+<li><a href="https://github.com/NVIDIA/NeMo-Agent-Toolkit/tree/main/examples" rel="noopener noreferrer nofollow" target="_blank">NeMo Agent toolkit examples</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (2,647 stars, last commit 2026-09-26, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

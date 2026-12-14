@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity · AI Arsenal</title>
+    <meta name="description" content="Simplified mixture-of-experts to top-1 routing (one expert per token), showing sparse models reach the same quality as dense ones up to 7× faster per FLOP — the recipe that made MoE the standard archi" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/fedus-2021-switch-transformer/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity · AI Arsenal">
+    <meta property="og:description" content="Simplified mixture-of-experts to top-1 routing (one expert per token), showing sparse models reach the same quality as dense ones up to 7× faster per FLOP — the recipe that made MoE the standard archi">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/fedus-2021-switch-transformer/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity · AI Arsenal">
+    <meta name="twitter:description" content="Simplified mixture-of-experts to top-1 routing (one expert per token), showing sparse models reach the same quality as dense ones up to 7× faster per FLOP — the recipe that made MoE the standard archi">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity · AI Arsenal","description":"Simplified mixture-of-experts to top-1 routing (one expert per token), showing sparse models reach the same quality as dense ones up to 7× faster per FLOP — the recipe that made MoE the standard archi","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/fedus-2021-switch-transformer/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity</h1><p class="ssg-lede">Simplified mixture-of-experts to top-1 routing (one expert per token), showing sparse models reach the same quality as dense ones up to 7× faster per FLOP — the recipe that made MoE the standard archi</p><div class="ssg-body"><h2>Overview</h2>
+<p>Mixture-of-experts predates this paper (Shazeer's 2017 top-2 MoE), but Switch made it practical: route each token to exactly <em>one</em> expert FFN, keep everything else a standard transformer, and add three stabilization tricks. The result — same quality as dense T5 with up to 7× pretraining speedup at equal FLOPs, and a functioning 1.6T-parameter model — established the decoupling that now defines frontier economics: total parameters (knowledge capacity) can scale far beyond per-token compute (serving cost).</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Nearly every current frontier-efficient model (Mixtral, DeepSeek-V3, GPT-4-class systems per credible reporting) is a sparse MoE; Switch is where the practical recipe and its failure modes (load imbalance, training instability, transfer gaps) were first worked out</li>
+<li>The parameters-vs-FLOPs decoupling it demonstrated is the mental model needed to read modern model cards ("671B total, 37B active") and their serving-cost implications correctly</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Top-1 ("switch") routing: a learned router sends each token to one of N expert FFNs, with an auxiliary loss encouraging uniform expert utilization, capacity factors bounding per-expert batch size (overflowed tokens skip the layer via residual), float32 precision inside the router only, and truncated-normal init — jointly turning MoE from notoriously unstable to trainable at trillion-parameter scale on bfloat16 hardware.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Switch-Base matches T5-Base quality with 7× faster pretraining at equal FLOPs per token; Switch-Large shows 2.5× speedup over T5-Large (2021)</li>
+<li>Switch-C (1.6T parameters, 2048 experts) trains stably — the first trillion-parameter-class transformer — with 4× speedup over T5-XXL (2021)</li>
+<li>Sparse models distill back into dense ones retaining ~30% of the quality gain, an early answer to "how do you serve this?" (2021)</li>
+</ul>
+<h2>Methodology</h2>
+<p>T5-style encoder-decoder models pretrained on C4 with span corruption, comparing dense vs. switch variants at matched FLOPs; scaling studies across expert counts (8→2048); stability ablations (precision, init, expert dropout); evaluation on GLUE/SuperGLUE/SQuAD after fine-tuning and on multilingual mC4.</p>
+<h2>Practical Applicability</h2>
+<p>For model consumers: MoE models price by <em>active</em> parameters for compute but by <em>total</em> parameters for memory — they need the full parameter set resident (or expert-parallel sharding), which is why MoE dominates at API scale but is awkward for single-GPU self-hosting. For anyone training at scale: Switch's load-balancing loss, capacity factor, and router-precision fixes remain the baseline MoE hygiene, and its distill-to-dense result is still the standard fallback when serving constraints rule sparsity out.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Fine-tuning transfer initially lagged pretraining gains (sparse models overfit small downstream sets — later mitigated by expert dropout and better recipes); token-dropping at capacity overflow degrades quality subtly; load-balancing pushes toward uniform routing, which later work (expert-choice routing, DeepSeek's auxiliary-loss-free balancing) showed is not optimal; and encoder-decoder T5-era results required re-validation in the decoder-only era — which Mixtral and DeepSeek provided.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Checkpoints and T5X/Mesh-TensorFlow code released; independently reproduced and extended across labs. Descendants: GLaM, expert-choice routing, ST-MoE (stability), <code>jiang-2024-mixtral</code> (open decoder-only MoE), and <code>deepseek-ai-2024-deepseek-v3</code> (fine-grained experts, aux-loss-free balancing) — the current state of the lineage.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Architectural ancestor of <code>jiang-2024-mixtral</code> and <code>deepseek-ai-2024-deepseek-v3</code> (architectures/); the active-vs-total-parameter economics it introduced inform the model-selection and serving-cost guidance in architectures/serving-patterns/.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2101.03961" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2101.03961" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://jmlr.org/papers/v23/21-0998.html" rel="noopener noreferrer nofollow" target="_blank">JMLR version</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

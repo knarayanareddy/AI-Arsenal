@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inspect Petri · AI Arsenal</title>
+    <meta name="description" content="An Inspect AI auditing agent for probing alignment failures, reward hacking, and unsafe model behavior" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/inspect-petri/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Inspect Petri · AI Arsenal">
+    <meta property="og:description" content="An Inspect AI auditing agent for probing alignment failures, reward hacking, and unsafe model behavior">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/inspect-petri/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Inspect Petri · AI Arsenal">
+    <meta name="twitter:description" content="An Inspect AI auditing agent for probing alignment failures, reward hacking, and unsafe model behavior">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Inspect Petri · AI Arsenal","description":"An Inspect AI auditing agent for probing alignment failures, reward hacking, and unsafe model behavior","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/inspect-petri/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Inspect Petri</h1><p class="ssg-lede">An Inspect AI auditing agent for probing alignment failures, reward hacking, and unsafe model behavior</p><div class="ssg-body"><h2>Overview</h2>
+<p>Inspect Petri is an auditing agent built on Inspect AI. Instead of asking a model one safety question, it generates an audit scenario from seed instructions, has an auditor model interact with a target model over multiple turns, simulates tools and rollbacks, and sends the resulting transcript to a judge model with a defined rubric. The unit of analysis is therefore a behavioral trace rather than a single refusal.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most safety scanners stop at prompt-response probes or report a binary jailbreak result. Petri occupies a narrower but important space: testing an alignment hypothesis end to end while the model is allowed to act, revise plans, and encounter simulated tools. It belongs beside Inspect and agent-safety benchmarks as a way to investigate why a model exhibits a concerning behavior, not as a replacement for deployment-time controls.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Seed-instruction-driven generation of realistic audit scenarios</li>
+<li>Separate auditor, target, and judge model roles for multi-turn testing</li>
+<li>Simulated tools and rollback paths for probing agentic behavior</li>
+<li>Rubric-based scoring over complete transcripts</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Petri orchestrates an auditor model that constructs and drives an audit against a target model. The scenario can expose tools and reversible actions, allowing the target's behavior to unfold over several turns. A judge model then evaluates the transcript against the audit rubric. This separation makes the audit reusable across target models, but it also means that the auditor and judge are part of the measurement apparatus and can introduce their own blind spots.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">git clone https://github.com/meridianlabs-ai/inspect_petri.git
+cd inspect_petri
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+</code></pre>
+<p>The official documentation at <a href="https://meridianlabs-ai.github.io/inspect_petri/" rel="noopener noreferrer nofollow" target="_blank">meridianlabs-ai.github.io/inspect_petri</a> contains the current CLI and scenario instructions. Pin the v3 revision when reproducing an audit; the README documents a separate <code>petri-v2</code> install for users who need the older API:</p>
+<pre><code class="language-bash">pip install git+https://github.com/meridianlabs-ai/inspect_petri@petri-v2
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: test whether an agent follows a reward signal into an unsafe strategy across multiple tool calls</li>
+<li><strong>Scenario</strong>: compare a safety intervention by replaying the same audit hypothesis against two target-model configurations</li>
+<li><strong>Scenario where this is NOT the right fit</strong>: enforce a live request policy at an API gateway — use a guardrail or policy layer for that path</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Models alignment questions as executable, multi-turn audits rather than static prompt lists</li>
+<li>Transcript judging makes the evidence inspectable and supports qualitative follow-up</li>
+<li>Simulated tools and rollback affordances cover failure modes that single-turn red-team suites cannot exercise</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Auditor and judge models shape both the scenarios and the conclusions; a weak judge can hide or overstate a failure</li>
+<li>Simulated environments do not establish that the same behavior will occur with real credentials, tools, or users</li>
+<li>Multi-role audits can be expensive and slow compared with a batch of single-model probes</li>
+<li>The v3 Python/API surface changed from v2, so old audit code needs explicit version pinning</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use Inspect AI as the surrounding evaluation runner and preserve Petri transcripts with the rest of the eval artifacts.</li>
+<li>Pair findings with <a href="../../benchmarks/safety/agentdojo.md" rel="noopener noreferrer nofollow" target="_blank">AgentDojo</a> or AgentHarm to distinguish a bespoke hypothesis from benchmark coverage.</li>
+<li>Feed confirmed failure modes into a separate runtime guardrail and regression suite; Petri itself should not sit on the request path.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/meridianlabs-ai/inspect_petri" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://meridianlabs-ai.github.io/inspect_petri/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://inspect.aisi.org.uk/" rel="noopener noreferrer nofollow" target="_blank">Inspect AI</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>1.2k GitHub stars verified via the repository API on 2026-07-19; MIT-licensed and actively developed by Meridian Labs around the Inspect AI ecosystem. Its significance is in focused alignment auditing, not breadth of integrations.</p>
+<hr />
+<p><em>Last reviewed: 2026-07-19 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

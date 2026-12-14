@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leon · AI Arsenal</title>
+    <meta name="description" content="TypeScript and Python personal assistant with native skills, layered memory and progressive computer use" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/leon/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Leon · AI Arsenal">
+    <meta property="og:description" content="TypeScript and Python personal assistant with native skills, layered memory and progressive computer use">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/leon/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Leon · AI Arsenal">
+    <meta name="twitter:description" content="TypeScript and Python personal assistant with native skills, layered memory and progressive computer use">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Leon · AI Arsenal","description":"TypeScript and Python personal assistant with native skills, layered memory and progressive computer use","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/leon/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Leon</h1><p class="ssg-lede">TypeScript and Python personal assistant with native skills, layered memory and progressive computer use</p><div class="ssg-body"><h2>Overview</h2>
+<p>Leon is a personal AI assistant built around four things: tools, context, memory and agentic execution. It replaced the 2019 intent-classification design with a system that picks a mode per task — smart mode chooses for you, controlled mode follows deterministic native skills, agent mode plans step by step. Skills come in two flavours, native skills backed by actions and SKILL.md-style agent skills, and the internals descend a fixed chain: skills, then actions, then tools, then functions, then binaries. Memory is layered into durable preferences, day-to-day context and recent discussion, and there is a compact self-model plus a bounded proactive pulse so the assistant does not flood its own context.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The engineering problem is repeatability. A personal assistant that re-plans every request is pleasant in a demo and unusable for the ten tasks you actually want automated, so Leon keeps a deterministic path for known work and reserves the model-driven path for genuinely open-ended goals. The second problem is context discipline: an assistant that accumulates everything it has ever been told becomes slower and worse, which is what the layered memory and the deliberately bounded proactive pulse are aimed at. The third is privacy — local model providers are supported so that a device-scoped assistant does not require a cloud account to be useful.</p>
+<h2>Architecture</h2>
+<p>The stack is TypeScript for the shell and services with Python in the picture for model-side work. Requests enter a mode router that decides between the deterministic skill path and the agentic plan path. Downstream, the hierarchy is strictly layered: a skill expands to actions, an action invokes tools, a tool calls functions, and functions may shell out to binaries, so capability is addressed by name rather than improvised. Context is assembled from the environment and progressively loaded, including a computer-use layer that can drive desktop and browser interfaces and verify visual outcomes, with its tool surface withheld from unrelated turns. Memory splits into durable preferences, situational context and conversation recency, alongside a self-model that keeps a bounded self-description.</p>
+<h2>Ecosystem Position</h2>
+<p>Leon overlaps with the open-source personal-assistant projects and with the voice-first stacks, but its distinguishing choice is the deterministic-versus-agentic mode split, which most assistants do not offer. It competes with the hosted assistants users actually talk to daily, where Leon's answer is that the model provider and the data path can both be local. Compared with page-agent, which lives inside a web page and manipulates DOM text, Leon's computer use spans desktop and browser and is described as progressively loaded. It complements rather than replaces the ASR and TTS entries such as faster-whisper and piper-tts that a voice assistant needs underneath, and it is a different layer again from the coding agents in content/projects/agent-systems.</p>
+<h2>Getting Started</h2>
+<p>The 2.0 rebuild lives on the develop branch, so clone that specifically and read the two architecture documents the README nominates before anything else:</p>
+<pre><code class="language-bash">git clone -b develop https://github.com/leon-ai/leon.git
+cd leon
+npm install
+</code></pre>
+<p>core/context/ARCHITECTURE.md and core/context/LEON.md are the accurate current references; the published docs site still describes the legacy architecture, and the master branch holds the more stable pre-agentic version if you want that instead.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Local voice assistant: run recognition and synthesis on-device and keep the request path inside your network.</li>
+<li>Deterministic home automation: put recurring device actions in controlled mode so the same command always produces the same sequence of tool calls.</li>
+<li>Desktop and browser tasks: use the progressively loaded computer-use layer for operations that have no API, with its tool surface scoped so unrelated turns do not see it.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>MIT licensed and runnable entirely locally, with both local and remote model providers supported.</li>
+<li>A real separation between deterministic skills and agentic planning, which is the right answer to flakiness in a personal assistant.</li>
+<li>Layered memory plus a bounded proactive pulse, addressing context growth rather than ignoring it.</li>
+<li>The skills-actions-tools-functions-binaries chain makes capability addressable by name, which keeps the surface auditable.</li>
+</ul>
+<h2>Limitations</h2>
+<p>This is the sharpest caveat in the batch: the README's own notice dated 2026-03-29 says 2.0 is a developer preview, the new documentation is not ready, and the live docs site describes a legacy architecture. Two incompatible versions coexist across branches, so an install decision is really a branch decision. Computer use across desktop and browser is a broad attack surface to grant an assistant, and the README's framing of withholding the tool surface from unrelated turns is a mitigation, not a guarantee. There is no packaged release contract, no compatibility promise for integrations, and the roadmap is a maintainer blog post rather than a published plan.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/agent-systems as the personal-assistant entry, and its natural companions are the speech entries in content/projects/inference-engines and model-layer such as faster-whisper for recognition and piper-tts or kokoro for synthesis. Contrast it with the browser-driving agents in the same phase — browser-use, stagehand — which are narrower and more reliable because they only touch a browser. If you are choosing a framework instead of a finished assistant, read langgraph or mastra in content/projects/frameworks, which give you the runtime rather than the personality.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/leon-ai/leon" rel="noopener noreferrer nofollow" target="_blank">GitHub — leon-ai/leon</a></li>
+<li><a href="https://getleon.ai" rel="noopener noreferrer nofollow" target="_blank">Project site — getleon.ai</a></li>
+<li><a href="https://github.com/leon-ai/leon/blob/develop/core/context/ARCHITECTURE.md" rel="noopener noreferrer nofollow" target="_blank">In-repo architecture reference — core/context/ARCHITECTURE.md</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>meetily · AI Arsenal</title>
+    <meta name="description" content="Tauri desktop app that captures meetings, transcribes locally with Parakeet or Whisper and summarises through Ollama or a hosted provider" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/meetily/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="meetily · AI Arsenal">
+    <meta property="og:description" content="Tauri desktop app that captures meetings, transcribes locally with Parakeet or Whisper and summarises through Ollama or a hosted provider">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/meetily/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="meetily · AI Arsenal">
+    <meta name="twitter:description" content="Tauri desktop app that captures meetings, transcribes locally with Parakeet or Whisper and summarises through Ollama or a hosted provider">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"meetily · AI Arsenal","description":"Tauri desktop app that captures meetings, transcribes locally with Parakeet or Whisper and summarises through Ollama or a hosted provider","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/meetily/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>meetily</h1><p class="ssg-lede">Tauri desktop app that captures meetings, transcribes locally with Parakeet or Whisper and summarises through Ollama or a hosted provider</p><div class="ssg-body"><h2>Overview</h2>
+<p>Meetily is a Tauri desktop application with a Rust backend and a Next.js frontend that records system and microphone audio simultaneously with ducking and clipping prevention. Transcription runs locally through either NVIDIA Parakeet (using the community ONNX conversion) or Whisper, with Vulkan-enabled Whisper builds on Windows, Metal and CoreML on macOS, and CUDA available through a configured source build on Linux. Summaries come from a selectable provider: Ollama locally, or Claude, Groq, OpenRouter, OpenAI or any custom OpenAI-compatible endpoint. It adds an import-and-enhance path to re-transcribe recorded audio with a different model or language, plus an editor view for summary generation. Roughly 31k stars and an MIT community edition sit alongside paid PRO and Enterprise tiers.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring problem is that meeting intelligence has a compliance tail. Recording a conversation is one decision; transcribing it on someone's server is another, and the second one is hard to walk back. Meetily's design removes the second decision entirely by keeping the audio path, the model and the storage local, and by letting the summary step be local too. The cost is desktop-shaped: it is an app per machine, not a service, so team deployment is a separate conversation.</p>
+<h2>Architecture</h2>
+<p>Audio capture mixes microphone and system streams with intelligent ducking before writing to local storage. The Rust backend then dispatches the audio to a local ASR runtime: Parakeet via ONNX, or whisper.cpp-derived Whisper with platform-specific acceleration (Vulkan on the Windows installer, Metal/CoreML on macOS). Transcripts are persisted locally and fed to the chosen summary provider, which can be an Ollama model or any OpenAI-compatible endpoint. The Tauri shell wraps the Rust core with a Next.js UI, and the frontend provides the transcript view, editor and export surfaces. The project acknowledges code borrowed from whisper.cpp, Screenpipe and transcribe-rs.</p>
+<h2>Ecosystem Position</h2>
+<p>Meetily competes with Otter, Fireflies and Granola in the meeting-notes category but on a completely different deployment model: local-only versus cloud SaaS, with no per-minute billing and no vendor holding the audio. It overlaps with content/projects/inference-engines entries such as faster-whisper and sherpa-onnx at the ASR layer while owning the capture, diarization-adjacent presentation and summary flow that those libraries deliberately do not. Compared with content/projects/agent-systems entries such as Whisper-based tooling, it is an end-user application rather than a library, and it points at Ollama in the inference-engines phase for the summarisation side rather than embedding a model server.</p>
+<h2>Getting Started</h2>
+<p>Download the platform installer from Releases; Linux users build from source. Source builds need Rust and Node.js:</p>
+<pre><code class="language-bash">git clone https://github.com/Zackriya-Solutions/meeting-minutes
+cd meeting-minutes/frontend
+pnpm install --frozen-lockfile
+./build-gpu.sh
+</code></pre>
+<p>On first run, choose Ollama for fully local summaries or point the app at an OpenAI-compatible endpoint.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Confidential client meetings: capture, transcribe and summarise a privileged conversation entirely on your own hardware with no third-party processing.</li>
+<li>Live captioning during calls: run Parakeet or Whisper on-device for real-time transcription where latency and offline operation both matter.</li>
+<li>Re-transcribing archived audio: import an existing recording and re-run it through a different model or language via the import-and-enhance path.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Genuinely local audio path: recording, transcription and storage never touch a cloud service, which is the compliance argument.</li>
+<li>Model choice at the transcription layer: Parakeet and Whisper are both supported, so speed and accuracy trade-offs are yours to set.</li>
+<li>Platform acceleration is real rather than aspirational (Vulkan on Windows installers, Metal/CoreML on macOS), so it runs at usable speeds on commodity hardware.</li>
+<li>Import-and-enhance lets you reprocess old recordings without re-recording or losing the original.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The free community edition does not include speaker diarization, which is the feature many buyers actually want and which the README positions as a PRO item. Team and enterprise deployment is a paid conversation, so the OSS edition is fundamentally single-machine. Linux has no packaged installer and needs a source build with the correct acceleration flags; Windows ships a Vulkan Whisper build that requires an AVX2-capable CPU. PRO is built on a different codebase, so migration expectations between editions should be set carefully. With roughly 350 open issues and heavy release activity, expect rough edges in the desktop app rather than in the model layer.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the meeting-capture application in content/projects/agent-systems, and the clearest local-first product in the phase where most alternatives are cloud services. Its ASR layer overlaps directly with content/projects/inference-engines entries such as faster-whisper, sherpa-onnx and the whisper.cpp lineage, which is where you go if you need diarization or word-level alignment that this app does not expose. The local summarisation path depends on Ollama from that same phase. If you need an agent that reads the transcripts rather than a recorder that produces them, the memory and agent-memory entries in content/projects/data-and-retrieval are the next layer up.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Zackriya-Solutions/meetily" rel="noopener noreferrer nofollow" target="_blank">GitHub — Zackriya-Solutions/meetily</a></li>
+<li><a href="https://meetily.ai" rel="noopener noreferrer nofollow" target="_blank">Project site — meetily.ai</a></li>
+<li><a href="https://github.com/Zackriya-Solutions/meetily/blob/main/docs/BUILDING.md" rel="noopener noreferrer nofollow" target="_blank">Build instructions — docs/BUILDING.md</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

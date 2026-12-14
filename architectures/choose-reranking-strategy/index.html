@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choosing a Reranking Strategy: Dense-Only, Cross-Encoder, or LLM Reranker · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-reranking-strategy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Choosing a Reranking Strategy: Dense-Only, Cross-Encoder, or LLM Reranker · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-reranking-strategy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Choosing a Reranking Strategy: Dense-Only, Cross-Encoder, or LLM Reranker · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Choosing a Reranking Strategy: Dense-Only, Cross-Encoder, or LLM Reranker · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-reranking-strategy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Choosing a Reranking Strategy: Dense-Only, Cross-Encoder, or LLM Reranker</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Retrieval quality is the usual ceiling on RAG answer quality, and reranking is the most common lever for raising the precision of the passages that reach the generator. But reranking is a second stage bolted onto retrieval, not a replacement for it — it reorders a candidate set, so its value depends entirely on that set already containing the right passage. This is a progressive decision: most systems start dense-only, add a cross-encoder when precision limits quality, and reserve LLM reranking for the narrow set of reasoning-heavy, low-volume queries where it pays for itself.</p>
+<h2>The Decision</h2>
+<p>Diagnose before you add a stage. If the correct passage is not in the vector top-k at all, you have a recall problem, and the fix is better embeddings, hybrid (keyword + dense) search, or chunking — not a reranker. If the right passage is retrieved but ranked below noise, that is a precision problem a reranker addresses directly. The default upgrade is a cross-encoder: over-retrieve a wider candidate set, re-score each query-passage pair with a model that attends jointly over both, and keep the best few. An LLM reranker enters only when relevance hinges on reasoning a cross-encoder cannot do and query volume is low enough to absorb the cost.</p>
+<h2>Decision Framework</h2>
+<p>| Situation | Recommended approach | Canonical entries |
+|---|---|---|
+| Prototype, top-k already adequate | Dense-only retrieval | — |
+| Production RAG, precision-limited | Cross-encoder reranker | <a href="../../tools/model-layer/cohere.md" rel="noopener noreferrer nofollow" target="_blank">Cohere</a>, <a href="../../projects/frameworks/haystack.md" rel="noopener noreferrer nofollow" target="_blank">Haystack</a>, <a href="../../projects/frameworks/llamaindex.md" rel="noopener noreferrer nofollow" target="_blank">LlamaIndex</a> |
+| Reasoning-heavy relevance, low volume | LLM reranker | <a href="../../projects/frameworks/langchain.md" rel="noopener noreferrer nofollow" target="_blank">LangChain</a> |
+| Right passage missing from candidates | Fix recall first (not reranking) | <a href="./choose-embedding-model.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Embedding Model</a> |</p>
+<p>The frontmatter decision tree encodes the branching: recall check first, then latency/cost budget, then whether cross-encoder precision suffices.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Dense-only</strong> is the right starting point and often the right ending point for low-stakes retrieval. Its ceiling is structural: a single embedding vector per side cannot model the fine-grained interaction between a query and a passage, so lexically or structurally mismatched-but-relevant passages get misranked.</p>
+<p><strong>Cross-encoder reranking</strong> is the workhorse upgrade. Because it feeds the query and passage into the model together, it can score relevance that dense similarity misses, and it batches well over a candidate set. The operational contract that makes it work is over-retrieval: pull a wide candidate set from the vector index, then let the reranker distill it. Hosted rerank APIs and self-hosted cross-encoders both fit here; the choice is a cost/latency/control tradeoff.</p>
+<p><strong>LLM reranking</strong> puts a general model in the retrieval hot path to reason about relevance. It can win on multi-hop or instruction-sensitive relevance, but it is the most expensive and slowest option and inherits the LLM's position and prompt biases. Reserve it for low-volume, high-value queries, and validate its orderings against labeled relevance before trusting them.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Reranking to fix recall</strong> — a reranker cannot surface a passage that first-stage retrieval never returned.</li>
+<li><strong>Under-retrieving candidates</strong> — reranking a top-5 set wastes the stage; over-retrieve so it has room to reorder.</li>
+<li><strong>Defaulting to an LLM reranker</strong> — a cross-encoder usually captures most of the gain far more cheaply.</li>
+<li><strong>Ignoring LLM reranker bias</strong> — position and prompt sensitivity distort scores; control for them.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>Rated <code>established</code>: the two-stage retrieve-then-rerank pattern and the cost ordering (dense &lt; cross-encoder &lt; LLM) are stable. What moves is the frontier — long-context models and cheaper LLM inference keep nibbling at the volume threshold where LLM reranking is defensible, and stronger embedding models keep raising the bar dense-only clears without any reranker. Re-verify the precision gap a reranker buys on your own data periodically rather than assuming yesterday's gap holds.</p>
+<h2>Related Decisions</h2>
+<p>Reranking sits downstream of <a href="./choose-embedding-model.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Embedding Model</a> and <a href="./choose-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Vector Database</a> — both govern the candidate set a reranker depends on — and interacts with <a href="./choose-chunking-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Chunking Strategy</a>, since chunk size determines what a reranker is scoring.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../tools/model-layer/cohere.md" rel="noopener noreferrer nofollow" target="_blank">Cohere</a></li>
+<li><a href="../../projects/frameworks/haystack.md" rel="noopener noreferrer nofollow" target="_blank">Haystack</a></li>
+<li><a href="../../projects/frameworks/llamaindex.md" rel="noopener noreferrer nofollow" target="_blank">LlamaIndex</a></li>
+<li><a href="../../projects/frameworks/langchain.md" rel="noopener noreferrer nofollow" target="_blank">LangChain</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

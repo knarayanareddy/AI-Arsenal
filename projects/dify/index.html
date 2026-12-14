@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dify · AI Arsenal</title>
+    <meta name="description" content="Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/dify/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dify · AI Arsenal">
+    <meta property="og:description" content="Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/dify/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Dify · AI Arsenal">
+    <meta name="twitter:description" content="Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dify · AI Arsenal","description":"Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/dify/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Dify</h1><p class="ssg-lede">Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API</p><div class="ssg-body"><h2>Overview</h2>
+<p>An open-source platform for building LLM applications through a visual workflow builder, combining RAG pipeline construction, agent orchestration, and prompt management in a single self-hostable product.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Dify is catalogued because it is the platform most often reached for when the person who owns the prompt is not an engineer. That single fact explains both its feature set — canvas, RAG pipeline, model routing, observability — and its licence, which restricts reselling it as a service.</p>
+<h2>Architecture</h2>
+<p>Applications are built as node-based visual workflows (similar in spirit to a flowchart) connecting LLM calls, retrieval steps, tool calls, and conditional logic; the platform also exposes a backend API and SDK for embedding built workflows into external applications.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: integrates with many external vector databases and model providers as pluggable backends rather than depending on one. Downstream: none of particular note. Competing: Flowise, LangFlow, and other visual LLM-app builders; also competes indirectly with code-first frameworks like LangChain/LlamaIndex for teams choosing between low-code and code-first approaches. Complementary: can call out to vector databases (Qdrant, Milvus, Weaviate) and external APIs as workflow nodes.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install dify
+</code></pre>
+<pre><code class="language-python"># See the project's official documentation (Resources below) for a
+# runnable quickstart tailored to this framework's specific API.
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Internal tools where a non-engineer owns the prompt</strong>: the workflow canvas is the product. A support or operations team can change retrieval, add a conditional branch and ship without a deploy, which is worth more than API elegance to that buyer.</li>
+<li><strong>Self-hosted RAG over a document corpus</strong>: ingestion, chunking, retrieval and the chat surface ship together, so the alternative is stitching LangChain plus a vector store plus a UI plus an auth layer.</li>
+<li><strong>Standardising model access across a company</strong>: dozens of providers behind one credential store means teams stop pasting API keys into notebooks and spend becomes visible in one place.</li>
+<li><strong>Agent tasks with real tools</strong>: the agent sandbox runs commands, installs packages and handles files, and tools can come from the Dify Marketplace, an MCP server or your own API — the integration surface is the point.</li>
+<li><strong>Prompt iteration with a comparison view</strong>: the Prompt IDE exists so a prompt change can be evaluated against a model rather than argued about, which is a different workflow from editing a Python string.</li>
+<li><strong>Embedding chat into an existing product</strong>: every Dify app exposes a backend API, so the platform becomes the orchestration layer behind your own UI rather than the UI itself.</li>
+<li><strong>LLMOps without building dashboards</strong>: logs, annotations and per-app performance over time come with the platform, and they export to Opik, Langfuse or Arize Phoenix rather than locking the telemetry in.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Breadth in one install: workflow canvas, RAG pipeline, agent sandbox, model management, prompt IDE, evaluation annotations and observability — the integration work between these is what most teams underestimate.</li>
+<li>Docker Compose with a 2-core / 4 GiB floor is a genuinely low bar for a platform of this scope, and it means a laptop trial is realistic.</li>
+<li>Hundreds of model providers plus any OpenAI-compatible endpoint, so model choice is configuration rather than a refactor.</li>
+<li>Backend-as-a-Service: every app has an API, so Dify can sit behind an existing product instead of replacing it.</li>
+<li>Observability integrations are vendor-neutral at the evaluation layer (Opik, Langfuse, Phoenix), which is more than most platforms of this type offer.</li>
+<li>The plugin and marketplace model means tool integrations are contributed rather than maintained by your team — 159k stars worth of ecosystem is a real asset here.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The licence is not plain Apache-2.0.</strong> Dify's own licence adds conditions on top of Apache-2.0 (multi-tenant operation and logo/branding are restricted), so "open source" needs a lawyer's read before you resell it as a service. The GitHub API reports the licence as unclassified for exactly that reason.</li>
+<li><strong>It is a platform, not a library.</strong> Adopting it means owning Postgres, Redis, a vector store, several services and their upgrades; the Python-framework alternative is a dependency, not an installation.</li>
+<li><strong>The canvas is a ceiling.</strong> Anything the node types do not express becomes a code node or an external service, and the visual graph is harder to review, test and version-control than code. Teams routinely outgrow it in the direction they started from.</li>
+<li><strong>1,197 open issues.</strong> The volume is proportionate to adoption, and it also means a bug you hit is one you wait on or fix yourself; the enterprise edition is where the support contract lives.</li>
+<li><strong>Release cadence breaks upgrades.</strong> Self-hosted deployments need a migration plan between minor versions, and the community edition lags the cloud on features, so documentation and behaviour can disagree.</li>
+<li><strong>Agent quality depends on the model and the sandbox.</strong> A general workflow platform cannot tune per-corpus like a purpose-built pipeline; the sandbox also inherits the security posture you give it, which is a hardening job, not a checkbox.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>The platform-shaped alternative to the code-shaped frameworks: <code>langgraph</code> and <code>crewai</code> for orchestration you own, <code>dspy</code> if you want optimisation of prompts rather than a canvas, and <code>ragas</code> or <code>langfuse</code> for the evaluation layer Dify only partly covers. It consumes the same ingestion stack catalogued here — <code>marker</code>, <code>paddleocr</code> and <code>markitdown</code> for document parsing, <code>pgvector</code>, <code>qdrant</code> and <code>weaviate</code> for storage.</p>
+<p>Where it displaces a framework entry, the reason is almost always the same: someone who is not a Python developer needs to change the behaviour.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/langgenius/dify" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://docs.dify.ai/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

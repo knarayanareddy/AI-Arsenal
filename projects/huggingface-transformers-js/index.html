@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>transformers.js · AI Arsenal</title>
+    <meta name="description" content="Runs Transformer models in browsers and Node with ONNX Runtime Web, WebGPU, and WASM backends" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/huggingface-transformers-js/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="transformers.js · AI Arsenal">
+    <meta property="og:description" content="Runs Transformer models in browsers and Node with ONNX Runtime Web, WebGPU, and WASM backends">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/huggingface-transformers-js/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="transformers.js · AI Arsenal">
+    <meta name="twitter:description" content="Runs Transformer models in browsers and Node with ONNX Runtime Web, WebGPU, and WASM backends">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"transformers.js · AI Arsenal","description":"Runs Transformer models in browsers and Node with ONNX Runtime Web, WebGPU, and WASM backends","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/huggingface-transformers-js/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>transformers.js</h1><p class="ssg-lede">Runs Transformer models in browsers and Node with ONNX Runtime Web, WebGPU, and WASM backends</p><div class="ssg-body"><h2>Overview</h2>
+<p>transformers.js is a JavaScript and TypeScript library for running models from the Hugging Face Hub in the browser or in Node. Its core is the Transformers.js pipeline abstraction, a named task — feature-extraction, text-classification, token-classification, zero-shot-classification, translation, summarisation, fill-mask, question-answering, image-classification, object-detection, automatic-speech-recognition, text-to-speech, and more — that maps a model name to a ready-to-call pipeline. Models are fetched from the Hub in ONNX format, pre-split into encoder and decoder files, and executed through onnxruntime-web with a device selection: WebGPU where available, WASM otherwise, plus a server Node runtime that uses the same API. Inference options control the cost: dtype (q8, fp16, fp32) sets the weight precision and download size, and the quantized variants are what make a usable model small enough for a web page. A pipeline call returns preprocessed and postprocessed results, and device placement, progress callbacks for model download, and caching from the browser's Cache API are all part of the public surface.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether a model feature can leave the user's device. A server-side model is better in almost every way — bigger, faster, batched — but for some features the data simply cannot be sent, whether because it is medical, financial, private messages, or a compliance commitment. In that case the choice has historically been a keyword heuristic, which is a quality cliff. transformers.js removes the cliff by running a real Transformer checkpoint client-side, with the same weights the server would use, so the feature survives the privacy constraint at reduced capability. The second driver is latency: a classifier that runs locally returns in a few tens of milliseconds with no round trip, which is what makes a suggestion-as-you-type interface feel instant rather than sluggish.</p>
+<h2>Architecture</h2>
+<p>The pipeline runs in three stages. Tokenisation uses a JavaScript port of the model's tokenizer — WordPiece, BPE, or SentencePiece — implemented with WASM for speed, producing the token ids and attention mask. Inference calls onnxruntime-web, which exposes three execution providers: WebGPU, running compute shaders on the GPU through a browser API and covering matmul, attention, and the decoder layers for most supported models; WASM, a portable fallback that works everywhere but is slower; and a server provider in Node that uses the native onnxruntime binding. A pipeline object wires a tokenizer and a model together with the task-specific pre- and post-processing — softmax and label lookup for classification, span decoding for token classification and NER, greedy or sampling decode for generation, and chunked sliding windows for ASR — so callers get task results rather than tensors. Weights arrive from the Hub as ONNX graphs, fetched file by file with a progress callback, and cached in the browser Cache API so a repeat visit skips the download. dtype selection maps to published quantised builds, typically int8 for web use, which is what makes a few-hundred-megabyte download acceptable at all. The same pipeline and model-name API works in Node for server-side use, so code can be shared across the two.</p>
+<h2>Ecosystem Position</h2>
+<p>transformers.js is the standard browser-runtime counterpart to the Python transformers stack, competing in the browser with ONNX Runtime Web directly, with tflite and tfjs for models that have TensorFlow exports, and with WebLLM and the various WebGPU-only runtimes for text generation. Compared with calling onnxruntime-web yourself, it removes all the tokenizer and post-processing work, which is the part that is genuinely tedious and easy to get subtly wrong. Against WebLLM it is the broader, more general library with a pipeline API over many modalities rather than a generation-only runtime tuned for one family. It is not a replacement for server inference: onnxruntime in the inference-engine folder is the production path when the data can leave the device, and this is the deliberate alternative when it cannot. It is also not a model source — the checkpoints are the same Hub models, so model quality questions are answered by the model entries, not by the runtime.</p>
+<h2>Getting Started</h2>
+<p>Install and run a zero-shot classifier in the browser, with a Node fallback:</p>
+<pre><code class="language-bash">npm install @huggingface/transformers
+</code></pre>
+<pre><code class="language-js">import { pipeline } from '@huggingface/transformers';
+
+const classifier = await pipeline('zero-shot-classification',
+  'Xenova/distilbert-base-uncased-mnli', {
+    dtype: 'q8',                 // int8 weights: small enough to download
+    device: 'webgpu',            // falls back to wasm when unavailable
+    progress_callback: (p) =&gt; console.log(p.status, p.progress ?? ''),
+  });
+
+const out = await classifier('A user is tapping a card on a phone',
+  ['technology', 'finance', 'travel', 'health']);
+console.log(out.labels[0], out.scores[0]);
+</code></pre>
+<p>In Node the same call runs on the server provider; model ids prefixed <code>onnx-community/</code> or <code>Xenova/</code> are the ONNX builds meant for this runtime.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>A privacy-critical feature — health notes, finance documents, private messages — where a classifier or extractor runs entirely client-side and no user text leaves the device.</li>
+<li>In-browser search or tagging over a local corpus, embedding text with a small model and matching against vectors held in the page.</li>
+<li>A Node edge worker that classifies or transcribes short requests with one small model, avoiding a per-request round trip to a central service.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Runs real Transformer checkpoints with no server, which is the only way to keep sensitive data on device while keeping model quality.</li>
+<li>One pipeline API across many tasks and modalities, so the tokenizer and post-processing are handled rather than hand-rolled per task.</li>
+<li>Quantised builds and a WebGPU execution provider make models small enough and fast enough for a web page in practice.</li>
+<li>The same API works in the browser and in Node, so shared code and shared checkpoints span client and server.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Model size is the hard constraint: a browser download budget and a user's patience cap what runs client-side, which rules out frontier models and pushes you to small distilled variants whose accuracy is meaningfully lower. WebGPU support is uneven across browsers and GPUs, so a chunk of your users take the WASM path with much worse latency, and a fallback that silently halves your user base's performance is a product problem. Quantisation costs accuracy, and the degradation is model-specific, so you need to evaluate the q8 build rather than assume it matches fp32. There is no batching across users, since a tab is a single session, and initial model download is a real first-load cost you have to design the UX around. Backend coverage for attention and quantized operators varies by model, so some checkpoints load but do not run on WebGPU.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the browser-runtime entry in content/projects/inference-engines, and it is the onnxruntime-web counterpart to the server-side onnxruntime entry in the same folder — reading both clarifies which constraint (device, privacy, or throughput) picks the runtime. The models it loads are the same checkpoints catalogued in content/projects/foundation-models, and quantised ONNX builds are the practical bridge to the onnx entry's export story. For speech, the silero-vad and faster-whisper entries both have client-side stories, and for text generation WebLLM is the adjacent runtime worth comparing. Against a hosted API it is not an alternative on quality, only on privacy and latency, which is exactly the trade you should be making deliberately.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://huggingface.co/docs/transformers.js" rel="noopener noreferrer nofollow" target="_blank">Transformers.js documentation</a></li>
+<li><a href="https://github.com/huggingface/transformers.js" rel="noopener noreferrer nofollow" target="_blank">Transformers.js GitHub repository</a></li>
+<li><a href="https://onnxruntime.ai/docs/tutorials/web/" rel="noopener noreferrer nofollow" target="_blank">ONNX Runtime Web documentation</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (16,329 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG vs Fine-Tuning: Knowledge Injection vs Behavior Adaptation · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/rag-vs-fine-tuning/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RAG vs Fine-Tuning: Knowledge Injection vs Behavior Adaptation · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/rag-vs-fine-tuning/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RAG vs Fine-Tuning: Knowledge Injection vs Behavior Adaptation · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RAG vs Fine-Tuning: Knowledge Injection vs Behavior Adaptation · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/rag-vs-fine-tuning/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RAG vs Fine-Tuning: Knowledge Injection vs Behavior Adaptation</h1><div class="ssg-body"><h2>Overview</h2>
+<p>This is one of the most common and consequential AI system design decisions, and it is frequently made incorrectly because the two options solve different problems that are easy to conflate: RAG injects knowledge into a model's context at query time; fine-tuning changes the model's underlying behavior. Getting this fork wrong is expensive in a specific way — fine-tuning to solve a knowledge-freshness problem produces a system that needs constant retraining, while adding RAG to solve a behavior/formatting problem produces a system that never actually fixes the underlying issue no matter how much context you retrieve.</p>
+<h2>The Decision</h2>
+<p>Separate the question "what is failing?" into two categories before choosing an approach: <strong>factual gaps</strong> (the model doesn't know something, or what it knows is outdated or private) point to RAG; <strong>behavioral gaps</strong> (the model knows the right facts but expresses them in the wrong format, tone, or fails a narrow repeated task) point to fine-tuning. Most production systems that need both eventually run RAG and fine-tuning together — a fine-tuned model that has learned the target output format and tone, retrieving from a RAG pipeline for facts — but validate each half independently before combining them, since a hybrid system's failures are harder to attribute to a single cause.</p>
+<h2>Decision Framework</h2>
+<p>The Mermaid flowchart in this entry's frontmatter (<code>decision_tree</code>) encodes the full branching logic; the plain-language walkthrough is:</p>
+<ol>
+<li>Identify whether the actual failure is a <strong>knowledge</strong> problem or a <strong>behavior</strong> problem — this single question resolves the fork for the large majority of cases.</li>
+<li>If it's a knowledge problem: check how frequently the underlying facts change. Anything that changes daily-to-weekly makes RAG close to mandatory, because no realistic fine-tuning cadence can keep pace. For static or slow-changing knowledge, first check whether your retrieval quality is actually good on a held-out eval set — if it's mediocre, the fix is better parsing/chunking/reranking, not switching to fine-tuning.</li>
+<li>If it's a behavior problem: check your labeled example count <em>before</em> assuming fine-tuning is out of reach. Under ~200 examples, prompting plus few-shot examples first is both cheaper and often good enough. Between 200-2,000 examples, LoRA fine-tuning for narrow style/format adaptation is realistic. At 5,000+ examples, broader instruction or domain adaptation becomes viable.</li>
+<li>If both knowledge and behavior are wrong, use both approaches together, but evaluate each independently first.</li>
+</ol>
+<p>The core tradeoff matrix (condensed from the frontmatter <code>approaches[].tradeoffs</code>):</p>
+<p>| Dimension | RAG | Fine-Tuning (LoRA/QLoRA) |
+|---|---|---|
+| Adds new/private/frequently-changing knowledge | Excellent | Poor fit — requires retraining per update |
+| Changes tone/style/output format | Poor-to-medium (prompt engineering can partially compensate) | Excellent |
+| Requires labeled examples | No (needs a corpus, not labels) | Yes, 200+ realistically |
+| Adds inference-time latency | Yes (retrieval round-trip) | No |
+| Supports citations/source verification | Yes | No |
+| Per-tenant/per-query customization | Yes (swap the retrieval corpus) | No (one fine-tune serves everyone identically) |
+| Typical 2026-era cost for a first attempt | Near-zero with a local embedding model; hosted reranking adds cents per 1K queries | $0-$5 in GPU time for a 7-8B LoRA/QLoRA run on 5K examples (free-tier Colab T4 to rented A100), per current provider pricing |</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>RAG.</strong> The knowledge lives outside the model, in a retrieval index. This makes RAG the correct default whenever facts change faster than a retraining cycle, when users need to verify an answer against a cited source, or when the same model needs to serve genuinely different, isolated knowledge per tenant. Its ceiling is retrieval quality, not model capability — a system with perfect retrieval and a mediocre model usually outperforms a system with excellent generation and poor retrieval, which is why <a href="../../tips-and-tricks/rag-and-retrieval/measure-retrieval-recall-before-answer-quality.md" rel="noopener noreferrer nofollow" target="_blank">Measure Retrieval Recall Before Blaming Answer Quality</a> exists as its own tip. See <a href="../../build-examples/rag-systems/starter-basic-rag-chatbot.md" rel="noopener noreferrer nofollow" target="_blank">Basic RAG Chatbot</a> for what a minimal RAG implementation actually involves, and <a href="../../build-examples/rag-systems/intermediate-production-rag-api.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG API</a> for the production-shaped version.</p>
+<p><strong>Fine-Tuning (LoRA/QLoRA).</strong> LoRA freezes the base model and trains small, low-rank adapter matrices injected into specific layers (typically the attention projections), reducing trainable parameters by orders of magnitude versus full fine-tuning; QLoRA additionally quantizes the frozen base model to 4-bit precision, cutting GPU memory requirements roughly 4x at a modest (10-20 percentage point) quality cost versus full-precision LoRA. As of 2026-07, tooling built specifically around this workflow (<a href="../../tools/model-layer/unsloth.md" rel="noopener noreferrer nofollow" target="_blank">Unsloth</a>, <a href="../../tools/model-layer/axolotl.md" rel="noopener noreferrer nofollow" target="_blank">Axolotl</a>, Hugging Face <a href="../../tools/model-layer/peft.md" rel="noopener noreferrer nofollow" target="_blank">PEFT</a>) makes a first fine-tuning run achievable by a single engineer in an afternoon, on a free-tier or rented single GPU, for single-digit dollar amounts — a fundamentally different cost/complexity profile than full-parameter fine-tuning, which still requires tens of thousands of examples and meaningfully more compute to justify.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Fine-tuning to fix a knowledge gap instead of a behavior gap.</strong> The fine-tuned facts become stale the moment reality changes, and there is no way to update just the knowledge without a full retrain — this is the single most common misapplication of this fork.</li>
+<li><strong>Adding RAG to fix inconsistent output formatting.</strong> Retrieval does nothing to make responses more structurally consistent; that is a fine-tuning or structured-output problem, and teams that don't recognize this can spend weeks prompt-engineering around a problem retrieval cannot solve.</li>
+<li><strong>Assuming fine-tuning still requires 100K+ examples and weeks of compute.</strong> This was a reasonable assumption in the full-fine-tuning era but is now a genuinely outdated one that causes teams to rule out a viable, cheap option — see "When This Guidance Might Be Outdated" below.</li>
+<li><strong>Building the RAG+fine-tuning hybrid as a first attempt.</strong> Hybrid systems are harder to debug (a wrong answer could stem from either half), so validate each approach independently against its own eval set before combining them.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>The <code>evolving</code> confidence rating on this entry reflects two specific, active shifts as of 2026-07: (1) fine-tuning cost and minimum-viable-dataset-size have both dropped sharply and repeatedly over the last two years as LoRA/QLoRA tooling matured — the numeric thresholds in this entry (200/2,000/5,000+ examples; $0-$5 per training run) should be re-verified every 6-12 months against current provider pricing and current versions of Unsloth/Axolotl, not assumed to hold indefinitely; (2) long-context models are shrinking the set of problems where RAG is strictly necessary versus "put the whole corpus in context," which shifts the RAG side of this decision for smaller corpora specifically — if your corpus fits comfortably in a frontier model's context window and cost is not the binding constraint, re-evaluate whether RAG's operational complexity is still justified versus a long-context approach before defaulting to RAG for a small, static corpus.</p>
+<h2>Related Decisions</h2>
+<p>Model choice (<a href="../model-selection/choose-llm.md" rel="noopener noreferrer nofollow" target="_blank">Which LLM Should I Use?</a>) interacts with this decision: some models fine-tune more predictably than others, and RAG performance depends heavily on the generation model's ability to follow retrieved context faithfully. Vector database choice (<a href="../data-strategy/choose-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">Choose a Vector Database</a>) is a downstream decision that only applies once RAG (or the hybrid) is chosen.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../projects/frameworks/llamaindex.md" rel="noopener noreferrer nofollow" target="_blank">LlamaIndex</a></li>
+<li><a href="../../projects/frameworks/langchain.md" rel="noopener noreferrer nofollow" target="_blank">LangChain</a></li>
+<li><a href="../../projects/benchmarks-and-evals/ragas-rag-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">Ragas for RAG Evaluation</a></li>
+<li><a href="../../tools/model-layer/unsloth.md" rel="noopener noreferrer nofollow" target="_blank">Unsloth</a></li>
+<li><a href="../../tools/model-layer/axolotl.md" rel="noopener noreferrer nofollow" target="_blank">Axolotl</a></li>
+<li><a href="../../tools/model-layer/peft.md" rel="noopener noreferrer nofollow" target="_blank">PEFT</a></li>
+<li><a href="../../build-examples/rag-systems/starter-basic-rag-chatbot.md" rel="noopener noreferrer nofollow" target="_blank">Basic RAG Chatbot</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

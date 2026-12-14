@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phi-4 · AI Arsenal</title>
+    <meta name="description" content="Microsoft small language model family optimized for efficient reasoning and local-friendly deployment" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/phi-4/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Phi-4 · AI Arsenal">
+    <meta property="og:description" content="Microsoft small language model family optimized for efficient reasoning and local-friendly deployment">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/phi-4/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Phi-4 · AI Arsenal">
+    <meta name="twitter:description" content="Microsoft small language model family optimized for efficient reasoning and local-friendly deployment">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Phi-4 · AI Arsenal","description":"Microsoft small language model family optimized for efficient reasoning and local-friendly deployment","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/phi-4/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Phi-4</h1><p class="ssg-lede">Microsoft small language model family optimized for efficient reasoning and local-friendly deployment</p><div class="ssg-body"><h2>Overview</h2>
+<p>A 14-billion-parameter dense language model from Microsoft Research, released in December 2024, distinguished by a training approach that emphasizes large-scale synthetic data generation over raw dataset scale to maximize reasoning performance per parameter.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The case for Phi-4 rests on its documentation and observed adoption rather than on a controlled comparison here, so the sections below state what it claims to do and what adopting it would commit you to.</p>
+<h2>Architecture</h2>
+<p>A dense decoder-only transformer following the phi-3-medium architecture with modifications: tiktoken tokenizer (100,352 vocabulary) for improved multilingual support, full attention across a 4K context (rather than phi-3-medium's 2K sliding window), later extended to 16K context during a midtraining phase. Trained on approximately 10 trillion tokens with synthetic data constituting the bulk of training data, generated via diverse techniques targeting reasoning-focused tasks, using 1,920 H100 GPUs over 21 days with supervised fine-tuning and direct preference optimization.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: builds directly on the phi-3-medium architecture. Downstream: supported by Hugging Face Transformers, Ollama, and llama.cpp; the phi-cookbook project (also in this catalog) is Microsoft's own companion resource for building applications on Phi models. Competing: Llama 3 8B, Qwen 2.5 14B, Gemma at similar parameter scale — Phi-4 specifically targets outperforming larger models on reasoning benchmarks rather than competing on raw scale.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install transformers accelerate
+</code></pre>
+<pre><code class="language-python">from transformers import pipeline
+
+# Phi-4 weights are published under the microsoft org on Hugging Face (see Resources).
+generate = pipeline("text-generation", model="microsoft/phi-4")
+print(generate("Explain retrieval augmented generation in one sentence.", max_new_tokens=64)[0]["generated_text"])
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Depending on it safely</strong>: the work is the boundary — which calls go through Phi-4, what happens when it is slow, and what your system does instead, since those three answers determine whether adopting it is cheap or expensive.</li>
+<li><strong>What the Phi-4 scenarios have in common</strong>: each turns on licence, context behaviour or hosting — the constraints a set of weights does not negotiate away.</li>
+<li><strong>Before committing</strong>: pick the criterion that would make you abandon this choice, write it down, and check it against a representative slice of your own data — a catalog entry can tell you what is claimed, only a run tells you what is true.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Beyond the headline description, Phi-4's architecture section is the honest source: a dense decoder-only transformer following the phi-3-medium architecture with modifications: tiktoken tokenizer (100,352 vocabulary) for improved multilingual support, full attention across a 4K context (rather than phi-3-medium's 2K sliding window), later extended to 16K context during a midtraining phase. Trained on approximately 10 trillion tokens with synthetic data constituting the bulk of training data, generated via diverse techniques targeting reasoning-focused tasks, using 1,920 H100 GPUs over 21 days with supervised fine-tuning and direct preference optimization.</li>
+<li>It is a foundation-model entry in this catalog, so the comparison that matters is against the other foundation-model projects rather than against projects in adjacent phases.</li>
+<li>Maturity is recorded as production, so the interface is treated as stable enough to build against — which still says nothing about behaviour at your load, and that is the gap to measure.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The cost this entry cannot quantify for you is operational: the Phi-4 footprint at your data volume, the failure modes of its dependencies, and who is on call when it degrades.</li>
+<li>Nothing in this entry substitutes for running Phi-4 against your own data; the specifics that decide adoption — your corpus, your latency budget, your ops capacity — are not represented here.</li>
+<li>No alternative is catalogued alongside Phi-4 here, so the entry cannot tell you what it is better than; treat that absence as a gap in the comparison rather than as a verdict.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>As a foundation-model entry this documents the Phi-4 weights and its synthetic-data training approach, not serving. At 14B dense it runs comfortably on a single modern GPU — pair it with an inference stack from <a href="../../tools/serving-and-deployment/_index.md" rel="noopener noreferrer nofollow" target="_blank">content/tools/serving-and-deployment/</a> and <a href="../../tools/model-layer/_index.md" rel="noopener noreferrer nofollow" target="_blank">content/tools/model-layer/</a>; see the phi-cookbook entry for build recipes.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://huggingface.co/microsoft/phi-4" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://huggingface.co/microsoft/phi-4" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

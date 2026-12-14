@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LanceDB · AI Arsenal</title>
+    <meta name="description" content="Embedded multimodal lakehouse on the Lance columnar format, with vector, full-text and SQL search in one engine" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/lancedb/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LanceDB · AI Arsenal">
+    <meta property="og:description" content="Embedded multimodal lakehouse on the Lance columnar format, with vector, full-text and SQL search in one engine">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/lancedb/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LanceDB · AI Arsenal">
+    <meta name="twitter:description" content="Embedded multimodal lakehouse on the Lance columnar format, with vector, full-text and SQL search in one engine">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LanceDB · AI Arsenal","description":"Embedded multimodal lakehouse on the Lance columnar format, with vector, full-text and SQL search in one engine","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/lancedb/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LanceDB</h1><p class="ssg-lede">Embedded multimodal lakehouse on the Lance columnar format, with vector, full-text and SQL search in one engine</p><div class="ssg-body"><h2>Overview</h2>
+<p>LanceDB is an embedded retrieval library built on the Lance columnar format, positioned as a multimodal lakehouse for AI applications. You store vectors alongside their payloads and the underlying multimodal data - text, images, video, point clouds - in one table, and you can query it three ways: vector similarity search, full-text search, and SQL. The project advertises searching billions of vectors in milliseconds with state-of-the-art indexing, and lists zero-copy operations, automatic versioning, and GPU acceleration for building a vector index as first-class features. It runs locally or in your own cloud with no vendor lock-in, and there is a hosted enterprise product for teams that want managed scale. SDKs exist for Python, TypeScript and Rust, plus a REST API, with integrations for LangChain, LlamaIndex, Apache Arrow, pandas, Polars and DuckDB.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is index proliferation. A multimodal RAG system that uses a dedicated vector database, a separate keyword engine and a relational store for metadata ends up with three things to keep consistent, and every ingestion is a three-way write. Putting all of it in one columnar table means the vector and the text that describes it cannot disagree, and the SQL path means structured filters do not need a bolted-on filtering layer. The second decision is operational: automatic versioning and zero-copy operations mean a bad re-index is a branch away rather than an afternoon, which matters more for a large corpus than raw query latency.</p>
+<h2>Architecture</h2>
+<p>The storage layer is the Lance columnar format, a layout designed for random access and column pruning, which is what makes both zero-copy updates and predicate pushdown into a scan possible. A table holds the vector column, the payload, and the multimodal blobs in the same row-oriented structure, and the three query modes are projections over that one table rather than separate indexes. Indexing is a separate build step with GPU acceleration available, so an unindexed table is queryable by brute force and becomes fast after the build. Versioning is automatic at the table level, so a write produces a new version and a read pins one. The client SDKs are thin wrappers over the Rust core, and the ecosystem integrations hand the table to existing dataframe and chain tooling rather than requiring a new data path.</p>
+<h2>Ecosystem Position</h2>
+<p>LanceDB competes with the dedicated vector databases in the same folder - qdrant, milvus, zdrant-adjacent chroma - and the differentiator is that those store a vector plus a payload and leave the original multimodal data in object storage, while this keeps it all in the columnar table. It overlaps with duckdb and polars on the analytical side, since Lance is a columnar format you can query, but LanceDB is the retrieval engine rather than the general query engine. Compared with chroma in content/projects/data-and-retrieval, which is the easy local option, LanceDB is the one you pick when the corpus is multimodal and large. It complements rather than replaces the ingestion tools such as crawl4ai, which produce the content you are storing, and the embedding models in content/projects/model-layer that produce the vectors.</p>
+<h2>Getting Started</h2>
+<p>Install the Python SDK, create a table, and query it with a vector plus an SQL filter in the same call:</p>
+<pre><code class="language-bash">pip install lancedb
+</code></pre>
+<pre><code class="language-python">import lancedb
+
+db = lancedb.connect("./lancedb")
+table = db.create_table("vectors", data=[{"vector": [0.1, 0.2], "text": "hello"}])
+table.search([0.1, 0.2]).where("text LIKE '%hello%'", prefilter=True).limit(5).to_pandas()
+</code></pre>
+<p>The quickstart doc covers the TypeScript and Rust SDKs as well; all three are documented in the README's interface table.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Multimodal retrieval: keep the embedding, the caption, the image and the metadata in one row so a similarity search returns the asset and not just a vector.</li>
+<li>Hybrid filtering: apply a structured predicate as a prefilter alongside a vector query, so tenant, date or category constraints are not bolted on afterwards.</li>
+<li>Repeatable re-indexing: rebuild an index or correct an embedding model against a table version, and roll back if the new one is worse.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One table answers vector, full-text and SQL queries, so metadata filters and similarity search are the same query rather than a join across two systems.</li>
+<li>Multimodal payloads are first-class, so the original image or video lives with its embedding rather than in a separate bucket with a key.</li>
+<li>Automatic versioning and zero-copy operations make a destructive re-index a reversible action.</li>
+<li>GPU-accelerated index building, plus Arrow interop with pandas, Polars and DuckDB for zero-copy handoff.</li>
+</ul>
+<h2>Limitations</h2>
+<p>It is an embedded library, so the scaling story is about the format and the index rather than a distributed cluster - the hosted product is a separate thing with a different operational model. The Rust core means a native build in your dependency tree, which some deployment targets and serverless environments make awkward. Peak query throughput claims about billions of vectors come with the vendor's benchmarks rather than an independent evaluation, and index build time is a real cost when the embedding model changes. Full-text search is a feature of the format rather than a deeply tuned search engine, so lexical relevance tuning is more limited than a dedicated inverted-index system.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval phase entry and the embedded counterpoint to the server-based vector stores in the same folder - qdrant, milvus - which you would choose for multi-writer distributed workloads. It sits alongside duckdb and polars in that folder because the columnar substrate is shared, and it is the retrieval layer rather than the general query engine. Upstream sit the ingestion tools in content/tools/data-ingestion that fetch and parse documents, and the embedding models in content/projects/model-layer that fill the vector column. If you are evaluating retrieval quality rather than storage design, the eval tooling in content/projects/benchmark-and-eval is where to measure recall on your own corpus.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/lancedb/lancedb" rel="noopener noreferrer nofollow" target="_blank">GitHub - lancedb/lancedb</a></li>
+<li><a href="https://lancedb.com/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://lancedb.github.io/lancedb/" rel="noopener noreferrer nofollow" target="_blank">Python SDK reference</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

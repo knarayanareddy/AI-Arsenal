@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hnswlib · AI Arsenal</title>
+    <meta name="description" content="Header-only C++ HNSW implementation with Python bindings, tunable memory versus recall, and no server or daemon" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/nmslib-hnswlib/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="hnswlib · AI Arsenal">
+    <meta property="og:description" content="Header-only C++ HNSW implementation with Python bindings, tunable memory versus recall, and no server or daemon">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/nmslib-hnswlib/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="hnswlib · AI Arsenal">
+    <meta name="twitter:description" content="Header-only C++ HNSW implementation with Python bindings, tunable memory versus recall, and no server or daemon">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"hnswlib · AI Arsenal","description":"Header-only C++ HNSW implementation with Python bindings, tunable memory versus recall, and no server or daemon","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/nmslib-hnswlib/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>hnswlib</h1><p class="ssg-lede">Header-only C++ HNSW implementation with Python bindings, tunable memory versus recall, and no server or daemon</p><div class="ssg-body"><h2>Overview</h2>
+<p>hnswlib is a header-only C++ implementation of the Hierarchical Navigable Small World graph index, exposed to Python through pybind11. Building an index takes a dimensionality, a max element count, a similarity metric such as cosine, inner product, or Euclidean, and the two graph parameters M and efConstruction, where M sets the number of bidirectional links per node and efConstruction the size of the candidate list during insertion. Queries take efSearch, the beam width, and return the k nearest neighbours with their labels and distances. The library supports adding and updating elements after construction, persists to a binary file, and marks elements for removal, so an incremental build is normal. Search is a best-first beam across the graph's layers, with a decaying hop distribution in the upper layers providing long-range links.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it resolves is whether a retrieval feature needs a database. For a fixed corpus embedded once and queried by one service, a vector database is a distributed-systems cost with no benefit, and the in-process index is both faster, because there is no network hop or serialization, and cheaper. The library also exposes the two knobs that actually determine retrieval quality, M and efConstruction at build time and efSearch at query time, so you can quantify the recall and memory trade-off for your own corpus instead of accepting a default. That measurability is what makes it a good baseline to beat before you pay for a vector service.</p>
+<h2>Architecture</h2>
+<p>The index is a multi-layer proximity graph. Layer zero holds every element; higher layers hold a geometrically decaying subset reachable through long links, and a search starts at the top layer, greedily descending by distance until it reaches layer zero, where it runs a best-first beam search of width efSearch. Neighbour selection uses the heuristic from the HNSW paper rather than raw distance, which avoids clusters of mutually near duplicates in the graph and is why recall holds up with smaller M than naive linking would need. Storage is flat contiguous arrays sized at construction, so a max count of half the intended size is chosen up front since growing the graph means rebuilding. Construction is single-threaded per element insertion in the reference implementation, so build time scales with corpus size and M rather than with available cores.</p>
+<h2>Ecosystem Position</h2>
+<p>hnswlib is a standalone index rather than a competitor to Qdrant, Milvus, Weaviate, or pgvector on service features, but it competes directly with FAISS and with the index implementations bundled inside those servers, since any of them can be swapped for it and the recall-versus-memory curve is broadly comparable. It is an alternative to a vector database when the whole corpus fits in one process's RAM and the workload is a single writer with many readers. It is not a substitute for LanceDB or a columnar system when you need scan filters, deletions with compaction, or a durable write path, because a header-only graph has no write-ahead log and no merge. Compared to pgvector it wins on query latency and memory at large scale and loses on every operational property, including backups, replication, and SQL integration.</p>
+<h2>Getting Started</h2>
+<p>Install the wheel or compile the header, then build and query an index:</p>
+<pre><code class="language-bash">pip install hnswlib
+# or build from source: git clone https://github.com/nmslib/hnswlib &amp;&amp; cd hnswlib &amp;&amp; pip install .
+</code></pre>
+<pre><code class="language-python">import numpy as np, hnswlib
+
+dim, n = 768, 200_000
+data = np.random.random((n, dim)).astype(np.float32)
+labels = np.arange(n)
+
+index = hnswlib.Index(space="cosine", dim=dim)
+index.init_index(max_elements=n, M=16, ef_construction=200)  # M and efConstruction set recall vs memory
+index.add_items(data, labels, num_threads=-1)
+index.set_ef(64)                                          # efSearch tunes query recall
+
+neighbors, distances = index.knn_query(data[:3], k=10)
+index.save_index("vectors.hnsw")
+</code></pre>
+<pre><code class="language-python"># restore and grow incrementally
+index2 = hnswlib.Index(space="cosine", dim=dim)
+index2.load_index("vectors.hnsw", max_elements=n * 2)
+index2.mark_deleted(17); index2.add_items(new_data, new_labels)
+</code></pre>
+<p>Use <code>num_threads=-1</code> for every core on the build step; it is the single biggest build-time lever.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>In-application semantic search over a corpus that fits comfortably in one process, such as a code index, a note archive, or a product catalog snapshot.</li>
+<li>A retrieval-quality experiment, where sweeping efSearch against measured recall gives you the curve a production index choice depends on.</li>
+<li>A model-serving process that already loads embeddings and can host the index with no extra network hop, which keeps retrieval on the same host as generation.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Fast queries with no serialization or network cost, since search happens in the same address space as the caller.</li>
+<li>Explicit control of M, efConstruction, and efSearch, making the recall-versus-memory trade-off measurable on your own corpus.</li>
+<li>Header-only C++ with lightweight pybind11 bindings, so it builds in seconds and adds almost no dependency weight.</li>
+<li>Supports incremental add, delete marking, and on-disk persistence without requiring a separate service process.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The flat storage means the index must be sized at build time, and exceeding the initial capacity forces a rebuild, which is a real problem when your corpus is still growing. There is no durability story: no write-ahead log, no atomic crash recovery, and no replication, so a restart reloads a file you are responsible for backing up. Metadata filtering, which almost every production RAG stack needs, is not supported and usually gets approximated by over-fetching and filtering in application code, which wastes recall. Construction is largely single-threaded, so a billion-vector build is a long job, and the library holds everything in RAM with no memory-mapped option.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval phase entry in the vector-databases subcategory, and it is the lowest-operations option there, sitting alongside Qdrant, Milvus, and pgvector rather than beside them as an equal service. Its output is the nearest-neighbour candidate set that the RAG entries consume, so a ColBERT or ColPali style late-interaction setup changes what you feed into it but not the index interface. The model entries in foundation-models determine the embedding dimensionality, which is a parameter you must fix before building anything here.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/nmslib/hnswlib" rel="noopener noreferrer nofollow" target="_blank">hnswlib GitHub repository</a></li>
+<li><a href="https://arxiv.org/abs/1603.09320" rel="noopener noreferrer nofollow" target="_blank">HNSW paper, Malkov and Yashunin</a></li>
+<li><a href="https://qdrant.tech/documentation/concepts/indexing/" rel="noopener noreferrer nofollow" target="_blank">Qdrant documentation on HNSW tuning, as a comparison point</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (5,334 stars, last commit 2026-09-15, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

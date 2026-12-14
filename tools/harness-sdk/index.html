@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harness SDK · AI Arsenal</title>
+    <meta name="description" content="Dual-language SDK for stateful agent harnesses with MCP tooling and multi-cloud model failover" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/harness-sdk/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Harness SDK · AI Arsenal">
+    <meta property="og:description" content="Dual-language SDK for stateful agent harnesses with MCP tooling and multi-cloud model failover">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/harness-sdk/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Harness SDK · AI Arsenal">
+    <meta name="twitter:description" content="Dual-language SDK for stateful agent harnesses with MCP tooling and multi-cloud model failover">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Harness SDK · AI Arsenal","description":"Dual-language SDK for stateful agent harnesses with MCP tooling and multi-cloud model failover","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/harness-sdk/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Harness SDK</h1><p class="ssg-lede">Dual-language SDK for stateful agent harnesses with MCP tooling and multi-cloud model failover</p><div class="ssg-body"><h2>Overview</h2>
+<p>Harness SDK treats the agent as something it runs, not something it is. The SDK supplies the execution environment — the control loop, state machine, memory handling, tool dispatch and model routing — and the application supplies the agent's instructions and tools. That inversion is the point: when the harness owns the loop, pausing a run, replaying a step and switching provider mid-flight become supported operations rather than framework internals you reach into.</p>
+<p>It ships as two SDKs with the same surface, Python and TypeScript, so the same agent pattern can run in a data pipeline and a Node service without two incompatible mental models.</p>
+<p>Tool execution is standardised through Model Context Protocol, which decouples the tool catalogue from the model provider and keeps a growing set of integrations usable across agents.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal separates orchestration frameworks by how much they decide for you. At one end an agent is a config file; at the other it is a graph you draw. Harness SDK sits at the explicit end while still providing the operational furniture — retries, failover, state persistence — that teams otherwise rebuild.</p>
+<p>It is also the entry that makes the two-runtime question concrete. Most catalogued options are Python-only, which turns a polyglot organisation into one where every AI feature needs a Python service.</p>
+<h2>Key Features</h2>
+<ul>
+<li>A stateful harness interface over the execution lifecycle, including step-level pause, resume and inspection.</li>
+<li>Native MCP client behaviour, so any local or remote MCP server becomes a tool source without custom glue.</li>
+<li>Provider routing across OpenAI, Anthropic and Bedrock with failover, rate-limit handling and runtime switching.</li>
+<li>Structured context and memory management intended to stop context bloat across long multi-turn runs.</li>
+<li>Typed SDKs in Python and TypeScript with matching API contracts.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The harness owns a run: it assembles the prompt from instructions, memory and the current turn, selects a provider, executes the model call, dispatches any tool requests through MCP clients, and commits the resulting state transition. Because each step is a committed transition, an interrupted run resumes from the last completed step rather than restarting the conversation, and a debugging session can single-step the same run.</p>
+<p>Provider selection is a routing decision inside the harness, so a rate limit or outage triggers a fallback rather than an exception. MCP sits between the agent and its tools, which means the tool's transport — stdio locally, HTTP remotely — is the harness's problem, not the agent author's.</p>
+<h2>Getting Started</h2>
+<p>Define one tool against an MCP server and run a single agent with a step budget, then inspect the committed transitions; that exercise shows whether the harness's granularity matches how you intend to debug. Add the second runtime only after the first is working, since parity is the feature that most benefits from a reference implementation you already understand.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>A Node backend and a Python batch job running the same support-triage agent, with one tool contract shared through MCP.</li>
+<li>Long-running research or migration tasks that must survive pod restarts, resuming from the last committed step.</li>
+<li>Multi-cloud deployments where Bedrock is primary and a hosted provider is the fallback during regional incidents.</li>
+<li>Security-sensitive workflows that pause for human approval at a specific transition instead of running to completion.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Owning the loop is what makes deterministic replay and step debugging possible; frameworks that hide it cannot offer either.</li>
+<li>MCP as the tool boundary means the integration catalogue grows independently of the SDK release cycle.</li>
+<li>Dual-runtime parity removes the "which team owns the Python service" negotiation from polyglot organisations.</li>
+<li>Provider failover is built into routing, so model outages degrade throughput rather than stopping the workload.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Explicit control means explicit code: a first agent needs drivers, tools, state and memory wired by hand before it does anything.</li>
+<li>The framework is beta and moving, so version pinning and upgrade testing are a standing cost.</li>
+<li>Distributed state synchronisation adds latency and invites race conditions unless persistence and locking are designed deliberately.</li>
+<li>It supplies execution, not opinion: teams expecting ready-made agent behaviours will find it thin.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Persist harness state in the same store as the rest of your application so resumption shares the operational story, and give every run an identifier that appears in logs and traces. Expose tools through MCP servers owned by the teams that maintain the underlying system; that keeps credentials and rate limits inside the owning service. For approval gates, model the pause as a transition the harness can hold indefinitely rather than a blocking call in the agent.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/strands-agents/harness-sdk" rel="noopener noreferrer nofollow" target="_blank">GitHub — strands-agents/harness-sdk</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The entry follows the project's own documentation; no independent production deployment is recorded, and beta status makes the interface a moving target. The property worth verifying first is parity — whether a non-trivial agent really behaves the same on both runtimes.</p>
+</div></article></div>
+  </body>
+</html>

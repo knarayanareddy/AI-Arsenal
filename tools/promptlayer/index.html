@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptLayer · AI Arsenal</title>
+    <meta name="description" content="Closed-source platform pairing production tracing with a prompt registry — versions, release labels and review, plus Tables for datasets and evals" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/promptlayer/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PromptLayer · AI Arsenal">
+    <meta property="og:description" content="Closed-source platform pairing production tracing with a prompt registry — versions, release labels and review, plus Tables for datasets and evals">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/promptlayer/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="PromptLayer · AI Arsenal">
+    <meta name="twitter:description" content="Closed-source platform pairing production tracing with a prompt registry — versions, release labels and review, plus Tables for datasets and evals">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PromptLayer · AI Arsenal","description":"Closed-source platform pairing production tracing with a prompt registry — versions, release labels and review, plus Tables for datasets and evals","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/promptlayer/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>PromptLayer</h1><p class="ssg-lede">Closed-source platform pairing production tracing with a prompt registry — versions, release labels and review, plus Tables for datasets and evals</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> A hosted prompt registry with a review workflow, attached to production tracing — the differentiator is the approval trail, not the logging.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>PromptLayer sits where prompt engineering gets messy: a prompt changes weekly, several people have opinions about it, and nobody can say afterwards which wording produced the output a customer complained about.</p>
+<p>The product is organised as three surfaces. Observability captures requests, responses, metadata, cost, latency and feedback in a timeline, either through its own SDKs or by ingesting OpenTelemetry. Tables turns that traffic into datasets you can score, so an experiment is evaluated against real examples rather than invented ones. The Prompt Registry versions prompts with labels and release state, so a candidate is drafted, reviewed and then promoted — and the version in use is recorded in the traces it produces.</p>
+<p>Around those sit workflows, webhook events on registry changes, an MCP surface for agents and a documented self-hosted deployment. The service is closed source; the Python and TypeScript SDKs are published in a public repository.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most LLM observability products treat prompts as a string in the trace. PromptLayer treats them as the artifact under change control, and that framing produces a different feature set: labels for released versus candidate versions, reviewer approval, webhook events when a version changes, and an API that fetches the released prompt at runtime rather than the one compiled into the deploy.</p>
+<p>That matters for a specific organisational situation — the one where a product manager, a domain expert or a support lead owns prompt wording while an engineer owns the service. In that arrangement, shipping a prompt through a code review is a bottleneck everyone resents, and shipping it by editing a config is an unreviewed change to production behaviour. A registry with a review step is the compromise, and PromptLayer's implementation of it is the most direct in this catalog.</p>
+<p>The second reason is measurement. Prompt A/B tests that rely on intuition are the norm; Tables plus scoring makes the comparison explicit and repeatable, which is the only way a prompt decision survives a reorganisation.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Prompt Registry with versions and labels</strong>: immutable versions, mutable release labels (<code>prod</code>, <code>staging</code>), so traffic resolves a label rather than a hardcoded string.</li>
+<li><strong>Review and approval state</strong>: prompts have a lifecycle that includes review, which is what makes a non-engineer's change auditable.</li>
+<li><strong>Production tracing</strong>: requests, responses, metadata, token cost and latency in one timeline, via SDKs or OpenTelemetry ingest.</li>
+<li><strong>Tables for datasets and evals</strong>: collect real requests into a dataset, score them programmatically or by hand, and compare versions against the same set.</li>
+<li><strong>Scores and feedback API</strong>: attach numeric or boolean judgements from code, reviewers or end users, which is what turns traces into evaluation data.</li>
+<li><strong>Webhook events on registry changes</strong>: notify CI, a deploy pipeline or Slack when a prompt version is released.</li>
+<li><strong>Runtime prompt fetch</strong>: retrieve the released version through the API or SDK, so a prompt change does not require a redeploy.</li>
+<li><strong>Python and TypeScript SDKs</strong> in a public repository, with framework integrations alongside.</li>
+<li><strong>MCP surface</strong> for agent-driven workflows, so a coding agent can read and propose prompt changes.</li>
+<li><strong>OpenTelemetry ingest</strong> alongside the native SDK, which is the hedge against a proprietary tracing format.</li>
+<li><strong>Documented self-hosted deployment</strong> for organisations that cannot send prompts and traces to a third party.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>At the centre is a server-side registry: prompts are stored as templates with a version history, labels point at versions, and an API resolves <code>(prompt name, label)</code> to the current template plus metadata. Traces carry the resolved version identifier, which is the mechanism that makes "which prompt produced this output" answerable weeks later.</p>
+<p>Instrumentation has two paths. The native SDK wraps provider clients and records requests, responses, cost and metadata with minimal code change; OpenTelemetry ingest accepts OTLP spans from anything already emitting them, so an application instrumented for another backend can still send its LLM spans here.</p>
+<p>Evaluation lives in Tables: rows are requests or imported examples, columns are inputs, outputs and scores, and a run applies a scorer across a dataset. Comparing two versions means running the same table against both and looking at the score distribution — unglamorous, and the only trustworthy way to choose.</p>
+<p>Because the store is proprietary, the exit cost is the historical data: traces, scores and version history do not port to another product. The SDK-side integration is thin enough to remove in a day; the analysis you have already done is not.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install promptlayer
+</code></pre>
+<pre><code class="language-python">import os
+from promptlayer import PromptLayer
+
+os.environ["PROMPTLAYER_API_KEY"] = "pl_..."
+pl = PromptLayer()
+
+# fetch the version currently labelled prod, with template variables filled
+prompt = pl.templates.get("support-reply", label="prod", input_variables={"ticket": text})
+
+client = pl.openai.OpenAI()          # drop-in wrapper: logs requests automatically
+resp = client.chat.completions.create(
+    model="gpt-6-astra",
+    messages=prompt["prompt_template"]["messages"],
+    pl_tags=["support", "prod-v12"],
+)
+
+# attach a score so the trace becomes evaluation data
+pl.track.score(request_id=resp.promptlayer_request_id, score=4, name="helpfulness")
+</code></pre>
+<p>Two habits pay for themselves: tag every request with the surface it came from (<code>pl_tags</code>), so Tables can be filtered by feature; and fetch prompts by label at runtime rather than pasting templates into code, because the whole point is that a release happens without a deploy.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Prompt review by non-engineers</strong>: support or domain leads propose wording in the UI, an engineer approves, and the release is a label change with an audit trail.</li>
+<li><strong>Regression testing prompt edits</strong>: score a candidate on a dataset of real requests from Tables before promoting the label, which catches the improvements that break three other cases.</li>
+<li><strong>Incident forensics</strong>: find the trace, read the exact prompt version and model parameters that produced a bad answer, and correlate across every request that used that version.</li>
+<li><strong>Cost attribution per feature</strong>: tag requests by surface and see spend and latency by feature rather than as one monthly bill.</li>
+<li><strong>Evaluation harness for a small team</strong>: Tables plus a scoring function is a workable eval loop without building a dataset pipeline and a comparison UI.</li>
+<li><strong>Multi-model comparison on production traffic</strong>: replay a dataset against two providers and compare scores, cost and latency on identical inputs.</li>
+<li><strong>Agent-driven prompt iteration</strong>: with the MCP surface, an agent can read the current version and propose a change that a human reviews through the same registry workflow.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The registry's review-and-release model is the most direct implementation of "prompts are artifacts under change control" among hosted tools.</li>
+<li>Tracing, datasets, scores and prompt versions share one store, so a trace links to the exact version and scores attach to the trace — no joins across systems.</li>
+<li>Runtime prompt fetch by label eliminates prompt redeploys, which is the single biggest day-to-day win.</li>
+<li>OpenTelemetry ingest means the tracing half is not a lock-in, even though the registry half is.</li>
+<li>Python and TypeScript SDK parity, with OpenAI, Anthropic and common framework wrappers so instrumentation is a client swap.</li>
+<li>Webhook events on release make the registry usable in a real pipeline rather than only in a UI.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Closed source and hosted by default.</strong> Prompts and traces leave your network unless you arrange the self-hosted deployment, which is a commercial conversation rather than a <code>docker compose up</code>.</li>
+<li><strong>Exit cost concentrates in the data.</strong> The SDK is removable; the version history, datasets and scores are not exportable in a form another product understands.</li>
+<li><strong>Pricing scales with the same volume your observability spend does.</strong> Every traced request is a billed event, so a high-volume service pays twice — once for the model, once for the record of it.</li>
+<li><strong>Not an OTel-first product.</strong> Ingest exists, but the native model is proprietary; a team standardised on Grafana or Tempo will find the tracing half redundant and be buying only a registry.</li>
+<li><strong>The evaluation surface is not a research eval framework.</strong> Statistical rigour, judge calibration and dataset versioning are lighter than dedicated eval tools, and for serious claims you will still need one.</li>
+<li><strong>Small vendor.</strong> A service on the critical path of prompt delivery with no open-source escape hatch is a business-continuity consideration, and the public SDK repository is the only code you can inspect.</li>
+<li><strong>Two alternatives may already be paid for.</strong> If your organisation runs LangSmith or Langfuse, the registry is a second subscription for a capability you have.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: resolve prompts by label at request time, cache the template for a short TTL, and fall back to a bundled default if the registry is unreachable — a prompt registry must never be a hard dependency of serving.</li>
+<li><em>Tagging</em>: define a tag taxonomy per surface and per environment up front; retrofitting tags onto months of untagged traces does not work, and untagged cost data is useless.</li>
+<li><em>Evaluation loop</em>: promote real requests into a Table, write scorers as code, run the table against a candidate label, compare distributions, then promote — and keep the table fixed so comparisons stay valid.</li>
+<li><em>Release control</em>: use webhooks to notify the service or CI on a label change, record the version identifier in your own logs as well, and review the registry audit trail during incidents.</li>
+<li><em>Alternatives in the same job</em>: <code>langfuse-prompts</code> when you want the registry and tracing in an open-source, self-hostable product, <code>langsmith-hub</code> when the stack is already LangChain-and-LangSmith.</li>
+<li><em>Before production</em>: confirm retention, export, and whether the self-hosted edition fits your compliance requirement — those three answers decide more than the feature list.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.promptlayer.com/" rel="noopener noreferrer nofollow" target="_blank">Website</a></li>
+<li><a href="https://docs.promptlayer.com/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://docs.promptlayer.com/features/prompt-registry/overview" rel="noopener noreferrer nofollow" target="_blank">Prompt Registry</a></li>
+<li><a href="https://docs.promptlayer.com/features/observability/overview" rel="noopener noreferrer nofollow" target="_blank">Observability</a></li>
+<li><a href="https://docs.promptlayer.com/features/tables/overview" rel="noopener noreferrer nofollow" target="_blank">Tables</a></li>
+<li><a href="https://docs.promptlayer.com/self-hosted" rel="noopener noreferrer nofollow" target="_blank">Self-hosting</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Positioned and adopted as the prompt-management layer rather than the tracing layer; teams that evaluate it usually arrive with an observability tool already and leave having bought a registry.</li>
+<li>The recurring objection is the closed platform and the data lock-in, which is the same objection any hosted registry attracts and is best answered by checking the self-hosted terms before adoption.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-25 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

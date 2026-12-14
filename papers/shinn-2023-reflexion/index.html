@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reflexion: Language Agents with Verbal Reinforcement Learning · AI Arsenal</title>
+    <meta name="description" content="Showed agents improve across retries by writing verbal self-reflections on failures into an episodic memory instead of updating weights — 'verbal reinforcement learning' — the retry-with-reflection lo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/shinn-2023-reflexion/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Reflexion: Language Agents with Verbal Reinforcement Learning · AI Arsenal">
+    <meta property="og:description" content="Showed agents improve across retries by writing verbal self-reflections on failures into an episodic memory instead of updating weights — 'verbal reinforcement learning' — the retry-with-reflection lo">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/shinn-2023-reflexion/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Reflexion: Language Agents with Verbal Reinforcement Learning · AI Arsenal">
+    <meta name="twitter:description" content="Showed agents improve across retries by writing verbal self-reflections on failures into an episodic memory instead of updating weights — 'verbal reinforcement learning' — the retry-with-reflection lo">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Reflexion: Language Agents with Verbal Reinforcement Learning · AI Arsenal","description":"Showed agents improve across retries by writing verbal self-reflections on failures into an episodic memory instead of updating weights — 'verbal reinforcement learning' — the retry-with-reflection lo","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/shinn-2023-reflexion/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Reflexion: Language Agents with Verbal Reinforcement Learning</h1><p class="ssg-lede">Showed agents improve across retries by writing verbal self-reflections on failures into an episodic memory instead of updating weights — 'verbal reinforcement learning' — the retry-with-reflection lo</p><div class="ssg-body"><h2>Overview</h2>
+<p>Reflexion turns episode failure into a learning signal without touching model weights: an actor attempts a task, an evaluator scores the outcome (unit tests, environment reward, or an LLM judge), and a self-reflection model converts the failure trajectory into a short verbal diagnosis stored in episodic memory that conditions subsequent attempts. Across sequential decision-making (ALFWorld), reasoning (HotPotQA), and code generation (HumanEval), a few reflection cycles produced dramatic improvements over strong non-reflective baselines.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>The reflect-and-retry loop is now a stock pattern in production agents (coding agents retrying on failing tests, tool agents recovering from errors) — Reflexion is the paper that isolated and measured it</li>
+<li>It also delineates when the pattern works: you need an external success signal (tests, environment feedback); without one, self-reflection degrades into self-agreement — a boundary condition practitioners routinely rediscover</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Framing self-improvement as 'verbal RL': the policy update is a natural-language memo rather than a gradient step, exploiting the model's in-context learning to convert sparse scalar feedback into dense, actionable guidance. Distinct from Self-Refine (same-episode output polishing), Reflexion operates across episodes with an explicit evaluator and persistent memory — which is why it works on tasks where you can retry against a checkable signal, and why it became the template for test-driven coding agents.</p>
+<h2>Key Results</h2>
+<ul>
+<li>91% pass@1 on HumanEval with GPT-4 as the base, versus 80% for GPT-4 without reflection (paper Section 4, 2023)</li>
+<li>130/134 ALFWorld tasks solved with reflection versus significantly lower ReAct-only baselines — absolute gains of ~22% (2023)</li>
+<li>20% improvement on HotPotQA multi-hop reasoning over strong baselines, with ablations showing episodic reflection memory, not mere retrying, drives the gains (2023)</li>
+</ul>
+<p>Judge these results by what would have happened without the change, measured on the same protocol in the agents-and-reasoning phase; with <code>shinn-2023-reflexion</code>, <code>title</code>, <code>reflexion</code>. The claim to verify is the baseline, because an improvement reported against a weaker baseline says more about the baseline than about the method.</p>
+<h2>Methodology</h2>
+<p>Three cooperating components: an Actor (ReAct-style agent) generates trajectories; an Evaluator produces a success signal — unit tests for code (with self-generated tests), environment reward for ALFWorld, exact-match/LLM heuristics for QA; a Self-Reflection model maps failed trajectory + signal to a concise verbal lesson appended to a bounded episodic memory (typically last 1-3 reflections) included in the next attempt's context. Ablations isolate reflection versus naive retry and vary evaluator quality.</p>
+<h2>Practical Applicability</h2>
+<p>Directly deployable wherever a task is retryable against an objective check: failing CI tests, schema validation, execution errors, environment rewards. Modern coding agents' 'analyze the failure, then fix' loops are Reflexion operationalized. Design guidance from the paper that holds up: invest in the evaluator (reflection quality is bounded by feedback quality), keep reflections short and bounded (memory bloat degrades performance), and expect little from reflection when no external signal exists — self-evaluation alone is a weak reward model.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The method presupposes a reliable success signal and cheap retries; on tasks without checkable outcomes it inherits all the weaknesses of LLM self-evaluation, and later work (e.g. critiques of intrinsic self-correction) showed models often cannot identify their own reasoning errors unaided — Reflexion's gains come substantially from the external evaluator, not introspection per se. Self-generated unit tests can be wrong, producing confident convergence to incorrect code; and token costs multiply with retries, making the pattern expensive for long-horizon tasks.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Extensively reproduced; the reflect-retry pattern is embedded in production coding agents and agent frameworks (LangGraph reflection templates, eval-driven repair loops in SWE-agents). Follow-up research refines it: separating evaluator quality from reflection quality, warnings about intrinsic self-correction (Huang et al. 2024), and structured variants (tree search with reflections, RL fine-tuning on reflection data). It remains the canonical citation for cross-episode verbal learning.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Builds directly on <code>yao-2022-react</code> (same phase) as its actor and on <code>wei-2022-chain-of-thought</code> for reasoning traces; contrasts with <code>madaan-2023-self-refine</code> (same-episode refinement, no external evaluator). The pattern underlies test-driven repair in coding agents cataloged in projects/agent-systems/ and evaluation-loop tooling in tools/evaluation-and-observability/.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2303.11366" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2303.11366" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/noahshinn/reflexion" rel="noopener noreferrer nofollow" target="_blank">Code</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

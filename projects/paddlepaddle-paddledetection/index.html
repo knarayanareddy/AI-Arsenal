@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaddleDetection · AI Arsenal</title>
+    <meta name="description" content="PaddlePaddle object-detection toolkit covering detection, instance segmentation, tracking, and pose" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/paddlepaddle-paddledetection/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PaddleDetection · AI Arsenal">
+    <meta property="og:description" content="PaddlePaddle object-detection toolkit covering detection, instance segmentation, tracking, and pose">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/paddlepaddle-paddledetection/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="PaddleDetection · AI Arsenal">
+    <meta name="twitter:description" content="PaddlePaddle object-detection toolkit covering detection, instance segmentation, tracking, and pose">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PaddleDetection · AI Arsenal","description":"PaddlePaddle object-detection toolkit covering detection, instance segmentation, tracking, and pose","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/paddlepaddle-paddledetection/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>PaddleDetection</h1><p class="ssg-lede">PaddlePaddle object-detection toolkit covering detection, instance segmentation, tracking, and pose</p><div class="ssg-body"><h2>Overview</h2>
+<p>PaddleDetection is PaddlePaddle's detection toolkit, structured as a set of model families selected through YAML or Python config files: PP-YOLOE and its tiny variants as the fast production baseline, PP-YOLOv2 and YOLOv3 reproductions, Faster R-CNN, Cascade R-CNN, and Mask R-CNN for two-stage accuracy work, FCOS and RetinaNet as anchor-free detectors, RT-DETR as a real-time transformer detector, and specialised branches for face detection, pose estimation, and tracking. It also provides Deepsort and FairMOT for multi-object tracking and person keypoints. The pipeline abstraction is the design centre: each config declares a backbone, neck, head, loss, post-processing, and the transforms, and the same config drives training, evaluation, and export to inference or ONNX, which is what makes a model reproducible across stages instead of re-specified by hand.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision in this ecosystem is whether a detection model will survive the trip from training to deployment. A model built as a training script tends to encode preprocessing, post-processing, and label handling inside the training loop, so exporting it produces a graph that differs subtly from the one the metrics were measured on. PaddleDetection resolves this by making the pipeline a first-class configuration object shared across train, eval, and export, and by shipping the anchor-free and one-stage families with all their detail. The second decision is framework lock-in, resolved by accepting it deliberately: if your deployment runs Paddle Inference, every model here is already in the format that runtime wants, and the cost of PaddlePaddle as your training framework is the price of that compatibility.</p>
+<h2>Architecture</h2>
+<p>A config object composes the model: a backbone such as ResNet, CSP, RepVGG, or a hierarchical backbone; a neck such as FPN or BiFPN; one or more heads carrying anchor or anchor-free assignment; and a post-processing stage with NMS, DMatrix, or matrix NMS. Training attaches a detection or classification loss per head and a distributed DataLoader with mosaic-style batch augmentation, mixup, and random crop; the same config's transform pipeline runs at inference. Export walks the model to an inference program and then to ONNX or a Paddle Inference engine file, with calibration-aware paths for quantized variants. Tracking and pose are composed on top of the detector outputs — a detector produces per-frame boxes, then an association module such as Deepsort or a fairmot head adds identity across frames — which is why the tracking configs are separate files rather than flags on a detection config. Deployment targets include the Paddle Inference engine with CPU and GPU kernels and, for the broader ecosystem, a path through ONNX conversion.</p>
+<h2>Ecosystem Position</h2>
+<p>PaddleDetection competes inside the PaddlePaddle ecosystem with the older PaddleSeg and PaddleClas, and outside it with mmdetection, detectron2, and Ultralytics. mmdetection is the deeper research framework with far more modularity and more custom-architecture work; Ultralytics ships a smaller, faster-moving set of strong YOLO checkpoints with a much simpler training path. Compared to Ultralytics, PaddleDetection offers more detection-first breadth and closer affinity to a Paddle deployment target; compared to YOLOX, it wraps the same lineage with an integrated config and export toolchain. It is an alternative to a PyTorch detection stack rather than a complement, though ONNX export means a trained model can still be handed to onnxruntime or TensorRT for serving when the Paddle runtime is not required.</p>
+<h2>Getting Started</h2>
+<p>Install PaddlePaddle and start a PP-YOLOE fine-tune from a config:</p>
+<pre><code class="language-bash">python -m pip install paddlepaddle-gpu
+cd PaddleDetection
+python tools/train.py -c configs/ppyoloe/ppyoloe_crn_s_300e_coco.yml --eval --flip --use_gpu
+</code></pre>
+<p>Evaluate the saved checkpoint, then export it to an inference model for serving:</p>
+<pre><code class="language-bash">python tools/eval.py  -c configs/ppyoloe/ppyoloe_crn_s_300e_coco.yml --checkpoint weights/best_model.pdparams
+python tools/export_model.py -c configs/ppyoloe/ppyoloe_crn_s_300e_coco.yml --checkpoint weights/best_model.pdparams -o deploy/ppyoloe_infer
+</code></pre>
+<p>Point the dataset roots inside the config at your own data to fine-tune on proprietary data; the same config governs all three commands.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>A production detection service where latency and cost on the deployment hardware favour the Paddle runtime, so training and serving stay in one framework.</li>
+<li>A multi-camera tracking pipeline: a YOLO-family detector plus Deepsort or a fairmot head, configured entirely in this repo and exported to a Paddle Inference model.</li>
+<li>Fine-tuning a PP-YOLOE or RT-DETR baseline on a small proprietary dataset, where a supplied recipe and a matching export path save weeks of setup.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Detection, instance segmentation, tracking, pose, and face in one repository with a consistent config-driven pipeline.</li>
+<li>Train, evaluate, and export driven by the same config, which keeps the deployed graph faithful to the evaluated one.</li>
+<li>PP-YOLOE delivers a strong speed and accuracy balance with small model variants for edge deployment.</li>
+<li>A Paddle Inference export path avoids cross-runtime conversion for Paddle-targeted hardware.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Adopting this means adopting PaddlePaddle, and for most PyTorch teams that is the disqualifying cost — operator coverage outside the core set is thinner, third-party tooling assumes torch, and leaving later is work. The newest architectures and the strongest published detection weights usually appear first in PyTorch, so you will often be fine-tuning a slightly older model family. The config surface is broad and documentation is uneven, so moving between model families is a real learning cost. Ecosystem momentum outside China has slowed relative to mmdetection and Ultralytics, which means less third-party tooling and fewer recent community reproductions to copy.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the detection entry in content/projects/frameworks and the counterpart to mmdetection and detectron2, which is the comparison worth reading next. Upstream, the vision-model entries in content/projects/foundation-models supply pretrained backbones and the annotation platform in content/projects/data-and-retrieval supplies labels for it. Serving is the natural handoff to onnxruntime and nvidia-tensorrt in content/projects/inference-engines, and the training entries in content/projects/training-and-alignment cover the LoRA path when the detector needs domain adaptation rather than full fine-tuning.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/PaddlePaddle/PaddleDetection" rel="noopener noreferrer nofollow" target="_blank">PaddleDetection GitHub repository</a></li>
+<li><a href="https://paddledetection.readthedocs.io" rel="noopener noreferrer nofollow" target="_blank">PaddleDetection model zoo documentation</a></li>
+<li><a href="https://www.paddlepaddle.org.cn/documentation/docs/en/index.html" rel="noopener noreferrer nofollow" target="_blank">PaddlePaddle documentation</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (14,434 stars, last commit 2026-05-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads · AI Arsenal</title>
+    <meta name="description" content="Speeds up decoding by adding a few extra prediction heads that guess several future tokens at once, verified in parallel with tree attention — no separate draft model, 2-3x faster, and self-contained " />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/cai-2024-medusa/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads · AI Arsenal">
+    <meta property="og:description" content="Speeds up decoding by adding a few extra prediction heads that guess several future tokens at once, verified in parallel with tree attention — no separate draft model, 2-3x faster, and self-contained ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/cai-2024-medusa/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads · AI Arsenal">
+    <meta name="twitter:description" content="Speeds up decoding by adding a few extra prediction heads that guess several future tokens at once, verified in parallel with tree attention — no separate draft model, 2-3x faster, and self-contained ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads · AI Arsenal","description":"Speeds up decoding by adding a few extra prediction heads that guess several future tokens at once, verified in parallel with tree attention — no separate draft model, 2-3x faster, and self-contained ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/cai-2024-medusa/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads</h1><p class="ssg-lede">Speeds up decoding by adding a few extra prediction heads that guess several future tokens at once, verified in parallel with tree attention — no separate draft model, 2-3x faster, and self-contained </p><div class="ssg-body"><h2>Overview</h2>
+<p>Medusa accelerates autoregressive LLM decoding by attaching several extra "Medusa heads" to the last hidden layer of a frozen (or lightly tuned) base model. Each head predicts a token a few positions into the future; their combined predictions form a tree of candidate continuations that is verified in one forward pass using a specialized tree-attention mask. Because the accepted tokens come from the base model's own verification, output quality is preserved while the number of sequential decoding steps drops.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Medusa is the speculative-decoding variant that avoids the biggest deployment headache of classic speculative decoding — sourcing, serving, and aligning a separate draft model</li>
+<li>It is directly integrated into production serving stacks (TensorRT-LLM and others), so it is a lever you can actually pull to cut latency on your own fine-tuned models</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Reframing speculative decoding as multi-head self-drafting: instead of a smaller draft model, the base model grows a handful of cheap heads trained to predict tokens t+1, t+2, … from the same hidden state. Tree attention lets many candidate sequences be scored simultaneously, and a typical-acceptance scheme decides how many speculated tokens to keep. Two training regimes are offered — frozen backbone (Medusa-1) and joint tuning (Medusa-2).</p>
+<h2>Key Results</h2>
+<ul>
+<li>Achieved roughly 2.2-2.8x wall-clock decoding speedup on Vicuna models with no quality degradation from the base distribution (paper, 2024)</li>
+<li>Medusa-1 (frozen backbone) trains in hours on a single GPU while still delivering ~2x speedups (2024)</li>
+</ul>
+<h2>Methodology</h2>
+<p>The base model is augmented with K residual-connected feed-forward heads predicting successive future tokens. At inference, each head emits top candidates, forming a token tree; a tree-attention mask evaluates all branches in one pass, and an acceptance criterion (exact or typical) selects the longest valid prefix. The paper studies acceptance schemes, head count, and the frozen-vs-jointly-tuned trade-off.</p>
+<h2>Practical Applicability</h2>
+<p>If you serve a model whose latency is decode-bound (long generations, low batch size), adding Medusa heads is a concrete way to cut time-to-completion 2-3x without changing outputs, and without operating a second draft model. Practically, you fine-tune the heads on your target model, then enable Medusa in a supporting runtime (e.g. TensorRT-LLM). Weigh it against EAGLE and vanilla speculative decoding, which now often match or exceed it depending on workload.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>Requires a per-model training step for the heads; it is not fully plug-and-play across arbitrary checkpoints</li>
+<li>Speedups shrink at high batch sizes where the GPU is already compute-bound rather than latency-bound</li>
+<li>Later methods (EAGLE / EAGLE-2, 2024) report higher acceptance lengths and speedups, making Medusa one option among several rather than the frontier</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Reproduced via the FasterDecoding/Medusa repo and integrated into serving frameworks. Part of a fast-moving line: it builds on <code>leviathan-2022-speculative-decoding</code> and was followed by EAGLE, Lookahead decoding, and other self-drafting schemes.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Inference-and-efficiency paper; a practical descendant of <code>leviathan-2022-speculative-decoding</code> and relevant to serving projects such as <code>tensorrt-llm</code> and <code>vllm</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2401.10774" rel="noopener noreferrer nofollow" target="_blank">Medusa paper</a></li>
+<li><a href="https://github.com/FasterDecoding/Medusa" rel="noopener noreferrer nofollow" target="_blank">FasterDecoding/Medusa</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

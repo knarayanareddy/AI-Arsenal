@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Refact.ai · AI Arsenal</title>
+    <meta name="description" content="Archived Rust coding agent that planned, executed and iterated on engineering tasks inside the IDE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/refact/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Refact.ai · AI Arsenal">
+    <meta property="og:description" content="Archived Rust coding agent that planned, executed and iterated on engineering tasks inside the IDE">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/refact/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Refact.ai · AI Arsenal">
+    <meta name="twitter:description" content="Archived Rust coding agent that planned, executed and iterated on engineering tasks inside the IDE">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Refact.ai · AI Arsenal","description":"Archived Rust coding agent that planned, executed and iterated on engineering tasks inside the IDE","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/refact/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Refact.ai</h1><p class="ssg-lede">Archived Rust coding agent that planned, executed and iterated on engineering tasks inside the IDE</p><div class="ssg-body"><h2>Overview</h2>
+<p>Refact was an open-source, local-first AI coding assistant built in Rust, covering IDE chat, autonomous agent workflows and tool-powered development, with self-hosted and on-premises deployment, RAG over the codebase, and a VS Code extension. The autonomous mode handled engineering tasks end to end by integrating with developer tools, planning, executing and iterating until it reached a successful result, and the repository topics advertise swe-bench alongside enterprise and on-prem positioning. What remains in this repository is an archive: development moved to JegernOUTT/refact and the hosted Refact Cloud service was shut down.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The value of an archived project is diagnostic. Refact's design put the model on premises and drove an autonomous plan-execute-iterate loop against real developer tooling, which was the position most coding agents took later with more funding. Reading where it landed, which loops it closed automatically and which steps still required a human is a cheap way to scope your own requirements before you commit to a currently maintained alternative.</p>
+<h2>Architecture</h2>
+<p>A Rust core hosted the agent loop, with an inference path that could point at a self-hosted model so code never left the machine, and a retrieval component indexing the repository for context. The VS Code extension supplied the chat surface and the tool integrations the loop called into. Autonomous mode ran plan, execute and iterate cycles over those tools, terminating on a success condition the model judged met, which is the mechanism that later products refined with explicit test and build verification.</p>
+<h2>Ecosystem Position</h2>
+<p>It occupied the same slot as Cline, Continue and Tabby: an IDE-resident coding assistant that could act rather than only suggest. The local-first angle distinguished it from Copilot-style hosted tools, and it overlapped with content/tools/dx-and-tooling entries in this catalog that solve the same problem with an active maintainer. Compared with cloud coding agents it trades model capability for data locality, which remains the trade-off every local-first assistant makes.</p>
+<h2>Getting Started</h2>
+<p>There is no live install path in this repository; the README is an archive notice plus the BSD-3-Clause license statement. The practical step is to read the archived documentation and evaluate the successor repository named in the notice:</p>
+<pre><code class="language-bash">git clone https://github.com/smallcloudai/refact.git
+</code></pre>
+<p>Cloning this repo gives you history and docs, not a maintained product.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Reference reading: understand a local-first autonomous coding-agent design and its plan-execute-iterate loop before choosing a maintained equivalent.</li>
+<li>Migration planning: diff what the archived build offered against the successor repository to see what you lose.</li>
+<li>License reference: confirm BSD-3-Clause terms for a fork or derivative you inherited from an older deployment.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Local-first architecture kept code on premises, which was the differentiator when the project was active.</li>
+<li>Rust core, so the agent loop ran without a managed runtime dependency.</li>
+<li>Autonomous mode closed the plan-execute-iterate loop rather than stopping at suggestions.</li>
+<li>BSD-3-Clause is a permissive license, so the archived code carries low friction for the derivative you already have.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The repository is explicitly a legacy archive with no active development, so no fixes, no provider updates and no compatibility work. Refact Cloud has been retired, removing the managed path entirely. The README is now mostly notice and license text, so documentation for the active product lives elsewhere and this repository's value is historical. Anything you still run from it is unpatched, which for a tool with IDE and shell access is a security posture you should end. The repository is archived, so the self-hosted IDE agent has a fixed feature set; anything you extend stays yours.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry in content/projects/agent-systems documents a retired entrant in the coding-agent field. Its live counterparts are the coding assistants in content/tools/dx-and-tooling such as cline and the self-hosted Tabby entry; read Refact for the design history and one of those for a product you can still install. Its local-first constraint is the same one the local inference entries in content/projects/inference-engines address.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/smallcloudai/refact" rel="noopener noreferrer nofollow" target="_blank">GitHub — smallcloudai/refact (archived)</a></li>
+<li><a href="https://docs.refact.ai" rel="noopener noreferrer nofollow" target="_blank">Docs — docs.refact.ai</a></li>
+<li><a href="https://refact.ai/blog/2026/refact-cloud-is-shutting-down/" rel="noopener noreferrer nofollow" target="_blank">Refact Cloud shutdown announcement</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

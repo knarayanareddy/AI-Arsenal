@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Onyx (formerly Danswer) · AI Arsenal</title>
+    <meta name="description" content="Self-hostable enterprise context layer that indexes 50-plus connected apps with permissions preserved" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/onyx/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Onyx (formerly Danswer) · AI Arsenal">
+    <meta property="og:description" content="Self-hostable enterprise context layer that indexes 50-plus connected apps with permissions preserved">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/onyx/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Onyx (formerly Danswer) · AI Arsenal">
+    <meta name="twitter:description" content="Self-hostable enterprise context layer that indexes 50-plus connected apps with permissions preserved">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Onyx (formerly Danswer) · AI Arsenal","description":"Self-hostable enterprise context layer that indexes 50-plus connected apps with permissions preserved","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/onyx/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Onyx (formerly Danswer)</h1><p class="ssg-lede">Self-hostable enterprise context layer that indexes 50-plus connected apps with permissions preserved</p><div class="ssg-body"><h2>Overview</h2>
+<p>Onyx is positioned as the context layer for a team and for its AI agents. It connects to the applications an organisation already uses - more than fifty of them - pulls data along with metadata and permissions, and ingests it into a representation that can be queried. The architectural argument in the README is worth stating precisely: rather than having an agent coordinate dozens of MCP search calls and burn thousands of tokens iterating, Onyx fetches context from its internal representation in one pass and filters to the relevant ground-truth documents. The product surface is broader than search: agentic RAG on a hybrid index, a multi-step deep research flow, custom agents scoped to knowledge subsets with their own instructions and the ability to take actions, live web search through several providers plus an in-house crawler, a secure sandbox for code execution, downloadable artifacts, and voice mode. Any major LLM provider works, self-hosted or proprietary.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is permission-aware internal retrieval. A company assistant that reads everything is a compliance problem before it is a usefulness problem, so the ingestion layer has to carry the source system's access model rather than flattening it. Onyx makes permissions part of ingestion and claims that changes the retrieval story: a hybrid index plus a retrieval-tuned agent harness can answer from a prepared representation in one pass, which is both faster and far cheaper than an agent looping over search tools. The cost is consolidation - you are committing to one platform's index and its own agent harness rather than assembling retrieval from parts.</p>
+<h2>Architecture</h2>
+<p>Ingestion is the load-bearing component: connectors read from each source and carry metadata and permissions into a shared representation, which is what makes a single query layer able to enforce access. Retrieval is hybrid index plus a custom agent harness tuned for information retrieval rather than a generic agent loop, and the README's argument is that this single-pass fetch replaces iterative tool-calling search. Around that sit the agent surface with per-agent knowledge subsets and instructions, an action layer for external applications exposed through MCP, a sandbox for code and intermediate artefacts, and artifact generation. The model layer is provider-neutral, covering self-hosted endpoints and proprietary APIs alike, and deployment is a single command against your own infrastructure.</p>
+<h2>Ecosystem Position</h2>
+<p>Onyx competes directly with AnythingLLM, the other self-hosted workspace application in this batch, and the difference is scope: AnythingLLM is a workspace around documents you upload, while Onyx is a connector layer around systems you already run. It overlaps with the enterprise search products built on Elasticsearch-style indexes, but the agent harness and action layer are its own contribution. Compared with building a RAG stack from the vector stores in content/projects/data-and-retrieval plus a framework from content/projects/frameworks, Onyx is the integrated product and those are the components. It complements rather than replaces the MCP server tooling in content/tools/developer-experience, and its web search sits alongside the crawl4ai and Firecrawl entries in the ingestion phase.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Docker is the supported path for a local run
+docker compose up -d
+
+# or run the backend and frontend directly from a checkout
+# backend
+python -m uvicorn backend.server.main:app --host 0.0.0.0 --port 3000
+# frontend
+npm run dev
+</code></pre>
+<p>The compose file starts PostgreSQL, Redis, and the index, so budget for a few GB of RAM before you point it at a large corpus.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Self-hosting an internal search and chat surface where documents must stay inside your network, using the indexed connectors rather than a third-party search SaaS.</li>
+<li>Answering questions with access control, where document-level permissions carry through indexing instead of being applied after retrieval.</li>
+<li>Keeping an index fresh as shared drives change, which the connector layer is built to handle without a manual re-upload.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Self-hosted end to end, so a corpus that cannot go to a vendor never leaves the building.</li>
+<li>Permissions are a first-class concern, carried from connector metadata into retrieval rather than bolted on afterwards.</li>
+<li>Connector-driven ingestion means a new source is configuration, not a bespoke crawler.</li>
+<li>The Docker path makes a first run cheap, which matters for a stack this size.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Running this properly wants real memory: self-hosted search over a large document set plus a database and a container runtime, which is why the quickstart leans on Docker. Connector coverage is the usual self-hosted tax, so a source without a maintained connector needs custom ingestion work before search sees it at all. Onyx competes directly with AnythingLLM in this catalog, and the two make different bets: Onyx spends its effort on permissions and document-level freshness, AnythingLLM on local-model chat over a folder. It is an application rather than a library, so there is nothing to import and every change goes through the UI or its API.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval phase entry and the enterprise-integrated option in the folder, sitting next to anythingllm and mempalace in content/projects/agent-systems. Its retrieval is the hybrid index rather than a bare vector store, so read it against qdrant and milvus in the same folder if you are comparing the index layer itself. The agent harness makes the frameworks in content/projects/frameworks a comparison rather than a dependency. Upstream are the connectors to the systems it indexes; downstream sit the eval tooling in content/projects/benchmark-and-eval, because a permission-aware index still needs its answers measured on real questions.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/onyx-dot-app/onyx" rel="noopener noreferrer nofollow" target="_blank">GitHub - onyx-dot-app/onyx</a></li>
+<li><a href="https://onyx.app" rel="noopener noreferrer nofollow" target="_blank">Project site</a></li>
+<li><a href="https://docs.onyx.app" rel="noopener noreferrer nofollow" target="_blank">Deployment docs linked from the README</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orkas · AI Arsenal</title>
+    <meta name="description" content="MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/orkas/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Orkas · AI Arsenal">
+    <meta property="og:description" content="MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/orkas/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Orkas · AI Arsenal">
+    <meta name="twitter:description" content="MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Orkas · AI Arsenal","description":"MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/orkas/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Orkas</h1><p class="ssg-lede">MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations</p><div class="ssg-body"><h2>Overview</h2>
+<p>Orkas is a local-first desktop application for macOS and Windows in which a Commander agent turns a stated goal into to-dos and distributes them across 16 built-in specialist agents — research, SEO, content, slides, UI, office documents, e-commerce analysis and media production — plus external coding agents the user already runs: Claude Code, Codex, OpenCode, OpenClaw and Hermes-Agent. A project object holds the goal, rules, memory and files, so conversations resume with context intact; to-dos track who owns what; auto-advance lets the team take the next task without a prompt; and scheduled automations repeat routine work hourly, daily, weekly or monthly. Data stays on the machine unless the user chooses to sync or share it. The app is MIT-licensed, ships with starter credits for a built-in model, and accepts provider keys or a local OpenAI-compatible endpoint.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The orchestration layer of this catalogue is mostly frameworks — LangGraph, Agno, ADK — where the reader supplies the orchestration. Orkas answers a different question: how does a non-engineer run several agents against one project without wiring anything. It earns the entry as the packaged end of that spectrum, next to AnythingLLM's single-purpose document workspace and AutoGPT's autonomous single-agent loop: those give you one app with one job, while Orkas gives you a task board where a coding agent and a research agent work the same files under one Commander. Against <code>agno</code>, the split is build versus buy — Agno is a library for teams writing their own orchestration, Orkas is a product that already has one. The tradeoff is the usual one for packaged multi-agent apps: you get coordination out of the box and give up the control you would have had writing it yourself.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Commander plans a goal into to-dos and assigns them to specialists; external agents (Claude Code, Codex, OpenCode, OpenClaw, Hermes) join the same task alongside the built-ins.</li>
+<li>Sixteen built-in agents cover research and analysis (DeepResearcher, SeoGeoAgent, StockAnalyser), content and media (ContentWriter, PptMaker, ImageStudio, VideoStudio, VoiceStudio), build and office work (UIDesigner, ProductDeveloper, OfficeWorker) and five e-commerce roles.</li>
+<li>Projects persist goal, rules, memory and files across conversations; to-dos, auto-advance and hourly-to-monthly scheduled automations keep the work moving without a new prompt each time.</li>
+<li>Model choice is open: starter credits for the built-in Orkas model, or keys for Claude, OpenAI, Gemini, DeepSeek, Kimi, GLM, Qwen, MiniMax, Doubao, or any local OpenAI-compatible endpoint.</li>
+<li>An agent marketplace offers 30+ community agents, and the Commander can build a custom agent from a described role.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Orkas is a desktop application that runs locally: the Commander reads the project's goal and rules, decomposes the work into to-dos, and dispatches each to a specialist agent — either one of the 16 built-ins or an external coding agent invoked through its own integration. Each specialist carries its own skills, memory and tools, and all of them read and write the same project files, which is how a report, a deck and a launch video end up produced from one market-research pass rather than three separate chats. Execution of model calls goes to whichever provider the user configured — the built-in model via starter credits or a user-supplied key or local endpoint — and project state stays on disk unless sync is enabled. Scheduled automations are handled by the app's own scheduler, which re-runs a to-do on the chosen cadence. Companion repositories (for example Orkas-VideoStudio) ship the heavier media agents as separate projects the main app can call.</p>
+<h2>Getting Started</h2>
+<p>Download the packaged app for macOS or Windows from the project's download page, then open a project and give the Commander a goal:</p>
+<pre><code class="language-text">Research the three main open-source agent frameworks, compare their
+maintenance status, and turn the result into a one-page brief.
+</code></pre>
+<p>The Commander converts that into to-dos and starts assigning them; built-in agents work immediately on starter credits. To use an existing coding agent, install it as usual and connect it from the app's agent settings — Claude Code, Codex, OpenCode, OpenClaw and Hermes are the supported ones. Source builds are available from the repository for readers who want to inspect the code first; the licence is MIT.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Ongoing business work with a paper trail</strong>: a project holds the brief, the rules and the files, so a weekly report or a market-analysis pass resumes where the last one stopped instead of being re-prompted from scratch.</li>
+<li><strong>Mixed deliverables from one input</strong>: market research that must arrive as a written report, a slide deck and a short launch video is exactly the multi-agent split the Commander is built to orchestrate.</li>
+<li><strong>Coding agent inside a managed project</strong>: Claude Code or Codex works on ProductDeveloper to-dos with the project's memory and rules applied, rather than as an unrelated terminal session.</li>
+<li><strong>Scheduled monitoring and reporting</strong>: hourly, daily, weekly or monthly automations re-run a defined to-do — a stock screen, an SEO audit — and leave the output in the project.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The project object — goal, rules, memory, files — is the coordination primitive, and it is what lets several agents produce one coherent deliverable instead of parallel chats.</li>
+<li>External coding agents are first-class participants, so the app complements a Claude Code or Codex workflow rather than competing with it.</li>
+<li>Provider choice is genuinely open, from built-in credits to a local OpenAI-compatible endpoint, which keeps the app usable offline or under a data-residency constraint.</li>
+<li>The licence is MIT and the code is on GitHub: 7,432 stars and a last push on 2026-12-12, with 17 language READMEs indicating an international user base rather than a demo repository.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Domain accuracy still needs a human.</strong> StockAnalyser produces factor screens and backtests, OfficeWorker produces spreadsheets, and none of the specialists attach a caveat: financial, legal or medical output has to be checked by someone qualified before it leaves the building.</li>
+<li><strong>Marketplace agents are a trust boundary.</strong> Community agents from the 30-plus marketplace run with tools and project access, and the documentation does not describe a permission model that sandboxes what they can reach — treat installing one like installing software.</li>
+<li><strong>Human collaboration is shallow.</strong> The packaged app lets teammates share a task thread, but there is no documented server, role model or permission system behind it, so a team coordinating on one project still shares a machine or relies on the sync feature's guarantees.</li>
+<li><strong>Project state has no documented interchange format.</strong> Goal, rules, memory and files live in the app's local store; moving that context to another tool means exporting by hand, which sets the real cost of switching later.</li>
+<li><strong>Rapid development cuts both ways.</strong> The repository pushed code as recently as 2026-12-12; on a young desktop product that cadence means upgrade churn is likely, so pin a release before wiring the app into anything automated.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><strong>Existing coding agents</strong>: Claude Code is wired in directly (Codex, OpenCode, OpenClaw and Hermes likewise), so the Commander can delegate implementation to-dos to the agent the user already trusts with a repository.</li>
+<li><strong>Bring your own model endpoint</strong>: any OpenAI-compatible local server — llama.cpp, vLLM, Ollama — can serve the app's model calls when traffic must not leave the machine.</li>
+<li><strong>Marketplace agents</strong>: community agents installed from the marketplace extend the roster without a code change; the Commander can also generate a custom agent from a described role.</li>
+<li><strong>Companion media repos</strong>: heavier agents such as VideoStudio live in their own repositories and are invoked by the main app, which keeps the core download small.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://orkas.ai" rel="noopener noreferrer nofollow" target="_blank">Website and downloads</a></li>
+<li><a href="https://github.com/Orkas-AI/Orkas" rel="noopener noreferrer nofollow" target="_blank">Source repository</a></li>
+<li><a href="https://orkas.ai/views/marketplace/gs/agents/?source=gh-orkas" rel="noopener noreferrer nofollow" target="_blank">Agent marketplace</a></li>
+<li><a href="https://github.com/Orkas-AI/Orkas-VideoStudio" rel="noopener noreferrer nofollow" target="_blank">Companion VideoStudio repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The repository has grown to 7,432 stars with releases shipped and a last push on 2026-12-12, and the README is published in 17 languages, which is more translation effort than a placeholder project carries. The submission in issue #143 came from someone proposing the tool on behalf of Orkas with AI assistance, so the reception signal here is the project's own growth rather than independent reviews: no third-party production write-ups were found during this entry's review pass, which is why the entry is marked draft and the coordination claims are stated as the project's own.</p>
+</div></article></div>
+  </body>
+</html>

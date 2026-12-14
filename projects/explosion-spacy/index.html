@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>spaCy · AI Arsenal</title>
+    <meta name="description" content="MIT-licensed industrial NLP library with Cython pipelines for tokenization, tagging, NER, parsing, and entity linking" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/explosion-spacy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="spaCy · AI Arsenal">
+    <meta property="og:description" content="MIT-licensed industrial NLP library with Cython pipelines for tokenization, tagging, NER, parsing, and entity linking">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/explosion-spacy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="spaCy · AI Arsenal">
+    <meta name="twitter:description" content="MIT-licensed industrial NLP library with Cython pipelines for tokenization, tagging, NER, parsing, and entity linking">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"spaCy · AI Arsenal","description":"MIT-licensed industrial NLP library with Cython pipelines for tokenization, tagging, NER, parsing, and entity linking","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/explosion-spacy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>spaCy</h1><p class="ssg-lede">MIT-licensed industrial NLP library with Cython pipelines for tokenization, tagging, NER, parsing, and entity linking</p><div class="ssg-body"><h2>Overview</h2>
+<p>spaCy is an NLP library built for pipelines rather than demos: a <code>Language</code> object chains a tokenizer, a set of trainable components, and a set of processors into one document object that is produced in a single pass. Its components cover morphological analysis and lemmatization, part-of-speech tagging, syntactic dependency parsing, named-entity recognition, and text categorization, plus rule-based functionality such as entity rulers, sentencizers, matchers, and a lemmatizer that can run in table mode with no model. Every component is a <code>Pipe</code> with a <code>__call__</code> and a <code>pipe</code> method, so batch processing streams documents rather than building one at a time, and the outputs are <code>Doc</code> and <code>Span</code> objects that carry string views and character offsets back to the original text. Model packages bundle a config, a meta file, weights, and a tokenizer, and the CLI covers training, evaluation, packaging, and debugging.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision spaCy resolves is doing deterministic work deterministically. Extracting entities, splitting sentences, or finding a pattern does not need a language model, and routing it through one costs latency, money, and reproducibility for a result that a trained classifier gives in under a millisecond. That reasoning is why these pipelines remain in production under the LLM era: they are the preprocessing layer, and a generative model downstream is strictly better at consuming reliable spans than at re-deriving them. The second recurring decision is throughput with correctness - the Cython core, the <code>nlp.pipe</code> batching, and the string-to-span mapping are what let a million-document job finish in an afternoon - and the third is a training story: the CLI turns a labeled dataset into a versioned model package, so the annotator can be improved and re-shipped without touching the caller.</p>
+<h2>Architecture</h2>
+<p>The runtime is a Cython core behind a Python API. Tokenization is rule- and data-driven: text is split by whitespace, affixes, and exceptions loaded from a tokenizer package, and each token records its string, orth, lemma, and character offset, which is what makes every downstream span exact. The <code>Language</code> object holds a pipeline of components, each with a name and a mode; a document flows through them in order, and each <code>Doc</code> is a shared mutable array of token records plus a <code>WordC</code> for the linked list, so annotations are views into one structure rather than copies. The trainable components are small models over sparse or dense features: POS tagging and NER use a linear classifier over hashed n-gram and orthographic features with a <code>Viterbi</code> or beam decoder, and the parser is a transition-based parser using a perceptron scorer over dependency-context features, which is why parsing quality is sensitive to the training data's language coverage. Vectors come from a <code>floret</code> or static vectors table plus a configurable <code>MultiHashEmbed</code> for static vectors or a trainable <code>Tok2Vec</code> component with a CNN over contextual features. Config is a nested dataclass loaded from a <code>config.cfg</code>, so a model package is self-describing and the CLI can train, evaluate, package, and diff pipelines reproducibly, with a <code>debug</code> command that surfaces the component stack and its timings.</p>
+<h2>Ecosystem Position</h2>
+<p>spaCy competes with NLTK and with the classical NLP stack generally, and compared with NLTK it is the production choice: compiled hot paths, batch <code>pipe</code> processing, and a model-packaging story rather than teaching-oriented corpora access. It overlaps with the classical machine-learning entry in this batch at the estimator level, but it is a domain-specific stack with its own annotation contracts and offsets rather than a general library, and it is rather than a deep learning framework - the model-definition layer in content/projects/frameworks/ is where you go for contextual encoders. It is an alternative to a per-field LLM call for extraction, and the cost profile is the argument: milliseconds and no tokens versus seconds and per-field spend, at the price of a fixed label set that cannot generalize to a task nobody trained. It complements the document-ingestion entries in content/projects/data-and-retrieval/, which turn files into text that these pipelines annotate, and the retrieval frameworks in that same folder which consume the resulting spans. Where the vector stores in content/projects/data-and-retrieval/ handle embeddings, spaCy handles structure, and the two are frequently combined in the same ingest path.</p>
+<h2>Getting Started</h2>
+<p>Install the library and run the small English pipeline over a batch of texts:</p>
+<pre><code class="language-bash">python3 -m pip install spacy
+python3 -m spacy download en_core_web_sm
+</code></pre>
+<pre><code class="language-python">import spacy
+
+nlp = spacy.load("en_core_web_sm")
+for doc in nlp.pipe(["Apple released the M3 chip in San Francisco."], batch_size=8):
+    for ent in doc.ents:
+        print(ent.text, ent.label_, ent.start_char, ent.end_char)
+</code></pre>
+<p>Run the same pipeline over texts with <code>nlp.pipe(texts, batch_size=64)</code> to get batched throughput, and use the CLI to train a component on your own labels.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Redacting or indexing documents: extract person, organization, and location spans with exact character offsets and act on them with a rule rather than a model call.</li>
+<li>Corpus preprocessing before model training, where consistent sentence splits, lemmas, and POS tags are more valuable than a larger model and no context window can compensate for a noisy pipeline.</li>
+<li>High-volume classification or extraction behind a form or a webhook, where a small pipeline's per-document latency is what keeps the endpoint responsive.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Very high throughput with batch processing, so annotation cost stays near zero relative to a generative call on the same volume.</li>
+<li>Exact character offsets and string views on every token and span, which makes annotation usable for slicing, replacing, and auditing rather than only counting.</li>
+<li>A reproducible model lifecycle: a config plus weights plus a tokenizer packages into a versioned artifact that the CLI trains, evaluates, and diffs.</li>
+<li>Rule-based components, so a deterministic pattern or a dictionary can override a statistical prediction where correctness matters more than generalization.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Accuracy on a language without a matching pretrained package degrades sharply, and the components are small models trained on specific corpora, so domain shift - clinical text, legal filings, noisy social posts - requires retraining and the label set will not cover your categories out of the box. Label quality caps everything: a poorly annotated training set produces a confidently wrong pipeline, and there is no amount of architectural improvement that fixes that. Deep contextual NER and parsing still trail a fine-tuned transformer on noisy text, even though spaCy can wrap such a model as a component. The pipeline is a fixed ordered chain, so conditional logic means branching in your own code rather than inside the pipeline. And the ecosystem beyond the core is thinner than the deep learning stack, so state-of-the-art work usually means dropping to the model-definition layer and giving up these offsets.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The classical text-processing layer beneath the LLM work in the Arsenal: the document parsers in content/projects/data-and-retrieval/ produce text, spaCy turns it into reliable spans, and the retrieval and agent frameworks in that folder and in content/projects/agent-systems/ consume those spans. The model-definition layer in content/projects/frameworks/ is the alternative when you need contextual understanding rather than fixed labels, and the tabular entry in this batch is the sibling principle applied to structured data. The pattern-runner entry in this batch is the LLM-native way to do the same extraction tasks, with the opposite cost profile. For storage of the resulting structures, the vector and document stores in content/projects/data-and-retrieval/ are the downstream step, and the OCR entries there are the upstream one for scanned text.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/explosion/spaCy" rel="noopener noreferrer nofollow" target="_blank">GitHub — explosion/spaCy</a></li>
+<li><a href="https://spacy.io/usage" rel="noopener noreferrer nofollow" target="_blank">spaCy documentation</a></li>
+<li><a href="https://spacy.io/models" rel="noopener noreferrer nofollow" target="_blank">Trained pipelines and model packages</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (33,927 stars, last commit 2026-08-24, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

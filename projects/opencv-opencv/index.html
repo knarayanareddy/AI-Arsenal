@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>opencv · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/opencv-opencv/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="opencv · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/opencv-opencv/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="opencv · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"opencv · AI Arsenal","description":"Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/opencv-opencv/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>opencv</h1><p class="ssg-lede">Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenCV is the default computer-vision primitives library: image and video decode, geometric transforms, filtering, morphology, feature detection and description, camera calibration, and drawing, implemented in C++ with SIMD dispatch behind one API. The parts that matter for AI pipelines are the <code>dnn</code> module, which loads ONNX, Caffe, TensorFlow, and PyTorch-exported networks through <code>cv.dnn.readNet*</code> and <code>blobFromImage</code>, and the <code>objdetect</code> module with its Haar and HOG cascade classifiers. Recent releases added DNN backends for CUDA and OpenVINO, and the <code>gapi</code> graph-compute engine provides a compiled per-node execution path for filter chains.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision OpenCV resolves is the unglamorous one: raw frames are not model input. Resolution, pixel format, color space, orientation tag, interlacing, and a dozen codec quirks have to be resolved before a tensor is correct, and getting that wrong produces accuracy losses that are maddening to trace. Having one library own decode, resize, color conversion, and affine warp means the same <code>INTER_AREA</code> semantics appear in the training script, the batch job, and the C++ service. It also remains the place where non-learned operations live - thresholding, morphology, contour extraction, perspective correction - which in production vision pipelines are frequently more numerous than the neural layers themselves.</p>
+<h2>Architecture</h2>
+<p>The C++ core is a set of modules over a <code>cv::Mat</code> descriptor, with backends selected per operation: a dispatch layer picks IPP for linear filters, Halide-generated code for the photo module, and OpenCL for <code>UMat</code> paths that stay off the CPU. A separate SIMD path is generated from intrinsics per architecture, so a <code>cv::resize</code> compiles to different kernels for SSE, AVX2, and NEON. Python bindings are generated from annotated headers, so the Python API is the C++ API minus overload resolution. The <code>dnn</code> module abstracts the network: <code>blobFromImage</code> produces the NCHW or NHWC float tensor with the mean/scale baked in, <code>readNetFromONNX</code> parses the protobuf graph into a layer graph the runtime can fuse, and the CUDA backend offloads supported layers while the OpenVINO backend drops the whole network onto Intel hardware. Geometry goes through <code>calib3d</code> for camera intrinsics, distortion coefficients, and <code>undistort</code>, and <code>features2d</code> supplies ORB, AKAZE, and the BFMatcher/Hamming descriptor pipeline that visual localization still relies on.</p>
+<h2>Ecosystem Position</h2>
+<p>OpenCV competes with Pillow, scikit-image, and torchvision at the preprocessing layer, and compared with Pillow it is the one that ships codecs, camera calibration, and a DNN runtime. It overlaps with torch tensors through DLPack and NumPy zero-copy interop rather than competing with them, and it is an alternative to writing image codecs or resamplers by hand. It is not a model zoo: the checkpoint collection in huggingface-pytorch-image-models and the detection stacks like ultralytics are built on PyTorch and reach OpenCV only for I/O and geometry. In the Arsenal it pairs with google-ai-edge-mediapipe, which offers ready-made perception graphs where OpenCV offers the primitives those graphs are assembled from.</p>
+<h2>Getting Started</h2>
+<p>Install the wheel and run a real preprocessing chain - decode, convert color, resize, and pass frames into a network:</p>
+<pre><code class="language-bash">python -m pip install opencv-python-headless numpy
+</code></pre>
+<pre><code class="language-python">import cv2
+
+img = cv2.imread("frame.jpg")
+rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+small = cv2.resize(rgb, (0, 0), fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+gray = cv2.cvtColor(small, cv2.COLOR_RGB2GRAY)
+print(img.shape, gray.shape)
+</code></pre>
+<p>Use <code>opencv-python-headless</code> on servers so no GUI toolkit is pulled in.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Normalize heterogeneous camera input: decode, apply the orientation tag, convert color space, and warp with the calibrated homography before a tensor ever leaves the process.</li>
+<li>Preprocess for a deployed detector with <code>cv.dnn.blobFromImage</code> plus an ONNX graph loaded by <code>readNetFromONNX</code>, keeping preprocessing and inference in one address space.</li>
+<li>Post-process detections with NMS, contour geometry, and perspective correction, which stay far cheaper on CPU than another learned stage.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Codec and container coverage, so ingest works across camera quirks, damaged files, and odd color profiles without a second dependency.</li>
+<li>Hardware dispatch inside the same API: SIMD kernels, IPP, OpenCL, CUDA, and OpenVINO backends chosen per call rather than per project.</li>
+<li>DLPack and NumPy interop that avoids a copy when handing frames to PyTorch or JAX.</li>
+<li>Fifteen years of stability, with the core API barely moving, which makes it the one dependency you can add to an old service without a migration plan.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The API's long history shows in its surface: thirty-odd <code>CV_*</code> flags, overloaded functions with positional integer arguments, and a global state in some paths all make new code easy to write badly. Header and enum churn causes a steady trickle of compile-time breaks for C++ consumers, and the Python package split (<code>opencv-python</code>, <code>-headless</code>, <code>-contrib</code>) is a recurring source of missing-module confusion. It is not a training framework: no autograd, no distributed training, no checkpointing story. The DNN module's layer coverage is uneven - exotic ops fall back to a slow reference implementation, and quantized INT8 paths remain narrower than the vendor runtimes. And on CPU-only media workloads, the plain <code>opencv-python</code> build still drags GUI dependencies into containers.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The vision I/O layer that most entries in content/projects/frameworks/ and content/projects/data-and-retrieval/ assume is already present, from the retrieval side that ingests scanned PDFs to the framework side that hands frames to a backbone. The complementary entry is huggingface-pytorch-image-models, which supplies the encoders OpenCV feeds, and the perception-graphs alternative is google-ai-edge-mediapipe. Model definitions themselves live in content/projects/foundation-models/ and are loaded here through the DNN module rather than a Python class. If your pipeline is mostly learning and barely any classical work, note that OpenCV's contribution shrinks to decode and resize and the rest is a PyTorch problem.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/opencv/opencv" rel="noopener noreferrer nofollow" target="_blank">GitHub — opencv/opencv</a></li>
+<li><a href="https://docs.opencv.org" rel="noopener noreferrer nofollow" target="_blank">OpenCV documentation</a></li>
+<li><a href="https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" rel="noopener noreferrer nofollow" target="_blank">Python tutorials and the DNN module guide</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (90,994 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

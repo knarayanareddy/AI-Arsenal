@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Self-Host Open Weights vs Hosted Model API: Who Should Run the GPU? · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/self-host-vs-hosted-api/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Self-Host Open Weights vs Hosted Model API: Who Should Run the GPU? · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/self-host-vs-hosted-api/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Self-Host Open Weights vs Hosted Model API: Who Should Run the GPU? · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Self-Host Open Weights vs Hosted Model API: Who Should Run the GPU? · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/self-host-vs-hosted-api/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Self-Host Open Weights vs Hosted Model API: Who Should Run the GPU?</h1><div class="ssg-body"><h2>Overview</h2>
+<p>"Should we run our own models?" is asked far too early and answered far too often on vibes about cost. The honest default is a hosted API: it lets a team spend its scarce engineering hours on the product instead of on GPU capacity planning, autoscaling, and 3 a.m. inference outages. Self-hosting open weights is the right move — but only when a <em>concrete</em> constraint forces it, and the constraint that most often makes it genuinely worthwhile (unit economics) is a utilization question that teams consistently get wrong.</p>
+<h2>The Decision</h2>
+<p>Start with a hosted API and stay there until a specific constraint pushes you off it. There are four constraints that legitimately justify self-hosting open weights: (1) <strong>data governance</strong> — inference must happen inside your VPC/on-prem/air-gap and no provider offers an acceptable private or in-region deployment; this overrides cost entirely when it applies; (2) <strong>sustained-volume unit economics</strong> — you can keep GPUs busy enough that amortized cost per token beats API pricing; (3) <strong>control</strong> — you need pinned model versions, custom quantization/kernels, speculative decoding, or LoRA-adapter hot-swapping the provider won't give you; (4) <strong>latency control</strong> — you need to own tail latency rather than inherit a provider's. If none of these bind, the API is almost always the better engineering decision, because self-hosting is a standing operational commitment, not a setup task. Conversely, if only a frontier <em>proprietary</em> model clears your task-specific quality bar, the hosted API is the only path to it and the decision is made for you.</p>
+<h2>Decision Framework</h2>
+<p>The <code>decision_tree</code> in frontmatter encodes the branching. In plain language:</p>
+<ol>
+<li><strong>Governance first.</strong> If data legally/contractually cannot leave your environment and no acceptable private/in-region provider exists, self-host — cost is secondary.</li>
+<li><strong>Quality gate.</strong> If only a frontier proprietary model clears your task-specific eval, use the hosted API; open weights aren't an option regardless of cost.</li>
+<li><strong>Volume × utilization.</strong> If open weights are good enough, ask whether volume is high <em>and sustained</em> enough to keep GPUs busy. Low or spiky traffic → hosted API (don't buy idle capacity). The crossover is about achievable utilization, not a universal token count.</li>
+<li><strong>Operational capability.</strong> Even at high volume, self-hosting only pays off if you have (or will build) the inference/SRE capability to run a stateful GPU service with real SLOs. If not, use a hosted API — including hosted <em>open-weights</em> providers — until you do.</li>
+</ol>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Hosted API.</strong> Zero fixed cost, pure variable cost, lowest complexity. Best at low/spiky volume and the only route to frontier proprietary models. The two things to watch are silent version updates (pin to a snapshot or budget for re-validation) and per-token cost at scale (it grows linearly with volume, so a runaway-successful product eventually makes the unit economics worth revisiting). Routers/aggregators like <a href="../../tools/model-layer/openrouter.md" rel="noopener noreferrer nofollow" target="_blank">OpenRouter</a> and providers like <a href="../../tools/model-layer/together-ai.md" rel="noopener noreferrer nofollow" target="_blank">Together AI</a> also serve <em>open</em> weights as an API — a useful middle ground that gives open-model economics without owning GPUs.</p>
+<p><strong>Self-host open weights.</strong> High fixed cost, near-zero marginal cost, maximum control and complexity. The serving stack (<a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a>, <a href="../../projects/inference-engines/text-generation-inference.md" rel="noopener noreferrer nofollow" target="_blank">TGI</a>, <a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a>, or <a href="../../projects/inference-engines/ollama.md" rel="noopener noreferrer nofollow" target="_blank">Ollama</a> for local/dev) is only the beginning — capacity planning, autoscaling, observability, and on-call are the real cost. It wins decisively when GPUs stay busy and when control (version pinning, custom quantization, adapter hot-swapping) is a hard requirement. See <a href="../serving-patterns/choose-serving-stack.md" rel="noopener noreferrer nofollow" target="_blank">choose-serving-stack</a> for the layer that executes this.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Self-hosting to "save money" at low/spiky volume.</strong> An idle rented GPU is more expensive per token than an API; savings need high sustained utilization.</li>
+<li><strong>Treating self-hosting as one-time setup.</strong> It's a standing operational commitment; ongoing engineering cost often dwarfs the token-price delta that motivated it.</li>
+<li><strong>Ignoring silent provider model updates.</strong> Build evals against a <em>pinned</em> snapshot or budget for periodic re-validation.</li>
+<li><strong>Underestimating the open-vs-frontier gap for your task.</strong> Decide against a task-specific eval, not a general leaderboard.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>The <code>context-dependent</code> confidence is inherent — this decision depends on your data, volume, and team. Two moving parts to re-check every 6-12 months: (1) open-weights quality continues to close on frontier proprietary models, which steadily widens the set of tasks where self-hosting (or hosted open-weights) is viable; (2) hosted open-weights pricing and serverless-GPU options keep improving, eroding the volume threshold at which owning GPUs pays off. Re-run the utilization/cost math against current prices before committing capital to GPUs.</p>
+<h2>Related Decisions</h2>
+<p>Once self-hosting is chosen, <a href="../serving-patterns/choose-serving-stack.md" rel="noopener noreferrer nofollow" target="_blank">choose-serving-stack</a> picks the inference server and <a href="../serving-patterns/choose-deployment-target.md" rel="noopener noreferrer nofollow" target="_blank">choose-deployment-target</a> picks where it runs. <a href="./choose-llm.md" rel="noopener noreferrer nofollow" target="_blank">choose-llm</a> is the parallel decision of <em>which</em> model — its outcome (open vs proprietary) partly determines whether self-hosting is even on the table.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a></li>
+<li><a href="../../projects/inference-engines/text-generation-inference.md" rel="noopener noreferrer nofollow" target="_blank">Text Generation Inference (TGI)</a></li>
+<li><a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a></li>
+<li><a href="../../projects/inference-engines/ollama.md" rel="noopener noreferrer nofollow" target="_blank">Ollama</a></li>
+<li><a href="../../tools/model-layer/together-ai.md" rel="noopener noreferrer nofollow" target="_blank">Together AI</a></li>
+<li><a href="../../tools/model-layer/openrouter.md" rel="noopener noreferrer nofollow" target="_blank">OpenRouter</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

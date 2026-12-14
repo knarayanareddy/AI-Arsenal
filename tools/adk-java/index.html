@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADK for Java (Agent Development Kit) · AI Arsenal</title>
+    <meta name="description" content="Google's code-first Java toolkit for multi-agent systems on the JVM, with typed tools and tracing" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/adk-java/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ADK for Java (Agent Development Kit) · AI Arsenal">
+    <meta property="og:description" content="Google's code-first Java toolkit for multi-agent systems on the JVM, with typed tools and tracing">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/adk-java/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ADK for Java (Agent Development Kit) · AI Arsenal">
+    <meta name="twitter:description" content="Google's code-first Java toolkit for multi-agent systems on the JVM, with typed tools and tracing">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ADK for Java (Agent Development Kit) · AI Arsenal","description":"Google's code-first Java toolkit for multi-agent systems on the JVM, with typed tools and tracing","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/adk-java/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ADK for Java (Agent Development Kit)</h1><p class="ssg-lede">Google's code-first Java toolkit for multi-agent systems on the JVM, with typed tools and tracing</p><div class="ssg-body"><h2>Overview</h2>
+<p>ADK for Java brings Google's agent toolkit to the JVM: a code-first framework that composes multi-agent systems from typed Java interfaces rather than YAML or a Python runtime behind a socket. It targets the part of the industry where the business logic already lives in Java or Kotlin — order services, payment pipelines, internal platforms — and where adding a second runtime for the AI feature would be an architectural regression rather than a convenience.</p>
+<p>Agents, memory stores, tool executors and delegation policies are separable interfaces. Model access is abstracted, so Vertex AI, the Gemini API and OpenAI-compatible endpoints are interchangeable behind one request pipeline, while tool signatures are reflected into function-calling schemas and results are deserialised back into records.</p>
+<p>The explicit contract style means the execution graph is a value your code builds, not something a framework infers, which is what makes deterministic guardrails and per-step tracing implementation work rather than framework archaeology.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal tracks the question of where agent orchestration runs, and for a large class of enterprises the honest answer is "wherever the transactions are". A JVM agent that shares the process with Spring or Quarkus avoids the serialisation hop, the second deployment unit and the second on-call rotation that a Python sidecar introduces.</p>
+<p>Compared with generic Java LLM wrappers, this toolkit supplies the loop itself — tool-call parsing, iterative execution, state continuity and inter-agent handoff — which is precisely the boilerplate teams otherwise rewrite per project and get subtly wrong.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Declarative topologies: sequential, hierarchical and dynamic graphs composed with typed builders instead of external configuration.</li>
+<li>Tool binding from Java methods and records, with schema generation, argument validation and in-process invocation.</li>
+<li>Session and memory interfaces that can be backed by an in-memory store, a database or a distributed cache without changing agent code.</li>
+<li>Vendor-neutral model connectors for Gemini, Vertex AI and custom endpoints behind a common request/response context.</li>
+<li>Listener and interceptor hooks around prompts, completions, tool executions and step latency.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>An agent holds instructions, a model connector, a tool registry and an optional list of sub-agents. Execution is a loop: build the request from the instruction plus accumulated session events, invoke the connector, inspect the response for tool calls, execute them through the registry and append the results as new events before the next turn. Delegation is expressed as a transfer that hands the session to a child agent and returns control on completion, which keeps state in one place rather than duplicating it per agent.</p>
+<p>Because tool arguments are bound to Java records, schema generation and validation happen at the boundary, and the invocation path stays inside the JVM. Interceptors wrap each stage, which is where tracing, redaction and token accounting attach without modifying agent definitions.</p>
+<h2>Getting Started</h2>
+<p>Add the ADK dependency to an existing Maven or Gradle build, configure a model connector with either a Gemini API key or Vertex AI project and region, then declare one agent with one tool and run it from a test or a small main method. The repository samples show the sequential and hierarchical topologies; starting from the single-agent sample and adding delegation afterwards keeps the state model understandable.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>An order-support assistant embedded in an existing Spring service, where tool calls reach internal REST clients and the transaction context of the calling request is preserved.</li>
+<li>A back-office workflow that routes between specialist agents — policy lookup, refund calculation, escalation — with each specialist owning one bounded tool set.</li>
+<li>Batch enrichment jobs on a JVM scheduler, where hundreds of sessions run through a bounded executor and results land in the existing messaging pipeline.</li>
+<li>Regulated environments that require prompt and completion payloads to be logged through an existing audit interceptor rather than an external observability SaaS.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Interfaces rather than annotations at the core, so state stores and model connectors can be swapped without touching agent logic.</li>
+<li>Reflection-based tool schemas keep the definition and the function-calling contract in one place, eliminating the drift between a hand-written JSON schema and the method it describes.</li>
+<li>Interceptor hooks map cleanly onto existing Micrometer or OpenTelemetry instrumentation already present in JVM services.</li>
+<li>Sharing the process means shared connection pools and configuration, which removes a network hop and a second credential path from the deployment.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Ecosystem lag is structural: new retrieval, evaluation and prompting techniques appear in Python projects first, and the JVM port trails by weeks or months.</li>
+<li>Code volume is higher than in dynamic languages; every tool and every agent boundary is an explicit type, which slows the first prototype.</li>
+<li>Conversation state kept in the JVM heap scales with concurrent sessions, so long histories need an external store and heap tuning before running at volume.</li>
+<li>The framework is beta, so published interfaces can still shift; pin versions and budget for migration work on upgrade.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>The common shape is a controller or message listener that builds a session, invokes a runner and writes the resulting events back to the application's own persistence. Tools are thin adapters over existing service clients, so retries, timeouts and circuit breakers stay in the client layer where the rest of the platform already configures them. Where a Python tool already exists, front it with an MCP server and let the JVM agent call it over the protocol instead of porting the implementation. For observability, emit spans from the connector and tool interceptors so latency splits cleanly between model time and tool time.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/google/adk-java" rel="noopener noreferrer nofollow" target="_blank">GitHub — google/adk-java</a></li>
+<li><a href="https://google.github.io/adk-docs/" rel="noopener noreferrer nofollow" target="_blank">ADK documentation — agent development</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>No independent production account of a JVM ADK deployment is recorded for this entry; the observable signals are the repository's activity and its alignment with Google's published ADK documentation. The open question worth answering before adoption is how the framework behaves under sustained concurrent sessions, which is environment-specific and should be measured rather than assumed.</p>
+</div></article></div>
+  </body>
+</html>

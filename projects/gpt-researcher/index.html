@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPT Researcher · AI Arsenal</title>
+    <meta name="description" content="Autonomous research agent that plans questions, fans out parallel scrapers, and publishes a cited report from web or local sources" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/gpt-researcher/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="GPT Researcher · AI Arsenal">
+    <meta property="og:description" content="Autonomous research agent that plans questions, fans out parallel scrapers, and publishes a cited report from web or local sources">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/gpt-researcher/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="GPT Researcher · AI Arsenal">
+    <meta name="twitter:description" content="Autonomous research agent that plans questions, fans out parallel scrapers, and publishes a cited report from web or local sources">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GPT Researcher · AI Arsenal","description":"Autonomous research agent that plans questions, fans out parallel scrapers, and publishes a cited report from web or local sources","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/gpt-researcher/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>GPT Researcher</h1><p class="ssg-lede">Autonomous research agent that plans questions, fans out parallel scrapers, and publishes a cited report from web or local sources</p><div class="ssg-body"><h2>Overview</h2>
+<p>GPT Researcher is an autonomous agent for deep research on any topic using any LLM provider, producing detailed reports with citations. Its architecture is explicitly a three-role pipeline: a planner generates research questions, execution agents gather relevant information for those questions, and a publisher aggregates everything into a single report. The design is described as inspired by the Plan-and-Solve and RAG papers, and parallelised agent work is the stated answer to slowness, so several executors run at once. The README frames the problem set it targets directly: weeks of manual research, LLMs trained on stale information, token limits on long reports, thin web sources, and selective sources introducing bias. Distribution is unusually broad, with a PyPI package, a Docker image, Colab notebook, docs site and a Claude Skill install.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring engineering decision is whether research should be a single prompt or a pipeline. GPT Researcher takes the pipeline side and names the roles, which means you can reason about where a bad output came from: a bad plan, a bad scrape, or a bad synthesis. It also answers the long-report problem that single-shot prompting cannot, because the publisher assembles findings iteratively rather than asking one context window to produce a whole deliverable. The parallel executor is the cost-side answer: breadth per unit of wall-clock time goes up, and so does the number of paid model calls.</p>
+<h2>Architecture</h2>
+<p>The planner consumes the user's query and emits a set of sub-questions, which is the plan-and-solve step. Each question is dispatched to an execution agent that retrieves and reads source material, with the README stating these run in parallel to increase speed and provide stable performance; a retriever layer sits between the executor and the sources, with local document research supported alongside web scraping. Collected findings pass to a publisher that deduplicates, organises and writes them into a report carrying citations back to sources. Packaging is Python-first on PyPI with a published Docker image, and the whole thing can be embedded as a library, run as a service, or handed to Claude as a Skill so the research loop is available inside a chat rather than a separate app.</p>
+<h2>Ecosystem Position</h2>
+<p>GPT Researcher competes directly in the deep-research-agent category with Open Deep Research, DeepResearcher and the search-augmented report generators, and it overlaps with the browser-automation entries in content/projects/agent-systems because both end up driving a scraper. Where a pure search-RAG framework stops at answering a question, GPT Researcher's differentiator is the long report with citations and the explicit planner/executor/publisher decomposition, which makes it a reference implementation rather than a library you would wrap. Compared with a general agent framework in content/projects/framework, it is opinionated and narrow: no tools, no state machine, just a research pipeline you can fork. It complements the retrieval-phase entries in content/projects/data-and-retrieval, which supply the index it reads from when you point it at local documents instead of the web.</p>
+<h2>Getting Started</h2>
+<p>Install from PyPI, then run the package locally and pass a query; a Docker image is published if you prefer a container:</p>
+<pre><code class="language-bash">pip install gpt-researcher
+python -m gpt_researcher --query "what is the current state of solid state battery manufacturing"
+</code></pre>
+<p>To make the same capability available inside Claude as a research skill instead of a separate process:</p>
+<pre><code class="language-bash">npx skills add assafelovic/gpt-researcher
+</code></pre>
+<p>Set a provider API key for the LLM and a search or scraping backend before the first run; the docs site covers provider configuration in detail.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Competitive and market briefs: give it a company or technology and receive a multi-page report with citations you can skim and then verify selectively.</li>
+<li>Literature and technical surveys: point it at a set of local papers or docs instead of the web so the executor reads your corpus and the publisher writes the synthesis.</li>
+<li>Embedded research features: import the package into an application so users get a research task, a progress view and a cited deliverable inside your own product.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Explicit planner, executor and publisher roles, which makes the pipeline inspectable and each stage independently replaceable.</li>
+<li>Parallelised execution agents, trading more model calls for materially faster reports on the same query.</li>
+<li>Provider-agnostic by design, so the model behind the plan and the synthesis is your choice rather than a hard-wired default.</li>
+<li>Very wide distribution surface: PyPI, Docker, Colab, docs and a Claude Skill, so it drops into almost any environment you already have.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Cost scales with breadth: the parallel executor design that makes it fast is also the reason a single report can consume a surprising number of model calls, and the provider-agnostic design means there is no built-in ceiling unless you add one. Reliability is inherited from the web, so pages that paywall, redirect, rate-limit or render client-side will degrade the source pool silently, and the README argues about bias and misinformation without claiming any guarantee that citations resolve. Scraping at this volume is a posture you have to own operationally, including robots compliance and provider terms, and running many executors concurrently is exactly the traffic pattern that gets blocked. Benchmarks and accuracy figures are not published in the README, so output quality has to be judged on your own queries.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the research-agent entry for content/projects/agent-systems and the natural counterpart to the browser-automation and retrieval entries in the same phase: it drives a scraper and reads an index rather than owning either. Pair it with the agent frameworks in content/projects/framework when you need the research loop inside a larger multi-agent system, and with content/projects/data-and-retrieval for the local-document mode. Where the orchestration entries schedule repeatable work, GPT Researcher answers one question per run, so the batch-oriented tools are the wrong shape for it. Inference cost for its plan-and-synthesise calls lands on whatever backend you configure in content/projects/inference-engines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/assafelovic/gpt-researcher" rel="noopener noreferrer nofollow" target="_blank">GitHub — assafelovic/gpt-researcher</a></li>
+<li><a href="https://docs.gptr.dev" rel="noopener noreferrer nofollow" target="_blank">Documentation — docs.gptr.dev</a></li>
+<li><a href="https://hub.docker.com/r/gptresearcher/gpt-researcher" rel="noopener noreferrer nofollow" target="_blank">Docker image on Docker Hub</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qwen · AI Arsenal</title>
+    <meta name="description" content="Alibaba's current open-weight flagship line (Qwen3.5, Qwen3.6, Qwen3.8) — hybrid gated-attention/MoE models with native vision and tunable reasoning depth" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/qwen/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Qwen · AI Arsenal">
+    <meta property="og:description" content="Alibaba's current open-weight flagship line (Qwen3.5, Qwen3.6, Qwen3.8) — hybrid gated-attention/MoE models with native vision and tunable reasoning depth">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/qwen/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Qwen · AI Arsenal">
+    <meta name="twitter:description" content="Alibaba's current open-weight flagship line (Qwen3.5, Qwen3.6, Qwen3.8) — hybrid gated-attention/MoE models with native vision and tunable reasoning depth">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Qwen · AI Arsenal","description":"Alibaba's current open-weight flagship line (Qwen3.5, Qwen3.6, Qwen3.8) — hybrid gated-attention/MoE models with native vision and tunable reasoning depth","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/qwen/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Qwen</h1><p class="ssg-lede">Alibaba's current open-weight flagship line (Qwen3.5, Qwen3.6, Qwen3.8) — hybrid gated-attention/MoE models with native vision and tunable reasoning depth</p><div class="ssg-body"><h2>Overview</h2>
+<p>Qwen is Alibaba's open-weight model line, and it now moves in small, frequent steps: Qwen3.5 in February 2026, Qwen3.6 in April, Qwen3.8 in August. Each generation ships a dense small model for local deployment and a sparse mixture-of-experts model for the top end — Qwen3.8 pairs a 27B dense model with a 2.4T-parameter, 95B-active model that the release notes describe as the first Qwen-Max-class model to be open-weighted.</p>
+<p>The architecture is the part that changed most. Qwen3.5 replaced the plain transformer stack with a hybrid: Gated DeltaNet linear-attention blocks interleaved with gated full attention, in a 3:1 ratio (the 27B card shows sixteen repetitions of three DeltaNet-plus-FFN blocks followed by one gated-attention block), plus multi-token prediction during training. Vision is fused in pre-training rather than bolted on, so the 27B dense model takes images and video natively and reports 84.3 on OSWorld-Verified and 91.1 on OmniDocBench 1.5.</p>
+<p>Context is 262,144 tokens natively and extensible to 1,000,000, and thinking is a per-request control: on by default, disableable, with <code>reasoning_effort</code> at <code>xhigh</code> (default), <code>medium</code> or <code>low</code>, and <code>preserve_thinking</code> deciding whether earlier reasoning stays in the conversation.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Three properties make this line worth a catalog entry rather than a line in a model list.</p>
+<p>It spans the deployment range with one vocabulary. The same family reaches from a 0.8B model that runs on a phone to a 2.4T MoE that needs a cluster, sharing a tokenizer and chat template. Prompt engineering, tool-call formats and evaluation harnesses transfer across that range, which is worth more in practice than a per-size leaderboard win.</p>
+<p>Agentic coding is measured on someone else's harness. The Qwen3.8 card reports SWE-bench Pro at 61.7, Terminal-Bench 2.1 at 73.0 and DeepSWE 1.1 at 42.2 — all with the Claude Code harness at temperature 1.0, top-p 0.95 and a 256K window, with baselines re-run on the corrected task set. Numbers produced inside a vendor's own scaffold are the ones to discount; these at least name a harness you can reproduce.</p>
+<p>The licence is permissive. Apache-2.0 on the Qwen3.8-27B card, no gate, 7.7M monthly downloads on that checkpoint alone — the widest quantisation and serving support of any open family, with 1,547 derivative quantisations listed for that single model.</p>
+<h2>Architecture</h2>
+<p>Hybrid attention is the technical bet. Full attention over 256K tokens is quadratic in cost; Gated DeltaNet blocks are linear and carry state, and interleaving them 3:1 with gated attention keeps recall on long context at a fraction of the KV cache. The 27B model's layout is 64 layers: sixteen groups of three DeltaNet-plus-FFN blocks and one gated-attention block, with 48 linear-attention heads for values, 16 for queries-keys, and 24 query / 4 KV heads in the attention blocks (four-to-one GQA).</p>
+<p>The vision encoder is native, not a projector on a frozen language model: the card lists the architecture as a causal language model with vision encoder, trained end-to-end on multimodal tokens. That is why vision benchmarks land close to text benchmarks rather than trailing them.</p>
+<p>MoE at the top end is extremely sparse — 2.4T total with 95B active, and 397B-A17B before it — so the hardware question is memory capacity, not FLOPs. A 27B dense model is the sane starting point for a single 80GB node; the MoE checkpoints need multi-node serving.</p>
+<p>Serving is not the vendor's problem to solve and Qwen knows it: the cards name Transformers, vLLM, SGLang and TokenSpeed as compatible, publish an FP8 checkpoint, and the README points at ModelScope mirrors with <code>VLLM_USE_MODELSCOPE=true</code> for networks that cannot reach Hugging Face.</p>
+<h2>Ecosystem Position</h2>
+<p>The comparison that matters is against <code>deepseek-v3-r1</code> and <code>kimi-k2</code> — the other Chinese open-weight lines with strong agentic coding — and against <code>llama-3</code> and <code>gemma-3</code> for teams that need a Western provenance. Qwen's differentiator is cadence plus breadth: no other family ships a new generation every two months across 0.8B to 2.4T with native vision throughout, so the reason to pick it is coverage rather than any single benchmark row.</p>
+<p>Inside this catalog, <code>qwen-2-5</code> covers the previous generation (Qwen2.5 and QwQ) and <code>qwen3-vl</code>, <code>qwen3-omni</code> and <code>qwen3-tts</code> cover specialised modalities. Those are narrower entries; this one is the general line.</p>
+<p>Against hosted frontier models the honest framing is cost per completed task, not per token. A 27B dense model on your own GPU is cheap per call and expensive per engineer-hour of operations; the Qwen Cloud API exists for teams that want to skip the operations, and it is deliberately OpenAI- and Anthropic-compatible so switching costs stay low.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install -U transformers accelerate
+</code></pre>
+<pre><code class="language-python">from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model_id = "Qwen/Qwen3.8-27B"
+tok = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(model_id, dtype="bfloat16", device_map="auto")
+
+messages = [{"role": "user", "content": "Summarise this stack trace and name the failing invariant."}]
+text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True,
+                               enable_thinking=True, reasoning_effort="medium")
+out = model.generate(**tok([text], return_tensors="pt").to(model.device), max_new_tokens=1024)
+print(tok.decode(out[0][len(tok(text)["input_ids"]):], skip_special_tokens=True))
+</code></pre>
+<p>For anything beyond a single request, serve it instead — the chat template is not something to reimplement in application code:</p>
+<pre><code class="language-bash">vllm serve Qwen/Qwen3.8-27B --max-model-len 262144 --reasoning-parser qwen3
+</code></pre>
+<p>The 27B dense model fits one 80GB accelerator at BF16 with limited context, or comfortably at FP8. Start with <code>reasoning_effort="low"</code> and raise it only where quality fails; the default <code>xhigh</code> spends a lot of tokens on problems that do not need them.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>One model for the agent and the screenshot</strong>: a browser or computer-use agent that both reads the rendered page and writes the patch avoids handing state between a VLM and a coder, which is where most agent pipelines lose the thread.</li>
+<li><strong>Repo-level work at 27B</strong>: SWE-bench Pro and Terminal-Bench numbers measured under Claude Code mean the model is usable inside an existing terminal agent rather than only through a bespoke harness.</li>
+<li><strong>Sovereign or air-gapped deployment</strong>: Apache-2.0 weights plus ModelScope mirrors mean a deployment with no access to US-hosted services is possible end to end, including the download.</li>
+<li><strong>Long-document and video analysis</strong>: a native 256K window with vision handles hour-scale video and multi-hundred-page documents without a chunking layer.</li>
+<li><strong>Laptop-to-cluster parity</strong>: prototype against the 4B or 9B, then move the same prompts and tool schemas to 27B or the MoE once the workload justifies the hardware.</li>
+<li><strong>Fine-tuning base</strong>: dense 27B under Apache-2.0 is a practical post-training target, and the 0.8B–9B sizes are small enough to iterate on a single GPU.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Generation cadence is the strongest signal: three generations in seven months, each shipping both a dense and a sparse model, which means the line is not going to be abandoned mid-project.</li>
+<li>Native vision from 0.8B to 2.4T with early-fusion training, so document and screen understanding is a property of the family rather than a separate checkpoint choice.</li>
+<li><code>reasoning_effort</code> and <code>preserve_thinking</code> expose the cost-quality dial per request; most open families make thinking a model variant rather than a runtime parameter.</li>
+<li>262K native context with hybrid attention is a real architectural answer to long-context cost, not a positional-encoding stretch.</li>
+<li>Benchmarks reported on a named third-party harness (Claude Code, temp 1.0, 256K) with baselines re-run on corrected tasks — more honest than vendor-scaffold numbers.</li>
+<li>Apache-2.0 with no gate and enormous quantisation coverage, so llama.cpp, vLLM, SGLang and every consumer runtime support it on day one.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Fast cadence breaks things.</strong> Special tokens, chat template variables and reasoning controls changed between 3.5, 3.6 and 3.8; prompt code written against one generation will misbehave on the next, often by silently dropping thinking blocks.</li>
+<li><strong>Benchmark table needs reading.</strong> Several rows (QwenSWEBench, CoWorkBench, JobBench) are in-house benchmarks from the same organisation that ships the model; only the third-party rows should carry weight in a decision.</li>
+<li><strong>MoE checkpoints are a cluster purchase.</strong> 2.4T parameters with 95B active is not a two-GPU deployment; the interesting sizes for most teams are the 27B dense and the 35B-A3B, and the flagship's numbers do not transfer down.</li>
+<li><strong>Licence is per-artefact.</strong> The GitHub repositories have no licence file; terms live on each model card and have varied across Qwen generations, so a compliance review has to read the card for the exact checkpoint.</li>
+<li><strong>Provenance is a real procurement constraint.</strong> Several jurisdictions and regulated sectors exclude Chinese-origin weights outright; that is a policy decision made before any technical comparison starts.</li>
+<li><strong>Vision quality is benchmark-shaped.</strong> OSWorld and chart benchmarks improve faster than the long tail of scanned, rotated or low-resolution documents that production actually contains.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Deploy it with an inference engine in <a href="../inference-engines/_index.md" rel="noopener noreferrer nofollow" target="_blank">Inference Engines</a> — <code>vllm</code> or <code>sglang</code> for throughput, <code>llama-cpp</code> for a single machine, <code>mlc-llm</code> for edge targets. Serve an OpenAI-compatible endpoint and the rest of the stack in <a href="../frameworks/_index.md" rel="noopener noreferrer nofollow" target="_blank">Frameworks</a> treats it as a drop-in provider.</p>
+<p>For the previous generation see <code>qwen-2-5</code>; for specialised modality siblings see <code>qwen3-vl</code>, <code>qwen3-omni</code> and <code>qwen3-tts</code>. For agent harnesses that consume this model well, see <a href="../frameworks/_index.md" rel="noopener noreferrer nofollow" target="_blank">Frameworks</a> and <a href="../../tools/dx-and-tooling/_index.md" rel="noopener noreferrer nofollow" target="_blank">tools/dx-and-tooling/</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/QwenLM/Qwen3.8" rel="noopener noreferrer nofollow" target="_blank">GitHub (Qwen3.8 release repository)</a></li>
+<li><a href="https://huggingface.co/Qwen/Qwen3.8-27B" rel="noopener noreferrer nofollow" target="_blank">Qwen3.8-27B model card</a></li>
+<li><a href="https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B" rel="noopener noreferrer nofollow" target="_blank">Qwen3.8-2.4T-A95B model card</a></li>
+<li><a href="https://qwen.ai/blog" rel="noopener noreferrer nofollow" target="_blank">Qwen release blog</a></li>
+<li><a href="https://github.com/QwenLM/qwen-code" rel="noopener noreferrer nofollow" target="_blank">Qwen Code</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

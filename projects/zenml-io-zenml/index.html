@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>zenml · AI Arsenal</title>
+    <meta name="description" content="ML pipeline abstraction that keeps pipeline code portable across orchestrators through a stack of swappable integrations" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/zenml-io-zenml/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="zenml · AI Arsenal">
+    <meta property="og:description" content="ML pipeline abstraction that keeps pipeline code portable across orchestrators through a stack of swappable integrations">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/zenml-io-zenml/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="zenml · AI Arsenal">
+    <meta name="twitter:description" content="ML pipeline abstraction that keeps pipeline code portable across orchestrators through a stack of swappable integrations">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"zenml · AI Arsenal","description":"ML pipeline abstraction that keeps pipeline code portable across orchestrators through a stack of swappable integrations","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/zenml-io-zenml/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>zenml</h1><p class="ssg-lede">ML pipeline abstraction that keeps pipeline code portable across orchestrators through a stack of swappable integrations</p><div class="ssg-body"><h2>Overview</h2>
+<p>ZenML is an open-source framework that separates the definition of a machine-learning workflow from the infrastructure that runs it. A pipeline is a function decorated with step invocations, and each step is a function whose dependencies are declared as typed parameters and whose return values are tracked as artifacts. Instead of calling an orchestrator directly, ZenML passes the declared steps through a stack: a stack is a set of orchestrator, artifact store, metadata store, and step-operator components, and swapping the stack swaps the backend. Local execution runs steps in-process; remote stacks dispatch them to an orchestrator, a Kubernetes cluster, or a container runtime while the pipeline code stays identical.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is which orchestrator commits your pipeline code to. Code written directly against an Airflow DAG or a Kubernetes operator set is portable only by rewriting, so an experiment that works locally is a separate artifact from the scheduled job that runs it, and the two drift until the production pipeline no longer reproduces the research result. ZenML makes the pipeline definition the stable artifact and the stack the variable, so the same function runs in a notebook, in CI, and in a production scheduler. A second benefit is composition: steps become reusable units with typed inputs and cached outputs, so an agent invocation is just a step whose output is an artifact rather than a special case.</p>
+<h2>Architecture</h2>
+<p>Every step runs in an isolated environment, and ZenML tracks for each step the code version, the resolved parameters, the materialized input artifacts, and the output artifacts it produced, which is what enables content-addressed caching and skipping. Steps communicate through a materializer, a per-type serializer such as a pydantic materializer, a pickle fallback, or a cloudpickle-based variant that handles closures and classes the standard serializer cannot. The stack resolves a runtime, typically a Docker or conda environment, so a step declares its requirements and they are built once and cached. The ZenML server stores the metadata, artifacts, and pipeline runs, and clients authenticate to it, while the local client can run against a local daemon when the server is not yet stood up.</p>
+<h2>Ecosystem Position</h2>
+<p>ZenML competes with Flyte, Metaflow, and Kubeflow Pipelines as a pipeline abstraction, and it is a lighter alternative to all three: it does not schedule anything itself, it delegates to the orchestrator you already run, so the operational burden is the backend's rather than an extra control plane's. It overlaps with Metaflow most directly, since both target data-science-authored pipelines with a metadata-driven UI, though Metaflow bundles its own execution engine and ZenML leans on integrations. It is a rather than an alternative to Airflow, since Airflow remains the right tool for a business data DAG with S3 dependencies while ZenML targets model training and agent runs. It complements the serving entries in the inference phase by producing the run records and artifacts that a deployment promotion step consumes.</p>
+<h2>Getting Started</h2>
+<p>Install the client and the local server, then run a pipeline with the local stack:</p>
+<pre><code class="language-bash">pip install "zenml[server]"
+zenml up
+</code></pre>
+<pre><code class="language-bash">zenml service connect --url http://127.0.0.1:8237
+zenml pipeline list
+</code></pre>
+<pre><code class="language-python">from zenml import step, pipeline
+
+@step
+def load_data() -&gt; str:
+    return open("corpus.txt").read()
+
+@step
+def train(data: str) -&gt; float:
+    return 0.87
+
+@pipeline
+def my_pipeline():
+    train(load_data())
+
+my_pipeline().run()
+</code></pre>
+<pre><code class="language-bash"># switch the same pipeline onto a real orchestrator
+zenml stack set default kubernetes
+zenml up
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li>A pipeline that must run in a notebook, in CI, and on a production scheduler without three codebases.</li>
+<li>Shared step libraries reused by multiple teams, where typed parameters and versioned code artifacts give one place to change the logic.</li>
+<li>Scheduling agent workloads as production jobs, with the agent run recorded as a pipeline artifact alongside its model, prompts, and metrics.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The stack abstraction genuinely decouples pipeline code from the orchestrator, so backend migration is configuration rather than a rewrite.</li>
+<li>Content-addressed caching and step-level code versioning let you skip expensive steps when inputs are unchanged.</li>
+<li>Typed steps and pluggable materializers give reusable units rather than an opaque graph of stringly-typed task calls.</li>
+<li>Agent steps integrate as ordinary pipeline steps, so the same run history covers model training and agent execution.</li>
+</ul>
+<h2>Limitations</h2>
+<p>ZenML ships a server, and that server is the piece you must run, back up, upgrade, and secure, so an abstraction that avoids vendor lock-in introduces an in-house component. Orchestrator features outside the integration surface require escaping to raw backend code, at which point the abstraction stops helping. Step isolation means every step pays container start cost, which is a poor fit for millisecond-scale functions. Configuration is verbose, and a real deployment often carries a large stack definition plus a customized orchestrator template. The ecosystem of ready-made steps is small, and the project is pre-1.0 enough that interfaces shift between minor versions.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a framework-phase entry that connects the pipeline-definition concern to whatever runs it, so it sits between the training-and-alignment phase, where fine-tuning jobs originate, and the backend schedulers outside the catalog. Its metadata and artifact records are the natural companion to the Aim tracker, which is the lighter option when you only need runs and metrics. It also relates to the agent-systems phase, where agent workflows need the same scheduling and lineage treatment as training jobs.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/zenml-io/zenml" rel="noopener noreferrer nofollow" target="_blank">ZenML GitHub repository</a></li>
+<li><a href="https://docs.zenml.io" rel="noopener noreferrer nofollow" target="_blank">ZenML documentation</a></li>
+<li><a href="https://docs.zenml.io/stack-components/integrations" rel="noopener noreferrer nofollow" target="_blank">ZenML stack integrations overview</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (5,594 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vercel AI SDK · AI Arsenal</title>
+    <meta name="description" content="TypeScript toolkit for LLM apps: one provider-agnostic API for text, structured output, tool loops and agents, plus streaming UI hooks for React, Vue and Svelte" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/vercel-ai-sdk/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Vercel AI SDK · AI Arsenal">
+    <meta property="og:description" content="TypeScript toolkit for LLM apps: one provider-agnostic API for text, structured output, tool loops and agents, plus streaming UI hooks for React, Vue and Svelte">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/vercel-ai-sdk/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Vercel AI SDK · AI Arsenal">
+    <meta name="twitter:description" content="TypeScript toolkit for LLM apps: one provider-agnostic API for text, structured output, tool loops and agents, plus streaming UI hooks for React, Vue and Svelte">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Vercel AI SDK · AI Arsenal","description":"TypeScript toolkit for LLM apps: one provider-agnostic API for text, structured output, tool loops and agents, plus streaming UI hooks for React, Vue and Svelte","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/vercel-ai-sdk/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Vercel AI SDK</h1><p class="ssg-lede">TypeScript toolkit for LLM apps: one provider-agnostic API for text, structured output, tool loops and agents, plus streaming UI hooks for React, Vue and Svelte</p><div class="ssg-body"><h2>Overview</h2>
+<p>The AI SDK is the TypeScript answer to a problem Python solved three different ways: making model calls a stable interface rather than a vendor-specific one. <code>generateText</code>, <code>streamText</code>, <code>embed</code>, <code>Output.object</code> and <code>ToolLoopAgent</code> sit above a provider layer, so the model is an identifier (<code>'anthropic/claude-opus-5.5'</code>) that can be resolved through Vercel's AI Gateway or through a direct package such as <code>@ai-sdk/anthropic</code>.</p>
+<p>The second half is the part Python frameworks keep underestimating: the browser. <code>@ai-sdk/react</code> exposes <code>useChat</code>, which consumes a streamed response and maintains message parts — text deltas, tool invocations in each of their states, reasoning blocks — as typed React state. <code>createAgentUIStreamResponse</code> on the server closes the loop.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most agent frameworks are backend frameworks that treat the frontend as a serialisation problem. The AI SDK treats the frontend as the primary consumer of a protocol, and that is the correct call for the way agent products are actually built: a tool call that takes eight seconds needs to show its progress, its arguments and its failure in the interface, not arrive as one blob at the end.</p>
+<p>The provider abstraction is the second reason, and it is narrower than LangChain's by design. There is no retriever abstraction, no document loader zoo, no chain algebra — just models, tools, structured output and a UI protocol. A smaller surface means less to learn, fewer transitive dependencies and a stack trace that reaches <code>fetch</code> in one or two hops.</p>
+<p>It also happens to be the only major TypeScript option with this combination of breadth and a Vue/Svelte/Angular client story, which matters when the frontend team is not on React.</p>
+<h2>Architecture</h2>
+<p>Four packages, and the split is the mental model.</p>
+<p><code>ai</code> is the core: model resolution, <code>generateText</code>/<code>streamText</code>, <code>Output.object</code> schema binding, tool definitions, and <code>ToolLoopAgent</code> — a loop that calls the model, executes requested tools, feeds results back, and repeats until it stops asking. <code>@ai-sdk/&lt;provider&gt;</code> packages are thin adapters, each translating the core request shape into a vendor's HTTP API. <code>@ai-sdk/react</code> (plus Vue and Svelte siblings) holds the UI hooks and the streaming state reducer. <code>@ai-sdk/gateway</code> is the default routing path: one credential, any provider model string.</p>
+<p>The wire format is the interesting design decision. The UI stream is not SSE of raw model chunks; it is a structured protocol of typed parts, which is what lets the client render a tool invocation in <code>input-available</code> state before the result exists, and lets the type system infer a message shape from an agent's tool set via <code>InferAgentUIMessage</code>. Version skew between server and client is the trade: the client and server packages must move together.</p>
+<h2>Ecosystem Position</h2>
+<p>Compared with <code>langchain</code> the difference is scope, not quality. LangChain owns retrieval and integration breadth across Python and JS; the AI SDK owns the TypeScript request path and the browser protocol and stops there. A team building a document-heavy RAG product in TypeScript will reach for LangChain.js; a team building a chat-with-tools interface in Next.js will find this smaller and faster.</p>
+<p><code>mastra</code> is the closest direct alternative — same language, agents and workflows as first-class objects, opinionated about durable execution, and further along on evaluation and deployment tooling. The honest split: Mastra when your agent needs workflow state and observability built in, the AI SDK when your agent is a loop inside a product you are already building.</p>
+<p>Against <code>openai-agents-sdk</code> (TypeScript flavour) the boundary is provider neutrality — that SDK is excellent if you are on OpenAI and awkward if you are not. <code>tanstack-ai</code> overlaps on the streaming and chat state side with a lighter, framework-agnostic server/client split, and is worth a look if you object to Vercel-shaped defaults.</p>
+<p>The gateway question deserves naming: the default model-string path routes through Vercel's AI Gateway, which adds a hop, a bill and a data-processing question. Direct provider packages are fully supported, and a regulated deployment should start there.</p>
+<h2>Getting Started</h2>
+<p>Node 22 or newer, then:</p>
+<pre><code class="language-bash">npm install ai zod
+npm install @ai-sdk/anthropic      # or use the gateway with no provider package
+</code></pre>
+<pre><code class="language-ts">import { generateText, Output } from 'ai';
+import { z } from 'zod';
+
+const { output } = await generateText({
+  model: 'anthropic/claude-opus-5.5',      // gateway path
+  output: Output.object({
+    schema: z.object({ sentiment: z.enum(['pos', 'neg', 'mixed']), why: z.string() }),
+  }),
+  prompt: 'Classify this review: "works, but the setup took a day".',
+});
+
+console.log(output.sentiment);
+</code></pre>
+<p>An agent is a constructor, not a graph:</p>
+<pre><code class="language-ts">import { ToolLoopAgent, createAgentUIStreamResponse } from 'ai';
+
+const agent = new ToolLoopAgent({
+  model: 'anthropic/claude-opus-5.5',
+  tools: { /* tool definitions with execute functions */ },
+});
+
+// Next.js route handler
+export async function POST(req: Request) {
+  const { messages } = await req.json();
+  return createAgentUIStreamResponse({ agent, messages });
+}
+</code></pre>
+<p>Add the skill before letting a coding agent write integration code: <code>npx skills add vercel/ai</code>. Version drift between <code>ai</code>, the provider package and <code>@ai-sdk/react</code> is the most common self-inflicted failure, so upgrade them as one unit.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Streaming chat with tool calls in the interface</strong>: a <code>useChat</code> client renders partial output, tool arguments and tool results as they arrive, which is what makes an eight-second tool call feel handled rather than hung.</li>
+<li><strong>Provider comparison without a rewrite</strong>: the same call site runs against three providers by changing one string, so quality and cost comparisons happen in the product rather than in a notebook.</li>
+<li><strong>Schema-bound extraction</strong>: invoices, tickets, support mail — Zod gives runtime validation and a TypeScript type from one declaration, so downstream code cannot receive a half-parsed object.</li>
+<li><strong>Agents inside an existing Next.js app</strong>: no separate service, no workflow engine; the agent is a route handler and the state lives in the client, which is often exactly right.</li>
+<li><strong>Generative UI</strong>: tool outputs rendered as components rather than text, with each invocation state mapped to a view — the pattern that makes agent output legible to end users.</li>
+<li><strong>Multi-framework frontends</strong>: the same server protocol with React, Vue, Svelte or Angular hooks means one backend supports frontend teams that never agreed on a framework.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The streaming protocol is the strongest part: typed message parts with tool-call states solve a problem that is genuinely hard to retrofit later.</li>
+<li>Provider neutrality is real and cheap — one interface, thin adapters, no rewrite when the model changes.</li>
+<li><code>Output.object</code> with Zod is the cleanest structured-output API in any language, with validation and types from one schema.</li>
+<li>Small dependency footprint compared with chain-style frameworks, and stack traces that reach the HTTP call.</li>
+<li>First-party UI hooks for React, Vue, Svelte and Angular, which is unusual outside React-only ecosystems.</li>
+<li>Actively developed by a well-resourced maintainer; last push the day this was reviewed.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Four packages in lockstep.</strong> <code>ai</code>, the provider adapter and the UI package must be upgraded together; a mismatched pair produces stream parsing failures that look like model errors.</li>
+<li><strong>The default path is Vercel-shaped.</strong> Using the gateway is one line and routes traffic through a third party with its own billing and data terms; the neutral configuration takes more setup.</li>
+<li><strong>The agent loop is minimal on purpose.</strong> No checkpointing, no resumable runs, no human-in-the-loop persistence — the moment a task must survive a process restart, you are building that yourself or moving to Mastra or LangGraph JS.</li>
+<li><strong>1,480 open issues.</strong> Velocity is high, and so is the chance that the version you pinned six months ago has a migration note you did not read.</li>
+<li><strong>TypeScript only.</strong> The Python service that does the retrieval has no shared abstraction with it, so a mixed stack ends up with two model-call layers.</li>
+<li><strong>Streaming state is client state.</strong> Long conversations mean growing client memory unless you add persistence yourself; the SDK does not manage history.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Compare with <code>langchain</code> (broader integration surface, weaker UI story), <code>mastra</code> (workflow state and evals built in), <code>openai-agents-sdk</code> (provider-specific, strong on OpenAI tooling) and <code>tanstack-ai</code> (lighter, less opinionated). For the tracing layer, pair it with <code>langfuse</code> or <code>openlit</code> via their TypeScript SDKs.</p>
+<p>For providers to point it at, see <a href="../foundation-models/_index.md" rel="noopener noreferrer nofollow" target="_blank">Foundation Models</a>; for self-hosted endpoints that speak the OpenAI schema, see <a href="../inference-engines/_index.md" rel="noopener noreferrer nofollow" target="_blank">Inference Engines</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/vercel/ai" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://ai-sdk.dev/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://ai-sdk.dev/providers/ai-sdk-providers" rel="noopener noreferrer nofollow" target="_blank">Providers</a></li>
+<li><a href="https://ai-sdk.dev/docs/ai-sdk-ui/overview" rel="noopener noreferrer nofollow" target="_blank">AI SDK UI</a></li>
+<li><a href="https://vercel.com/docs/ai-gateway" rel="noopener noreferrer nofollow" target="_blank">Vercel AI Gateway</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

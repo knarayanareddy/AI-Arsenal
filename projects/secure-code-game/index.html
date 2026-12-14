@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>secure-code-game · AI Arsenal</title>
+    <meta name="description" content="A browser-based in-editor game where players secure a simulated AI agent across four self-contained seasons" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/secure-code-game/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="secure-code-game · AI Arsenal">
+    <meta property="og:description" content="A browser-based in-editor game where players secure a simulated AI agent across four self-contained seasons">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/secure-code-game/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="secure-code-game · AI Arsenal">
+    <meta name="twitter:description" content="A browser-based in-editor game where players secure a simulated AI agent across four self-contained seasons">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"secure-code-game · AI Arsenal","description":"A browser-based in-editor game where players secure a simulated AI agent across four self-contained seasons","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/secure-code-game/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>secure-code-game</h1><p class="ssg-lede">A browser-based in-editor game where players secure a simulated AI agent across four self-contained seasons</p><div class="ssg-body"><h2>Overview</h2>
+<p>Secure Code Game is a GitHub template repository that clones itself per player - the README tells you to click Use this template, which starts each person with their own copy so Actions minutes are not shared. Season 4 places the player inside a fully interactive AI coding assistant that turns natural language into bash, browses the web, connects to live data sources, runs org-approved skills, stores persistent memory, and orchestrates multi-agent workflows; the goal is securing agentic workflows and multi-agent communications across five progressively harder levels, taking roughly two hours. Season 3 covers LLM application security - prompt design, input and output handling, connected data sources - in about ninety minutes. Seasons 2 and 1 are the conventional secure-coding foundations, with Season 2 spanning CI/CD, backend services, and web apps using CodeQL with GitHub Actions, Go, Python, and JavaScript in roughly six hours, and Season 1 covering web apps, systems programming, and data handling in Python and C for another six. Each season is self-contained, so Season 3 or 4 can be started without finishing what came before.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring problem is that security training material assumes you already know the vulnerability class. That works for web frameworks and fails for agent systems, where the dangerous primitives - a tool the agent may call, memory it writes, a peer agent it messages - are recent and unfamiliar. Putting the player inside a working AI assistant means prompt injection is a thing they cause rather than a thing they read about, which is the only way the intuition transfers. Self-contained seasons also solve the sequencing problem: a team can start at the level that matches what their agents actually do.</p>
+<h2>Architecture</h2>
+<p>Each season is a directory with its own README and a configured GitHub Codespace environment, so the whole experience runs in the browser with VS Code in the tab and no local installation. The repository is a template on purpose - each player forks it rather than contributing upstream, which keeps per-player progress independent and avoids a shared workspace bottleneck. Exercises are organized as levels with a stated time budget and named tools the player manipulates: for the AI seasons, prompt design, connected data sources, tool permissions, persistent memory, and inter-agent messaging. Earlier seasons pair GitHub Actions workflows with real language stacks so CodeQL findings are genuine rather than simulated, and the whole thing is designed to be finished in under two minutes of setup.</p>
+<h2>Ecosystem Position</h2>
+<p>Secure Code Game competes with Snyk, OWASP Juice Shop, PortSwigger Web Security Academy, and the free tiers of security training vendors, all of which target conventional application vulnerabilities rather than agent-specific ones. Compared with Juice Shop or the PortSwigger academy, the material is self-hosted in Codespaces rather than browser-hosted by a vendor, which is a real advantage when you cannot send trainee activity to an external platform. It overlaps with the security skill libraries in the sibling framework entries that teach procedures to an agent, but the audience is inverted: this teaches humans the failure modes, which is what you want before anyone wires an agent into a privileged tool. It complements content/projects/benchmark-and-eval in spirit - both are verification thinking - though neither produces a metric, and it shares no code with the frameworks, retrieval, or serving entries.</p>
+<h2>Getting Started</h2>
+<p>Fork your own copy from the template repository, then let Codespaces build the environment. The GitHub CLI form of the create-and-open path is:</p>
+<pre><code class="language-bash">gh repo fork skills/secure-code-game --clone --remote
+cd secure-code-game
+gh codespace create        # opens a Codespace on your fork
+</code></pre>
+<p>Pick a season folder from the README once the Codespace finishes installing extensions, which takes under three minutes.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Onboard engineers onto agent risk: run Season 4 so the team experiences prompt injection and tool abuse from inside the agent before they build one.</li>
+<li>Refresh fundamentals cheaply: use Season 1 or 2 with CodeQL on a real repository so the training involves genuine findings.</li>
+<li>Run a workshop without setup help: hand each participant a template fork and a Codespace link, and everyone works independently in the browser.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The only widely available training that puts the learner inside a working AI agent with real bash, web, memory, and multi-agent capabilities.</li>
+<li>Self-contained seasons let a team jump to the level matching their actual agent surface instead of completing a curriculum.</li>
+<li>Runs entirely in Codespaces with no local toolchain, which removes the usual reason training never happens.</li>
+<li>Template-per-player by design, so dozens of participants work simultaneously without a shared environment.</li>
+</ul>
+<h2>Limitations</h2>
+<p>This is simulated training, so it teaches the shape of agent vulnerabilities without the depth of real exploitation or defense - a passing Season 4 is not evidence of secure design. Each Codespace consumes the repository owner's GitHub Actions allowance, and the README's advice to go public shifts that cost rather than removing it. There is no assessment, leaderboard, or completion tracking, so you cannot prove to a compliance regime that anyone was trained. Season 2 and Season 1 need real toolchains working inside Codespaces, which makes them slower and more failure-prone than the AI seasons. Content is English-only and the framing assumes a learner comfortable in an editor.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This benchmark-and-eval-phase entry trains the people rather than measuring a system, but it shares the verification mindset of the evaluation tooling in this phase. Its agent scenarios assume the tooling patterns in content/projects/frameworks, its defensive advice maps onto the MCP and agent-security surfaces catalogued in content/projects/data-and-retrieval, and it evaluates no model, so content/projects/inference-engines is not involved.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/skills/secure-code-game" rel="noopener noreferrer nofollow" target="_blank">Repository and season index</a></li>
+<li><a href="https://gh.io/scg" rel="noopener noreferrer nofollow" target="_blank">Project site and FAQs</a></li>
+<li><a href="https://github.com/skills/secure-code-game/tree/main/Season-4" rel="noopener noreferrer nofollow" target="_blank">Season 4 - Agentic AI</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

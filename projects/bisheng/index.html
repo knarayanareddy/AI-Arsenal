@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BISHENG · AI Arsenal</title>
+    <meta name="description" content="Enterprise LLM devops platform pairing a flowchart workflow canvas with RAG pipelines, agent tools and model management in one console" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/bisheng/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="BISHENG · AI Arsenal">
+    <meta property="og:description" content="Enterprise LLM devops platform pairing a flowchart workflow canvas with RAG pipelines, agent tools and model management in one console">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/bisheng/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="BISHENG · AI Arsenal">
+    <meta name="twitter:description" content="Enterprise LLM devops platform pairing a flowchart workflow canvas with RAG pipelines, agent tools and model management in one console">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"BISHENG · AI Arsenal","description":"Enterprise LLM devops platform pairing a flowchart workflow canvas with RAG pipelines, agent tools and model management in one console","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/bisheng/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>BISHENG</h1><p class="ssg-lede">Enterprise LLM devops platform pairing a flowchart workflow canvas with RAG pipelines, agent tools and model management in one console</p><div class="ssg-body"><h2>Overview</h2>
+<p>Bisheng packages the full lifecycle of an enterprise LLM application behind a web console. The README lists its pieces as a RAG pipeline that handles document upload or URL crawling with automatic chunking and vectorisation, an agentic workflow engine with loops, parallelism, batch nodes and conditional branching, a general-purpose agent whose behaviour is shaped by AGL (Agent Guidance Language) so domain experts' preferences are encoded directly, unified model management across private and hosted providers, evaluation, supervised fine-tuning, dataset management and observability. The workflow canvas is the distinguishing surface: drawing a loop shape creates a loop, aligning elements creates parallelism, and selecting several inputs turns them into a batch, so control-flow concepts that need dedicated components elsewhere are gestures here.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it removes is whether a business process with a person in the middle has to be either fully manual or fully autonomous. BishENG's workflow supports human-in-the-loop interruption and feedback inside a running execution, including mid-conversation, which is exactly the gap its README contrasts with tools that can only run start-to-finish. For an enterprise that already has document review, report generation, policy-diff and ticket-assistance processes, the pitch is that domain logic lives in a canvas an operations person can edit rather than in Python only a developer can change.</p>
+<h2>Architecture</h2>
+<p>A Python backend exposes a layered set of services: ingestion and chunking feeding a vector store for retrieval, a workflow execution engine that interprets the canvas graph including loop, parallel and batch constructs, a model-management layer that normalises private models such as DeepSeek, Llama and Qwen alongside public APIs, and an observability layer that records runs. A React frontend renders the canvas and the multi-modal chat surface, and the same application serves SFT and dataset management rather than delegating to a separate training stack. The AGL framework is the layer that sits between a domain expert's stated rules and agent execution, translating preferences and business logic into constraints the agent applies at run time. Because the components share one deployment and one metadata store, upgrades are platform-wide rather than per-service.</p>
+<h2>Ecosystem Position</h2>
+<p>Bisheng sits in the same no-code LLM application builder category as Dify and Flowise, and it competes with both on breadth: Dify leans toward a polished general application platform, Flowise toward visual agent and chain composition, while Bisheng packages workflow, RAG, model management, SFT, evaluation and enterprise system management into one deployment and leans harder on the human-in-the-loop story. Against MaxKB, which is a narrower RAG-plus-agent knowledge base tool, Bisheng adds a full application orchestration framework and AGL-guided agents. It overlaps with the orchestration entries in content/projects/orchestration, but its unit of work is a visual business process rather than a scheduled batch DAG. It complements the fine-tuning tools in content/projects/training-and-alignment by owning the dataset and SFT surface that those frameworks assume you already have.</p>
+<h2>Getting Started</h2>
+<p>The documented path is a single container with a persistent volume on port 8080, then the admin login in the browser:</p>
+<pre><code class="language-bash">docker run -d --name=bisheng --restart=always -p 8080:8080 \
+  -v ~/.bisheng:/opt/bisheng dataelement/bisheng
+</code></pre>
+<p>Open <code>http://your_server_ip:8080</code>, sign in with the default admin account the README prints, and register a model provider before building your first workflow. An offline image set is documented for environments that cannot pull from public registries.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Document-heavy knowledge workflows: ingest a policy or manual corpus, then route a question through retrieval, an LLM call and a human approval step before publishing an answer.</li>
+<li>Fixed-layout report generation: assemble a report from several retrieved and generated sections inside a batch-and-merge workflow rather than one giant prompt.</li>
+<li>Enterprise assistant deployment: put one retrieval-augmented assistant in front of an internal system with zero-coding integration so business users can extend it without a deploy.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Breadth in a single deployment: RAG, workflow, agents, model management, evaluation, SFT, datasets and observability rather than an integration exercise.</li>
+<li>Visual control flow that maps loops, parallelism and batching onto direct manipulation, which lowers the barrier for non-developers.</li>
+<li>AGL layer for encoding domain expertise as guidance the agent applies at run time instead of retraining or prompt-poking per request.</li>
+<li>Apache-2.0 licensed, actively committed, and deployed by organisations the README names as industry leaders and Fortune 500 companies.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Documentation is Chinese-first: the canonical README, the linked workflow design wiki and the offline install guide are all Chinese-language, which raises the cost for international teams. The platform is a full server application with its own database, frontend and runtime, so adopting it is an infrastructure commitment rather than a dependency add, and there is no lightweight embeddable mode. Because canvas, backend, model registry and training features ship together, the installed surface is far larger than what a single workflow needs, and the GitHub description itself enumerates a long feature list with limited detail on any one subsystem. Operational maturity outside its home market is unproven from the repository alone, and the maintainers do not publish benchmark numbers for retrieval quality or workflow throughput.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/agent-systems as the enterprise-platform counterpart to the developer-first agent frameworks there, and it pairs naturally with the vector database entries in content/projects/data-and-retrieval that its RAG pipeline indexes into. Compare it against Dify and Flowise in the framework phase when the deciding question is whether you want a business-operable canvas or a code-first graph you own. Its SFT and dataset features also meet the content/projects/training-and-alignment entries, which is the boundary to check before assuming you need both. For scheduled batch work rather than conversational applications, the orchestration entries are the more honest starting point.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/dataelement/bisheng" rel="noopener noreferrer nofollow" target="_blank">GitHub — dataelement/bisheng</a></li>
+<li><a href="https://github.com/dataelement/bisheng" rel="noopener noreferrer nofollow" target="_blank">Workflow design documentation (Chinese)</a></li>
+<li><a href="https://github.com/dataelement/AgentGuidanceLanguage" rel="noopener noreferrer nofollow" target="_blank">AGL — Agent Guidance Language</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

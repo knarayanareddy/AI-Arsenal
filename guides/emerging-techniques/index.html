@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emerging AI Techniques · AI Arsenal</title>
+    <meta name="description" content="Current techniques worth tracking across reasoning, context, inference, and multimodal systems" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/emerging-techniques/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Emerging AI Techniques · AI Arsenal">
+    <meta property="og:description" content="Current techniques worth tracking across reasoning, context, inference, and multimodal systems">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/emerging-techniques/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Emerging AI Techniques · AI Arsenal">
+    <meta name="twitter:description" content="Current techniques worth tracking across reasoning, context, inference, and multimodal systems">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Emerging AI Techniques · AI Arsenal","description":"Current techniques worth tracking across reasoning, context, inference, and multimodal systems","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/emerging-techniques/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Emerging AI Techniques</h1><p class="ssg-lede">Current techniques worth tracking across reasoning, context, inference, and multimodal systems</p><div class="ssg-body"><h2>Overview</h2>
+<p>This page tracks technique families that are likely to influence AI engineering decisions. It is a watchlist, not an endorsement list.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Emerging techniques become useful only when they change architecture, cost, latency, reliability, or evaluation choices. This page filters research trends through that engineering lens.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Test-time compute / reasoning models</strong>: spend more tokens or search steps at inference time for harder tasks.</li>
+<li><strong>Distilled reasoning models</strong>: transfer reasoning behavior into smaller models for cheaper serving.</li>
+<li><strong>Graph-based RAG</strong>: use entity/community graphs for global questions over large corpora.</li>
+<li><strong>Hierarchical retrieval</strong>: summarize and retrieve at multiple levels of abstraction.</li>
+<li><strong>Speculative decoding</strong>: use draft models to reduce generation latency.</li>
+<li><strong>Long-context engineering</strong>: combine retrieval, compression, and long-window models instead of relying on context size alone.</li>
+<li><strong>Multimodal agents</strong>: reason over images, documents, UI screens, audio, and video.</li>
+<li><strong>Small-model routing</strong>: route simple tasks to small models and escalate only when needed.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<pre><code class="language-mermaid">flowchart TD
+    TECH[Technique] --&gt; IMPACT{Does it change an engineering constraint?}
+    IMPACT --&gt;|Cost| COST[Track for routing / serving]
+    IMPACT --&gt;|Quality| EVAL[Add eval coverage]
+    IMPACT --&gt;|Latency| PERF[Benchmark with production prompts]
+    IMPACT --&gt;|Reliability| OPS[Add traces and rollback path]
+    IMPACT --&gt;|No clear impact| WATCH[Watch but do not adopt]
+</code></pre>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># For each emerging technique, define the metric it should improve before adopting it.
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: a technique is trending in research and you need to decide whether it changes any architecture, cost or latency choice you have already made.</li>
+<li><strong>Scenario</strong>: you are planning a quarter's work and want to know which subfields are moving fast enough to be worth a prototype now.</li>
+<li><strong>Scenario</strong>: you have read a paper referenced by a tool entry and want to know whether it is load-bearing for that tool's design or incidental.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Filters technique families by whether they change an architecture, cost, latency, reliability or evaluation decision, rather than by publication venue.</li>
+<li>Keeps a technique and its benchmark separate, so a promising result is not read as a settled capability.</li>
+<li>Is explicit that presence on the list is not a recommendation, which is the failure mode most technique roundups have.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Entries are technique families, not settled results: a listed technique may still be research-only, and the maturity of each is not implied by its presence here.</li>
+<li>The list tracks direction rather than availability, so "emerging" here can mean a technique with no usable implementation yet.</li>
+<li>Being listed is not a recommendation; the engineering-lens filter is applied but the judgement is still a judgement.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Link a technique here from a decision-tree node when the technique is one of the options being weighed, so the reader can see why it is on the list.</li>
+<li>When a technique graduates from emerging to a shipped tool, create the tool entry and cross-link rather than expanding this page.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="training-and-alignment/deepseek-ai-2025-r1.md" rel="noopener noreferrer nofollow" target="_blank">DeepSeek-R1</a></li>
+<li><a href="retrieval-and-memory/sarthi-2024-raptor.md" rel="noopener noreferrer nofollow" target="_blank">RAPTOR</a></li>
+<li><a href="retrieval-and-memory/edge-2024-graphrag.md" rel="noopener noreferrer nofollow" target="_blank">GraphRAG</a></li>
+<li><a href="inference-and-efficiency/leviathan-2022-speculative-decoding.md" rel="noopener noreferrer nofollow" target="_blank">Speculative Decoding</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Research guide pages should be reviewed regularly because SOTA claims and active topics change quickly.</p>
+<hr />
+<p><em>Last reviewed: 2026-06-14 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

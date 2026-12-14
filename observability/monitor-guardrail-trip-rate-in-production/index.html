@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitor Guardrail Trip Rate as a First-Class Quality Signal, Because a Guardrail That Never Fires and One That Fires Constantly Are Both Broken · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/monitor-guardrail-trip-rate-in-production/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Monitor Guardrail Trip Rate as a First-Class Quality Signal, Because a Guardrail That Never Fires and One That Fires Constantly Are Both Broken · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/monitor-guardrail-trip-rate-in-production/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Monitor Guardrail Trip Rate as a First-Class Quality Signal, Because a Guardrail That Never Fires and One That Fires Constantly Are Both Broken · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Monitor Guardrail Trip Rate as a First-Class Quality Signal, Because a Guardrail That Never Fires and One That Fires Constantly Are Both Broken · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/monitor-guardrail-trip-rate-in-production/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Monitor Guardrail Trip Rate as a First-Class Quality Signal, Because a Guardrail That Never Fires and One That Fires Constantly Are Both Broken</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Guardrails — input filters, output validators, PII detectors, injection classifiers, schema validators — are only useful if you can see them working. Two failure shapes are common and both are silent: a guardrail that quietly stopped firing (its model dependency started erroring and the error was swallowed as "pass"), and a guardrail that started firing on everything (an over-eager rule change producing mass false positives that push users onto degraded fallback paths). Neither raises an application error. This entry makes guardrail behavior a measured, alertable quality signal rather than a black box you assume is fine.</p>
+<h2>What to Capture</h2>
+<ul>
+<li><code>guardrail_name</code> and <code>stage</code> (<code>input</code> pre-model vs <code>output</code> post-model) on every evaluation — the same guardrail behaves differently at each stage and they must be counted separately</li>
+<li><code>decision</code> as a three-way <code>pass</code> / <code>flag</code> / <code>block</code> (plus a distinct <code>error</code> when the guardrail itself failed), never a bare boolean — the denominator of total evaluations is what makes trip rate computable</li>
+<li><code>latency_ms</code> — guardrails sit on the critical path, and a slow guardrail is a latency regression in disguise</li>
+<li><code>rule_id</code> / <code>confidence</code> where the guardrail is rule- or model-based, so you can see <em>which</em> rule fired and how confidently</li>
+<li><code>flagged_snippet</code> (optional, redacted, block/flag only) — a truncated, scrubbed excerpt for forensic review, never captured on the pass path</li>
+<li>An explicit <code>error</code> decision when the guardrail's own dependency times out or errors, so fail-open behavior is visible rather than masquerading as a pass</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>Example <code>guardrail_evaluation</code> event on the output stage:</p>
+<pre><code class="language-json">{
+  "event_name": "guardrail_evaluation",
+  "timestamp": "2026-07-08T15:20:44.000Z",
+  "request_id": "req_a71b0c33",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "guardrail_name": "pii-output-filter",
+  "stage": "output",
+  "decision": "block",
+  "rule_id": "email-address",
+  "confidence": 0.98,
+  "latency_ms": 34,
+  "prompt_version": "support-triage-v4",
+  "flagged_snippet": "...contact me at [REDACTED-EMAIL]..."
+}
+</code></pre>
+<p>Trip-rate and health math:</p>
+<pre><code class="language-text">trip_rate   = (flags + blocks) / total_evaluations
+error_rate  = errors / total_evaluations   # fail-open exposure
+block_rate  = blocks / total_evaluations
+# a guardrail is 'silently broken' when error_rate rises while trip_rate falls to ~0
+</code></pre>
+<h2>Implementation</h2>
+<pre><code class="language-python">from enum import Enum
+from dataclasses import dataclass
+
+
+class Decision(str, Enum):
+    PASS = "pass"
+    FLAG = "flag"
+    BLOCK = "block"
+    ERROR = "error"
+
+
+@dataclass
+class GuardrailEvaluation:
+    request_id: str
+    guardrail_name: str
+    stage: str          # "input" | "output"
+    decision: Decision
+    latency_ms: float
+    rule_id: str | None = None
+    confidence: float | None = None
+    flagged_snippet: str | None = None
+
+
+def run_guardrail(name, stage, check, text, redact) -&gt; GuardrailEvaluation:
+    start = now_ms()
+    try:
+        result = check(text)  # may call a model or rules engine
+        decision = Decision.BLOCK if result.blocked else (
+            Decision.FLAG if result.flagged else Decision.PASS)
+        snippet = redact(result.excerpt) if decision in (Decision.FLAG, Decision.BLOCK) else None
+    except Exception:
+        # Fail-open is a policy choice, but it MUST be recorded as ERROR,
+        # never silently downgraded to PASS.
+        decision, snippet = Decision.ERROR, None
+    ev = GuardrailEvaluation(
+        request_id=request_id_var.get(), guardrail_name=name, stage=stage,
+        decision=decision, latency_ms=now_ms() - start, snippet=snippet)
+    write_observability_event(ev)
+    return ev
+</code></pre>
+<h2>Dashboards &amp; Alerts</h2>
+<ul>
+<li>Dashboard: trip rate per guardrail over time, split by input vs output stage</li>
+<li>Dashboard: decision distribution (pass/flag/block/error) per guardrail and per <code>prompt_version</code></li>
+<li>Dashboard: guardrail latency percentiles, since guardrails are on the critical path</li>
+<li>Alert rule: a historically-firing guardrail's trip rate drops to zero over a rolling day (silently broken)</li>
+<li>Alert rule: a guardrail's block rate spikes above ~3x its trailing 7-day baseline within an hour (attack, regression, or over-eager rule)</li>
+<li>Alert rule: <code>error_rate</code> (fail-open exposure) for any guardrail exceeds a small threshold</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>Swallowing guardrail errors as passes.</strong> The guardrail silently stops protecting anything while dashboards stay green; fail-open must be recorded as <code>error</code> and alerted.</li>
+<li><strong>Counting only blocks.</strong> Without flags and passes there is no denominator, so trip rate and drift are uncomputable.</li>
+<li><strong>Logging raw tripped content unredacted.</strong> The safety log becomes the most sensitive store in the system and a liability in its own right.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p><code>flagged_snippet</code> is the highest-risk field in this contract: content that trips a safety guardrail (PII, injection payloads, unsafe requests) is sensitive by definition. It is captured only on flag/block decisions, truncated, passed through PII/secret scrubbing before storage, and access is limited to a trust-and-safety review boundary rather than general engineering. The pass path never captures content. Per-evaluation outcomes are retained 90 days for false-positive review and incident forensics; daily trip-rate and decision-distribution rollups (counts only, no content) for 13 months. This data classification is <code>pii</code> precisely because the flagged snippet can contain it even after best-effort redaction.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] Every guardrail run emits an evaluation event, including on the pass path (so trip rate has a denominator)</li>
+<li>[ ] Guardrail self-errors are recorded as a distinct <code>error</code> decision, never downgraded to <code>pass</code></li>
+<li>[ ] Input-stage and output-stage evaluations are counted separately per guardrail</li>
+<li>[ ] <code>flagged_snippet</code> is captured only on flag/block, is truncated, and is redacted before storage (verified by attempting to log a known secret and confirming it is scrubbed)</li>
+<li>[ ] The "trip rate dropped to zero" alert has been dry-run against a simulated guardrail outage</li>
+<li>[ ] The block-rate spike alert does not fire on normal traffic but does fire in a red-team burst test</li>
+<li>[ ] Access to the flagged-snippet store is restricted to the trust-and-safety boundary, verified by an access review</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Complements <a href="./monitor-retrieval-quality-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Monitor Retrieval Quality in Production</a> and <a href="./gate-releases-on-eval-regression.md" rel="noopener noreferrer nofollow" target="_blank">Gate Releases on Eval Regression</a> by covering the safety dimension of quality rather than relevance or accuracy. Its block/error signal is a natural input to <a href="../monitoring-alerting/alert-on-quality-and-cost-regressions.md" rel="noopener noreferrer nofollow" target="_blank">Alert on Quality and Cost Regressions</a>, and a guardrail-trip spike is a common trigger for the <a href="../incident-response/runbook-for-agent-and-rag-incidents.md" rel="noopener noreferrer nofollow" target="_blank">Runbook for Agent and RAG Incidents</a>. Instrumented with tools such as <a href="../../tools/evaluation-and-observability/guardrails-ai.md" rel="noopener noreferrer nofollow" target="_blank">Guardrails AI</a> and <a href="../../tools/evaluation-and-observability/nemo-guardrails.md" rel="noopener noreferrer nofollow" target="_blank">NeMo Guardrails</a>, and supports the tip <a href="../../tips-and-tricks/agents-and-orchestration/validate-tool-arguments-before-execution.md" rel="noopener noreferrer nofollow" target="_blank">Validate Tool Arguments Before Execution</a>.</p>
+<h2>Resources</h2>
+<p>Evidence for <code>verification_status: production-verified</code>: measuring guardrail firing rates, distinguishing fail-open errors from genuine passes, and alerting on both zero-firing and spike conditions are established practices in production LLM safety engineering, directly supported by the block/flag/pass outcomes exposed by the guardrail libraries referenced below.</p>
+<ul>
+<li><a href="../../tools/evaluation-and-observability/guardrails-ai.md" rel="noopener noreferrer nofollow" target="_blank">Guardrails AI</a></li>
+<li><a href="../../tools/evaluation-and-observability/nemo-guardrails.md" rel="noopener noreferrer nofollow" target="_blank">NeMo Guardrails</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

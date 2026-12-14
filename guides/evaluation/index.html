@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluation Tools · AI Arsenal</title>
+    <meta name="description" content="Curated tools for evaluation workflows in AI engineering" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/evaluation/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Evaluation Tools · AI Arsenal">
+    <meta property="og:description" content="Curated tools for evaluation workflows in AI engineering">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/evaluation/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Evaluation Tools · AI Arsenal">
+    <meta name="twitter:description" content="Curated tools for evaluation workflows in AI engineering">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Evaluation Tools · AI Arsenal","description":"Curated tools for evaluation workflows in AI engineering","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/evaluation/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Evaluation Tools</h1><p class="ssg-lede">Curated tools for evaluation workflows in AI engineering</p><div class="ssg-body"><h2>Overview</h2>
+<p>This guide compares tools for the <code>evaluation</code> job. Use it as a routing page, then open the linked canonical project or tool entry for full details.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Every model, prompt and agent change is a hypothesis, and without an offline signal the only way to learn whether it helped is to ship it. Grouping by this job makes the tooling findable at the point where the gap is felt, and keeps offline eval, runtime tracing and online metrics distinguishable rather than bundled as one thing.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Entries are grouped by what they measure: offline suites, runtime tracing, and online metrics answer different questions and are not substitutes.</li>
+<li>LLM-as-judge entries are included with their known bias profile rather than presented as neutral scoring.</li>
+<li>Every entry states whether it needs a task-specific scorer set, since a generic benchmark measures the tool rather than your product.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The shortlist is derived from the evaluation and observability facets on each tool entry. The comparison axis is what gets measured rather than which tool is larger: an offline suite, a runtime trace and an online metric can all be green while the product is broken, so they are listed as distinct categories rather than one ranking.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Pick one tool from the shortlist and validate it with a small proof of concept.
+</code></pre>
+<h2>Tool Shortlist</h2>
+<h3>RAGAS — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> RAGAS is a candidate for <code>evaluation</code> workflows. Full details: <a href="../../projects/benchmarks-and-evals/ragas-rag-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">RAGAS</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../../projects/benchmarks-and-evals/ragas-rag-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">RAGAS</a>
+<strong>Alternatives:</strong> DeepEval, LangSmith Evals, Phoenix Evals, Promptfoo, Giskard</p>
+<h3>DeepEval — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> DeepEval is a candidate for <code>evaluation</code> workflows. Full details: <a href="../../projects/benchmarks-and-evals/deepeval.md" rel="noopener noreferrer nofollow" target="_blank">DeepEval</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../../projects/benchmarks-and-evals/deepeval.md" rel="noopener noreferrer nofollow" target="_blank">DeepEval</a>
+<strong>Alternatives:</strong> RAGAS, LangSmith Evals, Phoenix Evals, Promptfoo, Giskard</p>
+<h3>LangSmith Evals — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> LangSmith Evals is a candidate for <code>evaluation</code> workflows. Full details: <a href="../evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith Evals</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith Evals</a>
+<strong>Alternatives:</strong> RAGAS, DeepEval, Phoenix Evals, Promptfoo, Giskard</p>
+<h3>Phoenix Evals — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Phoenix Evals is a candidate for <code>evaluation</code> workflows. Full details: <a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix Evals</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix Evals</a>
+<strong>Alternatives:</strong> RAGAS, DeepEval, LangSmith Evals, Promptfoo, Giskard</p>
+<h3>Promptfoo — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Promptfoo is a candidate for <code>evaluation</code> workflows. Full details: <a href="../evaluation-and-observability/promptfoo.md" rel="noopener noreferrer nofollow" target="_blank">Promptfoo</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../evaluation-and-observability/promptfoo.md" rel="noopener noreferrer nofollow" target="_blank">Promptfoo</a>
+<strong>Alternatives:</strong> RAGAS, DeepEval, LangSmith Evals, Phoenix Evals, Giskard</p>
+<h3>Giskard — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Giskard is a candidate for <code>evaluation</code> workflows. Full details: <a href="../evaluation-and-observability/giskard.md" rel="noopener noreferrer nofollow" target="_blank">Giskard</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../evaluation-and-observability/giskard.md" rel="noopener noreferrer nofollow" target="_blank">Giskard</a>
+<strong>Alternatives:</strong> RAGAS, DeepEval, LangSmith Evals, Phoenix Evals, Promptfoo</p>
+<p>This table is exhaustive for tools tagged with job = evaluation.</p>
+<p>| Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
+|---|---|---|---|---|---|---|---|
+| <a href="../evaluation-and-observability/agentic-security.md" rel="noopener noreferrer nofollow" target="_blank">Agentic Security</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../evaluation-and-observability/agentops.md" rel="noopener noreferrer nofollow" target="_blank">AgentOps</a> | evaluation and observability | freemium | Yes | No | Yes | python | watching |
+| <a href="../evaluation-and-observability/ai-infra-guard.md" rel="noopener noreferrer nofollow" target="_blank">AI Infra Guard</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | use-with-caution |
+| <a href="../orchestration/any-agent.md" rel="noopener noreferrer nofollow" target="_blank">any-agent</a> | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../data-ingestion/argilla.md" rel="noopener noreferrer nofollow" target="_blank">Argilla</a> | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/astra-autonomous-pentest.md" rel="noopener noreferrer nofollow" target="_blank">Astra Autonomous Pentest</a> | evaluation and observability | paid | No | No | No | python | watching |
+| <a href="../evaluation-and-observability/code-arena.md" rel="noopener noreferrer nofollow" target="_blank">Code Arena</a> | evaluation and observability | freemium | Yes | No | No | python | watching |
+| <a href="../evaluation-and-observability/deepchecks.md" rel="noopener noreferrer nofollow" target="_blank">Deepchecks</a> | evaluation and observability | freemium | Yes | Yes | Yes | python | solid-choice |
+| <a href="../evaluation-and-observability/evalscope.md" rel="noopener noreferrer nofollow" target="_blank">EvalScope</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/evidently.md" rel="noopener noreferrer nofollow" target="_blank">Evidently</a> | evaluation and observability | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/fuzzyai.md" rel="noopener noreferrer nofollow" target="_blank">FuzzyAI</a> | evaluation and observability | open-source | Yes | Yes | Yes | polyglot | use-with-caution |
+| <a href="../evaluation-and-observability/galileo.md" rel="noopener noreferrer nofollow" target="_blank">Galileo</a> | evaluation and observability | freemium | Yes | No | No | python | solid-choice |
+| <a href="../evaluation-and-observability/garak.md" rel="noopener noreferrer nofollow" target="_blank">garak (NVIDIA)</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/giskard.md" rel="noopener noreferrer nofollow" target="_blank">Giskard</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/giskard-oss.md" rel="noopener noreferrer nofollow" target="_blank">Giskard OSS</a> | evaluation and observability | open-source | No | Yes | Yes | python | watching |
+| <a href="../evaluation-and-observability/gym.md" rel="noopener noreferrer nofollow" target="_blank">NVIDIA NeMo Gym</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/humanloop.md" rel="noopener noreferrer nofollow" target="_blank">Humanloop</a> | evaluation and observability | paid | No | No | No | python, typescript | solid-choice |
+| <a href="../evaluation-and-observability/inspect-ai.md" rel="noopener noreferrer nofollow" target="_blank">Inspect (UK AI Safety Institute)</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/inspect-petri.md" rel="noopener noreferrer nofollow" target="_blank">Inspect Petri</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../evaluation-and-observability/laminar.md" rel="noopener noreferrer nofollow" target="_blank">Laminar</a> | evaluation and observability | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
+| <a href="../evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a> | evaluation and observability | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../evaluation-and-observability/langwatch.md" rel="noopener noreferrer nofollow" target="_blank">LangWatch</a> | evaluation and observability | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| <a href="../evaluation-and-observability/lm-evaluation-harness.md" rel="noopener noreferrer nofollow" target="_blank">LM Evaluation Harness (EleutherAI)</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | best-in-class |
+| <a href="../evaluation-and-observability/monako-glass.md" rel="noopener noreferrer nofollow" target="_blank">Monako Glass</a> | evaluation and observability | paid | No | No | No | python | watching |
+| <a href="../orchestration/open-swe.md" rel="noopener noreferrer nofollow" target="_blank">Open-SWE</a> | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../evaluation-and-observability/openai-evals.md" rel="noopener noreferrer nofollow" target="_blank">OpenAI Evals</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../evaluation-and-observability/openjudge.md" rel="noopener noreferrer nofollow" target="_blank">OpenJudge</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../orchestration/promptflow.md" rel="noopener noreferrer nofollow" target="_blank">Prompt flow (Microsoft)</a> | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../evaluation-and-observability/promptfoo.md" rel="noopener noreferrer nofollow" target="_blank">promptfoo</a> | evaluation and observability | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../dx-and-tooling/prompty.md" rel="noopener noreferrer nofollow" target="_blank">Prompty</a> | dx and tooling | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
+| <a href="../evaluation-and-observability/pyrit.md" rel="noopener noreferrer nofollow" target="_blank">PyRIT</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/ragas.md" rel="noopener noreferrer nofollow" target="_blank">Ragas</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/trulens.md" rel="noopener noreferrer nofollow" target="_blank">TruLens</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/ultraeval-audio.md" rel="noopener noreferrer nofollow" target="_blank">UltraEval-Audio</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../evaluation-and-observability/uptrain.md" rel="noopener noreferrer nofollow" target="_blank">UpTrain</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | use-with-caution |
+| <a href="../evaluation-and-observability/uqlm.md" rel="noopener noreferrer nofollow" target="_blank">UQLM</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../dx-and-tooling/vellum.md" rel="noopener noreferrer nofollow" target="_blank">Vellum</a> | dx and tooling | freemium | Yes | No | No | python | solid-choice |
+| <a href="../evaluation-and-observability/wandb-weave.md" rel="noopener noreferrer nofollow" target="_blank">Weights &amp; Biases Weave</a> | evaluation and observability | freemium | Yes | No | No | python | solid-choice |
+| <a href="../model-layer/weights-biases.md" rel="noopener noreferrer nofollow" target="_blank">Weights &amp; Biases</a> | model layer | freemium | Yes | No | No | python | recommended |</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: you need to know whether a prompt or model change improved anything, and you have no reliable offline test set.</li>
+<li><strong>Scenario</strong>: an agent ships a regression and you need eval tooling that catches it before your users do.</li>
+<li><strong>Scenario</strong>: you are choosing between scoring approaches and need to know which failure modes each one can and cannot see.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Separates the tooling categories that get conflated: offline eval suites, runtime tracing, and online metrics answer different questions.</li>
+<li>Includes the LLM-as-judge family with its known bias profile rather than presenting it as neutral scoring.</li>
+<li>Notes that a metric without a task-specific scorer set measures the tool, not the product.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>LLM-as-judge scores correlate with human preference but not perfectly, and the gap widens on the subjective tasks most likely to matter to you.</li>
+<li>Every tool here needs a task-specific scorer set; a generic benchmark tells you about the tool, not about your product.</li>
+<li>Eval tooling measures what you choose to measure, so a green suite is evidence about coverage rather than about quality.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Link an eval tool here from the model-layer and orchestration entries, since those are where a regression is usually introduced.</li>
+<li>When a build example adds a gate, reference the tool it uses here so the pattern and the tool stay linked.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../projects/benchmarks-and-evals/ragas-rag-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">RAGAS</a></li>
+<li><a href="../../projects/benchmarks-and-evals/deepeval.md" rel="noopener noreferrer nofollow" target="_blank">DeepEval</a></li>
+<li><a href="../evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith Evals</a></li>
+<li><a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix Evals</a></li>
+<li><a href="../evaluation-and-observability/promptfoo.md" rel="noopener noreferrer nofollow" target="_blank">Promptfoo</a></li>
+<li><a href="../evaluation-and-observability/giskard.md" rel="noopener noreferrer nofollow" target="_blank">Giskard</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>This page is maintained as a curated shortlist, not a popularity ranking.</p>
+<hr />
+<p><em>Last reviewed: 2026-06-13 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

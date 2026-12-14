@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VLM2Vec · AI Arsenal</title>
+    <meta name="description" content="Multimodal embedding and training framework covering VLM2Vec, MMEB, and later multimodal embedding benchmarks" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/vlm2vec/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="VLM2Vec · AI Arsenal">
+    <meta property="og:description" content="Multimodal embedding and training framework covering VLM2Vec, MMEB, and later multimodal embedding benchmarks">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/vlm2vec/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="VLM2Vec · AI Arsenal">
+    <meta name="twitter:description" content="Multimodal embedding and training framework covering VLM2Vec, MMEB, and later multimodal embedding benchmarks">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"VLM2Vec · AI Arsenal","description":"Multimodal embedding and training framework covering VLM2Vec, MMEB, and later multimodal embedding benchmarks","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/vlm2vec/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>VLM2Vec</h1><p class="ssg-lede">Multimodal embedding and training framework covering VLM2Vec, MMEB, and later multimodal embedding benchmarks</p><div class="ssg-body"><h2>Overview</h2>
+<p>VLM2Vec is a research and training stack for turning vision-language models into multimodal embedding systems. The repository includes VLM2Vec/MMEB generations, training and evaluation code, model checkpoints, and later multimodal embedding benchmark/reproduction work.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Multimodal retrieval needs a representation that preserves the relationship between text and visual content; a chat model’s generation quality is not the same as embedding quality. VLM2Vec is included as a reference for training and measuring that representation, with a clear warning that benchmark performance depends heavily on data mixture, preprocessing, and evaluation protocol.</p>
+<h2>Architecture</h2>
+<p>The stack combines Python/PyTorch training and evaluation scripts, vision-language backbones, projection/embedding heads, multimodal data recipes, and benchmark runners. An input image/video/text sequence is encoded into a shared embedding space for similarity or retrieval tasks. The pipeline is sensitive to image/video sampling, resolution, pooling, negative construction, checkpoint conversion, and GPU attention kernels; recent reproduction work documents fixes for long/high-resolution vision sequences and audio/GUI evaluation.</p>
+<h2>Ecosystem Position</h2>
+<p>VLM2Vec sits between multimodal foundation models and vector/search applications. It overlaps with contrastive vision-language encoders and multimodal embedding models, while its MMEB benchmark lineage and training recipes are the useful reference. Compare it on cross-modal retrieval, domain transfer, index cost, preprocessing, and checkpoint/license compatibility—not on generative chat scores.</p>
+<h2>Getting Started</h2>
+<p>Use the repository’s reproduction instructions and one released checkpoint first. Pin PyTorch, transformers, CUDA, model weights, dataset revisions, and modality preprocessing; run a small retrieval benchmark and inspect failures by modality. Only then attempt training or evaluate the checkpoint in a production vector-search path.</p>
+<h2>Key Use Cases</h2>
+<ul>
+<li>Training and benchmarking multimodal embeddings for retrieval.</li>
+<li>Studying data and loss choices for image/text/video representation alignment.</li>
+<li>Reproducing published MMEB/VLM2Vec results and measuring model/checkpoint changes.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Connects model training, embedding evaluation, and reproduction artifacts in one research repository.</li>
+<li>Apache-2.0 source with multiple research generations and recent reproduction fixes.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>GPU, model, dataset, and preprocessing requirements make faithful reproduction expensive.</li>
+<li>Retrieval benchmark gains may not transfer to a domain with different images, captions, languages, or video distributions.</li>
+<li>Downstream deployment still needs vector-index, privacy, and model/checkpoint governance.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>VLM2Vec belongs in training-and-alignment as a multimodal embedding framework. Pair it with a vector-search engine, multimodal evaluation, and a separate generative-model assessment when building a retrieval product.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/TIGER-AI-Lab/VLM2Vec" rel="noopener noreferrer nofollow" target="_blank">Official source</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

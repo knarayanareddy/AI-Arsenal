@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DuckDB · AI Arsenal</title>
+    <meta name="description" content="In-process analytical SQL engine that queries Parquet and CSV files directly from the FROM clause" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/duckdb/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DuckDB · AI Arsenal">
+    <meta property="og:description" content="In-process analytical SQL engine that queries Parquet and CSV files directly from the FROM clause">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/duckdb/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DuckDB · AI Arsenal">
+    <meta name="twitter:description" content="In-process analytical SQL engine that queries Parquet and CSV files directly from the FROM clause">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DuckDB · AI Arsenal","description":"In-process analytical SQL engine that queries Parquet and CSV files directly from the FROM clause","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/duckdb/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DuckDB</h1><p class="ssg-lede">In-process analytical SQL engine that queries Parquet and CSV files directly from the FROM clause</p><div class="ssg-body"><h2>Overview</h2>
+<p>DuckDB is an analytical database system that runs in-process, which is the design decision everything else follows from. There is no server: you link the library into your application, use the CLI, or run the Wasm build, and the database is a file. The dialect is a superset of standard SQL in the ways analytical work needs - arbitrary and nested correlated subqueries, window functions, collations, and complex types covering arrays, structs and maps - with extensions layered on for additional functionality. Data import is the standout feature: for CSV and Parquet, selecting from a quoted file path is the entire import, because the engine reads the file directly and pushes predicates and projections into the scan. Client libraries exist for Python, R, Java and others, with first-class integration into pandas and dplyr.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether analysis deserves a database. Most of it does not: a pandas script on a directory of Parquet works until the join gets interesting, the group-by needs a window function, or the file no longer fits in memory - and by then you have written a lot of pandas to do what SQL would express in a line. DuckDB sits at that inflection point and takes the middle path, giving SQL semantics and predicate pushdown without the operational cost of a server. The real leverage is in the file formats: pushing filters into a Parquet scan means you read only the row groups and columns you need, which is the difference between a query that finishes and one that does not.</p>
+<h2>Architecture</h2>
+<p>The engine is vectorised: query fragments are compiled into vector-at-a-time execution over batches of rows rather than tuple-at-a-time iteration, which is the standard OLAP technique and the reason an embedded engine can be competitive. Scans are the hot path, and the file readers push projection and filter predicates into the scan so a Parquet read touches only the needed column chunks and row groups. Types beyond scalars are first-class - list, struct and map - which is what makes unnesting and semi-structured work expressible without a JSON round trip. Extensions add capability without forking the core, and clients for Python, R, Java and Wasm embed the same engine, so the analysis you wrote in the CLI works unchanged in a notebook.</p>
+<h2>Ecosystem Position</h2>
+<p>DuckDB competes with in-process analytics libraries such as Polars, and the difference is that Polars pushes you toward its expression API while DuckDB keeps SQL, which means an existing analyst or an existing query can be reused unchanged. It overlaps with the big warehouses at the OLAP end, but it is not a multi-tenant distributed system and makes no such claim. Compared with pandas itself, DuckDB is the step up when your data no longer fits comfortably in a DataFrame, and it is complementary to pandas rather than a replacement, since the Python integration is explicitly deep. It complements rather than replaces the vector stores in content/projects/data-and-retrieval: this is for structured analysis, and embedding retrieval is a different problem with different indexes.</p>
+<h2>Getting Started</h2>
+<p>Install the CLI or the Python client and query a file directly, with no import step:</p>
+<pre><code class="language-bash">pip install duckdb
+duckdb
+</code></pre>
+<pre><code class="language-sql">SELECT * FROM 'myfile.parquet';
+SELECT * FROM 'myfile.csv';
+</code></pre>
+<p>The installation page covers the CLI, the library and platform packages; building from source needs CMake, Python 3 and a C++17 compiler with make.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Ad-hoc analysis over a data lake: point a query at a year of Parquet partitions and let predicate pushdown avoid reading what you do not need.</li>
+<li>Embedded analytics in an application: ship a fast SQL engine inside a product without running a database server the customer has to operate.</li>
+<li>Pre-processing before loading: reshape and aggregate a large export with window functions and unnest before the result enters a warehouse or a vector store.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Zero-copy file querying, so Parquet and CSV are tables and there is no import, copy or schema migration step.</li>
+<li>Vectorised execution gives real OLAP performance from an embedded library rather than a client-server pair.</li>
+<li>A real SQL dialect with nested correlated subqueries, window functions, collations and list, struct and map types.</li>
+<li>MIT licensed, with mature client bindings and documented integration into pandas and dplyr.</li>
+</ul>
+<h2>Limitations</h2>
+<p>It is a single-process engine, so the concurrency story is a different problem from a server database: many writers to one file are not the design point, and a shared multi-user analytics deployment is out of scope. Memory is bounded by your machine, which means the failure mode is running out of RAM on a wide join rather than degrading gracefully. Extension availability varies by platform and build, so a feature that works in one environment can be missing in another. Building from source needs a C++17 toolchain and CMake, and the project points at its own endoflife page rather than publishing a long support matrix in the README.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval phase entry and the structured-analysis anchor of the folder. Read it beside polars, which is the other serious in-process engine with a different API philosophy, and beside the vector databases here - qdrant, milvus, lancedb - which solve similarity search rather than SQL. Upstream of it sit the ingestion tools in content/tools/data-ingestion that produce the Parquet it reads. For large-scale distributed pipelines, dask or ray in the same category are the right scale, and for the model-facing layer the embedding and index entries in content/projects/model-layer sit downstream of whatever this produces.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/duckdb/duckdb" rel="noopener noreferrer nofollow" target="_blank">GitHub - duckdb/duckdb</a></li>
+<li><a href="https://duckdb.org" rel="noopener noreferrer nofollow" target="_blank">Project site</a></li>
+<li><a href="https://duckdb.org/docs/stable/installation" rel="noopener noreferrer nofollow" target="_blank">Installation and platform support documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ml-engineering · AI Arsenal</title>
+    <meta name="description" content="An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/ml-engineering/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ml-engineering · AI Arsenal">
+    <meta property="og:description" content="An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/ml-engineering/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ml-engineering · AI Arsenal">
+    <meta name="twitter:description" content="An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ml-engineering · AI Arsenal","description":"An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/ml-engineering/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ml-engineering</h1><p class="ssg-lede">An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…</p><div class="ssg-body"><h2>Overview</h2>
+<p>The <code>ml-engineering</code> repository (commonly referred to as the Machine Learning Engineering Open Book) is a comprehensive, practitioner-focused technical manual authored by Stas Bekman. It addresses the systemic gap between theoretical deep learning research and the low-level mechanical realities of operating large-scale GPU infrastructure. Designed for systems engineers and ML infrastructure architects, the project codifies hard-won operational patterns for distributed model training, memory budget calculation, hardware debugging, and compute resource orchestration.</p>
+<p>Architecturally, the book dismantles the full hardware-software stack involved in high-performance model execution. It details the precise interactions between PyTorch execution runtimes, CUDA memory allocators, NCCL communication topologies, interconnect technologies (such as InfiniBand and RoCE), host system architectures (PCIe lanes, NUMA nodes), and storage sub-systems (NVMe caching, Parallel File Systems). Rather than focusing on abstract frameworks, it provides quantitative formulas and concrete diagnostic workflows to triage hardware faults, silent data corruptions, and compute bottlenecks.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Unlike standard framework documentation that assumes ideal execution conditions, <code>ml-engineering</code> explicitly targets failure modes, performance degradations, and hardware edge cases encountered when scaling models across hundreds or thousands of GPUs. It provides exact formulas for calculating precise VRAM consumption breakdown across 3D parallelism paradigms (Data, Pipeline, Tensor, and Sequence Parallelism combined with ZeRO states), eliminating trial-and-error memory allocation.</p>
+<p>The repository stands out for its zero-fluff approach to low-level systems engineering. It provides actionable scripts and shell commands to diagnose hardware defects (e.g., PCIe bus speed degradation, thermal throttling, single-bit flip memory errors), optimize NUMA node alignment to prevent socket-to-socket transfers, and configure high-throughput Slurm submit scripts tailored for deep learning workloads.</p>
+<h2>Key Features</h2>
+<p><strong>Quantitative VRAM Budgeting Mechanics</strong>: Formulas to calculate static and dynamic GPU memory requirements, detailing parameter representations (FP32, FP16, BF16, FP8), optimizer overheads (AdamW 8-byte state storage per parameter), activation checkpointing costs, and KV-cache scaling equations.</p>
+<p><strong>Cluster Network &amp; Interconnect Diagnostics</strong>: Direct guidelines for analyzing host-to-device and device-to-device bandwidth, setting NCCL environment variables (<code>NCCL_DEBUG=INFO</code>, <code>NCCL_IB_DISABLE</code>), and troubleshooting InfiniBand rail-optimized topologies vs Ethernet RoCE v2 performance drops.</p>
+<p><strong>Distributed Parallelism Layouts</strong>: Concrete architectural breakdowns of 3D Parallelism, explaining execution order, memory overhead, and communication costs for Megatron-LM and DeepSpeed paradigms (ZeRO-1, ZeRO-2, ZeRO-3, and ZeRO-Offload).</p>
+<p><strong>Hardware Defect Triage Routines</strong>: Execution patterns for identifying faulty GPUs, degraded NVLink bridges, unstable CUDA runtimes, and silent data corruption using tools like <code>nvidia-smi</code>, <code>dcgmi</code>, PyTorch sanitizers, and custom synthetic stress tests.</p>
+<p><strong>High-Throughput IO &amp; Storage Strategies</strong>: Best practices for structuring multi-terabyte datasets to prevent storage IOPS bottlenecks, including optimal chunking, host-RAM caching, shared memory (<code>/dev/shm</code>) usage, and high-performance dataloader worker tuning (<code>num_workers</code>, <code>pin_memory=True</code>).</p>
+<h2>Architecture / How It Works</h2>
+<p>The resource serves as a living operational playbook for scaling compute setups. It includes in-depth treatments of memory math (calculating model parameters, optimizer states, activation memory, and KV-cache bounds), Slurm job orchestration scripts, GPU architecture nuances (NVIDIA A100/H100 specs, tensor core utilization), and systematic strategies for recovering from distributed training panics without invalidating checkpoint state.</p>
+<h2>Getting Started</h2>
+<p>ml-engineering is developed at https://github.com/stas00/ml-engineering. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your DX &amp; Tooling tooling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: work that hinges on <strong>Quantitative VRAM Budgeting Mechanics</strong> — Formulas to calculate static and dynamic GPU memory requirements, detailing parameter representations (FP32, FP16, BF16, FP8), optimizer overheads (AdamW 8-byte state storage per parameter), activation checkpointing costs, and KV-cache scaling equations.</li>
+<li><strong>Scenario</strong>: work that hinges on <strong>Cluster Network &amp; Interconnect Diagnostics</strong> — Direct guidelines for analyzing host-to-device and device-to-device bandwidth, setting NCCL environment variables (<code>NCCL_DEBUG=INFO</code>, <code>NCCL_IB_DISABLE</code>), and troubleshooting InfiniBand rail-optimized topologies vs Ethernet RoCE v2 performance drops.</li>
+<li><strong>Scenario</strong>: work that hinges on <strong>Distributed Parallelism Layouts</strong> — Concrete architectural breakdowns of 3D Parallelism, explaining execution order, memory overhead, and communication costs for Megatron-LM and DeepSpeed paradigms (ZeRO-1, ZeRO-2, ZeRO-3, and ZeRO-Offload).</li>
+<li><strong>Scenario</strong>: work that hinges on <strong>Hardware Defect Triage Routines</strong> — Execution patterns for identifying faulty GPUs, degraded NVLink bridges, unstable CUDA runtimes, and silent data corruption using tools like <code>nvidia-smi</code>, <code>dcgmi</code>, PyTorch sanitizers, and custom synthetic stress tests.</li>
+</ol>
+<h2>Strengths</h2>
+<p>On the recorded stack (python), the concrete case for adopting it is:</p>
+<p>Unrivaled practical detail on low-level GPU memory mechanics, cluster network bottlenecks, and real-world failure modes encountered when training multi-billion parameter models.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p><strong>Rapidly Evolving Hardware Specs</strong>: While core distributed systems principles remain timeless, specific microarchitectural details, flag recommendations, and hardware-specific optimizations age quickly as new GPU architectures (e.g., NVIDIA Blackwell) and compiler stacks (e.g., PyTorch 2.x <code>torch.compile</code>) evolve.</p>
+<p><strong>NVIDIA and Linux Centricity</strong>: The guide focuses almost exclusively on NVIDIA GPU architecture (CUDA, NCCL, NVLink) and Linux-based HPC cluster infrastructure (Slurm). Software engineers working on alternative hardware accelerators (AMD ROCm, Google TPUs, Apple Silicon) or pure Kubernetes-native workflows (e.g., Kubeflow) must translate these lower-level concepts to their respective ecosystems.</p>
+<p><strong>Unstructured Book Format</strong>: Delivered as an evolving open-source document rather than an indexed software framework, it lacks automated programmatic test suites or CLI toolings. Developers must extract and adapt code snippets, shell scripts, and formulas manually into their codebases.</p>
+<h2>Integration Patterns</h2>
+<p>ml-engineering sits at the DX &amp; Tooling layer of an AI stack, where its primary job is to prototyping. It exposes its native API/SDK surface for wiring into surrounding systems, and the implementation is primarily python.</p>
+<p>Ecosystem ties recorded on this entry: pytorch.</p>
+<p>Pair it with the alternatives and dependencies recorded on this entry when composing a full stack; ml-engineering's own best-fit and avoid-fit conditions are stated under Use Cases and Limitations above.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/stas00/ml-engineering" rel="noopener noreferrer nofollow" target="_blank">ml-engineering</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>ml-engineering has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-02 and last reviewed 2026-11-02; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.</p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gptme · AI Arsenal</title>
+    <meta name="description" content="Local-first CLI agent that runs shell, Python, patches and a browser, with an explicit approval gate" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/gptme/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="gptme · AI Arsenal">
+    <meta property="og:description" content="Local-first CLI agent that runs shell, Python, patches and a browser, with an explicit approval gate">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/gptme/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="gptme · AI Arsenal">
+    <meta name="twitter:description" content="Local-first CLI agent that runs shell, Python, patches and a browser, with an explicit approval gate">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"gptme · AI Arsenal","description":"Local-first CLI agent that runs shell, Python, patches and a browser, with an explicit approval gate","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/gptme/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>gptme</h1><p class="ssg-lede">Local-first CLI agent that runs shell, Python, patches and a browser, with an explicit approval gate</p><div class="ssg-body"><h2>Overview</h2>
+<p>gptme is a terminal agent that runs where you already work. It parses model output into executable actions — shell commands, inline Python, file patches and headless browser steps — runs them in your environment, and appends the results to a growing context log that feeds the next turn.</p>
+<p>The design philosophy is subtractive. There is no graph runtime and no orchestration DSL: the conversation is a streamable log of tool interactions and outputs, and the loop is small enough to read. That is the appeal for engineers who want to know exactly what an agent will do before letting it touch a repository.</p>
+<p>Providers are interchangeable, including local runtimes through an OpenAI-compatible endpoint, so the same loop can drive a frontier model for hard work and a local one for routine edits.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most catalogued coding agents hide their loop behind a product. gptme is the entry that demonstrates how little is required: a parser, a tool set, an approval gate and a context log. Reading it is a good way to understand what the larger products are actually doing.</p>
+<p>It is also the honest counterpoint on safety. Running in the developer's real environment is convenient precisely because nothing is isolated, which is the property to weigh before use on anything but code you would run yourself.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Tool primitives for shell execution, inline Python, file creation and patching, and Playwright-driven browsing.</li>
+<li>Provider coverage across OpenAI, Anthropic, DeepSeek, OpenRouter and local OpenAI-compatible endpoints selected with <code>--model</code>.</li>
+<li>An interactive REPL loop that can run tests, read tracebacks and patch iteratively until they pass.</li>
+<li>Non-interactive mode for piping a task from a script or CI step.</li>
+<li>Context truncation that keeps the system prompt and recent tool feedback while dropping older history.</li>
+<li>Approval gates around command execution, including an explicit auto-confirm flag for unattended runs.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The loop reads the message history, calls the model, extracts tool invocations from the response using the provider's tool-calling format where available and a text convention where not, then executes and appends output as a user-role message before repeating. Because the tool result is plain text in the log, a model without native tool calling can participate in the same loop.</p>
+<p>The approval layer sits between parsing and execution: commands are shown and confirmed unless auto-execution is enabled. Context management is a truncation policy over the same log, preserving the system prompt and recent results so a long build failure does not evict the instructions.</p>
+<h2>Getting Started</h2>
+<p>Install the package, export a provider key or point <code>--model</code> at a local endpoint, and start in a scratch directory before aiming it at real work. Leave confirmation prompts on for the first sessions and watch which commands it proposes; only enable auto-confirmation once the workflow is one you would have run by hand.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Refactoring a module with a test suite as the success signal, letting the loop run the tests and repair what it broke.</li>
+<li>Shell-level maintenance — dependency audits, log triage, migration scripts — where the agent needs your actual environment.</li>
+<li>Building a bespoke agent by adding one tool to a codebase small enough to understand end to end.</li>
+<li>Local-only work on sensitive code with an Ollama model, where nothing leaves the machine.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The loop is auditable in one sitting, which is unusual among coding agents and is the basis for trusting it at all.</li>
+<li>Plain-text tool results keep the loop provider-agnostic, including models with no native function calling.</li>
+<li>Local execution means the agent uses your real interpreter, compiler and git state instead of a container approximation.</li>
+<li>Context truncation is explicit policy rather than a framework side effect, so long sessions degrade predictably.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>No sandbox: the agent runs with your user's permissions, and a wrong command is a real mistake. The auto-confirm flag removes the only brake.</li>
+<li>Raw shell output and tracebacks consume context quickly, so verbose builds inflate token cost and can push earlier instructions out.</li>
+<li>Single node by design — it drives one workspace on one host, with no distributed or multi-tenant story.</li>
+<li>Beta, and the interface is a CLI, so anything programmatic depends on output formats that can change.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Run it inside a disposable container or VM that holds a copy of the repository, so the blast radius of a wrong command is a discardable filesystem; that single decision changes the risk profile more than any flag. In CI, use non-interactive mode with a pinned model and a step budget, and treat its patch as a proposal to be tested rather than a commit. Route prompts and outputs through your log pipeline if the repository is sensitive.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/gptme/gptme" rel="noopener noreferrer nofollow" target="_blank">GitHub — gptme/gptme</a></li>
+<li><a href="https://gptme.org/docs/" rel="noopener noreferrer nofollow" target="_blank">gptme documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Reception for this entry comes from repository activity and the maintainers' own documentation; no independent production usage report is recorded here. The claim worth checking is durability of the loop against long tasks, which depends on the context-truncation policy more than on the model.</p>
+</div></article></div>
+  </body>
+</html>

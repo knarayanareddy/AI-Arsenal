@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>9router · AI Arsenal</title>
+    <meta name="description" content="Local OpenAI-compatible proxy that tiers provider calls and rewrites tool_result payloads before forwarding them upstream" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/9router/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="9router · AI Arsenal">
+    <meta property="og:description" content="Local OpenAI-compatible proxy that tiers provider calls and rewrites tool_result payloads before forwarding them upstream">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/9router/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="9router · AI Arsenal">
+    <meta name="twitter:description" content="Local OpenAI-compatible proxy that tiers provider calls and rewrites tool_result payloads before forwarding them upstream">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"9router · AI Arsenal","description":"Local OpenAI-compatible proxy that tiers provider calls and rewrites tool_result payloads before forwarding them upstream","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/9router/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>9router</h1><p class="ssg-lede">Local OpenAI-compatible proxy that tiers provider calls and rewrites tool_result payloads before forwarding them upstream</p><div class="ssg-body"><h2>Overview</h2>
+<p>9Router runs as a local HTTP service on port 20128 and exposes an OpenAI-shaped /v1 surface that Claude Code, Codex, Cursor, Cline and other CLI agents point at instead of a vendor endpoint. Inside the proxy sit four cooperating pieces: an RTK-style token saver that rewrites tool_result blocks, a format translator that converts between the OpenAI chat-completions schema and Anthropic's Messages schema, a quota tracker that records per-provider consumption, and a tiered fallback chain that walks subscription providers, then low-cost providers such as GLM and MiniMax, then free ones such as Kiro and OpenCode Free. A local dashboard at http://localhost:20128 is where providers, accounts and keys are configured. The project is published to npm as 9router and also ships as a Docker image on Docker Hub and GHCR.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Coding agents burn their budget on two separate problems. Rate limits and expiring quota stop work mid-refactor, and tool_result payloads such as git diff or directory listings consume a large share of every request's input tokens. Most teams solve this with a hand-written provider-switch script, which breaks the moment a second account or a third format is involved. 9Router collapses provider selection, quota accounting, account rotation, schema translation and output rewriting into a process that any OpenAI-compatible client can adopt by changing one base URL, which is the recurring engineering decision it removes.</p>
+<h2>Architecture</h2>
+<p>The request path is a single local HTTP listener. An inbound chat-completions or Messages request is parsed, the message array is scanned for tool_result content, and that content is compressed by the RTK token saver before anything is sent upstream. The schema translator then maps the request and response between the OpenAI and Anthropic wire formats so one client can drive both provider families. The quota tracker records token spend per provider and per account, and a refresh loop resets counters at each provider's reset boundary. Dispatch follows a three-tier ladder: tier 1 is subscription-backed accounts with remaining quota, tier 2 is metered low-cost providers, tier 3 is free or promotional endpoints. When a tier returns a rate-limit or quota error, the router advances to the next tier, and multiple accounts on the same provider are rotated round-robin so a per-account throttle does not stall the session.</p>
+<h2>Ecosystem Position</h2>
+<p>In the LLM gateway space it competes with LiteLLM's proxy, Portkey and Helicone, but it competes on quota economics rather than on observability or policy enforcement. Unlike Portkey and LiteLLM, which are built as general self-hosted gateways with config-driven routing, 9Router ships a hard-coded consumer ladder aimed at coding agents, and it bundles RTK-style tool-output rewriting that the general gateways do not do. It complements rather than replaces the agents it fronts: Claude Code and Cursor still own the loop, the agent harness in content/tools/dx-and-tooling still owns prompt and tool policy, and 9Router only rewrites the transport. Because it depends on free promotional tiers, it is not a substitute for a paid enterprise gateway such as a self-hosted Portkey deployment when auditability is the requirement.</p>
+<h2>Getting Started</h2>
+<p>Install the package globally and start the local router, then point a coding agent at the local endpoint. The dashboard opens on port 20128 where you connect a provider and copy the API key into your agent's settings.</p>
+<pre><code class="language-bash">npm install -g 9router
+9router
+# dashboard: http://localhost:20128
+</code></pre>
+<p>In Claude Code, Codex or Cline set the endpoint to http://localhost:20128/v1, paste the key from the dashboard, and select a routed model id such as kr/claude-sonnet-4.5. A Docker image is also published if you would rather not install Node tooling on the host.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Keeping a long agentic coding session alive: a subscription tier hits its rate limit mid-refactor and the router silently advances to a cheap provider so the tool loop does not crash.</li>
+<li>Draining expiring quota: subscription accounts that reset monthly get consumed first through round-robin rotation before any metered key is charged.</li>
+<li>Normalising multiple providers: one OpenAI-shaped endpoint fronts Anthropic, OpenAI, Gemini and DeepSeek models, removing per-client provider configuration.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>A single local endpoint removes per-client provider setup, since every agent just needs a base URL and a key.</li>
+<li>Three-tier fallback with per-account rotation turns rate limits from a stop condition into a slow-down condition.</li>
+<li>Schema translation between OpenAI and Anthropic wire formats means one client can drive both provider families.</li>
+<li>RTK-style tool_result compression shrinks the largest, least compressible part of a coding agent's input token bill.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The most consequential constraint is reviewability: the README states the serving package is published private as 9router-app, so the code that actually handles your prompts and provider credentials is not fully in the public repository. The free and promotional tiers it prefers come with third-party terms of service, and routing agent traffic through them is a policy decision your legal team should see. The project is young, created in January 2026, and carries more than two thousand open issues against roughly thirty thousand stars, so expect sharp edges in provider-specific behaviour. Multi-account rotation is a throughput trick, not an identity story, and it will not satisfy anyone who needs per-user attribution. It also adds a hop in front of every token, which is latency you cannot remove, and it does nothing for output-token cost.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry sits at the transport edge of the Arsenal. Sibling phases such as content/projects/inference-engines cover the servers that actually execute model weights, and 9Router deliberately does not compete with vLLM or SGLang: those own throughput while 9Router owns which upstream vendor answers. In content/tools/dx-and-tooling it is the counterpart to command-output compressors like rtk, since both attack input-token cost, one at the shell layer and one at the tool_result layer. Read it next to the routing and gateway entries in content/tools/orchestration and to the observability entries when you need request-level tracing that this dashboard does not provide.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/decolua/9router" rel="noopener noreferrer nofollow" target="_blank">Repository and setup guide</a></li>
+<li><a href="https://9router.com" rel="noopener noreferrer nofollow" target="_blank">Project site</a></li>
+<li><a href="https://www.npmjs.com/package/9router" rel="noopener noreferrer nofollow" target="_blank">npm package 9router</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

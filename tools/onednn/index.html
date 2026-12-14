@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>oneDNN · AI Arsenal</title>
+    <meta name="description" content="Open-source performance library offering highly optimized primitives for deep learning workloads, including convolutions, matrix multiplications, and attention…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/onednn/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="oneDNN · AI Arsenal">
+    <meta property="og:description" content="Open-source performance library offering highly optimized primitives for deep learning workloads, including convolutions, matrix multiplications, and attention…">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/onednn/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="oneDNN · AI Arsenal">
+    <meta name="twitter:description" content="Open-source performance library offering highly optimized primitives for deep learning workloads, including convolutions, matrix multiplications, and attention…">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"oneDNN · AI Arsenal","description":"Open-source performance library offering highly optimized primitives for deep learning workloads, including convolutions, matrix multiplications, and attention…","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/onednn/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>oneDNN</h1><p class="ssg-lede">Open-source performance library offering highly optimized primitives for deep learning workloads, including convolutions, matrix multiplications, and attention…</p><div class="ssg-body"><h2>Overview</h2>
+<p>oneDNN (oneAPI Deep Neural Network Library) is an open-source cross-platform performance library of basic building blocks for deep learning applications. Developed under the Unified Acceleration (UXL) Foundation and formerly known as MKL-DNN, it delivers hardware-tailored implementations of operators such as direct and winograd convolutions, matrix multiplication (GEMM), layer normalization, activation functions, and transformer attention mechanisms.</p>
+<p>Architecturally, oneDNN sits directly between high-level frameworks—such as PyTorch, TensorFlow, ONNX Runtime, and OpenVINO—and the underlying compute hardware. It relies on JIT (Just-In-Time) compilation for runtime code generation tailored to specific CPU ISA features (including Intel AVX-512, AMX, AVX10, ARM NEON/SVE, and RISC-V vector extensions) and leverages SYCL and OpenCL backends for hardware acceleration on Intel Arc and Data Center GPUs.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>oneDNN is the foundational runtime engine powering CPU and Intel GPU inference/training execution in virtually all tier-1 AI frameworks. PyTorch integrates oneDNN via <code>at::native</code> and <code>MKLDNN</code> tensors, while TensorFlow natively embeds it to dispatch graph nodes directly to hardware-optimized primitives.</p>
+<p>Its JIT code generation engine dynamically synthesizes assembly code at runtime, optimizing register allocations, loop unrolling, and vector instructions specifically for the executing processor instruction set. This eliminates compile-time target lock-in while extracting optimal peak FLOPS, especially on hardware features like Intel Advanced Matrix Extensions (AMX) for BF16 and INT8 workloads, as well as emerging Microscaling formats (MXFP8).</p>
+<h2>Key Features</h2>
+<p>JIT-Compiled Assembly Kernel Generation: Emits instruction-level targeted machine code at runtime (using Xbyak for x86) for custom shapes, strides, and fusion patterns.</p>
+<p>Hardware-Accelerated Primitive Fusion: Supports fusion of post-ops (e.g., GEMM or Convolution followed by ReLU, BiasAdd, Gelu, or sum) into single kernel executions, mitigating memory bandwidth bottlenecks.</p>
+<p>Advanced Datatype Support: Native instruction support for FP32, FP16, BF16, INT8, INT4, and experimental MXFP8 data representations.</p>
+<p>Multi-ISA Architecture Target Support: Scales execution across x86-64 (AVX2, AVX-512, AMX, AVX10), AArch64 (NEON, SVE2), RISC-V vector extension architectures, and Intel Xe architecture GPUs via SYCL.</p>
+<p>Memory Layout Auto-Tuning: Dynamic memory format queries (<code>dnnl_format_tag_any</code>) allow the library to dictate optional tensor transformations to maximize vector register throughput.</p>
+<h2>Architecture / How It Works</h2>
+<p>The library hides hardware layout complexities by implementing opaque tensor memory formats (<code>dnnl::memory::format_tag::any</code>). This enables oneDNN to dynamically select specialized memory blockings (e.g., <code>nChw16c</code> or <code>nChw8c</code>) that match hardware SIMD vector lengths and cash line sizes, maximizing memory bandwidth utilization and cache locality during execution pipelines.</p>
+<h2>Getting Started</h2>
+<p>oneDNN is developed at https://github.com/uxlfoundation/oneDNN. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is cpp; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Model Layer tooling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: work that hinges on jIT-Compiled Assembly Kernel Generation — Emits instruction-level targeted machine code at runtime (using Xbyak for x86) for custom shapes, strides, and fusion patterns.</li>
+<li><strong>Scenario</strong>: work that hinges on hardware-Accelerated Primitive Fusion — Supports fusion of post-ops (e.</li>
+<li><strong>Scenario</strong>: work that hinges on advanced Datatype Support — Native instruction support for FP32, FP16, BF16, INT8, INT4, and experimental MXFP8 data representations.</li>
+<li><strong>Scenario</strong>: work that hinges on multi-ISA Architecture Target Support — Scales execution across x86-64 (AVX2, AVX-512, AMX, AVX10), AArch64 (NEON, SVE2), RISC-V vector extension architectures, and Intel Xe architecture GPUs via SYCL.</li>
+</ol>
+<h2>Strengths</h2>
+<p>On the recorded stack (cpp), the concrete case for adopting it is:</p>
+<p>oneDNN is the canonical low-level primitive compute library for Intel architecture CPU/GPU deep learning execution and a critical engine for PyTorch and TensorFlow execution paths.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Opaque Tensor Reordering Overhead: Achieving peak compute efficiency often requires converting framework standard row-major/column-major memory structures into oneDNN's blocked formats (e.g., <code>nChw16c</code>), incurring runtime reorder penalties if post-ops or operations cannot stay within the blocked layout.</p>
+<p>Binary Size and Compilation Overhead: Incorporating oneDNN alongside its runtime JIT generator increases total binary footprints and requires thread-safe initialization handling for runtime kernel generation caches.</p>
+<p>Hardware Ecosystem Constraints: While cross-platform via UXL Foundation specifications, primary performance engineering and day-zero ISA optimizations heavily favor Intel hardware architectures over alternative CPU and GPU vendors.</p>
+<h2>Integration Patterns</h2>
+<p>oneDNN sits at the Model Layer layer of an AI stack, where its primary job is to fine-tuning. It exposes its native API/SDK surface for wiring into surrounding systems, and the implementation is primarily cpp.</p>
+<p>No vendor-specific ecosystem ties are recorded for oneDNN yet — see this entry's tags for its general surface.</p>
+<p>Pair it with the alternatives and dependencies recorded on this entry when composing a full stack; oneDNN's own best-fit and avoid-fit conditions are stated under Use Cases and Limitations above.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/uxlfoundation/oneDNN" rel="noopener noreferrer nofollow" target="_blank">oneDNN</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>oneDNN has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-10 and last reviewed 2026-11-10; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.</p>
+</div></article></div>
+  </body>
+</html>

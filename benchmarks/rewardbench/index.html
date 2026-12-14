@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RewardBench · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/rewardbench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RewardBench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/rewardbench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RewardBench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RewardBench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/rewardbench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RewardBench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>RewardBench (Allen AI, 2024) is a benchmark for the <em>evaluator</em>, not the policy: it tests how reliably a reward model (or a generative LLM judge) ranks a better response above a worse one. Since reward models silently steer RLHF and preference optimization, a bad ranker corrupts everything downstream, yet reward models were historically hard to compare in isolation. RewardBench supplies curated (prompt, chosen, rejected) triples across Chat, Chat-Hard, Safety, and Reasoning categories and reports per-category accuracy.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures the discriminative quality of a reward model / judge — can it consistently prefer the response humans would prefer, including on hard and adversarial pairs.</p>
+<p>Does not measure: whether using that reward model actually improves a tuned policy (ranking accuracy is necessary, not sufficient), calibration of reward magnitudes, or domain fit outside its categories.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> curated prompt/chosen/rejected triples across four categories</li>
+<li><strong>Dataset URL:</strong> https://github.com/allenai/reward-bench</li>
+<li><strong>Evaluation setup:</strong> score both responses, check chosen &gt; rejected; per-category and overall accuracy</li>
+<li><strong>Version:</strong> RewardBench / v2 (2024-2025)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>accuracy</strong> — higher is better — correct preference ranking, reported overall and per category</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pip install rewardbench
+# rewardbench --model &lt;reward-model-or-judge&gt; --batch_size 8
+# prints per-category and overall accuracy
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Ranking accuracy ≠ downstream RLHF gains; validate end-to-end</li>
+<li>Overall average saturates; Chat-Hard/adversarial slices carry the signal</li>
+<li>Fixed categories may not represent your preference distribution</li>
+<li>Contamination and judge self-preference bias are real risks</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Read the category breakdown: as of <strong>2026-07-08</strong>, top reward models cluster near the ceiling on easy Chat while still separating on Chat-Hard and Reasoning.</li>
+<li>A high overall score with weak Chat-Hard means the model is fooled by superficially good but wrong answers — dangerous for RLHF.</li>
+<li>Because it scores rankers, always follow up by checking that the better ranker yields a better policy on your own data.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Screen candidate reward models / judges before pipeline adoption</li>
+<li>Prioritize the hard and safety slices over the overall average</li>
+<li>Confirm with a downstream policy-improvement check</li>
+<li>Guard against self-preference when judge and policy share a base model</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./llm-as-a-judge.md" rel="noopener noreferrer nofollow" target="_blank">LLM-as-a-Judge</a> — the broader practice of using models as evaluators</li>
+<li><a href="./mt-bench.md" rel="noopener noreferrer nofollow" target="_blank">MT-Bench</a> — multi-turn quality scored by an LLM judge</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Evaluator-quality benchmark in the evaluation-methods category; informs choice of reward models and LLM judges used across the Arsenal's evaluation tooling and alignment guidance.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://huggingface.co/spaces/allenai/reward-bench" rel="noopener noreferrer nofollow" target="_blank">RewardBench leaderboard (Hugging Face)</a></li>
+<li><a href="https://github.com/allenai/reward-bench" rel="noopener noreferrer nofollow" target="_blank">allenai/reward-bench repo</a></li>
+<li><a href="https://arxiv.org/abs/2403.13787" rel="noopener noreferrer nofollow" target="_blank">RewardBench paper — Lambert et al., 2024</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

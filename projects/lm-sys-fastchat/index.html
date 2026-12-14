@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FastChat · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 research platform from LMSYS covering model training, multi-backend serving, and the Chatbot Arena evaluation harness" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/lm-sys-fastchat/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FastChat · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 research platform from LMSYS covering model training, multi-backend serving, and the Chatbot Arena evaluation harness">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/lm-sys-fastchat/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="FastChat · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 research platform from LMSYS covering model training, multi-backend serving, and the Chatbot Arena evaluation harness">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FastChat · AI Arsenal","description":"Apache-2.0 research platform from LMSYS covering model training, multi-backend serving, and the Chatbot Arena evaluation harness","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/lm-sys-fastchat/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>FastChat</h1><p class="ssg-lede">Apache-2.0 research platform from LMSYS covering model training, multi-backend serving, and the Chatbot Arena evaluation harness</p><div class="ssg-body"><h2>Overview</h2>
+<p>FastChat is the LMSYS research platform behind Vicuna and Chatbot Arena, bundling three things that are usually separate: training code for instruction-tuning a chat model, a serving layer that can front several inference backends behind one API, and evaluation tooling. On the training side it contains the Vicuna recipe - supervised fine-tuning from a base model plus an optional RLHF stage - with the data pipeline and hyperparameters for the released checkpoints. On the serving side, the model worker and web server route requests to backends that may implement the Hugging Face transformers API, the vLLM engine, or an external endpoint, which is what lets a single evaluation run compare a local model with a hosted one. On the evaluation side it provides question files, a judge script, and the arena voting machinery behind the public Chatbot Arena rankings.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision Fastchat resolves is comparable model evaluation. Prompt-based benchmarks saturate and become gameable, so the arena approach instead collects real user queries, samples two anonymous model responses, and asks a strong judge model which is better, aggregating votes into a ranking - a design that resists benchmark contamination at the cost of depending on judge quality and user distribution. Building that harness properly - a consistent judge, a controlled serving layer, a repeatable question set - is weeks of work, and it is what the project publishes. The second decision is model-to-backend flexibility in evaluation: because the worker abstracts the inference implementation, a run can mix a locally trained checkpoint with a served frontier model in the same evaluation, which is what makes the resulting numbers worth publishing.</p>
+<h2>Architecture</h2>
+<p>The serving layer splits into a web server, a model worker, and a controller. The web server holds the conversation state and OpenAI-compatible routes; the controller holds a registry of model names to serving backends and routes each request to a worker, which loads a model through one of several adapters - a Hugging Face transformers backend, a vLLM-backed engine, or a remote provider - and exposes generate and embedding endpoints. This indirection is deliberate: a model is an entry in a registry, so adding a backend does not change the callers, and an evaluation can point the same client at different workers. The training code is the Vicuna recipe: a supervised fine-tune over conversation-formatted data with a specified template and a two-stage or RLHF option, plus the data-building scripts. Evaluation is a separate client: it reads a question file, sends matched or shuffled pairs, asks a judge model for a pairwise preference, and writes per-question results and aggregate rankings, which is the format the public leaderboard consumes. Conversation templates are defined per model family, since formatting differences otherwise contaminate comparisons.</p>
+<h2>Ecosystem Position</h2>
+<p>Fastchat competes with pure serving stacks such as vLLM and SGLang and with evaluation tooling built around single-model benchmarks, and compared to the serving engines it trades throughput for the ability to compare models in one harness. It overlaps with Chatbot Arena, which it hosts and whose rankings it is the source for, so the platform and the public leaderboard are the same project rather than competing products. It is an alternative to assembling your own pairwise-judge evaluation, and it is rather than a production inference tier: for serving, the entries in content/projects/inference-engines/ are the right layer, and the judge-model protocol here is a research instrument rather than a production quality gate. Inside the Arsenal it sits between the training entries in content/projects/training-and-alignment/ and the evaluation tools in content/projects/evaluation/, which is exactly the position the LMSYS group occupies in the open LLM ecosystem.</p>
+<h2>Getting Started</h2>
+<p>Install the package and start a model worker plus the web server, then score it with the built-in evaluation client:</p>
+<pre><code class="language-bash">python3 -m pip install "fschat[model_worker,webui]"
+python3 -m fastchat.serve.cli --model-path lmsys/vicuna-7b-v1.5
+python3 -m fastchat.serve.web_ui --model-path lmsys/vicuna-7b-v1.5
+python3 -m fastchat.eval.openai_api_eval --model vicuna-7b-v1.5 --questions data/mt_bench/question.jsonl
+</code></pre>
+<p>The Vicuna training recipe lives in the train_vicuna scripts in the same repository.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Produce a defensible head-to-head comparison of a fine-tuned checkpoint against a base or hosted model using the same judge, questions, and serving conditions.</li>
+<li>Reproduce a published result whose numbers come from this harness, so your re-run is comparable to the numbers in the paper.</li>
+<li>Serve several model families behind one OpenAI-compatible endpoint for internal evaluation, then hand off to a dedicated inference engine when real traffic arrives.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The arena protocol is the most battle-tested head-to-head LLM evaluation approach in the open ecosystem, and the harness that produced it ships here.</li>
+<li>Backend abstraction lets one evaluation mix a locally trained model, a vLLM-served model, and a remote provider with identical client code.</li>
+<li>The Vicuna training recipe and released checkpoints are the artifacts a large part of the open instruct-model literature cites and reproduces from.</li>
+<li>Apache-2.0 with a self-hostable question and judge configuration, so an internal arena on private prompts and models is buildable.</li>
+</ul>
+<h2>Limitations</h2>
+<p>It is a research repository, so interface stability, upgrade path, and release discipline are secondary to publishing results; expect breaking changes between paper cycles. The serving layer is not engineered for production throughput - no paged attention, no continuous batching, no autoscaling - so it is a poor front end for real users. Pairwise judging is sensitive to judge model choice, position bias, and query distribution, so rankings carry real uncertainty and are not a substitute for task-specific evaluation. Training coverage is narrow: the Vicuna recipe targets specific base-model families and a fixed conversation format, so other architectures need their own data work. And the operational weight is significant - a judge model, a serving stack, and an evaluation client are three things to keep working, which is why many teams copy the question files and write their own harness instead.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The bridge entry between training and evaluation in the Arsenal: it implements the training recipe for the checkpoints distributed through content/projects/foundation-models/ and provides the evaluation harness that content/projects/evaluation/ entries are compared against. The serving backends it wraps are the entries in content/projects/inference-engines/, and the model definitions come from the framework layer in content/projects/frameworks/. The agent frameworks in content/projects/agent-systems/ are the production-side alternative for running many evaluations as durable jobs. If your question is throughput rather than comparison, skip to an inference engine; if it is which model is better, this is where the methodology lives.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/lm-sys/FastChat" rel="noopener noreferrer nofollow" target="_blank">GitHub — lm-sys/FastChat</a></li>
+<li><a href="https://lmsys.org/" rel="noopener noreferrer nofollow" target="_blank">FastChat documentation</a></li>
+<li><a href="https://arxiv.org/abs/2403.04132" rel="noopener noreferrer nofollow" target="_blank">Chatbot Arena paper on arXiv</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (39,550 stars, last commit 2026-05-01, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

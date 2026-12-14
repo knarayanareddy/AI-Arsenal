@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capture Explicit and Implicit User Feedback as Structured Events Joined to Traces · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/capture-user-feedback-events/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Capture Explicit and Implicit User Feedback as Structured Events Joined to Traces · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/capture-user-feedback-events/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Capture Explicit and Implicit User Feedback as Structured Events Joined to Traces · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Capture Explicit and Implicit User Feedback as Structured Events Joined to Traces · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/capture-user-feedback-events/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Capture Explicit and Implicit User Feedback as Structured Events Joined to Traces</h1><div class="ssg-body"><h2>Overview</h2>
+<p>User feedback is the only quality signal generated at production scale for free, and most teams throw away its value at the moment of capture: a thumbs-down stored in product analytics without a <code>trace_id</code> cannot be joined back to the prompt version, retrieved context, or model that caused it. This entry defines the event contract that makes feedback attributable and therefore actionable — as regression signal, eval-dataset source, and (eventually) preference-training data.</p>
+<h2>What to Capture</h2>
+<ul>
+<li>Explicit events: thumbs up/down, ratings, "report this answer", and user-submitted corrections — each tied to the specific <code>message_id</code> and <code>trace_id</code> it judges</li>
+<li>Implicit events from a small, defined set: regenerate requests (the strongest cheap negative), response copied (weak positive), conversation abandoned mid-task (weak negative), copied-then-heavily-edited (moderate negative, with <code>edit_distance_ratio</code>)</li>
+<li>The <code>ui_surface</code> the feedback came from, because feedback semantics differ between a chat thread, an inline suggestion, and a search result</li>
+<li><code>time_to_action_ms</code> on implicit events — an instant regeneration means something different from one after careful reading</li>
+<li>Enough join keys (<code>trace_id</code>, <code>message_id</code>, <code>session_id</code>) that every feedback event reaches the full trace: prompt version, model, retrieved chunks, tool calls</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>One event per feedback action, joined to the trace that produced the judged response:</p>
+<pre><code class="language-json">{
+  "event_name": "user_feedback",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "message_id": "msg_0193",
+  "session_id": "sess_77aa",
+  "feedback_type": "thumbs",
+  "feedback_value": -1,
+  "ui_surface": "chat-thread",
+  "comment_text": "cited the wrong policy document",
+  "timestamp": "2026-07-07T09:14:02.331Z"
+}
+</code></pre>
+<pre><code class="language-json">{
+  "event_name": "implicit_signal",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "message_id": "msg_0193",
+  "signal_type": "regenerate",
+  "time_to_action_ms": 2200,
+  "timestamp": "2026-07-07T09:14:09.877Z"
+}
+</code></pre>
+<h2>Implementation</h2>
+<pre><code class="language-python">def record_feedback(trace_id, message_id, session_id, feedback_type,
+                    feedback_value, comment=None, ui_surface=None, emit=None):
+    emit({
+        "event_name": "user_feedback",
+        "trace_id": trace_id,
+        "message_id": message_id,
+        "session_id": session_id,
+        "feedback_type": feedback_type,   # "thumbs" | "rating" | "report" | "correction"
+        "feedback_value": feedback_value,
+        "comment_text": scrub_pii(comment) if comment else None,
+        "ui_surface": ui_surface,
+        "timestamp": utc_now_iso(),
+    })
+</code></pre>
+<p>Langfuse, Opik, and Phoenix all expose first-class score/feedback APIs (<code>langfuse.score(trace_id=...)</code> and equivalents) that implement this join for you — the essential requirement is only that the frontend threads <code>trace_id</code> and <code>message_id</code> through to wherever the feedback button lives.</p>
+<h2>Dashboards &amp; Alerts</h2>
+<ul>
+<li>Dashboard: explicit feedback rate and thumbs-down share, segmented by <code>prompt_version</code>, <code>model_id</code>, and <code>ui_surface</code> (all obtained via the trace join, not duplicated onto the feedback event)</li>
+<li>Dashboard: regeneration rate and abandonment rate as the implicit-signal counterparts, on the same segmentation</li>
+<li>Dashboard: feedback-to-trace join success rate — the meta-metric that catches frontend changes silently dropping <code>trace_id</code></li>
+<li>Alert rule: per-<code>prompt_version</code> thumbs-down or regeneration rate above its own 7-day baseline over a 6-hour window (frontmatter rule) — the fastest user-visible detector of a bad prompt rollout</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>Feedback without join keys.</strong> Stored in product analytics with user/session context but no <code>trace_id</code>, feedback cannot be attributed to prompt, model, or retrieval version — the single most common way this signal is wasted.</li>
+<li><strong>Reading explicit feedback as a satisfaction survey.</strong> Click-through rates on feedback buttons are low and extreme-biased; the defined implicit set exists to cover the silent majority, and both streams should be read as regression detectors rather than absolute satisfaction measures.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p>Free-text comments and user corrections are the <code>pii</code>-dense fields here — users type names, account numbers, and grievances into comment boxes — and are scrubbed for known PII patterns at ingestion, before storage. Feedback events retained 180 days; events promoted into curated eval datasets cross into the eval-dataset governance process (with its own review and retention rules) rather than living under telemetry retention indefinitely by accident. If feedback data may later train models (preference tuning), that use must be covered by the product's data-use terms explicitly — telemetry consent and training consent are not the same thing. Access to raw feedback events with comment/correction text is restricted to the product engineering team that owns the surface; aggregate feedback metrics are readable org-wide.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] Every feedback event in the store joins successfully to a trace (join success rate monitored, target &gt;99%)</li>
+<li>[ ] Thumbs-down events can be filtered by <code>prompt_version</code> and <code>model_id</code> in the analytics store via the trace join</li>
+<li>[ ] Regeneration events fire correctly and carry <code>time_to_action_ms</code> (verified against a manual session)</li>
+<li>[ ] PII scrubbing on <code>comment_text</code> is verified against stored production samples, not just unit tests</li>
+<li>[ ] A deliberately degraded prompt in staging moves the regeneration-rate metric within one window</li>
+<li>[ ] The eval-dataset promotion path from thumbs-down traces exists and is documented (who reviews, where it lands, per <a href="../../tips-and-tricks/evaluation/version-your-eval-datasets.md" rel="noopener noreferrer nofollow" target="_blank">Version Your Eval Datasets</a>)</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>The feedback join depends on the trace tree from <a href="../tracing/trace-every-agent-and-rag-step.md" rel="noopener noreferrer nofollow" target="_blank">Trace Every Retrieval, Tool Call, and Agent Transition</a> and the per-call event from <a href="./capture-the-llm-call-event.md" rel="noopener noreferrer nofollow" target="_blank">Capture a Structured Event for Every LLM Call</a>. Downstream, feedback-flagged traces are the highest-value input to <a href="../evaluation-quality/monitor-retrieval-quality-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Monitor Retrieval Quality Continuously</a> (which judges them at 100% rather than sample rate) and to the release gates in <a href="../evaluation-quality/gate-releases-on-eval-regression.md" rel="noopener noreferrer nofollow" target="_blank">Gate Releases on Eval Regression</a>, via curated datasets maintained per <a href="../../tips-and-tricks/evaluation/version-your-eval-datasets.md" rel="noopener noreferrer nofollow" target="_blank">Version Your Eval Datasets</a>.</p>
+<h2>Resources</h2>
+<p>Evidence for <code>verification_status: production-verified</code>: trace-joined user feedback is a first-class, documented production feature of multiple named systems in this catalog — Langfuse scores, Opik feedback scores, and Phoenix annotations all implement exactly this event-to-trace join — and the regeneration-rate-as-negative-signal pattern is standard practice in production LLM product teams' quality dashboards.</p>
+<ul>
+<li><a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a> — scores API joining feedback to traces</li>
+<li><a href="../../projects/benchmarks-and-evals/opik.md" rel="noopener noreferrer nofollow" target="_blank">Opik</a> — feedback scores on traces and threads</li>
+<li><a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a> — annotations on spans/traces, human and programmatic</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-07 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

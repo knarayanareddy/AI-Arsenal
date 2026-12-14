@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaddleOCR · AI Arsenal</title>
+    <meta name="description" content="Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/paddleocr/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PaddleOCR · AI Arsenal">
+    <meta property="og:description" content="Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/paddleocr/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="PaddleOCR · AI Arsenal">
+    <meta name="twitter:description" content="Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PaddleOCR · AI Arsenal","description":"Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/paddleocr/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>PaddleOCR</h1><p class="ssg-lede">Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment</p><div class="ssg-body"><h2>Overview</h2>
+<p>Baidu's open OCR and document-parsing toolkit, built on PaddlePaddle. Two product lines share one repository: the PP-OCR series, a detector-plus-recogniser pipeline that has been the default industrial OCR for years and now ships in 1.5M / 7.7M / 34.5M-parameter tiers, and the PaddleOCR-VL series, a 0.9B vision-language model aimed at page-level parsing into Markdown and JSON. PP-StructureV3 sits between them, chaining layout detection, table recognition and text extraction while keeping coordinates down to the table cell.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>This is the entry that answers "how cheaply can competent OCR run?" The answer changed materially in 2026: a 1.5M-parameter model in a browser, a 34.5M model on a CPU that beats much larger VLMs on detection, and a 0.9B document parser that reports state-of-the-art page parsing. For anyone building a document pipeline, the question is no longer whether open OCR is good enough but which tier of it to put where.</p>
+<h2>Architecture</h2>
+<p>The PP-OCR path is a two-stage pipeline: a DB-family detector localises text regions, then a recogniser (SVTR-lineage, now with a unified multilingual head) decodes them, with optional direction classification between the stages. Models are distilled and quantised, and the release notes describe the inference wins in concrete hardware terms — 5.2× CPU speedup with OpenVINO, 6.1× on an Apple M4 for the tiny model, 0.13s per image on an A100.</p>
+<p>The VL path is different in kind: PaddleOCR-VL-1.6 pairs a NaViT-style dynamic-resolution visual encoder with an ERNIE-4.5-0.3B language decoder, so recognition, tables, formulas and charts are produced as markup by one model rather than by a chain of task-specific heads. PaddleOCR 3.5 added Office formats (Word, Excel, PowerPoint) to the Markdown conversion path and DOCX export for parsed results; 3.6/3.7 iterated on the VL model and PP-OCRv6.</p>
+<p>Deployment surfaces are unusually broad for a research-adjacent project: Python API, C++ on Linux and Windows, a serving-oriented high-stability solution, Paddle Lite for mobile, an official browser SDK (<code>PaddleOCR.js</code>) for PP-OCRv5, and Hugging Face Transformers as an alternative inference backend for 20 major models.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: PaddlePaddle as the framework, with CUDA, OpenVINO, XPU and NPU backends. Downstream: the project cites Dify, RAGFlow, Pathway and Cherry Studio as integrations, which is a fair description of its role — it is the ingestion front-end in other people's RAG stacks rather than a destination product. Competing: Tesseract (weaker on layout and scans), EasyOCR, cloud OCR APIs, and on the document-parsing side <code>marker</code>, <code>mineru</code>, <code>surya</code>, <code>docling</code> and the general VLMs.</p>
+<p>Against <code>surya</code>, the split is deployment shape rather than accuracy: Surya is one 650M VLM that wants a GPU or llama.cpp, and PaddleOCR gives you a size ladder from 1.5M parameters upward so the same pipeline can run on a laptop, a phone or a server. Against <code>marker</code>, the split is corpus: Marker is tuned for scientific PDFs and Markdown fidelity, PaddleOCR is tuned for breadth of document types and languages.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install paddlepaddle paddleocr
+paddleocr ocr -i document.jpg --lang en
+# document parsing to Markdown:
+paddleocr pp_structurev3 -i report.pdf
+# the 0.9B VL parser:
+paddleocr paddleocr_vl -i report.pdf
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>High-volume bulk OCR where cost per page decides the architecture</strong>: the tiny and small tiers exist for exactly this — a pipeline that must process millions of pages a month cannot put a billion-parameter model on each one.</li>
+<li><strong>Multilingual corpora without model switching</strong>: the unified PP-OCRv6 head covers Chinese, English, Japanese and 46 Latin-script languages in one model, which removes the per-language routing layer such pipelines usually grow.</li>
+<li><strong>Industrial and scene text, not just documents</strong>: IDs, street views, dot-matrix prints, tyre stamps and digital displays are called out as first-class targets, and that is a different corpus from office paperwork.</li>
+<li><strong>Forms, invoices and seals</strong>: PP-StructureV3 keeps table-cell and text coordinates, which is the precondition for mapping an extracted value back to a field on a page.</li>
+<li><strong>Scanned documents that defeat layout detection</strong>: the PP-DocLayoutV3 line targets skew, warping, illumination and screen-photo capture — the failure modes that make a clean-scan pipeline collapse in the field.</li>
+<li><strong>Edge and on-device OCR</strong>: the 1.5M tiny model and the browser SDK mean recognition can run where the image is captured, so documents never leave the device.</li>
+<li><strong>Long documents with cross-page structure</strong>: automatic cross-page table merging and hierarchical heading identification are the two things naive page-by-page parsing gets wrong.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>A genuine size ladder in one toolkit: 1.5M to 34.5M parameters for recognition plus an optional 0.9B VLM, so the same code path scales from on-device to batch server.</li>
+<li>The reported numbers are specific and hardware-anchored (5.2× CPU speedup, 0.13s on an A100, 96.3% on OmniDocBench v1.6), which is more checkable than a generic state-of-the-art claim.</li>
+<li>Documentation in eight languages and a very large deployed base — 91k stars and the RAG frameworks that already ship integrations mean the failure modes are documented by other people.</li>
+<li>Coordinates everywhere: PP-StructureV3 exposes table cell and text coordinates, which downstream extraction needs and Markdown-only converters discard.</li>
+<li>Deployment breadth that most competitors do not attempt: C++, mobile via Paddle Lite, browser via PaddleOCR.js, and HF Transformers as an alternative backend.</li>
+<li>The pipeline and VLM lines coexist, so you can run the cheap path for most pages and escalate only the hard ones.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The framework is the real commitment.</strong> PaddlePaddle is a second deep-learning ecosystem to own: not just installation, but version pinning, custom ops, and staff who know it. The Transformers and ONNX routes help at inference and do not remove that cost.</li>
+<li><strong>Benchmark claims are the project's own.</strong> OmniDocBench figures, the detection/recognition deltas and the VLM comparison are self-reported; the harness and test set decide the number, so reproduce them on your corpus before citing them.</li>
+<li><strong>Two product lines with different quality profiles.</strong> PP-OCRv6 is fast and cheap but is not a document parser; the VL line parses but costs GPU memory. Choosing wrong between them produces either bad layout or an unnecessary bill.</li>
+<li><strong>Release cadence is high and the API moves.</strong> Eight releases in the period covered by this entry, each with new pipeline names and model variants; code written against 3.2 needs reading before it runs on 3.7.</li>
+<li><strong>The corpus skews toward Chinese and Asian-language documents</strong>, which is a strength for those and also the explanation for how the model tiers were tuned. English-only scientific PDFs are better served by converters built for that corpus.</li>
+<li><strong>257 open issues</strong> on a repository with this much surface area; the volume is proportionate, and it still means you are your own support unless you buy into Baidu's cloud.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>The production-grade alternative to <code>surya</code> and the ingestion front-end that <code>marker</code>, <code>mineru</code> and <code>docling</code> are usually compared against. Output feeds chunking, then vector stores such as <code>chroma</code>, <code>qdrant</code> and <code>weaviate</code>; <code>ragas</code> is how you check that a change to the OCR stage improved retrieval rather than only the text.</p>
+<p>It also appears in this catalog as an integration point rather than an endpoint: <code>dify</code> and RAGFlow-class platforms already embed it, so the decision is often made one layer above this entry.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/PaddlePaddle/PaddleOCR" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://www.paddleocr.ai/latest/en/index.html" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6" rel="noopener noreferrer nofollow" target="_blank">PaddleOCR-VL-1.6 weights</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-26 by @maintainer; github_stars 91,703 as of 2026-10-26; last commit 2026-09-16; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

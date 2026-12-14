@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choosing a Model: Local vs Cloud, and Routing by Primary Need · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-llm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Choosing a Model: Local vs Cloud, and Routing by Primary Need · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-llm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Choosing a Model: Local vs Cloud, and Routing by Primary Need · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Choosing a Model: Local vs Cloud, and Routing by Primary Need · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-llm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Choosing a Model: Local vs Cloud, and Routing by Primary Need</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Model choice is the root decision for most AI applications, and getting it wrong makes every subsequent choice — RAG design, fine-tuning strategy, serving architecture, cost control, observability — harder. The decision resolves cleanly if approached as two sequential forks rather than one large comparison: first resolve local-vs-cloud, which is usually the hardest and least reversible constraint, then route by primary need once that's settled.</p>
+<h2>The Decision</h2>
+<p>Resolve data residency and regulatory constraints first — if data cannot leave your environment, self-hosting is not optional, and the decision collapses to "which open-weight model and which local/server hardware." If there is no hard residency constraint, the next question is query volume and predictability: cloud APIs win on cost for low or bursty volume because there's no idle-capacity cost, while high, steady volume can make self-hosting cheaper over a realistic time horizon — but only if your team can actually operate the serving infrastructure well, which is a real, ongoing engineering cost, not a one-time setup task. Once local-vs-cloud is settled, route by primary need: reasoning-heavy tasks, code generation, long-context requirements, multimodal inputs, and cost-sensitive routing each favor different specific models within whichever hosting path was chosen.</p>
+<h2>Decision Framework</h2>
+<p>The decision tree in this entry's frontmatter encodes the full branching logic. As a quick-reference table for the local-hosting path specifically:</p>
+<p>| Need | Start With | Canonical Entries |
+|---|---|---|
+| Local laptop development | Ollama + llama.cpp | <a href="../../projects/inference-engines/ollama.md" rel="noopener noreferrer nofollow" target="_blank">Ollama</a>, <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a> |
+| Production open-model serving | vLLM or SGLang | <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a>, <a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a> |
+| Broad open-weight default | Llama or Qwen | <a href="../../projects/foundation-models/llama-3.md" rel="noopener noreferrer nofollow" target="_blank">Llama 3.x</a>, <a href="../../projects/foundation-models/qwen-2-5.md" rel="noopener noreferrer nofollow" target="_blank">Qwen 2.5</a> |
+| Reasoning-focused open-weight | DeepSeek-R1 route | <a href="../../projects/foundation-models/deepseek-v3-r1.md" rel="noopener noreferrer nofollow" target="_blank">DeepSeek-V3/R1</a> |
+| Small-model routing | Phi/Gemma small variants | <a href="../../projects/foundation-models/phi-4.md" rel="noopener noreferrer nofollow" target="_blank">Phi-4</a>, <a href="../../projects/foundation-models/gemma-3.md" rel="noopener noreferrer nofollow" target="_blank">Gemma 3</a> |
+| Enterprise RAG-oriented model | Command R+ | <a href="../../projects/foundation-models/command-r-plus.md" rel="noopener noreferrer nofollow" target="_blank">Command R+</a> |</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Self-hosted open-weight</strong> models give you full control over versioning, quantization, and serving configuration, at the cost of owning that operational surface yourself. The gap between open-weight and closed frontier model capability has narrowed substantially and continues to shift — checking this gap for your specific task category (not a general "open-weight is/isn't competitive" belief) is worth doing at decision time, since it changes materially over periods as short as a few months. <strong>Cloud APIs</strong> remove infrastructure ownership entirely and provide instant access to newly released models, but introduce a real dependency risk (rate limits, pricing changes, deprecation timelines) that self-hosting does not carry, and per-token pricing has no ceiling the way idle self-hosted capacity does — the crossover point where self-hosting becomes cheaper depends on your actual sustained volume and is worth calculating rather than assuming.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Defaulting to the largest/most capable model without checking whether a smaller model passes your eval set.</strong> Most production tasks do not need frontier capability, and the cost/latency gap at scale is substantial.</li>
+<li><strong>Self-hosting for low, unpredictable query volume.</strong> Idle GPU capacity cost can exceed what pay-per-token pricing would have cost for the same workload.</li>
+<li><strong>Substituting a long-context hosted model for RAG without checking whether retrieval would be cheaper and more accurate.</strong> Long context is not a free replacement for retrieval quality — see <a href="../system-design/rag-vs-fine-tuning.md" rel="noopener noreferrer nofollow" target="_blank">RAG vs Fine-Tuning</a>.</li>
+<li><strong>Underestimating self-hosted serving complexity.</strong> Competitive latency/throughput from vLLM/SGLang requires real batching, quantization, and capacity-planning investment, not just installing the engine.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This entry's <code>evolving</code> confidence rating reflects the fact that the open-weight-vs-closed-frontier capability gap, per-token API pricing, and open-weight model release cadence are all moving targets — the specific model recommendations in the Decision Framework table should be re-checked at each review cycle against current benchmark standings and current pricing, not assumed to remain accurate for more than a few months at a time. The local-vs-cloud cost crossover point is also sensitive to GPU rental pricing, which has shifted meaningfully over the past two years and should be re-verified against current provider rates before relying on it for a specific volume estimate.</p>
+<h2>Related Decisions</h2>
+<p>This decision precedes and constrains <a href="./choose-agent-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Framework</a> (framework choice often assumes a specific provider or hosting model) and <a href="../serving-patterns/choose-deployment-target.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Deployment Target</a> (serving infrastructure differs substantially between self-hosted and API-based model access). It also interacts directly with <a href="../system-design/rag-vs-fine-tuning.md" rel="noopener noreferrer nofollow" target="_blank">RAG vs Fine-Tuning</a>: model choice affects both retrieval-context-following quality and fine-tuning predictability.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../projects/inference-engines/ollama.md" rel="noopener noreferrer nofollow" target="_blank">Ollama</a></li>
+<li><a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a></li>
+<li><a href="../../projects/foundation-models/llama-3.md" rel="noopener noreferrer nofollow" target="_blank">Llama 3.x</a></li>
+<li><a href="../../projects/foundation-models/qwen-2-5.md" rel="noopener noreferrer nofollow" target="_blank">Qwen 2.5</a></li>
+<li><a href="../../projects/foundation-models/deepseek-v3-r1.md" rel="noopener noreferrer nofollow" target="_blank">DeepSeek-V3/R1</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>harness-sdk · AI Arsenal</title>
+    <meta name="description" content="Agent harness SDK that owns the control loop, session state, and tool routing for agents in Python and TypeScript" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/strands-agents-harness-sdk/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="harness-sdk · AI Arsenal">
+    <meta property="og:description" content="Agent harness SDK that owns the control loop, session state, and tool routing for agents in Python and TypeScript">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/strands-agents-harness-sdk/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="harness-sdk · AI Arsenal">
+    <meta name="twitter:description" content="Agent harness SDK that owns the control loop, session state, and tool routing for agents in Python and TypeScript">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"harness-sdk · AI Arsenal","description":"Agent harness SDK that owns the control loop, session state, and tool routing for agents in Python and TypeScript","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/strands-agents-harness-sdk/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>harness-sdk</h1><p class="ssg-lede">Agent harness SDK that owns the control loop, session state, and tool routing for agents in Python and TypeScript</p><div class="ssg-body"><h2>Overview</h2>
+<p>This is the harness layer for the Strands agent framework: rather than a prompt-and-tool library, it is the runtime an agent is hosted in. The model layer is a provider abstraction with an Anthropic implementation in the default configuration and an openai implementation for compatibility, and the loop takes a conversation history plus a tool set, sends a model request, and dispatches whatever the model asks for. What it adds over a hand-rolled loop is the operational surface: lifecycle hooks, an event callback so callers can react to and stream agent state, a session concept that carries state and conversation between invocations, and permission-related extensions for hosted deployments. Tool integration is a defining feature — the SDK is built around MCP, so any MCP server's tools become callable by the agent, alongside built-in tools such as the filesystem, shell, and HTTP tools and a local-execution tool. It ships as parallel Python and TypeScript packages from the same design, so the two languages stay feature-compatible, and the project documents it as a model-agnostic and cloud-agnostic layer intended to sit under an agent you deploy rather than a framework you read.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is who owns the agent loop in production. A hand-written loop is easy to start and expensive to keep: it accumulates retry logic, tool error handling, event emission for the UI, state persistence for resumption, and per-tool approval, and every one of those is missing the first time you need it. A harness SDK takes that work off you by making the loop, session, and event plumbing the product, so the code you write is the agent's definition — its tools and its instructions — while the runtime concerns stay a dependency you upgrade. The dual-language design solves a related recurring problem: the backend and the frontend tool integration otherwise drift, and here both are the same SDK.</p>
+<h2>Architecture</h2>
+<p>The model layer wraps a provider behind a common request interface taking a message list and a tool schema, returning text and tool-use blocks. The agent loop takes a conversation and a registry of tools, calls the model, and if the model requests a tool invocation, resolves it from the registry, executes it, appends the result to the conversation, and calls the model again — repeating until the model returns a final message or a limit is hit. Around that sit the operational pieces: lifecycle hooks that let a caller intercept before and after a model call or a tool execution, an event callback that emits typed events as the loop progresses so a UI can stream state and a host can enforce policy, and a session object that persists conversation and state so an agent can be resumed. Tools are registered with a name, a description, and a JSON schema the model sees, and the built-in set includes filesystem, shell, and HTTP tools plus an MCP client that pulls the tool list from an external server and registers them dynamically. The Python and TypeScript implementations mirror each other's structure, which is what keeps parity across the two surfaces.</p>
+<h2>Ecosystem Position</h2>
+<p>This harness competes with pydantic-ai, the openai-agents-sdk, and Microsoft Agent Framework at the level of agent runtime, and with LangGraph at the level of orchestration. The difference is emphasis: a harness optimises for owning the loop and the operational surface — events, sessions, hooks — while LangGraph optimises for graph-shaped control flow with explicit nodes and edges, which is a better fit when your agent's logic is genuinely a state machine. Against crewai and autogen it is a thinner, less opinionated core with less built-in role scaffolding. It is complementary to the MCP ecosystem rather than a competitor, since MCP tool servers are a primary input to it, and it layers over the model-provider entries in content/projects/inference-engines rather than replacing them. Compared with the SWE-agent entry in agent-systems, this is the production harness where that research loop would be deployed.</p>
+<h2>Getting Started</h2>
+<p>Install the Python SDK, define a tool, and run an agent:</p>
+<pre><code class="language-bash">pip install strands-agents
+</code></pre>
+<pre><code class="language-python">from strands import Agent, tool
+
+@tool
+def word_count(text: str) -&gt; int:
+    """Count the words in a block of text."""
+    return len(text.split())
+
+agent = Agent(tools=[word_count])
+
+def on_event(event):
+    print(event)
+
+result = agent("How many words are in this sentence about harness SDKs?")
+print(result.message)
+</code></pre>
+<p>For TypeScript the same shape is <code>import { Agent } from "@strands-agents/sdk"</code>, and an MCP server's tools are registered by pointing the agent at that server's endpoint.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Deploying an agent as a service where tool errors, retries, and event streaming to a UI need to be handled consistently rather than per handler.</li>
+<li>Sharing one agent definition between a Python backend and a TypeScript frontend, where the two implementations of the harness stay feature-compatible.</li>
+<li>Wiring an agent to an existing MCP tool ecosystem, so tools written for that protocol become callable without writing an adapter per tool.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Owns the loop, session, and tool registry, so the operational surface a production agent needs is a dependency rather than your own code.</li>
+<li>Parallel Python and TypeScript packages with a shared design, so backend and frontend do not drift.</li>
+<li>MCP-first tool integration, so an existing tool ecosystem plugs in without per-tool adapters.</li>
+<li>Typed event callbacks and lifecycle hooks, which is what makes an agent observable and streamable from a host application.</li>
+</ul>
+<h2>Limitations</h2>
+<p>An opinionated harness is a constraint: if you need unusual control flow, custom scheduling, or your own sandboxing model, you are working around the SDK rather than with it. The feature set moves with the underlying agent framework, so upgrades can change tool behaviour, and because the loop is hidden you cannot reason about it as directly as you can in a forty-line script — which is exactly what the research-oriented entries in the same phase offer instead. Model support is broad by intent but not deep: provider-specific features such as extended thinking or provider caching are unevenly covered, and you will end up on a generic path more often than on a tuned one. Operational responsibility still lands on you: sandboxing shell and filesystem tools, cost limits, and secret handling are your problem, and the permission extensions are a hook rather than a policy engine. Ecosystem size is modest compared with LangChain, so examples and integration recipes are thinner.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the agent-harness entry in content/projects/agent-systems, and the comparison worth reading alongside is LangGraph and the openai-agents-sdk, which choose different control-flow models for the same problem. Tools come from the MCP ecosystem, and the model providers it wraps live in content/projects/inference-engines. For the observability side, the langfuse and opik entries are where you would trace what this harness emits, and the evaluation entries are where you decide whether the agent's tool-use is actually correct. Versus the SWE-agent entry in the same folder, this is what you would deploy after studying that research loop; versus mem0 and letta, those own memory while this owns execution.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://strandsagents.com" rel="noopener noreferrer nofollow" target="_blank">Strands Agents site and documentation</a></li>
+<li><a href="https://github.com/strands-agents/harness-sdk" rel="noopener noreferrer nofollow" target="_blank">Strands harness-sdk GitHub repository</a></li>
+<li><a href="https://strandsagents.com/" rel="noopener noreferrer nofollow" target="_blank">Model and tool configuration reference</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (8,508 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

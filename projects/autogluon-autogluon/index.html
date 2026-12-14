@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>autogluon · AI Arsenal</title>
+    <meta name="description" content="AutoML that fits, tunes, and ensembles models behind a few lines and returns a fitted predictor" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/autogluon-autogluon/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="autogluon · AI Arsenal">
+    <meta property="og:description" content="AutoML that fits, tunes, and ensembles models behind a few lines and returns a fitted predictor">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/autogluon-autogluon/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="autogluon · AI Arsenal">
+    <meta name="twitter:description" content="AutoML that fits, tunes, and ensembles models behind a few lines and returns a fitted predictor">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"autogluon · AI Arsenal","description":"AutoML that fits, tunes, and ensembles models behind a few lines and returns a fitted predictor","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/autogluon-autogluon/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>autogluon</h1><p class="ssg-lede">AutoML that fits, tunes, and ensembles models behind a few lines and returns a fitted predictor</p><div class="ssg-body"><h2>Overview</h2>
+<p>AutoGluon provides a unified fit API across tabular, text, image, and time-series data, and its defining feature is what happens after tuning: models are trained across several families — gradient boosting, random forests, extra trees, linear models, and neural nets — and the resulting predictors are combined by both bagging (repeated training across folds, averaged) and stacking (a meta-model trained on out-of-fold predictions). TabularPredictor handles structured data, with presets trading time for accuracy: medium_quality for a fast run, good_quality as the default, best_quality for a long search, and higher_quality presets for extended tuning time. SequentialPredictor exists for the case where a model family can be trained on GPUs in sequence so several models fit within one device's memory. Text and image predictors wrap transformer and CNN backbones with data loaders and augmentation, and TimeSeriesPredictor handles covariate-aware forecasting with a quantile loss for uncertainty. The Predictor object is the deliverable: fit returns a predictor that can predict, explain with SHAP, and be saved and reloaded, and leaderboard() returns the fold-by-fold validation scores for every model it trained.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is how much modelling effort a problem deserves before the answer stops improving. Teams routinely over-invest in a custom architecture for a tabular problem a boosted ensemble solves, and routinely under-invest by shipping a logistic baseline nobody checked. AutoGluon resolves this by making the strong-answer cheap: the library does the cross-validation, the family sweep, the bagging, and the stacking, and returns the ensemble, so the number you take into a planning meeting is one the library selected on validation folds rather than one you chose. The second payoff is comparability — leaderboard() gives every model it tried on the same folds, which turns model selection into a table instead of an argument.</p>
+<h2>Architecture</h2>
+<p>fit is a sequence of stages. Data is loaded and inferred: a frame with datetime columns is checked for temporal structure, a label column is identified, and columns are typed as numeric, categorical, datetime, or text. Then a set of models is generated according to the preset — each is a fit call carrying a feature pipeline (imputation, encoding, and for text a sub-vectoriser and transformer) and a learner configuration. Models are validated with k-fold cross-validation and each fold's out-of-fold predictions are retained. Training is parallel across models and, within a model, across folds, with SequentialPredictor serialising the fold models of one architecture so they fit in a single GPU. Once base models are trained, a second layer is fitted: the out-of-fold predictions become features, and a meta-learner such as a weighted ensemble or a boosted stacker combines them, with weights fitted on the validation scores. The Predictor serialises the base models, their weights, and the stacker to disk, and predict() applies the same preprocessing and stacker. explain_shap() runs SHAP on the stacked predictor, and for time series a quantile objective produces prediction intervals alongside point forecasts.</p>
+<h2>Ecosystem Position</h2>
+<p>AutoGluon competes with h2o-3 on AutoML breadth and is the closer match on tabular ensembles, while FLAML and hyperopt-style tools compete on tuning efficiency rather than end-to-end pipelines. It overlaps with LightGBM, CatBoost, and scikit-learn because it trains those same learners under the hood, but the deliverable is a fitted Predictor rather than a model you wire up yourself, which is the real distinction. Compared with a hand-rolled PyTorch search it is far less flexible and far more likely to beat you in the first hour. It is a complement to dbt and the feature-engineering entries, since it consumes a prepared table rather than building one, and a complement to the evaluation entries, which are how you check whether the ensemble's validation score is honest.</p>
+<h2>Getting Started</h2>
+<p>Fit a tabular predictor and read the leaderboard:</p>
+<pre><code class="language-bash">pip install autogluon.tabular
+</code></pre>
+<pre><code class="language-python">from autogluon.tabular import TabularPredictor
+
+predictor = TabularPredictor(label="class", eval_metric="roc_auc").fit(
+    train_data="train.csv",
+    presets="medium_quality",      # or good_quality / best_quality
+    time_limit=1800,
+)
+
+leaderboard = predictor.leaderboard(silent=True)
+print(leaderboard[["model", "score_val", "fit_time"]].head(10))
+predictor.predict(test_data)
+predictor.save("./ag_predictor")
+</code></pre>
+<p>Swap TabularPredictor for TextPredictor, ImagePredictor, or TimeSeriesPredictor depending on the modality; the shape of the call is the same.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Establishing a tabular baseline in an afternoon, so a modelling project starts from a stacked ensemble rather than a hand-rolled logistic regression.</li>
+<li>Comparing model families on identical validation folds, using leaderboard() to make the architecture decision a data question.</li>
+<li>Getting a quick prototype for text, image, or time-series data where assembling the loading, feature, and training pipeline would be most of the work.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Bagged and stacked ensembles as the default deliverable, which usually beat the single model a manual sweep would have chosen.</li>
+<li>One API across tabular, text, image, and time-series, so a prototype rarely needs a second library.</li>
+<li>leaderboard() on shared folds makes model selection a table rather than a subjective choice.</li>
+<li>SHAP explanation and save/load on the fitted Predictor, so an ensemble is not a black box you cannot inspect or ship.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The default is to train many models across several families, so cost and time scale badly with dataset size, and a time_limit is a blunt instrument that can cut a family off mid-way. The deliverable is a stacked ensemble, which is harder to serve, harder to explain to a regulator, and harder to keep stable than a single model. Interpretability, versioning, and reproducibility are awkward because the search space and presets change between releases, so a result is pinned to a library version. Coverage is broad rather than deep: it will not beat a specialist pipeline on a domain task, and hyperparameter control is coarser than in LightGBM or PyTorch directly. GPU support is uneven across modalities, so some paths are much slower than expected.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the AutoML entry in content/projects/frameworks, and it is the natural next step after the LightGBM, CatBoost, and h2o-3 entries in the same folder that it wraps or competes with. Its input is the feature table built by dbt and the local transforms in polars or duckdb, and its output is what the evaluation entries then validate. Where the data lives in content/projects/data-and-retrieval — a document or embedding corpus rather than a table — the RAG entries there are the right starting point instead. For the fundamental model entries in content/projects/foundation-models, this is the automation layer that runs their architectures for you.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://auto.gluon.ai/stable/index.html" rel="noopener noreferrer nofollow" target="_blank">AutoGluon documentation</a></li>
+<li><a href="https://github.com/autogluon/autogluon" rel="noopener noreferrer nofollow" target="_blank">AutoGluon GitHub repository</a></li>
+<li><a href="https://auto.gluon.ai/stable/tutorials/tabular/quickstart.html" rel="noopener noreferrer nofollow" target="_blank">AutoGluon tabular quickstart</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (10,751 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

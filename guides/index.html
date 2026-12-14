@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guides · AI Arsenal</title>
+    <meta name="description" content="60 Guides entries in the AI Arsenal catalogue." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Guides · AI Arsenal">
+    <meta property="og:description" content="60 Guides entries in the AI Arsenal catalogue.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Guides</h1><p class="ssg-lede">60 Guides entries in the AI Arsenal catalogue.</p><ul class="ssg-list"><li><a href="agent-builder/">Agent Builder Learning Path</a> — Project-first path for building reliable tool-using agents and multi-agent systems</li>
+<li><a href="agent-builder-role/">Agent Builder — Role Overview</a> — Role overview mapping the Agent Builder job to the Arsenal's learning paths, skill guides, and tooling</li>
+<li><a href="agent-design/">Agent Design</a> — The skill of designing reliable LLM agents: tool interfaces, control loops, guardrails, and failure recovery</li>
+<li><a href="agent-skills-ecosystem/">Agent Skills — Ecosystem</a> — Verified map of the agent-skills ecosystem: the official spec, first-party packs, and major community collections</li>
+<li><a href="agent-skills-overview/">Agent Skills — Overview</a> — What agent skills are: reusable instruction packs for coding agents, how they work, and how to author them</li>
+<li><a href="ai-engineer/">AI Engineer Learning Path</a> — Six-month practical path for becoming an AI engineer who can ship LLM, RAG, and agent systems</li>
+<li><a href="ai-engineer-role/">AI Engineer — Role Overview</a> — Role overview mapping the AI Engineer job to the Arsenal's learning paths, build examples, and tools</li>
+<li><a href="alignment-and-rlhf/">Alignment &amp; RLHF</a> — Conceptual guide to instruction tuning, RLHF, DPO, and why aligned model behavior matters to engineers</li>
+<li><a href="attention/">Attention</a> — Conceptual guide to attention mechanisms and their practical consequences for LLM engineering</li>
+<li><a href="building-rag-systems/">Building RAG Systems</a> — The skill of building retrieval-augmented generation: ingestion, chunking, retrieval quality, and grounded generation</li>
+<li><a href="context-engineering/">Context Engineering</a> — The skill of assembling the right tokens at the right time: system prompts, retrieval, history, and tool results</li>
+<li><a href="context-windows/">Context Windows</a> — Guide to context window limits, effective context, and budgeting strategies for production prompts</li>
+<li><a href="cost-freemium/">Tools by Cost — Freemium</a> — Tools in the Arsenal filtered by Cost facet Freemium, with an auto-generated routing table that keeps this page current</li>
+<li><a href="cost-open-source/">Tools by Cost — Open Source</a> — Tools in the Arsenal filtered by Cost facet Open Source, with an auto-generated routing table that keeps this page current</li>
+<li><a href="cost-paid/">Tools by Cost — Paid</a> — Tools in the Arsenal filtered by Cost facet Paid, with an auto-generated routing table that keeps this page current</li>
+<li><a href="cost-self-hostable/">Tools by Cost — Self Hostable</a> — Tools in the Arsenal filtered by Cost facet Self Hostable, with an auto-generated routing table that keeps this page current</li>
+<li><a href="cost-usage-based/">Tools by Cost — Usage Based</a> — Tools in the Arsenal filtered by Cost facet Usage Based, with an auto-generated routing table that keeps this page current</li>
+<li><a href="data-labeling/">Data Labeling Tools</a> — Curated tools for data labeling workflows in AI engineering</li>
+<li><a href="deployment/">Deployment Tools</a> — Curated tools for deployment workflows in AI engineering</li>
+<li><a href="embeddings/">Embeddings</a> — Practical guide to embeddings for retrieval, clustering, semantic search, and RAG</li>
+<li><a href="emerging-techniques/">Emerging AI Techniques</a> — Current techniques worth tracking across reasoning, context, inference, and multimodal systems</li>
+<li><a href="evals-in-production/">Evals in Production</a> — Operationalizing LLM evaluation: CI gates, online monitoring, feedback loops, and regression discipline</li>
+<li><a href="evaluation/">Evaluation Tools</a> — Curated tools for evaluation workflows in AI engineering</li>
+<li><a href="evaluation-methodology/">Evaluation Methodology</a> — How to evaluate LLM systems: golden sets, LLM-as-judge, benchmarks vs task evals, and common pitfalls</li>
+<li><a href="fine-tuning/">Fine Tuning Tools</a> — Curated tools for fine tuning workflows in AI engineering</li>
+<li><a href="fine-tuning-methods/">Fine-Tuning Methods</a> — Conceptual guide to full fine-tuning, LoRA/QLoRA, and when tuning beats prompting or retrieval</li>
+<li><a href="fundamentals/">Prompt Engineering Fundamentals</a> — Practical prompt engineering fundamentals for production LLM applications</li>
+<li><a href="inference-optimization/">Inference Optimization</a> — Conceptual guide to LLM serving performance: batching, KV cache, speculative decoding, and latency metrics</li>
+<li><a href="llm-observability/">LLM Observability</a> — The skill of instrumenting LLM systems: tracing, cost tracking, failure classification, and privacy-aware logging</li>
+<li><a href="llm-researcher/">LLM Researcher Learning Path</a> — Math-heavy and paper-first path for studying model architecture, alignment, reasoning, and evaluation</li>
+<li><a href="llm-researcher-role/">LLM Researcher — Role Overview</a> — Role overview mapping the applied LLM researcher job to the Arsenal's paper track, benchmarks, and eval content</li>
+<li><a href="memory-management/">Memory Management Tools</a> — Curated tools for memory management workflows in AI engineering</li>
+<li><a href="ml-engineer/">ML Engineer to AI Engineer Bridge</a> — Bridge path for ML engineers moving from training workflows to production LLM applications</li>
+<li><a href="ml-engineer-role/">ML Engineer — Role Overview</a> — Role overview mapping the ML Engineer job to the Arsenal's training, serving, and efficiency content</li>
+<li><a href="model-registry/">Model Registry Tools</a> — Curated tools for model registry workflows in AI engineering</li>
+<li><a href="must-read-papers/">Must-Read AI Papers</a> — Categorized reading guide for foundational and high-leverage AI papers</li>
+<li><a href="orchestration/">Orchestration Tools</a> — Curated tools for orchestration workflows in AI engineering</li>
+<li><a href="production-serving/">Production Serving Tools</a> — Curated tools for production serving workflows in AI engineering</li>
+<li><a href="prompt-management/">Prompt Management Tools</a> — Curated tools for prompt management workflows in AI engineering</li>
+<li><a href="prompt-patterns-catalog/">Prompt Patterns Catalog</a> — Catalog of practical prompt patterns for structured LLM application behavior</li>
+<li><a href="prototyping/">Prototyping Tools</a> — Curated tools for prototyping workflows in AI engineering</li>
+<li><a href="quantization/">Quantization</a> — Conceptual guide to model quantization: formats, quality tradeoffs, and when to use int8 vs int4</li>
+<li><a href="security-and-guardrails/">Security And Guardrails Tools</a> — Curated tools for security and guardrails workflows in AI engineering</li>
+<li><a href="sota-benchmarks/">SOTA Benchmarks</a> — Reference table of model, agent, code, math, and safety benchmark leaderboards</li>
+<li><a href="stack-cpp/">Tools by Stack — Cpp</a> — Tools in the Arsenal filtered by Stack facet Cpp, with an auto-generated routing table that keeps this page current</li>
+<li><a href="stack-go/">Tools by Stack — Go</a> — Tools in the Arsenal filtered by Stack facet Go, with an auto-generated routing table that keeps this page current</li>
+<li><a href="stack-java/">Tools by Stack — Java</a> — Tools in the Arsenal filtered by Stack facet Java, with an auto-generated routing table that keeps this page current</li>
+<li><a href="stack-julia/">Tools by Stack — Julia</a> — Tools in the Arsenal filtered by Stack facet Julia, with an auto-generated routing table that keeps this page current</li>
+<li><a href="stack-polyglot/">Tools by Stack — Polyglot</a> — Tools in the Arsenal filtered by Stack facet Polyglot, with an auto-generated routing table that keeps this page current</li>
+<li><a href="stack-python/">Tools by Stack — Python</a> — Tools in the Arsenal filtered by Stack facet Python, with an auto-generated routing table that keeps this page current</li>
+<li><a href="stack-ruby/">Tools by Stack — Ruby</a> — Tools in the Arsenal filtered by Stack facet Ruby, with an auto-generated routing table that keeps this page current</li>
+<li><a href="stack-rust/">Tools by Stack — Rust</a> — Tools in the Arsenal filtered by Stack facet Rust, with an auto-generated routing table that keeps this page current</li>
+<li><a href="stack-typescript/">Tools by Stack — Typescript</a> — Tools in the Arsenal filtered by Stack facet Typescript, with an auto-generated routing table that keeps this page current</li>
+<li><a href="structured-output/">Structured Output Tools</a> — Curated tools for structured output workflows in AI engineering</li>
+<li><a href="structured-output-and-tool-use/">Structured Output &amp; Tool Use</a> — The skill of getting reliable machine-readable output from LLMs: schemas, constrained decoding, and tool-call contracts</li>
+<li><a href="tokenization/">Tokenization</a> — Practical guide to tokenization and its impact on cost, latency, context limits, and prompt behavior</li>
+<li><a href="transformers/">Transformers</a> — Conceptual guide to transformer architecture and why it matters for LLM systems</li>
+<li><a href="vector-search/">Vector Search Tools</a> — Curated tools for vector search workflows in AI engineering</li>
+<li><a href="web-scraping/">Web Scraping Tools</a> — Curated tools for web scraping workflows in AI engineering</li>
+<li><a href="weekly-arxiv-picks/">Weekly ArXiv Picks</a> — Template for weekly AI engineering paper picks and maintainer review</li></ul></article></div>
+  </body>
+</html>

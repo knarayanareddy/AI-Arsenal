@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>lerobot · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 robotics learning stack standardizing datasets, policies, and evaluation so imitation learning transfers across robot hardware" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/huggingface-lerobot/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="lerobot · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 robotics learning stack standardizing datasets, policies, and evaluation so imitation learning transfers across robot hardware">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/huggingface-lerobot/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="lerobot · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 robotics learning stack standardizing datasets, policies, and evaluation so imitation learning transfers across robot hardware">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"lerobot · AI Arsenal","description":"Apache-2.0 robotics learning stack standardizing datasets, policies, and evaluation so imitation learning transfers across robot hardware","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/huggingface-lerobot/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>lerobot</h1><p class="ssg-lede">Apache-2.0 robotics learning stack standardizing datasets, policies, and evaluation so imitation learning transfers across robot hardware</p><div class="ssg-body"><h2>Overview</h2>
+<p>LeRobot is a framework for robot learning built around a simple observation: the reason policies do not transfer is that datasets, action spaces, and evaluation protocols differ per lab, so results are incomparable and models are hardware-specific. Its answer is to standardize all three. Datasets are stored in a common format - episodes of frames with observation, action, and metadata - and published on the Hub, so a demonstration set collected on one arm can be reused for another. Policies are implemented behind a common interface that takes an observation and returns an action, with implementations spanning behavior cloning, recent Transformer-based policies with action chunking, diffusion policies, and reinforcement-learning methods trained in simulation and transferred to hardware. Hardware support covers a range of arms, grippers, and mobile platforms through a driver abstraction, and evaluation runs the same protocol everywhere, producing comparable success rates.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision LeRobot resolves is the data format. Robot learning has a dataset problem before it has a model problem: a demonstration set is expensive to collect, tied to one embodiment's action space, stored in whatever format the collecting lab used, and often unreusable by anyone else. Standardizing the episode format and publishing sets on a Hub means a policy can be trained on data from hardware you do not own, and the abstraction over embodiments means the same policy class runs on several arms with only a configuration change. That does not remove the hard parts - generalization across embodiments is still an open research question - but it makes them researchable rather than blocked by plumbing. The second decision is a shared evaluation protocol, which is what turns a leaderboard entry into a comparable claim instead of a self-reported success rate, and it is the piece the field most lacked.</p>
+<h2>Architecture</h2>
+<p>The stack has four layers. The dataset layer defines an episode as a sequence of frames, each carrying a timestamp, an observation dict - images, robot state, sometimes force or torque - and an action, plus episode-level metadata like the task description; datasets are written in a streaming columnar format and versioned on the Hub, so a dataset is a downloadable artifact with a fixed frame rate and a declared robot type. The dataset API can resample, filter, and compute statistics across episodes, and normalization statistics ship with the dataset so a policy trains on consistent ranges. The policy layer defines a common interface: given a batch of observations, produce actions, with implementations that differ in architecture - a vision-language backbone for observation, a Transformer decoder that emits a chunk of future actions with temporal ensembling, or a diffusion policy that denoises an action sequence - but share the training, evaluation, and checkpoint interfaces. The training layer supplies scripts for behavior cloning, pretraining, and simulation-based RL with domain randomization, plus distributed data-parallel training on a single node, and the evaluation layer runs a fixed protocol - a set of tasks, a number of rollouts, a success criterion - over a robot and reports comparable numbers. Hardware is reached through driver abstractions for specific arms, grippers, and teleoperation setups, so collecting data, training, and evaluating a policy use the same configuration object.</p>
+<h2>Ecosystem Position</h2>
+<p>LeRobot competes with the robotics stacks that come with particular hardware vendors and with simulation-first RL toolkits, and compared with vendor stacks it wins on hardware neutrality and shared data, while losing on the tight, optimized integration a manufacturer provides with its own arm. It overlaps with the general training frameworks in this batch only in that it uses them underneath, and it is rather than a general ML library - compared with them, the abstraction is over robots, not over datasets. It is an alternative to collecting demonstrations per project in a bespoke format, and it complements the vision entries in this batch: the observation side of a policy is a perception problem, and the on-device perception graphs there are the same latency-versus-accuracy trade-off applied to a control loop. It also sits downstream of the data-and-retrieval phase, since collecting and curating demonstration episodes is a data-engineering problem with the same storage and versioning concerns. Compared with the simulation-first RL toolchains, its distinguishing bet is that real-world demonstration data is the scarce resource and should be the shared artifact.</p>
+<h2>Getting Started</h2>
+<p>Install the package and train a policy on a published dataset, then evaluate it:</p>
+<pre><code class="language-bash">python3 -m pip install "lerobot[smolvla]"
+lerobot-train \
+  --dataset_id lerobot/svla_so100_pickplace \
+  --policy.smolvla.pretrained_path=\"lerobot/smolvla_base\" \
+  --output_dir=outputs/train/smolvla_so100 \
+  --job_name=smolvla_so100_pickplace \
+  --policy.device=cuda
+</code></pre>
+<p>Then point <code>lerobot-eval</code> at the same output directory and a robot configuration to run the standard protocol.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Training a pick-and-place policy on demonstrations collected on one arm and evaluating it on another, which is only reasonable if the data format and action abstraction are shared.</li>
+<li>Reusing a public dataset on the Hub for pretraining, so a small team is not paying to collect thousands of demonstrations before its first experiment.</li>
+<li>Comparing policy architectures under one protocol, since identical data, task set, and success criterion make the comparison mean something.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>A shared dataset format and Hub-published demonstration sets, which is the precondition for reuse across labs and embodiments.</li>
+<li>Hardware abstraction spanning multiple arms and grippers, so a policy class is portable in a way vendor-locked stacks are not.</li>
+<li>One evaluation protocol across the ecosystem, turning a success rate into a comparable claim rather than a self-report.</li>
+<li>Apache-2.0 with implementations of behavior cloning, Transformer-with-action-chunking, diffusion, and simulation RL behind a common interface.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Real hardware is the bottleneck: collection is slow, resets are manual, and each experiment competes for access to an arm, so iteration speed is measured in physical time no software change fixes. The hardware coverage is a moving target, and a given arm is supported better than another, so the portability claim is strongest for the best-supported platforms. Simulation-to-real remains the unsolved part - policies still need substantial real data or careful domain randomization - and the leaderboard entries reflect that rather than hiding it. The framework is young: APIs move, and a training run written against last month's version may need edits. And there is no safety story around a learned controller on real hardware, which means every deployment carries the risk management of the research lab that built it.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The robotics branch of the training-and-alignment phase, and the place in the Arsenal where the vision entries in this batch meet a control loop - a perception model whose output is an action rather than a class. It uses the deep frameworks in content/projects/frameworks/ as its substrate and the training patterns in content/projects/training-and-alignment/ for its scripts. The data-and-retrieval phase is the closest neighbor, because dataset versioning, normalization statistics, and streaming storage are the same problems one scale up and the other hit at the start. Where the classical machine-learning entry in this batch wins on tabular data outright, this is the domain where a learned policy is genuinely ahead, and the evaluation entries in content/projects/evaluation/ are where a shared protocol would be enforced. Choose it when you have real robots and demonstration data; a simulator-only project that iterates in minutes does not need this layer.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/huggingface/lerobot" rel="noopener noreferrer nofollow" target="_blank">GitHub — huggingface/lerobot</a></li>
+<li><a href="https://huggingface.co/docs/lerobot" rel="noopener noreferrer nofollow" target="_blank">LeRobot documentation</a></li>
+<li><a href="https://huggingface.co/lerobot" rel="noopener noreferrer nofollow" target="_blank">Datasets and policies on the Hub</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (27,825 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

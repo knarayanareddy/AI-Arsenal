@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAISS · AI Arsenal</title>
+    <meta name="description" content="C++ similarity search and clustering library for dense vectors with full Python and numpy wrappers and GPU implementations of key indexes" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/faiss/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FAISS · AI Arsenal">
+    <meta property="og:description" content="C++ similarity search and clustering library for dense vectors with full Python and numpy wrappers and GPU implementations of key indexes">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/faiss/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="FAISS · AI Arsenal">
+    <meta name="twitter:description" content="C++ similarity search and clustering library for dense vectors with full Python and numpy wrappers and GPU implementations of key indexes">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FAISS · AI Arsenal","description":"C++ similarity search and clustering library for dense vectors with full Python and numpy wrappers and GPU implementations of key indexes","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/faiss/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>FAISS</h1><p class="ssg-lede">C++ similarity search and clustering library for dense vectors with full Python and numpy wrappers and GPU implementations of key indexes</p><div class="ssg-body"><h2>Overview</h2>
+<p>Faiss is a C++ library for efficient similarity search and clustering of dense vectors, with complete Python and numpy wrappers and GPU implementations of the most useful algorithms, developed primarily at Meta's Fundamental AI Research group. The model is straightforward: instances are vectors with integer ids, similarity is L2 distance or dot product, and cosine similarity is a dot product on normalised vectors. The library contains several method families, and the split between them is the interesting part. Some methods operate on binary vectors or compact quantisation codes and never keep the original vectors, trading precision for the ability to hold billions of vectors in main memory on one server. Others, such as HNSW and NSG, add an indexing structure on top of raw vectors to make search faster. The GPU implementation accepts input from CPU or GPU memory, and GPU indexes are a drop-in replacement for CPU ones with the copies handled automatically, though keeping both input and output on the GPU is faster. Supporting code for evaluation and parameter tuning is included.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision it removes is treating vector search as a solved black box. In practice a production index is a set of trade-offs, and Faiss puts the whole menu in one library so you can measure the frontier: a flat index is exact and needs no training but scales with the vector count, a compressed code gives up recall for a large memory reduction, and a graph index buys search speed at the cost of build time and memory. The GPU story matters because the same index names exist on both sides, so an experiment that fits on a laptop can move to hardware without rewriting the retrieval code. What you accept is total ownership: Faiss is a library, so persistence, metadata, sharding and consistency are yours.</p>
+<h2>Key Features</h2>
+<ul>
+<li>The full menu of index families in one library, so algorithm choice is a measured decision rather than a default you inherit.</li>
+<li>Compressed-representation indexes that hold billions of vectors in main memory on a single server, with the recall cost stated rather than hidden.</li>
+<li>GPU indexes as a drop-in replacement for the CPU ones, with memory copies handled automatically.</li>
+<li>Mature C++ core with complete Python and numpy wrappers, developed at Meta's FAIR group and with a long changelog.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The library is organised around index types over a vector set with integer ids. Flat indexes do exhaustive search and are exact. Product-quantisation-family indexes compress vectors into codes using a trained codebook and can operate on the compressed representation alone, which is the mechanism behind the billions-in-main-memory claim, at a documented cost in search precision. Graph indexes such as HNSW and NSG build a proximity graph over the raw vectors and traverse it at query time, trading build cost for query speed. Binary indexes cover the case where the vector itself is compact. Above these sit the wrapper utilities, with an index factory that builds a configured index, quantisers that must be trained on a sample, and the evaluation and parameter-tuning code for measuring recall against a ground-truth search. The GPU path mirrors the CPU index types, taking input from either memory space and copying as needed, with single and multi-GPU support.</p>
+<h2>Getting Started</h2>
+<p>Install a prebuilt wheel, build an index, and add vectors to it; production distributions need a constraint file rather than an unconstrained pin:</p>
+<pre><code class="language-bash">pip install faiss-cpu
+# for GPU builds, use the NVIDIA distribution that matches your CUDA version
+</code></pre>
+<pre><code class="language-python">import faiss, numpy as np
+
+d = 128
+index = faiss.IndexFlatL2(d)          # exact search baseline
+index.add(np.random.random((10000, d)).astype('float32'))
+D, I = index.search(np.random.random((1, d)).astype('float32'), 5)
+</code></pre>
+<p>The README links precompiled Anaconda builds and a change log; the GPU variants are the same index classes with a Gpu prefix, so IndexFlatL2 becomes GpuIndexFlatL2.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Choosing a search algorithm on evidence: run flat, quantised and graph indexes over your own vectors and measure recall and latency to pick one, which is what the evaluation and tuning code is for.</li>
+<li>Search over more vectors than fit comfortably: train a quantiser and use a compressed-code index to hold billions of vectors in main memory on one server.</li>
+<li>Porting a CPU index to GPU: swap the index class for its Gpu-prefixed counterpart so search accelerates without rewriting retrieval code.</li>
+</ol>
+<h2>Strengths</h2>
+<p>Faiss is the algorithm layer that the vector databases in content/projects/data-and-retrieval are built on or reimplement, so the comparison is layer rather than product: a managed vector store gives you persistence, filtering, sharding and an API in exchange for the index internals, while Faiss gives you the index and nothing else. It overlaps with ANN libraries in the same category, and the honest distinction is the breadth of index families in one place and the reference implementations rather than a distribution-specific feature. It is not an embedding model, so content/projects/foundation-models sits upstream, and it is not a serving stack, so the inference entries in content/projects/inference-engines would host it. In a retrieval pipeline it is the component that decides recall, sitting between the embedding step and whatever storage holds your documents and metadata.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>It is a library with no server, so durability, replication, sharding, metadata filtering, and concurrent read and write behaviour are all things you build and maintain on top, and index rebuilds are your job. Training quantisers requires representative samples and a rebuild whenever the vector distribution changes, which is an operational routine rather than a one-off. The precision loss of compressed indexes is real and workload-dependent, so a recall target has to be measured on your data rather than assumed. GPU acceleration only pays off when both input and output stay resident on the device, and the automatic copying path is convenient precisely because it is not the fast one. Wrapping this in a service is a project, so teams who need filtered search with durability should look at a vector database first.</p>
+<h2>Integration Patterns</h2>
+<p>This belongs in content/projects/data-and-retrieval as the search-algorithm layer, and it is the component a vector database in the same phase embeds or reimplements. Read it alongside those entries to decide whether you need a managed store or the index itself, and against the embedding models in content/projects/foundation-models that produce the vectors it searches. Where a serving runtime matters, the inference entries in content/projects/inference-engines can host a Faiss index, though a purpose-built vector store is usually the better pairing. In a full RAG pipeline it is the component that sets your recall budget, which makes it the first place to look when retrieval quality is the problem.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/facebookresearch/faiss" rel="noopener noreferrer nofollow" target="_blank">GitHub — facebookresearch/faiss</a></li>
+<li><a href="https://faiss.ai" rel="noopener noreferrer nofollow" target="_blank">Project site — faiss.ai</a></li>
+<li><a href="https://github.com/facebookresearch/faiss/blob/main/CHANGELOG.md" rel="noopener noreferrer nofollow" target="_blank">Change log</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The reference library for vector search algorithm choice: compressed codes, graph indexes and flat search, so you can trade recall against memory deliberately.</p>
+</div></article></div>
+  </body>
+</html>

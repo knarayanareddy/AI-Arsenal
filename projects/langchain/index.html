@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LangChain · AI Arsenal</title>
+    <meta name="description" content="The Python (and JS) framework that standardised LLM component interfaces — now positioned as an agent-engineering layer above LangGraph" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/langchain/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LangChain · AI Arsenal">
+    <meta property="og:description" content="The Python (and JS) framework that standardised LLM component interfaces — now positioned as an agent-engineering layer above LangGraph">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/langchain/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LangChain · AI Arsenal">
+    <meta name="twitter:description" content="The Python (and JS) framework that standardised LLM component interfaces — now positioned as an agent-engineering layer above LangGraph">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LangChain · AI Arsenal","description":"The Python (and JS) framework that standardised LLM component interfaces — now positioned as an agent-engineering layer above LangGraph","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/langchain/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LangChain</h1><p class="ssg-lede">The Python (and JS) framework that standardised LLM component interfaces — now positioned as an agent-engineering layer above LangGraph</p><div class="ssg-body"><h2>Overview</h2>
+<p>LangChain's durable contribution is an interface, not an algorithm. Before it, every model provider, embedding service, vector store and document loader had its own calling convention, and swapping one meant rewriting the code around it. LangChain defined a small set of protocols — chat model, embedder, retriever, tool, vector store — and convinced a few hundred providers to implement them, so a retriever is a retriever regardless of who serves it.</p>
+<p>What sits around that today is an agent framework. The README calls itself "the agent engineering platform", the quickstart is two lines (<code>uv add langchain</code>, then <code>init_chat_model("openai:gpt-5.5")</code>), and the surrounding products do the heavier work: LangGraph for stateful orchestration, Deep Agents for planning and subagents with a filesystem, LangSmith for traces and evals, LangSmith Deployment for running the result.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The catalog's value here is calibration. LangChain is the most-installed Python AI framework and also the most criticised one, and both facts are consequences of the same design decision — abstraction breadth.</p>
+<p>Breadth is what makes a prototype fast. The common shape of an application (load documents, chunk, embed, retrieve, prompt, call a model, parse structured output) exists as maintained code, and the provider surface means the model choice is a string. For the first version of anything, that is days saved.</p>
+<p>Breadth is also what makes a production audit hard: 148,000 stars attract contributors and pull requests, the integration catalogue is enormous, and the abstraction layers sit between you and the HTTP call when something goes wrong at 3 a.m. That tension is the entry's real content, and it is why the framework is catalogued with <code>langgraph</code> beside it rather than as a single monolith.</p>
+<h2>Architecture</h2>
+<p>Three package layers, and knowing which one you are importing explains most of the friction people report.</p>
+<p><code>langchain-core</code> holds the interfaces, message types and runnable protocol; it is small, dependency-light and changes slowly. <code>langchain</code> holds the agent surface and the high-level chains. Partner packages (<code>langchain-openai</code>, <code>langchain-anthropic</code>, <code>langchain-community</code> and hundreds more) hold the integrations, each with its own release cadence and dependency tree.</p>
+<p>The Runnable protocol — everything callable as <code>invoke</code>, <code>batch</code>, <code>stream</code>, <code>ainvoke</code> — is what allows composition without inheritance, and it is why a retriever can be dropped where a function is expected. Model construction goes through <code>init_chat_model</code>, which resolves a provider prefix to the right partner package at runtime, so a model change is a config change rather than an import change.</p>
+<p>Orchestration beyond a linear sequence was moved out deliberately: LangGraph models agents as a state machine with explicit nodes, edges and a checkpointer, and LangChain's own documentation now routes complex control flow there. Reading the split correctly is the difference between using the framework as designed and fighting it.</p>
+<h2>Ecosystem Position</h2>
+<p>Compared with <code>llamaindex</code> the framing is inverted: LlamaIndex starts from the retrieval problem and expands outward, LangChain starts from the composition problem and reaches into retrieval. For a document-heavy pipeline LlamaIndex's defaults are closer to the task; for an application that is mostly tools and orchestration with some retrieval, LangChain's shape fits better.</p>
+<p>Against <code>dspy</code> the philosophical gap is largest. DSPy treats prompts as parameters to be optimised against a metric; LangChain treats them as strings to be assembled. They compose — DSPy inside a LangChain pipeline is a real pattern — but choosing one as your primary mental model determines how you debug.</p>
+<p>Against <code>pydantic-ai</code> and <code>smolagents</code> the trade is size for capability: those are opinionated, thinner frameworks with fewer integrations and clearer failure modes. <code>langgraph</code> is not really an alternative but a successor for the hard half of the problem, and the honest arrangement for a serious agent is LangGraph for control flow plus LangChain for integrations rather than either alone.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">uv add langchain
+</code></pre>
+<pre><code class="language-python">from langchain.chat_models import init_chat_model
+
+model = init_chat_model("openai:gpt-5.5")   # swap the prefix to change provider
+print(model.invoke("Explain retrieval-augmented generation in one paragraph.").content)
+</code></pre>
+<p>Tool calling follows the same shape — bind tools to the model, then let an agent loop drive them:</p>
+<pre><code class="language-python">from langchain.agents import create_agent
+from langchain.tools import tool
+
+@tool
+def word_count(text: str) -&gt; int:
+    """Count words in a string."""
+    return len(text.split())
+
+agent = create_agent(model, tools=[word_count])
+print(agent.invoke({"messages": [("user", "Count the words in: one two three")]}))
+</code></pre>
+<p>If you use a coding agent, install the documentation skill rather than letting it guess the API — the framework's surface has changed enough across versions that a stale example will silently import the wrong module.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Provider hedging during a model transition</strong>: a team migrating from one vendor to another changes a model string and the retriever and tool code stays untouched, which is the cheapest form of portability available in Python.</li>
+<li><strong>Internal RAG over a document estate</strong>: loaders for the awkward formats (PDF, docx, HTML, spreadsheets) plus a vector-store abstraction mean the ingestion pipeline is assembly rather than bespoke work.</li>
+<li><strong>Structured extraction at volume</strong>: schema-bound output with retries, validated through Pydantic, over a batching runnable that fans out and rejoins — the least glamorous and most-used pattern in production.</li>
+<li><strong>Prototyping an agent before committing to an architecture</strong>: the agent loop is deliberately simple, so a week of experiments reveals whether the workflow needs LangGraph-grade state before you build the graph.</li>
+<li><strong>Tracing an existing application</strong>: adding LangSmith callbacks to a LangChain pipeline is a few lines, which makes the framework a practical on-ramp to observability even for teams that arrived sceptical.</li>
+<li><strong>Multi-language parity</strong>: LangChain.js mirrors the Python surface closely enough that a TypeScript frontend team and a Python backend team can share design rather than debate SDKs.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The integration catalogue is unmatched, and integrations are maintained with tests — the unglamorous work that makes a framework worth its weight.</li>
+<li><code>init_chat_model</code> plus the Runnable protocol give genuine provider portability and composability without inheritance tricks.</li>
+<li>The product split (LangGraph, LangSmith, Deep Agents) means the core framework stays relatively thin while the hard problems get purpose-built tools.</li>
+<li>Callback and tracing hooks are first-class, so observability is available from day one rather than bolted on.</li>
+<li>148,000 stars and 325-package-strong ecosystem: nearly every problem you hit has an answered issue or a Stack Overflow thread.</li>
+<li>MIT licensed with an actively maintained release cadence — last push on the day this was reviewed.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Abstraction depth is the tax.</strong> When a call fails, the stack trace runs through several layers before reaching the provider; teams without framework fluency debug the wrapper instead of the problem.</li>
+<li><strong>Version churn has a real cost.</strong> The 1.0 reorganisation moved agents behind <code>create_agent</code> and pushed orchestration into LangGraph, so tutorials, blog posts and LLM-generated code frequently import modules that no longer exist in the same place.</li>
+<li><strong>Dependency surface is a supply-chain decision.</strong> Hundreds of partner packages, each with its own dependencies, is a large audit and patching job; pin and review rather than resolve loosely.</li>
+<li><strong>677 open issues with a commercial maintainer.</strong> Priorities follow the company's product roadmap, and an issue that matters to you but not to LangSmith's positioning can sit.</li>
+<li><strong>It will not force good architecture.</strong> The framework happily assembles a chain that should have been a graph, and the resulting code is hard to test — the guidance to move to LangGraph is documentation, not a constraint.</li>
+<li><strong>Benchmark-free.</strong> Nothing here tells you whether your pipeline is good; evaluation is a separate product.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Read it with <code>langgraph</code> (stateful orchestration), <code>llamaindex</code> (retrieval-first alternative), <code>dspy</code> (prompt optimisation), <code>pydantic-ai</code> and <code>smolagents</code> (thinner, more opinionated). For the tracing and evaluation layer it integrates with, see <code>langsmith-platform</code> and <code>langfuse</code>.</p>
+<p>If you adopt it, adopt two rules with it: pin the version and read the migration notes before upgrading, and write the integration test at the level below the abstraction so a framework regression is distinguishable from your own bug.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/langchain-ai/langchain" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://docs.langchain.com/oss/python/langchain/overview" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://reference.langchain.com/python" rel="noopener noreferrer nofollow" target="_blank">API reference</a></li>
+<li><a href="https://docs.langchain.com/oss/python/integrations/providers/overview" rel="noopener noreferrer nofollow" target="_blank">Integrations</a></li>
+<li><a href="https://github.com/langchain-ai/langgraph" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a></li>
+<li><a href="https://docs.langchain.com/oss/python/deepagents/" rel="noopener noreferrer nofollow" target="_blank">Deep Agents</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

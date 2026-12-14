@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TransformerEngine · AI Arsenal</title>
+    <meta name="description" content="NVIDIA library of fused transformer primitives with FP8 and FP4 GEMM paths, low-precision attention, and framework plugin integration" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/nvidia-transformerengine/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="TransformerEngine · AI Arsenal">
+    <meta property="og:description" content="NVIDIA library of fused transformer primitives with FP8 and FP4 GEMM paths, low-precision attention, and framework plugin integration">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/nvidia-transformerengine/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="TransformerEngine · AI Arsenal">
+    <meta name="twitter:description" content="NVIDIA library of fused transformer primitives with FP8 and FP4 GEMM paths, low-precision attention, and framework plugin integration">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TransformerEngine · AI Arsenal","description":"NVIDIA library of fused transformer primitives with FP8 and FP4 GEMM paths, low-precision attention, and framework plugin integration","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/nvidia-transformerengine/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>TransformerEngine</h1><p class="ssg-lede">NVIDIA library of fused transformer primitives with FP8 and FP4 GEMM paths, low-precision attention, and framework plugin integration</p><div class="ssg-body"><h2>Overview</h2>
+<p>TransformerEngine is a library that accelerates transformer models on NVIDIA GPUs by providing fused and low-precision implementations of the operations that dominate them. The core is a GEMM API that takes unquantized fp32 or bf16 inputs and quantizes them inside the kernel to FP8 or FP4, applying the scaling strategy you configure: per-tensor, per-row, or per-block, and keeping an amax history so the scaling factor is derived from observed ranges rather than a static constant. Around that sit fused modules for LayerNorm, GeLU, SwiGLU, multi-head and grouped-query attention, normalization, and residual add, plus a fused RMSNorm path. The library ships framework integrations for PyTorch and JAX, so a linear or normalization layer in an existing model can be swapped without rewriting surrounding code, and it exposes FP8 training recipes and checkpoint-aware state for resuming low-precision runs.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether a low-precision path is worth the numerical risk, and the answer usually depends on scaling rather than the format itself. Naive quantization to FP8 without a properly derived scale either overflows on outlier activations or throws away precision on a channel that needed it, and a model that trains stably in bf16 can diverge into NaNs within a few hundred steps. Owning the scaling inside the kernel, with per-block strategies and an amax history that tracks range drift, is what converts FP8 from a lossy experiment into a default. The second benefit is the numerics being identical between training and inference, so a checkpoint carries its scale state and does not need recalibration at serving time.</p>
+<h2>Architecture</h2>
+<p>The GEMM entry points dispatch to cuBLAS FP8 and FP4 matrix multiply paths with a scaling mode selected at call time, and the wrapper handles the quantization of inputs to the block granularity, the reduction of partial amax values across the tensor-parallel group, and the update of the scaling history buffer. Fused modules compose GEMM with the surrounding elementwise operations inside one kernel, so activation, normalization, and residual add do not round-trip through global memory. A delayed-scaling mode accumulates amax over a configurable number of steps before recomputing scale, which bounds the memory cost of tracking history. The PyTorch integration registers linear and normalization layers that consult a global configuration for recipe, FP8 format, and margin, and checkpoint save and load serialize the amax history so a resumed run keeps its statistics instead of restarting them.</p>
+<h2>Ecosystem Position</h2>
+<p>TransformerEngine overlaps with DeepSpeed, Megatron-LM, and torchao, all of which expose low-precision paths, but they are layers above it: each of those can be configured to take its GEMM and fused attention from this library rather than implementing its own. It is a rather than an alternative to a pure PyTorch or Triton implementation, since the reason to adopt it is precisely that the scaling and fused-kernel work is done and maintained against new GPU architectures. It is a complement to FlashInfer, which owns the attention and sampling kernel layer; the two address the same throughput goal from different angles and appear together in a tuned inference engine. Compared to cuBLAS FP8 directly, it is a higher-level contract that handles scaling state and framework wiring, which is what you want for a whole transformer rather than a single matmul. It also overlaps with a framework's own automatic mixed-precision implementation, which is what the project generally replaces.</p>
+<h2>Getting Started</h2>
+<p>Install the library and put a layer on the FP8 recipe:</p>
+<pre><code class="language-bash">pip install transformer_engine[pytorch]   # or transformer_engine[jax]
+</code></pre>
+<pre><code class="language-python">import torch
+import transformer_engine.pytorch as te
+
+te.fp8_quantization = te.Fp8Quantization(
+    fp8_format=te.Format.HYBRID,     # e4m3 for fwd, e5m2 for grad
+    fp8_margin=0,                    # scale margin on the amax history
+    fp8_amax_history_len=1024,       # amax window for delayed scaling
+    fp8_amax_compute_algo=te.MaxHistory,
+)
+
+Linear = te.LayerNormLinear(
+    d_in=4096, d_out=4096,
+    tp_size=1, tp_group=None,        # tensor-parallel group
+    init_method="xavier_uniform",
+    bias=False, fuse_wgrad_accumulation=True,
+)
+y = Linear(x)
+</code></pre>
+<pre><code class="language-bash"># framework-level recipes and reference training configs live under examples/
+python -m transformer_engine.pytorch.performance --check-fp8 --fp8-dtype e4m3
+# set the training recipe explicitly, and verify per-layer amax rather than trusting defaults
+NVTE_FP8_MAX_TOKENS=4096 NVTE_FP8_MAX_INTERVAL=1000 python train.py
+</code></pre>
+<p>Budget memory for the amax history: it scales with model width times the history length, which is not negligible on a wide model.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>FP8 or FP4 training of a large transformer on Hopper, Ada, or Blackwell where bf16 memory or bandwidth is the binding constraint.</li>
+<li>A low-precision inference path that reuses the training-time scaling state, avoiding a separate post-training quantization step.</li>
+<li>Incremental adoption, since individual linear and normalization layers are swapped, so a team can convert one block and measure before converting the model.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>FP8 and FP4 GEMM with per-tensor, per-row, and per-block scaling strategies, so precision loss is managed rather than assumed.</li>
+<li>Fused GEMM plus activation, normalization, and residual paths, which removes intermediate memory traffic on the operations that dominate a transformer.</li>
+<li>Identical numerics in training and inference, with amax history serialized so a checkpoint resumes with its statistics intact.</li>
+<li>PyTorch and JAX integration that swaps individual layers, so adoption does not require rewriting the surrounding model code.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The library is tied to NVIDIA architectures with the required tensor core instructions, so FP4 support is confined to the newest parts and there is no portable equivalent. FP8 training is genuinely finicky: the default recipe suits most models but some architectures need margin, a longer amax window, or delayed scaling tuned per layer, and getting that wrong produces NaNs several thousand steps in, far from the cause. The amax history buffers are real memory, and the fused-wgrad accumulation path is hard to debug when it interacts with optimizer state. Compatibility is version-coupled across CUDA, cuBLAS, PyTorch, and GPU architecture, and installing against a mismatch usually fails at build time or, worse, at a kernel dispatch. It also does nothing for non-transformer models, so the investment is specific to one architecture family.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an inference-engine phase entry in the same layer as FlashInfer: one supplies low-precision GEMM and fused primitives, the other supplies attention and sampling, and tuned engines use both. The serving engines in the inference-engine phase are the layer that consumes these primitives, and the training-and-alignment phase is where a low-precision fine-tune actually happens. For quantizing an already-trained checkpoint for serving without retraining, a quantization entry in the same catalog is the cheaper path than training in FP8.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/NVIDIA/TransformerEngine" rel="noopener noreferrer nofollow" target="_blank">TransformerEngine GitHub repository</a></li>
+<li><a href="https://docs.nvidia.com/deeplearning/transformer-engine/" rel="noopener noreferrer nofollow" target="_blank">TransformerEngine documentation</a></li>
+<li><a href="https://docs.nvidia.com/deeplearning/transformer-engine/" rel="noopener noreferrer nofollow" target="_blank">FP8 formats and scaling primer</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (3,554 stars, last commit 2026-09-25, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

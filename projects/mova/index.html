@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOVA · AI Arsenal</title>
+    <meta name="description" content="An OpenMOSS generative model that denoises video and audio jointly through asymmetric towers joined by cross-attention" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/mova/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MOVA · AI Arsenal">
+    <meta property="og:description" content="An OpenMOSS generative model that denoises video and audio jointly through asymmetric towers joined by cross-attention">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/mova/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MOVA · AI Arsenal">
+    <meta name="twitter:description" content="An OpenMOSS generative model that denoises video and audio jointly through asymmetric towers joined by cross-attention">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MOVA · AI Arsenal","description":"An OpenMOSS generative model that denoises video and audio jointly through asymmetric towers joined by cross-attention","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/mova/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MOVA</h1><p class="ssg-lede">An OpenMOSS generative model that denoises video and audio jointly through asymmetric towers joined by cross-attention</p><div class="ssg-body"><h2>Overview</h2>
+<p>MOVA, short for MOSS Video and Audio, is an open foundation model from OpenMOSS that generates video and its synchronised audio in one inference pass rather than chaining a video model and a sound generator. The repository ships model weights on the Hugging Face Hub, inference and training code, LoRA fine-tuning scripts, and an evaluation directory released in May 2026, alongside a 732-sample MOVA Benchmark for Arena on Hugging Face intended as a reproducible evaluation set. The architecture is described as an asymmetric dual tower: pretrained video and audio towers fused by a bidirectional cross-attention mechanism so each modality conditions the other during generation. Claimed capability areas are multilingual lip-synchronisation and environment-aware sound effects, and the argument against cascades is that error accumulates when a silent clip is handed to a second model after the fact. Ecosystem reach includes a ComfyUI node contributed by a community developer, a hosted API application, a Discord and a Feishu community channel, and a technical report at arXiv 2602.08794.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Every cascaded video-audio pipeline has the same structural defect: the video model never sees the audio and the audio model never sees the video, so lip-sync and sound-effect timing are fixed in a second pass against an already-final picture. When the picture changes, the audio is wrong, and you regenerate. MOVA removes that seam by making both modalities co-generate, so the sound is conditioned on the same latent the picture is being drawn from. The recurring decision it resolves is whether to accept a lip-sync penalty and a resynthesis loop for budget reasons or to move the cost into a single joint model, which is a real trade for anyone shipping clips with speech or scene-dependent sound.</p>
+<h2>Architecture</h2>
+<p>Generation is a diffusion process over two coupled latent streams. A pretrained video tower and a pretrained audio tower are used asymmetrically, so their capacity and conditioning behaviour are not forced to be symmetric, and a bidirectional cross-attention fusion module lets the video branch attend to audio features and vice versa while denoising proceeds. Because both streams advance in the same loop, the audio schedule is conditioned on the video state rather than on a finished clip, which is what keeps mouth movements and phonemes aligned. On top of the released checkpoint, the repository provides LoRA fine-tuning scripts for domain adaptation and an evaluation harness with the Arena benchmark set, so claims about lip-sync and sound-effect quality can be checked against a fixed sample list instead of cherry-picked demos. Inference runs locally from the released weights; a ComfyUI integration and a hosted API exist for people who do not want to run diffusion locally.</p>
+<h2>Ecosystem Position</h2>
+<p>MOVA's real competitors are closed video generators with native audio such as Sora 2, Veo 3 and Kling, and it positions explicitly against them by releasing weights, training pipelines and LoRA scripts that those do not. Within the open world it overlaps with audio-visual research models and with cascaded open pipelines where a video model is paired with a separate text-to-audio or sound-effects model, and the difference is architectural rather than a quality claim: joint generation cannot be reproduced by better prompt engineering on a two-model stack. It complements rather than replaces the TTS and audio-generation entries in content/projects/foundation-models, because a lip-synced clip still needs good dialogue text and MOVA handles the multimodal coupling, not scriptwriting. It is an alternative to stitching a video model with a sound library, and it sits downstream of any text-to-video prompt work you do in content/tools.</p>
+<h2>Getting Started</h2>
+<p>Clone the repository for weights, inference and LoRA fine-tuning, then run the provided quick-start workflow. A hosted API and a ComfyUI node are available if you would rather not manage GPU memory for a diffusion model.</p>
+<pre><code class="language-bash">git clone https://github.com/OpenMOSS/MOVA.git
+cd MOVA
+pip install -r requirements.txt
+</code></pre>
+<p>Model weights are published as a Hugging Face collection rather than in the repository, and the evaluation harness lives under evaluation/ in the checkout. Expect a CUDA GPU with meaningful memory: joint video and audio diffusion is not a consumer-laptop workload.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Where it fits</strong>: "You are producing short clips where lip-sync matters, and a cascaded video model plus a separate audio model keeps drifting apart</li>
+<li><strong>Adoption checkpoint</strong>: before building on MOVA, reproduce the specific claim you are relying on — install it, run it against a representative slice of your data, and record the number that would make you abandon the choice. A project entry can tell you what is claimed; only your own run tells you what is true.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The implementation detail worth checking before adopting MOVA is specific — generation is a diffusion process over two coupled latent streams. A pretrained video tower and a pretrained audio tower are used asymmetrically, so their capacity and conditioning behaviour are not forced to be symmetric, and a bidirectional cross-attention fusion module lets the video branch attend to audio features and vice versa while denoising proceeds. Because both streams advance in the same loop, the audio schedule is conditioned on the video state rather than on a finished clip, which is what keeps mouth movements and phonemes aligned. On top of the released checkpoint, the repository provides LoRA fine-tuning scripts for domain adaptation and an evaluation harness with the Arena benchmark set, so claims about lip-sync and sound-effect quality can be checked against a fixed sample list instead of cherry-picked demos. Inference runs locally from the released weights; a ComfyUI integration and a hosted API exist for people who do not want to run diffusion locally — because that is where the capability claim either survives contact with your data or does not.</li>
+<li>Sits in the foundation-model phase alongside the alternatives named in its Ecosystem Position section; cross-phase comparison is usually a category error rather than a useful alternative.</li>
+<li>Recorded as beta, so the capability is real while the interface is still moving; pin the version you depend on rather than tracking head.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Adoption risk for MOVA is mostly operational rather than technical — resource cost at your scale, dependency failure behaviour, and the upgrade path when interfaces move.</li>
+<li>Nothing in this entry substitutes for running MOVA against your own data; the specifics that decide adoption — your corpus, your latency budget, your ops capacity — are not represented here.</li>
+<li>MOVA is beta, so the interface and even the scope can change between minor versions; any code written against it should be isolated behind your own boundary rather than imported directly across your codebase.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>This entry sits in content/projects/foundation-models, alongside other open generative checkpoints such as the video, image and audio generation models catalogued there, and it is the multimodal-coherence half of a clip pipeline rather than a serving concern. The engines under content/projects/inference-engines are what you would reach for to serve it at volume, and the SGLang path is already hinted at in the repository topics, which is a useful bridge to the serving entries. For evaluation, the Arena benchmark it publishes belongs alongside the benchmark tooling in content/projects/benchmarks-and-evals and the methodology discussion under content/research/evaluation-and-safety, since generated-media quality claims are unusually sensitive to the harness.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/OpenMOSS/MOVA" rel="noopener noreferrer nofollow" target="_blank">Repository, inference and LoRA fine-tuning</a></li>
+<li><a href="https://arxiv.org/abs/2602.08794" rel="noopener noreferrer nofollow" target="_blank">Technical report (arXiv 2602.08794)</a></li>
+<li><a href="https://huggingface.co/collections/OpenMOSS-Team/mova" rel="noopener noreferrer nofollow" target="_blank">Model weights collection on Hugging Face</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

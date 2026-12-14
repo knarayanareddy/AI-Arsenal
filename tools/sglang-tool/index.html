@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SGLang · AI Arsenal</title>
+    <meta name="description" content="SGLang is a high-performance serving framework for large language models and multimodal models, featuring RadixAttention for KV cache reuse, structured output…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/sglang-tool/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SGLang · AI Arsenal">
+    <meta property="og:description" content="SGLang is a high-performance serving framework for large language models and multimodal models, featuring RadixAttention for KV cache reuse, structured output…">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/sglang-tool/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SGLang · AI Arsenal">
+    <meta name="twitter:description" content="SGLang is a high-performance serving framework for large language models and multimodal models, featuring RadixAttention for KV cache reuse, structured output…">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SGLang · AI Arsenal","description":"SGLang is a high-performance serving framework for large language models and multimodal models, featuring RadixAttention for KV cache reuse, structured output…","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/sglang-tool/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SGLang</h1><p class="ssg-lede">SGLang is a high-performance serving framework for large language models and multimodal models, featuring RadixAttention for KV cache reuse, structured output…</p><div class="ssg-body"><h2>Overview</h2>
+<p>SGLang (Structured Generation Language) is an open-source, high-performance engine designed for serving large language models (LLMs) and vision-language models (VLMs). Developed to address the throughput and latency bottlenecks associated with multi-turn conversations, complex prompt chains, and constrained decoding, SGLang co-designs a front-end programming interface with an optimized back-end runtime system.</p>
+<p>SGLang natively supports multi-GPU execution modes, including Tensor Parallelism (TP), Pipeline Parallelism (PP), and Data Parallelism (DP), alongside modern attention kernels such as FlashAttention-3 and FlashInfer. It provides an OpenAI-compatible HTTP REST API, native python bindings, and tight integration for speculative decoding, FP8 quantization, and specialized architectures like DeepSeek-V3/R1 and Wan/Qwen vision models.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>SGLang sets the standard for inference efficiency when dynamic KV cache reuse and structured generation are critical requirements. While alternative engines treat each prompt as an isolated sequence, SGLang treats system memory as a stateful radix tree, yielding massive speedups on workloads with shared system prompts, multi-candidate sampling, and recursive agentic reasoning loops.</p>
+<p>The co-design between the programming DSL and runtime engine enables compressed finite state machine (FSM) decoding. Constrained outputs—such as JSON schemas or regex specifications—are compiled into GPU-accelerated state machines that prune invalid tokens prior to logit computation, eliminating the throughput penalty typical of post-hoc output validation.</p>
+<p>Furthermore, SGLang delivers fast integration of frontier model architectures, frequently providing optimized kernels, pipeline parallel split configs, and low-bit quantization modes for architectures like DeepSeek-V3 and large-scale multimodal transformers before standard deployment frameworks.</p>
+<h2>Key Features</h2>
+<p>RadixAttention Engine: Automatically manages KV caches in an LRU radix tree structure, permitting token-prefix sharing and cache reuse across distinct inference requests.</p>
+<p>High-Performance Constrained Decoding: Accelerated JSON Schema and Regular Expression token masking, executing directly against the sampling logits via compressed FSMs.</p>
+<p>Vision-Language Model (VLM) Acceleration: Native pipeline support for multi-image, high-resolution video, and multi-modal models including Qwen-VL and DeepSeek-VL.</p>
+<p>Distributed Parallel Scaling: Supports combined Tensor Parallelism (<code>--tp-size</code>), Pipeline Parallelism (<code>--pp-size</code>), and Data Parallelism with Chunked Prefill and PagedAttention optimizations.</p>
+<p>Speculative Decoding &amp; Compressed Formats: Embedded speculative target-draft execution strategies along with FP8, AWQ, and GPTQ quantization kernels for reduced VRAM overhead.</p>
+<p>OpenAI API Compliant Server: Drop-in replacement server launching via <code>python3 -m sglang.launch_server --model-path &lt;path&gt; --port 30000</code>, exposing standard <code>/v1/chat/completions</code> endpoints.</p>
+<h2>Architecture / How It Works</h2>
+<p>At the core of the SGLang runtime engine is RadixAttention, an execution mechanism that maintains a radix tree mapping token sequences to GPU Memory Key-Value (KV) cache tensors. Unlike static KV cache management, RadixAttention automatically detects common prompt prefixes, system instructions, and intermediate agent trajectories across disparate HTTP or gRPC requests, reusing cached activations without developer intervention. This drastically reduces prefill latency and maximizes GPU memory utilization during high-concurrency LLM inference.</p>
+<h2>Getting Started</h2>
+<p>SGLang is developed at https://github.com/sgl-project/sglang. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python, cpp; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving &amp; Deployment tooling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: work that hinges on radixAttention Engine — Automatically manages KV caches in an LRU radix tree structure, permitting token-prefix sharing and cache reuse across distinct inference requests.</li>
+<li><strong>Scenario</strong>: work that hinges on high-Performance Constrained Decoding — Accelerated JSON Schema and Regular Expression token masking, executing directly against the sampling logits via compressed FSMs.</li>
+<li><strong>Scenario</strong>: work that hinges on vision-Language Model (VLM) Acceleration — Native pipeline support for multi-image, high-resolution video, and multi-modal models including Qwen-VL and DeepSeek-VL.</li>
+<li><strong>Scenario</strong>: work that hinges on distributed Parallel Scaling — Supports combined Tensor Parallelism (<code>--tp-size</code>), Pipeline Parallelism (<code>--pp-size</code>), and Data Parallelism with Chunked Prefill and PagedAttention optimizations.</li>
+</ol>
+<h2>Strengths</h2>
+<p>On the recorded stack (python, cpp), the concrete case for adopting it is:</p>
+<p>SGLang delivers top-tier throughput and low latency for complex LLM and VLM workloads by pioneering automatic KV cache reuse across requests via RadixAttention, co-designing the programming domain-specific language (DSL) with runtime engine optimizations, and providing robust multi-GPU parallel execution.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Hardware Dependency: Max performance depends on modern GPU architectures (NVIDIA Ampere, Hopper, Blackwell, or AMD ROCm equivalents); CPU-only or legacy GPU inference modes lack optimized attention kernels.</p>
+<p>Memory Fragmentation Risk: High-concurrency environments with highly divergent, non-overlapping prompt topologies can cause radix tree fragmentation, necessitating dynamic cache evictions that temporarily degrade prefill gains.</p>
+<p>Operational Complexity: Tuning advanced parameters such as <code>--mem-fraction-static</code>, <code>--chunked-prefill-size</code>, and multi-node tensor parallel communication topologies requires deep understanding of CUDA memory access patterns and model hardware bounds.</p>
+<h2>Integration Patterns</h2>
+<p>SGLang sits at the Serving &amp; Deployment layer of an AI stack, where its primary job is to production-serving. It exposes its native API/SDK surface for wiring into surrounding systems, and the implementation is primarily python.</p>
+<p>No vendor-specific ecosystem ties are recorded for SGLang yet — see this entry's tags for its general surface.</p>
+<p>Pair it with the alternatives and dependencies recorded on this entry when composing a full stack; SGLang's own best-fit and avoid-fit conditions are stated under Use Cases and Limitations above.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/sgl-project/sglang" rel="noopener noreferrer nofollow" target="_blank">SGLang</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>SGLang has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-02 and last reviewed 2026-11-02; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.</p>
+</div></article></div>
+  </body>
+</html>

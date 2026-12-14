@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoRA: Low-Rank Adaptation of Large Language Models · AI Arsenal</title>
+    <meta name="description" content="Showed you can fine-tune a large model by training only small low-rank update matrices injected into attention weights, meaning you should use LoRA (not full fine-tuning) whenever GPU memory or storag" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/hu-2021-lora/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LoRA: Low-Rank Adaptation of Large Language Models · AI Arsenal">
+    <meta property="og:description" content="Showed you can fine-tune a large model by training only small low-rank update matrices injected into attention weights, meaning you should use LoRA (not full fine-tuning) whenever GPU memory or storag">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/hu-2021-lora/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LoRA: Low-Rank Adaptation of Large Language Models · AI Arsenal">
+    <meta name="twitter:description" content="Showed you can fine-tune a large model by training only small low-rank update matrices injected into attention weights, meaning you should use LoRA (not full fine-tuning) whenever GPU memory or storag">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LoRA: Low-Rank Adaptation of Large Language Models · AI Arsenal","description":"Showed you can fine-tune a large model by training only small low-rank update matrices injected into attention weights, meaning you should use LoRA (not full fine-tuning) whenever GPU memory or storag","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/hu-2021-lora/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LoRA: Low-Rank Adaptation of Large Language Models</h1><p class="ssg-lede">Showed you can fine-tune a large model by training only small low-rank update matrices injected into attention weights, meaning you should use LoRA (not full fine-tuning) whenever GPU memory or storag</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper showed that the weight update required to adapt a pretrained large model to a new task has low intrinsic rank, so instead of fine-tuning every parameter, you can freeze the original weights and train only a pair of small low-rank matrices injected alongside them — dramatically reducing trainable parameters, GPU memory, and checkpoint storage size with little to no task-performance loss. This remains current practice: LoRA is the default parameter-efficient fine-tuning technique used across every major fine-tuning tool in this catalog's <code>content/tools/model-layer/</code> (Axolotl, Unsloth, LlamaFactory, PEFT), and nothing has displaced it as the default choice, though QLoRA (in this same phase folder) extends it for even tighter memory budgets.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>LoRA is the technique underlying nearly every practical fine-tuning workflow documented elsewhere in this catalog — understanding it is a prerequisite for using any of the fine-tuning tools in <code>content/tools/model-layer/</code>, all four of which implement it directly (<code>peft</code>, <code>axolotl</code>, <code>unsloth</code>, <code>llamafactory</code>).</li>
+<li><code>practical_applicability: high</code> is a straightforward, non-inflated classification here: this is a technique nearly every engineer doing custom model adaptation reaches for today, not a theoretical curiosity — full fine-tuning of a large model is now the exception, justified only when LoRA's approximation genuinely underperforms for a specific task.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Prior efficient-fine-tuning approaches either added new layers to the network (increasing inference latency) or fine-tuned only a subset of existing parameters (often underperforming full fine-tuning). This paper's core empirical insight is that the <em>update</em> to a pretrained weight matrix during fine-tuning — not the weight matrix itself — has low intrinsic rank, meaning it can be well-approximated as the product of two much smaller matrices. Concretely: for a pretrained weight matrix <code>W</code>, instead of updating <code>W</code> directly, LoRA learns a low-rank decomposition <code>BA</code> (where <code>B</code> and <code>A</code> are much smaller than <code>W</code>) and computes the adapted weight as <code>W + BA</code>, training only <code>A</code> and <code>B</code> while <code>W</code> stays frozen. In engineering terms, this means fine-tuning a 7B-parameter model can require training only a few million parameters instead of billions, and because <code>BA</code> can be merged back into <code>W</code> after training, there is zero added inference latency compared to a fully fine-tuned model.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Reduced trainable parameters by up to 10,000x and GPU memory requirement by up to 3x compared to full fine-tuning of GPT-3 175B, while matching or exceeding full fine-tuning quality on several benchmarks (2021) — the paper's headline efficiency claim</li>
+<li>Matched or outperformed several existing parameter-efficient fine-tuning baselines (prefix-tuning, adapter layers) on GLUE benchmark tasks using RoBERTa and DeBERTa as base models (2021) — GLUE-specific numbers here are dated (GLUE is now considered saturated for current-generation models) but the relative comparison against other PEFT methods remains a valid reference point</li>
+<li>No added inference latency versus a fully fine-tuned model, since the low-rank update can be merged into the original weight matrix after training (2021) — this specific architectural property (not a benchmark score) is the result most directly responsible for LoRA's continued dominance, since it means there is no efficiency-vs-latency tradeoff to weigh against fine-tuning-time savings</li>
+</ul>
+<h2>Methodology</h2>
+<p>For each weight matrix targeted for adaptation (typically the attention projection matrices — see <code>vaswani-2017-attention</code> — though LoRA can target any linear layer), the pretrained weight <code>W</code> (of dimension <code>d x k</code>) is frozen, and a low-rank update is introduced as <code>W + BA</code>, where <code>B</code> is <code>d x r</code> and <code>A</code> is <code>r x k</code>, with rank <code>r</code> typically set far smaller than <code>d</code> or <code>k</code> (often 4–64 in practice). Only <code>A</code> and <code>B</code> receive gradient updates during fine-tuning (paper Section 4). <code>B</code> is initialized to zero so training starts from the exact pretrained behavior. Because the update is additive and linear, <code>BA</code> can be computed once after training and added directly into <code>W</code>, producing a single merged weight matrix with the same shape and inference cost as the original model — this merge step is why LoRA introduces no runtime overhead once training is complete, unlike adapter-layer approaches that add persistent extra computation at inference time.</p>
+<h2>Practical Applicability</h2>
+<p>If you are fine-tuning any model larger than a few hundred million parameters and are constrained by GPU memory, training time, or the need to maintain multiple fine-tuned variants of the same base model (since each LoRA adapter is tiny and can be swapped independently), this paper's technique is the reason you should default to LoRA rather than full fine-tuning — this is not a niche optimization, it's the standard approach implemented across every fine-tuning tool in this catalog. If you need even tighter memory budgets (fine-tuning a large model on a single consumer GPU), see <code>dettmers-2023-qlora</code> in this same phase folder, which extends this exact technique with quantization.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The paper's own results are strongest on adaptation tasks similar to what the base model was already good at; LoRA's low-rank approximation can underperform full fine-tuning specifically when the target task requires substantially different capabilities than the pretraining distribution provided, though this gap has narrowed as practitioners have learned to target more layers and tune rank more carefully than the paper's original recommendations. Choosing the rank <code>r</code> and which weight matrices to target remains an empirical, task-specific decision the paper does not fully resolve — subsequent practitioner experience (reflected in the default configurations shipped by <code>peft</code>, <code>axolotl</code>, and similar tools) has converged on rough heuristics, but no closed-form answer exists. No known failed-replication challenges to the paper's core claims have been identified as of <code>last_reviewed: 2026-07-01</code>; the technique has instead been extended (QLoRA) and adopted as a nearly universal default rather than challenged.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>LoRA has been reproduced and validated so extensively that it is now a built-in feature of essentially every fine-tuning library, not a technique requiring separate reproduction studies: Hugging Face's <code>peft</code> library, <code>axolotl</code>, <code>unsloth</code>, and <code>llamafactory</code> (all in this catalog's <code>content/tools/model-layer/</code>) each ship production implementations. <code>dettmers-2023-qlora</code> (this phase folder) is the most significant direct follow-up, extending LoRA with 4-bit quantization of the frozen base weights to reduce memory requirements further.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper builds on <code>vaswani-2017-attention</code> (foundational/) by targeting the attention projection matrices that architecture defines. It is directly implemented in four tool entries in this catalog's <code>content/tools/model-layer/</code>: <code>peft</code> (Hugging Face's dedicated parameter-efficient fine-tuning library), <code>axolotl</code>, <code>unsloth</code>, and <code>llamafactory</code> (all fine-tuning frameworks that support LoRA as a first-class training mode) — reflected in <code>implemented_in</code> above. <code>dettmers-2023-qlora</code>, also in this phase folder, extends this technique directly and should be read immediately after this entry.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2106.09685" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2106.09685" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/microsoft/LoRA" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+<li><a href="https://openreview.net/forum?id=nZeVKeeFYf9" rel="noopener noreferrer nofollow" target="_blank">Venue Proceedings</a></li>
+<li><a href="https://paperswithcode.com/paper/lora-low-rank-adaptation-of-large-language" rel="noopener noreferrer nofollow" target="_blank">Papers With Code</a></li>
+<li><a href="https://huggingface.co/docs/peft/en/package_reference/lora" rel="noopener noreferrer nofollow" target="_blank">Key Reproduction / Analysis</a> — Hugging Face's PEFT library documentation, itself a production-grade reproduction and the most widely used implementation of the technique</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

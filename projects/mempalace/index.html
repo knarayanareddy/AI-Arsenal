@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MemPalace · AI Arsenal</title>
+    <meta name="description" content="Local-first memory system that stores conversation history verbatim and retrieves it with scoped semantic search" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/mempalace/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MemPalace · AI Arsenal">
+    <meta property="og:description" content="Local-first memory system that stores conversation history verbatim and retrieves it with scoped semantic search">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/mempalace/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MemPalace · AI Arsenal">
+    <meta name="twitter:description" content="Local-first memory system that stores conversation history verbatim and retrieves it with scoped semantic search">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MemPalace · AI Arsenal","description":"Local-first memory system that stores conversation history verbatim and retrieves it with scoped semantic search","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/mempalace/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MemPalace</h1><p class="ssg-lede">Local-first memory system that stores conversation history verbatim and retrieves it with scoped semantic search</p><div class="ssg-body"><h2>Overview</h2>
+<p>MemPalace stores conversation history as verbatim text and retrieves it with semantic search. It deliberately does not summarise, extract facts or paraphrase — the original text is the record. The index is structured rather than flat: people and projects become wings, topics become rooms, and the untouched content lives in drawers, so a search can be scoped to a project instead of hitting everything. Retrieval is a pluggable layer whose interface is declared in mempalace/backends/base.py, with ChromaDB as the current default. It installs as a CLI, exposes an MCP server, and can run as a private local palace, a shared-brain hub, or a client connected to an existing hub, with nothing leaving the machine unless you opt in.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision is what memory is allowed to do to your text. Summarising memory is cheap in tokens and lossy in ways that matter later — the nuance, the hedge, the exact phrasing you committed to. MemPalace takes the opposite trade: store it verbatim, pay the storage and context cost, and let semantic search find the original passage. The second decision is placement: a local index means a memory system can be used with tools that have no data-retention agreement, and the README's own warning about Claude Code's 30-day session expiry is the concrete failure this prevents.</p>
+<h2>Architecture</h2>
+<p>Content is written to the hierarchy as unmodified text; the wing/room/drawer structure is the scoping mechanism that replaces ad-hoc metadata filtering. Retrieval is semantic search over that store, with the backend behind an interface declared in mempalace/backends/base.py so ChromaDB can be swapped without touching the rest of the system. Distribution runs through three surfaces: a CLI installed as an isolated tool, three agent skills (guided installation and operations, search-before-answer recall, and logstream task delegation), and an MCP server so a coding agent can call recall directly. Setup records whether the runtime came from uv tool, pipx or pip, which keeps upgrade instructions from being wrong. Optional weekly release checks are off by default, contact only PyPI, and never install anything automatically.</p>
+<h2>Ecosystem Position</h2>
+<p>MemPalace competes with the summarising memory layers such as mem0, zep and letta, and the split is definitional: those compress, this retrieves verbatim, which means better fidelity and worse token economics. It overlaps with chroma and qdrant in content/projects/data-and-retrieval only at the storage layer, which is swappable by design through mempalace/backends/base.py. Compared with building recall on a vector store yourself, the difference is the hierarchy and the agent skills rather than the embeddings. It complements rather than replaces the MCP tooling such as context7, since recall is exposed as an MCP server your agent can call before answering.</p>
+<h2>Getting Started</h2>
+<p>Install the CLI in an isolated environment so Chroma's dependencies do not collide with your global site-packages, then initialise a palace for a project:</p>
+<pre><code class="language-bash">uv tool install mempalace
+mempalace init ~/projects/myapp
+</code></pre>
+<p>pipx install mempalace works identically. Plain pip is only recommended inside an activated virtualenv, and the agent-guided route starts with npx skills add MemPalace/mempalace, which installs the setup skill that then handles the package, MCP configuration and live-connection check.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Long-horizon project continuity: keep every prior session's verbatim text so a coding agent can recall a decision from weeks ago without a lossy summary in the way.</li>
+<li>Scoped recall across many projects: search one project's rooms rather than one flat corpus when you work on several codebases at once.</li>
+<li>Private conversational memory: hold sensitive history in a local palace with no outbound call, which is the configuration the README describes as the default posture.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Verbatim storage means recall returns original wording, with no summary drift to argue about later.</li>
+<li>A structured index of wings, rooms and drawers makes scoped search possible instead of only global nearest-neighbour queries.</li>
+<li>The retrieval backend is an interface, so ChromaDB is a default rather than a dependency.</li>
+<li>Zero API calls by default, with release checks disabled and non-automatic by construction.</li>
+<li>Ships agent skills for guided install, recall-before-answer and task delegation rather than only a CLI.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Verbatim storage is the cost: an index that never summarises grows without bound, and recall that returns long passages will inflate the context window of whatever agent is asking. ChromaDB is the only shipped backend in the excerpt, so the pluggability claim is architectural and untested by default. The README carries an active warning about Claude Code sessions expiring in 30 days without auto-save hooks, which means the retention story depends on configuration you have to get right. It also carries a caution about impostor sites naming other domains, which tells you the project has an ecosystem-copy problem you will have to navigate during install. The shared-hub topology is newer than the local palace and is where you would expect the sharp edges.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an agent-systems phase entry, but functionally it is a retrieval component: read it beside the memory entries such as mem0, letta and graphiti that store compressed representations instead, and beside qdrant or chroma in content/projects/data-and-retrieval for the storage layer it deliberately treats as swappable. It exposes itself over MCP, so it pairs with the MCP tooling in content/tools/developer-experience. The workflow that feeds it — coding agents such as OpenHands or mistral-vibe — is what writes the text it later retrieves.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/MemPalace/mempalace" rel="noopener noreferrer nofollow" target="_blank">GitHub — MemPalace/mempalace</a></li>
+<li><a href="http://mempalaceofficial.com/" rel="noopener noreferrer nofollow" target="_blank">Docs — mempalaceofficial.com</a></li>
+<li><a href="https://mempalaceofficial.com/concepts/the-palace" rel="noopener noreferrer nofollow" target="_blank">Architecture and mining flows — the palace concepts</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

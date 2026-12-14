@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jina AI Reader · AI Arsenal</title>
+    <meta name="description" content="URL-to-Markdown reader endpoint at r.jina.ai, with per-request controls for extraction, caching, proxies and PDF pagination" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/jina-reader/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Jina AI Reader · AI Arsenal">
+    <meta property="og:description" content="URL-to-Markdown reader endpoint at r.jina.ai, with per-request controls for extraction, caching, proxies and PDF pagination">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/jina-reader/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Jina AI Reader · AI Arsenal">
+    <meta name="twitter:description" content="URL-to-Markdown reader endpoint at r.jina.ai, with per-request controls for extraction, caching, proxies and PDF pagination">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Jina AI Reader · AI Arsenal","description":"URL-to-Markdown reader endpoint at r.jina.ai, with per-request controls for extraction, caching, proxies and PDF pagination","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/jina-reader/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Jina AI Reader</h1><p class="ssg-lede">URL-to-Markdown reader endpoint at r.jina.ai, with per-request controls for extraction, caching, proxies and PDF pagination</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> Prepend <code>r.jina.ai/</code> to a URL and get Markdown back — the value is not the one-liner, it is that extraction, caching, proxying and pagination are all per-request headers you can change without deploying code.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Jina AI Reader is a hosted fetch-and-extract service. A request to <code>r.jina.ai/&lt;url&gt;</code> has a browser load the page, waits for it to render, strips navigation and boilerplate, and returns the main content as Markdown (or plain text, HTML, or a screenshot).</p>
+<p>The delivery mechanism is unusual even for an API: the URL itself is the request, so it works from a shell, a notebook, an agent's tool call, or a <code>fetch()</code> with no client library. Everything optional arrives as headers — which engine to use, which selectors to keep or discard, how long to wait, which country's proxy to exit from, whether cached content is acceptable, and which page of a PDF to extract.</p>
+<p>That header surface is the product. Without it you have a web scraper; with it you have a way to encode per-source extraction knowledge in configuration rather than in a browser-worker codebase.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>RAG pipelines and agent tools both need the same primitive — a URL in, usable text out — and both usually build it badly the first time. A naive <code>requests.get</code> plus a regex strip fails on every page that renders client-side; a full Playwright service works and costs a container, a browser image and an on-call rotation.</p>
+<p>The Reader sits between those: a network call with enough knobs to handle most of the awkward cases. <code>X-Target-Selector</code> scopes extraction to <code>article</code> or <code>#post-body</code>; <code>X-Remove-Selector</code> deletes <code>nav</code>, <code>footer</code>, <code>.sidebar</code>; <code>X-Wait-For-Selector</code> handles dynamically loaded content; <code>X-Proxy</code> picks an exit country for geo-restricted pages; <code>X-Timeout</code> and <code>X-Respond-Timing</code> trade latency for completeness. Each of those replaces a line of scraping code you would otherwise maintain.</p>
+<p>For agents it is even more directly useful: it is the fetch tool, exposed over HTTP and as an MCP server, and it returns text an LLM can consume rather than HTML it has to parse.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Zero-setup fetch by URL prefix</strong>: <code>https://r.jina.ai/https://example.com</code> returns Markdown with no key required, at a lower rate limit.</li>
+<li><strong>Return-format control</strong>: Markdown, text, HTML, screenshot, or a JSON envelope carrying URL, title, content and timestamp.</li>
+<li><strong>Engine selection (<code>X-Engine</code>)</strong>: choose the fetch path that balances quality, speed and completeness for the site in question.</li>
+<li><strong>Selector-level extraction</strong>: <code>X-Target-Selector</code> to keep, <code>X-Remove-Selector</code> to discard, <code>X-Wait-For-Selector</code> to wait, all as CSS.</li>
+<li><strong>Token budget (<code>X-Token-Budget</code>)</strong>: caps the response size and fails the request rather than silently truncating, which makes cost predictable per call.</li>
+<li><strong>PDF pagination (<code>X-Page</code>)</strong>: extracts a named page from a multi-page document, which is otherwise the part of PDF handling people get wrong.</li>
+<li><strong>OCR mode (<code>X-Respond-With: jina-ocr-v1</code>)</strong>: converts images and scanned pages to Markdown at 40× the normal token rate.</li>
+<li><strong>Cache governance</strong>: <code>X-No-Cache</code>, <code>X-Cache-Tolerance</code> and <code>DNT</code> decide freshness and whether the request is logged at all.</li>
+<li><strong>Proxy and identity controls</strong>: country-specific proxies, custom <code>User-Agent</code>, <code>Referer</code> and cookie forwarding for pages that gate on them.</li>
+<li><strong>Link and image summaries</strong>: optional sections listing the page's links or images, which helps an agent decide where to go next.</li>
+<li><strong>Streaming mode</strong> for large pages, so a slow render does not return half a document.</li>
+<li><strong>Search alongside read</strong>: <code>s.jina.ai</code> returns a SERP in the same shape, so retrieval and extraction share one interface.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The server side is a browser fleet plus an extraction pipeline. A request resolves to a fetch: the chosen engine loads the URL, the pipeline waits for the configured readiness signal, removes the elements you excluded, scopes extraction to the targets you kept, converts the surviving DOM to Markdown and applies the format options (images retained or stripped, links annotated, GFM toggles).</p>
+<p>Responses are cached by default, with the age controlled per request: <code>X-Cache-Tolerance</code> accepts cached content younger than N seconds, and <code>X-No-Cache</code> forces a live fetch. Cookies and <code>DNT</code> bypass or disable that cache, since personalised or sensitive content must not be shared between callers.</p>
+<p>Cost accounting follows the conversion rather than the fetch: you are billed on the tokens of Markdown returned, which is why <code>X-Token-Budget</code> exists and why OCR mode — which generates far more text per page — is priced at 40× the normal rate.</p>
+<p>The failure modes are therefore service-shaped: a timeout on a slow origin, a rate-limit response under load, an empty body when a selector matched nothing, and quota exhaustion. None of them are debuggable from your side beyond the response, which is the trade for not operating a browser fleet.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">curl "https://r.jina.ai/https://example.com"
+</code></pre>
+<pre><code class="language-bash">curl "https://r.jina.ai/https://docs.example.com/guide" \
+  -H "X-Return-Format: markdown" \
+  -H "X-Target-Selector: article" \
+  -H "X-Remove-Selector: nav, footer, .sidebar" \
+  -H "X-Timeout: 20" \
+  -H "X-Token-Budget: 20000"
+</code></pre>
+<p>With a key, add <code>-H "Authorization: Bearer $JINA_API_KEY"</code> to leave the unauthenticated rate limit behind. For a Python client the call is a normal <code>requests.get</code> against the prefixed URL; the <code>reader-py</code> helper and the MCP server both exist for teams that would rather not hand-roll it.</p>
+<p>Validate extraction before trusting it: fetch two pages from the same site with and without <code>X-Target-Selector</code> and diff the output. When the selector is wrong you get a short, plausible-looking document rather than an error, and that is the failure mode that quietly degrades a RAG index.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>RAG ingestion for documentation and blogs</strong>: one call per URL, Markdown with headings intact, chunked downstream — the shortest path from a link list to an indexable corpus.</li>
+<li><strong>Agent fetch tool</strong>: expose the reader as the agent's read-the-web capability, over HTTP or MCP, so the model gets text rather than raw HTML.</li>
+<li><strong>Selector-tuned ingestion per source</strong>: keep extraction rules for a dozen sites in a table of headers instead of a scraper repository, and change one row when a site redesigns.</li>
+<li><strong>PDF page extraction</strong>: pull page 12 of a filing or report with <code>X-Page</code> when full-document conversion would blow the token budget.</li>
+<li><strong>Scanned-document pipelines</strong>: OCR mode turns image-only pages into Markdown when the alternative is running your own OCR service, at a cost you can measure per document.</li>
+<li><strong>Geo-restricted or gated pages</strong>: a country-specific proxy plus cookie forwarding reaches content that a datacentre IP from the wrong region cannot.</li>
+<li><strong>Comparison during a scraping decision</strong>: put the reader and <code>crawl4ai-tool</code> on the same twenty URLs and compare output fidelity and cost per page before choosing.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The shortest possible path from URL to usable text: a prefix, no SDK, no key, no browser.</li>
+<li>The per-request header surface encodes real scraping knowledge — selectors, waits, proxies, cache policy — where it can be changed without a deploy.</li>
+<li>Token-budget enforcement fails loudly instead of truncating, which is what makes per-call cost governable.</li>
+<li>PDF page selection and OCR mode cover the two document cases that most DIY pipelines handle badly.</li>
+<li>A JSON envelope with title and timestamp, not just text, so provenance is available for citations.</li>
+<li>Status page and predictable HTTP failure modes make it integrable into retry logic without reverse-engineering the service.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>It is a third-party fetch.</strong> The URL and the page content pass through Jina's infrastructure unless <code>DNT</code> is set; for internal wikis, customer data or regulated content that is a policy question, not a performance one.</li>
+<li><strong>Per-token billing scales with content, not pages.</strong> Long pages and OCR conversions cost multiples of a short article, and a corpus crawl needs arithmetic before it needs code.</li>
+<li><strong>The free path is rate-limited.</strong> Unauthenticated requests are fine for a prototype and unusable for a batch job; the limit is published, and it changes.</li>
+<li><strong>Extraction quality is per-site and unverified by default.</strong> A wrong selector returns a short document with a 200 status, so silent data loss is the characteristic failure and only diffing catches it.</li>
+<li><strong>No crawling semantics.</strong> There is no frontier, no politeness delay, no robots.txt handling across a site — it is one URL per call, and site-scale traversal is the caller's problem.</li>
+<li><strong>Session state is limited to what a cookie header can express.</strong> Multi-step logins, CAPTCHAs and JavaScript-driven auth are out of scope.</li>
+<li><strong>Latency is a hosted round-trip plus a page render.</strong> For a latency-critical interactive path, a cached copy in your own storage will beat it every time.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: call the reader over HTTP from the ingestion worker, behind an interface that returns <code>(markdown, title, fetched_at)</code> so the extraction dependency is swappable. Store the raw Markdown before chunking, so re-chunking never means re-fetching.</li>
+<li><em>Per-source configuration</em>: keep a table of selector and timeout headers keyed by domain; that table is the extraction knowledge base, and reviewing it is how ingestion quality is maintained.</li>
+<li><em>Cost control</em>: set <code>X-Token-Budget</code> per call, use <code>X-Cache-Tolerance</code> for pages that rarely change, and reserve OCR mode for pages that produce empty or unusably short output without it.</li>
+<li><em>Failure handling</em>: treat a 5xx and a rate-limit 429 differently — one retries with backoff, the other needs a queue — and treat an unusually short successful response as a probable selector failure worth alerting on.</li>
+<li><em>Alternatives in the same job</em>: <code>firecrawl-tool</code> for crawling and structured extraction at site scale, <code>crawl4ai-tool</code> for a self-hosted crawler you operate, <code>playwright</code> and <code>puppeteer</code> when the interaction itself must be scripted rather than the extraction.</li>
+<li><em>Before production</em>: measure fidelity on a labelled set of twenty pages from your real sources, record cost per page, and set an explicit timeout below the reader's own so your retry logic owns the failure.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://jina.ai/reader/" rel="noopener noreferrer nofollow" target="_blank">Reader API</a></li>
+<li><a href="https://jina.ai/api-dashboard/rate-limit" rel="noopener noreferrer nofollow" target="_blank">Rate limits</a></li>
+<li><a href="https://status.jina.ai/" rel="noopener noreferrer nofollow" target="_blank">Status</a></li>
+<li><a href="https://github.com/jina-ai/reader/issues" rel="noopener noreferrer nofollow" target="_blank">Issue tracker</a></li>
+<li><a href="https://cookbook.openai.com/articles/openai-harmony#browser-tool" rel="noopener noreferrer nofollow" target="_blank">OpenAI-compatible citation mode</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Widely used as the default "read a URL" tool in agent frameworks and MCP tool lists, largely because the no-key prefix form makes it the lowest-friction option in a prompt or a shell.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-25 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

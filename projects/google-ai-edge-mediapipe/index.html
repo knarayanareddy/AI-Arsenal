@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mediapipe · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 cross-platform pipeline for live media shipping ready-made face, hand, pose, and segmentation graphs that run on-device" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/google-ai-edge-mediapipe/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="mediapipe · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 cross-platform pipeline for live media shipping ready-made face, hand, pose, and segmentation graphs that run on-device">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/google-ai-edge-mediapipe/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="mediapipe · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 cross-platform pipeline for live media shipping ready-made face, hand, pose, and segmentation graphs that run on-device">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"mediapipe · AI Arsenal","description":"Apache-2.0 cross-platform pipeline for live media shipping ready-made face, hand, pose, and segmentation graphs that run on-device","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/google-ai-edge-mediapipe/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>mediapipe</h1><p class="ssg-lede">Apache-2.0 cross-platform pipeline for live media shipping ready-made face, hand, pose, and segmentation graphs that run on-device</p><div class="ssg-body"><h2>Overview</h2>
+<p>MediaPipe is a framework for building real-time perception pipelines over live video, audio, and sensor streams, shipped as native C++ with bindings for Android, iOS, Python, Java, and JavaScript. Its distinguishing asset is a library of ready-made task solutions - face detection with 468-point landmarks, hand and finger tracking, pose and world-coordinate estimation, holistic tracking, selfie segmentation, object detection, and image classification - each packaged as a model asset plus a prebuilt graph, so an app gets a working solution before writing any code. The lower layer is a graph framework: a pipeline is a set of calculators connected by streams, each with a defined input and output contract, and the framework handles scheduling, timestamps, and synchronization across the graph.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision MediaPipe resolves is shipping real-time perception somewhere performance matters. A server-side model with a network round trip cannot keep up with a camera at 30 frames per second on a phone, and building a mobile inference stack from scratch means handling delegate placement, memory limits, and platform-specific threading. MediaPipe packages the tuned models, the graph wiring, and the platform bindings so that a feature is a few API calls, and the same graph definition compiles across Android, iOS, web, and desktop, which is what makes a cross-platform camera feature tractable. The cost is the other side of that bargain: you are consuming a curated model set, so accuracy on your domain is fixed unless you rebuild the graph with your own models, and the model updates follow Google's release cycle.</p>
+<h2>Architecture</h2>
+<p>A graph is composed of calculators, each a node with typed input and output streams, a graph-level thread policy, and a validator that checks the connections at build time. When the graph runs, a packet flows between calculators carrying a timestamp, and the scheduler decides which nodes execute on which thread - CPU-bound image ops, a GPU delegate, and an inference delegate can be placed in parallel branches. The modern solution layer wraps a prebuilt graph plus a model asset - a task bundle containing the graph and a TFLite model - and exposes a narrow task API such as FaceLandmarker or HandLandmarker, so the same bundle is what the Android, iOS, and web SDKs load. Inference itself runs on TFLite with XNNPACK for CPU paths and a GPU delegate where available, and the models are quantized or distilled specifically for mobile latency. The Python package exposes the same graph API for prototyping on a workstation, and the older solutions-based API covers tasks such as holistic tracking with a shared landmark set, which is how a face or pose result maps to hand regions.</p>
+<h2>Ecosystem Position</h2>
+<p>MediaPipe competes with TFLite directly for on-device inference and with mobile-first vision SDKs, and compared with bare TFLite it wins by supplying the graph composition, threading, and ready-made models rather than just the runtime. It overlaps with the general training frameworks in content/projects/frameworks/ as an inference path for models you trained yourself, but in the opposite direction: MediaPipe consumes TFLite models rather than producing trainable ones. It is an alternative to calling a remote vision endpoint, trading capability for latency and privacy, and rather than a research library it is a productized runtime - compared with the OpenCV entry in this batch, MediaPipe is where the model comes pre-solved and OpenCV is where you assemble the primitives. The browser and video-generation entries in this batch share the same constraint of running where the user is rather than where your GPU is.</p>
+<h2>Getting Started</h2>
+<p>Install the Python package and run a face-detection graph against an image to see the graph API in use:</p>
+<pre><code class="language-bash">python3 -m pip install mediapipe opencv-python
+</code></pre>
+<pre><code class="language-python">import mediapipe as mp
+
+with mp.solutions.face_detection.FaceDetection(model_selection=1, min_detection_confidence=0.5) as det:
+    img = mp.Image.create_from_file("photo.jpg")
+    for face in det.process(img).detections:
+        print(face.bounding_box, face.score)
+</code></pre>
+<p>For shipping, load the packaged task bundle through the task APIs in the Android, iOS, or Web SDK rather than this Python surface.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Camera-based UX on mobile - selfie framing, a virtual background, hand-gesture control, or form guidance - where a network round trip is not an option.</li>
+<li>A cross-platform feature that must behave the same on Android, iOS, and the web, using one graph definition and one packaged model asset.</li>
+<li>Building a custom perception pipeline by reusing the graph framework, threading model, and streaming discipline with your own calculators in place of the stock tasks.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Ready-made, mobile-optimized models for the common perception tasks, which removes the model work and the quantization pass from most projects.</li>
+<li>One graph definition compiled to Android, iOS, web, and desktop, so a cross-platform feature stops being four implementations.</li>
+<li>Explicit timestamped streaming with a scheduler that parallelizes CPU, GPU, and inference branches, which is how interactive frame rates are actually reached.</li>
+<li>Apache-2.0 with model assets distributed alongside the runtime, so there is no hosted dependency or telemetry.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The model set is curated and fixed; if your domain needs a class, a pose range, or an output resolution the stock models do not provide, you rebuild the graph with your own TFLite model and lose the out-of-the-box benefit. Accuracy is chosen for mobile latency, so on a difficult domain the gap to a server-side model is real, and the usual answer is to move inference off-device - at which point this library stops being the right tool. The two API generations coexist, and examples online are split between the older solutions surface and the newer task bundles, which produces a steady stream of confusion. Platform parity is uneven: feature support and performance differ between the mobile SDKs, the web build, and the Python package, and the web build has a smaller task set. And because the release train follows Google's model cadence, upgrading can change model behavior under you without a versioned compatibility promise.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The on-device perception branch of the Arsenal, and the counterpart to the server-side vision stack: the OpenCV entry in this batch supplies the classical primitives these graphs are built from, while the training frameworks in content/projects/frameworks/ produce the custom models you can drop into a MediaPipe graph as a calculator. The video-generation tooling in this batch runs under the same latency-versus-flexibility tradeoff on a different workload. For evaluation of streaming pipelines, the observability entries in content/projects/evaluation/ apply; for anything that needs a server round trip instead, the inference engines in content/projects/inference-engines/ are the other end of the design space.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/google-ai-edge/mediapipe" rel="noopener noreferrer nofollow" target="_blank">GitHub — google-ai-edge/mediapipe</a></li>
+<li><a href="https://ai.google.dev/edge/mediapipe" rel="noopener noreferrer nofollow" target="_blank">MediaPipe documentation</a></li>
+<li><a href="https://ai.google.dev/edge/mediapipe/solutions" rel="noopener noreferrer nofollow" target="_blank">Solutions guide with the task list</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (37,105 stars, last commit 2026-09-25, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LlamaFactory · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 fine-tuning workbench covering 100+ LLM and VLM families behind one YAML config for LoRA, QLoRA, and RLHF" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-GxbYJ7Te.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/hiyouga-llamafactory/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LlamaFactory · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 fine-tuning workbench covering 100+ LLM and VLM families behind one YAML config for LoRA, QLoRA, and RLHF">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/hiyouga-llamafactory/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LlamaFactory · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 fine-tuning workbench covering 100+ LLM and VLM families behind one YAML config for LoRA, QLoRA, and RLHF">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LlamaFactory · AI Arsenal","description":"Apache-2.0 fine-tuning workbench covering 100+ LLM and VLM families behind one YAML config for LoRA, QLoRA, and RLHF","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/hiyouga-llamafactory/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LlamaFactory</h1><p class="ssg-lede">Apache-2.0 fine-tuning workbench covering 100+ LLM and VLM families behind one YAML config for LoRA, QLoRA, and RLHF</p><div class="ssg-body"><h2>Overview</h2>
+<p>LlamaFactory is a unified fine-tuning workbench whose entire premise is that the difference between adapting Llama, Qwen, Gemma, Mixtral, or a vision-language variant is configuration, not code. A single YAML or a set of CLI flags selects the model, the dataset and its formatting (Alpaca-style or ShareGPT-style conversations), the tuning method - full fine-tuning, freeze, LoRA, QLoRA with bitsandbytes, or RLHF with PPO/DPO/KTO - and the precision and attention implementation. It ships training and inference entry points, a web UI for launching jobs, and an export path that merges adapters so the result is a plain checkpoint any runtime can load.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision LlamaFactory removes is the two-day tax at the start of every fine-tuning project: writing tokenizer and chat-template handling, pinning target modules for the right layer names, building a collator that masks prompt tokens correctly, and wiring either DeepSpeed or FSDP without silently degrading the run. Each family has different attention naming, different LoRA target conventions, and subtly different template requirements, and getting any of them wrong produces a model that trains cleanly and behaves badly. Centralizing that in maintained per-family overrides means the failure modes are already someone's solved bug. The corresponding cost is that you give up a hand-written loop, so any method outside the config surface means maintaining a fork.</p>
+<h2>Architecture</h2>
+<p>A run is defined by four layers: the model loader, which instantiates the family through the transformers Auto classes and applies a small set of compatibility patches (attention implementations, rope settings, extra <code>pad_token</code> handling) so downstream code can assume one interface; the adapter layer, which builds either full-parameter training, PEFT LoRA with the family's correct <code>target_modules</code> list, or a QLoRA setup with a bitsandbytes 4-bit quantized base frozen in place; the data layer, where a registered dataset is normalized into either the instruction/input/output triple or the ShareGPT multi-turn role format, and a template applies the family's chat markup with loss masked over the prompt span; and the trainer, a <code>transformers.Trainer</code> subclass extended with a distributed backend - DeepSpeed ZeRO or FSDP - plus optional DeepSpeed ZeRO-3 CPU offload for weights that do not fit. RLHF runs the same pipeline with an added reward model and, for PPO, a value head and reference model, with vLLM used to generate rollouts faster than a Hugging Face generate loop. After training, the export path either merges the LoRA delta into the base weights or writes the adapter separately for later hot-swapping.</p>
+<h2>Ecosystem Position</h2>
+<p>LlamaFactory competes with Axolotl, ms-swift, and Unsloth in the single-box fine-tuning workbench category, and compared to those it trades peak throughput for breadth of supported families and a config surface you can hand to a non-specialist. It overlaps with PEFT and TRL, which it composes rather than replaces - TRL supplies the DPO and PPO trainers it configures. It is an alternative to writing a bespoke <code>Trainer</code> script per project, and it is rather than a serving stack: export produces a checkpoint for the entries in content/projects/inference-engines/. Underneath it sits the model-definition layer in content/projects/frameworks/, and the smaller reference implementations in content/projects/training-and-alignment/ exist to teach the parts this one automates.</p>
+<h2>Getting Started</h2>
+<p>Install the workbench and launch a QLoRA run against a single GPU:</p>
+<pre><code class="language-bash">python -m pip install llamafactory[torch,metrics,trl,peft]
+llamafactory-cli train \
+  --model_name_or_path Qwen/Qwen3-1.7B \
+  --stage sft \
+  --do_train \
+  --finetuning_type lora \
+  --dataset alpaca_en_demo \
+  --template qwen \
+  --output_dir saves/qwen3-1.7b/lora/sft
+</code></pre>
+<p>The matching <code>llamafactory-cli chat</code> and <code>llamafactory-cli export</code> commands merge the adapter into a standalone checkpoint afterwards.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Domain-adapt a 7B-70B instruct model on a single 48-80GB GPU using QLoRA, with prompt-token masking and the family's chat template handled for you.</li>
+<li>Instruction-tune a vision-language checkpoint on image-text pairs, keeping the image processor and text tokenizer in the same job definition.</li>
+<li>Run preference optimization on top of an SFT adapter, loading a reward model and letting the trainer manage the reference-policy bookkeeping.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The widest single-config coverage of model families of any workbench, so a new checkpoint is usually usable on day one.</li>
+<li>QLoRA plus DeepSpeed ZeRO makes a 70B target reachable on consumer hardware without writing memory-management code.</li>
+<li>DPO, PPO, and KTO alignment run on the same config surface as SFT, so the preference-tuning step is not a rewrite.</li>
+<li>Apache-2.0 with a Chinese-first documentation set that is unusually complete, which is a real advantage when the upstream paper is in another language.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The config abstraction is a ceiling as well as a floor: a custom objective, a novel regularizer, or an unusual optimizer means forking or dropping to a raw TRL script. Throughput trails the hand-tuned stacks - a few percent on well-tuned LoRA jobs, and a larger gap on QLoRA where dequantization overhead dominates - because the code prioritizes compatibility over kernel-level tuning. Support is uneven at the edges: the newest model families often land days after release, and vision-language coverage is deeper for some families than others. Training large MoE checkpoints still hits wall-clock and memory limits that no amount of configuration fixes, and the dependency set is heavy, so a pin conflict with your existing environment is a normal first-week experience.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The primary training-and-alignment entry for the Arsenal's model-definition layer, using huggingface-transformers as its substrate and PEFT/TRL underneath. The smaller sibling projects in content/projects/training-and-alignment/ - nanochat and minimind - exist to show the internals this workbench abstracts, and are the right starting point if you want to understand a training loop rather than configure one. Its outputs are what the inference engines in content/projects/inference-engines/ serve, and its datasets usually come from the retrieval and document stages in content/projects/data-and-retrieval/. Compare it against the alternatives above when throughput on a specific architecture becomes the binding constraint.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/hiyouga/LlamaFactory" rel="noopener noreferrer nofollow" target="_blank">GitHub — hiyouga/LlamaFactory</a></li>
+<li><a href="https://llamafactory.readthedocs.io" rel="noopener noreferrer nofollow" target="_blank">LlamaFactory documentation</a></li>
+<li><a href="https://huggingface.co/docs/trl/index" rel="noopener noreferrer nofollow" target="_blank">Hugging Face TRL, the RL trainer library it configures</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (75,142 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>
