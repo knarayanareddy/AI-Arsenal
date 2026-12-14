@@ -83,6 +83,8 @@ export function sitePagesSsg({ collections, distDir = path.resolve(webRoot, 'dis
             cost_model: item.cost_model,
             maturity: item.maturity,
             verdict: item.verdict,
+            enrichment_status: item.enrichment_status,
+            last_reviewed: item.last_reviewed,
             phase: item.phase,
             category: item.category,
             alternatives: Array.isArray(item.alternatives)
@@ -167,27 +169,94 @@ export function sitePagesSsg({ collections, distDir = path.resolve(webRoot, 'dis
         compareCount++;
       }
 
-      // ---- Radar (tools verdicts) --------------------------------------
-      const rings = [
-        { id: 'adopt', name: 'Adopt', verdicts: ['best-in-class', 'recommended'], note: 'Field-proven picks with the strongest evidence in the catalogue.' },
-        { id: 'trial', name: 'Trial', verdicts: ['solid-choice'], note: 'Worth a structured spike on a real project.' },
-        { id: 'assess', name: 'Assess', verdicts: ['watching'], note: 'Promising but early — track before committing.' },
-        { id: 'hold', name: 'Hold', verdicts: ['use-with-caution'], note: 'Usable with known caveats; read the verdict rationale first.' },
-        { id: 'removed', name: 'Removed', verdicts: ['deprecated'], note: 'Archived or superseded — kept for reference only.' },
-      ];
+      // ---- Radar (tools verdicts + capped Adopt ring) -------------------
+      // Review P1: "radar ring criteria + Adopt cap (167/305 → ≤30,
+      // mechanical-only reclassification)". Adopt admission is computed
+      // from EXISTING frontmatter only — no editorial re-judgement:
+      //   1. verdict ∈ {best-in-class, recommended}
+      //   2. content status ∈ {reviewed, verified} (draft content is not
+      //      field-proven evidence, whatever its verdict says)
+      //   3. ranked verified → best-in-class → most recent review; the top
+      //      ADOPT_CAP stay, the rest of the verdict-positive tools move
+      //      down to Trial (never double-listed).
+      const ADOPT_CAP = 30;
+      const STATUS_RANK = { verified: 0, reviewed: 1 };
+      const VERDICT_RANK = { 'best-in-class': 0, recommended: 1 };
       const toolRows = allRows.filter((r) => r.verdict && r.collection === 'tools');
+      const eligibleForAdopt = toolRows.filter(
+        (r) =>
+          (r.verdict === 'best-in-class' || r.verdict === 'recommended') &&
+          (r.enrichment_status === 'reviewed' || r.enrichment_status === 'verified')
+      );
+      eligibleForAdopt.sort((x, y) => {
+        const sx = STATUS_RANK[x.enrichment_status] ?? 9;
+        const sy = STATUS_RANK[y.enrichment_status] ?? 9;
+        if (sx !== sy) return sx - sy;
+        const vx = VERDICT_RANK[x.verdict] ?? 9;
+        const vy = VERDICT_RANK[y.verdict] ?? 9;
+        if (vx !== vy) return vx - vy;
+        return String(x.last_reviewed || '9999').localeCompare(String(y.last_reviewed || '9999'));
+      });
+      const adoptSet = new Set(eligibleForAdopt.slice(0, ADOPT_CAP).map((r) => r.id));
+      const rings = [
+        {
+          id: 'adopt',
+          name: 'Adopt',
+          verdicts: ['best-in-class', 'recommended'],
+          note: 'Field-proven picks with the strongest evidence in the catalogue.',
+          criteria: `Content status reviewed or verified with a best-in-class/recommended verdict, ranked by verification (verified first), verdict tier, then most recent review. Capped at ${ADOPT_CAP}.`,
+          members: () => toolRows.filter((r) => adoptSet.has(r.id)),
+        },
+        {
+          id: 'trial',
+          name: 'Trial',
+          verdicts: ['solid-choice'],
+          note: 'Worth a structured spike on a real project.',
+          criteria: 'solid-choice verdicts, plus verdict-positive tools that did not meet the Adopt evidence bar (draft content or beyond the cap).',
+          members: () =>
+            toolRows.filter(
+              (r) => r.verdict === 'solid-choice' || (r.verdict === 'best-in-class' || r.verdict === 'recommended')
+            ).filter((r) => !adoptSet.has(r.id)),
+        },
+        {
+          id: 'assess',
+          name: 'Assess',
+          verdicts: ['watching'],
+          note: 'Promising but early — track before committing.',
+          criteria: 'watching verdict — promising but early.',
+        },
+        {
+          id: 'hold',
+          name: 'Hold',
+          verdicts: ['use-with-caution'],
+          note: 'Usable with known caveats; read the verdict rationale first.',
+          criteria: 'use-with-caution verdict — known caveats; read the rationale first.',
+        },
+        {
+          id: 'removed',
+          name: 'Removed',
+          verdicts: ['deprecated'],
+          note: 'Archived or superseded — kept for reference only.',
+          criteria: 'deprecated verdict — superseded or archived, kept for reference only.',
+        },
+      ];
       const radarBody = `
     <p class="ap-crumb">Radar</p>
     <h1>Technology Radar</h1>
     <p class="ap-lede">Every tool in the catalogue placed on a ring by its editorial verdict — the same
-      verdict shown on each entry, with its written rationale. Generated from frontmatter; no manual placement.</p>
+      verdict shown on each entry, with its written rationale. Adopt additionally requires reviewed or
+      verified content and is capped at the ${ADOPT_CAP} strongest-evidence tools. Generated from
+      frontmatter; no manual placement.</p>
 ${rings
   .map((ring) => {
-    const members = toolRows.filter((r) => ring.verdicts.includes(r.verdict))
-      .sort((x, y) => (y.stars || 0) - (x.stars || 0));
+    const members = (ring.members
+      ? ring.members()
+      : toolRows.filter((r) => ring.verdicts.includes(r.verdict))
+    ).sort((x, y) => (y.stars || 0) - (x.stars || 0));
     return `    <section class="ap-ring" id="${ring.id}">
       <h2>${ring.name} <span class="ap-badge">${members.length}</span></h2>
       <p class="ap-ring-note">${escapeHtml(ring.note)}</p>
+      <p class="ap-ring-criteria"><strong>Criteria.</strong> ${escapeHtml(ring.criteria)}</p>
       <div class="ap-chips">
 ${members
   .map(
@@ -201,21 +270,25 @@ ${members
     </section>`;
   })
   .join('\n')}
-    <p class="ap-self-note">Ring mapping: Adopt ← best-in-class, recommended · Trial ← solid-choice ·
+    <p class="ap-self-note">Ring mapping: Adopt ← best-in-class/recommended <em>plus</em> reviewed/verified
+      content (top ${ADOPT_CAP} by verification → verdict tier → review recency;
+      ${adoptSet.size} of ${eligibleForAdopt.length} reviewed/verified verdict-positive tools admitted) · Trial ← solid-choice + Adopt overflow ·
       Assess ← watching · Hold ← use-with-caution · Removed ← deprecated. Projects carry maturity instead
       of verdicts and are listed per <a href="./tools/">vertical</a>.</p>`;
       write(
         ['radar'],
         sitePage({
           title: 'Technology Radar · AI Arsenal',
-          desc: 'AI Arsenal tools arranged on Adopt/Trial/Assess/Hold/Removed rings by editorial verdict, generated from frontmatter.',
+          desc: 'AI Arsenal tools on Adopt/Trial/Assess/Hold/Removed rings by editorial verdict, with published Adopt evidence criteria and a 30-tool cap, generated from frontmatter.',
           canonical: 'https://knarayanareddy.github.io/AI-Arsenal/radar/',
           pathLabel: '/radar/',
           body: radarBody,
           extraCss: `
     .ap-ring { border-top: 1px solid var(--line); padding-top: 1.1rem; margin-top: 1.4rem; }
     .ap-ring h2 { font-size: 1.15rem; margin: 0 0 .2rem; display: flex; align-items: center; gap: .5rem; }
-    .ap-ring-note { color: var(--ink-2); font-size: 14px; margin: 0 0 .7rem; }
+    .ap-ring-note { color: var(--ink-2); font-size: 14px; margin: 0 0 .3rem; }
+    .ap-ring-criteria { color: var(--ink-3); font-size: 12.5px; margin: 0 0 .7rem; }
+    .ap-ring-criteria strong { color: var(--ink-2); font-weight: 600; }
     .ap-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
     .ap-chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
       padding: .28rem .7rem; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; }
