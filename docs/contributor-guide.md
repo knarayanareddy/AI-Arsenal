@@ -172,6 +172,31 @@ id: "langgraph"
 
 Most entries need all standard sections, including `Limitations / When NOT to Use` and `Resources`.
 
+## Review an Existing Entry
+
+Human reviewers are external contributors — the repository's editorial
+pipeline is AI-assisted and says so in
+[`provenance.md`](provenance.md). To review an entry and be credited:
+
+1. Read the [editorial rubric](editorial-rubric.md) — what a review
+   checks, the verdict definitions, and the 90-day re-review SLA.
+2. Pick an entry (the enrichment queue in `data/enrichment-report.json`
+   or anything whose freshness dot is stale).
+3. Verify the entry against its canonical source (`source_url` /
+   `github_url`): links resolve, the description matches the docs, the
+   verdict rationale still holds.
+4. Open a PR that updates `last_reviewed` to today and sets
+   `reviewed_by:` to **your GitHub username** — the schema records it as
+   a named external reviewer. Adjust `verdict` / `enrichment_status` only
+   where your review actually changed the evidence.
+
+Entries never carry a named human reviewer until someone does this; that
+is deliberate (see the attribution table in the rubric).
+
+What is **not** available yet — hosting headers, analytics, custom
+domain, email digests — is tracked in the
+[deferral register](deferrals.md) with its unblock conditions.
+
 ## Need Help?
 
 - Read [`troubleshooting.md`](./troubleshooting.md)
