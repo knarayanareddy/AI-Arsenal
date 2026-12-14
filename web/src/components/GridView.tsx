@@ -33,7 +33,7 @@ export const GridView: React.FC<GridViewProps> = ({ items, onSelectItem, compare
           <div
             key={item.id}
             onClick={() => onSelectItem(item)}
-            className="group cursor-pointer rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#0f1016] p-4 hover:border-neutral-400 dark:hover:border-neutral-600 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between"
+            className="group cursor-pointer rounded-xl border border-neutral-200 dark:border-neutral-800 bg-surface p-4 hover:border-neutral-400 dark:hover:border-neutral-600 transition-all shadow-2xs hover:shadow-sm flex flex-col justify-between"
           >
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">

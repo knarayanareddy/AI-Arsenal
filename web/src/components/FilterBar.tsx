@@ -1,12 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, ChevronDown, Check } from 'lucide-react';
+import { X, ChevronDown, Check, SlidersHorizontal } from 'lucide-react';
 import { SortMode, SORT_OPTIONS } from '../lib/sort';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 /**
  * Chip-based facet toolbar (end-to-end review P1: "six native <select>s in
  * two uneven rows — use a chip/popover filter bar with active-filter pills
  * and result count"). Search text, facet semantics and URL plumbing are
  * unchanged; only the presentation moves from <select> to chip + popover.
+ *
+ * Mobile (review P1: "filters → bottom sheet"): facet chips collapse
+ * behind a Filters button that opens a scrollable bottom sheet; Sort and
+ * the result count stay visible without opening anything. Touch targets
+ * are ≥36px (h-9) under `md`.
  */
 interface FilterBarProps {
   searchQuery: string;
@@ -31,6 +37,29 @@ interface FilterBarProps {
   totalCount: number;
   sortMode: SortMode;
   onSortChange: (mode: SortMode) => void;
+}
+
+/**
+ * Under 768px the facet chips collapse behind a Filters bottom sheet.
+ * jsdom (unit tests) has no matchMedia → falls back to the desktop
+ * layout, so exactly one Sort chip and one count label ever render.
+ */
+function useMobileLayout(): boolean {
+  const [mobile, setMobile] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(max-width: 767px)').matches
+  );
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = () => setMobile(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return mobile;
 }
 
 const REVIEWED_OPTIONS: { value: string; label: string }[] = [
@@ -99,7 +128,7 @@ function DropdownChip({
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
-        className={`h-8 px-2.5 rounded-full border text-caption font-mono flex items-center gap-1.5 tap transition-colors ${
+        className={`h-9 md:h-8 px-3 md:px-2.5 rounded-full border text-caption font-mono flex items-center gap-1.5 tap transition-colors ${
           active
             ? 'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-950 dark:border-white font-semibold'
             : 'bg-field border-line text-ink hover:border-line-strong'
@@ -129,7 +158,7 @@ function DropdownChip({
                   onChange(opt.value);
                   setOpen(false);
                 }}
-                className="w-full text-left px-3 py-1.5 text-caption font-mono text-ink hover:bg-field flex items-center justify-between gap-2 tap"
+                className="w-full text-left px-3 py-2 md:py-1.5 text-caption font-mono text-ink hover:bg-field flex items-center justify-between gap-2 tap"
               >
                 <span className="truncate">{opt.label}</span>
                 {selected && <Check className="size-3.5 shrink-0 text-sky-700 dark:text-sky-400" />}
@@ -166,6 +195,20 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   sortMode,
   onSortChange,
 }) => {
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const mobile = useMobileLayout();
+  const sheetRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(sheetRef, sheetOpen);
+
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSheetOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [sheetOpen]);
+
   const pills: { key: string; label: string; onClear: () => void }[] = [];
   if (selectedMaturity)
     pills.push({ key: 'maturity', label: `Maturity: ${selectedMaturity}`, onClear: () => onSelectMaturity('') });
@@ -180,115 +223,187 @@ export const FilterBar: React.FC<FilterBarProps> = ({
     pills.push({ key: 'reviewed', label: rev ? rev.label : `Verified: ${selectedReviewed}`, onClear: () => onSelectReviewed('') });
   }
 
+  const facetChips = (
+    <>
+      {maturities.length > 1 && (
+        <DropdownChip
+          chipLabel="Maturity"
+          ariaLabel="Filter by maturity"
+          options={maturities}
+          value={selectedMaturity}
+          onChange={onSelectMaturity}
+          formatOption={(v) => `Maturity: ${v}`}
+        />
+      )}
+
+      {licenses.length > 1 && (
+        <DropdownChip
+          chipLabel="License"
+          ariaLabel="Filter by license"
+          options={licenses}
+          value={selectedLicense}
+          onChange={onSelectLicense}
+          formatOption={(v) => `License: ${v}`}
+        />
+      )}
+
+      {costs.length > 1 && (
+        <DropdownChip
+          chipLabel="Cost"
+          ariaLabel="Filter by cost model"
+          options={costs}
+          value={selectedCost}
+          onChange={onSelectCost}
+          formatOption={(v) => `Cost: ${v}`}
+        />
+      )}
+
+      {languages.length > 1 && (
+        <DropdownChip
+          chipLabel="Language"
+          ariaLabel="Filter by language"
+          options={languages}
+          value={selectedLanguage}
+          onChange={onSelectLanguage}
+          formatOption={(v) => `Lang: ${v}`}
+        />
+      )}
+
+      <DropdownChip
+        chipLabel="Last verified"
+        ariaLabel="Filter by last verified"
+        options={REVIEWED_OPTIONS.map((o) => o.value)}
+        value={selectedReviewed}
+        onChange={onSelectReviewed}
+        formatOption={(v) => REVIEWED_OPTIONS.find((o) => o.value === v)?.label ?? v}
+      />
+    </>
+  );
+
+  const sortChip = (
+    <DropdownChip
+      chipLabel="Sort"
+      ariaLabel="Sort entries"
+      options={SORT_OPTIONS.map((o) => o.value)}
+      value={sortMode}
+      onChange={(v) => onSortChange(v as SortMode)}
+      formatOption={(v) => SORT_OPTIONS.find((o) => o.value === v)?.label ?? v}
+      displayValue={(v) => `Sort: ${SORT_OPTIONS.find((o) => o.value === v)?.label ?? v}`}
+      allowClear={false}
+    />
+  );
+
+  const resetButton = hasActiveFilters ? (
+    <button
+      onClick={onClearFilters}
+      className="h-9 md:h-8 px-2.5 rounded-full text-ink-3 hover:text-ink text-micro font-mono flex items-center gap-1 tap hover:bg-field border border-transparent hover:border-line"
+    >
+      <X className="size-3" />
+      Reset filters
+    </button>
+  ) : null;
+
+  const countLabel = (
+    <span
+      aria-live="polite"
+      className="text-caption font-mono text-muted dark:text-neutral-400 tabular-nums ml-auto"
+    >
+      {resultCount} of {totalCount} shown
+    </span>
+  );
+
   return (
     <div className="px-4 sm:px-8 py-3 bg-surface/50 border-b border-line flex flex-col gap-2 text-caption">
-      <div className="flex flex-wrap items-center gap-2.5">
-        {/* Filter within the current vertical/section */}
-        <div className="relative min-w-[200px] flex-1 max-w-xs">
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Filter in this view..."
-            aria-label="Filter entries in this view"
-            className="w-full h-8 pl-3 pr-8 rounded-control bg-field border border-line focus:border-line-strong text-ink placeholder:text-ink-3 font-sans text-caption outline-none tap"
-          />
-          {searchQuery && (
-            <button
-              onClick={() => onSearchChange('')}
-              aria-label="Clear filter text"
-              className="absolute right-2 top-2 text-ink-3 hover:text-ink"
-            >
-              <X className="size-3.5" />
-            </button>
-          )}
-        </div>
-
-        <div className="h-4 w-px bg-line hidden sm:block"></div>
-
-        {maturities.length > 1 && (
-          <DropdownChip
-            chipLabel="Maturity"
-            ariaLabel="Filter by maturity"
-            options={maturities}
-            value={selectedMaturity}
-            onChange={onSelectMaturity}
-            formatOption={(v) => `Maturity: ${v}`}
-          />
-        )}
-
-        {licenses.length > 1 && (
-          <DropdownChip
-            chipLabel="License"
-            ariaLabel="Filter by license"
-            options={licenses}
-            value={selectedLicense}
-            onChange={onSelectLicense}
-            formatOption={(v) => `License: ${v}`}
-          />
-        )}
-
-        {costs.length > 1 && (
-          <DropdownChip
-            chipLabel="Cost"
-            ariaLabel="Filter by cost model"
-            options={costs}
-            value={selectedCost}
-            onChange={onSelectCost}
-            formatOption={(v) => `Cost: ${v}`}
-          />
-        )}
-
-        {languages.length > 1 && (
-          <DropdownChip
-            chipLabel="Language"
-            ariaLabel="Filter by language"
-            options={languages}
-            value={selectedLanguage}
-            onChange={onSelectLanguage}
-            formatOption={(v) => `Lang: ${v}`}
-          />
-        )}
-
-        <DropdownChip
-          chipLabel="Last verified"
-          ariaLabel="Filter by last verified"
-          options={REVIEWED_OPTIONS.map((o) => o.value)}
-          value={selectedReviewed}
-          onChange={onSelectReviewed}
-          formatOption={(v) => REVIEWED_OPTIONS.find((o) => o.value === v)?.label ?? v}
+      {/* Search — full width on mobile, bounded on desktop */}
+      <div className="relative w-full sm:max-w-xs">
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => onSearchChange(e.target.value)}
+          placeholder="Filter in this view..."
+          aria-label="Filter entries in this view"
+          className="w-full h-9 md:h-8 pl-3 pr-8 rounded-control bg-field border border-line focus:border-line-strong text-ink placeholder:text-ink-3 font-sans text-caption outline-none tap"
         />
-
-        {/* Sort control (review P1: visible sort, default Recommended) */}
-        <DropdownChip
-          chipLabel="Sort"
-          ariaLabel="Sort entries"
-          options={SORT_OPTIONS.map((o) => o.value)}
-          value={sortMode}
-          onChange={(v) => onSortChange(v as SortMode)}
-          formatOption={(v) => SORT_OPTIONS.find((o) => o.value === v)?.label ?? v}
-          displayValue={(v) => `Sort: ${SORT_OPTIONS.find((o) => o.value === v)?.label ?? v}`}
-          allowClear={false}
-        />
-
-        {/* Result count — never make users infer it from the list */}
-        <span
-          aria-live="polite"
-          className="text-caption font-mono text-muted dark:text-neutral-400 tabular-nums ml-auto"
-        >
-          {resultCount} of {totalCount} shown
-        </span>
-
-        {hasActiveFilters && (
+        {searchQuery && (
           <button
-            onClick={onClearFilters}
-            className="h-8 px-2 rounded-full text-ink-3 hover:text-ink text-micro font-mono flex items-center gap-1 tap hover:bg-field border border-transparent hover:border-line"
+            onClick={() => onSearchChange('')}
+            aria-label="Clear filter text"
+            className="absolute right-2 top-1.5 md:top-1 text-ink-3 hover:text-ink p-1.5"
           >
-            <X className="size-3" />
-            Reset filters
+            <X className="size-3.5" />
           </button>
         )}
       </div>
+
+      {/* Desktop facet row */}
+      {!mobile && (
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="h-4 w-px bg-line"></div>
+          {facetChips}
+          {sortChip}
+          {countLabel}
+          {resetButton}
+        </div>
+      )}
+
+      {/* Mobile row: Filters (sheet) + Sort + count — no crowded chip wrap */}
+      {mobile && (
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setSheetOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={sheetOpen}
+          className="h-9 px-3 rounded-full border bg-field border-line text-ink font-mono text-caption flex items-center gap-1.5 tap"
+        >
+          <SlidersHorizontal className="size-3.5" />
+          Filters
+          {pills.length > 0 && (
+            <span className="ml-0.5 min-w-4 h-4 px-1 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-[11px] font-bold flex items-center justify-center">
+              {pills.length}
+            </span>
+          )}
+        </button>
+        {sortChip}
+        {countLabel}
+      </div>
+      )}
+
+      {/* Mobile bottom sheet — the facet chips, stacked */}
+      {mobile && sheetOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/50 flex items-end"
+          onClick={() => setSheetOpen(false)}
+        >
+          <div
+            ref={sheetRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filters"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-h-[75vh] overflow-y-auto bg-surface border-t border-line rounded-t-card p-4 pb-6 animate-fade-in"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-headline font-semibold text-ink">Filters</span>
+              <button
+                type="button"
+                onClick={() => setSheetOpen(false)}
+                aria-label="Close filters"
+                className="p-2.5 -m-1 rounded-control text-ink-3 hover:text-ink tap"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <div className="flex flex-col items-start gap-2.5">{facetChips}</div>
+
+            <div className="flex flex-wrap items-center gap-2.5 mt-4 pt-3 border-t border-line">
+              {resetButton}
+              {countLabel}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Active-filter pills — one tap to remove each */}
       {pills.length > 0 && (
@@ -296,13 +411,13 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {pills.map((p) => (
             <span
               key={p.key}
-              className="inline-flex items-center gap-1 h-6 pl-2.5 pr-1.5 rounded-full bg-field border border-line text-micro font-mono text-ink"
+              className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1.5 rounded-full bg-field border border-line text-micro font-mono text-ink"
             >
               {p.label}
               <button
                 onClick={p.onClear}
                 aria-label={`Clear ${p.key} filter`}
-                className="rounded-full p-0.5 hover:bg-neutral-200 dark:hover:bg-neutral-700 tap"
+                className="rounded-full p-1 hover:bg-neutral-200 dark:hover:bg-neutral-700 tap"
               >
                 <X className="size-3" />
               </button>

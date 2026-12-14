@@ -51,7 +51,7 @@ export const SpotlightBanner: React.FC<SpotlightBannerProps> = ({ onSelectItem, 
               }}
               role="button"
               tabIndex={0}
-              className="group cursor-pointer bg-[#f0f9ff] dark:bg-[#061826] border border-[#d0ecfe] dark:border-[#0c314f] hover:border-sky-300 dark:hover:border-sky-500/50 rounded-2xl p-4.5 transition-all shadow-2xs flex flex-col justify-between"
+              className="group cursor-pointer bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900 hover:border-sky-300 dark:hover:border-sky-500/50 rounded-2xl p-4.5 transition-all shadow-2xs flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">

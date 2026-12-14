@@ -115,7 +115,7 @@ export const HoverPreviewCard: React.FC<HoverPreviewCardProps> = ({
         {/* Top Mini Preview Canvas */}
         <div className="h-36 bg-neutral-950/95 dark:bg-neutral-950 p-3.5 flex flex-col justify-between relative overflow-hidden border-b border-neutral-800/80">
           {/* Subtle grid background */}
-          <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:12px_12px]" />
+          <div className="absolute inset-0 opacity-15 bg-[radial-gradient(var(--accent-solid)_1px,transparent_1px)] [background-size:12px_12px]" />
 
           {/* Mini Window Controls & Content Status (real fields — the old
               pane showed a fake "LIVE RUNTIME" badge and name-derived
