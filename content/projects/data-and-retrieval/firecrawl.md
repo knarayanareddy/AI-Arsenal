@@ -45,7 +45,7 @@ enrichment_notes: Documents the same project as the firecrawl-tool entry in the 
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso (including Firecrawl MCP variant) as an LLM-ready data extraction tool"}
 featured: false

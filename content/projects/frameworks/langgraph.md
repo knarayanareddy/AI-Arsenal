@@ -43,7 +43,7 @@ enrichment_notes: This entry already had solid, non-templated content from the t
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://docs.langchain.com/oss/python/langgraph/","date":"2026-06-13","description":"LangGraph launch and ecosystem docs"}
 featured: true

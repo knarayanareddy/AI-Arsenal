@@ -45,7 +45,7 @@ enrichment_notes: "API-verified: 53209 stars, GPL-3.0 license, Python primary la
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/lllyasviel/Fooocus", "date": "2026-09-28", "description": "53,209 stars and last commit 2025-12-01 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

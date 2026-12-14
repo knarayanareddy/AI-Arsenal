@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-06-30"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: orchestration
 audience: [production]
 best_when: ["You build data and ML assets whose downstream computation depends on upstream table shapes, and you want the dependency graph inferred from function signatures rather than hand-declared task order.", "You want to unit-test pipeline logic without spinning up a scheduler, because asset functions are plain Python callables that tests can invoke directly.", "You are tracking lineage and freshness for tables, models and reports in one catalog, and you need run metadata attached to each materialisation rather than at the task level."]

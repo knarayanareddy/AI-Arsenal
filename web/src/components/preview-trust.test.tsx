@@ -28,7 +28,7 @@ const tool: EntryItem = {
   best_when: ['You need OpenAI-compatible high-throughput serving.'],
   avoid_when: ['You need a managed endpoint with an SLA.'],
   pricing_detail: 'Open source — self-hosted.',
-  reviewed_by: 'maintainer',
+  reviewed_by: 'ai-assisted',
   last_reviewed: '2026-11-01',
   enrichment_status: 'reviewed',
   maturity: 'production',
@@ -58,7 +58,7 @@ describe('PreviewModal — real fields only', () => {
     expect(screen.getByText('You need OpenAI-compatible high-throughput serving.')).toBeTruthy();
     expect(screen.getByText('You need a managed endpoint with an SLA.')).toBeTruthy();
     expect(screen.getByText('Open source — self-hosted.')).toBeTruthy();
-    expect(screen.getByText('maintainer')).toBeTruthy();
+    expect(screen.getByText('the AI-assisted editorial pipeline')).toBeTruthy();
     // real code of conduct for fabricated surfaces
     expect(document.body.textContent).not.toMatch(/H100|tokens\/sec|not a live session/);
     expect(document.body.textContent).not.toMatch(/localhost:8000|Illustrative simulations/);

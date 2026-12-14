@@ -39,7 +39,7 @@
     "added_date": { "$ref": "#/$defs/date" },
     "last_reviewed": { "$ref": "#/$defs/date" },
     "added_by": { "$ref": "#/$defs/githubUser" },
-    "reviewed_by": { "anyOf": [{ "$ref": "#/$defs/githubUser" }, { "type": "null" }] },
+    "reviewed_by": { "anyOf": [{ "$ref": "#/$defs/githubUser" }, { "const": "ai-assisted" }, { "type": "null" }], "$comment": "githubUser = named external human reviewer; ai-assisted = the repository's AI-assisted editorial pipeline (docs/provenance.md); null = not reviewed" },
     "buzz_sources": { "$ref": "#/$defs/buzzSources" },
     "featured": { "type": "boolean", "default": false },
     "status": { "enum": ["active", "archived", "deprecated", "watching"] },

@@ -35,7 +35,7 @@ integrates_with: []
 added_date: '2026-07-19'
 last_reviewed: '2026-07-19'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: dx-and-tooling
 audience:
 - prototype

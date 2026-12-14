@@ -58,7 +58,7 @@ enrichment_notes: Stars (20.6k), Apache-2.0, and active maintenance (last push 2
 added_date: '2026-07-08'
 last_reviewed: '2026-07-08'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/huggingface/candle

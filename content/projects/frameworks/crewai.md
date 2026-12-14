@@ -43,7 +43,7 @@ enrichment_notes: CrewAI is frequently cited in LLMOps production case-study col
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://docs.crewai.com/","date":"2026-06-13","description":"Official CrewAI documentation"}
 featured: false

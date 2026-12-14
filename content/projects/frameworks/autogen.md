@@ -43,7 +43,7 @@ enrichment_notes: Multiple 2026 sources (Visual Studio Magazine's April 2026 Age
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"github-trending","url":"https://github.com/microsoft/autogen/discussions/7066","date":"2026-06-13","description":"AutoGen update discussion"}
   - {"source":"conference","url":"https://visualstudiomagazine.com/articles/2026/04/06/microsoft-ships-production-ready-agent-framework-1-0-for-net-and-python.aspx","date":"2026-04-06","description":"Visual Studio Magazine reports Microsoft Agent Framework 1.0 as the official successor, with migration guides for existing AutoGen users"}

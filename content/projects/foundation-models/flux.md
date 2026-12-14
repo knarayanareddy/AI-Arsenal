@@ -53,7 +53,7 @@ enrichment_notes: Stars (26,035), Apache-2.0 code licence, last push 2025-07-31 
 added_date: '2026-07-08'
 last_reviewed: '2026-10-24'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/black-forest-labs/flux

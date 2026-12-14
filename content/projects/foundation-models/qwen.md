@@ -51,7 +51,7 @@ enrichment_notes: "Verified 2026-10-25: QwenLM/Qwen3.8 repo (4,324 stars, 68 ope
 added_date: "2026-06-13"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-06-30"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: orchestration
 audience: [prototype, production]
 best_when: ["You have a long-running assistant whose context window is being consumed by chat history and you want compact recalled facts instead of a growing transcript.", "You need retrieval that handles questions about current state, past events and upcoming plans, which the temporal reasoning path ranks separately.", "You are storing what an agent did, not just what a user said, because agent-confirmed actions are first-class records with equal weight to user statements."]

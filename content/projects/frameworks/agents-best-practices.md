@@ -42,7 +42,7 @@ enrichment_notes: "API-verified: stars 2357, MIT, null primary language, last co
 added_date: '2026-09-28'
 last_reviewed: '2026-09-28'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

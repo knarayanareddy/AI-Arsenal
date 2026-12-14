@@ -45,7 +45,7 @@ enrichment_notes: "API-verified: 37105 stars, Apache-2.0 license, C++ primary la
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/google-ai-edge/mediapipe", "date": "2026-09-28", "description": "37,105 stars and last commit 2026-09-25 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

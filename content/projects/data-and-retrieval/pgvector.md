@@ -49,7 +49,7 @@ enrichment_notes: pgvector's production-proven status is well-established precis
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"conference","url":"https://www.instacart.com/company/tech-innovation/how-instacart-built-a-modern-search-infrastructure-on-postgres","date":"2025-05-29","description":"Instacart engineering blog: pgvector deployed in a production A/B test, reducing zero-result searches by 6% and driving incremental revenue at scale"}
 featured: false

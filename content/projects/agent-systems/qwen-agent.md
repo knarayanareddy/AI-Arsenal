@@ -45,7 +45,7 @@ enrichment_notes: "Star count (16,694), Apache-2.0 license, and last commit (202
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/QwenLM/Qwen-Agent", "date": "2026-07-08", "description": "16,694 stars on GitHub as of 2026-07-08 (GitHub API)"}]
 featured: false
 status: active

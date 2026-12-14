@@ -305,7 +305,12 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
                         Last reviewed <time dateTime={item.last_reviewed}>{item.last_reviewed}</time>
                         {item.reviewed_by ? (
                           <>
-                            {' '}by <strong>{item.reviewed_by}</strong>
+                            {' '}by{' '}
+                            <strong>
+                              {item.reviewed_by === 'ai-assisted'
+                                ? 'the AI-assisted editorial pipeline'
+                                : item.reviewed_by}
+                            </strong>
                           </>
                         ) : null}
                         {fresh.label ? <> — {fresh.label}</> : null}

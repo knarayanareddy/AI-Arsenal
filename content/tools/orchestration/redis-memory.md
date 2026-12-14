@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-06-30"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: orchestration
 audience: [production]
 best_when: ["You need sub-millisecond reads for session state, caches or rate-limit counters and you want a single dependency rather than an in-process map that a second replica cannot see.", "You are storing agent conversation history and memory with an expiry policy, because Redis supports multiple eviction policies plus key expiration and hash-field expiration.", "You want vector similarity search and cache in the same process as your key-value traffic, because the README describes Redis as a document and vector query engine as well as a cache."]

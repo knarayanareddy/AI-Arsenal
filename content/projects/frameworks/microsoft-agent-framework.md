@@ -43,7 +43,7 @@ enrichment_notes: Microsoft shipped Agent Framework 1.0 for Python and .NET in A
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"github-trending","url":"https://github.com/microsoft/autogen/discussions/7066","date":"2026-06-13","description":"AutoGen update discussion"}
   - {"source":"youtube","url":"https://www.youtube.com/watch?v=AAgdMhftj8w","date":"2026-06-13","description":"Intro video"}

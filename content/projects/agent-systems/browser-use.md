@@ -56,7 +56,7 @@ enrichment_notes: Star count (103,506), primary language, license, and last comm
 added_date: '2026-07-08'
 last_reviewed: '2026-07-08'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/browser-use/browser-use

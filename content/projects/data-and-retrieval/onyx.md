@@ -57,7 +57,7 @@ enrichment_notes: Stars (30.7k) and active development (last push 2026-07-08) ve
 added_date: '2026-07-08'
 last_reviewed: '2026-07-08'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/onyx-dot-app/onyx

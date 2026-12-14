@@ -52,7 +52,7 @@ enrichment_notes: "Re-verified 2026-10-26: lunary.ai states $20/user/month with 
 added_date: "2026-06-13"
 last_reviewed: "2026-10-26"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

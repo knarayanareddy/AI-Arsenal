@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-10-24"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: dx-and-tooling
 audience: [prototype]
 best_when: ["You have a working retrieval or agent backend in Python and you need a usable interface in front of it before you invest in product design.", "You are debugging a multi-step chain and you want each tool call, intermediate message and latency rendered as a distinct step rather than folded into one blob of text.", "You are handing a prototype to non-engineers for evaluation and you want step-level feedback elements, user confirmation prompts and a stop button without writing front-end code."]

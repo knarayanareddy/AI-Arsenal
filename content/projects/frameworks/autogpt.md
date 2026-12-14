@@ -43,7 +43,7 @@ enrichment_notes: GitHub releases confirm Significant-Gravitas/AutoGPT is active
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://docs.agpt.co/","date":"2026-06-13","description":"Official docs"}
 featured: false

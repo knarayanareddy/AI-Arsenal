@@ -49,7 +49,7 @@ enrichment_notes: This entry's github_url (QwenLM/Qwen3) actually points to the 
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"reddit","url":"https://www.reddit.com/r/Qwen_AI/comments/1mvl274/7_months_of_qwen_in_production_enterprise_what/","date":"2025-08-20","description":"Practitioner report of 7 months running Qwen in production enterprise workflows with 99.9% uptime across 50+ concurrent users on vLLM"}
 featured: false

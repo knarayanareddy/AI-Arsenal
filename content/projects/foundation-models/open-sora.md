@@ -49,7 +49,7 @@ enrichment_notes: "Star count (29,172), Apache-2.0 license, and last commit (202
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/hpcaitech/Open-Sora", "date": "2026-07-08", "description": "29,172 stars on GitHub as of 2026-07-08 (GitHub API)"}]
 featured: false
 status: active

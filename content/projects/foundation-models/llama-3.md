@@ -49,7 +49,7 @@ enrichment_notes: Llama 4 (Scout/Maverick MoE, April 2025) and reports of an int
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"hackernews","url":"https://www.zenml.io/blog/llmops-in-production-457-case-studies-of-what-actually-works","date":"2025-01-20","description":"ZenML's LLMOps case-study collection documents Addverb using edge-deployed Llama 3 in production for multi-lingual AGV fleet voice control across warehouses"}
 featured: false

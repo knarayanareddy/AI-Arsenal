@@ -45,7 +45,7 @@ enrichment_notes: LlamaParse is referenced in independent production case studie
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"conference","url":"https://www.llamaindex.ai/blog?tag=Llamaindex","date":"2024-09-16","description":"LlamaIndex case study documenting StackAI's production use of LlamaParse to power high-accuracy retrieval for enterprise document agents"}
 featured: false

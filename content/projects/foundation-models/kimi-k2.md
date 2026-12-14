@@ -43,7 +43,7 @@ enrichment_notes: "Star count (10,889), primary language, license, and last comm
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/MoonshotAI/Kimi-K2", "date": "2026-07-08", "description": "10,889 stars on GitHub as of 2026-07-08 (GitHub API)"}]
 featured: false
 status: active

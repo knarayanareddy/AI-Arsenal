@@ -49,7 +49,7 @@ enrichment_notes: 2026 independent benchmark comparisons (buildmvpfast.com, tech
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"hackernews","url":"https://techsy.io/en/blog/vllm-vs-sglang","date":"2026-06-13","description":"Independent 2026 benchmark comparison: SGLang shows ~29% higher throughput than vLLM on 7B-8B models on H100 GPUs, with lower tail latency and better structured-output performance"}
 featured: false

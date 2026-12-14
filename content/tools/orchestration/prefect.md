@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-06-30"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: orchestration
 audience: [prototype, production]
 best_when: ["You have Python scripts that already work and need retries, scheduling and observability added this week rather than after a rewrite into a workflow DSL.", "You want event-driven automation, so a flow can trigger on an arrival rather than only on a cron or sensor schedule.", "You would rather run the orchestrator yourself and can accept a self-hosted Prefect server instead of a vendor-hosted dashboard."]
@@ -85,7 +85,7 @@ This is the flow-based orchestrator in content/tools/orchestration, sitting besi
 
 - [GitHub — PrefectHQ/prefect](https://github.com/PrefectHQ/prefect)
 - [Docs — docs.prefect.io](https://docs.prefect.io)
-- [Prefect Cloud](https://docs.prefect.io/cloud)
+- [Prefect Cloud](https://www.prefect.io/docs/v3/how-to-guides/cloud/connect-to-cloud)
 
 ## Buzz & Reception
 

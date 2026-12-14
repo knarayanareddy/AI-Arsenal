@@ -39,7 +39,7 @@ enrichment_notes: 11.6k stars, AGPL-3.0, last push 2026-01-13 verified via the G
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"arxiv","url":"https://arxiv.org/abs/1911.00068","date":"2026-07-08","description":"Confident Learning: Estimating Uncertainty in Dataset Labels"}
 featured: false

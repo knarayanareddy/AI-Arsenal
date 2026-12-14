@@ -187,16 +187,7 @@
     "added_by": {
       "$ref": "#/$defs/githubUser"
     },
-    "reviewed_by": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/githubUser"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
+    "reviewed_by": { "anyOf": [{ "$ref": "#/$defs/githubUser" }, { "const": "ai-assisted" }, { "type": "null" }], "$comment": "githubUser = named external human reviewer; ai-assisted = the repository's AI-assisted editorial pipeline (docs/provenance.md); null = not reviewed" },
     "verdict": {
       "enum": [
         "best-in-class",

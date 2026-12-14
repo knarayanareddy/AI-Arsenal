@@ -22,7 +22,7 @@ integrates_with: [langchain, llamaindex, haystack]
 added_date: "2026-10-24"
 last_reviewed: "2026-10-24"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [prototype, production]
 best_when:

@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-06-30"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [prototype, production]
 best_when: ["You are building an agent that reads the live web and you need markdown out rather than raw HTML, because the scrape endpoint converts any URL to markdown, HTML, screenshots or structured JSON.", "You are scraping at a rate that gets you blocked on a single origin, because rotating proxies and rate-limit orchestration are handled rather than left to you.", "You need a page clicked through before extracting content, because the interact endpoint scrapes a page then drives it with AI prompts or code, and actions cover click, scroll, write, wait and press."]

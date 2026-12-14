@@ -45,7 +45,7 @@ enrichment_notes: "Stars (17686), MIT license, last commit 2026-08-03, Python as
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/karpathy/micrograd", "date": "2026-09-28", "description": "17,686 stars and last commit 2026-08-03 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

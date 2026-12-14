@@ -28,7 +28,7 @@ integrates_with: []
 added_date: '2026-07-19'
 last_reviewed: '2026-10-24'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: A credible cloud-native gateway boundary for teams that already operate Envoy Gateway and Kubernetes
 status: active

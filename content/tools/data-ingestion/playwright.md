@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [production, research]
 best_when:

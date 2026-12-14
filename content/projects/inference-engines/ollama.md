@@ -49,7 +49,7 @@ enrichment_notes: Ollama has become the de facto standard reference point in loc
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"hackernews","url":"https://cohorte.co/blog/ollama-advanced-use-cases-and-integrations","date":"2026-05-13","description":"Documents Continue (open-source VS Code AI assistant) using Ollama in production for fully local code completion and chat, plus internal enterprise knowledge-base assistant deployments"}
 featured: false

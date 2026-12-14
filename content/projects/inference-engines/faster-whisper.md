@@ -54,7 +54,7 @@ enrichment_notes: Stars (24.1k), MIT, and last push (2025-11-19) verified via th
 added_date: '2026-07-08'
 last_reviewed: '2026-07-08'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/SYSTRAN/faster-whisper

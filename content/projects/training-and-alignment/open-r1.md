@@ -57,7 +57,7 @@ enrichment_notes: 26.4k stars, Apache-2.0, last push 2026-04-02 verified via the
 added_date: '2026-07-08'
 last_reviewed: '2026-07-08'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending

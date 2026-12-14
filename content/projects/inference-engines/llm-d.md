@@ -16,7 +16,7 @@ integrates_with:
   - vllm
 corresponding_tool_entry: llm-d-tool
 enrichment_status: draft
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1651

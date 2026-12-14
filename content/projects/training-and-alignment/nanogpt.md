@@ -45,7 +45,7 @@ enrichment_notes: "Re-verified 2026-10-25: 64,069 stars, 353 open issues, MIT, l
 added_date: "2026-07-08"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: watching

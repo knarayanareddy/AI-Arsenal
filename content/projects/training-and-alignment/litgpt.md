@@ -55,7 +55,7 @@ enrichment_notes: Re-verified 2026-10-25 via the GitHub API (13,728 stars, 317 o
 added_date: '2026-07-08'
 last_reviewed: '2026-10-25'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/Lightning-AI/litgpt

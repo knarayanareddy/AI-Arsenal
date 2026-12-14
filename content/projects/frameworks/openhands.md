@@ -43,7 +43,7 @@ enrichment_notes: OpenHands has a substantial GitHub star count (76K+) and is fr
 added_date: "2026-06-13"
 last_reviewed: "2026-10-26"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://docs.all-hands.dev/","date":"2026-06-13","description":"Official docs"}
 featured: false

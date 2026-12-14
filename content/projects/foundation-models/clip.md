@@ -39,7 +39,7 @@ enrichment_notes: Stars (33.9k), MIT, last push 2026-03-25 verified via the GitH
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"github-trending","url":"https://github.com/openai/CLIP","date":"2026-07-08","description":"33.9k stars; canonical repo of the 2021 model that started open multimodality"}
 featured: false

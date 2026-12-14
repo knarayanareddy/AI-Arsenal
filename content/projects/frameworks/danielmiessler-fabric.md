@@ -45,7 +45,7 @@ enrichment_notes: "API-verified: 44095 stars, MIT license, Go primary language, 
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/danielmiessler/Fabric", "date": "2026-09-28", "description": "44,095 stars and last commit 2026-09-27 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

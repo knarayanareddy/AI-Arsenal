@@ -22,7 +22,7 @@ integrates_with: [claude-code]
 added_date: "2026-12-13"
 last_reviewed: "2026-12-13"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: orchestration
 audience: [prototype, production]
 best_when:

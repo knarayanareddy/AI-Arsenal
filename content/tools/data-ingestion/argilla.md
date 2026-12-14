@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-06-30"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [research, production]
 best_when: ["You need domain experts labelling data for text classification, NER, RAG relevance, preference tuning or multimodal work, and a generic spreadsheet interface would let the labelling rules drift.", "You want a programmatic way to build annotation workflows, because the approach is script-first with the UI as the review surface rather than a form builder.", "You are deciding what to keep maintaining, because the project states the codebase is mature and stable, features are frozen, and maintainers are being sought for the bug-fix line."]

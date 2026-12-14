@@ -45,7 +45,7 @@ enrichment_notes: "Stars (16808), MIT license, last commit 2026-09-28, Python as
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/cvat-ai/cvat", "date": "2026-09-28", "description": "16,808 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

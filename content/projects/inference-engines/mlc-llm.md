@@ -45,7 +45,7 @@ enrichment_notes: "Re-verified 2026-10-25: 23,272 stars, 360 open issues, Apache
 added_date: "2026-07-08"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source": "github-trending", "url": "https://github.com/mlc-ai/mlc-llm", "date": "2026-07-08", "description": "22,917 stars on GitHub as of 2026-07-08 (GitHub API); 23,272 by 2026-10-25"}
 featured: false

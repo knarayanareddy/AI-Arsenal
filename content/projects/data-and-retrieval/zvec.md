@@ -52,7 +52,7 @@ enrichment_notes: Star count (13.9k), Apache-2.0 license, and active development
 added_date: '2026-07-07'
 last_reviewed: '2026-07-07'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=monthly

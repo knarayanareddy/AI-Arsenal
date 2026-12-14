@@ -39,7 +39,7 @@ enrichment_notes: Architecture (CDP-native as of v3, removing the prior Playwrig
 added_date: "2026-06-14"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso under browser-agents"}
 featured: false

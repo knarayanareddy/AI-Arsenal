@@ -54,7 +54,7 @@ enrichment_notes: Stars (47.4k), AGPL-3.0, and maintenance state (last push 2026
 added_date: '2026-07-08'
 last_reviewed: '2026-10-24'
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/oobabooga/textgen

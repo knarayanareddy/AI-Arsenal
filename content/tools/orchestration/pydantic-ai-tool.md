@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-06-13"
 last_reviewed: "2026-06-30"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: orchestration
 audience: [prototype, production]
 best_when: ["You write Python and you want model output validated as typed data at the boundary, because the SDK's central claim is typed end to end with Pydantic schemas for structured output.", "You need to move between model providers without rewriting agent logic, because the model is selected by a string id and the README frames every model as a string swap away.", "You are building something that runs for a long time rather than one call, because the harness adds memory, guardrails, sub-agents, planning, context compaction and persistence as composable capabilities."]

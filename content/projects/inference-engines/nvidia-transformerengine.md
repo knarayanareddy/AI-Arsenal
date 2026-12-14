@@ -45,7 +45,7 @@ enrichment_notes: "Stars (3554), Apache-2.0 license, last commit 2026-09-25, pri
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/TransformerEngine", "date": "2026-09-28", "description": "3,554 stars and last commit 2026-09-25 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

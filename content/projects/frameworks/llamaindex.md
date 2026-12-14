@@ -49,7 +49,7 @@ enrichment_notes: LlamaIndex is one of the two most commonly cited RAG framework
 added_date: "2026-06-13"
 last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"conference","url":"https://www.llamaindex.ai/blog/case-study-netchex-more-efficient-hr-operations-with-llamaindex-powered-askhr-netchex-ai","date":"2024-09-04","description":"LlamaIndex case study: Netchex built and deployed AskHR, a production LlamaIndex-powered HR assistant serving employees 24x7"}
 featured: false

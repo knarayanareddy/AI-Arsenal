@@ -22,7 +22,7 @@ integrates_with: []
 added_date: "2026-07-08"
 last_reviewed: "2026-07-08"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [prototype, production]
 best_when: ["You need to know whether a corpus has clusterable structure before you tune a retriever, because the map is generated without writing code and the topic model is one click away.", "You want to hand a non-engineer a way to explore and label data, since the point of the hosted UI is that a domain expert can find and tag the interesting regions.", "You need to share an analysis of a dataset with people who will not install anything, because a hosted dataset view is a link rather than a notebook."]

@@ -45,7 +45,7 @@ enrichment_notes: "API-verified: 28477 stars, MIT license, Python primary langua
 added_date: "2026-09-28"
 last_reviewed: "2026-09-28"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/deezer/spleeter", "date": "2026-09-28", "description": "28,477 stars and last commit 2026-06-18 on GitHub as of 2026-09-28 (GitHub API)"}]
 featured: false
 status: active

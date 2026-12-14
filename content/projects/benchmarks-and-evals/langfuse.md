@@ -50,7 +50,7 @@ enrichment_notes: Langfuse's co-founder/CEO confirmed via a public July 2025 Red
 added_date: "2026-06-13"
 last_reviewed: "2026-10-25"
 added_by: maintainer
-reviewed_by: maintainer
+reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"reddit","url":"https://www.reddit.com/r/LangChain/comments/1m27js0/is_langfuse_selfhosted_really_equal_to_the/","date":"2025-07-17","description":"Langfuse co-founder/CEO confirms in a public reddit response that Langfuse OSS scales to billions of events and runs the same backend as their largest self-hosted enterprise deployments"}
 featured: false
