@@ -16,10 +16,10 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 10219
-github_stars_last_30d: 450
-trending_score: 51
-last_commit: '2026-11-27'
+github_stars: 10224
+github_stars_last_30d: 5
+trending_score: 15
+last_commit: "2026-11-27"
 docs_url: https://openrlhf.readthedocs.io/en/latest/
 demo_url: null
 paper_url: null

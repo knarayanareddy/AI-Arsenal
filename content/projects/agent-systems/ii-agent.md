@@ -13,8 +13,8 @@ tags: [agents, data, research, inference]
 maturity: beta
 cost_model: open-source
 github_stars: 3402
-github_stars_last_30d: 12
-trending_score: 16
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-08-16"
 docs_url: "https://ii.inc/web/blog/post/ii-agent"
 demo_url: null

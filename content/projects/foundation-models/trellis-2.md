@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 4841
-trending_score: 55
+github_stars_last_30d: 58
+trending_score: 20
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -40,7 +40,7 @@ tags:
   - "research"
 maturity: beta
 cost_model: open-source
-github_stars: 13641
+github_stars: 13699
 last_commit: "2026-07-10"
 docs_url: https://microsoft.github.io/TRELLIS.2
 phase: foundation-model

@@ -16,10 +16,10 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 94275
-github_stars_last_30d: 9265
-trending_score: 55
-last_commit: '2026-12-03'
+github_stars: 94463
+github_stars_last_30d: 188
+trending_score: 30
+last_commit: "2026-12-03"
 docs_url: https://www.paddleocr.ai/latest/en/index.html
 demo_url: null
 paper_url: null

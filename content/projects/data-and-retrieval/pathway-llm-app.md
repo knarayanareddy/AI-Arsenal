@@ -42,7 +42,7 @@ tags:
   - multimodal
 maturity: beta
 cost_model: open-source
-github_stars: 58601
+github_stars: 58590
 last_commit: "2026-11-10"
 docs_url: https://github.com/pathwaycom/serviette
 phase: data-and-retrieval

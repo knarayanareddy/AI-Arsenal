@@ -13,9 +13,9 @@ org_or_maintainer: "open-mmlab"
 tags: [vision, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 6487
-github_stars_last_30d: 12
-trending_score: 16
+github_stars: 6488
+github_stars_last_30d: 1
+trending_score: 15
 last_commit: "2026-09-28"
 docs_url: "https://mmcv.readthedocs.io/en/latest/"
 demo_url: null

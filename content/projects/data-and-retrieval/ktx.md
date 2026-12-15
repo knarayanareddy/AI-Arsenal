@@ -12,9 +12,9 @@ primary_language: TypeScript
 tags: [data, tool-use]
 maturity: beta
 cost_model: self-hostable
-github_stars: 1653
-github_stars_last_30d: 50
-trending_score: 19
+github_stars: 1656
+github_stars_last_30d: 3
+trending_score: 15
 last_commit: "2026-12-08"
 docs_url: "https://docs.kaelio.com/ktx/docs/"
 demo_url: null

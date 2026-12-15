@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [agents, orchestration, planning, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 61989
-github_stars_last_30d: 3064
-trending_score: 55
+github_stars: 62001
+github_stars_last_30d: 12
+trending_score: 16
 last_commit: "2026-11-12"
 docs_url: "https://microsoft.github.io/autogen/"
 demo_url: null

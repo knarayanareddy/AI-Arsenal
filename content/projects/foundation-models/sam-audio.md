@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 216
-trending_score: 32
+github_stars_last_30d: 4
+trending_score: 15
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -40,7 +40,7 @@ tags:
   - "vision"
 maturity: alpha
 cost_model: open-source
-github_stars: 3787
+github_stars: 3791
 last_commit: "2026-05-26"
 docs_url: https://ai.meta.com/blog/sam-audio/
 phase: foundation-model

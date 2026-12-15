@@ -13,9 +13,9 @@ org_or_maintainer: "Qwen Team (Alibaba)"
 tags: [rag, retrieval]
 maturity: production
 cost_model: open-source
-github_stars: 17331
-github_stars_last_30d: 199
-trending_score: 31
+github_stars: 17334
+github_stars_last_30d: 3
+trending_score: 15
 last_commit: "2026-03-04"
 docs_url: "https://qwenlm.github.io/Qwen-Agent/"
 demo_url: null

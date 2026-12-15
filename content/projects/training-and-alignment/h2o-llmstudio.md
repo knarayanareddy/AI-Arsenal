@@ -19,8 +19,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 159
-trending_score: 28
+github_stars_last_30d: 0
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -42,7 +42,7 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 5199
-last_commit: '2026-12-12'
+last_commit: "2026-12-14"
 docs_url: https://docs.h2o.ai/h2o-llmstudio/
 phase: training-and-alignment
 domain:

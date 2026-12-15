@@ -13,9 +13,9 @@ org_or_maintainer: "optuna"
 tags: [retrieval, training]
 maturity: production
 cost_model: open-source
-github_stars: 15171
-github_stars_last_30d: 317
-trending_score: 40
+github_stars: 15178
+github_stars_last_30d: 7
+trending_score: 16
 last_commit: "2026-12-11"
 docs_url: "https://optuna.org"
 demo_url: null

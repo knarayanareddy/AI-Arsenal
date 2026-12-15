@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 229
-trending_score: 33
+github_stars_last_30d: 15
+trending_score: 16
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -38,8 +38,8 @@ tags:
   - fine-tuning
 maturity: production
 cost_model: open-source
-github_stars: 10394
-last_commit: '2026-12-10'
+github_stars: 10409
+last_commit: "2026-12-14"
 docs_url: https://docs.metaflow.org/
 phase: framework
 domain:

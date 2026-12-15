@@ -1,23 +1,16 @@
 {
-  "generated_at": "2026-12-13T15:58:25.908Z",
+  "generated_at": "2026-12-15T06:28:01.087Z",
   "source": "pypi.org/pypi/{name}/json + registry.npmjs.org/{name} (versions and release dates; neither registry publishes download counts)",
-  "scanned_entries": 1356,
+  "scanned_entries": 1357,
   "discovered": 314,
   "resolved": 303,
   "unresolved": 11,
   "packages": {
-    "agentdojo": {
+    "rewardbench": {
       "pypi": {
-        "name": "agentdojo",
-        "version": "0.1.35",
-        "last_release": "2025-10-27"
-      }
-    },
-    "browser-use": {
-      "pypi": {
-        "name": "browser-use",
-        "version": "1.0.12",
-        "last_release": "2026-12-08"
+        "name": "rewardbench",
+        "version": "0.1.5",
+        "last_release": "2026-12-13"
       }
     },
     "jailbreakbench": {
@@ -27,11 +20,11 @@
         "last_release": "2024-06-13"
       }
     },
-    "rewardbench": {
+    "agentdojo": {
       "pypi": {
-        "name": "rewardbench",
-        "version": "0.1.4",
-        "last_release": "2025-06-03"
+        "name": "agentdojo",
+        "version": "0.1.35",
+        "last_release": "2025-10-27"
       }
     },
     "beir": {
@@ -41,18 +34,18 @@
         "last_release": "2025-06-04"
       }
     },
-    "airunner": {
+    "cowagent": {
       "pypi": {
-        "name": "airunner",
-        "version": "6.1.3",
-        "last_release": "2026-09-15"
+        "name": "cowagent",
+        "version": "0.0.1",
+        "last_release": "2026-03-25"
       }
     },
-    "codexpro": {
-      "npm": {
-        "name": "codexpro",
-        "version": "0.30.2",
-        "last_release": "2026-09-20"
+    "browser-use": {
+      "pypi": {
+        "name": "browser-use",
+        "version": "1.0.12",
+        "last_release": "2026-12-08"
       }
     },
     "alpacaeval": {
@@ -62,25 +55,18 @@
         "last_release": "2024-12-27"
       }
     },
-    "deepseek-reasonix": {
-      "npm": {
-        "name": "reasonix",
-        "version": "2.61.0",
-        "last_release": "2026-11-12"
-      }
-    },
-    "cowagent": {
+    "airunner": {
       "pypi": {
-        "name": "cowagent",
-        "version": "0.0.1",
-        "last_release": "2026-03-25"
+        "name": "airunner",
+        "version": "6.1.3",
+        "last_release": "2026-09-15"
       }
     },
     "cua": {
       "pypi": {
         "name": "cua",
-        "version": "0.31.16",
-        "last_release": "2026-12-07"
+        "version": "0.31.22",
+        "last_release": "2026-12-14"
       }
     },
     "gpt-engineer": {
@@ -90,41 +76,6 @@
         "last_release": "2024-06-06"
       }
     },
-    "invoke-ai-invokeai": {
-      "pypi": {
-        "name": "InvokeAI",
-        "version": "7.0.0",
-        "last_release": "2026-12-06"
-      }
-    },
-    "mini-swe-agent": {
-      "pypi": {
-        "name": "mini-swe-agent",
-        "version": "2.4.6",
-        "last_release": "2026-07-23"
-      }
-    },
-    "continue": {
-      "npm": {
-        "name": "@continuedev/cli",
-        "version": "1.5.47",
-        "last_release": "2026-06-18"
-      }
-    },
-    "dao-code": {
-      "npm": {
-        "name": "dao-code",
-        "version": "0.4.1",
-        "last_release": "2026-07-08"
-      }
-    },
-    "openosint": {
-      "pypi": {
-        "name": "openosint",
-        "version": "2.39.0",
-        "last_release": "2026-12-13"
-      }
-    },
     "gpt-researcher": {
       "pypi": {
         "name": "gpt-researcher",
@@ -132,11 +83,11 @@
         "last_release": "2026-11-09"
       }
     },
-    "khoj": {
+    "invoke-ai-invokeai": {
       "pypi": {
-        "name": "khoj",
-        "version": "1.42.10",
-        "last_release": "2025-07-15"
+        "name": "InvokeAI",
+        "version": "7.0.0",
+        "last_release": "2026-12-06"
       }
     },
     "memvid": {
@@ -146,11 +97,25 @@
         "last_release": "2025-06-05"
       }
     },
-    "qwenpaw": {
+    "khoj": {
       "pypi": {
-        "name": "qwenpaw",
-        "version": "2.3.0.post1",
-        "last_release": "2026-11-18"
+        "name": "khoj",
+        "version": "1.42.10",
+        "last_release": "2025-07-15"
+      }
+    },
+    "mini-swe-agent": {
+      "pypi": {
+        "name": "mini-swe-agent",
+        "version": "2.4.6",
+        "last_release": "2026-07-23"
+      }
+    },
+    "openosint": {
+      "pypi": {
+        "name": "openosint",
+        "version": "2.41.0",
+        "last_release": "2026-12-14"
       }
     },
     "photo-agents": {
@@ -167,18 +132,25 @@
         "last_release": "2026-11-30"
       }
     },
-    "strands-agents-harness-sdk": {
+    "qwenpaw": {
       "pypi": {
-        "name": "strands-agents",
-        "version": "1.69.0",
-        "last_release": "2026-12-03"
+        "name": "qwenpaw",
+        "version": "2.3.0.post1",
+        "last_release": "2026-11-18"
       }
     },
-    "strix": {
-      "pypi": {
-        "name": "strix-agent",
-        "version": "1.8.0",
-        "last_release": "2026-11-30"
+    "deepseek-reasonix": {
+      "npm": {
+        "name": "reasonix",
+        "version": "2.61.0",
+        "last_release": "2026-11-12"
+      }
+    },
+    "codexpro": {
+      "npm": {
+        "name": "codexpro",
+        "version": "0.30.2",
+        "last_release": "2026-09-20"
       }
     },
     "rd-agent": {
@@ -195,18 +167,25 @@
         "last_release": "2026-11-15"
       }
     },
-    "deepcode-cli": {
-      "npm": {
-        "name": "@vegamo/deepcode-cli",
-        "version": "0.7.1",
-        "last_release": "2026-11-25"
+    "strands-agents-harness-sdk": {
+      "pypi": {
+        "name": "strands-agents",
+        "version": "1.69.0",
+        "last_release": "2026-12-03"
       }
     },
-    "arize-ai-openinference": {
+    "strix": {
       "pypi": {
-        "name": "openinference-instrumentation-openai",
-        "version": "0.1.80",
-        "last_release": "2026-12-11"
+        "name": "strix-agent",
+        "version": "1.8.0",
+        "last_release": "2026-11-30"
+      }
+    },
+    "dao-code": {
+      "npm": {
+        "name": "dao-code",
+        "version": "0.4.1",
+        "last_release": "2026-07-08"
       }
     },
     "upsonic": {
@@ -216,11 +195,11 @@
         "last_release": "2026-05-19"
       }
     },
-    "stagehand": {
-      "npm": {
-        "name": "@browserbasehq/stagehand",
-        "version": "4.5.0",
-        "last_release": "2026-11-25"
+    "arize-ai-openinference": {
+      "pypi": {
+        "name": "openinference-instrumentation-openai",
+        "version": "0.1.80",
+        "last_release": "2026-12-11"
       }
     },
     "bigcodebench": {
@@ -228,6 +207,27 @@
         "name": "bigcodebench",
         "version": "0.2.5",
         "last_release": "2025-03-31"
+      }
+    },
+    "deepcode-cli": {
+      "npm": {
+        "name": "@vegamo/deepcode-cli",
+        "version": "0.7.1",
+        "last_release": "2026-11-25"
+      }
+    },
+    "stagehand": {
+      "npm": {
+        "name": "@browserbasehq/stagehand",
+        "version": "4.5.0",
+        "last_release": "2026-11-25"
+      }
+    },
+    "evalplus-evalplus": {
+      "pypi": {
+        "name": "evalplus",
+        "version": "0.3.1",
+        "last_release": "2024-10-20"
       }
     },
     "huggingface-evaluate": {
@@ -244,39 +244,18 @@
         "last_release": "2026-12-10"
       }
     },
-    "deepeval": {
-      "pypi": {
-        "name": "deepeval",
-        "version": "4.3.7",
-        "last_release": "2026-12-01"
-      }
-    },
-    "langsmith-platform": {
-      "pypi": {
-        "name": "langsmith",
-        "version": "0.16.12",
-        "last_release": "2026-12-10"
-      }
-    },
-    "anomalyco-opencode": {
-      "npm": {
-        "name": "opencode-ai",
-        "version": "1.19.6",
-        "last_release": "2026-11-17"
-      }
-    },
-    "evalplus-evalplus": {
-      "pypi": {
-        "name": "evalplus",
-        "version": "0.3.1",
-        "last_release": "2024-10-20"
-      }
-    },
     "lighteval": {
       "pypi": {
         "name": "lighteval",
         "version": "0.13.0",
         "last_release": "2025-11-24"
+      }
+    },
+    "deepeval": {
+      "pypi": {
+        "name": "deepeval",
+        "version": "4.3.7",
+        "last_release": "2026-12-01"
       }
     },
     "mcpkernel": {
@@ -286,20 +265,6 @@
         "last_release": "2026-05-25"
       }
     },
-    "whale": {
-      "npm": {
-        "name": "@usewhale/whale",
-        "version": "0.1.66",
-        "last_release": "2026-08-11"
-      }
-    },
-    "zero-agent": {
-      "npm": {
-        "name": "@gitlawb/zero",
-        "version": "0.10.0",
-        "last_release": "2026-10-15"
-      }
-    },
     "lunary": {
       "pypi": {
         "name": "lunary",
@@ -307,32 +272,11 @@
         "last_release": "2026-11-05"
       }
     },
-    "swe-bench-swe-bench": {
+    "langsmith-platform": {
       "pypi": {
-        "name": "swebench",
-        "version": "5.0.2",
-        "last_release": "2026-08-18"
-      }
-    },
-    "mteb": {
-      "pypi": {
-        "name": "mteb",
-        "version": "2.28.6",
-        "last_release": "2026-12-12"
-      }
-    },
-    "opencode": {
-      "npm": {
-        "name": "opencode-ai",
-        "version": "1.19.6",
-        "last_release": "2026-11-17"
-      }
-    },
-    "airweave": {
-      "pypi": {
-        "name": "airweave",
-        "version": "0.0.11",
-        "last_release": "2025-01-28"
+        "name": "langsmith",
+        "version": "0.16.12",
+        "last_release": "2026-12-10"
       }
     },
     "opencompass": {
@@ -342,11 +286,39 @@
         "last_release": "2026-11-06"
       }
     },
+    "medusa": {
+      "pypi": {
+        "name": "medusa-security",
+        "version": "2026.7.0",
+        "last_release": "2026-06-24"
+      }
+    },
+    "continue": {
+      "npm": {
+        "name": "@continuedev/cli",
+        "version": "1.5.47",
+        "last_release": "2026-06-18"
+      }
+    },
+    "swe-bench-swe-bench": {
+      "pypi": {
+        "name": "swebench",
+        "version": "5.0.2",
+        "last_release": "2026-08-18"
+      }
+    },
     "vulnclaw": {
       "pypi": {
         "name": "vulnclaw",
         "version": "0.4.1",
         "last_release": "2026-10-06"
+      }
+    },
+    "airweave": {
+      "pypi": {
+        "name": "airweave",
+        "version": "0.0.11",
+        "last_release": "2025-01-28"
       }
     },
     "vllm-project-guidellm": {
@@ -356,11 +328,11 @@
         "last_release": "2026-12-08"
       }
     },
-    "medusa": {
+    "mteb": {
       "pypi": {
-        "name": "medusa-security",
-        "version": "2026.7.0",
-        "last_release": "2026-06-24"
+        "name": "mteb",
+        "version": "2.28.6",
+        "last_release": "2026-12-12"
       }
     },
     "chandra-ocr": {
@@ -368,13 +340,6 @@
         "name": "chandra-ocr",
         "version": "0.3.0",
         "last_release": "2026-11-16"
-      }
-    },
-    "cleanlab": {
-      "pypi": {
-        "name": "cleanlab",
-        "version": "2.9.0",
-        "last_release": "2026-01-13"
       }
     },
     "chroma": {
@@ -391,18 +356,39 @@
         "last_release": "2025-07-07"
       }
     },
+    "cleanlab": {
+      "pypi": {
+        "name": "cleanlab",
+        "version": "2.9.0",
+        "last_release": "2026-01-13"
+      }
+    },
+    "cognee": {
+      "pypi": {
+        "name": "cognee",
+        "version": "1.6.13",
+        "last_release": "2026-12-13"
+      }
+    },
+    "crawl4ai": {
+      "pypi": {
+        "name": "Crawl4AI",
+        "version": "0.9.6",
+        "last_release": "2026-11-20"
+      }
+    },
     "d4vinci-scrapling": {
       "pypi": {
         "name": "scrapling",
-        "version": "0.5.3",
-        "last_release": "2026-12-06"
+        "version": "0.5.4",
+        "last_release": "2026-12-13"
       }
     },
-    "codeseek": {
+    "anomalyco-opencode": {
       "npm": {
-        "name": "codeseek",
-        "version": "0.1.31",
-        "last_release": "2026-07-29"
+        "name": "opencode-ai",
+        "version": "1.19.6",
+        "last_release": "2026-11-17"
       }
     },
     "openlit": {
@@ -417,32 +403,25 @@
         "last_release": "2026-08-03"
       }
     },
-    "cognee": {
-      "pypi": {
-        "name": "cognee",
-        "version": "1.6.12",
-        "last_release": "2026-12-04"
+    "whale": {
+      "npm": {
+        "name": "@usewhale/whale",
+        "version": "0.1.66",
+        "last_release": "2026-08-11"
       }
     },
-    "deeplake": {
-      "pypi": {
-        "name": "deeplake",
-        "version": "4.7.7",
-        "last_release": "2026-12-11"
+    "zero-agent": {
+      "npm": {
+        "name": "@gitlawb/zero",
+        "version": "0.10.0",
+        "last_release": "2026-10-15"
       }
     },
-    "crawl4ai": {
-      "pypi": {
-        "name": "Crawl4AI",
-        "version": "0.9.6",
-        "last_release": "2026-11-20"
-      }
-    },
-    "daft": {
-      "pypi": {
-        "name": "daft",
-        "version": "0.7.26",
-        "last_release": "2026-10-06"
+    "codeseek": {
+      "npm": {
+        "name": "codeseek",
+        "version": "0.1.31",
+        "last_release": "2026-07-29"
       }
     },
     "deep-searcher": {
@@ -452,20 +431,6 @@
         "last_release": "2025-05-16"
       }
     },
-    "datachain": {
-      "pypi": {
-        "name": "datachain",
-        "version": "0.63.3",
-        "last_release": "2026-12-09"
-      }
-    },
-    "duckdb": {
-      "pypi": {
-        "name": "duckdb",
-        "version": "2.0.1",
-        "last_release": "2026-11-20"
-      }
-    },
     "docext": {
       "pypi": {
         "name": "docext",
@@ -473,18 +438,11 @@
         "last_release": "2025-06-30"
       }
     },
-    "docling": {
+    "daft": {
       "pypi": {
-        "name": "docling",
-        "version": "2.158.0",
-        "last_release": "2026-12-10"
-      }
-    },
-    "huggingface-datasets": {
-      "pypi": {
-        "name": "datasets",
-        "version": "5.2.0",
-        "last_release": "2026-11-09"
+        "name": "daft",
+        "version": "0.7.26",
+        "last_release": "2026-10-06"
       }
     },
     "easyocr": {
@@ -494,32 +452,18 @@
         "last_release": "2024-09-24"
       }
     },
-    "illuin-tech-colpali": {
+    "datachain": {
       "pypi": {
-        "name": "colpali-engine",
-        "version": "0.3.18",
-        "last_release": "2026-08-22"
+        "name": "datachain",
+        "version": "0.63.4",
+        "last_release": "2026-12-14"
       }
     },
-    "feast-dev-feast": {
+    "docling": {
       "pypi": {
-        "name": "feast",
-        "version": "0.69.0",
-        "last_release": "2026-12-05"
-      }
-    },
-    "autorag": {
-      "pypi": {
-        "name": "AutoRAG",
-        "version": "0.3.28",
-        "last_release": "2026-12-11"
-      }
-    },
-    "graphiti": {
-      "pypi": {
-        "name": "graphiti-core",
-        "version": "0.32.1",
-        "last_release": "2026-11-24"
+        "name": "docling",
+        "version": "2.159.0",
+        "last_release": "2026-12-14"
       }
     },
     "graphrag": {
@@ -529,25 +473,53 @@
         "last_release": "2026-10-08"
       }
     },
-    "hf-tokenizers": {
+    "graphiti": {
       "pypi": {
-        "name": "tokenizers",
-        "version": "0.23.3",
-        "last_release": "2026-10-09"
+        "name": "graphiti-core",
+        "version": "0.32.1",
+        "last_release": "2026-11-24"
       }
     },
-    "marker": {
+    "autorag": {
       "pypi": {
-        "name": "marker-pdf",
-        "version": "2.2.1",
-        "last_release": "2026-11-27"
+        "name": "AutoRAG",
+        "version": "0.3.28",
+        "last_release": "2026-12-11"
       }
     },
-    "milvus": {
+    "deeplake": {
       "pypi": {
-        "name": "pymilvus",
-        "version": "3.0.4",
-        "last_release": "2026-11-30"
+        "name": "deeplake",
+        "version": "4.7.7",
+        "last_release": "2026-12-11"
+      }
+    },
+    "illuin-tech-colpali": {
+      "pypi": {
+        "name": "colpali-engine",
+        "version": "0.3.18",
+        "last_release": "2026-08-22"
+      }
+    },
+    "huggingface-datasets": {
+      "pypi": {
+        "name": "datasets",
+        "version": "5.2.0",
+        "last_release": "2026-11-09"
+      }
+    },
+    "feast-dev-feast": {
+      "pypi": {
+        "name": "feast",
+        "version": "0.69.0",
+        "last_release": "2026-12-05"
+      }
+    },
+    "latex-ocr": {
+      "pypi": {
+        "name": "pix2tex",
+        "version": "0.1.4",
+        "last_release": "2025-01-18"
       }
     },
     "lancedb": {
@@ -564,11 +536,11 @@
         "last_release": "2026-11-02"
       }
     },
-    "latex-ocr": {
+    "marker": {
       "pypi": {
-        "name": "pix2tex",
-        "version": "0.1.4",
-        "last_release": "2025-01-18"
+        "name": "marker-pdf",
+        "version": "2.2.1",
+        "last_release": "2026-11-27"
       }
     },
     "lightrag": {
@@ -578,20 +550,6 @@
         "last_release": "2026-11-23"
       }
     },
-    "ocrmypdf": {
-      "pypi": {
-        "name": "ocrmypdf",
-        "version": "17.15.1",
-        "last_release": "2026-12-06"
-      }
-    },
-    "polars": {
-      "pypi": {
-        "name": "polars",
-        "version": "2.2.0",
-        "last_release": "2026-11-24"
-      }
-    },
     "nmslib-hnswlib": {
       "pypi": {
         "name": "hnswlib",
@@ -599,39 +557,25 @@
         "last_release": "2023-12-03"
       }
     },
-    "orama": {
-      "npm": {
-        "name": "@orama/orama",
-        "version": "3.1.18",
-        "last_release": "2025-12-19"
+    "milvus": {
+      "pypi": {
+        "name": "pymilvus",
+        "version": "3.0.4",
+        "last_release": "2026-11-30"
       }
     },
-    "pymupdf": {
+    "ocrmypdf": {
       "pypi": {
-        "name": "pymupdf",
-        "version": "2.2",
-        "last_release": "2026-11-25"
+        "name": "ocrmypdf",
+        "version": "17.15.1",
+        "last_release": "2026-12-06"
       }
     },
-    "spotify-annoy": {
+    "hf-tokenizers": {
       "pypi": {
-        "name": "annoy",
-        "version": "1.17.3",
-        "last_release": "2023-06-14"
-      }
-    },
-    "surya": {
-      "pypi": {
-        "name": "surya-ocr",
-        "version": "0.24.1",
-        "last_release": "2026-12-04"
-      }
-    },
-    "sentencepiece": {
-      "pypi": {
-        "name": "sentencepiece",
-        "version": "0.2.3",
-        "last_release": "2026-11-05"
+        "name": "tokenizers",
+        "version": "0.23.3",
+        "last_release": "2026-10-09"
       }
     },
     "pixelrag": {
@@ -641,53 +585,39 @@
         "last_release": "2026-07-16"
       }
     },
-    "tiktoken": {
-      "pypi": {
-        "name": "tiktoken",
-        "version": "0.14.0",
-        "last_release": "2026-08-17"
-      }
-    },
-    "tesseract-js": {
+    "orama": {
       "npm": {
-        "name": "tesseract.js",
-        "version": "7.0.0",
-        "last_release": "2025-12-15"
+        "name": "@orama/orama",
+        "version": "3.1.18",
+        "last_release": "2025-12-19"
       }
     },
-    "chatterbox": {
+    "duckdb": {
       "pypi": {
-        "name": "chatterbox-tts",
-        "version": "0.1.7",
-        "last_release": "2026-03-26"
+        "name": "duckdb",
+        "version": "2.0.1",
+        "last_release": "2026-11-20"
       }
     },
-    "chattts": {
+    "spotify-annoy": {
       "pypi": {
-        "name": "chattts",
-        "version": "0.2.5",
-        "last_release": "2026-04-10"
+        "name": "annoy",
+        "version": "1.17.3",
+        "last_release": "2023-06-14"
       }
     },
-    "huggingface-sentence-transformers": {
-      "pypi": {
-        "name": "sentence-transformers",
-        "version": "6.3.0",
-        "last_release": "2026-11-11"
-      }
-    },
-    "zerox": {
+    "opencode": {
       "npm": {
-        "name": "zerox",
-        "version": "1.1.20",
-        "last_release": "2025-05-20"
+        "name": "opencode-ai",
+        "version": "1.19.6",
+        "last_release": "2026-11-17"
       }
     },
-    "bark": {
+    "surya": {
       "pypi": {
-        "name": "bark",
-        "version": "0.1.5",
-        "last_release": "2023-05-09"
+        "name": "surya-ocr",
+        "version": "0.24.1",
+        "last_release": "2026-12-04"
       }
     },
     "ktx": {
@@ -697,6 +627,34 @@
         "last_release": "2026-12-08"
       }
     },
+    "sentencepiece": {
+      "pypi": {
+        "name": "sentencepiece",
+        "version": "0.2.3",
+        "last_release": "2026-11-05"
+      }
+    },
+    "polars": {
+      "pypi": {
+        "name": "polars",
+        "version": "2.2.0",
+        "last_release": "2026-11-24"
+      }
+    },
+    "bark": {
+      "pypi": {
+        "name": "bark",
+        "version": "0.1.5",
+        "last_release": "2023-05-09"
+      }
+    },
+    "chatterbox": {
+      "pypi": {
+        "name": "chatterbox-tts",
+        "version": "0.1.7",
+        "last_release": "2026-03-26"
+      }
+    },
     "bge-embeddings": {
       "pypi": {
         "name": "FlagEmbedding",
@@ -704,25 +662,18 @@
         "last_release": "2026-08-24"
       }
     },
-    "deezer-spleeter": {
-      "pypi": {
-        "name": "spleeter",
-        "version": "2.4.2",
-        "last_release": "2025-04-03"
+    "tesseract-js": {
+      "npm": {
+        "name": "tesseract.js",
+        "version": "7.0.0",
+        "last_release": "2025-12-15"
       }
     },
-    "f5-tts": {
+    "chattts": {
       "pypi": {
-        "name": "f5-tts",
-        "version": "1.2.0",
-        "last_release": "2026-11-26"
-      }
-    },
-    "whisper": {
-      "pypi": {
-        "name": "openai-whisper",
-        "version": "20250625",
-        "last_release": "2025-06-26"
+        "name": "chattts",
+        "version": "0.2.5",
+        "last_release": "2026-04-10"
       }
     },
     "glm-ocr": {
@@ -732,10 +683,87 @@
         "last_release": "2026-04-08"
       }
     },
+    "tiktoken": {
+      "pypi": {
+        "name": "tiktoken",
+        "version": "0.14.0",
+        "last_release": "2026-08-17"
+      }
+    },
+    "moshi": {
+      "pypi": {
+        "name": "moshi",
+        "version": "0.2.13",
+        "last_release": "2026-02-12"
+      }
+    },
+    "kokoro": {
+      "pypi": {
+        "name": "kokoro",
+        "version": "0.9.4",
+        "last_release": "2025-04-05"
+      }
+    },
+    "huggingface-sentence-transformers": {
+      "pypi": {
+        "name": "sentence-transformers",
+        "version": "6.3.0",
+        "last_release": "2026-11-11"
+      }
+    },
+    "whisper": {
+      "pypi": {
+        "name": "openai-whisper",
+        "version": "20250625",
+        "last_release": "2025-06-26"
+      }
+    },
+    "stanford-futuredata-colbert": {
+      "pypi": {
+        "name": "colbert-ai",
+        "version": "0.2.22",
+        "last_release": "2025-08-11"
+      }
+    },
+    "rf-detr": {
+      "pypi": {
+        "name": "rfdetr",
+        "version": "1.13.2",
+        "last_release": "2026-12-12"
+      }
+    },
+    "deezer-spleeter": {
+      "pypi": {
+        "name": "spleeter",
+        "version": "2.4.2",
+        "last_release": "2025-04-03"
+      }
+    },
+    "pymupdf": {
+      "pypi": {
+        "name": "pymupdf",
+        "version": "2.2",
+        "last_release": "2026-11-25"
+      }
+    },
     "567-labs-instructor": {
       "pypi": {
         "name": "instructor",
         "version": "1.18.0",
+        "last_release": "2026-11-26"
+      }
+    },
+    "agentscope": {
+      "pypi": {
+        "name": "agentscope",
+        "version": "2.0.13",
+        "last_release": "2026-12-08"
+      }
+    },
+    "f5-tts": {
+      "pypi": {
+        "name": "f5-tts",
+        "version": "1.2.0",
         "last_release": "2026-11-26"
       }
     },
@@ -746,53 +774,39 @@
         "last_release": "2026-06-30"
       }
     },
-    "kokoro": {
-      "pypi": {
-        "name": "kokoro",
-        "version": "0.9.4",
-        "last_release": "2025-04-05"
-      }
-    },
-    "autogluon-autogluon": {
-      "pypi": {
-        "name": "autogluon.tabular",
-        "version": "1.6.3",
-        "last_release": "2026-09-18"
-      }
-    },
-    "moshi": {
-      "pypi": {
-        "name": "moshi",
-        "version": "0.2.13",
-        "last_release": "2026-02-12"
-      }
-    },
-    "rf-detr": {
-      "pypi": {
-        "name": "rfdetr",
-        "version": "1.13.2",
-        "last_release": "2026-12-12"
-      }
-    },
-    "agentscope": {
-      "pypi": {
-        "name": "agentscope",
-        "version": "2.0.13",
-        "last_release": "2026-12-08"
-      }
-    },
-    "stanford-futuredata-colbert": {
-      "pypi": {
-        "name": "colbert-ai",
-        "version": "0.2.22",
-        "last_release": "2025-08-11"
-      }
-    },
     "autogpt": {
       "pypi": {
         "name": "autogpt",
         "version": "0.0.1",
         "last_release": "2026-10-03"
+      }
+    },
+    "camel-ai": {
+      "pypi": {
+        "name": "camel-ai",
+        "version": "0.2.90",
+        "last_release": "2026-03-22"
+      }
+    },
+    "coqui-tts": {
+      "pypi": {
+        "name": "TTS",
+        "version": "0.22.0",
+        "last_release": "2023-12-12"
+      }
+    },
+    "crewai": {
+      "pypi": {
+        "name": "crewai",
+        "version": "1.15.52",
+        "last_release": "2026-12-11"
+      }
+    },
+    "dbt-labs-dbt": {
+      "pypi": {
+        "name": "dbt-core",
+        "version": "1.12.8",
+        "last_release": "2026-12-02"
       }
     },
     "catboost-catboost": {
@@ -809,34 +823,6 @@
         "last_release": "2026-10-27"
       }
     },
-    "crewai": {
-      "pypi": {
-        "name": "crewai",
-        "version": "1.15.52",
-        "last_release": "2026-12-11"
-      }
-    },
-    "dmlc-xgboost": {
-      "pypi": {
-        "name": "xgboost",
-        "version": "3.4.1",
-        "last_release": "2026-08-15"
-      }
-    },
-    "camel-ai": {
-      "pypi": {
-        "name": "camel-ai",
-        "version": "0.2.90",
-        "last_release": "2026-03-22"
-      }
-    },
-    "dbt-labs-dbt": {
-      "pypi": {
-        "name": "dbt-core",
-        "version": "1.12.8",
-        "last_release": "2026-12-02"
-      }
-    },
     "dspy": {
       "pypi": {
         "name": "dspy",
@@ -844,39 +830,11 @@
         "last_release": "2026-11-10"
       }
     },
-    "aimhubio-aim": {
+    "dmlc-xgboost": {
       "pypi": {
-        "name": "aim",
-        "version": "3.29.1",
-        "last_release": "2025-05-08"
-      }
-    },
-    "coqui-tts": {
-      "pypi": {
-        "name": "TTS",
-        "version": "0.22.0",
-        "last_release": "2023-12-12"
-      }
-    },
-    "explosion-spacy": {
-      "pypi": {
-        "name": "spacy",
-        "version": "3.8.21",
-        "last_release": "2026-12-09"
-      }
-    },
-    "flue": {
-      "npm": {
-        "name": "@flue/runtime",
-        "version": "2.3.1",
-        "last_release": "2026-11-18"
-      }
-    },
-    "google-adk": {
-      "pypi": {
-        "name": "google-adk",
-        "version": "2.16.1",
-        "last_release": "2026-12-10"
+        "name": "xgboost",
+        "version": "3.4.1",
+        "last_release": "2026-08-15"
       }
     },
     "espnet": {
@@ -893,18 +851,11 @@
         "last_release": "2020-06-12"
       }
     },
-    "h2oai-h2o-3": {
-      "pypi": {
-        "name": "h2o",
-        "version": "3.48.0.1",
-        "last_release": "2026-11-27"
-      }
-    },
-    "hf-diffusers": {
-      "pypi": {
-        "name": "diffusers",
-        "version": "0.43.0",
-        "last_release": "2026-11-12"
+    "zerox": {
+      "npm": {
+        "name": "zerox",
+        "version": "1.1.20",
+        "last_release": "2025-05-20"
       }
     },
     "funasr": {
@@ -914,11 +865,11 @@
         "last_release": "2026-11-23"
       }
     },
-    "huggingface-transformers": {
+    "google-adk": {
       "pypi": {
-        "name": "transformers",
-        "version": "5.27.1",
-        "last_release": "2026-12-11"
+        "name": "google-adk",
+        "version": "2.16.1",
+        "last_release": "2026-12-10"
       }
     },
     "google-brax": {
@@ -928,18 +879,11 @@
         "last_release": "2026-03-15"
       }
     },
-    "kornia-kornia": {
+    "aimhubio-aim": {
       "pypi": {
-        "name": "kornia",
-        "version": "0.9.2",
-        "last_release": "2026-11-16"
-      }
-    },
-    "google-research-scenic": {
-      "pypi": {
-        "name": "scenic",
-        "version": "3.1.1",
-        "last_release": "2026-05-07"
+        "name": "aim",
+        "version": "3.29.1",
+        "last_release": "2025-05-08"
       }
     },
     "google-flax": {
@@ -949,11 +893,25 @@
         "last_release": "2026-10-27"
       }
     },
-    "lightgbm-org-lightgbm": {
+    "flue": {
+      "npm": {
+        "name": "@flue/runtime",
+        "version": "2.3.1",
+        "last_release": "2026-11-18"
+      }
+    },
+    "h2oai-h2o-3": {
       "pypi": {
-        "name": "lightgbm",
-        "version": "4.7.0",
-        "last_release": "2026-07-18"
+        "name": "h2o",
+        "version": "3.48.0.1",
+        "last_release": "2026-11-27"
+      }
+    },
+    "google-research-scenic": {
+      "pypi": {
+        "name": "scenic",
+        "version": "3.1.1",
+        "last_release": "2026-05-07"
       }
     },
     "haystack": {
@@ -963,18 +921,18 @@
         "last_release": "2017-07-03"
       }
     },
+    "hf-diffusers": {
+      "pypi": {
+        "name": "diffusers",
+        "version": "0.43.0",
+        "last_release": "2026-11-12"
+      }
+    },
     "kedro": {
       "pypi": {
         "name": "kedro",
         "version": "1.9.0",
         "last_release": "2026-12-07"
-      }
-    },
-    "langgraph": {
-      "pypi": {
-        "name": "langgraph",
-        "version": "1.3.3",
-        "last_release": "2026-12-12"
       }
     },
     "kiln": {
@@ -984,11 +942,39 @@
         "last_release": "2026-12-03"
       }
     },
-    "jina-serve": {
+    "huggingface-transformers": {
       "pypi": {
-        "name": "jina",
-        "version": "3.34.0",
-        "last_release": "2025-03-24"
+        "name": "transformers",
+        "version": "5.27.1",
+        "last_release": "2026-12-11"
+      }
+    },
+    "autogluon-autogluon": {
+      "pypi": {
+        "name": "autogluon.tabular",
+        "version": "1.6.3",
+        "last_release": "2026-09-18"
+      }
+    },
+    "explosion-spacy": {
+      "pypi": {
+        "name": "spacy",
+        "version": "3.8.21",
+        "last_release": "2026-12-09"
+      }
+    },
+    "lightgbm-org-lightgbm": {
+      "pypi": {
+        "name": "lightgbm",
+        "version": "4.7.0",
+        "last_release": "2026-07-18"
+      }
+    },
+    "kornia-kornia": {
+      "pypi": {
+        "name": "kornia",
+        "version": "0.9.2",
+        "last_release": "2026-11-16"
       }
     },
     "lightagent": {
@@ -998,11 +984,32 @@
         "last_release": "2026-11-15"
       }
     },
+    "langgraph": {
+      "pypi": {
+        "name": "langgraph",
+        "version": "1.3.3",
+        "last_release": "2026-12-12"
+      }
+    },
     "livekit-agents": {
       "pypi": {
         "name": "livekit-agents",
-        "version": "1.9.2",
-        "last_release": "2026-12-10"
+        "version": "1.9.3",
+        "last_release": "2026-12-14"
+      }
+    },
+    "ludwig": {
+      "pypi": {
+        "name": "ludwig",
+        "version": "0.17.12",
+        "last_release": "2026-12-05"
+      }
+    },
+    "metagpt": {
+      "pypi": {
+        "name": "metagpt",
+        "version": "0.8.2",
+        "last_release": "2025-03-09"
       }
     },
     "microsoft-nni": {
@@ -1019,32 +1026,11 @@
         "last_release": "2026-11-06"
       }
     },
-    "ludwig": {
-      "pypi": {
-        "name": "ludwig",
-        "version": "0.17.12",
-        "last_release": "2026-12-05"
-      }
-    },
     "open-mmlab-mmcv": {
       "pypi": {
         "name": "mmcv",
         "version": "2.2.0",
         "last_release": "2024-04-24"
-      }
-    },
-    "metagpt": {
-      "pypi": {
-        "name": "metagpt",
-        "version": "0.8.2",
-        "last_release": "2025-03-09"
-      }
-    },
-    "opencv-opencv": {
-      "pypi": {
-        "name": "opencv-python-headless",
-        "version": "5.1.0.95",
-        "last_release": "2026-11-17"
       }
     },
     "ml-explore-mlx": {
@@ -1054,11 +1040,102 @@
         "last_release": "2026-11-25"
       }
     },
+    "jina-serve": {
+      "pypi": {
+        "name": "jina",
+        "version": "3.34.0",
+        "last_release": "2025-03-24"
+      }
+    },
+    "openhands": {
+      "pypi": {
+        "name": "openhands",
+        "version": "1.16.0",
+        "last_release": "2026-05-08"
+      }
+    },
+    "opencv-opencv": {
+      "pypi": {
+        "name": "opencv-python-headless",
+        "version": "5.1.0.95",
+        "last_release": "2026-11-17"
+      }
+    },
     "paddlespeech": {
       "pypi": {
         "name": "paddlespeech",
         "version": "1.5.0",
         "last_release": "2025-05-23"
+      }
+    },
+    "paddlex": {
+      "pypi": {
+        "name": "paddlex",
+        "version": "3.8.0",
+        "last_release": "2026-12-02"
+      }
+    },
+    "pipecat": {
+      "pypi": {
+        "name": "pipecat-ai",
+        "version": "1.18.0",
+        "last_release": "2026-12-05"
+      }
+    },
+    "pocketflow": {
+      "pypi": {
+        "name": "pocketflow",
+        "version": "0.0.3",
+        "last_release": "2025-07-28"
+      }
+    },
+    "pyannote-pyannote-audio": {
+      "pypi": {
+        "name": "pyannote-audio",
+        "version": "4.2.0",
+        "last_release": "2026-12-03"
+      }
+    },
+    "polyaxon-polyaxon": {
+      "pypi": {
+        "name": "polyaxon",
+        "version": "2.22.0",
+        "last_release": "2026-12-05"
+      }
+    },
+    "pyod": {
+      "pypi": {
+        "name": "pyod",
+        "version": "3.6.9",
+        "last_release": "2026-11-22"
+      }
+    },
+    "pydantic-ai": {
+      "pypi": {
+        "name": "pydantic-ai",
+        "version": "2.81.0",
+        "last_release": "2026-12-11"
+      }
+    },
+    "pytorch-audio": {
+      "pypi": {
+        "name": "torchaudio",
+        "version": "2.11.1",
+        "last_release": "2026-10-28"
+      }
+    },
+    "pyspur": {
+      "pypi": {
+        "name": "pyspur",
+        "version": "0.1.18",
+        "last_release": "2025-03-25"
+      }
+    },
+    "pytorch-vision": {
+      "pypi": {
+        "name": "torchvision",
+        "version": "0.29.2",
+        "last_release": "2026-10-28"
       }
     },
     "caveman": {
@@ -1073,53 +1150,11 @@
         "last_release": "2026-11-22"
       }
     },
-    "pipecat": {
+    "smolagents": {
       "pypi": {
-        "name": "pipecat-ai",
-        "version": "1.18.0",
-        "last_release": "2026-12-05"
-      }
-    },
-    "polyaxon-polyaxon": {
-      "pypi": {
-        "name": "polyaxon",
-        "version": "2.22.0",
-        "last_release": "2026-12-05"
-      }
-    },
-    "openhands": {
-      "pypi": {
-        "name": "openhands",
-        "version": "1.16.0",
-        "last_release": "2026-05-08"
-      }
-    },
-    "pyannote-pyannote-audio": {
-      "pypi": {
-        "name": "pyannote-audio",
-        "version": "4.2.0",
-        "last_release": "2026-12-03"
-      }
-    },
-    "pydantic-ai": {
-      "pypi": {
-        "name": "pydantic-ai",
-        "version": "2.81.0",
-        "last_release": "2026-12-11"
-      }
-    },
-    "pyod": {
-      "pypi": {
-        "name": "pyod",
-        "version": "3.6.9",
-        "last_release": "2026-11-22"
-      }
-    },
-    "paddlex": {
-      "pypi": {
-        "name": "paddlex",
-        "version": "3.8.0",
-        "last_release": "2026-12-02"
+        "name": "smolagents",
+        "version": "1.26.0",
+        "last_release": "2026-05-29"
       }
     },
     "ponytail": {
@@ -1129,60 +1164,11 @@
         "last_release": "2026-12-12"
       }
     },
-    "openscience": {
-      "npm": {
-        "name": "@synsci/openscience",
-        "version": "2.0.154",
-        "last_release": "2026-11-28"
-      }
-    },
-    "semantic-kernel": {
+    "speech-to-speech": {
       "pypi": {
-        "name": "semantic-kernel",
-        "version": "1.48.0",
-        "last_release": "2026-12-08"
-      }
-    },
-    "pytorch-audio": {
-      "pypi": {
-        "name": "torchaudio",
-        "version": "2.11.1",
-        "last_release": "2026-10-28"
-      }
-    },
-    "pocketflow": {
-      "pypi": {
-        "name": "pocketflow",
-        "version": "0.0.3",
-        "last_release": "2025-07-28"
-      }
-    },
-    "smolagents": {
-      "pypi": {
-        "name": "smolagents",
-        "version": "1.26.0",
-        "last_release": "2026-05-29"
-      }
-    },
-    "pytorch-vision": {
-      "pypi": {
-        "name": "torchvision",
-        "version": "0.29.2",
-        "last_release": "2026-10-28"
-      }
-    },
-    "scikit-learn-scikit-learn": {
-      "pypi": {
-        "name": "scikit-learn",
-        "version": "1.10.0",
-        "last_release": "2026-12-09"
-      }
-    },
-    "shap-shap": {
-      "pypi": {
-        "name": "shap",
-        "version": "0.54.1",
-        "last_release": "2026-10-16"
+        "name": "speech-to-speech",
+        "version": "1.1.0",
+        "last_release": "2026-10-20"
       }
     },
     "speechbrain": {
@@ -1192,53 +1178,25 @@
         "last_release": "2026-10-14"
       }
     },
-    "txtai": {
+    "shap-shap": {
       "pypi": {
-        "name": "txtai",
-        "version": "9.15.0",
-        "last_release": "2026-11-23"
+        "name": "shap",
+        "version": "0.54.1",
+        "last_release": "2026-10-16"
       }
     },
-    "tensorflow-tensorflow": {
+    "semantic-kernel": {
       "pypi": {
-        "name": "tensorflow",
-        "version": "2.22.0",
-        "last_release": "2026-11-30"
+        "name": "semantic-kernel",
+        "version": "1.48.0",
+        "last_release": "2026-12-08"
       }
     },
-    "ultralytics-yolo": {
+    "scikit-learn-scikit-learn": {
       "pypi": {
-        "name": "ultralytics",
-        "version": "8.4.236",
-        "last_release": "2026-12-12"
-      }
-    },
-    "pyspur": {
-      "pypi": {
-        "name": "pyspur",
-        "version": "0.1.18",
-        "last_release": "2025-03-25"
-      }
-    },
-    "toon": {
-      "npm": {
-        "name": "@toon-format/toon",
-        "version": "4.4.0",
-        "last_release": "2026-10-08"
-      }
-    },
-    "9router": {
-      "npm": {
-        "name": "9router",
-        "version": "0.6.2",
-        "last_release": "2026-12-13"
-      }
-    },
-    "flashinfer-ai-flashinfer": {
-      "pypi": {
-        "name": "flashinfer-python",
-        "version": "0.7.7",
-        "last_release": "2026-12-10"
+        "name": "scikit-learn",
+        "version": "1.10.0",
+        "last_release": "2026-12-09"
       }
     },
     "shibing624-pycorrector": {
@@ -1248,74 +1206,11 @@
         "last_release": "2026-07-25"
       }
     },
-    "speech-to-speech": {
+    "txtai": {
       "pypi": {
-        "name": "speech-to-speech",
-        "version": "1.1.0",
-        "last_release": "2026-10-20"
-      }
-    },
-    "gptcache": {
-      "pypi": {
-        "name": "gptcache",
-        "version": "0.1.44",
-        "last_release": "2024-08-01"
-      }
-    },
-    "taipy": {
-      "pypi": {
-        "name": "taipy",
-        "version": "4.1.1",
-        "last_release": "2026-02-16"
-      }
-    },
-    "hf-optimum": {
-      "pypi": {
-        "name": "optimum",
-        "version": "2.3.1",
-        "last_release": "2026-12-02"
-      }
-    },
-    "ktransformers": {
-      "pypi": {
-        "name": "ktransformers",
-        "version": "0.7.2",
-        "last_release": "2026-10-15"
-      }
-    },
-    "mindee-doctr": {
-      "pypi": {
-        "name": "python-doctr",
-        "version": "1.2.0",
-        "last_release": "2026-11-24"
-      }
-    },
-    "nvidia-tensorrt": {
-      "pypi": {
-        "name": "tensorrt",
-        "version": "11.5.0.63",
-        "last_release": "2026-11-17"
-      }
-    },
-    "huggingface-transformers-js": {
-      "npm": {
-        "name": "@huggingface/transformers",
-        "version": "4.3.2",
-        "last_release": "2026-10-27"
-      }
-    },
-    "vercel-ai-sdk": {
-      "npm": {
-        "name": "ai",
-        "version": "7.1.5",
-        "last_release": "2026-12-12"
-      }
-    },
-    "exllamav2": {
-      "pypi": {
-        "name": "exllamav2",
-        "version": "0.3.2",
-        "last_release": "2025-07-14"
+        "name": "txtai",
+        "version": "9.15.0",
+        "last_release": "2026-11-23"
       }
     },
     "airllm": {
@@ -1325,11 +1220,32 @@
         "last_release": "2026-11-23"
       }
     },
-    "litserve": {
+    "taipy": {
       "pypi": {
-        "name": "litserve",
-        "version": "0.2.19",
-        "last_release": "2026-09-09"
+        "name": "taipy",
+        "version": "4.1.1",
+        "last_release": "2026-02-16"
+      }
+    },
+    "exllamav2": {
+      "pypi": {
+        "name": "exllamav2",
+        "version": "0.3.2",
+        "last_release": "2025-07-14"
+      }
+    },
+    "tensorflow-tensorflow": {
+      "pypi": {
+        "name": "tensorflow",
+        "version": "2.22.0",
+        "last_release": "2026-11-30"
+      }
+    },
+    "toon": {
+      "npm": {
+        "name": "@toon-format/toon",
+        "version": "4.4.0",
+        "last_release": "2026-10-08"
       }
     },
     "google-ai-edge-mediapipe": {
@@ -1339,6 +1255,55 @@
         "last_release": "2026-12-11"
       }
     },
+    "ultralytics-yolo": {
+      "pypi": {
+        "name": "ultralytics",
+        "version": "8.4.239",
+        "last_release": "2026-12-14"
+      }
+    },
+    "flashinfer-ai-flashinfer": {
+      "pypi": {
+        "name": "flashinfer-python",
+        "version": "0.7.7",
+        "last_release": "2026-12-10"
+      }
+    },
+    "gptcache": {
+      "pypi": {
+        "name": "gptcache",
+        "version": "0.1.44",
+        "last_release": "2024-08-01"
+      }
+    },
+    "ktransformers": {
+      "pypi": {
+        "name": "ktransformers",
+        "version": "0.7.2",
+        "last_release": "2026-10-15"
+      }
+    },
+    "hf-optimum": {
+      "pypi": {
+        "name": "optimum",
+        "version": "2.3.1",
+        "last_release": "2026-12-02"
+      }
+    },
+    "litserve": {
+      "pypi": {
+        "name": "litserve",
+        "version": "0.2.19",
+        "last_release": "2026-09-09"
+      }
+    },
+    "mindee-doctr": {
+      "pypi": {
+        "name": "python-doctr",
+        "version": "1.2.0",
+        "last_release": "2026-11-24"
+      }
+    },
     "onnx-onnx": {
       "pypi": {
         "name": "onnx",
@@ -1346,11 +1311,11 @@
         "last_release": "2026-10-06"
       }
     },
-    "speechrecognition": {
+    "nvidia-tensorrt": {
       "pypi": {
-        "name": "SpeechRecognition",
-        "version": "3.18.0",
-        "last_release": "2026-11-29"
+        "name": "tensorrt",
+        "version": "11.5.0.63",
+        "last_release": "2026-11-17"
       }
     },
     "nvidia-transformerengine": {
@@ -1360,11 +1325,11 @@
         "last_release": "2026-11-10"
       }
     },
-    "openvino": {
-      "pypi": {
-        "name": "openvino",
-        "version": "2026.5.1",
-        "last_release": "2026-12-09"
+    "huggingface-transformers-js": {
+      "npm": {
+        "name": "@huggingface/transformers",
+        "version": "4.3.2",
+        "last_release": "2026-10-27"
       }
     },
     "onnxruntime": {
@@ -1374,60 +1339,25 @@
         "last_release": "2026-11-13"
       }
     },
-    "vllm": {
-      "pypi": {
-        "name": "vllm",
-        "version": "0.35.0",
-        "last_release": "2026-12-08"
-      }
-    },
-    "hiyouga-llamafactory": {
-      "pypi": {
-        "name": "llamafactory",
-        "version": "0.9.5",
-        "last_release": "2026-05-30"
-      }
-    },
-    "sherpa-onnx": {
-      "pypi": {
-        "name": "sherpa-onnx",
-        "version": "2.0.4",
-        "last_release": "2026-12-09"
-      }
-    },
-    "mlx-tune": {
-      "pypi": {
-        "name": "mlx-tune",
-        "version": "0.6.0",
-        "last_release": "2026-06-23"
-      }
-    },
-    "ms-swift": {
-      "pypi": {
-        "name": "ms-swift",
-        "version": "4.6.2",
-        "last_release": "2026-12-07"
-      }
-    },
-    "optuna-optuna": {
-      "pypi": {
-        "name": "optuna",
-        "version": "5.1.0",
-        "last_release": "2026-11-16"
-      }
-    },
-    "torchtitan": {
-      "pypi": {
-        "name": "torchtitan",
-        "version": "0.4.0",
-        "last_release": "2026-10-28"
-      }
-    },
     "snakers4-silero-vad": {
       "pypi": {
         "name": "silero-vad",
         "version": "6.3",
         "last_release": "2026-11-23"
+      }
+    },
+    "openvino": {
+      "pypi": {
+        "name": "openvino",
+        "version": "2026.5.1",
+        "last_release": "2026-12-09"
+      }
+    },
+    "speechrecognition": {
+      "pypi": {
+        "name": "SpeechRecognition",
+        "version": "3.18.0",
+        "last_release": "2026-11-29"
       }
     },
     "tensorrt-llm": {
@@ -1444,18 +1374,25 @@
         "last_release": "2022-12-14"
       }
     },
-    "crawl4ai-tool": {
+    "vllm": {
       "pypi": {
-        "name": "Crawl4AI",
-        "version": "0.9.6",
-        "last_release": "2026-11-20"
+        "name": "vllm",
+        "version": "0.35.0",
+        "last_release": "2026-12-08"
       }
     },
-    "dlt": {
+    "hiyouga-llamafactory": {
       "pypi": {
-        "name": "dlt",
-        "version": "1.33.0",
-        "last_release": "2026-12-02"
+        "name": "llamafactory",
+        "version": "0.9.5",
+        "last_release": "2026-05-30"
+      }
+    },
+    "9router": {
+      "npm": {
+        "name": "9router",
+        "version": "0.6.2",
+        "last_release": "2026-12-13"
       }
     },
     "openrlhf": {
@@ -1465,6 +1402,13 @@
         "last_release": "2026-11-27"
       }
     },
+    "optuna-optuna": {
+      "pypi": {
+        "name": "optuna",
+        "version": "5.1.0",
+        "last_release": "2026-11-16"
+      }
+    },
     "oumi": {
       "pypi": {
         "name": "oumi",
@@ -1472,11 +1416,18 @@
         "last_release": "2026-12-07"
       }
     },
-    "faiss": {
+    "torchtitan": {
       "pypi": {
-        "name": "faiss-cpu",
-        "version": "1.16.1",
-        "last_release": "2026-12-04"
+        "name": "torchtitan",
+        "version": "0.4.0",
+        "last_release": "2026-10-28"
+      }
+    },
+    "vercel-ai-sdk": {
+      "npm": {
+        "name": "ai",
+        "version": "7.1.5",
+        "last_release": "2026-12-12"
       }
     },
     "s3prl-s3prl": {
@@ -1484,13 +1435,6 @@
         "name": "s3prl",
         "version": "0.4.18",
         "last_release": "2025-06-13"
-      }
-    },
-    "olmocr": {
-      "pypi": {
-        "name": "olmocr",
-        "version": "0.4.27",
-        "last_release": "2026-03-12"
       }
     },
     "argilla": {
@@ -1507,11 +1451,32 @@
         "last_release": "2026-11-16"
       }
     },
+    "sherpa-onnx": {
+      "pypi": {
+        "name": "sherpa-onnx",
+        "version": "2.0.4",
+        "last_release": "2026-12-09"
+      }
+    },
     "docetl": {
       "pypi": {
         "name": "docetl",
         "version": "0.3.0",
         "last_release": "2026-06-17"
+      }
+    },
+    "crawl4ai-tool": {
+      "pypi": {
+        "name": "Crawl4AI",
+        "version": "0.9.6",
+        "last_release": "2026-11-20"
+      }
+    },
+    "dlt": {
+      "pypi": {
+        "name": "dlt",
+        "version": "1.33.0",
+        "last_release": "2026-12-02"
       }
     },
     "gitingest": {
@@ -1521,11 +1486,11 @@
         "last_release": "2025-07-31"
       }
     },
-    "browserbase": {
-      "npm": {
-        "name": "@browserbasehq/stagehand",
-        "version": "4.5.0",
-        "last_release": "2026-11-25"
+    "faiss": {
+      "pypi": {
+        "name": "faiss-cpu",
+        "version": "1.16.1",
+        "last_release": "2026-12-04"
       }
     },
     "marqo": {
@@ -1535,11 +1500,11 @@
         "last_release": "2026-05-13"
       }
     },
-    "tavily": {
+    "olmocr": {
       "pypi": {
-        "name": "tavily-python",
-        "version": "0.8.5",
-        "last_release": "2026-10-06"
+        "name": "olmocr",
+        "version": "0.4.27",
+        "last_release": "2026-03-12"
       }
     },
     "great-expectations": {
@@ -1549,11 +1514,32 @@
         "last_release": "2026-11-12"
       }
     },
-    "scrapegraphai": {
+    "openscience": {
+      "npm": {
+        "name": "@synsci/openscience",
+        "version": "2.0.154",
+        "last_release": "2026-11-28"
+      }
+    },
+    "ragatouille": {
       "pypi": {
-        "name": "scrapegraphai",
-        "version": "2.3.1",
+        "name": "RAGatouille",
+        "version": "0.0.9.post2",
+        "last_release": "2025-05-19"
+      }
+    },
+    "tavily": {
+      "pypi": {
+        "name": "tavily-python",
+        "version": "0.8.5",
         "last_release": "2026-10-06"
+      }
+    },
+    "browserbase": {
+      "npm": {
+        "name": "@browserbasehq/stagehand",
+        "version": "4.5.0",
+        "last_release": "2026-11-25"
       }
     },
     "trafilatura": {
@@ -1570,27 +1556,6 @@
         "last_release": "2026-10-06"
       }
     },
-    "ragatouille": {
-      "pypi": {
-        "name": "RAGatouille",
-        "version": "0.0.9.post2",
-        "last_release": "2025-05-19"
-      }
-    },
-    "chainlit": {
-      "pypi": {
-        "name": "chainlit",
-        "version": "2.12.0",
-        "last_release": "2026-08-25"
-      }
-    },
-    "puppeteer": {
-      "npm": {
-        "name": "puppeteer",
-        "version": "26.1.0",
-        "last_release": "2026-12-09"
-      }
-    },
     "adalflow": {
       "pypi": {
         "name": "adalflow",
@@ -1605,11 +1570,25 @@
         "last_release": "2025-06-27"
       }
     },
-    "cline": {
+    "chainlit": {
+      "pypi": {
+        "name": "chainlit",
+        "version": "2.12.0",
+        "last_release": "2026-08-25"
+      }
+    },
+    "scrapegraphai": {
+      "pypi": {
+        "name": "scrapegraphai",
+        "version": "2.3.1",
+        "last_release": "2026-10-06"
+      }
+    },
+    "puppeteer": {
       "npm": {
-        "name": "cline",
-        "version": "3.0.76",
-        "last_release": "2026-11-26"
+        "name": "puppeteer",
+        "version": "26.1.0",
+        "last_release": "2026-12-09"
       }
     },
     "headroom": {
@@ -1619,58 +1598,11 @@
         "last_release": "2026-12-09"
       }
     },
-    "mesop": {
-      "pypi": {
-        "name": "mesop",
-        "version": "1.3.7",
-        "last_release": "2026-09-26"
-      }
-    },
-    "langfuse-prompts": {
-      "pypi": {
-        "name": "langfuse",
-        "version": "5.3.0",
-        "last_release": "2026-12-02"
-      }
-    },
-    "langsmith-hub": {
-      "pypi": {
-        "name": "langsmith",
-        "version": "0.16.12",
-        "last_release": "2026-12-10"
-      }
-    },
-    "repomix": {
+    "cline": {
       "npm": {
-        "name": "repomix",
-        "version": "1.19.0",
-        "last_release": "2026-11-08"
-      }
-    },
-    "playwright": {
-      "pypi": {
-        "name": "playwright",
-        "version": "1.66.0",
-        "last_release": "2026-12-10"
-      },
-      "npm": {
-        "name": "@playwright/test",
-        "version": "1.66.0",
-        "last_release": "2026-12-10"
-      }
-    },
-    "promptlayer": {
-      "pypi": {
-        "name": "promptlayer",
-        "version": "1.5.17",
-        "last_release": "2026-10-29"
-      }
-    },
-    "marimo": {
-      "pypi": {
-        "name": "marimo",
-        "version": "0.26.1",
-        "last_release": "2026-12-03"
+        "name": "cline",
+        "version": "3.0.76",
+        "last_release": "2026-11-26"
       }
     },
     "baml": {
@@ -1685,6 +1617,34 @@
         "last_release": "2026-10-28"
       }
     },
+    "langfuse-prompts": {
+      "pypi": {
+        "name": "langfuse",
+        "version": "5.3.0",
+        "last_release": "2026-12-02"
+      }
+    },
+    "mesop": {
+      "pypi": {
+        "name": "mesop",
+        "version": "1.3.7",
+        "last_release": "2026-09-26"
+      }
+    },
+    "langsmith-hub": {
+      "pypi": {
+        "name": "langsmith",
+        "version": "0.16.12",
+        "last_release": "2026-12-10"
+      }
+    },
+    "marimo": {
+      "pypi": {
+        "name": "marimo",
+        "version": "0.26.1",
+        "last_release": "2026-12-03"
+      }
+    },
     "gemini-cli": {
       "npm": {
         "name": "@google/gemini-cli",
@@ -1692,18 +1652,11 @@
         "last_release": "2026-12-08"
       }
     },
-    "tencentdb-agent-memory": {
-      "npm": {
-        "name": "@tencentdb-agent-memory/memory-tencentdb",
-        "version": "1.0.3",
-        "last_release": "2026-09-22"
-      }
-    },
-    "prompty": {
-      "npm": {
-        "name": "@prompty/core",
-        "version": "2.1.0",
-        "last_release": "2026-10-21"
+    "promptlayer": {
+      "pypi": {
+        "name": "promptlayer",
+        "version": "1.5.17",
+        "last_release": "2026-10-29"
       }
     },
     "vellum": {
@@ -1720,11 +1673,16 @@
         "last_release": "2026-05-14"
       }
     },
-    "agentops": {
+    "playwright": {
       "pypi": {
-        "name": "agentops",
-        "version": "0.4.21",
-        "last_release": "2025-08-29"
+        "name": "playwright",
+        "version": "1.66.0",
+        "last_release": "2026-12-10"
+      },
+      "npm": {
+        "name": "@playwright/test",
+        "version": "1.66.0",
+        "last_release": "2026-12-10"
       }
     },
     "deepchecks": {
@@ -1734,74 +1692,18 @@
         "last_release": "2024-12-15"
       }
     },
-    "giskard": {
+    "agentops": {
       "pypi": {
-        "name": "giskard",
-        "version": "3.0.1",
-        "last_release": "2026-10-02"
+        "name": "agentops",
+        "version": "0.4.21",
+        "last_release": "2025-08-29"
       }
     },
-    "inspect-ai": {
-      "pypi": {
-        "name": "inspect-ai",
-        "version": "0.3.297",
-        "last_release": "2026-12-09"
-      }
-    },
-    "evalscope": {
-      "pypi": {
-        "name": "evalscope",
-        "version": "1.15.1",
-        "last_release": "2026-11-28"
-      }
-    },
-    "nemo-guardrails": {
-      "pypi": {
-        "name": "nemoguardrails",
-        "version": "0.25.0",
-        "last_release": "2026-11-19"
-      }
-    },
-    "evidently": {
-      "pypi": {
-        "name": "evidently",
-        "version": "0.7.23",
-        "last_release": "2026-09-11"
-      }
-    },
-    "openai-codex-cli": {
+    "repomix": {
       "npm": {
-        "name": "@openai/codex",
-        "version": "0.177.4",
-        "last_release": "2026-12-12"
-      }
-    },
-    "openjudge": {
-      "pypi": {
-        "name": "py-openjudge",
-        "version": "0.2.5",
-        "last_release": "2026-11-10"
-      }
-    },
-    "llm-guard": {
-      "pypi": {
-        "name": "llm-guard",
-        "version": "0.3.16",
-        "last_release": "2025-05-19"
-      }
-    },
-    "garak": {
-      "pypi": {
-        "name": "garak",
-        "version": "0.18.0",
-        "last_release": "2026-12-04"
-      }
-    },
-    "lm-evaluation-harness": {
-      "pypi": {
-        "name": "lm-eval",
-        "version": "0.4.13",
-        "last_release": "2026-08-31"
+        "name": "repomix",
+        "version": "1.19.0",
+        "last_release": "2026-11-08"
       }
     },
     "galileo": {
@@ -1811,11 +1713,67 @@
         "last_release": "2026-10-14"
       }
     },
+    "garak": {
+      "pypi": {
+        "name": "garak",
+        "version": "0.18.0",
+        "last_release": "2026-12-04"
+      }
+    },
+    "giskard": {
+      "pypi": {
+        "name": "giskard",
+        "version": "3.0.1",
+        "last_release": "2026-10-02"
+      }
+    },
+    "evalscope": {
+      "pypi": {
+        "name": "evalscope",
+        "version": "1.15.1",
+        "last_release": "2026-11-28"
+      }
+    },
+    "evidently": {
+      "pypi": {
+        "name": "evidently",
+        "version": "0.7.23",
+        "last_release": "2026-09-11"
+      }
+    },
+    "inspect-ai": {
+      "pypi": {
+        "name": "inspect-ai",
+        "version": "0.3.297",
+        "last_release": "2026-12-09"
+      }
+    },
     "langwatch": {
       "pypi": {
         "name": "langwatch",
         "version": "2.2.0",
         "last_release": "2026-12-07"
+      }
+    },
+    "llm-guard": {
+      "pypi": {
+        "name": "llm-guard",
+        "version": "0.3.16",
+        "last_release": "2025-05-19"
+      }
+    },
+    "lm-evaluation-harness": {
+      "pypi": {
+        "name": "lm-eval",
+        "version": "0.4.13",
+        "last_release": "2026-08-31"
+      }
+    },
+    "nemo-guardrails": {
+      "pypi": {
+        "name": "nemoguardrails",
+        "version": "0.25.0",
+        "last_release": "2026-11-19"
       }
     },
     "ragas": {
@@ -1825,11 +1783,74 @@
         "last_release": "2026-11-14"
       }
     },
+    "openjudge": {
+      "pypi": {
+        "name": "py-openjudge",
+        "version": "0.2.5",
+        "last_release": "2026-11-10"
+      }
+    },
+    "prompty": {
+      "npm": {
+        "name": "@prompty/core",
+        "version": "2.1.0",
+        "last_release": "2026-10-21"
+      }
+    },
+    "rebuff": {
+      "pypi": {
+        "name": "rebuff",
+        "version": "0.1.1",
+        "last_release": "2024-01-20"
+      }
+    },
+    "uptrain": {
+      "pypi": {
+        "name": "uptrain",
+        "version": "0.7.1",
+        "last_release": "2024-05-14"
+      }
+    },
+    "tencentdb-agent-memory": {
+      "npm": {
+        "name": "@tencentdb-agent-memory/memory-tencentdb",
+        "version": "1.0.3",
+        "last_release": "2026-09-22"
+      }
+    },
+    "axolotl": {
+      "pypi": {
+        "name": "axolotl",
+        "version": "0.22.0",
+        "last_release": "2026-12-14"
+      }
+    },
+    "clearml": {
+      "pypi": {
+        "name": "clearml",
+        "version": "2.4.2",
+        "last_release": "2026-12-13"
+      }
+    },
+    "uqlm": {
+      "pypi": {
+        "name": "uqlm",
+        "version": "0.6.8",
+        "last_release": "2026-11-08"
+      }
+    },
     "accelerate": {
       "pypi": {
         "name": "accelerate",
         "version": "1.16.0",
         "last_release": "2026-11-16"
+      }
+    },
+    "cohere": {
+      "pypi": {
+        "name": "cohere",
+        "version": "7.3.2",
+        "last_release": "2026-11-19"
       }
     },
     "deepspeed": {
@@ -1839,25 +1860,11 @@
         "last_release": "2026-12-11"
       }
     },
-    "dvc": {
-      "pypi": {
-        "name": "dvc",
-        "version": "3.67.1",
-        "last_release": "2026-03-31"
-      }
-    },
     "fastembed": {
       "pypi": {
         "name": "fastembed",
-        "version": "0.9.1",
-        "last_release": "2026-10-24"
-      }
-    },
-    "clearml": {
-      "pypi": {
-        "name": "clearml",
-        "version": "2.4.2",
-        "last_release": "2026-12-13"
+        "version": "0.10.0",
+        "last_release": "2026-12-14"
       }
     },
     "groq": {
@@ -1874,18 +1881,18 @@
         "last_release": "2026-02-03"
       }
     },
-    "hugging-face-hub": {
-      "pypi": {
-        "name": "huggingface-hub",
-        "version": "2.7.0",
-        "last_release": "2026-12-10"
-      }
-    },
     "liger-kernel": {
       "pypi": {
         "name": "liger-kernel",
         "version": "0.8.6",
         "last_release": "2026-12-04"
+      }
+    },
+    "dvc": {
+      "pypi": {
+        "name": "dvc",
+        "version": "3.67.1",
+        "last_release": "2026-03-31"
       }
     },
     "llamafactory": {
@@ -1895,13 +1902,6 @@
         "last_release": "2026-05-30"
       }
     },
-    "rebuff": {
-      "pypi": {
-        "name": "rebuff",
-        "version": "0.1.1",
-        "last_release": "2024-01-20"
-      }
-    },
     "lm-format-enforcer": {
       "pypi": {
         "name": "lm-format-enforcer",
@@ -1909,32 +1909,25 @@
         "last_release": "2025-08-24"
       }
     },
-    "mlflow": {
+    "hugging-face-hub": {
       "pypi": {
-        "name": "mlflow",
-        "version": "3.18.1",
-        "last_release": "2026-12-09"
+        "name": "huggingface-hub",
+        "version": "2.7.0",
+        "last_release": "2026-12-10"
       }
     },
-    "axolotl": {
+    "peft": {
       "pypi": {
-        "name": "axolotl",
-        "version": "0.21.1",
-        "last_release": "2026-10-27"
+        "name": "peft",
+        "version": "0.22.0",
+        "last_release": "2026-11-19"
       }
     },
-    "uptrain": {
+    "openpipe-art": {
       "pypi": {
-        "name": "uptrain",
-        "version": "0.7.1",
-        "last_release": "2024-05-14"
-      }
-    },
-    "uqlm": {
-      "pypi": {
-        "name": "uqlm",
-        "version": "0.6.8",
-        "last_release": "2026-11-08"
+        "name": "openpipe-art",
+        "version": "0.5.24",
+        "last_release": "2026-11-04"
       }
     },
     "mlx-lm": {
@@ -1944,11 +1937,11 @@
         "last_release": "2026-10-16"
       }
     },
-    "peft": {
+    "mlflow": {
       "pypi": {
-        "name": "peft",
-        "version": "0.22.0",
-        "last_release": "2026-11-19"
+        "name": "mlflow",
+        "version": "3.18.1",
+        "last_release": "2026-12-09"
       }
     },
     "sentence-transformers": {
@@ -1965,11 +1958,11 @@
         "last_release": "2026-09-10"
       }
     },
-    "cohere": {
+    "together-ai": {
       "pypi": {
-        "name": "cohere",
-        "version": "7.3.2",
-        "last_release": "2026-11-19"
+        "name": "together",
+        "version": "3.7.0",
+        "last_release": "2026-12-11"
       }
     },
     "voyage-ai": {
@@ -1977,13 +1970,6 @@
         "name": "voyageai",
         "version": "0.6.1",
         "last_release": "2026-12-07"
-      }
-    },
-    "together-ai": {
-      "pypi": {
-        "name": "together",
-        "version": "3.7.0",
-        "last_release": "2026-12-11"
       }
     },
     "trl": {
@@ -2000,60 +1986,11 @@
         "last_release": "2026-12-12"
       }
     },
-    "agno": {
+    "composio": {
       "pypi": {
-        "name": "agno",
-        "version": "3.3.3",
-        "last_release": "2026-12-11"
-      }
-    },
-    "e2b": {
-      "pypi": {
-        "name": "e2b",
-        "version": "2.67.1",
-        "last_release": "2026-11-30"
-      }
-    },
-    "langflow": {
-      "pypi": {
-        "name": "langflow",
-        "version": "1.14.0",
-        "last_release": "2026-12-08"
-      }
-    },
-    "flowise": {
-      "npm": {
-        "name": "flowise",
-        "version": "3.1.4",
-        "last_release": "2026-07-29"
-      }
-    },
-    "openpipe-art": {
-      "pypi": {
-        "name": "openpipe-art",
-        "version": "0.5.24",
-        "last_release": "2026-11-04"
-      }
-    },
-    "promptflow": {
-      "pypi": {
-        "name": "promptflow",
-        "version": "1.18.5",
-        "last_release": "2026-05-01"
-      }
-    },
-    "mem0": {
-      "pypi": {
-        "name": "mem0ai",
-        "version": "2.2.1",
-        "last_release": "2026-09-25"
-      }
-    },
-    "prefect": {
-      "pypi": {
-        "name": "prefect",
-        "version": "3.9.8",
-        "last_release": "2026-12-10"
+        "name": "composio",
+        "version": "0.36.1",
+        "last_release": "2026-12-14"
       }
     },
     "torchtune": {
@@ -2063,39 +2000,53 @@
         "last_release": "2025-04-07"
       }
     },
-    "strands-agents": {
-      "pypi": {
-        "name": "strands-agents",
-        "version": "1.69.0",
-        "last_release": "2026-12-03"
+    "openai-codex-cli": {
+      "npm": {
+        "name": "@openai/codex",
+        "version": "0.177.4",
+        "last_release": "2026-12-12"
       }
     },
-    "composio": {
+    "agno": {
       "pypi": {
-        "name": "composio",
-        "version": "0.36.0",
+        "name": "agno",
+        "version": "3.3.4",
+        "last_release": "2026-12-14"
+      }
+    },
+    "e2b": {
+      "pypi": {
+        "name": "e2b",
+        "version": "2.68.0",
+        "last_release": "2026-12-14"
+      }
+    },
+    "ms-swift": {
+      "pypi": {
+        "name": "ms-swift",
+        "version": "4.6.2",
+        "last_release": "2026-12-07"
+      }
+    },
+    "flowise": {
+      "npm": {
+        "name": "flowise",
+        "version": "3.1.4",
+        "last_release": "2026-07-29"
+      }
+    },
+    "promptflow": {
+      "pypi": {
+        "name": "promptflow",
+        "version": "1.18.5",
+        "last_release": "2026-05-01"
+      }
+    },
+    "langflow": {
+      "pypi": {
+        "name": "langflow",
+        "version": "1.14.0",
         "last_release": "2026-12-08"
-      }
-    },
-    "pydantic-ai-tool": {
-      "pypi": {
-        "name": "pydantic-ai",
-        "version": "2.81.0",
-        "last_release": "2026-12-11"
-      }
-    },
-    "anyscale": {
-      "pypi": {
-        "name": "anyscale",
-        "version": "0.26.123",
-        "last_release": "2026-12-10"
-      }
-    },
-    "fastapi": {
-      "pypi": {
-        "name": "fastapi",
-        "version": "0.168.0",
-        "last_release": "2026-12-11"
       }
     },
     "dagster": {
@@ -2105,11 +2056,18 @@
         "last_release": "2026-12-10"
       }
     },
-    "letta": {
-      "npm": {
-        "name": "@letta-ai/letta-code",
-        "version": "0.34.98",
-        "last_release": "2026-12-08"
+    "mem0": {
+      "pypi": {
+        "name": "mem0ai",
+        "version": "2.2.1",
+        "last_release": "2026-09-25"
+      }
+    },
+    "strands-agents": {
+      "pypi": {
+        "name": "strands-agents",
+        "version": "1.69.0",
+        "last_release": "2026-12-03"
       }
     },
     "cubesandbox": {
@@ -2126,6 +2084,27 @@
         "last_release": "2026-12-09"
       }
     },
+    "pydantic-ai-tool": {
+      "pypi": {
+        "name": "pydantic-ai",
+        "version": "2.81.0",
+        "last_release": "2026-12-11"
+      }
+    },
+    "anyscale": {
+      "pypi": {
+        "name": "anyscale",
+        "version": "0.26.124",
+        "last_release": "2026-12-14"
+      }
+    },
+    "fastapi": {
+      "pypi": {
+        "name": "fastapi",
+        "version": "0.168.1",
+        "last_release": "2026-12-14"
+      }
+    },
     "runpod": {
       "pypi": {
         "name": "runpod",
@@ -2140,6 +2119,20 @@
         "last_release": "2025-04-21"
       }
     },
+    "prefect": {
+      "pypi": {
+        "name": "prefect",
+        "version": "3.9.8",
+        "last_release": "2026-12-10"
+      }
+    },
+    "letta": {
+      "npm": {
+        "name": "@letta-ai/letta-code",
+        "version": "0.34.100",
+        "last_release": "2026-12-15"
+      }
+    },
     "zep": {
       "pypi": {
         "name": "zep-cloud",
@@ -2150,6 +2143,13 @@
         "name": "@getzep/zep-cloud",
         "version": "4.2.0",
         "last_release": "2026-11-24"
+      }
+    },
+    "mlx-tune": {
+      "pypi": {
+        "name": "mlx-tune",
+        "version": "0.6.0",
+        "last_release": "2026-06-23"
       }
     }
   }

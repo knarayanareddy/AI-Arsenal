@@ -19,8 +19,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 209
-trending_score: 32
+github_stars_last_30d: 3
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -39,8 +39,8 @@ tags:
   - evaluation
 maturity: production
 cost_model: open-source
-github_stars: 10122
-last_commit: '2026-11-22'
+github_stars: 10125
+last_commit: "2026-11-22"
 docs_url: https://pyod.readthedocs.io/
 phase: framework
 domain:

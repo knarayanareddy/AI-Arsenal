@@ -13,9 +13,9 @@ org_or_maintainer: "google-deepmind"
 tags: [vision, research, multimodal]
 maturity: alpha
 cost_model: open-source
-github_stars: 8866
-github_stars_last_30d: 270
-trending_score: 37
+github_stars: 8872
+github_stars_last_30d: 6
+trending_score: 15
 last_commit: "2026-12-10"
 docs_url: null
 demo_url: null

@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [llm, inference, reasoning, code-gen]
 maturity: production
 cost_model: open-source
-github_stars: 27811
-github_stars_last_30d: 513
-trending_score: 55
+github_stars: 27821
+github_stars_last_30d: 10
+trending_score: 16
 last_commit: "2026-01-09"
 docs_url: "https://github.com/QwenLM/Qwen3"
 demo_url: null

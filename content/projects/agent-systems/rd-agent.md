@@ -16,10 +16,10 @@ tags:
   - evaluation
 maturity: beta
 cost_model: open-source
-github_stars: 15713
-github_stars_last_30d: 1889
-trending_score: 55
-last_commit: '2026-12-10'
+github_stars: 15756
+github_stars_last_30d: 43
+trending_score: 18
+last_commit: "2026-12-10"
 docs_url: https://rdagent.readthedocs.io/en/latest/
 demo_url: null
 paper_url: https://arxiv.org/abs/2505.14738

@@ -21,8 +21,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 304
-trending_score: 39
+github_stars_last_30d: 3
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -43,8 +43,8 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 11982
-last_commit: '2026-11-25'
+github_stars: 11985
+last_commit: "2026-11-25"
 docs_url: https://speechbrain.github.io
 phase: framework
 domain:

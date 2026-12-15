@@ -13,9 +13,9 @@ org_or_maintainer: "polyaxon"
 tags: [orchestration]
 maturity: production
 cost_model: open-source
-github_stars: 3756
-github_stars_last_30d: 19
-trending_score: 17
+github_stars: 3757
+github_stars_last_30d: 1
+trending_score: 15
 last_commit: "2026-12-06"
 docs_url: "https://polyaxon.com"
 demo_url: null

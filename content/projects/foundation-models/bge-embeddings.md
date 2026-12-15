@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 12416
-github_stars_last_30d: 503
-trending_score: 55
-last_commit: '2026-10-27'
+github_stars: 12421
+github_stars_last_30d: 5
+trending_score: 15
+last_commit: "2026-10-27"
 docs_url: https://github.com/FlagOpen/FlagEmbedding
 demo_url: null
 paper_url: https://arxiv.org/abs/2402.03216

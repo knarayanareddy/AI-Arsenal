@@ -41,8 +41,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 7556
-last_commit: '2024-03-22'
+github_stars: 7554
+last_commit: "2024-03-22"
 docs_url: https://arxiv.org/abs/2106.09685
 phase: training-and-alignment
 domain:

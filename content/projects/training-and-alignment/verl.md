@@ -13,10 +13,10 @@ org_or_maintainer: "verl-project (initiated by ByteDance Seed)"
 tags: [alignment, fine-tuning, llm]
 maturity: production
 cost_model: open-source
-github_stars: 24543
-github_stars_last_30d: 536
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 24580
+github_stars_last_30d: 37
+trending_score: 18
+last_commit: "2026-12-15"
 docs_url: "https://verl.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2409.19256v2"

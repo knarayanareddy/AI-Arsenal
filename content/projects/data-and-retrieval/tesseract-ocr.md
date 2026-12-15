@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2639
-trending_score: 55
+github_stars_last_30d: 21
+trending_score: 17
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - data
 maturity: production
 cost_model: open-source
-github_stars: 77901
-last_commit: '2026-12-12'
+github_stars: 77922
+last_commit: "2026-12-14"
 docs_url: https://tesseract-ocr.github.io/
 phase: data-and-retrieval
 domain:

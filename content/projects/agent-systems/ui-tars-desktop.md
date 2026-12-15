@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 458
-trending_score: 52
+github_stars_last_30d: 0
+trending_score: 15
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -36,7 +36,7 @@ primary_language: TypeScript
 tags: [agents, vision, tool-use]
 maturity: beta
 cost_model: usage-based
-github_stars: 39601
+github_stars: 39597
 last_commit: "2026-10-09"
 docs_url: "https://agent-tars.com"
 phase: agent-system

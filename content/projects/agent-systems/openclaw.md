@@ -17,10 +17,10 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: self-hostable
-github_stars: 396068
-github_stars_last_30d: 7366
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 396190
+github_stars_last_30d: 122
+trending_score: 25
+last_commit: "2026-12-15"
 docs_url: https://github.com/openclaw/openclaw#readme
 demo_url: null
 paper_url: null

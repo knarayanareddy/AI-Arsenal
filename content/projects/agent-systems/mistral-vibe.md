@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 606
-trending_score: 55
+github_stars_last_30d: 8
+trending_score: 16
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -36,7 +36,7 @@ primary_language: Python
 tags: [code-gen, agents]
 maturity: beta
 cost_model: usage-based
-github_stars: 5622
+github_stars: 5630
 last_commit: "2026-12-11"
 docs_url: "https://github.com/mistralai/mistral-vibe#readme"
 phase: agent-system

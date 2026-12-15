@@ -12,9 +12,9 @@ primary_language: Python
 tags: [agents, llm]
 maturity: alpha
 cost_model: open-source
-github_stars: 4551
-github_stars_last_30d: 994
-trending_score: 55
+github_stars: 4591
+github_stars_last_30d: 40
+trending_score: 18
 last_commit: "2026-11-19"
 docs_url: "https://antigravity.google/product/antigravity-sdk"
 demo_url: null

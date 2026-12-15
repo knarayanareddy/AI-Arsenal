@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 35028
-github_stars_last_30d: 429
-trending_score: 49
-last_commit: '2026-12-08'
+github_stars: 35032
+github_stars_last_30d: 4
+trending_score: 15
+last_commit: "2026-12-08"
 docs_url: https://detectron2.readthedocs.io/en/latest/
 demo_url: null
 paper_url: null

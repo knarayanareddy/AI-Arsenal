@@ -14,8 +14,8 @@ tags: [retrieval, cloud, data, rag]
 maturity: production
 cost_model: usage-based
 github_stars: 457
-github_stars_last_30d: 5
-trending_score: 14
+github_stars_last_30d: 0
+trending_score: 13
 last_commit: "2026-12-11"
 docs_url: "https://docs.pinecone.io"
 demo_url: null

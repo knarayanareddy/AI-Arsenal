@@ -18,7 +18,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
+github_stars_last_30d: 1
 trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-10-24'
@@ -39,8 +39,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 21847
-last_commit: '2025-03-24'
+github_stars: 21848
+last_commit: "2025-03-24"
 docs_url: https://jina.ai/serve
 phase: framework
 domain:

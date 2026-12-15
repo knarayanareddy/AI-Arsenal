@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 118
-trending_score: 24
+github_stars_last_30d: 3
+trending_score: 15
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -41,7 +41,7 @@ tags:
   - "research"
 maturity: beta
 cost_model: open-source
-github_stars: 1635
+github_stars: 1638
 last_commit: "2026-07-07"
 docs_url: https://bai-lab.github.io/MemoryOS/docs
 phase: data-and-retrieval

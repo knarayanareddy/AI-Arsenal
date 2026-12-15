@@ -16,10 +16,10 @@ tags:
   - fine-tuning
 maturity: beta
 cost_model: open-source
-github_stars: 26496
-github_stars_last_30d: 97
-trending_score: 23
-last_commit: '2026-10-26'
+github_stars: 26501
+github_stars_last_30d: 5
+trending_score: 15
+last_commit: "2026-10-26"
 docs_url: https://github.com/huggingface/open-r1
 demo_url: null
 paper_url: null

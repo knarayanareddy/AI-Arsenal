@@ -13,10 +13,10 @@ org_or_maintainer: "catboost"
 tags: [evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 9240
-github_stars_last_30d: 121
-trending_score: 25
-last_commit: "2026-12-11"
+github_stars: 9246
+github_stars_last_30d: 6
+trending_score: 15
+last_commit: "2026-12-14"
 docs_url: "https://catboost.ai"
 demo_url: null
 paper_url: null

@@ -13,8 +13,8 @@ tags: [agents, inference, security]
 maturity: beta
 cost_model: open-source
 github_stars: 1281
-github_stars_last_30d: 54
-trending_score: 19
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-12-06"
 docs_url: "https://thclaws.ai/manual"
 demo_url: null

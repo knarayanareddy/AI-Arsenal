@@ -36,7 +36,7 @@ primary_language: Python
 tags: [rag, retrieval]
 maturity: beta
 cost_model: open-source
-github_stars: 6541
+github_stars: 6540
 last_commit: "2026-06-05"
 docs_url: "https://airweave.ai"
 phase: data-and-retrieval

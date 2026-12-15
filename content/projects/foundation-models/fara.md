@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 247
-trending_score: 35
+github_stars_last_30d: 0
+trending_score: 15
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer

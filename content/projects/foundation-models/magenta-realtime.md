@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 495
-trending_score: 55
+github_stars_last_30d: 50
+trending_score: 19
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -39,7 +39,7 @@ tags:
   - "foundational"
 maturity: beta
 cost_model: open-source
-github_stars: 2181
+github_stars: 2231
 last_commit: "2026-12-12"
 docs_url: https://magenta.github.io/magenta-realtime/
 phase: foundation-model

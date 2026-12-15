@@ -21,8 +21,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1763
-trending_score: 55
+github_stars_last_30d: 14
+trending_score: 16
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -43,8 +43,8 @@ tags:
   - observability
 maturity: beta
 cost_model: open-source
-github_stars: 6695
-last_commit: '2026-12-12'
+github_stars: 6709
+last_commit: "2026-12-15"
 docs_url: https://github.com/vllm-project/semantic-router
 phase: inference-engine
 domain:

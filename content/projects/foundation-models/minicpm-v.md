@@ -17,10 +17,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 27247
-github_stars_last_30d: 1446
-trending_score: 55
-last_commit: '2026-11-27'
+github_stars: 27256
+github_stars_last_30d: 9
+trending_score: 16
+last_commit: "2026-11-27"
 docs_url: https://github.com/OpenBMB/MiniCPM-V
 demo_url: null
 paper_url: https://arxiv.org/abs/2408.01800

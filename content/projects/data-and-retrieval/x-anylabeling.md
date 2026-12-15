@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1416
-trending_score: 55
+github_stars_last_30d: 8
+trending_score: 16
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -39,8 +39,8 @@ tags:
   - embeddings
 maturity: beta
 cost_model: open-source
-github_stars: 11150
-last_commit: '2026-11-26'
+github_stars: 11158
+last_commit: "2026-11-26"
 docs_url: https://github.com/CVHub520/X-AnyLabeling
 phase: data-and-retrieval
 domain:

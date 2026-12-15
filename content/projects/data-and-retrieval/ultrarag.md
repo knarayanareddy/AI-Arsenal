@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 129
-trending_score: 25
+github_stars_last_30d: 2
+trending_score: 15
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - multimodal
 maturity: beta
 cost_model: open-source
-github_stars: 5768
-last_commit: "2026-12-12"
+github_stars: 5770
+last_commit: "2026-12-14"
 docs_url: https://ultrarag.openbmb.cn/pages/en/getting_started/introduction
 phase: data-and-retrieval
 domain:

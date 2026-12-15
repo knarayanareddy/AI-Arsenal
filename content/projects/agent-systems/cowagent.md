@@ -12,10 +12,10 @@ primary_language: Python
 tags: [agents, memory]
 maturity: beta
 cost_model: open-source
-github_stars: 48321
-github_stars_last_30d: 1169
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 48346
+github_stars_last_30d: 25
+trending_score: 17
+last_commit: "2026-12-15"
 docs_url: "https://docs.cowagent.ai/intro/index"
 demo_url: null
 phase: agent-system

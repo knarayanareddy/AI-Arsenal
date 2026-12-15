@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 422
-trending_score: 49
+github_stars_last_30d: 1
+trending_score: 15
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - training
 maturity: beta
 cost_model: open-source
-github_stars: 1023
-last_commit: "2026-12-11"
+github_stars: 1024
+last_commit: "2026-12-14"
 docs_url: https://github.com/vllm-project/speculators
 phase: inference-engine
 domain:

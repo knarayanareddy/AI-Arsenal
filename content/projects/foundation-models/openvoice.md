@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 369
-trending_score: 45
+github_stars_last_30d: 7
+trending_score: 16
 added_date: '2026-07-12'
 last_reviewed: '2026-10-24'
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 38429
-last_commit: '2025-04-19'
+github_stars: 38436
+last_commit: "2025-04-19"
 docs_url: https://research.myshell.ai/open-voice
 phase: foundation-model
 domain:

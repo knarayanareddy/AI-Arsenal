@@ -13,8 +13,8 @@ org_or_maintainer: "togethercomputer"
 tags: [training, data]
 maturity: production
 cost_model: open-source
-github_stars: 4997
-github_stars_last_30d: 5
+github_stars: 4996
+github_stars_last_30d: 0
 trending_score: 15
 last_commit: "2026-06-03"
 docs_url: "https://github.com/togethercomputer/RedPajama-Data"

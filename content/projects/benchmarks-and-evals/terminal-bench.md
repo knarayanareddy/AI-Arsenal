@@ -17,9 +17,9 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 2633
-github_stars_last_30d: 27
-trending_score: 17
-last_commit: '2026-07-11'
+github_stars_last_30d: 0
+trending_score: 15
+last_commit: "2026-07-11"
 docs_url: https://www.tbench.ai/docs/run-terminal-bench-2-0
 demo_url: null
 paper_url: null

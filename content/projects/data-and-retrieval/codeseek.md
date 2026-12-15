@@ -12,7 +12,7 @@ primary_language: Rust
 tags: [code-gen, retrieval, tool-use, inference]
 maturity: alpha
 cost_model: open-source
-github_stars: 764
+github_stars: 735
 github_stars_last_30d: 0
 trending_score: 14
 last_commit: "2026-11-16"

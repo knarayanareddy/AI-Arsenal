@@ -12,10 +12,10 @@ primary_language: Python
 tags: [tool-use, code-gen]
 maturity: beta
 cost_model: open-source
-github_stars: 19464
-github_stars_last_30d: 1282
-trending_score: 55
-last_commit: "2026-12-11"
+github_stars: 19486
+github_stars_last_30d: 22
+trending_score: 17
+last_commit: "2026-12-14"
 docs_url: "https://github.com/browser-use/browser-harness/blob/main/install.md"
 demo_url: null
 phase: agent-system

@@ -36,7 +36,7 @@ primary_language: Python
 tags: [huggingface, agents]
 maturity: experimental
 cost_model: open-source
-github_stars: 10754
+github_stars: 10750
 last_commit: "2026-10-22"
 docs_url: "https://huggingface.co/chat/"
 phase: agent-system

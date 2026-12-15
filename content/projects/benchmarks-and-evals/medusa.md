@@ -12,9 +12,9 @@ primary_language: Python
 tags: [security, community-favorite]
 maturity: beta
 cost_model: open-source
-github_stars: 1031
-github_stars_last_30d: 38
-trending_score: 18
+github_stars: 1028
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-08-10"
 docs_url: "https://pantheonsecurity.io"
 demo_url: null

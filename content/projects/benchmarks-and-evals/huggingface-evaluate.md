@@ -14,8 +14,8 @@ tags: [evaluation, huggingface]
 maturity: production
 cost_model: open-source
 github_stars: 2497
-github_stars_last_30d: 12
-trending_score: 16
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-11-16"
 docs_url: "https://huggingface.co/docs/evaluate"
 demo_url: null

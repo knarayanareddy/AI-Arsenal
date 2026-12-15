@@ -16,10 +16,10 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 114601
-github_stars_last_30d: 10058
-trending_score: 55
-last_commit: '2026-08-31'
+github_stars: 114770
+github_stars_last_30d: 169
+trending_score: 29
+last_commit: "2026-08-31"
 docs_url: https://github.com/openai/whisper#readme
 demo_url: null
 paper_url: https://arxiv.org/abs/2212.04356

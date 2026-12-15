@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 23
-trending_score: 17
+github_stars_last_30d: 1
+trending_score: 15
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -42,7 +42,7 @@ tags:
   - "efficiency"
 maturity: beta
 cost_model: open-source
-github_stars: 2139
+github_stars: 2140
 last_commit: "2026-12-07"
 docs_url: https://google-gemini.github.io/genai-processors/
 phase: framework

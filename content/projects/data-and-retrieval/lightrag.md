@@ -17,10 +17,10 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 41135
-github_stars_last_30d: 3666
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 41179
+github_stars_last_30d: 44
+trending_score: 19
+last_commit: "2026-12-15"
 docs_url: https://github.com/HKUDS/LightRAG
 demo_url: null
 paper_url: https://arxiv.org/abs/2410.05779

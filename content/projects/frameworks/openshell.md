@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 14752
-trending_score: 55
+github_stars_last_30d: 44
+trending_score: 19
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - "kubernetes"
 maturity: alpha
 cost_model: self-hostable
-github_stars: 22424
-last_commit: "2026-12-12"
+github_stars: 22468
+last_commit: "2026-12-15"
 docs_url: https://docs.nvidia.com/openshell/latest/index.html
 phase: framework
 domain:

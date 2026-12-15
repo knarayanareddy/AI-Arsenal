@@ -22,8 +22,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 904
-trending_score: 55
+github_stars_last_30d: 1
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -44,8 +44,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 13870
-last_commit: '2026-12-09'
+github_stars: 13871
+last_commit: "2026-12-15"
 docs_url: https://arxiv.org/abs/2506.08276
 phase: data-and-retrieval
 domain:

@@ -13,9 +13,9 @@ org_or_maintainer: "MLC AI"
 tags: [inference, edge, llm]
 maturity: production
 cost_model: open-source
-github_stars: 23442
-github_stars_last_30d: 170
-trending_score: 29
+github_stars: 23454
+github_stars_last_30d: 12
+trending_score: 16
 last_commit: "2026-12-12"
 docs_url: "https://llm.mlc.ai/docs/"
 demo_url: null

@@ -12,10 +12,10 @@ primary_language: Other
 tags: [efficiency, inference, training]
 maturity: beta
 cost_model: open-source
-github_stars: 44230
-github_stars_last_30d: 9079
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 44343
+github_stars_last_30d: 113
+trending_score: 24
+last_commit: "2026-12-15"
 docs_url: null
 demo_url: null
 phase: inference-engine

@@ -12,9 +12,9 @@ primary_language: TypeScript
 tags: [multimodal, code-gen, voice]
 maturity: beta
 cost_model: open-source
-github_stars: 1591
-github_stars_last_30d: 255
-trending_score: 35
+github_stars: 1601
+github_stars_last_30d: 10
+trending_score: 16
 last_commit: "2026-10-14"
 docs_url: "https://github.com/jordanrendric/claude-video-vision#readme"
 demo_url: null

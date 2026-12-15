@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [tool-use, data, agents, local]
 maturity: production
 cost_model: usage-based
-github_stars: 26305
-github_stars_last_30d: 866
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 26331
+github_stars_last_30d: 26
+trending_score: 17
+last_commit: "2026-12-15"
 docs_url: "https://stagehand.dev"
 demo_url: null
 paper_url: null

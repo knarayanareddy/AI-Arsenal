@@ -13,9 +13,9 @@ org_or_maintainer: "deezer"
 tags: [voice, pytorch]
 maturity: beta
 cost_model: open-source
-github_stars: 28561
-github_stars_last_30d: 84
-trending_score: 22
+github_stars: 28568
+github_stars_last_30d: 7
+trending_score: 16
 last_commit: "2026-10-28"
 docs_url: "https://research.deezer.com/projects/spleeter.html"
 demo_url: null

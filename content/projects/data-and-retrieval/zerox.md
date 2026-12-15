@@ -41,7 +41,7 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 12247
-last_commit: '2025-05-20'
+last_commit: "2025-05-20"
 docs_url: https://github.com/getomni-ai/zerox
 phase: data-and-retrieval
 domain:

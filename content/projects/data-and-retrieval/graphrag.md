@@ -16,10 +16,10 @@ tags:
   - retrieval
 maturity: production
 cost_model: open-source
-github_stars: 37019
-github_stars_last_30d: 2762
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 37075
+github_stars_last_30d: 56
+trending_score: 19
+last_commit: "2026-12-14"
 docs_url: https://microsoft.github.io/graphrag/
 demo_url: null
 paper_url: https://arxiv.org/abs/2404.16130

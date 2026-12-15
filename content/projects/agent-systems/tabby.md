@@ -15,10 +15,10 @@ tags:
   - agents
 maturity: production
 cost_model: self-hostable
-github_stars: 33940
-github_stars_last_30d: 50
-trending_score: 19
-last_commit: '2026-06-30'
+github_stars: 33934
+github_stars_last_30d: 0
+trending_score: 15
+last_commit: "2026-06-30"
 docs_url: https://tabby.tabbyml.com/docs/welcome/
 demo_url: null
 paper_url: null

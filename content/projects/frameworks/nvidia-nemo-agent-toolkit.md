@@ -14,8 +14,8 @@ tags: [agents, tool-use, guardrails]
 maturity: production
 cost_model: open-source
 github_stars: 2725
-github_stars_last_30d: 78
-trending_score: 21
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-12-08"
 docs_url: "https://docs.nvidia.com/nemo/agent-toolkit/latest/"
 demo_url: null

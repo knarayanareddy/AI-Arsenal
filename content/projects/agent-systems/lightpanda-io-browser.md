@@ -13,10 +13,10 @@ org_or_maintainer: "lightpanda-io"
 tags: [agents]
 maturity: beta
 cost_model: open-source
-github_stars: 43146
-github_stars_last_30d: 7520
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 43238
+github_stars_last_30d: 92
+trending_score: 22
+last_commit: "2026-12-15"
 docs_url: "https://lightpanda.io"
 demo_url: null
 paper_url: null

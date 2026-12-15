@@ -12,10 +12,10 @@ primary_language: Rust
 tags: [code-gen, inference, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 41246
-github_stars_last_30d: 209
-trending_score: 32
-last_commit: "2026-12-12"
+github_stars: 41257
+github_stars_last_30d: 11
+trending_score: 16
+last_commit: "2026-12-14"
 docs_url: "https://github.com/Hmbown/Codewhale/blob/main/docs/README.md"
 demo_url: null
 phase: agent-system

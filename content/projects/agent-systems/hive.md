@@ -12,9 +12,9 @@ primary_language: Python
 tags: [agents, orchestration, stateful]
 maturity: alpha
 cost_model: open-source
-github_stars: 11218
-github_stars_last_30d: 137
-trending_score: 26
+github_stars: 11216
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-12-11"
 docs_url: "https://github.com/aden-hive/hive/tree/main/docs/architecture"
 demo_url: null

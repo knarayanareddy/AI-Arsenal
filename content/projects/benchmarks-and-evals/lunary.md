@@ -6,18 +6,22 @@ artifact_type: service
 category: observability
 subcategory: tracing
 description: Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC
-github_url: "https://lunary.ai"
+github_url: https://lunary.ai
 license: Proprietary
 primary_language: TypeScript
-org_or_maintainer: "Lunary"
-tags: [observability, tracing, rag, cloud]
+org_or_maintainer: Lunary
+tags:
+  - observability
+  - tracing
+  - rag
+  - cloud
 maturity: production
 cost_model: paid
 github_stars: 0
 github_stars_last_30d: 0
-trending_score: 10
-last_commit: "2026-04-08"
-docs_url: "https://docs.lunary.ai/"
+trending_score: 0
+last_commit: '2026-04-08'
+docs_url: https://docs.lunary.ai/
 demo_url: null
 paper_url: null
 paper_id: null
@@ -29,14 +33,18 @@ supported_formats: []
 api_compatible: null
 approach: sdk
 phase: benchmark-and-eval
-domain: [language]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [org-backed]
+domain:
+  - language
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - org-backed
 ecosystem_role:
-  - "Chatbot-first observability: where Langfuse and Opik are general LLM platforms, Lunary is organised around conversational products — replays, user satisfaction, topic clustering and prompt templates for non-technical teammates"
+  - 'Chatbot-first observability: where Langfuse and Opik are general LLM platforms, Lunary is organised around conversational products — replays, user satisfaction, topic clustering and prompt templates for non-technical teammates'
 best_for:
   - The product is a chatbot or a customer-facing assistant and the question you need answered is "what are users actually asking, and where does it fail" — chat replays, topic classification, satisfaction tracking and PII masking are the primary surfaces rather than add-ons
-  - "Compliance review requires certification and data location: the vendor states SOC 2 Type II and ISO 27001, and the platform can run inside your own VPC on Kubernetes or Docker"
+  - 'Compliance review requires certification and data location: the vendor states SOC 2 Type II and ISO 27001, and the platform can run inside your own VPC on Kubernetes or Docker'
   - Prompt changes need to be made by people who do not read Python — template editing with versioning and A/B testing is designed for that handoff
 avoid_if:
   - You want to read the code, self-host for free, or verify claims against a repository — the previously public open-source repository is no longer available (404 as of October 2026) and the Python SDK repository is archived, so the platform is auditable only through its documentation
@@ -44,13 +52,18 @@ avoid_if:
   - Your workload is batch or non-conversational — the analytics model assumes interactive sessions with users, and a pipeline tracing thousands of documents per hour gets less from it
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [langfuse, langsmith-platform, phoenix, helicone, opik]
+alternatives:
+  - langfuse
+  - langsmith-platform
+  - phoenix
+  - helicone
+  - opik
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-26: lunary.ai states $20/user/month with payment required to activate a workspace, SOC 2 Type II and ISO 27001, and self-hosting in your VPC via Kubernetes or Docker. The former OSS repo lunary-ai/lunary now returns 404; lunary-py is archived and lunary-js was last pushed 2026-04-08. Entry corrected from 'open-source' to proprietary and cost_model to paid."
-added_date: "2026-06-13"
-last_reviewed: "2026-10-26"
+enrichment_notes: 'Re-verified 2026-10-26: lunary.ai states $20/user/month with payment required to activate a workspace, SOC 2 Type II and ISO 27001, and self-hosting in your VPC via Kubernetes or Docker. The former OSS repo lunary-ai/lunary now returns 404; lunary-py is archived and lunary-js was last pushed 2026-04-08. Entry corrected from ''open-source'' to proprietary and cost_model to paid.'
+added_date: '2026-06-13'
+last_reviewed: '2026-10-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

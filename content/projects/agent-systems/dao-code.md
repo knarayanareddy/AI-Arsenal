@@ -12,7 +12,7 @@ primary_language: TypeScript
 tags: [code-gen, llm, caching, efficiency]
 maturity: beta
 cost_model: open-source
-github_stars: 789
+github_stars: 685
 github_stars_last_30d: 0
 trending_score: 14
 last_commit: "2026-12-06"

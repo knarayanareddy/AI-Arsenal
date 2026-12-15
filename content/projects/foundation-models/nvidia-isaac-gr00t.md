@@ -13,9 +13,9 @@ org_or_maintainer: "NVIDIA"
 tags: [vision, data, agents]
 maturity: alpha
 cost_model: open-source
-github_stars: 8470
-github_stars_last_30d: 334
-trending_score: 42
+github_stars: 8490
+github_stars_last_30d: 20
+trending_score: 17
 last_commit: "2026-12-08"
 docs_url: "https://developer.nvidia.com/isaac/gr00t"
 demo_url: null

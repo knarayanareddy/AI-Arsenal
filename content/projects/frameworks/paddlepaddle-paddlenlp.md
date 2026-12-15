@@ -13,9 +13,9 @@ org_or_maintainer: "PaddlePaddle"
 tags: [llm, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 13005
-github_stars_last_30d: 26
-trending_score: 17
+github_stars: 13008
+github_stars_last_30d: 3
+trending_score: 15
 last_commit: "2026-05-23"
 docs_url: "https://paddlenlp.readthedocs.io"
 demo_url: null

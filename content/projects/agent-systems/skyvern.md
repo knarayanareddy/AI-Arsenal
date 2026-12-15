@@ -15,10 +15,10 @@ tags:
   - llm
 maturity: production
 cost_model: freemium
-github_stars: 23661
-github_stars_last_30d: 571
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 23688
+github_stars_last_30d: 27
+trending_score: 17
+last_commit: "2026-12-15"
 docs_url: https://www.skyvern.com/docs/
 demo_url: null
 paper_url: null

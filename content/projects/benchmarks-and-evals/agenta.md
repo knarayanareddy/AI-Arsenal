@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [self-hosted, agents]
 maturity: beta
 cost_model: self-hostable
-github_stars: 4992
-github_stars_last_30d: 205
-trending_score: 31
-last_commit: "2026-12-11"
+github_stars: 4990
+github_stars_last_30d: 0
+trending_score: 15
+last_commit: "2026-12-14"
 docs_url: "https://agenta.ai/docs/self-host/quick-start"
 demo_url: null
 paper_url: null

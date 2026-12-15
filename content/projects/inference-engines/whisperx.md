@@ -16,10 +16,10 @@ tags:
   - data
 maturity: production
 cost_model: open-source
-github_stars: 26724
-github_stars_last_30d: 3756
-trending_score: 55
-last_commit: '2026-11-21'
+github_stars: 26823
+github_stars_last_30d: 99
+trending_score: 23
+last_commit: "2026-11-21"
 docs_url: https://github.com/m-bain/whisperX#readme
 demo_url: null
 paper_url: https://arxiv.org/abs/2303.00747

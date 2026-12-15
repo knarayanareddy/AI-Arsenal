@@ -17,10 +17,10 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 7825
+github_stars: 7824
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: '2024-11-27'
+last_commit: "2024-11-27"
 docs_url: https://github.com/01-ai/Yi
 demo_url: null
 paper_url: null

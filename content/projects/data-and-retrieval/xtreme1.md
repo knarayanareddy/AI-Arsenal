@@ -12,9 +12,9 @@ primary_language: TypeScript
 tags: [vision, rlhf, multimodal]
 maturity: beta
 cost_model: open-source
-github_stars: 1402
-github_stars_last_30d: 80
-trending_score: 21
+github_stars: 1403
+github_stars_last_30d: 1
+trending_score: 15
 last_commit: "2026-09-29"
 docs_url: "https://docs.xtreme1.io/"
 demo_url: null

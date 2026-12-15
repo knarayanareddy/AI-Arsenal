@@ -12,10 +12,10 @@ primary_language: Python
 tags: [security, tool-use, data]
 maturity: beta
 cost_model: open-source
-github_stars: 2091
-github_stars_last_30d: 429
-trending_score: 49
-last_commit: "2026-12-12"
+github_stars: 2096
+github_stars_last_30d: 5
+trending_score: 15
+last_commit: "2026-12-14"
 docs_url: "https://openosint.tech"
 demo_url: null
 phase: agent-system

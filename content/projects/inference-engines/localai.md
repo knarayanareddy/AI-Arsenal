@@ -16,10 +16,10 @@ tags:
   - inference
 maturity: production
 cost_model: open-source
-github_stars: 50835
-github_stars_last_30d: 3420
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 50888
+github_stars_last_30d: 53
+trending_score: 19
+last_commit: "2026-12-15"
 docs_url: https://localai.io
 demo_url: null
 paper_url: null

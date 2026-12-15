@@ -12,10 +12,10 @@ primary_language: Python
 tags: [retrieval, multimodal, rag, chunking]
 maturity: alpha
 cost_model: freemium
-github_stars: 11466
-github_stars_last_30d: 1355
-trending_score: 55
-last_commit: "2026-12-09"
+github_stars: 11470
+github_stars_last_30d: 4
+trending_score: 15
+last_commit: "2026-12-14"
 docs_url: "https://pixelrag.ai/docs"
 demo_url: null
 phase: data-and-retrieval

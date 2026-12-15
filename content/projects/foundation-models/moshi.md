@@ -17,10 +17,10 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 11666
-github_stars_last_30d: 1141
-trending_score: 55
-last_commit: '2026-09-09'
+github_stars: 11680
+github_stars_last_30d: 14
+trending_score: 16
+last_commit: "2026-09-09"
 docs_url: https://github.com/kyutai-labs/moshi
 demo_url: null
 paper_url: https://arxiv.org/abs/2410.00037

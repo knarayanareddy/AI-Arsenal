@@ -17,10 +17,10 @@ tags:
   - tool-use
 maturity: production
 cost_model: open-source
-github_stars: 54368
-github_stars_last_30d: 2153
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 54435
+github_stars_last_30d: 67
+trending_score: 20
+last_commit: "2026-12-15"
 docs_url: https://cherryai.com/docs/en/
 demo_url: null
 paper_url: null

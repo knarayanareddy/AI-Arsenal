@@ -39,8 +39,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 5636
-last_commit: '2026-10-06'
+github_stars: 5635
+last_commit: "2026-10-06"
 docs_url: https://mmf.sh/
 phase: framework
 domain:

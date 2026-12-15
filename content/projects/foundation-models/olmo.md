@@ -13,9 +13,9 @@ org_or_maintainer: "Allen Institute for AI"
 tags: [llm, research, training]
 maturity: production
 cost_model: open-source
-github_stars: 6775
-github_stars_last_30d: 201
-trending_score: 31
+github_stars: 6776
+github_stars_last_30d: 1
+trending_score: 15
 last_commit: "2025-11-24"
 docs_url: "https://allenai.org/olmo"
 demo_url: null

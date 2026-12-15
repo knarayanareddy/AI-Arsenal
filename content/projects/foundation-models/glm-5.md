@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 856
-trending_score: 55
+github_stars_last_30d: 7
+trending_score: 16
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -39,7 +39,7 @@ tags:
   - "self-hosted"
 maturity: production
 cost_model: open-source
-github_stars: 7520
+github_stars: 7527
 last_commit: "2026-10-15"
 docs_url: https://docs.z.ai/guides/llm/glm-5.2
 phase: foundation-model

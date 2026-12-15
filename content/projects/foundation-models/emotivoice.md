@@ -21,8 +21,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 62
-trending_score: 20
+github_stars_last_30d: 0
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -43,7 +43,7 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 8548
-last_commit: '2026-09-03'
+last_commit: "2026-09-03"
 docs_url: https://github.com/netease-youdao/EmotiVoice
 phase: foundation-model
 domain:

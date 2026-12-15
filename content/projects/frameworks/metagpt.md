@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [agents, orchestration, planning, code-gen]
 maturity: production
 cost_model: open-source
-github_stars: 71634
-github_stars_last_30d: 2865
-trending_score: 55
+github_stars: 71745
+github_stars_last_30d: 111
+trending_score: 24
 last_commit: "2026-01-21"
 docs_url: "https://docs.deepwisdom.ai/"
 demo_url: null

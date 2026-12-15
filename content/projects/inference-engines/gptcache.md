@@ -20,8 +20,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 146
-trending_score: 27
+github_stars_last_30d: 3
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - observability
 maturity: beta
 cost_model: open-source
-github_stars: 8240
-last_commit: '2026-09-22'
+github_stars: 8243
+last_commit: "2026-09-22"
 docs_url: https://gptcache.readthedocs.io/
 phase: inference-engine
 domain:

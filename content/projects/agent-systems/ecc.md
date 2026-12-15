@@ -12,10 +12,10 @@ primary_language: Other
 tags: [agents, code-gen, security]
 maturity: production
 cost_model: open-source
-github_stars: 321761
-github_stars_last_30d: 52964
+github_stars: 323016
+github_stars_last_30d: 1255
 trending_score: 55
-last_commit: "2026-12-10"
+last_commit: "2026-12-15"
 docs_url: "https://ecc.tools"
 demo_url: null
 phase: agent-system

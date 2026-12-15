@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [rag, retrieval, agents]
 maturity: production
 cost_model: open-source
-github_stars: 33421
-github_stars_last_30d: 5421
-trending_score: 55
+github_stars: 33426
+github_stars_last_30d: 5
+trending_score: 15
 last_commit: "2026-12-06"
 docs_url: null
 demo_url: null

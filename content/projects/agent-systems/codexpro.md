@@ -13,8 +13,8 @@ tags: [tool-use, code-gen, openai]
 maturity: beta
 cost_model: open-source
 github_stars: 2101
-github_stars_last_30d: 36
-trending_score: 18
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-10-01"
 docs_url: "https://rebel0789.github.io/codexpro/"
 demo_url: null

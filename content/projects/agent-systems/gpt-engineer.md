@@ -43,8 +43,8 @@ tags:
   - research
 maturity: experimental
 cost_model: open-source
-github_stars: 54917
-last_commit: '2025-05-14'
+github_stars: 54915
+last_commit: "2025-05-14"
 docs_url: https://github.com/AntonOsika/gpt-engineer
 phase: agent-system
 domain:

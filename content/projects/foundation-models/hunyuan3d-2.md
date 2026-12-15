@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1539
-trending_score: 55
+github_stars_last_30d: 59
+trending_score: 20
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -39,7 +39,7 @@ tags:
   - "inference"
 maturity: beta
 cost_model: open-source
-github_stars: 15781
+github_stars: 15840
 last_commit: "2025-10-28"
 docs_url: https://3d.hunyuan.tencent.com/
 phase: foundation-model

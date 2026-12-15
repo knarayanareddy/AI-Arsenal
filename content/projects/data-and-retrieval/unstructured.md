@@ -16,10 +16,10 @@ tags:
   - retrieval
 maturity: production
 cost_model: open-source
-github_stars: 15851
-github_stars_last_30d: 951
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 15953
+github_stars_last_30d: 102
+trending_score: 23
+last_commit: "2026-12-15"
 docs_url: https://docs.unstructured.io/
 demo_url: null
 paper_url: null

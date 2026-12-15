@@ -17,10 +17,10 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 13971
-github_stars_last_30d: 8317
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 13978
+github_stars_last_30d: 7
+trending_score: 16
+last_commit: "2026-12-14"
 docs_url: https://github.com/huggingface/speech-to-speech#readme
 demo_url: null
 paper_url: null

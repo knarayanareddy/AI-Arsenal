@@ -18,7 +18,7 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 21284
+github_stars_last_30d: 1377
 trending_score: 55
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [agents, llm]
 maturity: beta
 cost_model: open-source
-github_stars: 271052
-last_commit: "2026-12-12"
+github_stars: 272429
+last_commit: "2026-12-15"
 docs_url: "https://hermes-agent.nousresearch.com/docs"
 phase: agent-system
 domain:

@@ -12,9 +12,9 @@ primary_language: TypeScript
 tags: [edge, agents, guardrails]
 maturity: beta
 cost_model: freemium
-github_stars: 1826
-github_stars_last_30d: 19
-trending_score: 17
+github_stars: 1812
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-11-16"
 docs_url: "https://github.com/Core-Mate/OpenGUI/blob/main/docs/get-started.md"
 demo_url: null

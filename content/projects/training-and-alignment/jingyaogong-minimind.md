@@ -13,10 +13,10 @@ org_or_maintainer: "jingyaogong"
 tags: [llm, pytorch, fine-tuning]
 maturity: beta
 cost_model: open-source
-github_stars: 76708
-github_stars_last_30d: 13898
-trending_score: 55
-last_commit: "2026-11-26"
+github_stars: 77001
+github_stars_last_30d: 293
+trending_score: 38
+last_commit: "2026-12-15"
 docs_url: "https://jingyaogong.github.io/minimind"
 demo_url: null
 paper_url: null

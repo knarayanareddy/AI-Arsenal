@@ -12,9 +12,9 @@ primary_language: Python
 tags: [fine-tuning, multimodal, rlhf]
 maturity: beta
 cost_model: open-source
-github_stars: 1986
-github_stars_last_30d: 14
-trending_score: 16
+github_stars: 1987
+github_stars_last_30d: 1
+trending_score: 15
 last_commit: "2026-09-09"
 docs_url: "https://github.com/2U1/Qwen-VL-Series-Finetune"
 demo_url: null

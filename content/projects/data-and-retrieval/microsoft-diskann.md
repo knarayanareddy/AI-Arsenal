@@ -14,9 +14,9 @@ tags: [embeddings, retrieval, rag]
 maturity: production
 cost_model: open-source
 github_stars: 1985
-github_stars_last_30d: 48
-trending_score: 19
-last_commit: "2026-12-12"
+github_stars_last_30d: 0
+trending_score: 15
+last_commit: "2026-12-15"
 docs_url: "https://github.com/microsoft/DiskANN"
 demo_url: null
 paper_url: null

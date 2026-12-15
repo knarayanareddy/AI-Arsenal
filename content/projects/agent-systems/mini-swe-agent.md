@@ -17,10 +17,10 @@ tags:
   - docker
 maturity: production
 cost_model: open-source
-github_stars: 10528
-github_stars_last_30d: 3595
-trending_score: 55
-last_commit: '2026-12-08'
+github_stars: 10570
+github_stars_last_30d: 42
+trending_score: 18
+last_commit: "2026-12-14"
 docs_url: https://mini-swe-agent.com/latest/
 demo_url: null
 paper_url: https://arxiv.org/abs/2405.15793

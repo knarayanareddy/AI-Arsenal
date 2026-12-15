@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 131
-trending_score: 25
+github_stars_last_30d: 4
+trending_score: 15
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Go
 tags: [kubernetes, llm]
 maturity: production
 cost_model: open-source
-github_stars: 5247
-last_commit: "2026-12-12"
+github_stars: 5251
+last_commit: "2026-12-15"
 docs_url: "https://aibrix.readthedocs.io/latest/"
 phase: inference-engine
 domain:

@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1097
-trending_score: 55
+github_stars_last_30d: 24
+trending_score: 17
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -39,8 +39,8 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 11298
-last_commit: '2026-12-12'
+github_stars: 11322
+last_commit: "2026-12-14"
 docs_url: https://pymupdf.readthedocs.io/
 phase: data-and-retrieval
 domain:

@@ -12,7 +12,7 @@ primary_language: TypeScript
 tags: [data, tool-use, routing]
 maturity: beta
 cost_model: self-hostable
-github_stars: 2976
+github_stars: 2813
 github_stars_last_30d: 0
 trending_score: 15
 last_commit: "2026-12-12"

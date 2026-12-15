@@ -15,7 +15,7 @@ cost_model: open-source
 github_stars: 2190
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: "2026-12-10"
+last_commit: "2026-12-14"
 docs_url: "https://github.com/lessweb/deepcode-cli#readme"
 demo_url: null
 phase: agent-system

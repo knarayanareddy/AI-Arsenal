@@ -19,8 +19,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 561
-trending_score: 55
+github_stars_last_30d: 11
+trending_score: 16
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 12891
-last_commit: '2026-10-08'
+github_stars: 12902
+last_commit: "2026-10-08"
 docs_url: https://aivideo.hunyuan.tencent.com
 phase: foundation-model
 domain:

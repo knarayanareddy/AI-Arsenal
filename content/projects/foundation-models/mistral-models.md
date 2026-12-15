@@ -14,7 +14,7 @@ tags: [llm, inference, local, efficiency]
 maturity: production
 cost_model: open-source
 github_stars: 10821
-github_stars_last_30d: 5
+github_stars_last_30d: 0
 trending_score: 15
 last_commit: "2026-06-16"
 docs_url: "https://docs.mistral.ai/"

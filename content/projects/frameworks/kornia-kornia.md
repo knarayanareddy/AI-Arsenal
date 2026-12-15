@@ -13,10 +13,10 @@ org_or_maintainer: "kornia"
 tags: [vision, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 12548
-github_stars_last_30d: 1163
-trending_score: 55
-last_commit: "2026-12-10"
+github_stars: 12554
+github_stars_last_30d: 6
+trending_score: 15
+last_commit: "2026-12-14"
 docs_url: "https://kornia.readthedocs.io"
 demo_url: null
 paper_url: null

@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [llm, inference, local, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 7738
-github_stars_last_30d: 110
-trending_score: 24
+github_stars: 7740
+github_stars_last_30d: 2
+trending_score: 15
 last_commit: "2026-02-11"
 docs_url: "https://www.llama.com/"
 demo_url: null

@@ -14,9 +14,9 @@ tags: [observability, tracing, evaluation, langchain]
 maturity: production
 cost_model: freemium
 github_stars: 35
-github_stars_last_30d: 18
-trending_score: 9
-last_commit: "2026-12-12"
+github_stars_last_30d: 0
+trending_score: 8
+last_commit: "2026-12-14"
 docs_url: "https://docs.langchain.com/langsmith/observability"
 demo_url: null
 paper_url: null

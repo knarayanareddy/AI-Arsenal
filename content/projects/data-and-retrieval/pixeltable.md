@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 70
-trending_score: 21
+github_stars_last_30d: 1
+trending_score: 15
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - evaluation
 maturity: beta
 cost_model: open-source
-github_stars: 1670
-last_commit: "2026-12-12"
+github_stars: 1671
+last_commit: "2026-12-15"
 docs_url: https://github.com/pixeltable/pixeltable
 phase: data-and-retrieval
 domain:

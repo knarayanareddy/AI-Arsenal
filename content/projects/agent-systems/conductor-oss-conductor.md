@@ -13,10 +13,10 @@ org_or_maintainer: "conductor-oss"
 tags: [orchestration, agents]
 maturity: production
 cost_model: open-source
-github_stars: 32578
-github_stars_last_30d: 340
-trending_score: 42
-last_commit: "2026-12-12"
+github_stars: 32589
+github_stars_last_30d: 11
+trending_score: 16
+last_commit: "2026-12-15"
 docs_url: "https://docs.conductor-oss.org/"
 demo_url: null
 paper_url: null

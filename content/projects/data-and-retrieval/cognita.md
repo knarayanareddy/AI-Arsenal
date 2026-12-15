@@ -41,7 +41,7 @@ tags:
 maturity: experimental
 cost_model: open-source
 github_stars: 4409
-last_commit: '2026-11-17'
+last_commit: "2026-11-17"
 docs_url: https://github.com/truefoundry/cognita#readme
 phase: data-and-retrieval
 domain:

@@ -13,10 +13,10 @@ org_or_maintainer: "lightgbm-org"
 tags: [evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 19075
-github_stars_last_30d: 257
-trending_score: 36
-last_commit: "2026-12-12"
+github_stars: 19084
+github_stars_last_30d: 9
+trending_score: 16
+last_commit: "2026-12-15"
 docs_url: "https://lightgbm.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: null

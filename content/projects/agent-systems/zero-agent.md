@@ -13,8 +13,8 @@ tags: [code-gen, inference, security]
 maturity: beta
 cost_model: open-source
 github_stars: 1793
-github_stars_last_30d: 110
-trending_score: 24
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-12-12"
 docs_url: "https://github.com/Gitlawb/zero/blob/main/docs/INSTALL.md"
 demo_url: null

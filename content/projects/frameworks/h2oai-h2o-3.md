@@ -13,9 +13,9 @@ org_or_maintainer: "h2oai"
 tags: [efficiency, inference, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 7538
-github_stars_last_30d: 28
-trending_score: 17
+github_stars: 7541
+github_stars_last_30d: 3
+trending_score: 15
 last_commit: "2026-11-11"
 docs_url: "http://h2o.ai"
 demo_url: null

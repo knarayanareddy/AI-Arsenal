@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 940
-trending_score: 55
+github_stars_last_30d: 51
+trending_score: 19
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -36,7 +36,7 @@ primary_language: Other
 tags: [agents, observability]
 maturity: experimental
 cost_model: open-source
-github_stars: 28396
+github_stars: 28447
 last_commit: "2026-09-15"
 docs_url: "https://github.com/openai/symphony/blob/main/SPEC.md"
 phase: agent-system

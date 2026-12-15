@@ -20,8 +20,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 124
-trending_score: 25
+github_stars_last_30d: 2
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 6315
-last_commit: '2026-12-10'
+github_stars: 6317
+last_commit: "2026-12-14"
 docs_url: https://paddlepaddle.github.io/PaddleX/
 phase: framework
 domain:

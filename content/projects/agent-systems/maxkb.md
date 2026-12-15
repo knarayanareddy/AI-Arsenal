@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 417
-trending_score: 48
+github_stars_last_30d: 9
+trending_score: 16
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [rag, self-hosted]
 maturity: beta
 cost_model: self-hostable
-github_stars: 23302
-last_commit: "2026-12-11"
+github_stars: 23311
+last_commit: "2026-12-15"
 docs_url: "https://maxkb.cn"
 phase: agent-system
 domain:

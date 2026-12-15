@@ -12,9 +12,9 @@ primary_language: Python
 tags: [edge, retrieval]
 maturity: experimental
 cost_model: open-source
-github_stars: 3393
-github_stars_last_30d: 1283
-trending_score: 55
+github_stars: 3459
+github_stars_last_30d: 66
+trending_score: 20
 last_commit: "2026-10-09"
 docs_url: "https://github.com/yb2460/harness-anything#readme"
 demo_url: null

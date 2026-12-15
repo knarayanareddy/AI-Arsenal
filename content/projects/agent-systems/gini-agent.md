@@ -12,9 +12,9 @@ primary_language: TypeScript
 tags: [agents, routing, stateful, inference]
 maturity: alpha
 cost_model: open-source
-github_stars: 2420
-github_stars_last_30d: 67
-trending_score: 20
+github_stars: 2383
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-07-18"
 docs_url: "https://github.com/Open-Curiosity/gini-agent/blob/main/docs/architecture-overview.md"
 demo_url: null

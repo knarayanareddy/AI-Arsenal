@@ -12,10 +12,10 @@ primary_language: Python
 tags: [orchestration, guardrails, security, agents]
 maturity: alpha
 cost_model: open-source
-github_stars: 11765
-github_stars_last_30d: 1443
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 11804
+github_stars_last_30d: 39
+trending_score: 18
+last_commit: "2026-12-15"
 docs_url: "https://github.com/omnigent-ai/omnigent/blob/main/docs/POLICIES.md"
 demo_url: null
 phase: agent-system

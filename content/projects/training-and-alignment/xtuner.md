@@ -20,8 +20,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 22
-trending_score: 17
+github_stars_last_30d: 1
+trending_score: 15
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -44,8 +44,8 @@ tags:
   - multimodal
 maturity: beta
 cost_model: open-source
-github_stars: 5222
-last_commit: "2026-12-12"
+github_stars: 5223
+last_commit: "2026-12-15"
 docs_url: https://github.com/InternLM/xtuner
 phase: training-and-alignment
 domain:

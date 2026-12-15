@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1220
-trending_score: 55
+github_stars_last_30d: 30
+trending_score: 17
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - multimodal
 maturity: beta
 cost_model: open-source
-github_stars: 8679
-last_commit: "2026-12-12"
+github_stars: 8709
+last_commit: "2026-12-15"
 docs_url: https://github.com/ai-dynamo/dynamo
 phase: inference-engine
 domain:

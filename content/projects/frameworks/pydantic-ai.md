@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, tool-use, structured-output]
 maturity: beta
 cost_model: open-source
-github_stars: 21667
-github_stars_last_30d: 3929
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 21703
+github_stars_last_30d: 36
+trending_score: 18
+last_commit: "2026-12-15"
 docs_url: null
 demo_url: null
 paper_url: null

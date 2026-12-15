@@ -13,10 +13,10 @@ org_or_maintainer: "NVIDIA"
 tags: [pytorch, transformers]
 maturity: production
 cost_model: open-source
-github_stars: 3635
-github_stars_last_30d: 81
-trending_score: 21
-last_commit: "2026-12-12"
+github_stars: 3638
+github_stars_last_30d: 3
+trending_score: 15
+last_commit: "2026-12-14"
 docs_url: "https://docs.nvidia.com/deeplearning/transformer-engine/"
 demo_url: null
 paper_url: null

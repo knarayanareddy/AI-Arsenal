@@ -16,10 +16,10 @@ tags:
   - local
 maturity: experimental
 cost_model: open-source
-github_stars: 48783
-github_stars_last_30d: 2696
-trending_score: 55
-last_commit: '2026-11-06'
+github_stars: 48824
+github_stars_last_30d: 41
+trending_score: 18
+last_commit: "2026-11-06"
 docs_url: https://github.com/exo-explore/exo
 demo_url: null
 paper_url: null
