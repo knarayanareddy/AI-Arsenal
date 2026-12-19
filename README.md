@@ -494,7 +494,7 @@ Useful docs:
 
 | Tool | What it does |
 |---|---|
-| `search_arsenal` | Keyword search across all 1,354 entries (optional `vertical` and `phase` filters) |
+| `search_arsenal` | Keyword search across all 1,357 entries (optional `vertical` and `phase` filters) |
 | `get_entry_dossier` | Full dossier for an entry id, with its canonical site URL |
 | `list_architectures` | The 29 architecture decision trees (optional `category` filter) |
 | `compare_entries` | Side-by-side comparison of two entries |

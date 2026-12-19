@@ -134,7 +134,16 @@ const GENERIC_BODY_PATTERNS = [
   /as a service with a schema, not as code you own/i,
   /included because this tool appears in current ai engineering tool comparisons/i,
   /the deciding factor is operational cost and what you have to run, not the feature list/i,
-  /the mechanism named in this entry's architecture is what to check against your own pipeline/i
+  /the mechanism named in this entry's architecture is what to check against your own pipeline/i,
+  // A third family found in the 2026-12 end-to-end review: project entries
+  // built from fixed use-case and architecture frames, and tool entries whose
+  // Getting Started section is the same "no documentation site" paragraph
+  // with only the id and stack substituted.
+  /beyond the headline description.{0,160}is the honest source/i,
+  /scenarios have in common/i,
+  /running it in anger/i,
+  /no separate documentation site is recorded for this entry yet/i,
+  /follow the upstream project's own installation instructions/i
 ];
 
 // Claims that the subject is a hosted service. They are plausible for an API

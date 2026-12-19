@@ -16,7 +16,7 @@
 - **Research Papers (138)**: Foundational architectures, training & alignment, inference efficiency, and reasoning papers with practical applicability ratings.
 - **Architectures (29)**: Concrete engineering decision trees with tradeoffs (complexity, flexibility, reliability) and when-to-use / when-not-to-use guidelines.
 - **Tips & Gotchas (171)**: Production lessons, edge-case mitigations, and debugging tips across AI stacks.
-- **Guides (59)**: End-to-end technical implementations and architectural recipes.
+- **Guides (60)**: End-to-end technical implementations and architectural recipes.
 - **Benchmarks (52)**: Performance, latency, cost, and throughput benchmarks.
 - **People (25)**: Essential AI researchers, systems engineers, and creators.
 

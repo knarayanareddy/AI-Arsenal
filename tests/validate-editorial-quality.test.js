@@ -62,6 +62,27 @@ test('editorial inspection rejects the 2026 bulk-authoring template sentences', 
   assert.ok(issues.some((issue) => issue.rule === 'rejected-boilerplate'), 'template sentence should be rejected');
 });
 
+test('editorial inspection rejects the 2026-12 template-prose phrases', () => {
+  const phrases = [
+    'Beyond the headline description, Example is the honest source: its architecture section describes the runtime.',
+    'What the Example scenarios have in common: each turns on licence, context behaviour or hosting.',
+    'Running it in anger: the first real evaluation of Example is your own traffic, not a docs example.',
+    'Example is developed at https://github.com/example/example. No separate documentation site is recorded for this entry yet — the repository README is the entry point.',
+    "The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform."
+  ];
+  for (const phrase of phrases) {
+    const issues = inspectEntry({
+      file: 'content/tools/model-layer/example.md',
+      data: { added_date: '2026-06-13' },
+      content: `## Overview\n${phrase}`
+    });
+    assert.ok(
+      issues.some((issue) => issue.rule === 'rejected-boilerplate'),
+      `template phrase should be rejected: ${phrase}`
+    );
+  }
+});
+
 test('editorial inspection rejects a hosted-only claim contradicted by frontmatter', () => {
   const content = [
     '## Overview',
