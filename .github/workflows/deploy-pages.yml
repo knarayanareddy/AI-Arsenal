@@ -35,13 +35,24 @@ jobs:
         with:
           node-version: '22'  # matches on-merge/manual; node 20 is deprecated on runners
           cache: pnpm
-          cache-dependency-path: web/pnpm-lock.yaml
+          cache-dependency-path: |
+            web/pnpm-lock.yaml
+            pnpm-lock.yaml
+
+      - name: Install root dependencies (OG image generator)
+        run: pnpm install --frozen-lockfile
 
       - name: Install & Build Web Frontend
         run: |
           cd web
           pnpm install --frozen-lockfile
           pnpm run build
+
+      # Reads the entry count from data/stats.json, schemas from schemas/ and
+      # the page count from the just-built web/dist/sitemap.xml, then refreshes
+      # both web/public/og-image.png and the copy in web/dist/.
+      - name: Generate OG image from current counts
+        run: pnpm run generate:og-image
 
       - name: Deploy to gh-pages branch
         env:

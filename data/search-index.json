@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-13T20:26:46.813Z",
+  "generated_at": "2026-12-20T08:21:56.909Z",
   "config": {
     "document": {
       "id": "id",
@@ -376,14 +376,14 @@
       "type": "digest",
       "name": "AI Arsenal Digest — 2026-12",
       "title": "AI Arsenal Digest — 2026-12",
-      "description": "2026-12 digest: 2 new entries (2 tools), trending leader 9router, enrichment 647 done / 709 queued. Catalogue total 1357 entries.",
+      "description": "2026-12 digest: 2 new entries (2 tools), trending leader 9router, enrichment 647 done / 710 queued. Catalogue total 1357 entries.",
       "tags": [
         "trending",
         "new-arrival"
       ],
       "path": "content/digests/2026-12/digest.md",
       "url": "content/digests/2026-12/digest",
-      "body": "TL;DR 2026 12 at a glance: 2 new entries this month (2 tools) Trending leader: 9router (55/100 trending score) Enrichment queue: 647 entries done, 709 still need work Catalogue total: 1357 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent rules books — trending 55/100 5. AgentScope — trending 55/100 Top Tools Orkas — MIT licensed desktop app where a Commander coordinates 16 built in specialists plus Claude Code and Codex around projects, to dos and scheduled automations Xquik — Hosted REST API, MCP…"
+      "body": "TL;DR 2026 12 at a glance: 2 new entries this month (2 tools) Trending leader: 9router (55/100 trending score) Enrichment queue: 647 entries done, 710 still need work Catalogue total: 1357 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent rules books — trending 55/100 5. AgentScope — trending 55/100 Top Tools Orkas — MIT licensed desktop app where a Commander coordinates 16 built in specialists plus Claude Code and Codex around projects, to dos and scheduled automations Xquik — Hosted REST API, MCP…"
     },
     {
       "id": "2fastlabs-agent-squad",

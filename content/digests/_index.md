@@ -36,4 +36,4 @@ _No star-tracked entries yet._
 ### Browse All
 
 - [AI Arsenal Digest — 2026-07](./2026-07/digest.md) — July 2026 digest: 15 new benchmark entries across all 7 categories, a formal Trending vertical (5 commits), and a rounded-out Skills curriculum with 4 learning paths and 8 guides.
-- [AI Arsenal Digest — 2026-12](./2026-12/digest.md) — 2026-12 digest: 2 new entries (2 tools), trending leader 9router, enrichment 647 done / 709 queued. Catalogue total 1357 entries.
+- [AI Arsenal Digest — 2026-12](./2026-12/digest.md) — 2026-12 digest: 2 new entries (2 tools), trending leader 9router, enrichment 647 done / 710 queued. Catalogue total 1357 entries.

@@ -4,9 +4,14 @@
  * every generated page (review P1: "add per-entry Open Graph images"; this
  * is the shared baseline image, per-entry variants can layer on top later).
  *
- * Renders an HTML template with the bundled @sparticuz/chromium and saves a
- * 1200×630 PNG. Stats are read from data/stats.json so regeneration stays
- * data-driven. Run: node scripts/generate-og-image.js
+ * Renders an HTML template with the bundled @sparticuz/chromium (or a local
+ * Chrome on macOS) and saves a 1200×630 PNG. Every number on the card is read
+ * from the repository, never hardcoded:
+ *   entries      data/stats.json
+ *   static pages web/dist/sitemap.xml (build the web app first)
+ *   schemas      schemas/*.schema.json
+ *
+ * Run: pnpm run generate:og-image   (after `cd web && pnpm run build`)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,42 +21,44 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
-const outPath = path.join(root, 'web/public/og-image.png');
 
-const stats = JSON.parse(fs.readFileSync(path.join(root, 'data/stats.json'), 'utf8'));
-const entries = stats.entries?.total ?? 1356;
-const fmt = (n) => Number(n).toLocaleString('en-US');
-
-async function launch() {
-  const { default: chromium } = await import('@sparticuz/chromium');
-  const { default: puppeteer } = await import('puppeteer-core');
-
-  // Private temp dir; archive piped into tar stdin (no predictable /tmp file).
-  const entryDir = path.dirname(fileURLToPath(import.meta.resolve('@sparticuz/chromium')));
-  let binDir = entryDir;
-  for (let i = 0; i < 4 && !fs.existsSync(path.join(binDir, 'bin')); i++) {
-    binDir = path.dirname(binDir);
-  }
-  const br = path.join(binDir, 'bin', 'al2023.tar.br');
-  let env = { ...process.env };
-  if (fs.existsSync(br)) {
-    const os = await import('node:os');
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'og-chromium-'));
-    execFileSync('tar', ['-xf', '-', '-C', tmp], {
-      input: zlib.brotliDecompressSync(fs.readFileSync(br)),
-    });
-    const libDir = path.join(tmp, 'lib');
-    if (fs.existsSync(libDir)) env.LD_LIBRARY_PATH = libDir;
-  }
-  return puppeteer.launch({
-    executablePath: await chromium.executablePath(),
-    args: [...chromium.args, '--no-sandbox', '--disable-setuid-sandbox'],
-    headless: true,
-    env,
-  });
+export function countSitemapUrls(xml) {
+  return [...String(xml ?? '').matchAll(/<loc>/g)].length;
 }
 
-const html = `<!doctype html>
+export function readOgImageCounts(repoRoot = root) {
+  const statsPath = path.join(repoRoot, 'data', 'stats.json');
+  let stats;
+  try {
+    stats = JSON.parse(fs.readFileSync(statsPath, 'utf8'));
+  } catch (error) {
+    throw new Error(`cannot read ${path.relative(repoRoot, statsPath)}: ${error.message}`);
+  }
+  const entries = stats?.entries?.total;
+  if (!Number.isFinite(entries)) {
+    throw new Error(`${path.relative(repoRoot, statsPath)} has no numeric entries.total`);
+  }
+  const sitemapPath = path.join(repoRoot, 'web', 'dist', 'sitemap.xml');
+  if (!fs.existsSync(sitemapPath)) {
+    throw new Error('web/dist/sitemap.xml is missing — build the web app first (cd web && pnpm run build)');
+  }
+  const pages = countSitemapUrls(fs.readFileSync(sitemapPath, 'utf8'));
+  if (pages === 0) {
+    throw new Error('web/dist/sitemap.xml contains no <loc> URLs');
+  }
+  const schemaDir = path.join(repoRoot, 'schemas');
+  const schemas = fs
+    .readdirSync(schemaDir)
+    .filter((name) => name.endsWith('.schema.json')).length;
+  if (schemas === 0) {
+    throw new Error('no schemas/*.schema.json files found');
+  }
+  return { entries, pages, schemas };
+}
+
+export function ogImageHtml({ entries, pages, schemas }) {
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  return `<!doctype html>
 <html><head><meta charset="utf-8"><style>
   * { margin: 0; box-sizing: border-box; }
   body {
@@ -95,25 +102,92 @@ const html = `<!doctype html>
     </div>
     <div>
       <h2>Encyclopedia of <em>AI Engineering</em></h2>
-      <p class="sub">Tools, projects, research papers and architecture decision trees — validated against 14 JSON Schemas, with freshness, verdicts and alternatives on every entry.</p>
+      <p class="sub">Tools, projects, research papers and architecture decision trees — validated against ${schemas} JSON Schemas, with freshness, verdicts and alternatives on every entry.</p>
     </div>
     <div class="chips">
       <div class="chip"><b>${fmt(entries)}</b> entries</div>
-      <div class="chip"><b>3,280</b> static pages</div>
-      <div class="chip"><b>14</b> JSON Schemas</div>
+      <div class="chip"><b>${fmt(pages)}</b> static pages</div>
+      <div class="chip"><b>${schemas}</b> JSON Schemas</div>
       <div class="chip">verified &amp; dated</div>
     </div>
   </div>
 </body></html>`;
+}
 
-const browser = await launch();
-try {
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-  await page.setContent(html, { waitUntil: 'networkidle0' });
-  await page.screenshot({ path: outPath, type: 'png', clip: { x: 0, y: 0, width: 1200, height: 630 } });
-  const kb = Math.round(fs.statSync(outPath).size / 1024);
-  console.log(`og-image: wrote ${path.relative(root, outPath)} (1200×630, ${kb} KB)`);
-} finally {
-  await browser.close();
+function localChromePath() {
+  if (process.platform !== 'darwin') return null;
+  const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  return fs.existsSync(chrome) ? chrome : null;
+}
+
+async function launch() {
+  const { default: chromium } = await import('@sparticuz/chromium');
+  const { default: puppeteer } = await import('puppeteer-core');
+
+  const local = process.env.OG_CHROME_PATH || localChromePath();
+  if (local) {
+    return puppeteer.launch({
+      executablePath: local,
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+      headless: true,
+    });
+  }
+
+  // Private temp dir; archive piped into tar stdin (no predictable /tmp file).
+  const entryDir = path.dirname(fileURLToPath(import.meta.resolve('@sparticuz/chromium')));
+  let binDir = entryDir;
+  for (let i = 0; i < 4 && !fs.existsSync(path.join(binDir, 'bin')); i++) {
+    binDir = path.dirname(binDir);
+  }
+  const br = path.join(binDir, 'bin', 'al2023.tar.br');
+  let env = { ...process.env };
+  if (fs.existsSync(br)) {
+    const os = await import('node:os');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'og-chromium-'));
+    execFileSync('tar', ['-xf', '-', '-C', tmp], {
+      input: zlib.brotliDecompressSync(fs.readFileSync(br)),
+    });
+    const libDir = path.join(tmp, 'lib');
+    if (fs.existsSync(libDir)) env.LD_LIBRARY_PATH = libDir;
+  }
+  return puppeteer.launch({
+    executablePath: await chromium.executablePath(),
+    args: [...chromium.args, '--no-sandbox', '--disable-setuid-sandbox'],
+    headless: true,
+    env,
+  });
+}
+
+async function main() {
+  const counts = readOgImageCounts(root);
+  const html = ogImageHtml(counts);
+  const outPath = path.join(root, 'web', 'public', 'og-image.png');
+  const distDir = path.join(root, 'web', 'dist');
+  const distPath = path.join(distDir, 'og-image.png');
+
+  const browser = await launch();
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
+    await page.setContent(html, { waitUntil: 'networkidle0' });
+    await page.screenshot({ path: outPath, type: 'png', clip: { x: 0, y: 0, width: 1200, height: 630 } });
+    const kb = Math.round(fs.statSync(outPath).size / 1024);
+    console.log(`og-image: wrote ${path.relative(root, outPath)} (1200×630, ${kb} KB: ${counts.entries} entries, ${counts.pages} pages, ${counts.schemas} schemas)`);
+    // Vite copies web/public into web/dist before the SSG step creates the
+    // sitemap, so refresh the built copy too when dist already exists.
+    if (fs.existsSync(distDir)) {
+      fs.copyFileSync(outPath, distPath);
+      console.log(`og-image: copied to ${path.relative(root, distPath)}`);
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+const entrypoint = process.argv[1] ? path.resolve(process.argv[1]) : null;
+if (entrypoint && fileURLToPath(import.meta.url) === entrypoint) {
+  main().catch((error) => {
+    console.error(`og-image: ${error.message}`);
+    process.exit(1);
+  });
 }

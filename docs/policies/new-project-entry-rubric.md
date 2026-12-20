@@ -11,7 +11,7 @@ Acceptance criteria for adding an entry to `content/projects/`. Two halves:
 
 A candidate must pass **every** gate. Failing any single one is a rejection, not
 a warning — the catalogue is a filter, not a directory, and every weak entry
-raises the review cost of the other 300.
+raises the review cost of every other entry.
 
 Score each candidate as `PASS` / `FAIL` per gate and record the evidence. A
 rejection is only useful if the reason is written down, so rejections are logged
@@ -23,7 +23,7 @@ in the scoring table at the bottom of this file with the gate that failed.
 
 | # | Gate | Enforced by | Evidence required |
 |---|---|---|---|
-| G1 | `id` is unique across all 1062 entries and matches the filename stem | `scripts/check-duplicates.js`, `scripts/validate-paths.js` | `id` not present in `data/index.json` |
+| G1 | `id` is unique across the whole catalogue and matches the filename stem | `scripts/check-duplicates.js`, `scripts/validate-paths.js` | `id` not present in `data/index.json` |
 | G2 | `github_url` is not already catalogued under a different id | `check-duplicates.js` (by id only — this gate is manual) | URL absent from every project's `github_url` |
 | G3 | All 24 required frontmatter fields present; every enum value in `TAXONOMY.md` | `scripts/validate-schema.js`, `scripts/validate-taxonomy.js` | schema-valid frontmatter |
 | G4 | `phase` set, and the file sits flat at `content/projects/{phase-folder}/{id}.md` | `scripts/validate-paths.js`, `pnpm run migration:projects:enforce` (fails below 100% migrated) | path derived from `phase`, never from `category` |
@@ -42,7 +42,7 @@ in the scoring table at the bottom of this file with the gate that failed.
 **G11 is the gate that most new entries fail.** The auto-generated entries in
 the catalogue copy `best_for`/`avoid_if` verbatim into *Key Use Cases*,
 *Strengths* and *Limitations*, and share an identical *Relation to the Arsenal*
-paragraph — that is 189 of the 602 findings in `docs/editorial-baseline.json`.
+paragraph — the baseline in `docs/editorial-baseline.json` records these findings (see the current count there).
 Because the full-catalog run compares across files, copying any paragraph from a
 sibling entry (including a template) produces a new finding, and the ratchet
 fails the build on new findings. Write every paragraph for that entry alone.
@@ -71,7 +71,7 @@ anyway so the generated `_index.md` excerpts read consistently.
 | J7 | Fits one of the 7 lifecycle phases | `TAXONOMY.md` § Project Phases | the phase drives the folder and the phase index |
 | J8 | Architecture claimable from primary sources | README/docs/source, not a blog round-up | every architectural sentence in `Architecture` must be checkable against the repository |
 | J9 | Facts captured at authoring time, not inherited | stars, language, licence, `last_commit` from the GitHub API on the authoring date, recorded in `enrichment_notes` | this is what stops the `github_stars_last_30d` and stale-report failures the freshness audit found |
-| J10 | `enrichment_status` honest | `draft` unless a human has verified the claims by running it | 270 of 322 projects are `draft`; claiming `reviewed` without hands-on verification is the exact inflation this field exists to prevent |
+| J10 | `enrichment_status` honest | `draft` unless a human has verified the claims by running it | most project entries are `draft`; claiming `reviewed` without hands-on verification is the exact inflation this field exists to prevent |
 
 ### Scoring
 
