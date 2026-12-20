@@ -16,6 +16,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { COLLECTIONS } from './utils/collections.js';
 
 const force = process.argv.includes('--force');
 
@@ -90,7 +91,7 @@ const highlights = [
   enrichment
     ? `Enrichment queue: ${enrichment.done} entries done, ${enrichment.queue} still need work`
     : 'Enrichment queue report regenerated this month',
-  `Catalogue total: ${stats.entries?.total ?? '—'} entries across 13 collections`,
+  `Catalogue total: ${stats.entries?.total ?? '—'} entries across ${COLLECTIONS.length} collections`,
 ];
 
 const summary =
