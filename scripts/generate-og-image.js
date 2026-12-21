@@ -26,6 +26,87 @@ export function countSitemapUrls(xml) {
   return [...String(xml ?? '').matchAll(/<loc>/g)].length;
 }
 
+// The PNG itself is a binary blob, so CI cannot tell which counts it shows.
+// Store the counts in a tEXt chunk at render time; the freshness check reads
+// this chunk and compares it with the current data without a browser.
+const OG_COUNTS_KEYWORD = 'AIArsenalCounts';
+
+function crc32(buffer) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < buffer.length; i++) {
+    crc ^= buffer[i];
+    for (let j = 0; j < 8; j++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type, data) {
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length);
+  const typeBuffer = Buffer.from(type, 'latin1');
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(Buffer.concat([typeBuffer, data])));
+  return Buffer.concat([length, typeBuffer, data, crc]);
+}
+
+function countsText(counts) {
+  return JSON.stringify({ entries: counts.entries, pages: counts.pages, schemas: counts.schemas });
+}
+
+/** Insert or replace the counts tEXt chunk before IEND. */
+export function withOgImageCounts(png, counts) {
+  const chunks = [];
+  const data = Buffer.from(`${OG_COUNTS_KEYWORD}\0${countsText(counts)}`, 'latin1');
+  let offset = 8;
+  while (offset + 12 <= png.length) {
+    const length = png.readUInt32BE(offset);
+    const type = png.toString('latin1', offset + 4, offset + 8);
+    const end = offset + 12 + length;
+    if (type === 'tEXt') {
+      const text = png.subarray(offset + 8, offset + 8 + length);
+      const nul = text.indexOf(0);
+      if (nul !== -1 && text.toString('latin1', 0, nul) === OG_COUNTS_KEYWORD) {
+        offset = end;
+        continue;
+      }
+    }
+    if (type === 'IEND') chunks.push(pngChunk('tEXt', data));
+    chunks.push(png.subarray(offset, end));
+    if (type === 'IEND') break;
+    offset = end;
+  }
+  return Buffer.concat([png.subarray(0, 8), ...chunks]);
+}
+
+/** Read the counts stored in the PNG, or null when the chunk is missing. */
+export function readOgImageCountData(png) {
+  let offset = 8;
+  while (offset + 12 <= png.length) {
+    const length = png.readUInt32BE(offset);
+    const type = png.toString('latin1', offset + 4, offset + 8);
+    const end = offset + 12 + length;
+    if (type === 'tEXt') {
+      const text = png.subarray(offset + 8, offset + 8 + length);
+      const nul = text.indexOf(0);
+      if (nul !== -1 && text.toString('latin1', 0, nul) === OG_COUNTS_KEYWORD) {
+        try {
+          const parsed = JSON.parse(text.toString('latin1', nul + 1));
+          const keys = ['entries', 'pages', 'schemas'];
+          if (keys.every((key) => Number.isFinite(parsed?.[key]))) {
+            return { entries: parsed.entries, pages: parsed.pages, schemas: parsed.schemas };
+          }
+        } catch {
+          // Malformed chunk: treat as missing.
+        }
+        return null;
+      }
+    }
+    if (type === 'IEND') break;
+    offset = end;
+  }
+  return null;
+}
+
 export function readOgImageCounts(repoRoot = root) {
   const statsPath = path.join(repoRoot, 'data', 'stats.json');
   let stats;
@@ -171,6 +252,7 @@ async function main() {
     await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: 'networkidle0' });
     await page.screenshot({ path: outPath, type: 'png', clip: { x: 0, y: 0, width: 1200, height: 630 } });
+    fs.writeFileSync(outPath, withOgImageCounts(fs.readFileSync(outPath), counts));
     const kb = Math.round(fs.statSync(outPath).size / 1024);
     console.log(`og-image: wrote ${path.relative(root, outPath)} (1200×630, ${kb} KB: ${counts.entries} entries, ${counts.pages} pages, ${counts.schemas} schemas)`);
     // Vite copies web/public into web/dist before the SSG step creates the
