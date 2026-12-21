@@ -20,8 +20,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 63
-trending_score: 20
+github_stars_last_30d: 0
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -43,8 +43,8 @@ tags:
   - streaming
 maturity: production
 cost_model: open-source
-github_stars: 12704
-last_commit: '2026-08-12'
+github_stars: 12703
+last_commit: "2026-08-12"
 docs_url: https://paddlespeech.readthedocs.io
 phase: framework
 domain:

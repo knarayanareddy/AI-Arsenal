@@ -12,10 +12,10 @@ primary_language: Rust
 tags: [data, voice, security]
 maturity: production
 cost_model: open-source
-github_stars: 33459
-github_stars_last_30d: 2256
-trending_score: 55
-last_commit: "2026-12-08"
+github_stars: 33621
+github_stars_last_30d: 162
+trending_score: 28
+last_commit: "2026-12-17"
 docs_url: "https://github.com/Zackriya-Solutions/meetily/blob/main/docs/architecture.md"
 demo_url: null
 phase: agent-system

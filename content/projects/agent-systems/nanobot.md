@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2073
-trending_score: 55
+github_stars_last_30d: 196
+trending_score: 31
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [self-hosted, agents]
 maturity: beta
 cost_model: self-hostable
-github_stars: 50720
-last_commit: "2026-12-12"
+github_stars: 50916
+last_commit: "2026-12-21"
 docs_url: "https://nanobot.wiki"
 phase: agent-system
 domain:

@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 106
-trending_score: 23
+github_stars_last_30d: 4
+trending_score: 15
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -41,7 +41,7 @@ tags:
   - "evaluation"
 maturity: beta
 cost_model: open-source
-github_stars: 3628
+github_stars: 3632
 last_commit: "2026-12-08"
 docs_url: https://ruc-nlpir.github.io/FlashRAG/
 phase: data-and-retrieval

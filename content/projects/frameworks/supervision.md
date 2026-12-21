@@ -16,10 +16,10 @@ tags:
   - tool-use
 maturity: production
 cost_model: open-source
-github_stars: 52033
-github_stars_last_30d: 4668
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 52224
+github_stars_last_30d: 191
+trending_score: 30
+last_commit: "2026-12-21"
 docs_url: https://supervision.roboflow.com
 demo_url: null
 paper_url: null

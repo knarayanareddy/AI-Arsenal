@@ -16,10 +16,10 @@ tags:
   - quantization
 maturity: production
 cost_model: open-source
-github_stars: 27462
-github_stars_last_30d: 3348
-trending_score: 55
-last_commit: '2026-11-25'
+github_stars: 27681
+github_stars_last_30d: 219
+trending_score: 33
+last_commit: "2026-12-21"
 docs_url: https://github.com/SYSTRAN/faster-whisper#readme
 demo_url: null
 paper_url: null

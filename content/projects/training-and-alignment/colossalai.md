@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 41427
-github_stars_last_30d: 20
-trending_score: 17
-last_commit: '2026-12-12'
+github_stars: 41420
+github_stars_last_30d: 0
+trending_score: 15
+last_commit: "2026-12-21"
 docs_url: https://colossalai.org/
 demo_url: null
 paper_url: null

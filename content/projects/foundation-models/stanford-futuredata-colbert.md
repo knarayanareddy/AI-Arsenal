@@ -13,9 +13,9 @@ org_or_maintainer: "stanford-futuredata"
 tags: [retrieval, rag, embeddings]
 maturity: production
 cost_model: open-source
-github_stars: 3967
-github_stars_last_30d: 26
-trending_score: 17
+github_stars: 3968
+github_stars_last_30d: 1
+trending_score: 15
 last_commit: "2025-10-14"
 docs_url: "https://github.com/stanford-futuredata/ColBERT"
 demo_url: null

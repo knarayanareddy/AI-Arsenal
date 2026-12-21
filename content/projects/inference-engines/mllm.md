@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 95
-trending_score: 23
+github_stars_last_30d: 2
+trending_score: 15
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - edge
 maturity: beta
 cost_model: open-source
-github_stars: 1654
-last_commit: "2026-12-04"
+github_stars: 1656
+last_commit: "2026-12-14"
 docs_url: https://github.com/UbiquitousLearning/mllm
 phase: inference-engine
 domain:

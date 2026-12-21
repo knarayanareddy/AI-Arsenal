@@ -16,10 +16,10 @@ tags:
   - inference
 maturity: production
 cost_model: open-source
-github_stars: 47761
+github_stars: 47770
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: '2026-08-17'
+last_commit: "2026-08-17"
 docs_url: https://github.com/oobabooga/textgen/wiki
 demo_url: null
 paper_url: null

@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1323
-trending_score: 55
+github_stars_last_30d: 9
+trending_score: 16
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - "cloud"
 maturity: beta
 cost_model: open-source
-github_stars: 3595
-last_commit: "2026-12-12"
+github_stars: 3604
+last_commit: "2026-12-21"
 docs_url: https://superlinked.com/docs
 phase: inference-engine
 domain:

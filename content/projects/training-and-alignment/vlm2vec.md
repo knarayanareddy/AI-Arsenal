@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 44
-trending_score: 18
+github_stars_last_30d: 1
+trending_score: 14
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -42,7 +42,7 @@ tags:
   - training
 maturity: beta
 cost_model: open-source
-github_stars: 709
+github_stars: 710
 last_commit: "2026-10-23"
 docs_url: https://github.com/TIGER-AI-Lab/VLM2Vec
 phase: training-and-alignment

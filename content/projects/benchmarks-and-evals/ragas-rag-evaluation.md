@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [rag, evaluation, retrieval, observability]
 maturity: production
 cost_model: open-source
-github_stars: 16593
-github_stars_last_30d: 2238
-trending_score: 55
+github_stars: 16657
+github_stars_last_30d: 64
+trending_score: 20
 last_commit: "2026-11-14"
 docs_url: "https://github.com/vibrantlabsai/ragas"
 demo_url: null

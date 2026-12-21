@@ -14,8 +14,8 @@ tags: [voice, training]
 maturity: production
 cost_model: open-source
 github_stars: 2573
-github_stars_last_30d: 7
-trending_score: 16
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-03-12"
 docs_url: "https://s3prl.github.io/s3prl/"
 demo_url: null

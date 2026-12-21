@@ -13,10 +13,10 @@ org_or_maintainer: "Dao-AILab"
 tags: [attention, pytorch, efficiency]
 maturity: production
 cost_model: open-source
-github_stars: 25426
-github_stars_last_30d: 401
-trending_score: 47
-last_commit: "2026-12-12"
+github_stars: 25466
+github_stars_last_30d: 40
+trending_score: 18
+last_commit: "2026-12-18"
 docs_url: null
 demo_url: null
 paper_url: null

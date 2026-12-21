@@ -13,10 +13,10 @@ org_or_maintainer: "opendataloader-project"
 tags: [rag]
 maturity: production
 cost_model: open-source
-github_stars: 30448
-github_stars_last_30d: 1057
-trending_score: 55
-last_commit: "2026-12-11"
+github_stars: 30740
+github_stars_last_30d: 292
+trending_score: 38
+last_commit: "2026-12-17"
 docs_url: "https://opendataloader.org"
 demo_url: null
 paper_url: null

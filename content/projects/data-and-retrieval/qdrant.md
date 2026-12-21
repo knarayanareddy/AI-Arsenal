@@ -17,10 +17,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 36011
-github_stars_last_30d: 3862
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 36126
+github_stars_last_30d: 115
+trending_score: 24
+last_commit: "2026-12-21"
 docs_url: https://qdrant.tech/documentation/
 demo_url: null
 paper_url: null

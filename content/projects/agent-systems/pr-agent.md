@@ -17,10 +17,10 @@ tags:
   - guardrails
 maturity: production
 cost_model: open-source
-github_stars: 17037
-github_stars_last_30d: 4205
-trending_score: 55
-last_commit: '2026-12-07'
+github_stars: 17171
+github_stars_last_30d: 134
+trending_score: 26
+last_commit: "2026-12-19"
 docs_url: https://github.com/The-PR-Agent/pr-agent#readme
 demo_url: null
 paper_url: null

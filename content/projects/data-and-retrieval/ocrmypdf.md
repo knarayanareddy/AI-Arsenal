@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1419
-trending_score: 55
+github_stars_last_30d: 37
+trending_score: 18
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -39,8 +39,8 @@ tags:
   - data
 maturity: production
 cost_model: open-source
-github_stars: 35558
-last_commit: '2026-12-06'
+github_stars: 35595
+last_commit: "2026-12-20"
 docs_url: http://ocrmypdf.readthedocs.io/
 phase: data-and-retrieval
 domain:

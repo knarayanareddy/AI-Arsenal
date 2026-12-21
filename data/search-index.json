@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-20T08:21:56.909Z",
+  "generated_at": "2026-12-21T18:50:02.687Z",
   "config": {
     "document": {
       "id": "id",
@@ -187,8 +187,8 @@
       "paid": 13
     },
     "status": {
-      "active": 961,
-      "archived": 24,
+      "active": 960,
+      "archived": 25,
       "deprecated": 2,
       "watching": 22,
       "reviewed": 3,
@@ -23441,7 +23441,7 @@
       "subcategory": "fine-tuning",
       "maturity": "beta",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "archived",
       "phase": "training-and-alignment",
       "path": "content/projects/training-and-alignment/transformerlab.md",
       "url": "content/projects/training-and-alignment/transformerlab",

@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2299
-trending_score: 55
+github_stars_last_30d: 144
+trending_score: 27
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -41,7 +41,7 @@ tags:
   - "training"
 maturity: beta
 cost_model: open-source
-github_stars: 10619
+github_stars: 10763
 last_commit: "2026-11-24"
 docs_url: https://ltx.io/model/ltx-2
 phase: foundation-model

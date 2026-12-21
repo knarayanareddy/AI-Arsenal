@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, local, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 189974
-github_stars_last_30d: 15918
+github_stars: 190961
+github_stars_last_30d: 987
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-21"
 docs_url: "https://ollama.com/"
 demo_url: null
 paper_url: null

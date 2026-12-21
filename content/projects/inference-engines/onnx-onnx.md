@@ -13,10 +13,10 @@ org_or_maintainer: "onnx"
 tags: [onnx, inference]
 maturity: production
 cost_model: open-source
-github_stars: 21841
-github_stars_last_30d: 302
-trending_score: 39
-last_commit: "2026-12-12"
+github_stars: 21869
+github_stars_last_30d: 28
+trending_score: 17
+last_commit: "2026-12-21"
 docs_url: "https://onnx.ai/onnx/"
 demo_url: null
 paper_url: null

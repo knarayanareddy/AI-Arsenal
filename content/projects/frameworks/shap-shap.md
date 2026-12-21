@@ -13,10 +13,10 @@ org_or_maintainer: "shap"
 tags: [evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 25924
-github_stars_last_30d: 143
-trending_score: 26
-last_commit: "2026-12-11"
+github_stars: 25941
+github_stars_last_30d: 17
+trending_score: 16
+last_commit: "2026-12-20"
 docs_url: "https://shap.readthedocs.io"
 demo_url: null
 paper_url: null

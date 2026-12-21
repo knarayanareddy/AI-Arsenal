@@ -15,10 +15,10 @@ tags:
   - chunking
 maturity: production
 cost_model: open-source
-github_stars: 36662
-github_stars_last_30d: 609
-trending_score: 55
-last_commit: '2026-12-09'
+github_stars: 36708
+github_stars_last_30d: 46
+trending_score: 19
+last_commit: "2026-12-20"
 docs_url: https://docs.continue.dev
 demo_url: null
 paper_url: null

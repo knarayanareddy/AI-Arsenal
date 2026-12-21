@@ -20,8 +20,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 337
-trending_score: 42
+github_stars_last_30d: 0
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - retrieval
 maturity: production
 cost_model: open-source
-github_stars: 17494
-last_commit: '2026-12-11'
+github_stars: 17463
+last_commit: "2026-12-21"
 docs_url: https://arrow.apache.org/
 phase: data-and-retrieval
 domain:

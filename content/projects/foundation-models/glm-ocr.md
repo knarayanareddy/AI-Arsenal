@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 449
-trending_score: 51
+github_stars_last_30d: 13
+trending_score: 16
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -39,7 +39,7 @@ tags:
   - "self-hosted"
 maturity: beta
 cost_model: open-source
-github_stars: 7626
+github_stars: 7639
 last_commit: "2026-10-14"
 docs_url: https://docs.z.ai/guides/vlm/glm-ocr
 phase: foundation-model

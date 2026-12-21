@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 276
-trending_score: 37
+github_stars_last_30d: 51
+trending_score: 19
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -36,7 +36,7 @@ primary_language: Python
 tags: [agents, llm]
 maturity: experimental
 cost_model: open-source
-github_stars: 22294
+github_stars: 22345
 last_commit: "2026-04-15"
 docs_url: "https://github.com/openai/swarm"
 phase: agent-system

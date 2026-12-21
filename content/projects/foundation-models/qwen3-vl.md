@@ -13,9 +13,9 @@ org_or_maintainer: QwenLM (Alibaba)
 tags: [multimodal, llm, agents]
 maturity: production
 cost_model: open-source
-github_stars: 20326
-github_stars_last_30d: 771
-trending_score: 55
+github_stars: 20355
+github_stars_last_30d: 29
+trending_score: 17
 last_commit: "2026-01-30"
 docs_url: "https://github.com/QwenLM/Qwen3-VL"
 demo_url: null

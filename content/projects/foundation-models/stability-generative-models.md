@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 145
-trending_score: 27
+github_stars_last_30d: 19
+trending_score: 17
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -40,7 +40,7 @@ tags:
   - "fine-tuning"
 maturity: beta
 cost_model: open-source
-github_stars: 27360
+github_stars: 27379
 last_commit: "2025-12-16"
 docs_url: https://github.com/Stability-AI/generative-models
 phase: foundation-model

@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 939
-trending_score: 55
+github_stars_last_30d: 62
+trending_score: 20
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -41,7 +41,7 @@ tags:
   - "tool-use"
 maturity: alpha
 cost_model: open-source
-github_stars: 26761
+github_stars: 26823
 last_commit: "2026-03-06"
 docs_url: https://autoglm.z.ai/blog/
 phase: agent-system

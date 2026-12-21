@@ -13,9 +13,9 @@ tags: [local, multimodal]
 maturity: beta
 cost_model: open-source
 github_stars: 1322
-github_stars_last_30d: 6
+github_stars_last_30d: 0
 trending_score: 15
-last_commit: "2026-12-11"
+last_commit: "2026-12-18"
 docs_url: "https://github.com/Capsize-Games/airunner/wiki"
 demo_url: null
 phase: agent-system

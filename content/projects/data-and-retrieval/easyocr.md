@@ -22,8 +22,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 175
-trending_score: 29
+github_stars_last_30d: 31
+trending_score: 17
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - evaluation
 maturity: production
 cost_model: open-source
-github_stars: 30212
-last_commit: '2026-11-13'
+github_stars: 30243
+last_commit: "2026-11-13"
 docs_url: https://www.jaided.ai/easyocr
 phase: data-and-retrieval
 domain:

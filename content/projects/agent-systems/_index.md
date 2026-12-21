@@ -45,16 +45,16 @@ Before selecting an agent system:
 
 ### Most Popular
 
-- [OpenClaw](./openclaw.md) — ⭐ 396068
-- [ECC](./ecc.md) — ⭐ 321761
-- [DeepSeek Harness](./deepseek-harness.md) — ⭐ 293978
-- [Hermes Agent](./hermes-agent.md) — ⭐ 271052
-- [opencode](./anomalyco-opencode.md) — ⭐ 232645
-- [opencode](./opencode.md) — ⭐ 232645
-- [Browser Use](./browser-use.md) — ⭐ 123313
-- [OpenMontage](./openmontage.md) — ⭐ 87195
-- [LobeChat (LobeHub)](./lobe-chat.md) — ⭐ 86621
-- [screenshot-to-code](./screenshot-to-code.md) — ⭐ 81764
+- [OpenClaw](./openclaw.md) — ⭐ 396570
+- [ECC](./ecc.md) — ⭐ 326186
+- [DeepSeek Harness](./deepseek-harness.md) — ⭐ 298322
+- [Hermes Agent](./hermes-agent.md) — ⭐ 275157
+- [opencode](./anomalyco-opencode.md) — ⭐ 235031
+- [opencode](./opencode.md) — ⭐ 235031
+- [Browser Use](./browser-use.md) — ⭐ 124051
+- [OpenMontage](./openmontage.md) — ⭐ 90201
+- [LobeChat (LobeHub)](./lobe-chat.md) — ⭐ 86811
+- [screenshot-to-code](./screenshot-to-code.md) — ⭐ 81881
 
 ### Browse All
 

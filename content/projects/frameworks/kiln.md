@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 375
-trending_score: 45
+github_stars_last_30d: 14
+trending_score: 16
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 5336
-last_commit: '2026-12-11'
+github_stars: 5350
+last_commit: "2026-12-21"
 docs_url: https://docs.kiln.tech/
 phase: framework
 domain:

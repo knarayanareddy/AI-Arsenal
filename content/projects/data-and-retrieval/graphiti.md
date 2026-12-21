@@ -15,10 +15,10 @@ tags:
   - agents
 maturity: production
 cost_model: open-source
-github_stars: 33506
-github_stars_last_30d: 2233
-trending_score: 55
-last_commit: '2026-12-11'
+github_stars: 33732
+github_stars_last_30d: 226
+trending_score: 33
+last_commit: "2026-12-21"
 docs_url: https://help.getzep.com/graphiti
 demo_url: null
 paper_url: https://arxiv.org/abs/2501.13956

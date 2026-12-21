@@ -17,10 +17,10 @@ tags:
   - tool-use
 maturity: production
 cost_model: open-source
-github_stars: 15576
-github_stars_last_30d: 1597
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 15955
+github_stars_last_30d: 379
+trending_score: 45
+last_commit: "2026-12-21"
 docs_url: https://github.com/livekit/agents#readme
 demo_url: null
 paper_url: null

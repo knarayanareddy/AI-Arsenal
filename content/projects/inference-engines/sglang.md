@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, batching, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 39750
-github_stars_last_30d: 10783
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 40077
+github_stars_last_30d: 327
+trending_score: 41
+last_commit: "2026-12-21"
 docs_url: "https://docs.sglang.ai/"
 demo_url: null
 paper_url: null

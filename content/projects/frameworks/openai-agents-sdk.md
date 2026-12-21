@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, tool-use, guardrails, tracing]
 maturity: production
 cost_model: open-source
-github_stars: 31167
-github_stars_last_30d: 4038
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 31460
+github_stars_last_30d: 293
+trending_score: 38
+last_commit: "2026-12-21"
 docs_url: "https://openai.github.io/openai-agents-python/"
 demo_url: null
 paper_url: null

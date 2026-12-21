@@ -13,10 +13,10 @@ org_or_maintainer: "Farama-Foundation"
 tags: [rlhf, benchmark, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 12914
-github_stars_last_30d: 324
-trending_score: 41
-last_commit: "2026-12-08"
+github_stars: 12935
+github_stars_last_30d: 21
+trending_score: 17
+last_commit: "2026-12-21"
 docs_url: "https://gymnasium.farama.org"
 demo_url: null
 paper_url: null

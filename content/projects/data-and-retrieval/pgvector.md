@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, embeddings, retrieval, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 24013
-github_stars_last_30d: 2278
-trending_score: 55
-last_commit: "2026-12-11"
+github_stars: 24083
+github_stars_last_30d: 70
+trending_score: 21
+last_commit: "2026-12-20"
 docs_url: "https://github.com/pgvector/pgvector"
 demo_url: null
 paper_url: null

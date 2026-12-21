@@ -13,8 +13,8 @@ org_or_maintainer: "InternLM"
 tags: [llm]
 maturity: production
 cost_model: open-source
-github_stars: 7276
-github_stars_last_30d: 0
+github_stars: 7277
+github_stars_last_30d: 1
 trending_score: 15
 last_commit: "2025-10-30"
 docs_url: "https://internlm.readthedocs.io/"

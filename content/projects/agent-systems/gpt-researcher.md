@@ -15,10 +15,10 @@ tags:
   - retrieval
 maturity: production
 cost_model: open-source
-github_stars: 31153
-github_stars_last_30d: 1443
-trending_score: 55
-last_commit: '2026-11-28'
+github_stars: 31275
+github_stars_last_30d: 122
+trending_score: 25
+last_commit: "2026-12-19"
 docs_url: https://docs.gptr.dev
 demo_url: null
 paper_url: null

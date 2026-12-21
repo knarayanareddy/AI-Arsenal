@@ -13,9 +13,9 @@ org_or_maintainer: "snakers4"
 tags: [voice, streaming, onnx, edge]
 maturity: production
 cost_model: open-source
-github_stars: 10883
-github_stars_last_30d: 570
-trending_score: 55
+github_stars: 10951
+github_stars_last_30d: 68
+trending_score: 20
 last_commit: "2026-11-26"
 docs_url: null
 demo_url: null

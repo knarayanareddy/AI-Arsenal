@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 369
-trending_score: 45
+github_stars_last_30d: 28
+trending_score: 17
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -41,7 +41,7 @@ tags:
   - "foundational"
 maturity: beta
 cost_model: open-source
-github_stars: 20606
+github_stars: 20634
 last_commit: "2026-10-29"
 docs_url: https://gpt-oss.com
 phase: foundation-model

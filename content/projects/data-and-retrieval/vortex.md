@@ -19,8 +19,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 111
-trending_score: 24
+github_stars_last_30d: 25
+trending_score: 17
 added_date: "2026-07-12"
 last_reviewed: "2026-10-24"
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - "foundational"
 maturity: beta
 cost_model: open-source
-github_stars: 3396
-last_commit: "2026-12-12"
+github_stars: 3421
+last_commit: "2026-12-21"
 docs_url: https://vortex.dev
 phase: data-and-retrieval
 domain:

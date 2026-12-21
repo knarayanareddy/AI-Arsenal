@@ -17,10 +17,10 @@ tags:
   - routing
 maturity: beta
 cost_model: freemium
-github_stars: 28293
-github_stars_last_30d: 1138
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 28374
+github_stars_last_30d: 81
+trending_score: 21
+last_commit: "2026-12-21"
 docs_url: https://github.com/Kilo-Org/kilocode#readme
 demo_url: null
 paper_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, multimodal, local]
 maturity: production
 cost_model: open-source
-github_stars: 5926
-github_stars_last_30d: 516
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 5959
+github_stars_last_30d: 33
+trending_score: 18
+last_commit: "2026-12-21"
 docs_url: "https://ai.google.dev/gemma"
 demo_url: null
 paper_url: null

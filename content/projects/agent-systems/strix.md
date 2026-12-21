@@ -15,10 +15,10 @@ tags:
   - security
 maturity: beta
 cost_model: freemium
-github_stars: 80166
-github_stars_last_30d: 14788
+github_stars: 81498
+github_stars_last_30d: 1332
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: "2026-12-21"
 docs_url: https://docs.strix.ai
 demo_url: null
 paper_url: null

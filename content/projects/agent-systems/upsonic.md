@@ -20,8 +20,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 21
-trending_score: 17
+github_stars_last_30d: 2
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 7976
-last_commit: '2026-06-18'
+github_stars: 7978
+last_commit: "2026-06-18"
 docs_url: https://docs.upsonic.ai
 phase: agent-system
 domain:

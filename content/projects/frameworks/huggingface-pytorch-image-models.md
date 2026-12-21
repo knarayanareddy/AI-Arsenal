@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [vision, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 37349
-github_stars_last_30d: 176
-trending_score: 29
-last_commit: "2026-12-11"
+github_stars: 37367
+github_stars_last_30d: 18
+trending_score: 16
+last_commit: "2026-12-20"
 docs_url: "https://huggingface.co/docs/timm"
 demo_url: null
 paper_url: null

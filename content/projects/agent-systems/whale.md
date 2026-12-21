@@ -12,8 +12,8 @@ primary_language: Go
 tags: [code-gen, llm, caching, orchestration]
 maturity: beta
 cost_model: open-source
-github_stars: 934
-github_stars_last_30d: 4
+github_stars: 903
+github_stars_last_30d: 0
 trending_score: 15
 last_commit: "2026-10-14"
 docs_url: "https://github.com/usewhale/Whale/blob/main/docs/configuration.en.md"

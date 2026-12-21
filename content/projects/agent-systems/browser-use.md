@@ -15,10 +15,10 @@ tags:
   - embeddings
 maturity: production
 cost_model: open-source
-github_stars: 123313
-github_stars_last_30d: 6695
+github_stars: 124051
+github_stars_last_30d: 738
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: "2026-12-21"
 docs_url: https://docs.browser-use.com/llms.txt
 demo_url: null
 paper_url: null

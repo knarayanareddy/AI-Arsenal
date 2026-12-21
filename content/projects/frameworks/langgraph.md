@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, graphs, stateful, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 46233
-github_stars_last_30d: 11590
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 46607
+github_stars_last_30d: 374
+trending_score: 45
+last_commit: "2026-12-21"
 docs_url: "https://docs.langchain.com/oss/python/langgraph/"
 demo_url: null
 paper_url: null

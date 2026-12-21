@@ -17,10 +17,10 @@ tags:
   - evaluation
 maturity: beta
 cost_model: open-source
-github_stars: 35563
-github_stars_last_30d: 13420
+github_stars: 36681
+github_stars_last_30d: 1118
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: "2026-12-21"
 docs_url: https://github.com/trycua/cua#readme
 demo_url: null
 paper_url: null

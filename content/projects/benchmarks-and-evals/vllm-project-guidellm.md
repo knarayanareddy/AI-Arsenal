@@ -13,10 +13,10 @@ org_or_maintainer: "vllm-project"
 tags: [benchmark, efficiency, inference, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 1844
-github_stars_last_30d: 192
-trending_score: 30
-last_commit: "2026-12-12"
+github_stars: 1863
+github_stars_last_30d: 19
+trending_score: 17
+last_commit: "2026-12-21"
 docs_url: "https://vllm-project.github.io/guidellm/"
 demo_url: null
 paper_url: null

@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2803
-trending_score: 55
+github_stars_last_30d: 128
+trending_score: 25
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - batching
 maturity: beta
 cost_model: open-source
-github_stars: 8332
-last_commit: "2026-12-12"
+github_stars: 8460
+last_commit: "2026-12-21"
 docs_url: https://github.com/vllm-project/vllm-omni
 phase: inference-engine
 domain:

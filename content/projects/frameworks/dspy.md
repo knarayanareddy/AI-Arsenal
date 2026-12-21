@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, rag, evaluation, reasoning]
 maturity: production
 cost_model: open-source
-github_stars: 39498
-github_stars_last_30d: 4488
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 39603
+github_stars_last_30d: 105
+trending_score: 23
+last_commit: "2026-12-21"
 docs_url: null
 demo_url: null
 paper_url: null

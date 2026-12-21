@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 3739
-trending_score: 55
+github_stars_last_30d: 81
+trending_score: 21
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - streaming
 maturity: beta
 cost_model: open-source
-github_stars: 25542
-last_commit: '2026-09-29'
+github_stars: 25623
+last_commit: "2026-09-29"
 docs_url: https://github.com/index-tts/index-tts
 phase: foundation-model
 domain:

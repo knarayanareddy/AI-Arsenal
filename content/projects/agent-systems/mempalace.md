@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1587
-trending_score: 55
+github_stars_last_30d: 142
+trending_score: 26
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [memory, retrieval, local]
 maturity: beta
 cost_model: open-source
-github_stars: 60922
-last_commit: "2026-12-11"
+github_stars: 61064
+last_commit: "2026-12-21"
 docs_url: "http://mempalaceofficial.com/"
 phase: agent-system
 domain:

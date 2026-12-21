@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, embeddings, retrieval, orchestration]
 maturity: production
 cost_model: open-source
-github_stars: 13842
-github_stars_last_30d: 1189
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 13859
+github_stars_last_30d: 17
+trending_score: 16
+last_commit: "2026-12-21"
 docs_url: "https://neuml.github.io/txtai/"
 demo_url: null
 paper_url: null

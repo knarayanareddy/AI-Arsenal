@@ -19,8 +19,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1651
-trending_score: 55
+github_stars_last_30d: 64
+trending_score: 20
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -43,8 +43,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 5451
-last_commit: "2026-12-12"
+github_stars: 5515
+last_commit: "2026-12-21"
 docs_url: https://llm-d.ai/
 phase: inference-engine
 domain:

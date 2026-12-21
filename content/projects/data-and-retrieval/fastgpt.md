@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 426
-trending_score: 49
+github_stars_last_30d: 28
+trending_score: 17
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: TypeScript
 tags: [self-hosted, retrieval]
 maturity: production
 cost_model: self-hostable
-github_stars: 30191
-last_commit: "2026-12-12"
+github_stars: 30219
+last_commit: "2026-12-21"
 docs_url: "https://doc.fastgpt.io"
 phase: data-and-retrieval
 domain:

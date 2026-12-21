@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [vision, data, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 29418
-github_stars_last_30d: 1593
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 29615
+github_stars_last_30d: 197
+trending_score: 31
+last_commit: "2026-12-21"
 docs_url: "https://huggingface.co/docs/lerobot"
 demo_url: null
 paper_url: null

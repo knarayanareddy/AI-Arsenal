@@ -13,10 +13,10 @@ org_or_maintainer: "D4Vinci"
 tags: [retrieval, pytorch]
 maturity: beta
 cost_model: open-source
-github_stars: 109170
-github_stars_last_30d: 24958
+github_stars: 110171
+github_stars_last_30d: 1001
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-21"
 docs_url: "https://scrapling.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: null

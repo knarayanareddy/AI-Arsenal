@@ -18,7 +18,7 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
+github_stars_last_30d: 1
 trending_score: 15
 added_date: "2026-07-12"
 last_reviewed: "2026-10-24"
@@ -36,7 +36,7 @@ primary_language: Rust
 tags: [retrieval, agents]
 maturity: experimental
 cost_model: open-source
-github_stars: 3530
+github_stars: 3531
 last_commit: "2026-05-30"
 docs_url: "https://docs.refact.ai"
 phase: agent-system

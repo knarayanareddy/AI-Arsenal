@@ -13,10 +13,10 @@ org_or_maintainer: "Mozilla.ai"
 tags: [llm, inference, local, edge]
 maturity: production
 cost_model: open-source
-github_stars: 26869
-github_stars_last_30d: 384
-trending_score: 46
-last_commit: "2026-12-10"
+github_stars: 26945
+github_stars_last_30d: 76
+trending_score: 21
+last_commit: "2026-12-21"
 docs_url: "https://docs.mozilla.ai/llamafile"
 demo_url: null
 paper_url: null

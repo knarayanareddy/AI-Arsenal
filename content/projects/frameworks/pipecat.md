@@ -17,10 +17,10 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 17758
-github_stars_last_30d: 2595
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 18037
+github_stars_last_30d: 279
+trending_score: 37
+last_commit: "2026-12-21"
 docs_url: https://github.com/pipecat-ai/pipecat#readme
 demo_url: null
 paper_url: null

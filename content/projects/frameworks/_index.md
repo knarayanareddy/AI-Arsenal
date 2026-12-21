@@ -46,16 +46,16 @@ Before selecting a framework:
 
 ### Most Popular
 
-- [ponytail](./ponytail.md) — ⭐ 210428
-- [tensorflow](./tensorflow-tensorflow.md) — ⭐ 201296
-- [AutoGPT](./autogpt.md) — ⭐ 188473
-- [transformers](./huggingface-transformers.md) — ⭐ 169754
-- [Stable Diffusion WebUI](./stable-diffusion-webui.md) — ⭐ 165431
-- [Dify](./dify.md) — ⭐ 162911
-- [ComfyUI](./comfy-org-comfyui.md) — ⭐ 151046
-- [ComfyUI](./comfyui.md) — ⭐ 151046
-- [LangChain](./langchain.md) — ⭐ 150709
-- [caveman](./caveman.md) — ⭐ 126368
+- [ponytail](./ponytail.md) — ⭐ 217689
+- [tensorflow](./tensorflow-tensorflow.md) — ⭐ 200288
+- [AutoGPT](./autogpt.md) — ⭐ 188667
+- [transformers](./huggingface-transformers.md) — ⭐ 170093
+- [Stable Diffusion WebUI](./stable-diffusion-webui.md) — ⭐ 165434
+- [Dify](./dify.md) — ⭐ 163472
+- [ComfyUI](./comfy-org-comfyui.md) — ⭐ 152331
+- [ComfyUI](./comfyui.md) — ⭐ 152331
+- [LangChain](./langchain.md) — ⭐ 151034
+- [caveman](./caveman.md) — ⭐ 128037
 
 ### Browse All
 

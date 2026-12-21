@@ -12,7 +12,7 @@ primary_language: Python
 tags: [memory, tool-use, research, pytorch]
 maturity: beta
 cost_model: open-source
-github_stars: 626
+github_stars: 624
 github_stars_last_30d: 0
 trending_score: 14
 last_commit: "2026-07-03"

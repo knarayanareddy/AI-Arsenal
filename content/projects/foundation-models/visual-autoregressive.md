@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 78
-trending_score: 21
+github_stars_last_30d: 2
+trending_score: 15
 added_date: "2026-07-12"
 last_reviewed: "2026-07-12"
 added_by: maintainer
@@ -39,7 +39,7 @@ tags:
   - "inference"
 maturity: beta
 cost_model: open-source
-github_stars: 8782
+github_stars: 8784
 last_commit: "2025-11-10"
 docs_url: https://github.com/FoundationVision/VAR
 phase: foundation-model

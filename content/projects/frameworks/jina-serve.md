@@ -40,7 +40,7 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 21847
-last_commit: '2025-03-24'
+last_commit: "2025-03-24"
 docs_url: https://jina.ai/serve
 phase: framework
 domain:

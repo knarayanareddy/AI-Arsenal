@@ -20,7 +20,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
+github_stars_last_30d: 5
 trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-10-24'
@@ -40,8 +40,8 @@ tags:
   - langchain
 maturity: experimental
 cost_model: open-source
-github_stars: 4409
-last_commit: '2026-11-17'
+github_stars: 4414
+last_commit: "2026-11-17"
 docs_url: https://github.com/truefoundry/cognita#readme
 phase: data-and-retrieval
 domain:

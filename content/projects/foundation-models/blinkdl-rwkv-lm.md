@@ -13,9 +13,9 @@ org_or_maintainer: "BlinkDL"
 tags: [attention, llm]
 maturity: beta
 cost_model: open-source
-github_stars: 14806
-github_stars_last_30d: 77
-trending_score: 21
+github_stars: 14816
+github_stars_last_30d: 10
+trending_score: 16
 last_commit: "2026-11-04"
 docs_url: null
 demo_url: null

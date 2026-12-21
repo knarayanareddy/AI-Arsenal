@@ -13,10 +13,10 @@ org_or_maintainer: "stanfordnlp"
 tags: [data]
 maturity: production
 cost_model: open-source
-github_stars: 10131
-github_stars_last_30d: 9
-trending_score: 16
-last_commit: "2026-12-12"
+github_stars: 10134
+github_stars_last_30d: 3
+trending_score: 15
+last_commit: "2026-12-17"
 docs_url: "http://stanfordnlp.github.io/CoreNLP/"
 demo_url: null
 paper_url: null

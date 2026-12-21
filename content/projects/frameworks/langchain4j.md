@@ -20,8 +20,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 927
-trending_score: 55
+github_stars_last_30d: 34
+trending_score: 18
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 13505
-last_commit: '2026-12-11'
+github_stars: 13539
+last_commit: "2026-12-21"
 docs_url: https://docs.langchain4j.dev/
 phase: framework
 domain:

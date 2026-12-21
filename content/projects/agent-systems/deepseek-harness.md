@@ -13,10 +13,10 @@ org_or_maintainer: "DeepSeek AI"
 tags: [agents, tool-use, code-gen]
 maturity: beta
 cost_model: open-source
-github_stars: 293978
-github_stars_last_30d: 33553
+github_stars: 298322
+github_stars_last_30d: 4344
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-17"
 docs_url: "https://deepseek-harness.github.io/deepseek-harness/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2608.25512"

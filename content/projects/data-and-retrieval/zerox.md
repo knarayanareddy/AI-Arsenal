@@ -18,7 +18,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
+github_stars_last_30d: 2
 trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-10-24'
@@ -40,8 +40,8 @@ tags:
   - data
 maturity: beta
 cost_model: open-source
-github_stars: 12247
-last_commit: '2025-05-20'
+github_stars: 12249
+last_commit: "2025-05-20"
 docs_url: https://github.com/getomni-ai/zerox
 phase: data-and-retrieval
 domain:

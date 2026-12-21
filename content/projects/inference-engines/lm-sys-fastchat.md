@@ -13,8 +13,8 @@ org_or_maintainer: "lm-sys"
 tags: [llm, inference, retrieval, training]
 maturity: production
 cost_model: open-source
-github_stars: 39553
-github_stars_last_30d: 3
+github_stars: 39547
+github_stars_last_30d: 0
 trending_score: 15
 last_commit: "2026-05-01"
 docs_url: "https://lmsys.org/"

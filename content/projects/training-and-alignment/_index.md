@@ -43,16 +43,16 @@ Before adding an entry here, apply the Frame Decision gate from the projects-ver
 
 ### Most Popular
 
-- [minimind](./jingyaogong-minimind.md) — ⭐ 76708
-- [LlamaFactory](./hiyouga-llamafactory.md) — ⭐ 76528
-- [nanoGPT](./nanogpt.md) — ⭐ 65538
-- [nanochat](./karpathy-nanochat.md) — ⭐ 61281
-- [Colossal-AI (HPC-AI Tech)](./colossalai.md) — ⭐ 41427
-- [lerobot](./huggingface-lerobot.md) — ⭐ 29418
-- [Open R1 (Hugging Face)](./open-r1.md) — ⭐ 26496
-- [verl](./verl.md) — ⭐ 24543
-- [SkillOpt](./skillopt.md) — ⭐ 19869
-- [Agent Lightning](./agent-lightning.md) — ⭐ 19095
+- [minimind](./jingyaogong-minimind.md) — ⭐ 77664
+- [LlamaFactory](./hiyouga-llamafactory.md) — ⭐ 76657
+- [nanoGPT](./nanogpt.md) — ⭐ 65781
+- [nanochat](./karpathy-nanochat.md) — ⭐ 61451
+- [Colossal-AI (HPC-AI Tech)](./colossalai.md) — ⭐ 41420
+- [lerobot](./huggingface-lerobot.md) — ⭐ 29615
+- [Open R1 (Hugging Face)](./open-r1.md) — ⭐ 26501
+- [verl](./verl.md) — ⭐ 24642
+- [SkillOpt](./skillopt.md) — ⭐ 20190
+- [Agent Lightning](./agent-lightning.md) — ⭐ 19128
 
 ### Browse All
 

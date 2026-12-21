@@ -13,8 +13,8 @@ tags: [observability, data]
 maturity: beta
 cost_model: open-source
 github_stars: 808
-github_stars_last_30d: 13
-trending_score: 16
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-11-11"
 docs_url: "https://github.com/regent-vcs/re_gent#readme"
 demo_url: null

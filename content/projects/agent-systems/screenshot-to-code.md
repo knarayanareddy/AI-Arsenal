@@ -16,10 +16,10 @@ tags:
   - vision
 maturity: production
 cost_model: open-source
-github_stars: 81764
-github_stars_last_30d: 8553
-trending_score: 55
-last_commit: '2026-11-15'
+github_stars: 81881
+github_stars_last_30d: 117
+trending_score: 24
+last_commit: "2026-11-15"
 docs_url: https://github.com/abi/screenshot-to-code#readme
 demo_url: https://screenshottocode.com
 paper_url: null

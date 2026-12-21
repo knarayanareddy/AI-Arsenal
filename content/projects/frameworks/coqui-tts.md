@@ -20,8 +20,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 202
-trending_score: 31
+github_stars_last_30d: 20
+trending_score: 17
 added_date: '2026-07-12'
 last_reviewed: '2026-10-24'
 added_by: maintainer
@@ -43,8 +43,8 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 46338
-last_commit: '2024-08-16'
+github_stars: 46358
+last_commit: "2024-08-16"
 docs_url: https://tts.readthedocs.io
 phase: framework
 domain:

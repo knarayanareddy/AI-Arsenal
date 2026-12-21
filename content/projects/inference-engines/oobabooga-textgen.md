@@ -13,9 +13,9 @@ org_or_maintainer: "oobabooga"
 tags: [local, llm, quantization, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 47761
-github_stars_last_30d: 41
-trending_score: 18
+github_stars: 47770
+github_stars_last_30d: 9
+trending_score: 16
 last_commit: "2026-08-17"
 docs_url: null
 demo_url: null

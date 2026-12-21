@@ -13,10 +13,10 @@ org_or_maintainer: "2FastLabs"
 tags: [agents, routing, orchestration]
 maturity: beta
 cost_model: open-source
-github_stars: 7812
-github_stars_last_30d: 37
-trending_score: 18
-last_commit: "2026-11-11"
+github_stars: 7820
+github_stars_last_30d: 8
+trending_score: 16
+last_commit: "2026-12-16"
 docs_url: "https://2fastlabs.github.io/agent-squad/"
 demo_url: null
 paper_url: null

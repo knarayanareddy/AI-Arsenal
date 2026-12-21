@@ -13,8 +13,8 @@ org_or_maintainer: "cjpais"
 tags: [voice]
 maturity: production
 cost_model: open-source
-github_stars: 42328
-github_stars_last_30d: 9981
+github_stars: 43410
+github_stars_last_30d: 1082
 trending_score: 55
 last_commit: "2026-12-09"
 docs_url: "https://handy.computer"

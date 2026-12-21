@@ -15,10 +15,10 @@ tags:
   - tool-use
 maturity: beta
 cost_model: open-source
-github_stars: 29804
-github_stars_last_30d: 4992
-trending_score: 55
-last_commit: '2026-12-10'
+github_stars: 29809
+github_stars_last_30d: 5
+trending_score: 15
+last_commit: "2026-12-14"
 docs_url: https://alibaba.github.io/page-agent/
 demo_url: https://alibaba.github.io/page-agent/
 paper_url: null

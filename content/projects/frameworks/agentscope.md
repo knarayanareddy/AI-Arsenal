@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 4975
-trending_score: 55
+github_stars_last_30d: 360
+trending_score: 44
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [retrieval, agents]
 maturity: production
 cost_model: open-source
-github_stars: 37487
-last_commit: "2026-12-10"
+github_stars: 37847
+last_commit: "2026-12-21"
 docs_url: "https://docs.agentscope.io/"
 phase: framework
 domain:

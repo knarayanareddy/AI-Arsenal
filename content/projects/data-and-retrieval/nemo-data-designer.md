@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 370
-trending_score: 45
+github_stars_last_30d: 16
+trending_score: 16
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - structured-output
 maturity: beta
 cost_model: open-source
-github_stars: 2458
-last_commit: "2026-12-11"
+github_stars: 2474
+last_commit: "2026-12-21"
 docs_url: https://github.com/NVIDIA-NeMo/DataDesigner
 phase: data-and-retrieval
 domain:

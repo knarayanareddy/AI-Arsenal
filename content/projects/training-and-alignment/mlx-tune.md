@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 131
-trending_score: 25
+github_stars_last_30d: 8
+trending_score: 16
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
 added_by: maintainer
@@ -43,7 +43,7 @@ tags:
   - "local"
 maturity: beta
 cost_model: open-source
-github_stars: 1494
+github_stars: 1502
 last_commit: "2026-06-23"
 docs_url: https://arahim3.github.io/mlx-tune/
 phase: training-and-alignment

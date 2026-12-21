@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [observability, tracing, evaluation, monitoring]
 maturity: production
 cost_model: open-source
-github_stars: 12634
-github_stars_last_30d: 2510
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 12750
+github_stars_last_30d: 116
+trending_score: 24
+last_commit: "2026-12-21"
 docs_url: "https://arize.com/docs/phoenix"
 demo_url: null
 paper_url: null

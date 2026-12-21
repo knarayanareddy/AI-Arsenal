@@ -12,9 +12,9 @@ primary_language: Python
 tags: [community-favorite, agents, pytorch]
 maturity: experimental
 cost_model: open-source
-github_stars: 81609
-github_stars_last_30d: 3864
-trending_score: 55
+github_stars: 81893
+github_stars_last_30d: 284
+trending_score: 38
 last_commit: "2026-11-15"
 docs_url: "https://learn.shareai.run"
 demo_url: null

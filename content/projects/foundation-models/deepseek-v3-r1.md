@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [llm, reasoning, inference, efficiency]
 maturity: production
 cost_model: open-source
-github_stars: 105021
-github_stars_last_30d: 424
-trending_score: 49
+github_stars: 105052
+github_stars_last_30d: 31
+trending_score: 17
 last_commit: "2025-08-28"
 docs_url: "https://github.com/deepseek-ai/DeepSeek-V3"
 demo_url: null

@@ -17,10 +17,10 @@ tags:
   - batching
 maturity: production
 cost_model: open-source
-github_stars: 7692
-github_stars_last_30d: 300
-trending_score: 39
-last_commit: '2026-12-11'
+github_stars: 7709
+github_stars_last_30d: 17
+trending_score: 16
+last_commit: "2026-12-18"
 docs_url: https://opencompass.readthedocs.io/en/latest/
 demo_url: https://rank.opencompass.org.cn/home
 paper_url: null

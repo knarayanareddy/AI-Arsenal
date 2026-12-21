@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, planning, tool-use, cloud]
 maturity: production
 cost_model: open-source
-github_stars: 188473
-github_stars_last_30d: 3542
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 188667
+github_stars_last_30d: 194
+trending_score: 31
+last_commit: "2026-12-21"
 docs_url: "https://docs.agpt.co/"
 demo_url: null
 paper_url: null

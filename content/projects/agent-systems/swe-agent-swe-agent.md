@@ -13,10 +13,10 @@ org_or_maintainer: "SWE-agent"
 tags: [code-gen, evaluation, research, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 20971
-github_stars_last_30d: 538
-trending_score: 55
-last_commit: "2026-12-08"
+github_stars: 21011
+github_stars_last_30d: 40
+trending_score: 18
+last_commit: "2026-12-14"
 docs_url: "https://swe-agent.com"
 demo_url: null
 paper_url: null

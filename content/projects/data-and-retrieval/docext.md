@@ -18,7 +18,7 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 4
+github_stars_last_30d: 1
 trending_score: 15
 added_date: "2026-07-19"
 last_reviewed: "2026-07-19"
@@ -36,7 +36,7 @@ primary_language: Python
 tags: [llm, training]
 maturity: beta
 cost_model: open-source
-github_stars: 2089
+github_stars: 2090
 last_commit: "2026-12-09"
 docs_url: "https://nanonets.com/document-parsing-and-extraction"
 phase: data-and-retrieval

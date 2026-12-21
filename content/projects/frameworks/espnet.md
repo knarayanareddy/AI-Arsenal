@@ -19,8 +19,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 151
-trending_score: 27
+github_stars_last_30d: 0
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 10038
-last_commit: '2026-12-12'
+github_stars: 10036
+last_commit: "2026-12-21"
 docs_url: https://espnet.github.io/espnet/
 phase: framework
 domain:

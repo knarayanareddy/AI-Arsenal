@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 151046
+github_stars: 152331
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: '2026-12-12'
+last_commit: "2026-12-21"
 docs_url: https://docs.comfy.org
 demo_url: null
 paper_url: null

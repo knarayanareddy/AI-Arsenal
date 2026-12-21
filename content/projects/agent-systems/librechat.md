@@ -15,10 +15,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: self-hostable
-github_stars: 48135
-github_stars_last_30d: 3080
-trending_score: 55
-last_commit: '2026-12-12'
+github_stars: 48436
+github_stars_last_30d: 301
+trending_score: 39
+last_commit: "2026-12-21"
 docs_url: https://www.librechat.ai
 demo_url: null
 paper_url: null

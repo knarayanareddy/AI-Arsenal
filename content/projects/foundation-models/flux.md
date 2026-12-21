@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 26107
-github_stars_last_30d: 72
-trending_score: 21
-last_commit: '2025-07-31'
+github_stars: 26112
+github_stars_last_30d: 5
+trending_score: 15
+last_commit: "2025-07-31"
 docs_url: https://github.com/black-forest-labs/flux
 demo_url: null
 paper_url: null

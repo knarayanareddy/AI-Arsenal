@@ -13,9 +13,9 @@ org_or_maintainer: "Moonshot AI"
 tags: [llm, agents, code-gen]
 maturity: production
 cost_model: open-source
-github_stars: 11124
-github_stars_last_30d: 235
-trending_score: 34
+github_stars: 11123
+github_stars_last_30d: 0
+trending_score: 15
 last_commit: "2026-01-21"
 docs_url: "https://platform.kimi.ai/docs/overview"
 demo_url: null

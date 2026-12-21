@@ -13,10 +13,10 @@ org_or_maintainer: "pytorch"
 tags: [vision, pytorch, training]
 maturity: production
 cost_model: open-source
-github_stars: 18068
-github_stars_last_30d: 137
-trending_score: 26
-last_commit: "2026-12-12"
+github_stars: 18089
+github_stars_last_30d: 21
+trending_score: 17
+last_commit: "2026-12-21"
 docs_url: "https://pytorch.org/vision"
 demo_url: null
 paper_url: null

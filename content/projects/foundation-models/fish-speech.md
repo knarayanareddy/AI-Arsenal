@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2892
-trending_score: 55
+github_stars_last_30d: 139
+trending_score: 26
 added_date: '2026-07-12'
 last_reviewed: '2026-07-12'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - streaming
 maturity: beta
 cost_model: open-source
-github_stars: 34126
-last_commit: '2026-12-07'
+github_stars: 34265
+last_commit: "2026-12-07"
 docs_url: https://speech.fish.audio
 phase: foundation-model
 domain:

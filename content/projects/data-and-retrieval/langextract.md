@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2588
-trending_score: 55
+github_stars_last_30d: 68
+trending_score: 20
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - reasoning
 maturity: beta
 cost_model: open-source
-github_stars: 39688
-last_commit: "2026-12-11"
+github_stars: 39756
+last_commit: "2026-12-16"
 docs_url: https://github.com/google/langextract
 phase: data-and-retrieval
 domain:

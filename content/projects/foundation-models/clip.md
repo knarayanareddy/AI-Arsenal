@@ -13,9 +13,9 @@ org_or_maintainer: openai
 tags: [multimodal, embeddings, vision, foundational]
 maturity: production
 cost_model: open-source
-github_stars: 34728
-github_stars_last_30d: 346
-trending_score: 43
+github_stars: 34747
+github_stars_last_30d: 19
+trending_score: 17
 last_commit: "2026-03-25"
 docs_url: "https://github.com/openai/CLIP"
 demo_url: null

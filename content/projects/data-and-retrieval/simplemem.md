@@ -18,8 +18,8 @@ enrichment_status: draft
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 255
-trending_score: 35
+github_stars_last_30d: 6
+trending_score: 15
 added_date: '2026-07-11'
 last_reviewed: '2026-07-11'
 added_by: maintainer
@@ -42,7 +42,7 @@ tags:
   - evaluation
 maturity: beta
 cost_model: open-source
-github_stars: 3888
+github_stars: 3894
 last_commit: "2026-07-24"
 docs_url: https://github.com/aiming-lab/SimpleMem
 phase: data-and-retrieval

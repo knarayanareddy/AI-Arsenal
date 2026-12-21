@@ -13,10 +13,10 @@ org_or_maintainer: "eosphoros-ai"
 tags: [agents, data, rag, orchestration]
 maturity: beta
 cost_model: open-source
-github_stars: 20406
-github_stars_last_30d: 348
-trending_score: 43
-last_commit: "2026-12-12"
+github_stars: 20432
+github_stars_last_30d: 26
+trending_score: 17
+last_commit: "2026-12-16"
 docs_url: "http://docs.dbgpt.cn"
 demo_url: null
 paper_url: null

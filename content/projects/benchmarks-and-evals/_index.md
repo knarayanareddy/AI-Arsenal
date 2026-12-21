@@ -46,16 +46,16 @@ Before selecting an evaluation/observability platform:
 
 ### Most Popular
 
-- [Langfuse](./langfuse.md) — ⭐ 38525
-- [Opik](./opik.md) — ⭐ 23608
-- [DeepEval](./deepeval.md) — ⭐ 20211
-- [Ragas for RAG Evaluation](./ragas-rag-evaluation.md) — ⭐ 16593
-- [Phoenix](./phoenix.md) — ⭐ 12634
-- [AiSOC](./aisoc.md) — ⭐ 9860
-- [OpenCompass](./opencompass.md) — ⭐ 7692
-- [OpenLLMetry](./openllmetry.md) — ⭐ 7572
-- [SWE-bench](./swe-bench-swe-bench.md) — ⭐ 6329
-- [Helicone](./helicone.md) — ⭐ 6316
+- [Langfuse](./langfuse.md) — ⭐ 38885
+- [Opik](./opik.md) — ⭐ 23686
+- [DeepEval](./deepeval.md) — ⭐ 20379
+- [Ragas for RAG Evaluation](./ragas-rag-evaluation.md) — ⭐ 16657
+- [Phoenix](./phoenix.md) — ⭐ 12750
+- [AiSOC](./aisoc.md) — ⭐ 9288
+- [OpenCompass](./opencompass.md) — ⭐ 7709
+- [OpenLLMetry](./openllmetry.md) — ⭐ 7589
+- [SWE-bench](./swe-bench-swe-bench.md) — ⭐ 6354
+- [Helicone](./helicone.md) — ⭐ 6324
 
 ### Browse All
 

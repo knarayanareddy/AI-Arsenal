@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 221
-trending_score: 33
+github_stars_last_30d: 27
+trending_score: 17
 added_date: '2026-07-12'
 last_reviewed: '2026-10-24'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 18832
-last_commit: '2026-12-12'
+github_stars: 18859
+last_commit: "2026-12-21"
 docs_url: https://docs.nvidia.com/nemo/
 phase: framework
 domain:

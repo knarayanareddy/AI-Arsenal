@@ -15,10 +15,10 @@ tags:
   - agents
 maturity: production
 cost_model: open-source
-github_stars: 69150
+github_stars: 69472
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: '2026-12-11'
+last_commit: "2026-12-21"
 docs_url: https://anythingllm.com/
 demo_url: null
 paper_url: null

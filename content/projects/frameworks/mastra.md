@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, memory, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 30162
-github_stars_last_30d: 5140
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 30324
+github_stars_last_30d: 162
+trending_score: 28
+last_commit: "2026-12-21"
 docs_url: "https://mastra.ai/docs"
 demo_url: null
 paper_url: null

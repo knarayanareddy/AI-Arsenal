@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [agents, inference, security, stateful]
 maturity: beta
 cost_model: open-source
-github_stars: 8739
-github_stars_last_30d: 351
-trending_score: 43
-last_commit: "2026-12-11"
+github_stars: 8746
+github_stars_last_30d: 7
+trending_score: 16
+last_commit: "2026-12-18"
 docs_url: "https://flueframework.com"
 demo_url: null
 phase: framework

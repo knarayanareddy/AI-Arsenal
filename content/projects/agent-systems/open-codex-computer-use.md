@@ -12,10 +12,10 @@ primary_language: Other
 tags: [tool-use, guardrails]
 maturity: beta
 cost_model: open-source
-github_stars: 3232
-github_stars_last_30d: 961
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 3321
+github_stars_last_30d: 89
+trending_score: 22
+last_commit: "2026-12-13"
 docs_url: "https://github.com/iFurySt/open-codex-computer-use#readme"
 demo_url: null
 phase: agent-system
