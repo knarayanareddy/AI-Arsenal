@@ -5,8 +5,9 @@
  * Covers the data layer, content registries/indexes, README stats, feed.xml,
  * the content-debt and generated-prose reports, and the count data embedded in
  * web/public/og-image.png (needs web/dist/sitemap.xml, so build the web app
- * first). Volatile fields (timestamps, quality scores, nav-table dates) are
- * ignored so the check only reports real drift.
+ * first). Volatile fields (timestamps, nav-table dates) are ignored so the
+ * check only reports real drift; quality grades are compared with their
+ * freshness reference date pinned to the committed data timestamp.
  *
  * The script restores every file it touched, so it is safe to run locally and
  * leaves the working tree unchanged.
@@ -27,6 +28,7 @@ const root = path.resolve(here, '..');
 
 const GENERATORS = [
   ['scripts/generate-data.js'],
+  ['scripts/generate-quality-grades.js'],
   ['scripts/generate-toc.js'],
   ['scripts/generate-context.js'],
   ['scripts/generate-stats.js'],
@@ -57,7 +59,7 @@ const SNAPSHOT_PATTERNS = [
   'content/tools/by-job/*.md',
 ];
 
-const VOLATILE_JSON_KEYS = new Set(['generated_at', 'updated_at', 'quality_score', 'quality_grade']);
+const VOLATILE_JSON_KEYS = new Set(['generated_at', 'updated_at']);
 
 function stripVolatileFields(value) {
   if (Array.isArray(value)) return value.map(stripVolatileFields);
@@ -239,6 +241,7 @@ async function main() {
   };
   const nowArgsFor = (script) => {
     if (script === 'scripts/generate-rss.js') return feedArgs;
+    if (script === 'scripts/generate-quality-grades.js') return pinnedTimestamp('data/tools.json');
     if (script === 'scripts/check-stale.js') return pinnedTimestamp('data/stale-report.json');
     if (script === 'scripts/enrichment-report.js') return pinnedTimestamp('data/enrichment-report.json');
     return [];
@@ -315,7 +318,7 @@ async function main() {
 
   if (stale.length === 0 && og.ok && release.ok && distProblems.length === 0) {
     console.log(
-      'Generated outputs are fresh: data layer, registries, README stats, feed.xml, changelog, stale/enrichment reports, reports, release data, web/dist copies, and OG image counts.'
+      'Generated outputs are fresh: data layer, quality grades, registries, README stats, feed.xml, changelog, stale/enrichment reports, reports, release data, web/dist copies, and OG image counts.'
     );
     return;
   }

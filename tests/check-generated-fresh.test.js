@@ -23,23 +23,32 @@ test('OG counts survive a PNG metadata roundtrip and replace old data', () => {
   assert.equal(readOgImageCountData(minimalPng()), null);
 });
 
-test('normalizeGeneratedContent ignores timestamps and quality drift in data JSON', () => {
+test('normalizeGeneratedContent ignores timestamps but catches quality drift in data JSON', () => {
   const oldText = JSON.stringify({
     generated_at: '2026-12-14T00:00:00.000Z',
     items: [{ id: 'a', quality_score: 100, quality_grade: 'A', name: 'A' }],
   });
   const newText = JSON.stringify({
     generated_at: '2026-12-21T00:00:00.000Z',
-    items: [{ id: 'a', quality_score: 93, quality_grade: 'B', name: 'A' }],
+    items: [{ id: 'a', quality_score: 100, quality_grade: 'A', name: 'A' }],
   });
   assert.equal(
     normalizeGeneratedContent('data/tools.json', oldText),
     normalizeGeneratedContent('data/tools.json', newText)
   );
 
+  const regraded = JSON.stringify({
+    generated_at: '2026-12-21T00:00:00.000Z',
+    items: [{ id: 'a', quality_score: 93, quality_grade: 'B', name: 'A' }],
+  });
+  assert.notEqual(
+    normalizeGeneratedContent('data/tools.json', oldText),
+    normalizeGeneratedContent('data/tools.json', regraded)
+  );
+
   const changed = JSON.stringify({
     generated_at: '2026-12-21T00:00:00.000Z',
-    items: [{ id: 'b', quality_score: 93, quality_grade: 'B', name: 'B' }],
+    items: [{ id: 'b', quality_score: 100, quality_grade: 'A', name: 'B' }],
   });
   assert.notEqual(
     normalizeGeneratedContent('data/tools.json', oldText),
