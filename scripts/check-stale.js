@@ -7,7 +7,11 @@ import { loadEntries } from './utils/entries.js';
 const thresholdArg = process.argv.find((arg) => arg.startsWith('--threshold='));
 const threshold = Number(thresholdArg?.split('=')[1] ?? 90);
 const fail = process.argv.includes('--fail');
-const now = new Date();
+// `--now` pins the age calculation so the freshness check can regenerate the
+// report as of its last generated_at timestamp.
+const nowIdx = process.argv.indexOf('--now');
+const parsedNow = nowIdx > -1 ? new Date(process.argv[nowIdx + 1]) : null;
+const now = parsedNow && !Number.isNaN(parsedNow.getTime()) ? parsedNow : new Date();
 const stale = [];
 const invalid = [];
 
