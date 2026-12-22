@@ -185,11 +185,18 @@ export function checkReleaseData(repoRoot = root) {
 export function checkDistCopies(repoRoot = root) {
   const publicDir = path.join(repoRoot, 'web', 'public');
   const distDir = path.join(repoRoot, 'web', 'dist');
-  if (!fs.existsSync(publicDir) || !fs.existsSync(distDir)) return [];
+  let entries;
+  try {
+    entries = fs.readdirSync(publicDir, { withFileTypes: true });
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
   const problems = [];
-  for (const file of fs.readdirSync(publicDir)) {
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const file = entry.name;
     const source = path.join(publicDir, file);
-    if (!fs.statSync(source).isFile()) continue;
     let sourceBytes;
     try {
       sourceBytes = fs.readFileSync(source);
