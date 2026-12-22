@@ -57,7 +57,12 @@ async function requiredFor(collection) {
   }
 }
 
-const today = new Date();
+// `--now` pins the freshness reference date so the freshness check can
+// regenerate grades without time-based drift.
+const nowIdx = process.argv.indexOf('--now');
+const nowArg = nowIdx > -1 ? process.argv[nowIdx + 1] : process.env.QUALITY_NOW;
+const parsedNow = nowArg ? new Date(nowArg) : null;
+const today = parsedNow && !Number.isNaN(parsedNow.getTime()) ? parsedNow : new Date();
 const brokenPaths = await loadBrokenPaths();
 let updated = 0;
 
