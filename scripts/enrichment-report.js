@@ -96,7 +96,11 @@ async function main() {
   const outFile = outArg?.split('=')[1] || 'data/enrichment-report.json';
 
   const entries = await loadEntries({ includeContent: false });
-  const now = new Date();
+  // `--now` pins the age calculation so the freshness check can regenerate the
+  // report as of its last generated_at timestamp.
+  const nowIdx = process.argv.indexOf('--now');
+  const parsedNow = nowIdx > -1 ? new Date(process.argv[nowIdx + 1]) : null;
+  const now = parsedNow && !Number.isNaN(parsedNow.getTime()) ? parsedNow : new Date();
   const { rows, done } = classifyEntries(entries, { now, thresholdDays });
   const summary = summarise(rows);
 

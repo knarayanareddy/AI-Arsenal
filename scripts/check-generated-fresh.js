@@ -14,11 +14,13 @@
  * Usage: node scripts/check-generated-fresh.js
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { glob } from 'glob';
 import { readOgImageCounts, readOgImageCountData } from './generate-og-image.js';
+import { PUBLIC_DATA_FILES, AUXILIARY_DATA_FILES } from './utils/collections.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -33,11 +35,15 @@ const GENERATORS = [
   ['scripts/generate-tool-facet-guides.js'],
   ['scripts/generate-tools-by-job-tables.js'],
   ['scripts/generate-rss.js'],
+  ['scripts/generate-changelog.js'],
+  ['scripts/check-stale.js'],
+  ['scripts/enrichment-report.js'],
   ['scripts/report-content-debt.js', '--out', 'docs/reports/content-debt-report.md'],
   ['scripts/audit-generated-prose.js', '--out', 'docs/generated-prose-audit.md'],
 ];
 
 const SNAPSHOT_PATTERNS = [
+  'CHANGELOG.md',
   'CONTEXT.md',
   'README.md',
   'docs/reports/content-debt-report.md',
@@ -76,6 +82,19 @@ export function normalizeGeneratedContent(relPath, text) {
   }
   if (relPath === 'web/public/feed.xml') {
     return text.replace(/<lastBuildDate>[^<]*<\/lastBuildDate>/, '<lastBuildDate><stamp></lastBuildDate>');
+  }
+  if (relPath === 'CHANGELOG.md') {
+    // The generator rebuilds dated month sections from the local git history,
+    // so their content depends on clone depth and on the current month. Keep
+    // only the header and [Unreleased] block, which are deterministic.
+    const kept = [];
+    let skip = false;
+    for (const line of text.split('\n')) {
+      if (/^## \[\d{4}-\d{2}\]/.test(line)) skip = true;
+      else if (/^## \[/.test(line)) skip = false;
+      if (!skip) kept.push(line);
+    }
+    return kept.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd();
   }
   // Markdown outputs: the CONTEXT.md header stamp and the "Last Updated"
   // column in generated navigation tables both use the current date.
@@ -119,16 +138,117 @@ export function checkOgImageCounts(repoRoot = root) {
   return { ok: diffs.length === 0, expected, stored, diffs };
 }
 
+function readFileOrNull(file) {
+  try {
+    return fs.readFileSync(file);
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
+/** Verify the data-release directory built from data/* is in sync. */
+export function checkReleaseData(repoRoot = root) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-arsenal-release-'));
+  const problems = [];
+  try {
+    execFileSync(process.execPath, ['scripts/prepare-data-release.js', `--out=${tmp}`], {
+      cwd: repoRoot,
+      stdio: 'pipe',
+    });
+    for (const file of [...PUBLIC_DATA_FILES, ...AUXILIARY_DATA_FILES]) {
+      const sourceBytes = readFileOrNull(path.join(repoRoot, 'data', file));
+      if (sourceBytes === null) continue;
+      const copyBytes = readFileOrNull(path.join(tmp, file));
+      if (copyBytes === null) {
+        problems.push(`${file}: missing from the release output`);
+      } else if (!copyBytes.equals(sourceBytes)) {
+        problems.push(`${file}: release copy differs from data/${file}`);
+      }
+    }
+    for (const file of ['README.md', '.nojekyll']) {
+      if (readFileOrNull(path.join(tmp, file)) === null) {
+        problems.push(`${file}: missing from the release output`);
+      }
+    }
+    const readme = readFileOrNull(path.join(tmp, 'README.md'))?.toString('utf8');
+    if (readme && !readme.includes('# AI Arsenal Data Release')) {
+      problems.push('README.md: missing release header');
+    }
+    return { ok: problems.length === 0, problems };
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/** Compare the built copies under web/dist with their sources in web/public. */
+export function checkDistCopies(repoRoot = root) {
+  const publicDir = path.join(repoRoot, 'web', 'public');
+  const distDir = path.join(repoRoot, 'web', 'dist');
+  let entries;
+  try {
+    entries = fs.readdirSync(publicDir, { withFileTypes: true });
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+  const problems = [];
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const file = entry.name;
+    const source = path.join(publicDir, file);
+    let sourceBytes;
+    try {
+      sourceBytes = fs.readFileSync(source);
+    } catch {
+      continue;
+    }
+    const copyBytes = readFileOrNull(path.join(distDir, file));
+    if (copyBytes === null) {
+      problems.push(`web/dist/${file}: missing built copy of web/public/${file}`);
+      continue;
+    }
+    if (!copyBytes.equals(sourceBytes)) {
+      problems.push(`web/dist/${file}: differs from web/public/${file}; rebuild the web app`);
+    }
+  }
+  return problems;
+}
+
 async function main() {
   process.chdir(root);
   const before = await snapshotFiles();
   const stale = [];
   const generatorErrors = [];
 
+  // Regenerate the feed as of its last build date. Its "recent additions"
+  // window is 30 days, so using today's date would drop items over time and
+  // report false drift.
+  const originalFeed = before.get('web/public/feed.xml')?.toString('utf8') ?? '';
+  const feedStamp = originalFeed.match(/<lastBuildDate>([^<]*)<\/lastBuildDate>/)?.[1];
+  const feedNow = feedStamp && !Number.isNaN(Date.parse(feedStamp)) ? new Date(feedStamp).toISOString() : null;
+  const feedArgs = feedNow ? ['--now', feedNow] : [];
+  const pinnedTimestamp = (relPath) => {
+    try {
+      const stamp = JSON.parse(before.get(relPath)?.toString('utf8') ?? '{}')?.generated_at;
+      if (stamp && !Number.isNaN(Date.parse(stamp))) return ['--now', new Date(stamp).toISOString()];
+    } catch {
+      // Fall back to the generator's current time.
+    }
+    return [];
+  };
+  const nowArgsFor = (script) => {
+    if (script === 'scripts/generate-rss.js') return feedArgs;
+    if (script === 'scripts/check-stale.js') return pinnedTimestamp('data/stale-report.json');
+    if (script === 'scripts/enrichment-report.js') return pinnedTimestamp('data/enrichment-report.json');
+    return [];
+  };
+
   try {
     for (const [script, ...args] of GENERATORS) {
+      const runArgs = [...args, ...nowArgsFor(script)];
       try {
-        execFileSync(process.execPath, [script, ...args], { cwd: root, stdio: 'pipe' });
+        execFileSync(process.execPath, [script, ...runArgs], { cwd: root, stdio: 'pipe' });
       } catch (error) {
         generatorErrors.push(`${script}: ${String(error.stderr || error.message).trim()}`);
       }
@@ -183,8 +303,20 @@ async function main() {
     process.exit(1);
   }
 
-  if (stale.length === 0 && og.ok) {
-    console.log('Generated outputs are fresh: data layer, registries, README stats, feed.xml, reports, and OG image counts.');
+  let release;
+  try {
+    release = checkReleaseData(root);
+  } catch (error) {
+    console.error(`::error::Release data check failed: ${error.message}`);
+    process.exit(1);
+  }
+
+  const distProblems = checkDistCopies(root);
+
+  if (stale.length === 0 && og.ok && release.ok && distProblems.length === 0) {
+    console.log(
+      'Generated outputs are fresh: data layer, registries, README stats, feed.xml, changelog, stale/enrichment reports, reports, release data, web/dist copies, and OG image counts.'
+    );
     return;
   }
 
@@ -196,12 +328,14 @@ async function main() {
       console.error(`::error::${og.message}`);
     }
   }
+  for (const problem of release.problems) console.error(`::error::Stale release data: ${problem}`);
+  for (const problem of distProblems) console.error(`::error::Stale web build output: ${problem}`);
   if (stale.length > 0) {
     console.error(
-      'Regenerate with: pnpm run generate:all && node scripts/report-content-debt.js --out docs/reports/content-debt-report.md && node scripts/audit-generated-prose.js --out docs/generated-prose-audit.md'
+      'Regenerate with: pnpm run generate:all && node scripts/generate-changelog.js && pnpm run check:stale && pnpm run report:enrichment && node scripts/report-content-debt.js --out docs/reports/content-debt-report.md && node scripts/audit-generated-prose.js --out docs/generated-prose-audit.md'
     );
   }
-  console.error('If the OG image counts are stale, also rebuild web and run: pnpm run generate:og-image');
+  console.error('If the OG image counts or web/dist copies are stale, also rebuild web and run: pnpm run generate:og-image');
   process.exit(1);
 }
 

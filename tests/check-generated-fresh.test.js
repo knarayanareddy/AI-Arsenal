@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkOgImageCounts, normalizeGeneratedContent } from '../scripts/check-generated-fresh.js';
+import { checkDistCopies, checkOgImageCounts, normalizeGeneratedContent } from '../scripts/check-generated-fresh.js';
 import { withOgImageCounts, readOgImageCountData } from '../scripts/generate-og-image.js';
 
 function minimalPng() {
@@ -78,6 +78,37 @@ test('normalizeGeneratedContent ignores nav-table dates and CONTEXT stamps', () 
     normalizeGeneratedContent('CONTEXT.md', oldContext),
     normalizeGeneratedContent('CONTEXT.md', newContext)
   );
+});
+
+test('normalizeGeneratedContent ignores dated CHANGELOG month sections', () => {
+  const oldLog = '# Changelog\n\n## [Unreleased]\n\n### Fixed\n\n- A\n\n## [2026-11]\n\n### Added\n\n- old\n';
+  const newLog = '# Changelog\n\n## [Unreleased]\n\n### Fixed\n\n- A\n\n## [2026-11]\n\n### Added\n\n- old\n\n## [2026-12]\n\n### Added\n\n- new\n';
+  assert.equal(
+    normalizeGeneratedContent('CHANGELOG.md', oldLog),
+    normalizeGeneratedContent('CHANGELOG.md', newLog)
+  );
+  assert.notEqual(
+    normalizeGeneratedContent('CHANGELOG.md', oldLog),
+    normalizeGeneratedContent('CHANGELOG.md', oldLog.replace('- A', '- B'))
+  );
+});
+
+test('checkDistCopies reports missing or stale built copies in web/dist', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dist-copies-'));
+  const write = (rel, content) => {
+    const file = path.join(dir, rel);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content);
+  };
+  write('web/public/feed.xml', '<rss/>');
+  write('web/dist/feed.xml', '<rss/>');
+  assert.deepEqual(checkDistCopies(dir), []);
+
+  write('web/dist/feed.xml', '<rss>old</rss>');
+  assert.match(checkDistCopies(dir).join('\n'), /web\/dist\/feed\.xml: differs/);
+
+  write('web/public/og-image.png', 'png');
+  assert.match(checkDistCopies(dir).join('\n'), /web\/dist\/og-image\.png: missing/);
 });
 
 test('checkOgImageCounts compares embedded counts with current data', () => {
