@@ -39,7 +39,7 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: [ragas, promptfoo, giskard]
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: confident-ai
 enrichment_status: reviewed
 enrichment_notes: "Re-verified against the GitHub API on 2026-10-25: 19,090 stars, 779 open issues, Apache-2.0, last push 2026-10-23. Body re-read against the README (metric families, pytest runner, `deepeval login` upload behaviour, integrations list); the earlier 2026-06-13 last_commit was the batch-import placeholder."
 added_date: "2026-06-13"

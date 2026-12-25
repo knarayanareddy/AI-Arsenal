@@ -32,16 +32,16 @@ When I am designing a retrieval or memory system for an LLM application, which t
 
 ### Recently Added
 
+- [Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality](./ivanova-2026-hidden-positives.md)
+- [MemT-1.0: Towards Memory-Native Evolution](./li-2026-memt-1-0.md)
+- [MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution](./liu-2026-memrsi.md)
+- [REMORY: Learning Residual Memory for Context Compaction](./xia-2026-remory.md)
+- [Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents](./you-2026-memory-writers.md)
+- [MemPilot: Orchestrating On-Demand Multimodal Memory Curation for LLM Agents](./zhang-2026-mempilot.md)
+- [WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](./zhou-2026-wemm-embedding-omni.md)
 - [Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts](./kreileder-2026-rag-chunking.md)
 - [ContextNest: Verifiable Context Governance for Autonomous AI Agent](./sulpovar-2026-contextnest.md)
 - [Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation](./belikova-2026-after.md)
-- [Dual-Confidence Contrastive Decoding for Retrieval-Augmented Generation](./li-2026-dccd-rag.md)
-- [Retrieval as Reasoning: Self-Evolving Agent-Native Retrieval via LLM-Wiki](./ming-2026-llm-wiki.md)
-- [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](./asai-2023-self-rag.md)
-- [Improving Language Models by Retrieving from Trillions of Tokens](./borgeaud-2021-retro.md)
-- [REALM: Retrieval-Augmented Language Model Pre-Training](./guu-2020-realm.md)
-- [Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (Fusion-in-Decoder)](./izacard-2020-fid.md)
-- [Unsupervised Dense Information Retrieval with Contrastive Learning (Contriever)](./izacard-2021-contriever.md)
 
 ### Most Popular
 
@@ -55,6 +55,7 @@ _No star-tracked entries yet._
 - [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](./edge-2024-graphrag.md) — Built a knowledge-graph index with hierarchical community summaries for global, holistic corpus queries -- reach for GraphRAG only for 'summarize the whole dataset' queries, given its indexing cost runs 100x-6000x that of standard vector RAG
 - [Precise Zero-Shot Dense Retrieval without Relevance Labels](./gao-2022-hyde.md) — Showed you can retrieve well in a zero-shot setting by generating a hypothetical answer first and embedding that instead of the raw query, meaning you should reach for HyDE specifically when you have no labeled relevance data to train or fine-tune a retriever
 - [REALM: Retrieval-Augmented Language Model Pre-Training](./guu-2020-realm.md) — First model to pretrain a language model jointly with a learned neural retriever over Wikipedia, backpropagating through retrieval — establishing that external knowledge can be a trained component of an LM rather than a bolt-on
+- [Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality](./ivanova-2026-hidden-positives.md) — A six-benchmark audit of 11,861 query-code pairs finds 58.9-92.6% of candidates judged relevant are missing from original positive labels; under a unified LLM-judged protocol, a fine-tuned 7B model beats the strongest baseline by 4.6 points.
 - [Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (Fusion-in-Decoder)](./izacard-2020-fid.md) — Fusion-in-Decoder: encode each retrieved passage independently, concatenate the encodings, and let the decoder attend across all of them — scaling QA accuracy monotonically with passage count at linear (not quadratic) encoding cost
 - [Unsupervised Dense Information Retrieval with Contrastive Learning (Contriever)](./izacard-2021-contriever.md) — Trained a competitive dense retriever with no labeled query-document pairs, using contrastive learning over automatically-constructed positive pairs — strong zero-shot retrieval and a much better fine-tuning starting point than BM25 or random init.
 - [Memory is Reconstructed, Not Retrieved: Graph Memory for LLM Agents](./ji-2026-mragent.md) — Replaces static retrieve-then-reason agent memory with active reconstruction over a Cue-Tag-Content graph -- the agent iteratively explores and prunes retrieval paths as evidence accumulates, gaining up to 23% on LoCoMo/LongMemEval while cutting tokens
@@ -63,7 +64,9 @@ _No star-tracked entries yet._
 - [ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](./khattab-2020-colbert.md) — Introduced late interaction: keep one vector per token and score via MaxSim at query time, capturing term-level matching that single-vector retrieval loses — the architecture behind ColBERTv2/PLAID and modern multi-vector rerankers
 - [Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts](./kreileder-2026-rag-chunking.md) — A negative result: cluster-based semantic chunking did not beat fixed-size or recursive chunking on long academic theses.
 - [Dual-Confidence Contrastive Decoding for Retrieval-Augmented Generation](./li-2026-dccd-rag.md) — Uses document- and token-level confidence to suppress conflicting retrieved evidence during training-free RAG decoding.
+- [MemT-1.0: Towards Memory-Native Evolution](./li-2026-memt-1-0.md) — Memory foundation model family built on Gated DeltaNet-2 with a stable token-level update and Mixture-of-Storage; at 128K history, MemT-1.0-Nano reports about 1.86x end-to-end inference speedup and 66x less persistent storage than full-context KV cache.
 - [Lost in the Middle: How Language Models Use Long Contexts](./liu-2023-lost-in-the-middle.md) — Documented the U-shaped curve: LLMs use information at the beginning and end of long contexts far better than the middle — sometimes scoring worse with relevant context mid-prompt than with no context at all — the finding that shaped RAG context-ordering practice
+- [MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution](./liu-2026-memrsi.md) — Recursive policy-harness evolution for personal memory agents: raises average judge score by 8.6 points over the strongest controlled baseline on three multimodal long-term conversational memory benchmarks, with gains across 4B, 9B and 27B managers.
 - [Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs](./malkov-2016-hnsw.md) — Introduced the HNSW graph index for approximate nearest-neighbor search — the algorithm powering most production vector databases and the retrieval step of essentially every RAG system
 - [Retrieval as Reasoning: Self-Evolving Agent-Native Retrieval via LLM-Wiki](./ming-2026-llm-wiki.md) — Recasts agent retrieval as search, reading, link traversal, and evidence-sufficiency decisions over a compiled, self-evolving wiki rather than flat embedding lookup.
 - [MemGPT: Towards LLMs as Operating Systems](./packer-2023-memgpt.md) — Framed context-window management as an OS problem: the LLM manages its own memory hierarchy via self-editing function calls, paging information between in-context 'main memory' and external storage — the founding pattern of agent memory systems
@@ -71,3 +74,7 @@ _No star-tracked entries yet._
 - [GrepSeek: Training Search Agents for Direct Corpus Interaction](./salemi-2026-grepseek.md) — Trains a compact search agent to find evidence by issuing shell commands (grep-style) directly against the corpus instead of querying a vector index -- validates the index-free retrieval pattern coding agents already use, and shows how to train for it
 - [RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval](./sarthi-2024-raptor.md) — Showed recursively clustering and summarizing chunks into a multi-level tree lets retrieval pull both fine details and high-level themes -- reach for RAPTOR when queries need cross-document synthesis, not simple fact lookup
 - [ContextNest: Verifiable Context Governance for Autonomous AI Agent](./sulpovar-2026-contextnest.md) — A governance spec that adds versioned identities, hash chains and point-in-time reconstruction beneath retrieval.
+- [REMORY: Learning Residual Memory for Context Compaction](./xia-2026-remory.md) — Supplements a textual compaction summary with a bounded sequence of learned soft memory tokens conditioned on the summary; on SummHay it approaches the full-context joint score using only 5.2% of input positions.
+- [Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents](./you-2026-memory-writers.md) — Trains dedicated memory-writer models on Qwen3.5-9B with a unified five-field protocol; an Efficient Writer cut serialized memory tokens by 52.1% versus Quality Writer while offline QA fell 3.13 points.
+- [MemPilot: Orchestrating On-Demand Multimodal Memory Curation for LLM Agents](./zhang-2026-mempilot.md) — RL-trains a multi-step memory policy that chooses between query-agnostic retrieval and on-demand curation of raw multimodal history by heterogeneous LLMs/VLMs; on five multimodal agent-memory benchmarks it yields wider performance-cost-latency frontiers.
+- [WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](./zhou-2026-wemm-embedding-omni.md) — Omnimodal embedding family from 0.9B to 35B-A3B covering text, images, documents, audio and video; the 35B-A3B model reaches 65.4 on MMEB-v3 and the family leads audio and audio-visual video benchmarks.

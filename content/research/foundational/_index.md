@@ -33,6 +33,8 @@ What is the small set of papers I need to have actually read — not just heard 
 
 ### Recently Added
 
+- [Proving and Improving the Platonic Representation Hypothesis with JEPAs](./balestriero-2026-platonic-jepas.md)
+- [Understanding and Harnessing Latent Knowledge in Large Foundation Models](./shen-2026-latent-knowledge.md)
 - [PaLM: Scaling Language Modeling with Pathways](./chowdhery-2022-palm.md)
 - [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](./dosovitskiy-2020-vit.md)
 - [Deep Residual Learning for Image Recognition](./he-2015-resnet.md)
@@ -41,8 +43,6 @@ What is the small set of papers I need to have actually read — not just heard 
 - [RoBERTa: A Robustly Optimized BERT Pretraining Approach](./liu-2019-roberta.md)
 - [Efficient Estimation of Word Representations in Vector Space (word2vec)](./mikolov-2013-word2vec.md)
 - [GPT-4 Technical Report](./openai-2023-gpt4.md)
-- [Language Models are Unsupervised Multitask Learners (GPT-2)](./radford-2019-gpt2.md)
-- [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](./raffel-2019-t5.md)
 
 ### Most Popular
 
@@ -50,6 +50,7 @@ _No star-tracked entries yet._
 
 ### Browse All
 
+- [Proving and Improving the Platonic Representation Hypothesis with JEPAs](./balestriero-2026-platonic-jepas.md) — Turns the Platonic Representation Hypothesis into a theorem for JEPAs trained on good views of one scene, then shows next-token prediction behaves like a JEPA with bad views and is 42x less sample-efficient for alignment.
 - [Language Models are Few-Shot Learners](./brown-2020-gpt3.md) — Showed scaling a decoder-only Transformer to 175B params produces strong few-shot in-context learning with zero gradient updates, meaning you can often solve a new task via prompting instead of fine-tuning
 - [PaLM: Scaling Language Modeling with Pathways](./chowdhery-2022-palm.md) — 540B dense transformer trained across two TPU pods — the era's peak few-shot results, the canonical documentation of emergent abilities at scale, and the demonstration that chain-of-thought unlocks reasoning at sufficient size
 - [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](./devlin-2018-bert.md) — Showed bidirectional masked-language-model pretraining beats left-to-right pretraining, meaning you should reach for an encoder-only model (not a decoder-only LLM) for classification/embedding tasks
@@ -64,6 +65,7 @@ _No star-tracked entries yet._
 - [GPT-4 Technical Report](./openai-2023-gpt4.md) — The GPT-4 report: human-professional-level results on real exams (top-10% bar exam), multimodal input, and loss predicted in advance from 1000x-smaller runs — while disclosing no architecture, size, or data details, setting the closed-frontier-report template
 - [Language Models are Unsupervised Multitask Learners (GPT-2)](./radford-2019-gpt2.md) — Scaled a decoder-only Transformer LM to 1.5B params on WebText and showed it performs many NLP tasks zero-shot from a natural-language prompt alone — the paper that established prompting and task-agnostic pretraining as the path forward.
 - [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](./raffel-2019-t5.md) — The T5 paper: cast every NLP task as text-to-text, ran the field's most systematic ablation of transfer-learning choices (objectives, architectures, data, scale), and released C4 — the dataset that seeded a generation of pretraining corpora
+- [Understanding and Harnessing Latent Knowledge in Large Foundation Models](./shen-2026-latent-knowledge.md) — Reviews latent knowledge in foundation models: what it is, how probes and interventions test access versus use, and why improved performance does not prove a model learned or used the intended information.
 - [Sequence to Sequence Learning with Neural Networks](./sutskever-2014-seq2seq.md) — Framed generation as mapping an input sequence to an output sequence with an encoder-decoder RNN, establishing the seq2seq paradigm that every generative LLM (as prompt-in, text-out) still instantiates
 - [LLaMA: Open and Efficient Foundation Language Models](./touvron-2023-llama.md) — Trained 7B–65B models on public data only, overtraining far past Chinchilla-optimal to optimize inference cost rather than training cost — LLaMA-13B beat GPT-3-175B, and the weights' release ignited the open-model ecosystem
 - [Llama 2: Open Foundation and Fine-Tuned Chat Models](./touvron-2023-llama2.md) — The release that created the open-weight LLM ecosystem: commercially licensed 7B-70B models plus the most detailed public documentation of the RLHF chat-tuning pipeline at the time — the paper that taught the community how aligned chat models are actually made

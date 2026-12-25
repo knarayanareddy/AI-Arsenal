@@ -69,6 +69,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 <!-- AUTO-GENERATED TOOL TABLE BELOW — do not edit -->
 | Tool | Phase | Jobs | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|---|
+| [agentgateway](../serving-and-deployment/agentgateway.md) | serving and deployment | production-serving, deployment | freemium | Yes | Yes | Yes | rust | recommended |
 | [AI Engineering From Scratch](../dx-and-tooling/ai-engineering-from-scratch.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, rust, typescript | recommended |
 | [ante](../orchestration/ante.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | rust | recommended |
 | [CubeSandbox](../serving-and-deployment/cubesandbox.md) | serving and deployment | deployment, security-and-guardrails | open-source | Yes | Yes | Yes | rust | watching |
@@ -76,6 +77,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Jan](../dx-and-tooling/jan.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript, rust | solid-choice |
 | [llmfit](../model-layer/llmfit.md) | model layer | fine-tuning | open-source | Yes | Yes | Yes | rust | recommended |
 | [LoRAX](../serving-and-deployment/lorax.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, rust | use-with-caution |
+| [MCP Console](../data-ingestion/mcp-console.md) | data ingestion | data-labeling, prototyping | open-source | Yes | Yes | Yes | rust | watching |
 | [Meilisearch](../data-ingestion/meilisearch.md) | data ingestion | vector-search | freemium | Yes | Yes | Yes | rust | recommended |
 | [Mesh-LLM](../serving-and-deployment/mesh-llm.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | rust | watching |
 | [OpenAI Codex CLI](../dx-and-tooling/openai-codex-cli.md) | dx and tooling | prototyping | usage-based | No | No | Yes | rust | recommended |
@@ -86,4 +88,5 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Text Embeddings Inference (TEI)](../serving-and-deployment/text-embeddings-inference.md) | serving and deployment | production-serving, vector-search | open-source | Yes | Yes | Yes | rust | recommended |
 | [turbovec](../data-ingestion/turbovec.md) | data ingestion | vector-search | open-source | Yes | Yes | Yes | rust, python | solid-choice |
 | [uzu](../serving-and-deployment/uzu.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | rust, cpp | watching |
+| [Zed](../dx-and-tooling/zed.md) | dx and tooling | prototyping | freemium | Yes | Yes | Yes | rust | solid-choice |
 | [zerostack](../dx-and-tooling/zerostack.md) | dx and tooling | orchestration | open-source | Yes | Yes | Yes | rust | watching |

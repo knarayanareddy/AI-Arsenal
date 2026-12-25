@@ -193,6 +193,7 @@ This table is exhaustive for tools tagged with job = vector-search.
 
 | Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|
+| [Cloudflare AI Search](../data-ingestion/cloudflare-ai-search.md) | data ingestion | freemium | Yes | No | No | typescript | solid-choice |
 | [DB-GPT](../orchestration/db-gpt.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [DocsGPT](../orchestration/docsgpt.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Dust](../orchestration/dust.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |

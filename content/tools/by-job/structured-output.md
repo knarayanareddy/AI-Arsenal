@@ -134,6 +134,7 @@ This table is exhaustive for tools tagged with job = structured-output.
 | [Basedash](../dx-and-tooling/basedash.md) | dx and tooling | paid | No | No | No | typescript | watching |
 | [Claude Artifact Player](../dx-and-tooling/claude-artifact-player.md) | dx and tooling | freemium | Yes | No | No | typescript | watching |
 | [DB-GPT](../orchestration/db-gpt.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| [Extend](../data-ingestion/extend-ai.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Google Pomelli 2.0](../dx-and-tooling/google-pomelli-2-0.md) | dx and tooling | freemium | Yes | No | No | python | watching |
 | [Guardrails AI](../evaluation-and-observability/guardrails-ai.md) | evaluation and observability | freemium | Yes | Yes | Yes | python | recommended |
 | [Guidance](../model-layer/guidance.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |

@@ -119,6 +119,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [dbhub](../dx-and-tooling/dbhub.md) | dx and tooling | production-serving | open-source | Yes | Yes | Yes | typescript | recommended |
 | [DeepSpeed](../model-layer/deepspeed.md) | model layer | fine-tuning | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [dlt](../data-ingestion/dlt.md) | data ingestion | data-labeling | open-source | Yes | Yes | Yes | python | recommended |
+| [Docker MCP Gateway](../serving-and-deployment/docker-mcp-gateway.md) | serving and deployment | deployment, production-serving | open-source | Yes | Yes | Yes | go | recommended |
 | [DocsGPT](../orchestration/docsgpt.md) | orchestration | orchestration, vector-search | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [DVC](../model-layer/dvc.md) | model layer | model-registry | open-source | Yes | Yes | Yes | python | recommended |
 | [EvalScope](../evaluation-and-observability/evalscope.md) | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | recommended |
@@ -178,8 +179,10 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [marimo](../dx-and-tooling/marimo.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | recommended |
 | [MarkItDown](../data-ingestion/markitdown.md) | data ingestion | web-scraping, data-labeling | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Mastra](../orchestration/mastra-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | recommended |
+| [MCP Console](../data-ingestion/mcp-console.md) | data ingestion | data-labeling, prototyping | open-source | Yes | Yes | Yes | rust | watching |
 | [MCP Context Forge](../serving-and-deployment/mcp-context-forge.md) | serving and deployment | production-serving, orchestration, monitoring, security-and-guardrails | open-source | Yes | Yes | Yes | python | recommended |
 | [mcp-toolbox](../orchestration/mcp-toolbox.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | go | recommended |
+| [mcp-use](../dx-and-tooling/mcp-use.md) | dx and tooling | prototyping, orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Megatron-LM](../model-layer/megatron-lm.md) | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Mesh-LLM](../serving-and-deployment/mesh-llm.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | rust | watching |
 | [Mesop](../dx-and-tooling/mesop.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | deprecated |
@@ -223,6 +226,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Pydantic AI](../orchestration/pydantic-ai-tool.md) | orchestration | structured-output, orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [PyRIT](../evaluation-and-observability/pyrit.md) | evaluation and observability | security-and-guardrails, evaluation | open-source | Yes | Yes | Yes | python | recommended |
 | [PyTorch Lightning](../model-layer/pytorch-lightning.md) | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| [Qwen Code](../dx-and-tooling/qwen-code.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Ragas](../evaluation-and-observability/ragas.md) | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | recommended |
 | [RAGatouille](../data-ingestion/ragatouille.md) | data ingestion | vector-search | open-source | Yes | Yes | Yes | python | watching |
 | [RamaLama](../serving-and-deployment/ramalama.md) | serving and deployment | production-serving, deployment, prototyping | open-source | Yes | Yes | Yes | python | solid-choice |

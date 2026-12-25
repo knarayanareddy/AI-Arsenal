@@ -44,7 +44,7 @@ upstream_dependencies: []
 downstream_consumers: []
 alternatives: [langfuse, langsmith-platform, helicone, opik]
 integrates_with: []
-corresponding_tool_entry: null
+corresponding_tool_entry: arize-ax
 enrichment_status: reviewed
 enrichment_notes: Backed by Arize AI, an established ML observability company with a broader commercial platform beyond Phoenix, giving credible org-backing and production-tooling-experience signal even though a specific named third-party production case study for Phoenix itself was not independently confirmed during this migration's research.
 added_date: "2026-06-13"

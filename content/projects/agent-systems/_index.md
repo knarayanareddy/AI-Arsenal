@@ -32,19 +32,20 @@ Before selecting an agent system:
 
 ### Recently Added
 
-- [DeepSeek Harness](./deepseek-harness.md)
-- [goose](./aaif-goose-goose.md)
-- [agenticSeek](./agenticseek.md)
-- [AionUi](./aionui.md)
-- [airunner](./airunner.md)
-- [opencode](./anomalyco-opencode.md)
-- [AstrBot](./astrbot.md)
-- [atomic-agent](./atomic-agent.md)
-- [browser-harness](./browser-harness.md)
-- [claude-video-vision](./claude-video-vision.md)
+- [Agensh](./agensh.md)
+- [Agent Browser](./agent-browser.md)
+- [Agent Desktop](./agent-desktop.md)
+- [Agent S](./agent-s.md)
+- [ARTEX](./artex.md)
+- [Claw Orchestrator](./claw-orchestrator.md)
+- [Decepticon](./decepticon.md)
+- [Feynman](./feynman.md)
+- [Freefall](./freefall.md)
+- [Omega](./future-agi-omega.md)
 
 ### Most Popular
 
+- [REA](./rea.md) — ⭐ 510700
 - [OpenClaw](./openclaw.md) — ⭐ 396068
 - [ECC](./ecc.md) — ⭐ 321761
 - [DeepSeek Harness](./deepseek-harness.md) — ⭐ 293978
@@ -52,24 +53,29 @@ Before selecting an agent system:
 - [opencode](./anomalyco-opencode.md) — ⭐ 232645
 - [opencode](./opencode.md) — ⭐ 232645
 - [Browser Use](./browser-use.md) — ⭐ 123313
-- [OpenMontage](./openmontage.md) — ⭐ 87195
-- [LobeChat (LobeHub)](./lobe-chat.md) — ⭐ 86621
-- [screenshot-to-code](./screenshot-to-code.md) — ⭐ 81764
+- [Open Design](./open-design.md) — ⭐ 113526
+- [T3 Code](./t3-code.md) — ⭐ 112020
 
 ### Browse All
 
 - [goose](./aaif-goose-goose.md) — Apache-2.0 Rust agent that installs dependencies, edits files, and runs commands locally, extended through provider-agnostic MCP tools
+- [Agensh](./agensh.md) — Microsoft research harness for self-organized multi-agent work that scales to 1,024 agents with shared workspace, messaging, and context
+- [Agent Browser](./agent-browser.md) — Native Rust browser-automation CLI for AI agents that returns compact accessibility snapshots with element refs
+- [Agent Desktop](./agent-desktop.md) — Computer-use CLI and C library that exposes desktop-app accessibility trees to AI agents without screenshot matching
+- [Agent S](./agent-s.md) — Open-source computer-use agent framework that operates desktop and web apps, with a private on-device model mode
 - [agenticSeek](./agenticseek.md) — Self-hosted Python agent that routes browsing, coding and planning work to a local Ollama or LM Studio model through a bundled SearXNG instance
 - [AionUi](./aionui.md) — Electron desktop client that drives dozens of external CLI coding agents plus a bundled Office-document agent behind one visual workspace
 - [airunner](./airunner.md) — PySide6 desktop application bundling a local chat companion and a layered image canvas over llama.cpp and whisper.cpp sidecar processes
 - [opencode](./anomalyco-opencode.md) — MIT-licensed terminal coding agent in TypeScript that edits files, runs shell commands, and exposes a client/server session protocol
 - [AnythingLLM](./anythingllm.md) — All-in-one desktop and Docker chat workspace bundling document RAG, agents and multi-user access
+- [ARTEX](./artex.md) — Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence
 - [AstrBot](./astrbot.md) — Python IM-platform bot framework that fronts many LLM providers, a plugin marketplace, MCP servers and a code sandbox behind chat adapters
 - [atomic-agent](./atomic-agent.md) — TypeScript terminal agent whose control loop runs on a TurboQuant-patched llama.cpp, with SQLite FTS5 memory and Playwright browser control
 - [BISHENG](./bisheng.md) — Enterprise LLM devops platform pairing a flowchart workflow canvas with RAG pipelines, agent tools and model management in one console
 - [browser-harness](./browser-harness.md) — Python harness that attaches a coding agent to your real Chrome over an editable CDP websocket and lets the agent write reusable helpers
 - [Browser Use](./browser-use.md) — Open-source browser agent that drives Chrome for LLM, available as a Python library, a CLI, or hosted cloud browsers
 - [claude-video-vision](./claude-video-vision.md) — Claude Code plugin that gives it ffmpeg-extracted video frames plus timestamped audio transcriptions from Whisper, Gemini or OpenAI
+- [Claw Orchestrator](./claw-orchestrator.md) — Unified runtime that runs coding-agent CLIs and remote agents as persistent sessions behind one API with shared checks and cost logs
 - [Codewhale](./codewhale.md) — Rust terminal agent that reads a repo, edits files and runs commands on hosted or local models, with fleet mode for multi-agent work
 - [codexpro](./codexpro.md) — Local MCP server that hands a ChatGPT session bounded access to repositories you explicitly allow, over a local tunnel
 - [conductor](./conductor-oss-conductor.md) — Apache-2.0 Java workflow engine giving long-running agent and microservice tasks durable retries, timers, and human steps
@@ -77,12 +83,16 @@ Before selecting an agent system:
 - [CowAgent](./cowagent.md) — Python agent harness with three-tier memory, a knowledge wiki, self-evolution loops and multi-agent teams on any major LLM provider
 - [Cua](./cua.md) — Open drivers, virtual-machine fleets, and benchmarks for computer-use agents across macOS, Windows, and Linux
 - [dao-code](./dao-code.md) — TypeScript terminal coding agent built around DeepSeek V4's prefix cache, keeping the system prefix and tool table byte-stable
+- [Decepticon](./decepticon.md) — Open-source autonomous red-team agent with a CLI, Docker Compose stack, Python SDK, and optional attack-chain knowledge graph
 - [DeepAnalyze](./deepanalyze.md) — Agentic LLM research system that runs the full data-science pipeline and writes analyst-grade reports
 - [deepcode-cli](./deepcode-cli.md) — TypeScript terminal assistant tuned specifically for DeepSeek V4, exposing thinking mode, reasoning effort and agent skills
 - [DeepSeek Harness](./deepseek-harness.md) — DeepSeek's open agent harness (dsh): every component — model adapter, tool registry, agent loop — is a replaceable plugin on the Cordis framework
 - [DeepSeek-Reasonix](./deepseek-reasonix.md) — Single-binary Go coding agent organised around prefix-cache stability, with plan mode, checkpoints and one engine reachable four ways
 - [ECC](./ecc.md) — MIT-licensed harness layer installing 68 agents, 286 skills, hooks, memory and AgentShield scanning into Claude Code, Codex and others
 - [big-AGI](./enricoros-big-agi.md) — Browser-and-server AI workbench bundling multi-provider chat, personas, image generation, voice, and sandboxed code execution behind one local interface
+- [Feynman](./feynman.md) — Open-source terminal research agent for planned investigations, literature reviews, paper audits, and citation checks
+- [Freefall](./freefall.md) — Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model
+- [Omega](./future-agi-omega.md) — TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops
 - [gini-agent](./gini-agent.md) — Bun-runtime personal agent whose gateway is the system of record, serving web, CLI, mobile, MCP and messaging clients over one API contract
 - [GPT Engineer](./gpt-engineer.md) — Archived Python CLI that specified software in natural language and let a model write and execute it
 - [GPT Researcher](./gpt-researcher.md) — Autonomous research agent that plans questions, fans out parallel scrapers, and publishes a cited report from web or local sources
@@ -110,19 +120,24 @@ Before selecting an agent system:
 - [Mistral Vibe](./mistral-vibe.md) — Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support
 - [ml-intern](./ml-intern.md) — Retired Hugging Face agent that researched, wrote and shipped ML code, now archived with its CLI and hosted app shut down
 - [Mobile-Agent](./mobileagent.md) — Alibaba Tongyi Lab's GUI agent family pairing Mobile-Agent orchestration with GUI-Owl vision-language models
+- [MobileRun](./mobilerun.md) — Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals
 - [nanobot](./nanobot.md) — Lightweight self-hosted Python agent runtime with WebUI, chat channels, MCP tools, memory and an OpenAI-compatible API in one small core
+- [NVIDIA Open Computer Agent (NOCA)](./noca.md) — NVIDIA tool for running computer-use agent experiments across isolated desktops, browsers, and terminals with recorded actions
 - [nono](./nono.md) — Rust sandbox from the Sigstore team that confines coding agents with least-privilege policy and no daemon or container
 - [omnigent](./omnigent.md) — Python meta-harness giving one orchestration, policy and sandboxing layer over Claude Code, Codex, Cursor, OpenCode, Hermes and custom agents
 - [Open-AutoGLM](./open-autoglm.md) — Z.ai's Phone Agent framework that uses AutoGLM, VLM screen perception, planning, and ADB to control Android applications with confirmation and takeover paths
 - [Open Code Review](./open-code-review.md) — Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments
 - [open-codex-computer-use](./open-codex-computer-use.md) — MCP server giving Codex, Claude Code and Gemini CLI non-intrusive desktop control through the OS accessibility API
+- [Open Design](./open-design.md) — Local-first collaborative AI design workspace where agents produce prototypes, decks, images, motion graphics, and video
 - [OpenAI Swarm](./openai-swarm.md) — OpenAI's educational Python framework built on two primitives: an Agent and a handoff to another agent
 - [OpenClaw](./openclaw.md) — Self-hosted personal AI agent that runs on your own hardware and reaches you through messaging channels you already use
 - [opencode](./opencode.md) — Terminal coding agent with a full TUI, provider-agnostic model access, and client/server split
 - [OpenGUI](./opengui.md) — Kotlin backend and Android accessibility client that lets a vision-language agent read and operate real Android app interfaces
+- [OpenMAIC](./openmaic.md) — Multi-agent interactive classroom platform that turns lessons into immersive agent-led learning scenarios
 - [OpenMontage](./openmontage.md) — AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant
 - [OpenOSINT](./openosint.md) — Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph
 - [opensquilla](./opensquilla.md) — Python microkernel agent whose local SquillaRouter picks the cheapest capable model per turn, with tool compression and one shared runtime
+- [Orchestrator](./orchestrator-ao.md) — Local desktop workspace that runs fleets of coding agents with isolated branches, worktrees, review, and CI feedback
 - [PageAgent](./page-agent.md) — JavaScript in-page GUI agent from Alibaba that controls web interfaces with natural language
 - [parlor](./parlor.md) — Python FastAPI voice stack giving a browser full-duplex-feel conversation with Gemma 4 via llama.cpp, Kokoro TTS and smart-turn detection
 - [Photo-agents](./photo-agents.md) — Python package with a perceive-reason-act loop, layered memory and CDP browser control, shipped with Streamlit, PyQt and IM bot clients
@@ -132,6 +147,7 @@ Before selecting an agent system:
 - [QwenPaw](./qwenpaw.md) — AgentScope-based personal assistant with three-layer memory, kernel sandboxing, sub-agents and channels from DingTalk to Discord
 - [RD-Agent](./rd-agent.md) — Microsoft agent framework that automates R&D — proposing ideas, writing and running code, and iterating on data-science/quant modeling and factor mining
 - [re_gent](./re-gent.md) — Go CLI that version-controls agent activity in .regent/, so any line can be blamed to the prompt that wrote it
+- [REA](./rea.md) — MCP server and agent skill pack that lets coding agents reverse engineer binaries, apps, games, and websites with evidence
 - [Refact.ai](./refact.md) — Archived Rust coding agent that planned, executed and iterated on engineering tasks inside the IDE
 - [screenshot-to-code](./screenshot-to-code.md) — Converts screenshots, mockups, and Figma designs into working frontend code (HTML/Tailwind, React, Vue) using multimodal LLMs — with video-to-prototype support
 - [SillyTavern](./sillytavern.md) — Local LLM front end unifying text, image and TTS backends with lorebooks, Visual Novel mode and a large extension ecosystem
@@ -143,12 +159,15 @@ Before selecting an agent system:
 - [SuperAGI](./superagi.md) — Dev-first autonomous agent platform with a GUI, action console, toolkit marketplace and vector-backed memory
 - [SWE-agent](./swe-agent-swe-agent.md) — Agent harness that attempts a real fix for a GitHub issue using a chosen LM inside a shell sandbox
 - [Symphony](./symphony.md) — OpenAI engineering preview that monitors a work tracker and spawns isolated agent runs that deliver pull requests with proof of work
+- [T3 Code](./t3-code.md) — Open-source control plane that runs coding-agent CLIs locally and lets you supervise threads from desktop, web, or phone
 - [Tabby](./tabby.md) — Self-hosted coding assistant that runs completion and chat on your own GPU with no DBMS or cloud dependency
 - [TensorZero](./tensorzero.md) — Rust LLMOps platform unifying a unified LLM gateway, observability, evaluation, optimization and experimentation in one deployment
 - [thClaws](./thclaws.md) — Rust agent harness whose workspace holds several agents side by side, each isolated in its own folder and supervised process
 - [trpc-agent-go](./trpc-agent-go.md) — Go-native agent framework with graph workflows, session memory, A2A, AG-UI, MCP and OpenTelemetry built in
 - [UI-TARS Desktop](./ui-tars-desktop.md) — ByteDance multimodal agent stack shipping an MCP-based CLI and a native GUI agent for desktop control
 - [Upsonic](./upsonic.md) — Python framework for autonomous and traditional agents with workspace-confined file and shell access plus a layered OCR interface
+- [Vibe-Trading](./vibe-trading.md) — Personal trading-agent platform with market and quant research, backtesting, options tools, broker connections, and shadow accounts
 - [wesight](./wesight.md) — Electron control console for local coding agents, with one-click setup, model routing, IM channels and per-task runtime metrics
 - [Whale](./whale.md) — Go terminal coding agent for DeepSeek with a claimed 98% prompt cache hit rate and JavaScript multi-agent workflows
 - [zero](./zero-agent.md) — Go terminal coding agent supporting 25+ providers, scriptable exec mode, permission policies and durable local sessions
+- [Zword](./zword.md) — Reverse-engineering engine and MCP server for AI agents that decompiles binaries into typed C with byte-level evidence

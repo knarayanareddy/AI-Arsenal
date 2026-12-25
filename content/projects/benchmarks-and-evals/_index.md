@@ -33,19 +33,20 @@ Before selecting an evaluation/observability platform:
 
 ### Recently Added
 
+- [Agentic Radar](./agentic-radar.md)
+- [Coze Loop](./coze-loop.md)
+- [Future AGI](./future-agi.md)
+- [iFixAi](./ifixai.md)
+- [OrcaReplay](./orcareplay.md)
+- [Tracely](./tracely.md)
 - [AiSOC](./aisoc.md)
 - [openinference](./arize-ai-openinference.md)
 - [attackgen](./attackgen.md)
 - [AutoCVE](./autocve.md)
-- [cve-mcp-server](./cve-mcp-server.md)
-- [evalplus](./evalplus-evalplus.md)
-- [evaluate](./huggingface-evaluate.md)
-- [mcpkernel](./mcpkernel.md)
-- [medusa](./medusa.md)
-- [secure-code-game](./secure-code-game.md)
 
 ### Most Popular
 
+- [iFixAi](./ifixai.md) — ⭐ 47334
 - [Langfuse](./langfuse.md) — ⭐ 38525
 - [Opik](./opik.md) — ⭐ 23608
 - [DeepEval](./deepeval.md) — ⭐ 20211
@@ -55,22 +56,25 @@ Before selecting an evaluation/observability platform:
 - [OpenCompass](./opencompass.md) — ⭐ 7692
 - [OpenLLMetry](./openllmetry.md) — ⭐ 7572
 - [SWE-bench](./swe-bench-swe-bench.md) — ⭐ 6329
-- [Helicone](./helicone.md) — ⭐ 6316
 
 ### Browse All
 
 - [Agenta](./agenta.md) — Self-hostable workspace where you build agents by chatting with them, then share them with a team and run them in the background on schedules or events
+- [Agentic Radar](./agentic-radar.md) — Security scanner and visualizer for LLM agent workflows that scans, hardens prompts, and tests for vulnerabilities
 - [AiSOC](./aisoc.md) — A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step
 - [openinference](./arize-ai-openinference.md) — OpenTelemetry semantic conventions and instrumentors for generative-AI spans, so LLM calls carry standard attributes regardless of which SDK issued them
 - [attackgen](./attackgen.md) — Generates tailored incident-response exercise scenarios from threat-actor profiles and MITRE ATT&CK or ATLAS technique sets
 - [AutoCVE](./autocve.md) — A multi-agent platform that audits source code for reportable vulnerabilities and produces CVE-ready findings with reproduction steps
 - [BigCodeBench](./bigcodebench.md) — Code-generation benchmark testing diverse function calls and complex instructions across 139 libraries — the harder successor to HumanEval
 - [Braintrust](./braintrust.md) — TypeScript SDK that emits traces, runs scored evals and wraps OpenAI, LangChain, OpenTelemetry and Temporal code for the Braintrust platform
+- [Coze Loop](./coze-loop.md) — Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization
 - [cve-mcp-server](./cve-mcp-server.md) — A FastMCP server exposing 28 security tools across 24 APIs behind one triage_cve call that computes a composite risk score
 - [DeepEval](./deepeval.md) — A pytest-shaped evaluation framework for LLM apps, with RAG, agent-trajectory and multimodal metrics in one Apache-2.0 Python library
 - [evalplus](./evalplus-evalplus.md) — Hardened successor to HumanEval and MBPP that adds far more test inputs to catch solutions passing weak tests
+- [Future AGI](./future-agi.md) — Open-source platform for tracing, evaluating, simulating, and improving AI agents with datasets, gateway, and guardrails
 - [Helicone](./helicone.md) — Apache-2.0 AI gateway plus observability: one base-URL change covers 100+ providers with routing, fallbacks, cost tracking and sessions
 - [evaluate](./huggingface-evaluate.md) — A metrics registry where each metric declares the columns it needs, so a score is computed the same way in every project that uses it
+- [iFixAi](./ifixai.md) — Independent auditor for AI agents that simulates a workday, sends policy-challenging requests, and grades every response
 - [Langfuse](./langfuse.md) — Open-source LLM observability platform for traces, evals, prompts, metrics, and datasets
 - [LangSmith](./langsmith-platform.md) — LangChain's observability, evaluation, prompt and agent-deployment platform — cloud by default, self-hosted on the enterprise plan
 - [LightEval](./lighteval.md) — Hugging Face's all-in-one LLM evaluation toolkit for running benchmarks across multiple inference backends with reproducible
@@ -83,11 +87,13 @@ Before selecting an evaluation/observability platform:
 - [OpenLIT](./openlit.md) — Apache-2.0, OpenTelemetry-native platform for agent tracing, evals, guardrails, prompt management and GPU cost monitoring
 - [OpenLLMetry](./openllmetry.md) — OpenTelemetry instrumentation for GenAI and LLM applications from Traceloop
 - [Opik](./opik.md) — Open-source Comet platform for LLM tracing, evaluation, prompt optimization, and dashboards
+- [OrcaReplay](./orcareplay.md) — Record, replay, fork, and debug AI agent runs offline, including byte-for-byte replay and model comparison at any step
 - [Phoenix](./phoenix.md) — Arize Phoenix open-source observability and evaluation platform for LLM, RAG, and agent systems
 - [Pipelock](./pipelock.md) — AI-agent firewall for MCP, A2A, HTTP, and WebSocket egress with exfiltration and SSRF controls
 - [Ragas for RAG Evaluation](./ragas-rag-evaluation.md) — Evaluation framework for measuring retrieval-augmented generation quality and regressions
 - [secure-code-game](./secure-code-game.md) — A browser-based in-editor game where players secure a simulated AI agent across four self-contained seasons
 - [SWE-bench](./swe-bench-swe-bench.md) — Real GitHub issues paired with hidden fail-to-pass and pass-to-pass test suites, and the harness that turns a patch into a resolution rate
 - [Terminal-Bench](./terminal-bench.md) — Benchmark measuring AI agents on real end-to-end tasks in a sandboxed terminal environment, from compiling code to training models
+- [Tracely](./tracely.md) — Trace-native CI/CD for AI agents that turns production failures into regression tests and release gates
 - [guidellm](./vllm-project-guidellm.md) — Benchmark driver that sweeps concurrency against a live endpoint and reports the first-token and inter-token latency a real user waits on
 - [VulnClaw](./vulnclaw.md) — An autonomous penetration-testing CLI that runs recon, discovery, exploitation, and reporting from natural language with evidence-gated output
