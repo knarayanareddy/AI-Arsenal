@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenGUI · AI Arsenal</title>
+    <meta name="description" content="Kotlin backend and Android accessibility client that lets a vision-language agent read and operate real Android app interfaces" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/opengui/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenGUI · AI Arsenal">
+    <meta property="og:description" content="Kotlin backend and Android accessibility client that lets a vision-language agent read and operate real Android app interfaces">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/opengui/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenGUI · AI Arsenal">
+    <meta name="twitter:description" content="Kotlin backend and Android accessibility client that lets a vision-language agent read and operate real Android app interfaces">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenGUI · AI Arsenal","description":"Kotlin backend and Android accessibility client that lets a vision-language agent read and operate real Android app interfaces","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/opengui/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenGUI</h1><p class="ssg-lede">Kotlin backend and Android accessibility client that lets a vision-language agent read and operate real Android app interfaces</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenGUI is a full-stack mobile GUI agent: a Kotlin client (core_network, core_accessibility) talks to a backend with standby dispatch and IM-channel modules, while a VLM reads the screen and plans the next action. On the device, GestureService performs the actual touch, scroll and input operations through the Android Accessibility service, and the backend coordinates sessions, dispatch and standby connections. Its preferred distribution is as a plugin: the DeepSeek Harness installer Skill downloads a signed release package, verifies SHA-256, installs the plugin and opens DSH, avoiding a full backend deployment, and there is a separate WorkBuddy MCP plus skill and hooks connector. Model guidance ranks Doubao VLM first, Qwen VLM next, OpenAI vision models third, Grok last, and notes tasks can run up to about twelve hours.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The gap is that Android app automation is dominated by test frameworks (Espresso, Appium, UiAutomator) which are built for controlled instrumentation rather than open-ended, model-driven operation on a device a user actually owns. OpenGUI's bet is that an accessibility tree plus a vision-language model is enough to plan real actions on a real device, which makes phone automation reachable from a general coding agent. The cost is licence ambiguity and a serialisation model that limits throughput, plus the general fragility of model-driven GUI work.</p>
+<h2>Architecture</h2>
+<p>The Android client reads the accessibility node tree and captures a screenshot; the backend forwards both to a vision-language model, which returns a plan and action; the client executes the action in GestureService over the Accessibility service and reports a structured result. Backend dispatch happens over WebSocket, with a standby gateway for agents waiting for a device and a separate IM-channel dispatch path for chat-fronted runs. The DSH plugin packages this as a single downloadable artifact whose installer verifies the SHA-256 checksum and installs only the plugin, preserving unrelated DSH plugins and settings; a managed runtime is installed under an OpenGUI DSH home unless a PATH runtime matches the selected version exactly.</p>
+<h2>Ecosystem Position</h2>
+<p>Where Appium and UiAutomator are the default Android automation tools, OpenGUI is an agent framework rather than a test SDK: it competes with the phone-use agents from the major model vendors and with general computer-use projects like open-codex-computer-use, but scoped to Android rather than the desktop. It is an alternative to adb shell scripting for exploratory flows, and it complements content/projects/agent-systems entries such as browser-harness by extending the same model-driven idea to a device platform neither covers. Compared with content/projects/frameworks, it supplies device capability rather than orchestration, and the DSH and WorkBuddy connectors place it in the same plugin ecosystem as the terminal agents in this phase.</p>
+<h2>Getting Started</h2>
+<p>The documented short path on macOS is a single prompt into Codex that runs the installer Skill, verifies the checksum and installs the DSH plugin; Node.js 22.19+ or 24+ is required. Manual alternative from a release package:</p>
+<pre><code class="language-bash">git clone https://github.com/Core-Mate/OpenGUI.git
+cd OpenGUI
+# follow deepseek-harness-plugin/README.md for manual package install on Linux or Windows
+</code></pre>
+<p>After install, add a DSH workspace, connect and authorise an Android phone, then send: <code>@OpenGUI Open Settings and report the Android version</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Authorised UI regression on real hardware: script a flow across a physical phone, catching failures that emulator-only testing misses.</li>
+<li>Social and lead research with confirmation: gather information through the GUI while keeping human confirmation before publishing, messaging or changing an account.</li>
+<li>Repetitive in-game or in-app workflows: run a scripted sequence on a device where the account owner and the game's rules permit automation.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Real device operation through Accessibility rather than an emulator, so it covers apps and states only reachable on hardware.</li>
+<li>Plugin distribution avoids a full backend deployment, with SHA-256 verification and preservation of unrelated DSH state.</li>
+<li>Explicit model guidance ranked by observed reliability rather than leaving you to guess which VLM to buy.</li>
+<li>Human confirmation is part of the recommended flow for actions with external side effects, not an afterthought.</li>
+</ul>
+<h2>Limitations</h2>
+<p>BUSL-1.1 is the headline constraint: with a change date of 2030-04-29 it is source-available, so production use, hosted services and commercial integration all require a separate licence from Core-Mate. Throughput is limited by design: one OpenGUI task per DSH session and a globally serial managed browser, which rules out fleet testing. Model-dependent reliability is the other limit; the README itself flags Grok as experimental for tool use and action reliability. A very high open-issue count on a fast-moving repository and a supported-but-enumerated DSH version list (with one version explicitly unsupported) point to sharp edges in the installer path. Accessibility-driven actions on third-party apps can also break when an app updates its view hierarchy.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the mobile-device member of content/projects/agent-systems, and the only entry in the phase targeting Android rather than the browser, the desktop or the terminal. Compare it with browser-harness for web automation and open-codex-computer-use for desktop automation: all three hand a model a perception-and-action surface, and all three inherit the same fragility from model-driven UI operation. For orchestration of the agent that drives it, content/projects/frameworks is the layer above, and the DSH and WorkBuddy connectors tie it into the same plugin model the terminal agents in this phase use. Testing infrastructure for deterministic flows would still come from the Android SDK tooling rather than from here.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Core-Mate/OpenGUI" rel="noopener noreferrer nofollow" target="_blank">GitHub — Core-Mate/OpenGUI</a></li>
+<li><a href="https://opengui.ai/" rel="noopener noreferrer nofollow" target="_blank">Project site — opengui.ai</a></li>
+<li><a href="https://github.com/Core-Mate/OpenGUI/tree/main/deepseek-harness-plugin" rel="noopener noreferrer nofollow" target="_blank">DSH plugin install guide</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

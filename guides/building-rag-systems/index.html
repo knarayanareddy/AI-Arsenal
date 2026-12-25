@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building RAG Systems · AI Arsenal</title>
+    <meta name="description" content="The skill of building retrieval-augmented generation: ingestion, chunking, retrieval quality, and grounded generation" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/building-rag-systems/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Building RAG Systems · AI Arsenal">
+    <meta property="og:description" content="The skill of building retrieval-augmented generation: ingestion, chunking, retrieval quality, and grounded generation">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/building-rag-systems/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Building RAG Systems · AI Arsenal">
+    <meta name="twitter:description" content="The skill of building retrieval-augmented generation: ingestion, chunking, retrieval quality, and grounded generation">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Building RAG Systems · AI Arsenal","description":"The skill of building retrieval-augmented generation: ingestion, chunking, retrieval quality, and grounded generation","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/building-rag-systems/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Building RAG Systems</h1><p class="ssg-lede">The skill of building retrieval-augmented generation: ingestion, chunking, retrieval quality, and grounded generation</p><div class="ssg-body"><h2>Overview</h2>
+<p>RAG grounds model answers in your documents by retrieving relevant context at query time. The skill is a pipeline discipline: ingestion → chunking → indexing → retrieval → ranking → grounded generation, where retrieval quality — not the LLM — is usually the bottleneck.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>RAG is the default architecture for knowledge-intensive LLM applications, and the most common one to be built badly: teams tune prompts for weeks when the real problem is that the answer was never retrieved.</p>
+<h2>Key Features</h2>
+<h3>Core Concepts</h3>
+<ul>
+<li>Retrieval quality bounds answer quality: if the context does not contain the answer, no prompt fixes it — measure retrieval (recall@k) separately from generation.</li>
+<li>Chunking is a modeling decision: chunk boundaries determine what an embedding represents; respect document structure over fixed character counts.</li>
+<li>Hybrid search (dense + keyword) covers exact terms, IDs, and jargon that embeddings miss; add reranking only after recall is acceptable.</li>
+<li>Grounding must be enforced: instruct answers-from-context-only, require citations, and eval faithfulness.</li>
+<li>Metadata filters (recency, source, permissions) often improve results more than embedding-model upgrades.</li>
+</ul>
+<h3>Practical Workflow</h3>
+<ol>
+<li>Build a labeled retrieval eval set (question → documents that contain the answer) before tuning anything.</li>
+<li>Start simple: sensible chunks, one good embedding model, top-k dense retrieval.</li>
+<li>Measure recall@k; fix ingestion/chunking first, add hybrid search second, reranking third.</li>
+<li>Log retrieved chunks beside every answer — most "hallucinations" are retrieval misses.</li>
+<li>Only then tune generation: context ordering, citation format, refusal-when-absent behavior.</li>
+</ol>
+<h2>Architecture / How It Works</h2>
+<p>Offline, documents are parsed, chunked, embedded, and indexed with metadata. Online, the query is embedded (optionally rewritten), candidates are retrieved and reranked, and the top chunks are assembled into a delimited, budgeted context for generation. Advanced variants (query decomposition, GraphRAG, RAPTOR-style hierarchies) elaborate individual stages — the skeleton stays fixed.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-text">Debugging order for a bad RAG answer:
+1. Was the answer in the corpus at all?        (ingestion gap)
+2. Was it in a retrievable chunk?              (chunking problem)
+3. Was that chunk in the top-k?                (retrieval problem)
+4. Did the model use it?                       (context/grounding problem)
+Fix in that order. Never start at 4.
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: Internal knowledge assistant over wikis, tickets, and docs with per-team permissions</li>
+<li><strong>Scenario</strong>: Customer-facing product QA that must cite sources and refuse out-of-scope questions</li>
+<li><strong>Scenario</strong>: Deciding whether fresh or per-customer knowledge belongs in retrieval instead of fine-tuning</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Updatable knowledge without retraining; per-request access control is possible</li>
+<li>Every stage is independently measurable and improvable</li>
+<li>Failure analysis is tractable — the 4-step debugging order localizes most issues</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Wrong tool for style/format consistency — that is fine-tuning's job</li>
+<li>Poor fit for whole-corpus reasoning ("summarize everything") — retrieval selects, it does not aggregate</li>
+<li>Parsing messy PDFs/tables is often the real cost center; budget for ingestion quality</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Pick storage with <a href="../../architectures/data-strategy/choose-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">choose a vector DB</a>; <a href="../../projects/data-and-retrieval/qdrant.md" rel="noopener noreferrer nofollow" target="_blank">Qdrant</a> and <a href="../../projects/data-and-retrieval/pgvector.md" rel="noopener noreferrer nofollow" target="_blank">pgvector</a> are cataloged options; parse with <a href="../../projects/data-and-retrieval/docling.md" rel="noopener noreferrer nofollow" target="_blank">Docling</a> or <a href="../../projects/data-and-retrieval/unstructured.md" rel="noopener noreferrer nofollow" target="_blank">Unstructured</a>.</li>
+<li>Apply the rag-and-retrieval tips, starting with <a href="../../tips-and-tricks/rag-and-retrieval/add-hybrid-search-for-exact-terms.md" rel="noopener noreferrer nofollow" target="_blank">hybrid search for exact terms</a> and <a href="../../tips-and-tricks/rag-and-retrieval/evaluate-embedding-models-before-rechunking.md" rel="noopener noreferrer nofollow" target="_blank">evaluate embedding models before rechunking</a>.</li>
+<li>Grade faithfulness with <a href="../../projects/benchmarks-and-evals/ragas-rag-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">Ragas</a>.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../research/foundational/lewis-2020-rag.md" rel="noopener noreferrer nofollow" target="_blank">RAG paper (Lewis 2020)</a></li>
+<li><a href="../core-concepts/embeddings.md" rel="noopener noreferrer nofollow" target="_blank">Embeddings</a></li>
+<li><a href="../../architectures/reference-stacks/production-rag.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG reference stack</a></li>
+<li><a href="../../build-examples/rag-systems/starter-basic-rag-chatbot.md" rel="noopener noreferrer nofollow" target="_blank">Starter RAG chatbot build example</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.</p>
+<hr />
+<p><em>Last reviewed: 2026-07-07 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

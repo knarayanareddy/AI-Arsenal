@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>private-gpt · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 self-hosted API layer bundling RAG, tools, agent skills, MCP, and text-to-SQL over any OpenAI-compatible server" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/zylon-ai-private-gpt/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="private-gpt · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 self-hosted API layer bundling RAG, tools, agent skills, MCP, and text-to-SQL over any OpenAI-compatible server">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/zylon-ai-private-gpt/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="private-gpt · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 self-hosted API layer bundling RAG, tools, agent skills, MCP, and text-to-SQL over any OpenAI-compatible server">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"private-gpt · AI Arsenal","description":"Apache-2.0 self-hosted API layer bundling RAG, tools, agent skills, MCP, and text-to-SQL over any OpenAI-compatible server","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/zylon-ai-private-gpt/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>private-gpt</h1><p class="ssg-lede">Apache-2.0 self-hosted API layer bundling RAG, tools, agent skills, MCP, and text-to-SQL over any OpenAI-compatible server</p><div class="ssg-body"><h2>Overview</h2>
+<p>private-gpt is a self-hosted application layer for local-model AI systems, packaged so that a team can assemble an internal assistant from components that already exist: document ingestion with chunking and embeddings, a vector store, a retrieval generator, function calling into a tool layer, agent skills for repeatable task patterns, MCP client support for external tool servers, and a text-to-SQL path for structured questions. The deliberate design constraint is that it talks to any OpenAI-compatible inference server, so the model layer is a deployment choice - a local vLLM, a managed private endpoint, or a self-hosted llama.cpp - rather than a hard dependency. The intended setting is a regulated or air-gapped environment where data must not leave the perimeter.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision private-gpt resolves is the gap between a working demo and a deployable internal service. A prototype is one retrieval script; production needs ingestion that survives re-scans, access control on which documents a user can retrieve, a tool layer with timeouts and error surfaces, and an API that other applications can call without knowing the internals. Assembling that is weeks of unglamorous work, and this project ships the assembly, including the parts teams usually skip. The other recurring decision is provider independence: writing to the OpenAI-compatible surface means you can move from a fully local model to a private cloud endpoint, or swap backends during an incident, without an application rewrite.</p>
+<h2>Architecture</h2>
+<p>The service is organized as composable layers behind an API. Ingestion pulls documents from local paths or remote sources, splits them into overlapping chunks, produces embeddings, and upserts records with source metadata into a pluggable vector store - the supported backends cover the usual local options, so a deployment can stay on one machine. The retrieval stage combines a vector query with a lexical pass and an optional reranker before handing context to the generator, and the generator issues an OpenAI-style chat completion against whatever server is configured in the environment. A tool-calling layer exposes a registry of built-in functions, and an MCP client subscribes to external tool servers so the same registry mechanism covers both; agent skills sit one level up as reusable, named prompt-plus-tool patterns rather than bespoke code. A text-to-SQL task routes a natural-language question into a schema-aware query against a configured relational store and returns the result as context. State and per-user scoping live in a service database so document access and session history survive restarts.</p>
+<h2>Ecosystem Position</h2>
+<p>private-gpt overlaps with self-hosted chat front ends and with the RAG frameworks in content/projects/data-and-retrieval/, competing for the same assembly job rather than for a single component. It is an alternative to hand-rolling a FastAPI service over a vector store, and it is rather than an inference engine: the model runs elsewhere and this talks to it over an OpenAI-compatible endpoint. It complements the serving entries in content/projects/inference-engines/ by defining the application contract they are plugged into, and it uses MCP for tools the same way the coding agents in this batch do. Where a local runtime such as llama-cpp provides a private endpoint and the vector stores provide the index, this is the layer that turns those into something you can hand a colleague as an application.</p>
+<h2>Getting Started</h2>
+<p>Start the service with a local OpenAI-compatible endpoint configured through environment variables, then verify the API responds:</p>
+<pre><code class="language-bash">git clone https://github.com/zylon-ai/private-gpt.git
+cd private-gpt
+export PRIVATE_GPT_MODEL_NAME="local-model"
+export PRIVATE_GPT_MODEL_API_BASE="http://127.0.0.1:8000/v1"
+export PRIVATE_GPT_EMBEDDING_MODEL_NAME="local-embedding"
+python -m private_gpt
+</code></pre>
+<p>The API is exposed on the configured host and port; point it at a running vLLM or llama.cpp server for the model and embedding calls.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Stand up an internal document assistant on an air-gapped network, with ingestion, retrieval, and chat served from one deployable unit your security team can review.</li>
+<li>Give a governed assistant access to internal systems through the built-in tool layer plus MCP servers, with one authentication boundary instead of scattered credentials.</li>
+<li>Prototype against a local model today and move the same application to a private cloud endpoint later, since the OpenAI-compatible contract is the only coupling.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Broad application coverage in one Apache-2.0 repository, which removes weeks of integration work for an internal-assistant build.</li>
+<li>Provider independence at the API surface, so the inference backend is a deployment decision and can be swapped during an incident.</li>
+<li>First-class MCP client support, so tools authored for the broader MCP ecosystem are usable without writing a wrapper.</li>
+<li>Self-hosted by design, with no telemetry dependency on an external service, which is what makes the air-gapped case possible.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Breadth is also the risk: many components mean many configuration surfaces, and each one is a version-compatibility question that surfaces as integration work rather than as a missing feature. The bundled retrieval path is deliberately conventional - chunk, embed, top-k, optional rerank - so if retrieval quality is the actual problem, you will likely end up replacing it with the vector-store and reranking entries in content/projects/data-and-retrieval/ anyway. Self-hosting also means you own the operational surface: model downloads, embedding index rebuilds, dependency pinning, and access-control logic, with no hosted tier to fall back to. Text-to-SQL and tool execution carry real prompt-injection exposure, and the guardrails in a self-hosted deployment are entirely the ones you write. The project is also younger and smaller than the frameworks it overlaps with, so the community pool of troubleshooting knowledge is thinner.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The application-layer entry for the data-and-retrieval phase: it consumes the document parsers in content/projects/data-and-retrieval/ as ingestion sources, the vector stores there as its index, and the serving engines in content/projects/inference-engines/ as its model backend. The agent-systems entries in content/projects/agent-systems/ address the same tool-calling problem from the coding side, and its skills layer is a cousin of the pattern libraries in this batch. The models it queries come from content/projects/foundation-models/, adapted through the model-definition layer in content/projects/frameworks/. If your requirement is one retrieval component rather than a whole stack, start with the storage entries instead of this.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/zylon-ai/private-gpt" rel="noopener noreferrer nofollow" target="_blank">GitHub — zylon-ai/private-gpt</a></li>
+<li><a href="https://www.zylon.ai/private-gpt" rel="noopener noreferrer nofollow" target="_blank">Project site and feature overview</a></li>
+<li><a href="https://github.com/zylon-ai/private-gpt#readme" rel="noopener noreferrer nofollow" target="_blank">Repository configuration and API docs</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (57,548 stars, last commit 2026-09-22, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

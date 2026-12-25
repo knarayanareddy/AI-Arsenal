@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flyte · AI Arsenal</title>
+    <meta name="description" content="Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/flyte/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Flyte · AI Arsenal">
+    <meta property="og:description" content="Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/flyte/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Flyte · AI Arsenal">
+    <meta name="twitter:description" content="Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Flyte · AI Arsenal","description":"Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/flyte/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Flyte</h1><p class="ssg-lede">Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced</p><div class="ssg-body"><h2>Overview</h2>
+<p>Flyte is a Kubernetes-native workflow orchestration platform for data and machine-learning pipelines. Authored in Python (with a Go control plane) it emphasizes strongly-typed, versioned, and reproducible workflows: each task declares typed inputs and outputs, results are cached and versioned, and the platform executes tasks as containers on Kubernetes with scaling, retries, and lineage tracking.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Reproducibility and scale are central to production ML, and Flyte is a mature, Kubernetes-native orchestrator built specifically for typed, versioned data/ML workflows, making it an important orchestration entry.</p>
+<h2>Architecture</h2>
+<p>In Flyte, Python <code>@task</code> functions with typed signatures compose into <code>@workflow</code> DAGs; the compiler captures the typed interface and the control plane (Go, on Kubernetes) schedules each task as a container, passing typed artifacts between them. Content-addressed caching skips recomputation when inputs are unchanged, dynamic workflows allow branching decided at runtime, and every execution is versioned with full data lineage for reproducibility.</p>
+<h2>Ecosystem Position</h2>
+<p>Flyte competes with Kubeflow Pipelines, Airflow, Prefect, and Metaflow, differentiating on strong typing, content-addressed caching, and Kubernetes-native reproducibility. Compared with Airflow it is more ML- and data-typed than a generic scheduler, and compared with Metaflow it leans harder into Kubernetes and typed reproducibility, so it suits teams standardizing production ML on Kubernetes.</p>
+<h2>Getting Started</h2>
+<p>Author tasks and workflows with the <code>flytekit</code> Python SDK, test locally, then register them to a Flyte backend running on Kubernetes and trigger executions via the CLI or UI, which show typed inputs/outputs, caching, and lineage.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Pipelines that must resume rather than restart</strong>: durability is the product — a failed step retries from its last successful state instead of re-running an hour of feature engineering.</li>
+<li><strong>Cost control on expensive steps</strong>: content-addressed caching means an unchanged task is not recomputed, which on GPU-heavy pipelines is the difference between a cache hit and a bill.</li>
+<li><strong>Data and ML work that Python developers already own</strong>: tasks are ordinary typed Python functions with an environment attached, so there is no DSL to learn before the first pipeline runs.</li>
+<li><strong>Serving a model next to the pipeline that trained it</strong>: <code>FastAPIAppEnvironment</code> deploys a FastAPI app under the same system, so training and serving share an image and a lifecycle.</li>
+<li><strong>Local-to-cluster parity</strong>: <code>flyte.init()</code> runs the program locally against a devbox, and the same program runs distributed later — the local loop is the honest test of whether a workflow tool is usable.</li>
+<li><strong>Agent workloads that need retries and state</strong>: Flyte 2 targets agents explicitly, where a long-running, failure-prone loop benefits from the same durable execution the data pipelines get.</li>
+<li><strong>Reproducibility for regulated work</strong>: every execution is versioned with its inputs and image, which is what an audit of "how was this model produced" asks for.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Flyte 2 collapsed the old split between SDK and control plane: <code>TaskEnvironment</code>, <code>@env.task</code> and <code>flyte.run()</code> read like Python because they mostly are, and async tasks are first-class.</li>
+<li>Durable execution with caching and lineage is the strongest technical claim here, and it is the property that distinguishes an orchestrator from a cron job with retries.</li>
+<li>Serving and pipelines in one system avoids the usual second deployment mechanism for inference.</li>
+<li>A genuine local path — <code>flyte.init()</code>, a devbox, a TUI for development — which Kubernetes-native tools often treat as an afterthought.</li>
+<li>LF AI &amp; Data graduated project, Apache-2.0, 7.7k stars: governance and licensing are not the risk.</li>
+<li>Flyte 1 remains maintained on the <code>master</code> branch, so an existing deployment is not stranded by the 2.0 rewrite.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The open-source backend for Flyte 2 is not released yet.</strong> The README says it is "coming soon" and that a production backend is available through Union.ai — so the open path today is a local devbox or Flyte 1, and that gap is the single most important fact for a self-hosting decision.</li>
+<li><strong>Kubernetes is still the assumed substrate.</strong> The promise is "no YAML", not "no cluster": someone owns the control plane, the object store and the image builds.</li>
+<li><strong>Flyte 1 to Flyte 2 is a migration, not an upgrade.</strong> Different execution model, different SDK surface, documented separately — budget the port.</li>
+<li><strong>Adoption is small relative to the alternatives.</strong> 7.7k stars against Airflow's ecosystem or Dagster's tooling means fewer answers when something breaks, and hiring for it is narrower.</li>
+<li><strong>Developer experience is uneven across versions.</strong> The docs moved to Union's site, which mixes open-source and commercial material, and Flyte 1 pages are easy to land on by mistake.</li>
+<li><strong>204 open issues</strong> with a small maintainer team: the direction is clear (2.0), and edge cases in the 1.x line are unlikely to be prioritised.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Sits in the orchestration layer with <code>ray-serve</code> for the serving half and <code>deepspeed</code>, <code>axolotl</code> and <code>llamafactory</code> for the training jobs it would orchestrate. Airflow- and Dagster-class tools are the general alternatives; the differentiator here is durability plus typed data flow rather than scheduling breadth.</p>
+<p>Where a project already runs on Kubernetes and needs reproducible multi-step ML, this is the entry to compare against the cloud vendor's pipeline service; where the team is small and the pipeline is short, the operational cost is not repaid.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/flyteorg/flyte" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://docs.flyte.org/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

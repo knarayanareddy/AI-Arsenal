@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deep Reinforcement Learning from Human Preferences · AI Arsenal</title>
+    <meta name="description" content="The origin of RLHF: learn a reward model from human comparisons of trajectory pairs, then optimize a policy against it — solving tasks where the objective is easier to recognize than to specify, with " />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/christiano-2017-rlhf/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Deep Reinforcement Learning from Human Preferences · AI Arsenal">
+    <meta property="og:description" content="The origin of RLHF: learn a reward model from human comparisons of trajectory pairs, then optimize a policy against it — solving tasks where the objective is easier to recognize than to specify, with ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/christiano-2017-rlhf/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Deep Reinforcement Learning from Human Preferences · AI Arsenal">
+    <meta name="twitter:description" content="The origin of RLHF: learn a reward model from human comparisons of trajectory pairs, then optimize a policy against it — solving tasks where the objective is easier to recognize than to specify, with ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Deep Reinforcement Learning from Human Preferences · AI Arsenal","description":"The origin of RLHF: learn a reward model from human comparisons of trajectory pairs, then optimize a policy against it — solving tasks where the objective is easier to recognize than to specify, with ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/christiano-2017-rlhf/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Deep Reinforcement Learning from Human Preferences</h1><p class="ssg-lede">The origin of RLHF: learn a reward model from human comparisons of trajectory pairs, then optimize a policy against it — solving tasks where the objective is easier to recognize than to specify, with </p><div class="ssg-body"><h2>Overview</h2>
+<p>Five years before ChatGPT, this paper solved the problem that made it possible: how do you train with RL when you can't write the reward function? Christiano et al. had humans compare short pairs of agent behavior clips, fit a reward model to those comparisons, and trained Atari and MuJoCo policies against the learned reward — including behaviors with no programmatic reward at all, like a simulated backflip, taught from under an hour of human time. Every RLHF-trained assistant is this loop with a language model in the policy slot.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is the root of the alignment-training lineage: InstructGPT, Constitutional AI, and DPO are all responses to the machinery this paper introduced — you cannot read the alignment literature without it</li>
+<li>Its two central findings — comparisons are a far cheaper and more reliable human signal than absolute ratings, and learned reward models get exploited if not continually corrected — are the two facts that still govern preference-training practice today</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The RLHF triad: (1) collect pairwise human preferences over behavior segments; (2) fit a reward model via Bradley–Terry maximum likelihood on those comparisons; (3) optimize the policy against the learned reward with standard deep RL, asynchronously and with active selection of maximally-informative pairs. The design insight is economic: preferences over short clips are the highest-signal-per-second form of human oversight, letting &lt;1% of interactions carry feedback.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Matched or exceeded true-reward RL on most Atari games and MuJoCo tasks using only ~700–5,500 human comparisons, no reward function access (2017)</li>
+<li>Trained novel behaviors with no programmatic reward (Hopper backflip) from ~900 comparisons in under an hour of human time (2017)</li>
+<li>Documented reward hacking directly: agents exploit frozen reward models, requiring continued human feedback to correct — the first clear statement of the over-optimization problem (2017)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Agents (A2C on Atari, TRPO on MuJoCo) trained against an ensemble of small reward-model networks fit to human (and synthetic-oracle) preferences over 1–2 second clip pairs, with queries selected by ensemble disagreement; ablations compared comparisons vs. absolute ratings and online vs. offline feedback.</p>
+<h2>Practical Applicability</h2>
+<p>The pipeline transferred to language models nearly unchanged — InstructGPT is this paper's method applied to text with PPO — so its lessons are directly operational for anyone training with preferences: collect comparisons rather than scores; expect the policy to exploit the reward model (regularize toward a reference, refresh feedback); and treat query selection as a budget-allocation problem. Even teams doing DPO (which removes the explicit reward model) are working inside this paper's problem formulation.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Rewards were assumed expressible from short clips — myopic in ways that matter for long-horizon language tasks; ensemble disagreement proved a weak query-selection signal in follow-ups; and the paper's own reward-hacking observation remains the method's standing failure mode, later formalized as reward over-optimization (Gao et al. 2023). Human preference data also encodes annotator bias — a critique that grew central once the method trained public-facing assistants.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Reproduced across labs and re-implemented in most RLHF libraries' tutorial examples; extended by reward modeling from demonstrations + preferences (Ibarz et al. 2018), summarization-from-feedback (Stiennon et al. 2020), <code>ouyang-2022-instructgpt</code>, <code>bai-2022-constitutional-ai</code> (AI feedback replacing human), and <code>rafailov-2023-dpo</code> (collapsing the reward model into the policy objective).</p>
+<h2>Relation to the Arsenal</h2>
+<p>Direct ancestor of <code>ouyang-2022-instructgpt</code>, <code>bai-2022-constitutional-ai</code>, and <code>rafailov-2023-dpo</code> (training-and-alignment/); its reward-hacking finding is the mechanism behind the eval-gaming cautions in evaluation guidance across the Arsenal.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/1706.03741" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/1706.03741" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

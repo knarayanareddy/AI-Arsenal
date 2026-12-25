@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MinerU · AI Arsenal</title>
+    <meta name="description" content="OpenDataLab's high-fidelity PDF-to-Markdown/JSON extraction tool built on layout, formula, and table recognition models" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/mineru/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MinerU · AI Arsenal">
+    <meta property="og:description" content="OpenDataLab's high-fidelity PDF-to-Markdown/JSON extraction tool built on layout, formula, and table recognition models">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/mineru/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MinerU · AI Arsenal">
+    <meta name="twitter:description" content="OpenDataLab's high-fidelity PDF-to-Markdown/JSON extraction tool built on layout, formula, and table recognition models">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MinerU · AI Arsenal","description":"OpenDataLab's high-fidelity PDF-to-Markdown/JSON extraction tool built on layout, formula, and table recognition models","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/mineru/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MinerU</h1><p class="ssg-lede">OpenDataLab's high-fidelity PDF-to-Markdown/JSON extraction tool built on layout, formula, and table recognition models</p><div class="ssg-body"><h2>Overview</h2>
+<p>A document-extraction pipeline from Shanghai AI Lab's OpenDataLab: purpose-built vision models handle layout detection, reading order, formula recognition (to LaTeX), and table structure (to HTML), converting difficult PDFs into faithful Markdown/JSON — originally developed to produce LLM pretraining corpora.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>MinerU is catalogued here on the strength of its own documentation and public record rather than an independent measurement, so treat the claims below as what the project states about itself until you have run it.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Layout-aware extraction with reading-order recovery</li>
+<li>Formula-to-LaTeX and table-to-HTML recognition</li>
+<li>Handles scanned docs via OCR (100+ languages); local or hosted API</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A cascade of detection models segments each page (text, titles, figures, tables, formulas), specialized recognizers process each region, and a reading-order model reassembles results into linear Markdown — with the VLM-backed 2.x pipeline consolidating steps into a single multimodal model.</p>
+<h2>Getting Started</h2>
+<p>Install the Python package and its runtime dependencies first, then make one call to confirm the credentials, network path and configuration are reachable before wiring MinerU into anything else. The command below runs against the <code>data-labeling</code> job and returns a result you can inspect directly.</p>
+<pre><code class="language-bash">pip install 'mineru[core]'
+mineru -p paper.pdf -o output/
+</code></pre>
+<p>Follow the official documentation at https://opendatalab.github.io/MinerU/ for the authentication and configuration options, because the defaults in the quickstart are the ones most likely to need changing for real traffic.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Where it sits</strong>: on the data-labeling leg, which means the decisions that matter are timeout, retry and degraded-mode behaviour, plus an interface boundary so MinerU can be swapped without touching callers.</li>
+<li><strong>Measuring it</strong>: the two numbers this entry does not give you are end-to-end latency at your real request shape and the error rate when the upstream is degraded; both are worth recording before you depend on MinerU.</li>
+<li><strong>Choosing between candidates</strong>: MinerU's comparison set is <code>docling</code>, <code>llamaparse</code>; the axis that separates them is what you operate, so answer that before reading the feature lists.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The implementation detail worth reading before adopting MinerU is specific — a cascade of detection models segments each page (text, titles, figures, tables, formulas), specialized recognizers process each region, and a reading-order model reassembles results into linear Markdown — with the VLM-backed 2.x pipeline consolidating steps into a single multimodal model — and that is where a capability claim either survives contact with your data or does not.</li>
+<li>Against <code>docling</code>, <code>llamaparse</code>, the difference is where the compute goes: Docling parses on CPU, MinerU's VLM backends want a GPU, and LlamaParse is a hosted service.</li>
+<li>MinerU is a Python package plus model weights that run in your own process, so the dependency you own is the GPU runtime and the model download rather than a vendor's availability.</li>
+<li>What this entry cannot give you is measured behaviour: measure MinerU's latency and its error rate under a degraded upstream before it carries production traffic.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Depending on MinerU means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.</li>
+<li>Documentation for MinerU describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.</li>
+<li>Where MinerU overlaps <code>docling</code>, <code>llamaparse</code>, choosing on feature lists alone is the mistake; the deciding axis is operational.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: adopt MinerU as a Python dependency or sidecar service against the <code>data-labeling</code> job.  For a RAG pipeline this is the retrieval leg: keep the embedding model and the index in separate services so you can re-embed the corpus without touching the query path, and re-run the benchmark after any change to the chunking or the vector store.</li>
+<li><em>Alternatives</em>: <code>docling</code>, <code>llamaparse</code> solve the same job in this phase. The decision between them is usually deployment model and operational cost rather than feature list, so compare what each one asks you to run: a managed service you pay per call, a self-hosted process you operate, or a library you embed in your own service.</li>
+<li><em>Deployment and cost</em>: The Apache/MIT licence means there is no per-seat or per-call charge to design around; budget for the hosting instead.</li>
+<li><em>Before production</em>: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://mineru.net" rel="noopener noreferrer nofollow" target="_blank">Official Site</a></li>
+<li><a href="https://opendatalab.github.io/MinerU/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/opendatalab/MinerU" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>73,903 stars on GitHub as of 2026-07-08 (verified via the GitHub API).</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

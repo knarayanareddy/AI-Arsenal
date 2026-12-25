@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FrontierMath · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/frontiermath/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FrontierMath · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/frontiermath/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="FrontierMath · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FrontierMath · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/frontiermath/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>FrontierMath</h1><div class="ssg-body"><h2>Overview</h2>
+<p>FrontierMath is a benchmark of original, research-level mathematics problems written and vetted by expert mathematicians. The problems cover branches from number theory and analysis to algebraic geometry and category theory, and many require hours of expert effort.</p>
+<p>The benchmark's v2 update in June 2026 corrected a large share of problems, removed a small number, and split the set into Tiers 1–3 and a harder Tier 4 expansion. It is intended to measure frontier reasoning on problems that cannot be solved by recalling textbook exercises.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures mathematical reasoning, proof construction, and final-answer correctness on original problems. Problems are designed to resist lookup and benchmark memorization.</p>
+<p>Does not measure applied software engineering, scientific experimental design, or general assistant quality. It also does not provide a fully public dataset for third-party verification, because most problems and solutions remain private.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> v2 has 338 problems: 295 in Tiers 1–3 and 43 in Tier 4; 12 problems are public.</li>
+<li><strong>Dataset URL:</strong> https://epoch.ai/frontiermath/tiers-1-4/benchmark-problems</li>
+<li><strong>Evaluation setup:</strong> submit each problem to the model or system, collect a final answer, and compare with the reference. Epoch AI runs evaluations on the private set and publishes results by tier.</li>
+<li><strong>Version:</strong> FrontierMath v2 (June 2026).</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>problem accuracy:</strong> share of problems answered correctly.</li>
+<li><strong>tier breakdown:</strong> separate Tiers 1–3 and Tier 4 results.</li>
+<li><strong>attempt and tool conditions:</strong> whether the model had code execution, extra attempts, or human help must be stated.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The public problems are available for inspection and local testing, but a score on them is not a FrontierMath leaderboard score. Epoch AI runs the private evaluation; consult its benchmark page for evaluation access and reporting policy.</p>
+<pre><code class="language-text">Public problems: https://epoch.ai/frontiermath/tiers-1-4/benchmark-problems
+Evaluation hub: https://epoch.ai/benchmarks/frontiermath-tier-4-v2
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Private problems limit independent verification and make leaderboard claims harder to audit.</li>
+<li>Epoch AI has disclosed that OpenAI commissioned part of the original problem set and had access to many problems and solutions; this is relevant when interpreting comparisons.</li>
+<li>The v2 correction pass shows that v1 had material errors, so old scores are not a clean baseline.</li>
+<li>Supply-chain and access asymmetry: providers with early access may tune models or evaluation settings before publishing a score.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Read the version (v1 or v2), tier split, tool access, and who ran the evaluation. A provider-run score with code execution is not the same protocol as an Epoch-run text-only evaluation. Because the set is private, treat FrontierMath as a strong but non-auditable signal and look for third-party corroboration.</p>
+<h2>Recommended Usage</h2>
+<p>Use FrontierMath to track frontier mathematical reasoning, and pair it with public math benchmarks such as MATH-500 or MathArena for reproducible checks. It is not a good everyday regression benchmark because of cost, privacy, and limited problem availability.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="../general-llm/math-500.md" rel="noopener noreferrer nofollow" target="_blank">MATH-500</a> — public competition-style math problems</li>
+<li><a href="../general-llm/gpqa-diamond.md" rel="noopener noreferrer nofollow" target="_blank">GPQA Diamond</a> — graduate-level science questions</li>
+<li><a href="../general-llm/arc-agi-2.md" rel="noopener noreferrer nofollow" target="_blank">ARC-AGI-2</a> — abstract reasoning puzzles</li>
+<li><a href="../general-llm/supergpqa.md" rel="noopener noreferrer nofollow" target="_blank">SuperGPQA</a> — graduate-level knowledge across disciplines</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>FrontierMath is the hardest mathematics benchmark in the catalog. It complements reasoning-model projects, evaluation transparency guidance, and tips about private evaluation and contamination.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://epoch.ai/frontiermath" rel="noopener noreferrer nofollow" target="_blank">FrontierMath hub</a></li>
+<li><a href="https://epoch.ai/benchmarks/frontiermath-tier-4-v2?tab=leaderboard&amp;view=table" rel="noopener noreferrer nofollow" target="_blank">FrontierMath Tier 4 v2 leaderboard</a></li>
+<li><a href="https://epoch.ai/frontiermath/tiers-1-4/benchmark-problems" rel="noopener noreferrer nofollow" target="_blank">Public benchmark problems</a></li>
+<li><a href="https://arxiv.org/abs/2411.04872" rel="noopener noreferrer nofollow" target="_blank">Paper</a></li>
+<li><a href="https://epoch.ai/blog/openai-and-frontiermath" rel="noopener noreferrer nofollow" target="_blank">Epoch AI transparency note on OpenAI and FrontierMath</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

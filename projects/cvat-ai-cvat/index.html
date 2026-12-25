@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cvat · AI Arsenal</title>
+    <meta name="description" content="Web platform for annotating images, video, and 3D scenes with review workflows, consensus, and AI-assisted labeling" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/cvat-ai-cvat/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="cvat · AI Arsenal">
+    <meta property="og:description" content="Web platform for annotating images, video, and 3D scenes with review workflows, consensus, and AI-assisted labeling">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/cvat-ai-cvat/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="cvat · AI Arsenal">
+    <meta name="twitter:description" content="Web platform for annotating images, video, and 3D scenes with review workflows, consensus, and AI-assisted labeling">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"cvat · AI Arsenal","description":"Web platform for annotating images, video, and 3D scenes with review workflows, consensus, and AI-assisted labeling","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/cvat-ai-cvat/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>cvat</h1><p class="ssg-lede">Web platform for annotating images, video, and 3D scenes with review workflows, consensus, and AI-assisted labeling</p><div class="ssg-body"><h2>Overview</h2>
+<p>CVAT is a Django and Django-REST web application for dataset annotation built on a task, job, and label hierarchy. A project holds tasks; a task is a media set with an explicit annotation schema of labels, attributes, and shapes; each task is sliced into jobs that annotators claim, which is what makes per-annotator statistics and partial-progress recovery possible. Shape types cover rectangle, polygon, polyline, point, and cuboid for 3D, and video tasks add a track abstraction so a shape can span frames with interpolation between keyframes. Built on top are the review workflow with annotation, review, and acceptance stages and per-job status, the consensus feature that scores agreement between two annotators on the same job, automatic annotation built on the server-side model manager with adapters for detection and tracking checkpoints, and interpolation for dense video. The SDK and REST API cover dataset export, task creation, frame and region queries, and format conversion to COCO, Pascal VOC, and the YOLO formats.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is how to make annotation quality measurable instead of anecdotal. Single-annotator labelling produces a dataset whose error rate is unknown, and disagreements only surface when the trained model misbehaves, far too late to fix cheaply. CVAT resolves this with the job and task abstraction: two people can label the same job independently, a consensus score quantifies their overlap, and a review stage is a first-class state rather than a Slack message asking someone to double-check. The second decision it settles is video throughput: interpolation plus a tracker-based auto-annotation path means an annotator labels the first and last frames of a track and fills the middle, which is the difference between a day and a week of work on a video dataset.</p>
+<h2>Architecture</h2>
+<p>The system is a Django app behind a reverse proxy with a Postgres metadata store, an object storage layer (the built-in Django storage, or S3, MinIO, or Azure via the ffmpeg-plus-storage path) for media and annotation dumps, and an optional Redis and RabbitMQ for background jobs. The backend stores a task's annotations as compressed JSON dumps keyed by frame, which keeps whole-task reads cheap while individual-region writes still go through the API. Media handling runs through an ffmpeg pipeline that decodes videos, generates thumbnails and frame-index caches, and produces chunked segments for the browser player, so the client streams only the region being viewed. The client is a TypeScript SPA that renders shapes on canvas over the video or image, with a hit-testing and auto-save model that batches region changes. The model manager loads a server-side ML backend and exposes it as the auto-annotation format provider, with adapter templates that normalise a custom detector or tracker into the same request contract. The REST SDK mirrors the same surface for scripted dataset assembly.</p>
+<h2>Ecosystem Position</h2>
+<p>CVAT competes with Label Studio and Labelme for general annotation, but it is the deepest of the three on video and 3D, where it supports cuboid and track primitives that the others handle thinly. It overlaps with the VGG Image Annotator and VoTT, both of which are simpler and quicker for small image-only jobs, and with Supervisely, a commercial platform with a broader model marketplace. Against FiftyOne it is complementary rather than rival: CVAT produces labels, while FiftyOne is where you inspect and curate a dataset. Compared with a fully hosted service, the self-hosted version trades convenience for control of where media and annotations are stored, and the project also sells cloud and enterprise offerings alongside the MIT-licensed core.</p>
+<h2>Getting Started</h2>
+<p>Run the Docker Compose stack, create an admin, then push frames and open a labelling job through the SDK:</p>
+<pre><code class="language-bash">docker compose up -d
+docker compose run --rm backend python manage.py createsuperuser
+</code></pre>
+<pre><code class="language-python">from cvat_sdk import Client
+
+client = Client("http://localhost:8080", "admin", "")
+task = client.make_task(
+    "frames/",                       # media the server will import
+    task_name="shelf-demo",
+    labels=[{"name": "bottle"}],
+    overwrite=True,
+)
+task.upload_job("annotate")
+print(task.get_job(1).get_frame(0).name)
+</code></pre>
+<p>Open the task URL, draw a shape, and use the Review stage plus the Consensus tab to measure annotator agreement before exporting to COCO or YOLO.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Building a video detection dataset where a track spans thousands of frames: label keyframes, let interpolation fill the rest, and use auto-annotation to skip frames a tracker already solved.</li>
+<li>Running a quality-controlled labelling programme where consensus scoring identifies ambiguous images and routes them to review instead of accepting the first label.</li>
+<li>Scripted dataset assembly: pull frames from object storage into a task through the SDK, export standard formats, and feed the result straight into a training pipeline.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Consensus scoring and a formal review stage make annotation agreement measurable, which is rare outside vendor tools.</li>
+<li>Broad shape and modality coverage across polygons, polylines, cuboids, tracks, and 3D scenes, with interpolation for video throughput.</li>
+<li>A real SDK and REST API, so dataset creation, querying, and export are scriptable rather than manual.</li>
+<li>Self-hostable with a straightforward Docker Compose path and S3-compatible storage, so media never has to leave your infrastructure.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Running the stack means Docker, Postgres, object storage, and often Redis and RabbitMQ, and a single-host deployment becomes slow once concurrent annotators and long videos are involved. The auto-annotation backend must be configured with a GPU host and per-format adapter templates, so AI assistance is powerful but not zero-setup. Some media and 3D formats have rough edges in the player and require ffmpeg plus storage plugins that are harder to install than the base image. The MIT core covers self-hosting, while collaboration, quality, and analytics features are positioned as commercial, so price the right edition before committing a labelling budget. Serving a REST API for one-shot labelling is more machinery than a script over a small image folder.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the labelling half of content/projects/data-and-retrieval, sitting upstream of everything the training entries in content/projects/training-and-alignment consume and downstream of the ingestion tools that gather raw media. Pair it with the model entries in content/projects/foundation-models, which is exactly what its auto-annotation adapters connect to, and with the document-parsing entries in the same data folder for text-and-image corpora. For dataset iteration after labelling, the evaluation entries are the natural next read, and the vector-database entries share this folder's concern with retrieval corpora rather than pixel labels.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.cvat.ai" rel="noopener noreferrer nofollow" target="_blank">CVAT site and product overview</a></li>
+<li><a href="https://github.com/cvat-ai/cvat" rel="noopener noreferrer nofollow" target="_blank">CVAT GitHub repository</a></li>
+<li><a href="https://docs.cvat.ai/docs/" rel="noopener noreferrer nofollow" target="_blank">CVAT documentation</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (16,808 stars, last commit 2026-09-28, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

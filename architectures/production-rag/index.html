@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Production RAG Stack vs Lean MVP Stack: When Ingestion, Eval, and Observability Earn Their Cost · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/production-rag/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Production RAG Stack vs Lean MVP Stack: When Ingestion, Eval, and Observability Earn Their Cost · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/production-rag/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Production RAG Stack vs Lean MVP Stack: When Ingestion, Eval, and Observability Earn Their Cost · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Production RAG Stack vs Lean MVP Stack: When Ingestion, Eval, and Observability Earn Their Cost · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/production-rag/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Production RAG Stack vs Lean MVP Stack: When Ingestion, Eval, and Observability Earn Their Cost</h1><div class="ssg-body"><h2>Overview</h2>
+<p>This reference stack is the opinionated baseline for production-shaped, user-facing RAG systems. It separates ingestion, retrieval, generation, evaluation, and observability into distinct, independently scalable layers — a deliberately heavier architecture than a prototype needs, justified specifically once real users depend on answer quality and source attribution.</p>
+<h2>The Decision</h2>
+<p>This is a progressive decision from the <a href="./lean-mvp.md" rel="noopener noreferrer nofollow" target="_blank">Lean MVP Stack</a>: most RAG products should start lean and graduate here once three conditions are met — real users depending on answer quality, a document corpus stable enough that investing in production ingestion won't be wasted, and team capacity to actually operate the eval and observability layers this stack adds. Adopting this stack's full weight before those conditions hold means paying its complexity cost for infrastructure that either gets rebuilt (unstable corpus) or goes unused (no operational capacity).</p>
+<h2>Decision Framework</h2>
+<p>| Layer | Tool | Why This Choice |
+|---|---|---|
+| API | FastAPI | Typed Python API around retrieval/generation workflows |
+| RAG Framework | LlamaIndex or LangChain | Retrieval pipeline and query orchestration |
+| Document Processing | Docling or Unstructured | Reliable parsing before chunking/indexing |
+| Vector DB | Qdrant or pgvector | Qdrant for vector workload, pgvector for Postgres-first teams |
+| LLM | Hosted API or vLLM | Hosted for fastest launch, vLLM for self-hosted economics/control |
+| Evaluation | RAGAS + Phoenix | Measure retrieval and answer quality |
+| Observability | Langfuse / Phoenix | Trace retrieval, prompts, cost, and evals |</p>
+<pre><code class="language-mermaid">flowchart TD
+    USER[User] --&gt; API[FastAPI]
+    API --&gt; RET[RAG Framework]
+    RET --&gt; VDB[Qdrant / pgvector]
+    DOCS[Documents] --&gt; PARSE[Docling / Unstructured]
+    PARSE --&gt; CHUNK[Chunk + metadata]
+    CHUNK --&gt; VDB
+    RET --&gt; LLM[Hosted LLM / vLLM]
+    API --&gt; OBS[Langfuse / Phoenix]
+    OBS --&gt; EVAL[RAGAS / eval datasets]
+    LLM --&gt; API --&gt; USER
+</code></pre>
+<p>Getting started:</p>
+<pre><code class="language-bash">pip install fastapi llama-index qdrant-client ragas arize-phoenix langfuse
+# 1. Parse docs
+# 2. Build index
+# 3. Add traces
+# 4. Create eval dataset before launch
+</code></pre>
+<p>This is a direct implementation reference for <a href="../../build-examples/rag-systems/intermediate-production-rag-api.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG API</a> and <a href="../../build-examples/data-pipelines/intermediate-document-qa-pipeline.md" rel="noopener noreferrer nofollow" target="_blank">Document Q&amp;A Pipeline</a>, which build the ingestion and API layers concretely.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>The production RAG stack</strong> treats ingestion as a first-class system rather than a one-off script specifically because document parsing quality dominates downstream retrieval quality — see <a href="../../tips-and-tricks/rag-and-retrieval/store-parser-version-with-every-chunk.md" rel="noopener noreferrer nofollow" target="_blank">Store Parser and Chunker Version With Every Chunk</a> for why this matters in practice. Evaluation and observability are present from day one, not added after a quality incident, which is the entire point of graduating to this stack rather than continuing to iterate on a lean prototype. <strong>The lean MVP stack</strong> remains the correct choice until the specific triggers above (real users, stable corpus, operational capacity) are met — see <a href="./lean-mvp.md" rel="noopener noreferrer nofollow" target="_blank">Lean MVP Stack</a> for the lighter-weight alternative and its own decision criteria.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Building the full stack before the corpus stabilizes</strong>, then rebuilding significant portions once the corpus changes shape.</li>
+<li><strong>Adopting eval/observability layers without the capacity to operate them.</strong> Unused infrastructure costs money without providing reliability benefit.</li>
+<li><strong>Skipping the eval layer because retrieval "looks good" in manual testing</strong>, then discovering a regression only after a chunking or prompt change ships.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>Confidence is <code>established</code> for the overall layering pattern (ingestion/retrieval/generation/eval/observability as separate concerns is a stable RAG architecture principle), but specific tool recommendations at each layer should be re-checked periodically, and cost estimates should be re-verified against current provider pricing at each review cycle.</p>
+<h2>Related Decisions</h2>
+<p>Directly follows from <a href="./lean-mvp.md" rel="noopener noreferrer nofollow" target="_blank">Lean MVP Stack</a> as the natural graduation path, and interacts with <a href="../data-strategy/choose-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Vector Database</a> and <a href="../evaluation-strategy/choose-eval-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Evaluation Strategy</a> for the specific component decisions within this stack.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../projects/frameworks/llamaindex.md" rel="noopener noreferrer nofollow" target="_blank">LlamaIndex</a></li>
+<li><a href="../../projects/frameworks/langchain.md" rel="noopener noreferrer nofollow" target="_blank">LangChain for RAG</a></li>
+<li><a href="../../projects/data-and-retrieval/qdrant.md" rel="noopener noreferrer nofollow" target="_blank">Qdrant</a></li>
+<li><a href="../../projects/data-and-retrieval/pgvector.md" rel="noopener noreferrer nofollow" target="_blank">pgvector</a></li>
+<li><a href="../../projects/data-and-retrieval/docling.md" rel="noopener noreferrer nofollow" target="_blank">Docling</a></li>
+<li><a href="../../projects/benchmarks-and-evals/ragas-rag-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">RAGAS</a></li>
+<li><a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

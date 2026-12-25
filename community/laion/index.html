@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAION (Large-scale Artificial Intelligence Open Network) · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/community/laion/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LAION (Large-scale Artificial Intelligence Open Network) · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/community/laion/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LAION (Large-scale Artificial Intelligence Open Network) · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LAION (Large-scale Artificial Intelligence Open Network) · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/community/laion/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LAION (Large-scale Artificial Intelligence Open Network)</h1><div class="ssg-body"><h2>Overview</h2>
+<p>LAION is a German non-profit that builds and publishes large-scale, openly-licensed AI training datasets -- most notably the LAION-5B family of image-text pair datasets that underpinned early open text-to-image models such as Stable Diffusion. This entry is this vertical's deliberate <code>safety_level: caution</code> example: LAION's flagship dataset had a serious, well-documented safety incident, and using it responsibly requires specific, non-obvious precautions.</p>
+<h2>Who it's for</h2>
+<p>Researchers and practitioners doing large-scale multimodal (image-text) training or research who need an open, non-proprietary dataset at web scale. Not a good fit for anyone without the infrastructure to work with multi-terabyte, industrial-scale data, and not a fit for anyone unwilling to follow the safety precautions below.</p>
+<h2>What you'll get</h2>
+<ul>
+<li>Free, openly-licensed (Creative-Commons-style), commercially-usable web-scale image-text pair datasets</li>
+<li>Transparent documentation of the dataset's construction pipeline (Common Crawl scraping, CLIP-based filtering) and, since 2024, of its safety-remediation process</li>
+<li>A track record of responding to a serious safety finding with a real, partnered remediation (not just a statement) -- see Activity &amp; health</li>
+</ul>
+<h2>How to get value fast</h2>
+<p>Only download the Re-LAION-5B (research or research-safe variant) or later safety-revised releases, obtained directly from LAION's own site or their official Hugging Face presence -- never a pre-2024 third-party mirror of the original LAION-5B. Understand before you start that LAION datasets are index files of URLs and alt-text, not hosted images; you fetch the images yourself from (often now-dead) original web sources, and serious use requires substantial storage and compute infrastructure.</p>
+<h2>What to avoid</h2>
+<p><strong>Do not use or redistribute pre-2024 copies of the original, non-Re-LAION LAION-5B dataset.</strong> Stanford Internet Observatory researcher David Thiel's December 2023 investigation found approximately 1,008 links to suspected CSAM among LAION-5B's 5.8 billion image-text pairs. Also do not treat the cleaned Re-LAION-5B as a zero-risk guarantee -- LAION's own release notes describe the 2,236 removed links as an upper bound derived from partner organizations' known-hash databases, which is harm reduction, not a certification that no problematic content remains.</p>
+<h2>Activity &amp; health</h2>
+<p>The most recent major, independently-confirmed release is Re-LAION-5B (2024-08-30). No dated 2026 major new dataset release from LAION was found within a reasonable search effort during this review, though multiple 2026-era third-party technical guides continue to actively reference and use Re-LAION-5B, indicating the dataset remains a live, in-use resource even without a confirmed new release this year (checked 2026-07-06). Rated <code>intermittent</code> to reflect this: the organization and dataset remain relevant and referenced, but no recent (2026) release activity could be confirmed.</p>
+<h2>Safety &amp; moderation</h2>
+<p><code>safety_level: caution</code> -- see the <code>safety_notes</code> in the frontmatter and the "What to avoid" section above for the specific, actionable guidance. In summary: the original LAION-5B contained links to CSAM (found by Stanford Internet Observatory, December 2023, ~1,008 flagged links out of 5.8 billion pairs); LAION took it offline immediately and, partnering with the Internet Watch Foundation, the Canadian Centre for Child Protection, and Stanford Internet Observatory, released a cleaned Re-LAION-5B (August 2024) removing 2,236 flagged links. This is a caution, not an avoid: the organization's response (immediate takedown, transparent multi-partner remediation, ongoing invitation for community scrutiny) is a credible, verifiable safety process, and the cleaned dataset is currently used in legitimate 2026-era research. The caution is specifically about ensuring you use the correct (post-2024, safety-revised) version and are aware of the history, not a recommendation to avoid the organization or dataset entirely.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Related to <a href="../chat/eleutherai-discord.md" rel="noopener noreferrer nofollow" target="_blank">EleutherAI Discord</a> as another community-driven open-AI-research organization with its own dataset work (e.g. the Common Pile), though LAION and EleutherAI are independent organizations with no formal affiliation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://laion.ai/" rel="noopener noreferrer nofollow" target="_blank">LAION (official site)</a></li>
+<li><a href="https://laion.ai/blog/relaion-5b/" rel="noopener noreferrer nofollow" target="_blank">LAION's own blog post announcing Re-LAION-5B and describing the remediation process</a></li>
+<li><a href="https://arstechnica.com/tech-policy/2024/08/nonprofit-scrubs-illegal-content-from-controversial-ai-training-dataset/" rel="noopener noreferrer nofollow" target="_blank">Ars Technica: "Nonprofit scrubs illegal content from controversial AI training dataset"</a></li>
+<li><a href="https://www.404media.co/massive-ai-dataset-back-online-after-being-cleaned-of-child-sexual-abuse-material/" rel="noopener noreferrer nofollow" target="_blank">404 Media: independent corroborating report on the CSAM finding and cleanup</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @migration-agent</em></p>
+</div></article></div>
+  </body>
+</html>

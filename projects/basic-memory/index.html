@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic Memory · AI Arsenal</title>
+    <meta name="description" content="Local-first Markdown knowledge base and MCP server that lets AI assistants remember and edit notes users can read" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/basic-memory/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Basic Memory · AI Arsenal">
+    <meta property="og:description" content="Local-first Markdown knowledge base and MCP server that lets AI assistants remember and edit notes users can read">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/basic-memory/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Basic Memory · AI Arsenal">
+    <meta name="twitter:description" content="Local-first Markdown knowledge base and MCP server that lets AI assistants remember and edit notes users can read">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Basic Memory · AI Arsenal","description":"Local-first Markdown knowledge base and MCP server that lets AI assistants remember and edit notes users can read","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/basic-memory/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Basic Memory</h1><p class="ssg-lede">Local-first Markdown knowledge base and MCP server that lets AI assistants remember and edit notes users can read</p><div class="ssg-body"><h2>Overview</h2>
+<p>Basic Memory is a local-first knowledge base and MCP memory layer where notes are stored as Markdown files that both users and assistants can read and edit. The README positions it for Claude, Codex, Cursor, ChatGPT, and any MCP-capable client, with a Python package, a CLI, and a cloud or Teams option. The core idea is ownership: memory lives in files people can inspect and keep rather than in an opaque service database.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It makes agent memory human-readable and portable by using Markdown files as the storage format.</li>
+<li>An MCP server plus CLI gives assistants a standard way to search, create, and update notes without a proprietary backend.</li>
+<li>The cloud and Teams offerings show a path from single-user local memory to shared knowledge, while the local path remains viable.</li>
+</ul>
+<h2>Architecture</h2>
+<p>Basic Memory stores notes and observations in Markdown files on disk; a Python service and MCP server index and expose them to assistants for search, read, and write operations. The local package installs with <code>pip install basic-memory</code> or runs through <code>uvx basic-memory mcp</code> for MCP clients, and agent packages or shared skills wrap the CLI. A cloud workspace and Teams feature add synchronized access across users. Because files are the source of truth, agents edit the same artifacts a person can open in an editor; concurrent writes and sync conflicts are therefore part of the operating model.</p>
+<h2>Ecosystem Position</h2>
+<p>Basic Memory overlaps claude-mem and OpenViking as agent memory, but it is deliberately file-native: compared with a vector-backed memory API, it trades scale and specialized retrieval for human-readable, versionable notes. Compared with a wiki or note-taking app, it adds MCP search and write access for agents. It is not a full RAG engine for large document collections, and its cloud/Teams tier is a separate deployment from the local AGPL-3.0 package.</p>
+<h2>Getting Started</h2>
+<p>Install the local package with <code>pip install basic-memory</code>, or add the MCP server to a client with <code>uvx basic-memory mcp</code>; agent integrations are also available through <code>npx skills add</code>. Point it at a notes directory, create a few notes, and ask an assistant to search and update them. The README documents local versus cloud setup and shared skills; start local and inspect the Markdown files before enabling sync.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Project memory in files</strong>: let an assistant record architecture decisions and preferences in Markdown notes the team can review in git.</li>
+<li><strong>Local MCP memory</strong>: connect Claude, Codex, or Cursor to a notes directory through an MCP server with no external database.</li>
+<li><strong>Shared team workspace</strong>: use the cloud or Teams option when several people and agents need synchronized notes.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Human-readable Markdown storage that remains under the user's control.</li>
+<li>MCP server, CLI, and agent-skill packaging cover many clients.</li>
+<li>Optional cloud and Teams path for shared knowledge without forcing local users into it.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Markdown files and local search are not a substitute for a large vector index; retrieval quality and scale are limited by the note structure and indexing approach.</li>
+<li>The local package is AGPL-3.0, while cloud and Teams features are paid and data leaves local storage; teams must check licence and residency requirements.</li>
+<li>Agents writing to shared notes can create contradictory facts or overwrite content; backups, version control, and review workflows are needed, and no installation was tested here.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Basic Memory belongs in the data-and-retrieval phase as a file-backed memory and knowledge layer beside claude-mem and OpenViking. Read it when the priority is transparent, editable memory for coding or project assistants, not high-throughput retrieval. It complements documentation and knowledge-base practices in the catalog.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/basicmachines-co/basic-memory" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://basicmemory.com" rel="noopener noreferrer nofollow" target="_blank">Basic Memory website</a></li>
+<li><a href="https://github.com/basicmachines-co/basic-memory#get-started" rel="noopener noreferrer nofollow" target="_blank">MCP and local setup notes</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

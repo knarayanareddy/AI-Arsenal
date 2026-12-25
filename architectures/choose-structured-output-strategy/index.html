@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Getting Structured Output from LLMs: Prompt-and-Parse, Provider-Native, or Constrained Decoding · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-structured-output-strategy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Getting Structured Output from LLMs: Prompt-and-Parse, Provider-Native, or Constrained Decoding · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-structured-output-strategy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Getting Structured Output from LLMs: Prompt-and-Parse, Provider-Native, or Constrained Decoding · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Getting Structured Output from LLMs: Prompt-and-Parse, Provider-Native, or Constrained Decoding · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-structured-output-strategy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Getting Structured Output from LLMs: Prompt-and-Parse, Provider-Native, or Constrained Decoding</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Almost every LLM system that does more than display prose needs structured output: tool arguments, extraction results, router decisions, agent actions. The failure mode is the same everywhere — the model emits something a parser rejects — but the right defense depends on what a failure costs and whether you control the decoding loop. This is a progressive decision: teams typically start at prompt-and-parse and escalate as reliability requirements harden.</p>
+<h2>The Decision</h2>
+<p>Start from failure cost, not from technology. If a malformed response just means a retry in an internal tool, prompt-and-parse is genuinely adequate and adds zero dependencies. The moment structured output feeds a downstream system — a database write, an agent's next action, a customer-visible workflow — enforcement should move out of your prompt and into a layer that can actually guarantee something. On managed APIs that layer is the provider's structured-output/function-calling mode, best driven through a schema library like instructor so definition, validation, and re-asking live in one place. When you self-host inference, you have an option managed-API users don't: constraining the sampler itself with a compiled grammar, which makes structurally invalid output impossible rather than unlikely.</p>
+<h2>Decision Framework</h2>
+<p>| Situation | Recommended approach | Canonical entries |
+|---|---|---|
+| Prototype, retries acceptable | Prompt-and-parse with retry | — |
+| Production on managed APIs | Provider-native structured output via schema library | <a href="../../tools/dx-and-tooling/instructor.md" rel="noopener noreferrer nofollow" target="_blank">instructor</a>, <a href="../../tools/serving-and-deployment/litellm.md" rel="noopener noreferrer nofollow" target="_blank">LiteLLM</a> |
+| Typed agent workflows | Framework with structured output built in | <a href="../../projects/frameworks/pydantic-ai.md" rel="noopener noreferrer nofollow" target="_blank">Pydantic AI</a> |
+| Self-hosted, hard structural guarantee | Grammar-constrained decoding | <a href="../../tools/model-layer/outlines.md" rel="noopener noreferrer nofollow" target="_blank">Outlines</a>, <a href="../../tools/model-layer/guidance.md" rel="noopener noreferrer nofollow" target="_blank">Guidance</a>, <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a>, <a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a> |</p>
+<p>The frontmatter decision tree encodes the branching: failure cost first, hosting second, format requirements third.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Prompt-and-parse</strong> survives because it works everywhere and costs nothing to adopt — but its reliability ceiling is real. Success rates fall as schemas grow nested and optional-field-heavy, and the retry loop that papers over failures converts them into tail latency and token spend instead. Feeding the parse error back into the retry prompt measurably improves recovery rates and should be considered the minimum implementation, not an optimization.</p>
+<p><strong>Provider-native structured output</strong> is the production default for managed-API teams. The critical detail is which guarantee your provider actually gives: basic JSON modes promise well-formed JSON, while strict structured-output modes constrain generation against your schema server-side. Libraries like instructor make the difference operationally invisible — you define a Pydantic model, and validation plus re-asking is handled uniformly — which is also why standardizing on one such layer beats scattering parsers across call sites. Typed agent frameworks (Pydantic AI) bake this pattern into the framework itself.</p>
+<p><strong>Grammar-constrained decoding</strong> moves enforcement to the only place that can make a hard promise: the sampler. Libraries like outlines compile a JSON Schema or regex into an automaton that masks invalid tokens at each step, and modern inference servers (vLLM, SGLang) expose this as a serving-time feature, so self-hosted deployments get guaranteed structure at low overhead. Its limits are equally mechanical: it requires control of inference, and it guarantees shape rather than semantics — a grammar cannot stop the model from putting a confident wrong answer in a perfectly valid field.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Equating JSON mode with schema enforcement</strong> — valid JSON is not valid-against-your-schema; know which guarantee you're getting and validate client-side when it's the weaker one.</li>
+<li><strong>Using grammar constraints to fix content problems</strong> — constrained decoding fixes structure; wrong values in right fields are a prompting or model-selection problem.</li>
+<li><strong>Per-call-site ad-hoc parsing and retry logic</strong> instead of one centralized enforcement layer.</li>
+<li><strong>Designing schemas before checking the provider's supported JSON-Schema subset</strong>, then discovering recursion or unions aren't supported after the schema is load-bearing.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>Rated <code>emerging-consensus</code>: the escalation ladder is stable, but the boundary between the second and third approaches is moving. Providers keep expanding strict structured-output coverage (more JSON-Schema features, more model families), and inference servers keep lowering the cost of grammar-guided generation — both trends shrink the territory where prompt-and-parse is defensible. Re-verify provider schema-feature support and server grammar capabilities before treating the specific capability boundaries described here as current.</p>
+<h2>Related Decisions</h2>
+<p>Structured output strategy is entangled with <a href="../model-selection/choose-agent-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Framework</a> — frameworks differ in whether typed output is native (Pydantic AI) or bolted on — and with <a href="../model-selection/choose-llm.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an LLM</a>, since structured-output mode quality varies meaningfully across model families and providers.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../tools/dx-and-tooling/instructor.md" rel="noopener noreferrer nofollow" target="_blank">instructor</a></li>
+<li><a href="../../tools/model-layer/outlines.md" rel="noopener noreferrer nofollow" target="_blank">Outlines</a></li>
+<li><a href="../../tools/model-layer/guidance.md" rel="noopener noreferrer nofollow" target="_blank">Guidance</a></li>
+<li><a href="../../projects/frameworks/pydantic-ai.md" rel="noopener noreferrer nofollow" target="_blank">Pydantic AI</a></li>
+<li><a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a></li>
+<li><a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a></li>
+<li><a href="../../tools/serving-and-deployment/litellm.md" rel="noopener noreferrer nofollow" target="_blank">LiteLLM</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

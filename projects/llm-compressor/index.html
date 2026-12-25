@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Compressor · AI Arsenal</title>
+    <meta name="description" content="Library for quantizing, compressing, and optimizing LLMs for production inference with vLLM using compressed-tensors" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/llm-compressor/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LLM Compressor · AI Arsenal">
+    <meta property="og:description" content="Library for quantizing, compressing, and optimizing LLMs for production inference with vLLM using compressed-tensors">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/llm-compressor/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LLM Compressor · AI Arsenal">
+    <meta name="twitter:description" content="Library for quantizing, compressing, and optimizing LLMs for production inference with vLLM using compressed-tensors">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LLM Compressor · AI Arsenal","description":"Library for quantizing, compressing, and optimizing LLMs for production inference with vLLM using compressed-tensors","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/llm-compressor/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LLM Compressor</h1><p class="ssg-lede">Library for quantizing, compressing, and optimizing LLMs for production inference with vLLM using compressed-tensors</p><div class="ssg-body"><h2>Overview</h2>
+<p>LLM Compressor is the vLLM project's library for optimizing models for deployment with vLLM. The README lists quantization algorithms and transforms for weights, activations, KV cache, and attention, integration with Hugging Face models and repositories, output in the compressed-tensors format compatible with vLLM, and DDP or disk offloading for compressing very large models. It is installed as a Python package and used alongside vLLM.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is the compression path aligned with vLLM, so a quantized artifact can be produced and served without a format conversion detour.</li>
+<li>It covers more than weight-only quantization: activations, attention, and KV cache are part of the compression surface.</li>
+<li>Support for DDP and disk offload makes very large models practical to compress on limited hardware.</li>
+</ul>
+<h2>Architecture</h2>
+<p>LLM Compressor applies a recipe of quantization algorithms and transforms to a Hugging Face or PyTorch model, calibrates on data where required, and saves the result as a compressed-tensors checkpoint that vLLM loads. The README groups support by precision and algorithm, and examples cover weight-only, weight-and-activation, attention, KV-cache, architecture-specific, and non-uniform quantization. For huge models, distributed data parallel compression and disk offloading reduce the memory requirement. The library is Python and depends on PyTorch and vLLM-compatible model definitions; calibration data and recipe choice are central to the resulting quality.</p>
+<h2>Ecosystem Position</h2>
+<p>LLM Compressor overlaps NVIDIA Model Optimizer on quantization and compression, but its output and integration target is the open vLLM ecosystem and compressed-tensors format rather than NVIDIA-specific deployment stacks. Compared with a generic quantization script, it provides recipes, calibration, and vLLM-validated output. It is complementary to vLLM serving and to evaluation tooling that checks quality after compression; it is not a serving engine itself.</p>
+<h2>Getting Started</h2>
+<p>Install with <code>pip install llmcompressor</code> and <code>pip install vllm</code> in a compatible PyTorch environment, choose a recipe for your target precision and model architecture, and run the documented end-to-end examples with a calibration dataset. Save the compressed checkpoint, load it in vLLM, and compare task quality and latency against the unquantized baseline before deploying.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>vLLM deployment compression</strong>: quantize a Hugging Face model to FP8/INT4 or another supported recipe and serve the compressed-tensors checkpoint in vLLM.</li>
+<li><strong>KV-cache and attention compression</strong>: reduce memory for long-context serving with attention or KV-cache quantization recipes.</li>
+<li><strong>Large-model compression</strong>: use DDP or disk offload to quantize a model that exceeds a single GPU's memory.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Because it is maintained inside the vLLM project, the compressed-tensors output format and the vLLM loader evolve together instead of through a third-party conversion step.</li>
+<li>The recipe surface goes beyond weight-only quantization: calibration-aware transforms can target activations and KV cache, which matters when long-context memory is the constraint.</li>
+<li>DDP and disk offload paths make compressing models larger than a single GPU feasible, though they add coordination time and storage overhead.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Quantization can reduce accuracy or break edge cases; every recipe needs calibration data and task-level evaluation, and a lower memory footprint does not guarantee acceptable quality.</li>
+<li>Recipes and supported architectures depend on PyTorch, vLLM, and hardware compatibility; a checkpoint optimized for one precision or GPU family may not transfer cleanly.</li>
+<li>The library is a Python workflow with dependencies and calibration steps, not a one-click optimizer; no compression or serving test was performed here, and README results are documented examples rather than guarantees for your model.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>LLM Compressor belongs in the inference-engine phase beside vLLM and Model Optimizer as the open compression path. Read it before deployment when memory, latency, or cost requires quantization; pair it with evaluation entries to verify quality after compression.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/vllm-project/llm-compressor" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/vllm-project/llm-compressor#get-started" rel="noopener noreferrer nofollow" target="_blank">Getting started examples</a></li>
+<li><a href="https://github.com/vllm-project/vllm" rel="noopener noreferrer nofollow" target="_blank">vLLM</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

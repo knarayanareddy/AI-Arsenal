@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>zvec · AI Arsenal</title>
+    <meta name="description" content="Lightweight, in-process vector database from Alibaba for local RAG and agent memory" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/zvec/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="zvec · AI Arsenal">
+    <meta property="og:description" content="Lightweight, in-process vector database from Alibaba for local RAG and agent memory">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/zvec/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="zvec · AI Arsenal">
+    <meta name="twitter:description" content="Lightweight, in-process vector database from Alibaba for local RAG and agent memory">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"zvec · AI Arsenal","description":"Lightweight, in-process vector database from Alibaba for local RAG and agent memory","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/zvec/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>zvec</h1><p class="ssg-lede">Lightweight, in-process vector database from Alibaba for local RAG and agent memory</p><div class="ssg-body"><h2>Overview</h2>
+<p>An open-source, in-process vector database from Alibaba: instead of running a separate server, you embed zvec directly in your application (the SQLite model), getting HNSW-indexed similarity search with filtering for local RAG, semantic search, and agent memory workloads.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>zvec is catalogued here on the strength of its own documentation and public record rather than an independent measurement, so read the sections below as what the project states about itself. What it would cost to adopt — operationally, in spend and on-call — is the question those sections are there to inform.</p>
+<h2>Architecture</h2>
+<p>zvec is a C++ core with language bindings, linked into your application process. Vectors are stored durably on local disk and indexed with HNSW for approximate nearest-neighbor search; queries combine similarity search with scalar filtering. Because everything runs in-process, there is no network hop, connection pooling, or server lifecycle — the same trade SQLite makes against client-server databases.</p>
+<p>Read zvec against the operational facts rather than the feature list unlike <code>qdrant</code>; in the data-and-retrieval phase; under a open-source cost model; with <code>zvec</code>, <code>name</code>, <code>version</code>. What matters is the data path it introduces, the state it keeps, and what a degraded dependency does — the parts a capability claim does not cover.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: your embedding pipeline (any embedding model; see the <a href="../../skills/core-concepts/embeddings.md" rel="noopener noreferrer nofollow" target="_blank">embeddings concept</a>). Downstream: local RAG applications and agent memory layers. Competing: FAISS (raw index, no persistence ergonomics), <a href="./qdrant.md" rel="noopener noreferrer nofollow" target="_blank">Qdrant</a> and other server-based vector databases (operational overhead, but multi-tenant scale), pgvector (vectors inside an existing Postgres). Complementary: pairs naturally with local inference runtimes like <a href="../inference-engines/ollama.md" rel="noopener noreferrer nofollow" target="_blank">Ollama</a> for fully local RAG.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># See the project's official documentation (Resources below) for the
+# canonical installation command for your language binding.
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: you're building a local-first agent or desktop application that needs durable semantic memory without asking users to run a database server</li>
+<li><strong>Scenario</strong>: you need small-to-medium RAG (thousands to millions of vectors) inside a single service, where an in-process index removes a network dependency and an operational burden</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Zero-infrastructure deployment: in-process like SQLite, so there is no server to provision, secure, or monitor</li>
+<li>Org-backed (Alibaba), Apache-2.0, and very actively developed (13.9k stars, pushed 2026-07-07)</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Single-process architecture: not the right shape for multi-tenant, horizontally scaled retrieval — server-based vector databases exist for that</li>
+<li>Young project relative to established options; evaluate durability and recall on your own data before trusting it with production memory</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval project entry: it documents an embeddable retrieval engine. For server-based alternatives and job-based comparisons, see <a href="../../tools/by-job/vector-search.md" rel="noopener noreferrer nofollow" target="_blank">tools/by-job/vector-search</a>. For retrieval-quality practices, see the <a href="../../tips-and-tricks/rag-and-retrieval/_index.md" rel="noopener noreferrer nofollow" target="_blank">rag-and-retrieval tips</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/alibaba/zvec" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://zvec.org" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

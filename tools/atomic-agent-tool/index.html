@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atomic Agent · AI Arsenal</title>
+    <meta name="description" content="Local-first, TypeScript-based AI agent framework designed to execute browser automation, CLI tasks, and tool calls locally using llama.cpp and open-weight mode…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/atomic-agent-tool/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Atomic Agent · AI Arsenal">
+    <meta property="og:description" content="Local-first, TypeScript-based AI agent framework designed to execute browser automation, CLI tasks, and tool calls locally using llama.cpp and open-weight mode…">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/atomic-agent-tool/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Atomic Agent · AI Arsenal">
+    <meta name="twitter:description" content="Local-first, TypeScript-based AI agent framework designed to execute browser automation, CLI tasks, and tool calls locally using llama.cpp and open-weight mode…">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Atomic Agent · AI Arsenal","description":"Local-first, TypeScript-based AI agent framework designed to execute browser automation, CLI tasks, and tool calls locally using llama.cpp and open-weight mode…","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/atomic-agent-tool/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Atomic Agent</h1><p class="ssg-lede">Local-first, TypeScript-based AI agent framework designed to execute browser automation, CLI tasks, and tool calls locally using llama.cpp and open-weight mode…</p><div class="ssg-body"><h2>Overview</h2>
+<p>Architecturally, the engine combines a terminal user interface (TUI) with structured tool execution pipelines. It natively supports Grammar-Based BNF (GBNF) sampling to force local open-weight models to output strictly valid JSON matching tool execution schemas. The runtime bridges agent reasoning with system capabilities via native integration with the Model Context Protocol (MCP) and automated web interactions driven by Playwright.</p>
+<p>Atomic Agent allows developers to build self-contained workflows spanning browser manipulation, local shell interaction, and file system operations. Its primary goal is providing a zero-data-leakage autonomous assistant framework that runs effectively on consumer and workstation hardware without requiring subscription-based cloud foundation models.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Atomic Agent addresses a critical gap in the agent ecosystem: running reliable structured tool loops entirely offline on local hardware. Most agent frameworks default to cloud-hosted APIs like OpenAI or Anthropic due to their superior instruction-following and JSON-formatting capabilities. Atomic Agent bypasses this reliance by employing strict GBNF grammars during local llama.cpp inference, ensuring small open-weight models (such as Hermes or Llama-3 derivatives) reliably emit syntactically valid function calls.</p>
+<p>Furthermore, the integration of Playwright and MCP within a unified TypeScript codebase eliminates the need for complex multi-language sidecars. Developers can define local tools, hook into external MCP servers, and script browser workflows within a single typed environment, making it an excellent choice for desktop automation and enterprise environments with strict data boundary constraints.</p>
+<h2>Key Features</h2>
+<p>Native llama.cpp Execution: Directly loads and executes quantized GGUF models on local Apple Silicon or CUDA/Vulkan acceleration paths without requiring remote HTTP middleware.</p>
+<p>GBNF Schema Enforcement: Employs Grammar-Based BNF constraints during model decoding to guarantee 100% compliant JSON tool call generations from open-weight models.</p>
+<p>Model Context Protocol (MCP) Client: Acts as an MCP host, allowing the agent to dynamically discover and execute tools, prompts, and resource templates provided by external MCP servers.</p>
+<p>Playwright Automation Engine: Features embedded headless browser control modules capable of navigating DOM trees, handling interactions, and extracting page contexts for real-time web tasks.</p>
+<p>Interactive TUI &amp; CLI Interfaces: Provides terminal-based dashboards for inspecting live agent thought loops, tool execution arguments, and local hardware utilization metrics.</p>
+<h2>Architecture / How It Works</h2>
+<p>Atomic Agent (AtomicBot-ai/atomic-agent) is a local-first, TypeScript-native framework engineered for running autonomous AI agents directly on user hardware. Built on top of Node.js and TypeScript, it interfaces directly with local open-weight LLMs using low-level bindings to <code>llama.cpp</code> and GGUF quantization formats. By eschewing mandatory cloud LLM endpoints, Atomic Agent prioritizes privacy, deterministic local latency, and complete control over the execution stack.</p>
+<h2>Getting Started</h2>
+<p>Atomic Agent is developed at https://github.com/AtomicBot-ai/atomic-agent. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: work that hinges on native llama.cpp Execution — Directly loads and executes quantized GGUF models on local Apple Silicon or CUDA/Vulkan acceleration paths without requiring remote HTTP middleware.</li>
+<li><strong>Scenario</strong>: work that hinges on gBNF Schema Enforcement — Employs Grammar-Based BNF constraints during model decoding to guarantee 100% compliant JSON tool call generations from open-weight models.</li>
+<li><strong>Scenario</strong>: work that hinges on model Context Protocol (MCP) Client — Acts as an MCP host, allowing the agent to dynamically discover and execute tools, prompts, and resource templates provided by external MCP servers.</li>
+<li><strong>Scenario</strong>: work that hinges on playwright Automation Engine — Features embedded headless browser control modules capable of navigating DOM trees, handling interactions, and extracting page contexts for real-time web tasks.</li>
+</ol>
+<h2>Strengths</h2>
+<p>On the recorded stack (typescript), the concrete case for adopting it is:</p>
+<p>Atomic Agent offers a clean, local-first alternative for developers needing local execution of structured agent tool loops and browser automation without sending data to external API providers.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Hardware Dependency: Performance and reasoning velocity are entirely bounded by local host capabilities (RAM, VRAM, unified memory bandwidth). Running 30B+ parameter models alongside headless browser instances requires significant hardware investments.</p>
+<p>Small Model Context Constraints: Open-weight models (e.g., 7B–14B parameters) frequently struggle with long-horizon task planning and complex state recovery compared to frontier API models, even when constrained by GBNF grammars.</p>
+<p>TypeScript Node.js Overhead: Managing heavy headless browser instances (Playwright) alongside C++ native bindings (<code>llama.cpp</code>) in Node.js can lead to high memory footprints and occasional native module compilation headaches across different target platforms.</p>
+<h2>Integration Patterns</h2>
+<p>Atomic Agent sits at the Orchestration layer of an AI stack, where its primary job is to orchestration. It exposes MCP tool calls for wiring into surrounding systems, and the implementation is primarily typescript.</p>
+<p>Ecosystem ties recorded on this entry: mcp.</p>
+<p>Pair it with the alternatives and dependencies recorded on this entry when composing a full stack; Atomic Agent's own best-fit and avoid-fit conditions are stated under Use Cases and Limitations above.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/AtomicBot-ai/atomic-agent" rel="noopener noreferrer nofollow" target="_blank">Atomic Agent</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Atomic Agent has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-13 and last reviewed 2026-11-13; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.</p>
+</div></article></div>
+  </body>
+</html>

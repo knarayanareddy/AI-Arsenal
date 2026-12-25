@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenLIT · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0, OpenTelemetry-native platform for agent tracing, evals, guardrails, prompt management and GPU cost monitoring" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/openlit/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenLIT · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0, OpenTelemetry-native platform for agent tracing, evals, guardrails, prompt management and GPU cost monitoring">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/openlit/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenLIT · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0, OpenTelemetry-native platform for agent tracing, evals, guardrails, prompt management and GPU cost monitoring">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenLIT · AI Arsenal","description":"Apache-2.0, OpenTelemetry-native platform for agent tracing, evals, guardrails, prompt management and GPU cost monitoring","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/openlit/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenLIT</h1><p class="ssg-lede">Apache-2.0, OpenTelemetry-native platform for agent tracing, evals, guardrails, prompt management and GPU cost monitoring</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenLIT is an Apache-2.0 observability platform whose design constraint is that the telemetry is not its own. Instrumentation produces standard OpenTelemetry spans and metrics, exported over OTLP, and the platform is a consumer of that stream rather than the definition of it. Point <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> at OpenLIT's collector and its dashboard fills; point the same variable at an existing collector and the identical spans arrive in Grafana, Datadog or Jaeger with no code change.</p>
+<p>Around that spine it has accumulated the pieces an agent team needs after tracing: evaluations (LLM-as-a-judge, programmatic checks, human feedback, and CI gates over them), runtime guardrails for prompt injection and restricted topics, a prompt hub with context management, a rule engine, secret storage, model and prompt comparison, cost accounting with custom pricing, and GPU monitoring for NVIDIA, AMD and Intel hardware.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most LLM observability products ask you to choose them: the SDK is theirs, the data format is theirs, and the retention policy is theirs. OpenLIT's answer to that is architectural. Because the artifact is OTel, adopting it is reversible — you can run it next to an existing observability stack, and if you stop using its UI the spans keep flowing to whatever collector you point at. That is a materially different adoption risk from a proprietary-format platform, and it is checkable: read a span and see whether it is an OTel span.</p>
+<p>The second reason is the coding-agent path. <code>openlit coding install --vendor=claude-code</code> (or <code>cursor</code>, <code>codex</code>, <code>opencode</code>) instruments agent sessions that happen in a terminal rather than in your application, which is where a lot of engineering work now happens and where application-level SDKs see nothing.</p>
+<h2>Architecture</h2>
+<p>Two deployment surfaces. The SDK (<code>pip install openlit</code>, then <code>openlit.init()</code>) monkey-patches supported providers, frameworks and vector databases to emit spans and metrics, with 70+ integrations spanning the OpenAI Agents SDK, LangGraph, CrewAI and the coding agents. The platform is a docker-compose stack started with <code>docker compose up -d</code>, serving a UI on port 3000 and an OTLP HTTP receiver on 4318; a Python SDK default of <code>http://127.0.0.1:4318</code> is the whole configuration for a local install.</p>
+<p>The separation matters operationally: the SDK writes OTLP, the collector receives it, and the UI queries whatever store the compose stack provisions. Because the boundary is a standard protocol, the collector can fan out — send to OpenLIT for the agent-specific views and to Tempo or Datadog for organisational retention, from the same instrumentation.</p>
+<p>Guardrails and the rule engine run at the platform layer rather than in the client, which is what allows a policy change without redeploying the agent; the vault exists so the rules and prompt management can reference secrets the agent never holds.</p>
+<h2>Ecosystem Position</h2>
+<p>The nearest neighbour is <code>openllmetry</code> (Traceloop), which is also OTel-native and also emits LLM spans — the difference is packaging: OpenLLMetry is instrumentation plus a backend-agnostic exporter, OpenLIT is instrumentation plus a platform with an opinionated store and UI. Against <code>langfuse</code> and <code>langsmith-platform</code> the boundary is the data model rather than features: those define their own trace format and give you a richer evaluation product, while OpenLIT keeps the format standard and trails on evaluation depth.</p>
+<p>Against <code>phoenix</code> (Arize) the overlap is evaluation and tracing on OTel foundations, with Phoenix stronger on the notebook-driven experiment loop and OpenLIT stronger on the agent and GPU-monitoring side. Self-hosting is not a differentiator here — all four run in your infrastructure — so the choice comes down to whether organisational observability already exists, in which case OTel-native wins, or is being created for this project, in which case a purpose-built product is less work.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">git clone https://github.com/openlit/openlit.git
+cd openlit &amp;&amp; docker compose up -d      # UI on http://127.0.0.1:3000, OTLP on :4318
+</code></pre>
+<pre><code class="language-bash">pip install openlit                     # or: npm install openlit
+export OTEL_EXPORTER_OTLP_ENDPOINT="http://127.0.0.1:4318"
+</code></pre>
+<pre><code class="language-python">import openlit
+openlit.init()   # instruments supported providers, frameworks and vector DBs
+</code></pre>
+<p>For coding agents, add the CLI and check it worked before trusting the traces:</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/openlit/openlit/main/cli/scripts/install.sh | sh
+openlit configure --endpoint http://127.0.0.1:4318
+openlit coding install --vendor=all &amp;&amp; openlit doctor
+</code></pre>
+<p><code>openlit doctor</code> is the step people skip; a CLI-style agent that is not emitting spans looks identical to one whose instrumentation failed to install, and the doctor command distinguishes them.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Bolting agent spans onto an existing observability estate</strong>: a platform team that already runs a collector can have tool calls, retrieval steps and token counts appear in the dashboards their on-call rota already watches, instead of standing up a second place nobody looks at.</li>
+<li><strong>Reconstructing what a coding agent did</strong>: instrumenting a terminal agent records the file edits and shell invocations inside a session, which is the only durable record of why an unfamiliar diff exists.</li>
+<li><strong>Policy changes without redeploys</strong>: prompt-injection and topic filtering run in the platform, so a rule can be tightened against observed traffic while the agent binary stays untouched.</li>
+<li><strong>Economics of a self-hosted model</strong>: per-call token accounting next to utilisation and memory pressure on NVIDIA, AMD and Intel accelerators turns "is this cheaper than the API" from an argument into a chart.</li>
+<li><strong>A gate in the pipeline</strong>: judge and programmatic checks replayed over recorded traffic, scoring a prompt revision against the previous one before it reaches users.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The telemetry is standard OTLP, which is the difference between an adoption you can reverse and one you cannot: swapping the backend is a configuration change, not a re-instrumentation.</li>
+<li>One command to start the whole platform locally (<code>docker compose up -d</code>), and one line to instrument (<code>openlit.init()</code>), so the time from "is this useful" to "here is our data" is minutes.</li>
+<li>Real breadth in what gets instrumented — 70+ integrations covering LLM providers, agent frameworks, vector databases and coding agents — which matters because a trace with a missing span is worse than no trace.</li>
+<li>Guardrails, prompt hub and rule engine in the same system as the traces means policy decisions can reference the data that motivated them.</li>
+<li>GPU monitoring alongside token costs makes self-hosted inference legible; most competitors stop at the API bill.</li>
+<li>Apache-2.0 with no paid tier gating the core, so a self-hosted proof of concept does not start with a procurement conversation.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Collector literacy is assumed.</strong> An OTLP endpoint, a collector pipeline and span context are prerequisites the quickstart does not teach; a first-time team burns a day on vocabulary before the first trace lands, and the docs are written for readers who already have it.</li>
+<li><strong>170 open issues, no vendor SLA.</strong> Nothing stands behind the project but the maintainers' attention. When a blocker appears while you are debugging a production agent, the escalation path is a GitHub thread — budget for that, or keep a second backend warm.</li>
+<li><strong>Evaluation is the weak flank.</strong> Datasets, experiment comparison and evaluator curation exist but are shallow relative to purpose-built evaluation products, so the sane arrangement is this project for spans and a specialist next to it for judge design and regression datasets.</li>
+<li><strong>Monkey-patching breaks quietly on upgrades.</strong> <code>openlit.init()</code> instruments third-party libraries at import time, so a provider SDK release can change the shape of a span, or drop one, without an error. Pin the instrumented SDKs together and re-verify after upgrades.</li>
+<li><strong>The UI moved faster than the API.</strong> Screens and navigation changed repeatedly through 2026 as the pitch shifted from LLM observability to agent-harness engineering; bookmarks and dashboard muscle memory do not survive a minor release.</li>
+<li><strong>You still operate a store.</strong> Compose brings up several services plus a database; span volume grows, retention is a decision you make, and upgrades are yours — the same operational load as any self-hosted alternative.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Read it beside <code>openllmetry</code> (the instrumentation-only OTel path), <code>langfuse</code> and <code>langsmith-platform</code> (proprietary trace formats with deeper evaluation) and <code>phoenix</code> (OTel-based evaluation, stronger on experiments). The dividing question is whether an OTel backend already exists in your organisation: if it does, OpenLIT's spans join it and the platform is optional; if it does not, you are choosing a backend, and the evaluation depth of the alternatives gets more weight than the data format.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/openlit/openlit" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://docs.openlit.io/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://docs.openlit.io/latest/openlit/observability/agents/overview" rel="noopener noreferrer nofollow" target="_blank">Agent observability guide</a></li>
+<li><a href="https://openlit.io/compare" rel="noopener noreferrer nofollow" target="_blank">Comparison pages</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

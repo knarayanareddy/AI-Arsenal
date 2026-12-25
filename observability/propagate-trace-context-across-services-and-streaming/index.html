@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Propagate a Single Trace Context Across Service Hops and Streaming Responses, So One User Request Is One Trace · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/propagate-trace-context-across-services-and-streaming/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Propagate a Single Trace Context Across Service Hops and Streaming Responses, So One User Request Is One Trace · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/propagate-trace-context-across-services-and-streaming/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Propagate a Single Trace Context Across Service Hops and Streaming Responses, So One User Request Is One Trace · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Propagate a Single Trace Context Across Service Hops and Streaming Responses, So One User Request Is One Trace · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/propagate-trace-context-across-services-and-streaming/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Propagate a Single Trace Context Across Service Hops and Streaming Responses, So One User Request Is One Trace</h1><div class="ssg-body"><h2>Overview</h2>
+<p>A production LLM request rarely lives in one process: an API gateway calls an orchestration service, which calls a retrieval service, a model provider, and maybe several tools — and the model response usually streams back token by token. If each hop starts its own trace and the streaming span is closed at first byte, you end up with a pile of disconnected fragments that cannot answer the one question tracing exists to answer: <em>where did this user's request actually spend its time, and where did it fail?</em> This entry defines the propagation contract that keeps one user request as exactly one connected trace, including correct handling of the streaming generation span.</p>
+<h2>What to Capture</h2>
+<ul>
+<li>A single <code>trace_id</code> established at the entry point and carried, unchanged, through every downstream hop — the invariant that makes one request one trace</li>
+<li><code>parent_span_id</code> on every span, set from the <em>propagated</em> parent on inbound boundaries, so spans nest correctly instead of becoming roots</li>
+<li><code>sampling_decision</code> made once at the edge and encoded in the propagated context, so every hop honors the same head-based decision rather than sampling independently</li>
+<li>For streaming responses: <code>time_to_first_token_ms</code> and <code>total_stream_duration_ms</code> as distinct fields, plus <code>was_client_disconnect</code>, captured when the stream <em>completes</em>, not at first byte</li>
+<li>Propagation across <em>all</em> boundaries, including async ones (queues, background jobs) — not just synchronous HTTP calls</li>
+<li>Standard carriers (W3C <code>traceparent</code>/<code>tracestate</code>) rather than a bespoke header scheme, so third-party and OpenTelemetry-instrumented components interoperate</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>Example inbound <code>extract_trace_context</code> followed by a finalized streaming span:</p>
+<pre><code class="language-json">{
+  "event_name": "extract_trace_context",
+  "timestamp": "2026-07-08T14:10:03.000Z",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "parent_span_id": "00f067aa0ba902b7",
+  "sampling_decision": "sampled",
+  "tracestate": "vendor1=abc,vendor2=def"
+}
+</code></pre>
+<pre><code class="language-json">{
+  "event_name": "stream_span_finalize",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "parent_span_id": "00f067aa0ba902b7",
+  "status": "ok",
+  "time_to_first_token_ms": 412,
+  "total_stream_duration_ms": 3870,
+  "output_tokens": 512,
+  "was_client_disconnect": false
+}
+</code></pre>
+<p>W3C <code>traceparent</code> header layout that carries the context across a hop:</p>
+<pre><code class="language-text">traceparent: 00-&lt;trace_id:32hex&gt;-&lt;parent_span_id:16hex&gt;-&lt;flags:2hex&gt;
+#            version  trace-id         parent-span-id      sampled bit
+</code></pre>
+<h2>Implementation</h2>
+<pre><code class="language-python">from opentelemetry import trace
+from opentelemetry.propagate import inject, extract
+
+tracer = trace.get_tracer("llm-gateway")
+
+
+def call_downstream(url: str, payload: dict) -&gt; dict:
+    # Inject the current context into outbound headers so the next
+    # service continues THIS trace instead of starting a new one.
+    headers: dict[str, str] = {}
+    inject(headers)
+    return http_post(url, json=payload, headers=headers)
+
+
+def handle_inbound(request) -&gt; None:
+    # Extract the propagated parent; start the local span as its child.
+    ctx = extract(request.headers)
+    with tracer.start_as_current_span("orchestrate", context=ctx):
+        stream_llm_and_finalize_span()
+
+
+def stream_llm_and_finalize_span():
+    span = trace.get_current_span()
+    first_token_at = None
+    start = now_ms()
+    for i, chunk in enumerate(llm_stream()):
+        if i == 0:
+            first_token_at = now_ms()
+            span.set_attribute("time_to_first_token_ms", first_token_at - start)
+        yield chunk
+    # Finalize at stream completion, NOT at first token.
+    span.set_attribute("total_stream_duration_ms", now_ms() - start)
+    span.set_status(trace.StatusCode.OK)
+</code></pre>
+<h2>Dashboards &amp; Alerts</h2>
+<ul>
+<li>Dashboard: trace completeness — fraction of traces whose span count matches the expected hop count for the route, surfacing where propagation drops</li>
+<li>Dashboard: end-to-end latency waterfall per route, each hop and the streaming span as distinct children so the slow hop is obvious</li>
+<li>Alert rule: orphan-span rate (spans with no resolvable parent) exceeds 1% over a rolling hour</li>
+<li>Alert rule: streaming spans whose <code>total_stream_duration_ms ≈ time_to_first_token_ms</code> across many spans, indicating spans finalized at first byte</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>Each service starting a new root trace.</strong> One request becomes several disconnected traces; end-to-end latency attribution is impossible.</li>
+<li><strong>Closing the LLM span at first token.</strong> Records TTFT as the full duration and loses actual generation time, output token count, and mid-stream errors or client disconnects.</li>
+<li><strong>Independent per-hop sampling.</strong> A trace sampled-in at the edge but sampled-out downstream yields trees with missing branches; the head decision must propagate.</li>
+<li><strong>Propagating on HTTP but not across async boundaries.</strong> The trace ends at the enqueue; the consumer's work is invisible.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p>Propagation carriers (<code>traceparent</code>/<code>tracestate</code>, and optional <code>baggage</code>) carry only trace/span identifiers and sampling flags — no business data — so they need no redaction; teams should nonetheless avoid putting sensitive values in <code>baggage</code>, which is why it is optional and discouraged for anything beyond low-cardinality routing hints. Span attributes added at each hop follow the same secret-pattern scrubbing as any other span (see <a href="../privacy-governance/redact-and-govern-trace-data.md" rel="noopener noreferrer nofollow" target="_blank">Redact and Govern Trace Data</a>). Full cross-service trees are retained 30 days; trace-level summaries (duration, hop count, status, no attributes) for 90 days. Access is limited to the service's on-call and observability roles; raw trace attributes are not available to general application users and require the production observability permission set.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] A trace established at the edge keeps the same <code>trace_id</code> through every downstream hop (verified by inspecting a real multi-service trace end to end)</li>
+<li>[ ] Inbound boundaries extract the propagated parent and start child spans, never new roots</li>
+<li>[ ] The sampling decision is made once at the entry point and honored by all hops</li>
+<li>[ ] Streaming spans are finalized at stream completion with distinct <code>time_to_first_token_ms</code> and <code>total_stream_duration_ms</code></li>
+<li>[ ] Client disconnects mid-stream are recorded (<code>was_client_disconnect: true</code>) rather than logged as success</li>
+<li>[ ] Context is propagated across async boundaries (queue publish/consume, background jobs), not only synchronous HTTP</li>
+<li>[ ] The orphan-span alert has been dry-run and does not fire on normal traffic</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Provides the cross-boundary and streaming discipline that <a href="./trace-every-agent-and-rag-step.md" rel="noopener noreferrer nofollow" target="_blank">Trace Every Retrieval, Tool Call, and Agent Transition</a> depends on to actually form a single tree in a multi-service deployment. Its streaming latency fields feed <a href="../monitoring-alerting/alert-on-streaming-latency-slos.md" rel="noopener noreferrer nofollow" target="_blank">Alert on Streaming Latency SLOs</a>. Redaction of span attributes is governed by <a href="../privacy-governance/redact-and-govern-trace-data.md" rel="noopener noreferrer nofollow" target="_blank">Redact and Govern Trace Data</a>. Supports the tips <a href="../../tips-and-tricks/cost-and-performance/measure-first-token-latency.md" rel="noopener noreferrer nofollow" target="_blank">Measure First-Token Latency</a> and <a href="../../tips-and-tricks/debugging-and-observability/log-latency-by-pipeline-stage.md" rel="noopener noreferrer nofollow" target="_blank">Log Latency by Pipeline Stage</a>.</p>
+<h2>Resources</h2>
+<p>Evidence for <code>verification_status: production-verified</code>: cross-service context propagation via the W3C Trace Context standard and head-based sampling are core, widely documented OpenTelemetry practices, and streaming-span finalization at completion (with separate TTFT) is standard in LLM observability platforms. The referenced tools implement OTel-compatible propagation.</p>
+<ul>
+<li><a href="../../tools/evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a></li>
+<li><a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a></li>
+<li><a href="../../projects/benchmarks-and-evals/openllmetry.md" rel="noopener noreferrer nofollow" target="_blank">OpenLLMetry</a></li>
+<li><a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

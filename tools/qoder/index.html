@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qoder · AI Arsenal</title>
+    <meta name="description" content="Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/qoder/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Qoder · AI Arsenal">
+    <meta property="og:description" content="Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/qoder/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Qoder · AI Arsenal">
+    <meta name="twitter:description" content="Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Qoder · AI Arsenal","description":"Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/qoder/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Qoder</h1><p class="ssg-lede">Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier</p><div class="ssg-body"><h2>Overview</h2>
+<p>Qoder is an agentic coding platform from Alibaba with individual plans priced in monthly credits. Its free tier allows limited use and bring-your-own key, while Lite through Ultra plans provision 1,000 to 20,000 credits and access to fuller model lineups. Documented capabilities include repo wiki and cloud agents.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Qoder packages agentic coding features behind credit quotas that are easier to compare across tiers than per-token bills. A free BYOK level and a two-week Pro trial let teams evaluate the workflow before paying for model credits.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Agentic coding with chat, ask and agent modes.</li>
+<li>Repo Wiki that documents repository knowledge for the agent.</li>
+<li>Cloud Agents for offloading work to hosted environments.</li>
+<li>Monthly credits on Lite, Pro, Pro+ and Ultra plans with full agent features.</li>
+<li>Free plan with limited basic models, BYOK and a two-week Pro trial with 300 credits.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The Qoder client sends prompts and repository context to hosted model services. Agent tasks consume credits based on the selected model and task complexity; each plan defines a monthly credit allotment and a model lineup. Repo Wiki indexes the codebase into structured documentation the agent can reference, and Cloud Agents run tasks in Qoder's hosted environment rather than the local machine. Credits reset at the start of each billing period and do not roll over.</p>
+<h2>Getting Started</h2>
+<p>Create a Qoder account and start with the free tier and two-week Pro trial. Connect a small repository, try a simple agent task and inspect Repo Wiki output. If the workflow fits, choose a paid plan based on expected credit consumption; buy credit packs only when you understand usage, since unused plan credits expire monthly.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Individual developers who want agentic code editing plus repo documentation within a monthly credit budget.</li>
+<li>Teams comparing Lite, Pro and Pro+ models on real repositories during the trial.</li>
+<li>Offloading isolated coding tasks to cloud agents while keeping the primary editor local.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Free BYOK tier and two-week Pro trial lower the cost of evaluation.</li>
+<li>Repo Wiki and Cloud Agents are included across paid tiers.</li>
+<li>Credit tiers scale predictably from $10 to $200 per month.</li>
+<li>Team plan adds pooled seats with included credits.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Plan credits expire at the end of each billing period and do not roll over, so unused capacity is lost. The Free plan is limited to basic models and limited user messages, and full model access starts on higher-paid tiers. Credit consumption varies by model, which makes exact monthly output hard to predict without usage data. Qoder is a proprietary hosted platform, so source, model, data-handling and self-hosting controls are limited. Prices and promotional credit offers can change.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Track credit consumption by task type and model during the trial before selecting a plan.</li>
+<li>Use BYOK on the free tier for sensitive experiments where provider billing stays separate.</li>
+<li>Keep Repo Wiki updated after large refactors so agent answers stay aligned with the codebase.</li>
+<li>Use cloud agents for isolated tasks and reserve local editing for work that needs full workspace access.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://docs.qoder.com/account/pricing" rel="noopener noreferrer nofollow" target="_blank">Qoder pricing documentation</a></li>
+<li><a href="https://docs.qoder.com" rel="noopener noreferrer nofollow" target="_blank">Qoder documentation</a></li>
+<li><a href="https://qoder.com/blog/qoder-lite" rel="noopener noreferrer nofollow" target="_blank">Qoder Lite announcement</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Qoder documents plan prices, credit allotments and expiry rules. This review used official documentation and the product blog only; no coding task benchmark was run. Monitor credit burn during the trial.</p>
+</div></article></div>
+  </body>
+</html>

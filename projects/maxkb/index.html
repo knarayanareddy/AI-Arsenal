@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MaxKB · AI Arsenal</title>
+    <meta name="description" content="Open-source knowledge-base agent platform with built-in RAG chunking, a workflow engine and MCP tool use in one Docker image" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/maxkb/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MaxKB · AI Arsenal">
+    <meta property="og:description" content="Open-source knowledge-base agent platform with built-in RAG chunking, a workflow engine and MCP tool use in one Docker image">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/maxkb/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MaxKB · AI Arsenal">
+    <meta name="twitter:description" content="Open-source knowledge-base agent platform with built-in RAG chunking, a workflow engine and MCP tool use in one Docker image">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MaxKB · AI Arsenal","description":"Open-source knowledge-base agent platform with built-in RAG chunking, a workflow engine and MCP tool use in one Docker image","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/maxkb/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MaxKB</h1><p class="ssg-lede">Open-source knowledge-base agent platform with built-in RAG chunking, a workflow engine and MCP tool use in one Docker image</p><div class="ssg-body"><h2>Overview</h2>
+<p>MaxKB, short for Max Knowledge Brain, is an open-source platform for building enterprise-grade agents and is applied to intelligent customer service, corporate internal knowledge bases, academic research and education. Its RAG pipeline supports direct document upload or automatic crawling of online documents with automatic text splitting and vectorisation, positioned as a way to reduce hallucination in question answering. On top of that sits an agentic workflow with a workflow engine, a function library and MCP tool use for more complex business logic, plus zero-coding integration paths into third-party business systems. It is model-agnostic across private models such as DeepSeek, Llama and Qwen and public ones such as OpenAI, Claude, Gemini and MiniMax, and handles text, image, audio and video natively. The technical stack the README names is a Vue.js frontend on a Python and Django backend with LangChain as the LLM framework.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it removes is how long the path from an empty server to a working internal assistant is. Most stacks make you stand up a vector database, choose a chunking strategy, write a retriever, wrap it in an agent, and then build the admin surface that lets a colleague upload the next document. MaxKB ships that whole sequence as one image, which is why its stated audience is enterprise operations rather than ML engineers. MCP tool use is the forward-looking piece, since it means an assistant can reach internal systems through a protocol rather than a bespoke integration per tool.</p>
+<h2>Architecture</h2>
+<p>A Django backend owns ingestion, retrieval and the agent runtime, with a Vue.js single-page application providing the admin console, chat surface and workflow editor. The RAG path uploads documents or crawls URLs, splits text into chunks, vectorises them and stores them in a vector backend; the README's topics list pgvector and the model list is provider-agnostic, so retrieval quality depends on the embedding model you configure rather than a fixed one. The workflow engine executes a visual graph with conditionals, loops and function nodes, and tool nodes can resolve against MCP servers, which is the extension path for reaching internal systems. Multimodal input and output run through the same pipeline, so a text, image, audio or video request does not need a separate application. The whole thing persists to a mounted volume, which is the only stateful part of the deployment.</p>
+<h2>Ecosystem Position</h2>
+<p>MaxKB competes in the open-source knowledge-base-agent category with Dify, FastGPT and RAGFlow, and it is the narrowest of that group: RAG plus a workflow engine plus MCP, without Dify's broader application scope or RAGFlow's document-parsing depth. Where RAGFlow leads on layout-aware PDF extraction and MaxKB leads on a simple one-container deploy with a low-knowledge-entry workflow editor, that is the axis to weigh. It overlaps with the retrieval frameworks in content/projects/framework such as LangChain, which is in fact its own underlying LLM framework, so MaxKB is a productised application of that layer rather than a competitor to it. Against the vector database entries in content/projects/data-and-retrieval, MaxKB is a consumer that hides the index; choose a vector store entry directly when you need to control the index yourself.</p>
+<h2>Getting Started</h2>
+<p>The documented quick start is a single container with a persistent volume mapped into the image, then the web UI on port 8080:</p>
+<pre><code class="language-bash">docker run -d --name=maxkb --restart=always -p 8080:8080 \
+  -v ~/.maxkb:/opt/maxkb 1panel/maxkb
+</code></pre>
+<p>Log in at <code>http://your_server_ip:8080</code> with the default admin credentials the README prints, then change the password and register a model provider. The project also publishes an offline installation guide for environments that cannot pull the public image, which is the path most Chinese deployments take.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Internal knowledge assistant: upload policies, manuals and FAQs, let the pipeline chunk and vectorise them, and expose a cited question-answering surface to staff.</li>
+<li>Customer service deflection: connect the assistant to product documentation and let a workflow route unresolved questions to a human or open a ticket through an MCP tool.</li>
+<li>Document Q&amp;A with mixed media: ask questions over a corpus that includes images, audio and video, since the platform handles those modalities on the same path as text.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One container to deploy, with the RAG pipeline already wired end to end, which collapses the usual week of integration work.</li>
+<li>MCP tool use in the workflow, so internal system integration follows a protocol instead of one custom connector per tool.</li>
+<li>Model-agnostic across both private and hosted providers, so you can move between a self-hosted model and a commercial API without changing the application.</li>
+<li>Native text, image, audio and video support in the same pipeline rather than four separate preprocessing paths.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The quick start ships a published default admin password, so any deployment exposed beyond a trusted network is compromised until you change it. GPL-3.0 rules the code out of closed-source commercial products, and the copyleft obligation propagates to a modified deployment that users interact with over a network. The one-container story also means you inherit the project's own choices: Django and LangChain underneath, Vue on top, and an embedded vector store configuration, none of which you can swap for something your organisation standardises on without forking. Document parsing is a fixed pipeline rather than a pluggable one, so a corpus of layout-heavy PDFs is where you will hit its ceiling. The README is largely Chinese-first, and there is no published evidence of retrieval benchmarks, multi-tenancy model, or audit logging in the project description.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/agent-systems as the deploy-and-forget knowledge-base option, and it is the most direct comparison target for Dify and the visual builders in the framework phase. It consumes the vector database and retrieval entries in content/projects/data-and-retrieval implicitly, so pair it with those when you outgrow the built-in index. Its agent and workflow surface meets the framework entries such as LangChain, which it actually uses underneath, so the overlap is deliberate rather than accidental. For evaluation of the answers it produces, the eval entries in content/projects/benchmark-and-eval are the missing half of the loop. If your workload is scheduled batch indexing rather than conversational Q&amp;A, the orchestration entries are the more honest fit.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/1Panel-dev/MaxKB" rel="noopener noreferrer nofollow" target="_blank">GitHub — 1Panel-dev/MaxKB</a></li>
+<li><a href="https://maxkb.cn" rel="noopener noreferrer nofollow" target="_blank">Documentation site — maxkb.cn</a></li>
+<li><a href="https://maxkb.cn/docs/" rel="noopener noreferrer nofollow" target="_blank">Offline installation guide</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omnigent · AI Arsenal</title>
+    <meta name="description" content="An open-source multi-agent orchestration framework and meta-harness designed to unify coding agents like Claude Code, Codex, and Cursor under a single governan…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/omnigent-tool/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Omnigent · AI Arsenal">
+    <meta property="og:description" content="An open-source multi-agent orchestration framework and meta-harness designed to unify coding agents like Claude Code, Codex, and Cursor under a single governan…">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/omnigent-tool/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Omnigent · AI Arsenal">
+    <meta name="twitter:description" content="An open-source multi-agent orchestration framework and meta-harness designed to unify coding agents like Claude Code, Codex, and Cursor under a single governan…">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Omnigent · AI Arsenal","description":"An open-source multi-agent orchestration framework and meta-harness designed to unify coding agents like Claude Code, Codex, and Cursor under a single governan…","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/omnigent-tool/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Omnigent</h1><p class="ssg-lede">An open-source multi-agent orchestration framework and meta-harness designed to unify coding agents like Claude Code, Codex, and Cursor under a single governan…</p><div class="ssg-body"><h2>Overview</h2>
+<p>Omnigent is an open-source agent orchestration framework and meta-harness designed to decouple autonomous coding agents from vendor-specific IDE implementations or monolithic CLI tools. As autonomous developer tools like Claude Code, Codex, and Cursor proliferate, engineering teams face fragmented control planes, divergent security policies, and tight vendor lock-in. Omnigent resolves this by providing a unified protocol layer that abstracts agent harnesses into reusable, interchangeable components.</p>
+<p>Beyond basic tool execution, Omnigent builds in strict governance, runtime policy checking, and state synchronization. It manages real-time state sharing across distributed agent instances, allowing multiple specialized agents—such as a test-writing agent and a refactoring agent—to operate concurrently on isolated repository views while broadcasting diff updates to a centralized policy-checking engine.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Omnigent addresses a critical operational gap in modern AI engineering: the lack of a standardized runtime harness for coding agents. While frameworks like LangGraph or AutoGen focus on broad conversation logic, Omnigent focuses directly on developer workflow automation, sandboxed file execution, and cross-harness compatibility. Its meta-harness model allows teams to swap out an underlying engine (e.g., moving from Cursor-based execution to an in-house fine-tuned local model) using simple configuration flags rather than refactoring codebase integrations.</p>
+<p>Furthermore, Omnigent treats agent security and policy monitoring as first-class infrastructure. Instead of relying on passive post-hoc logging, it enforces deterministic safety guardrails at the tool-call layer, intercepting file system writes, shell executions, and remote network calls. This makes it an essential tool for enterprise platforms that want to allow deep-access coding agents to operate without risking uncontained shell execution or supply chain code poisoning.</p>
+<h2>Key Features</h2>
+<p>Pluggable Meta-Harness Architecture: Unified interface adapters that allow Claude Code, Codex, Cursor, and custom Python runtimes to be initialized, configured, and swapped via standardized standard input/output or gRPC bindings.</p>
+<p>Deterministic Policy Guardrails: Real-time authorization engine that inspects AST modifications, file path access, and subprocess execution prior to tool invocation, failing fast when security thresholds are breached.</p>
+<p>Ephemeral Containerized Sandboxing: Automated generation of lightweight Docker/Podman container execution environments to isolate agent bash calls and file system operations from the host machine.</p>
+<p>Multi-Agent Real-Time Synchronization: Shared memory state and operational transformation primitives that allow multiple agents to co-edit codebases concurrently without file lock corruption.</p>
+<p>Model Failover Runbook Integration: Built-in routing handlers that detect provider degradation, rate limits, or outage responses (HTTP 5xx / 429) and dynamically reroute model requests to fallback endpoints.</p>
+<h2>Architecture / How It Works</h2>
+<p>Architecturally, Omnigent acts as an intermediary supervisor layer between local code repos, LLM providers, and agent runtimes. It uses a core event-driven Python engine operating over async gRPC and IPC streams to pass tool invocation requests, context windows, and code edits through standard interface adapters. By treating underlying agent drivers (such as Claude Code or custom local models) as pluggable harnesses, developers can execute identical task manifests across vastly different agent runtimes without rewriting agent control flows or re-implementing system prompts.</p>
+<h2>Getting Started</h2>
+<p>Omnigent is developed at https://github.com/omnigent-ai/omnigent. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: work that hinges on pluggable Meta-Harness Architecture — Unified interface adapters that allow Claude Code, Codex, Cursor, and custom Python runtimes to be initialized, configured, and swapped via standardized standard input/output or gRPC bindings.</li>
+<li><strong>Scenario</strong>: work that hinges on deterministic Policy Guardrails — Real-time authorization engine that inspects AST modifications, file path access, and subprocess execution prior to tool invocation, failing fast when security thresholds are breached.</li>
+<li><strong>Scenario</strong>: work that hinges on ephemeral Containerized Sandboxing — Automated generation of lightweight Docker/Podman container execution environments to isolate agent bash calls and file system operations from the host machine.</li>
+<li><strong>Scenario</strong>: work that hinges on multi-Agent Real-Time Synchronization — Shared memory state and operational transformation primitives that allow multiple agents to co-edit codebases concurrently without file lock corruption.</li>
+</ol>
+<h2>Strengths</h2>
+<p>On the recorded stack (python), the concrete case for adopting it is:</p>
+<p>Omnigent solves the agent lock-in problem by abstracting agent harnesses (Claude Code, Cursor, custom runtimes) behind a single unified governance and execution runtime. Its explicit focus on sandbox isolation and policy enforcement makes it standard-setting for safe developer automation.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Container Operational Overhead: Enforcing process isolation and virtual file system snapshots requires Docker or Podman on the host environment, introducing latency overhead to agent execution loops compared to un-sandboxed local CLI scripts.</p>
+<p>State Complexity in Multi-Agent Merges: Operating multiple asynchronous agents against a single fast-changing codebase can lead to merge conflicts or invalidated context windows if the task boundaries are not explicitly partitioned in the task configuration.</p>
+<p>Fast-Evolving Upstream Adapters: Third-party agent interfaces (such as proprietary IDE extensions or private CLI tools) change frequently; downstream breaking changes in vendor tools can require frequent updates to Omnigent harness drivers.</p>
+<h2>Integration Patterns</h2>
+<p>Omnigent sits at the Orchestration layer of an AI stack, where its primary job is to orchestration. It exposes its native API/SDK surface for wiring into surrounding systems, and the implementation is primarily python.</p>
+<p>No vendor-specific ecosystem ties are recorded for Omnigent yet — see this entry's tags for its general surface.</p>
+<p>Pair it with the alternatives and dependencies recorded on this entry when composing a full stack; Omnigent's own best-fit and avoid-fit conditions are stated under Use Cases and Limitations above.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/omnigent-ai/omnigent" rel="noopener noreferrer nofollow" target="_blank">Omnigent</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Omnigent has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-06 and last reviewed 2026-11-06; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.</p>
+</div></article></div>
+  </body>
+</html>

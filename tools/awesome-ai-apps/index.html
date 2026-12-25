@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>awesome-ai-apps · AI Arsenal</title>
+    <meta name="description" content="A curated collection of practical AI applications showcasing Retrieval-Augmented Generation (RAG), multi-agent systems, workflow automation, and Model Context…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/awesome-ai-apps/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="awesome-ai-apps · AI Arsenal">
+    <meta property="og:description" content="A curated collection of practical AI applications showcasing Retrieval-Augmented Generation (RAG), multi-agent systems, workflow automation, and Model Context…">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/awesome-ai-apps/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="awesome-ai-apps · AI Arsenal">
+    <meta name="twitter:description" content="A curated collection of practical AI applications showcasing Retrieval-Augmented Generation (RAG), multi-agent systems, workflow automation, and Model Context…">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"awesome-ai-apps · AI Arsenal","description":"A curated collection of practical AI applications showcasing Retrieval-Augmented Generation (RAG), multi-agent systems, workflow automation, and Model Context…","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/awesome-ai-apps/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>awesome-ai-apps</h1><p class="ssg-lede">A curated collection of practical AI applications showcasing Retrieval-Augmented Generation (RAG), multi-agent systems, workflow automation, and Model Context…</p><div class="ssg-body"><h2>Overview</h2>
+<p>Architecturally, the repository categorizes applications by structural pattern and underlying stack—including frameworks such as LangChain, LlamaIndex, CrewAI, AutoGen, and native SDK implementations. Each entry demonstrates how to stitch together core AI primitives: vector store vectorization and indexing, context retrieval, guardrailing, prompt routing, tool calling, and API exposure via frameworks like FastAPI or Streamlit.</p>
+<p>The repository addresses a major friction point in modern AI engineering: bridging the gap between abstract framework documentation and end-to-end application code. Engineers can study how real-world applications integrate orchestration frameworks with vector databases, manage state across agent loops, handle context window constraints, and implement self-correcting mechanisms like Self-RAG.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>awesome-ai-apps differentiates itself from generic curated lists by focusing on complete, executable code patterns rather than high-level ecosystem links. It provides developers with immediate structural reference points for production design choices such as hybrid search RAG, stateful multi-agent collaboration, and tool-augmented LLM orchestration.</p>
+<p>The list specifically emphasizes cutting-edge interaction protocols such as Model Context Protocol (MCP) servers and reflection-based architectures like Self-RAG. By reviewing these implementations, engineers can evaluate competing framework trade-offs (e.g., LlamaIndex vs. LangChain for tabular data RAG, or CrewAI vs. AutoGen for role-based multi-agent execution) prior to committing infrastructure resources.</p>
+<h2>Key Features</h2>
+<p>RAG Architecture Patterns: Complete implementations covering Naive RAG, Advanced RAG (query rewriting, reranking with Cross-Encoders), and Self-Reflective RAG (Self-RAG) using vector engines like ChromaDB, Qdrant, and Pinecone.</p>
+<p>Multi-Agent Orchestration Blueprint: Runnable projects utilizing CrewAI, AutoGen, and LangGraph to build specialized agent topologies with explicit role delegation, shared state management, and loop control.</p>
+<p>Model Context Protocol (MCP) Integrations: Sample applications demonstrating custom MCP server creation to safely expose local data sources, API endpoints, and system tools to standard LLM clients.</p>
+<p>End-to-End Full-Stack Delivery: Reference code pairing core LLM pipelines with user interface layers (Streamlit, Next.js) and backend serving frameworks (FastAPI) configured for containerized deployment.</p>
+<p>Workflows &amp; Guardrails Integration: Practical usage patterns for injecting validation guardrails (Guardrails AI, NeMo Guardrails) to monitor trip rates, parse structured JSON outputs, and enforce fallback mechanics.</p>
+<h2>Architecture / How It Works</h2>
+<p>awesome-ai-apps is a curated catalog of reference architectures, functional code repositories, and application blueprints targeting modern applied AI engineering. Rather than simply aggregating links to external repositories, it serves as a central registry for functional, modular Python projects demonstrating practical patterns in Retrieval-Augmented Generation (RAG), autonomous multi-agent orchestration, procedural AI workflows, and Model Context Protocol (MCP) integrations.</p>
+<h2>Getting Started</h2>
+<p>awesome-ai-apps is developed at https://github.com/Arindam200/awesome-ai-apps. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your DX &amp; Tooling tooling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: work that hinges on rAG Architecture Patterns — Complete implementations covering Naive RAG, Advanced RAG (query rewriting, reranking with Cross-Encoders), and Self-Reflective RAG (Self-RAG) using vector engines like ChromaDB, Qdrant, and Pinecone.</li>
+<li><strong>Scenario</strong>: work that hinges on multi-Agent Orchestration Blueprint — Runnable projects utilizing CrewAI, AutoGen, and LangGraph to build specialized agent topologies with explicit role delegation, shared state management, and loop control.</li>
+<li><strong>Scenario</strong>: work that hinges on model Context Protocol (MCP) Integrations — Sample applications demonstrating custom MCP server creation to safely expose local data sources, API endpoints, and system tools to standard LLM clients.</li>
+<li><strong>Scenario</strong>: work that hinges on end-to-End Full-Stack Delivery — Reference code pairing core LLM pipelines with user interface layers (Streamlit, Next.</li>
+</ol>
+<h2>Strengths</h2>
+<p>On the recorded stack (python), the concrete case for adopting it is:</p>
+<p>An exceptional collection of end-to-end runnable AI applications that bridge the gap between high-level framework documentation and production implementation patterns, particularly for multi-agent workflows and MCP integrations.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Heterogeneous Code Quality: Because the repository aggregates across multiple project architectures, coding standards, abstraction levels, and error-handling paradigms can vary significantly between individual entries.</p>
+<p>Rapid Dependency Drift: Fast-moving upstream dependencies (e.g., LangChain API updates, LlamaIndex breaking changes, evolving MCP specs) mean individual projects may require dependency pinning or manual updates to run smoothly.</p>
+<p>Not a Monolithic SDK: modules land as standalone examples with their own dependencies and assumptions, so adoption means reading each example, then lifting and adapting the pieces that fit your pipeline rather than importing one installable library.</p>
+<h2>Integration Patterns</h2>
+<p>awesome-ai-apps sits at the DX &amp; Tooling layer of an AI stack, where its primary job is to prototyping. It exposes MCP tool calls for wiring into surrounding systems, and the implementation is primarily python.</p>
+<p>Ecosystem ties recorded on this entry: mcp.</p>
+<p>Pair it with the alternatives and dependencies recorded on this entry when composing a full stack; awesome-ai-apps's own best-fit and avoid-fit conditions are stated under Use Cases and Limitations above.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Arindam200/awesome-ai-apps" rel="noopener noreferrer nofollow" target="_blank">awesome-ai-apps</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>awesome-ai-apps has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-05 and last reviewed 2026-11-05; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.</p>
+</div></article></div>
+  </body>
+</html>

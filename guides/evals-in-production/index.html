@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evals in Production · AI Arsenal</title>
+    <meta name="description" content="Operationalizing LLM evaluation: CI gates, online monitoring, feedback loops, and regression discipline" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/evals-in-production/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Evals in Production · AI Arsenal">
+    <meta property="og:description" content="Operationalizing LLM evaluation: CI gates, online monitoring, feedback loops, and regression discipline">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/evals-in-production/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Evals in Production · AI Arsenal">
+    <meta name="twitter:description" content="Operationalizing LLM evaluation: CI gates, online monitoring, feedback loops, and regression discipline">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Evals in Production · AI Arsenal","description":"Operationalizing LLM evaluation: CI gates, online monitoring, feedback loops, and regression discipline","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/evals-in-production/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Evals in Production</h1><p class="ssg-lede">Operationalizing LLM evaluation: CI gates, online monitoring, feedback loops, and regression discipline</p><div class="ssg-body"><h2>Overview</h2>
+<p>Evals in production is the operational half of evaluation methodology: wiring golden sets into CI, sampling live traffic for online scoring, converting incidents into regression tests, and knowing when a metric shift means a real quality change. It is the difference between having evals and being protected by them.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most teams write evals once and let them rot. The operational disciplines here — gates, sampling, feedback loops, dataset versioning — are what keep an LLM system's quality observable release after release.</p>
+<h2>Key Features</h2>
+<h3>Core Concepts</h3>
+<ul>
+<li>Two loops: offline (golden set in CI, blocks bad changes before ship) and online (sampled production traffic scored continuously, catches drift after ship). You need both.</li>
+<li>Every incident becomes a test: the fix for a production failure is not complete until the failing case is in the golden set.</li>
+<li>Judged metrics drift when the judge model changes — pin judge versions and re-calibrate on upgrade.</li>
+<li>Score trends beat score values: alert on deltas against a baseline, not on absolute thresholds.</li>
+<li>Segment metrics by feature, prompt version, and model version — aggregates hide regressions.</li>
+</ul>
+<h3>Practical Workflow</h3>
+<ol>
+<li>Gate: run the golden set on every PR touching prompts, pipeline code, or model config.</li>
+<li>Sample: score 1-10% of production traces with cheap deterministic checks plus a judged criterion.</li>
+<li>Feed back: route thumbs-down and support escalations into a labeling queue; graduate labeled cases into the golden set.</li>
+<li>Version: eval datasets, scorers, and judge prompts live in git alongside the code they protect.</li>
+<li>Review: a weekly look at score trends and failure clusters — evals unread are evals abandoned.</li>
+</ol>
+<h2>Architecture / How It Works</h2>
+<p>The CI gate replays the versioned golden set through the real pipeline and fails on regression. The online path taps the tracing pipeline: sampled traces flow to scorers asynchronously, results land in the same dashboard as latency and cost. The connective tissue is trace metadata — prompt version and model version stamped on every trace makes every regression attributable.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-text">Rollout order:
+week 1: golden set (50 cases) + deterministic scorers, run manually
+week 2: wire into CI as a blocking check
+week 3: trace sampling + async online scoring
+week 4: feedback → labeling → golden-set graduation loop
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: Safely rolling out a cheaper model behind a feature flag with eval evidence</li>
+<li><strong>Scenario</strong>: Detecting quality drift after a provider silently updates a model</li>
+<li><strong>Scenario</strong>: Proving to stakeholders that this month's prompt changes improved resolution rate</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Converts LLM quality from anecdote to observable, trend-tracked signal</li>
+<li>Regression discipline compounds — the golden set gets stronger with every incident</li>
+<li>Reuses existing tracing infrastructure; marginal cost is low</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Online judged scoring adds cost and latency to the scoring path — sample, do not score everything</li>
+<li>Feedback data is biased (angry users click thumbs-down more); balance with random sampling</li>
+<li>Do not gate CI on noisy judged metrics — gate on deterministic checks, trend the rest</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Build on <a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a> — this page assumes a golden set exists.</li>
+<li>Instrument with a tracing platform: <a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a>, <a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a>, or <a href="../../projects/benchmarks-and-evals/opik.md" rel="noopener noreferrer nofollow" target="_blank">Opik</a>.</li>
+<li>Apply <a href="../../tips-and-tricks/debugging-and-observability/do-not-launch-without-trace-sampling.md" rel="noopener noreferrer nofollow" target="_blank">do not launch without trace sampling</a> and <a href="../../tips-and-tricks/debugging-and-observability/store-prompt-version-in-every-trace.md" rel="noopener noreferrer nofollow" target="_blank">store prompt version in every trace</a>.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a></li>
+<li><a href="../../architectures/evaluation-strategy/choose-observability-tool.md" rel="noopener noreferrer nofollow" target="_blank">Choose an observability tool</a></li>
+<li><a href="../../tips-and-tricks/evaluation/version-your-eval-datasets.md" rel="noopener noreferrer nofollow" target="_blank">Version your eval datasets</a></li>
+<li><a href="./llm-observability.md" rel="noopener noreferrer nofollow" target="_blank">LLM Observability</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.</p>
+<hr />
+<p><em>Last reviewed: 2026-07-07 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

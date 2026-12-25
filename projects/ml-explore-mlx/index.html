@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mlx · AI Arsenal</title>
+    <meta name="description" content="MIT-licensed array framework with a NumPy-like API and lazy evaluation built on Apple silicon's unified memory" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/ml-explore-mlx/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="mlx · AI Arsenal">
+    <meta property="og:description" content="MIT-licensed array framework with a NumPy-like API and lazy evaluation built on Apple silicon's unified memory">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/ml-explore-mlx/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="mlx · AI Arsenal">
+    <meta name="twitter:description" content="MIT-licensed array framework with a NumPy-like API and lazy evaluation built on Apple silicon's unified memory">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"mlx · AI Arsenal","description":"MIT-licensed array framework with a NumPy-like API and lazy evaluation built on Apple silicon's unified memory","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/ml-explore-mlx/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>mlx</h1><p class="ssg-lede">MIT-licensed array framework with a NumPy-like API and lazy evaluation built on Apple silicon's unified memory</p><div class="ssg-body"><h2>Overview</h2>
+<p>MLX is an array framework from Apple's ML research group designed around the hardware it ships on. Its API is deliberately NumPy-like, with familiar ndarray creation, indexing, and broadcasting, plus a tree of composable transformation functions rather than a class hierarchy, so operations build up into a graph instead of executing immediately. The distinctive piece is the memory model: on Apple silicon the CPU and GPU share physical memory, so a lazy array can sit in one buffer and both the CPU and the Metal GPU can operate on it without a copy, and the framework schedules operations across the two based on what is available. It ships a small set of neural-network layers, an optimizer, quantization, and a conversion path from the dominant checkpoint format, so local fine-tuning of a small model is a realistic use.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision MLX resolves is that a Mac is a unified-memory machine and most array frameworks do not know that. In a CUDA-oriented stack, a model lives in VRAM and any CPU work - tokenizing, preparing a batch, inspecting output - requires an explicit copy back and forth, and the result is a pipeline of transfers that dominates small workloads. Here the array is one allocation that both processors can reach, so the boundary between the eager Python parts and the compiled math effectively disappears, and lazy evaluation then lets the compiler fuse operations across what would have been many separate kernel launches. The second decision is a familiar API: NumPy-style arrays mean existing numerical code ports with small edits rather than a rewrite, and the composable-function style makes transformation of a program natural. The honest limit is scope - this is a local, single-machine framework, so its advantages are exactly the ones a laptop has and its absence of distribution is exactly the one a laptop lacks.</p>
+<h2>Architecture</h2>
+<p>The core is a lazy array type. An operation on an array returns a new node in a graph holding the primitive and its inputs rather than computing immediately, and an <code>eval</code> call - or a <code>value_and_grad</code> call during training - traverses the graph, topologically sorts it, and schedules each primitive onto the best available backend. That scheduling is where the unified-memory design pays off: the Metal backend and the CPU backend share the same buffer, so a graph that interleaves tensor math with Python-side data manipulation does not pay a transfer for each transition, and the framework can put a whole fused sequence on the GPU or keep small operations on the CPU. Gradients are computed by applying a reverse-mode transform to the graph rather than by a recorded tape, so differentiation composes with any composition of the transformation functions. The library exposes a <code>nn</code> module with layers, a <code>optimizers</code> module, common loss functions, quantization primitives, and a conversion utility that reads the dominant checkpoint format and writes local weights, which is what makes an existing small language model trainable on a Mac. Distributed primitives exist for multi-device Macs, but the supported scale is one machine.</p>
+<h2>Ecosystem Position</h2>
+<p>MLX competes with PyTorch and with the JAX entry in this batch for local model development, and compared with JAX it shares the composable-transformation and lazy-evaluation ideas while adding Apple's unified-memory scheduling, which is the entire reason to choose it; compared with PyTorch it wins on a Mac and loses everywhere else. It is an alternative to running a small model on a hosted GPU for experimentation, and rather than a serving engine it is a local development and fine-tuning framework: the inference engines in content/projects/inference-engines/ are where production throughput lives, and compared to them MLX optimizes for a single user on one machine. It overlaps with the model-definition layer in content/projects/frameworks/, which is where you get checkpoints, but not natively as a target here - conversion is a real step. It complements the local desktop tooling in this batch, which serves the same hardware, and its quantization support is what makes a larger model fit in the memory a Mac actually has. For evaluation of a trained checkpoint, the harness entry in this batch is the other half of the loop.</p>
+<h2>Getting Started</h2>
+<p>Install the framework on Apple silicon and evaluate a composed function, which shows the lazy-graph behavior:</p>
+<pre><code class="language-bash">python3 -m pip install mlx
+</code></pre>
+<pre><code class="language-python">import mlx.core as mx
+import mlx.nn as nn
+
+x = mx.random.normal((256, 512))
+model = nn.Sequential(nn.Linear(512, 1024), nn.GELU(), nn.Linear(1024, 10))
+
+def loss_fn(m, x, y):
+    return nn.losses.cross_entropy(m(x), y)
+
+loss, grads = nn.value_and_grad(loss_fn, model)(x, mx.zeros((256,), dtype=mx.int32))
+mx.eval(grads)
+print(loss.item())
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Fine-tuning a small language model on a Mac for a prototype or a personal tool, where a hosted GPU is unnecessary cost and a separate workstation is unavailable.</li>
+<li>Rapid numerical experimentation with a NumPy-style API, where writing the model as composable functions and letting the compiler fuse operations is the point.</li>
+<li>An on-device model destined for a Metal-backed iOS or macOS application, so the prototype and the shipped build share a framework.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Unified memory is used directly: the CPU and GPU share one buffer, so the host-device copies that dominate small CUDA workloads disappear.</li>
+<li>Lazy evaluation plus a composable transformation API, so fusion and differentiation both apply to the program as written rather than to a module tree.</li>
+<li>A familiar NumPy-shaped interface, so numerical code ports with small edits instead of a rewrite.</li>
+<li>Checkpoint conversion and quantization built in, which is what makes adapting an existing small model on a Mac practical rather than theoretical.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The scope is Apple silicon and one machine: no distributed multi-node training, no cluster story, and no reason to use it on an NVIDIA workstation. The ecosystem is the binding constraint - most pretrained tooling, custom kernels, and third-party extensions target the eager PyTorch interface, and the model-definition layer in content/projects/frameworks/ is not natively a target here, so ports cost real work. The API is still moving, which means code written against last quarter's version may need changes. Quantization quality and coverage are narrower than the mature runtimes, and the model formats it handles well are the smaller ones. And the pure-hardware benefit disappears the moment the model is larger than the machine's memory, at which point you need a different tool entirely.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The Apple-silicon branch of the frameworks folder, and the local counterpart to the general training framework and the JAX entry in this batch. Its checkpoints come from content/projects/foundation-models/ through the conversion path rather than a native load, and its training output is what the local serving tools in this batch and the inference engines in content/projects/inference-engines/ would host - with the local runtimes the more natural pairing. The evaluation harness in this batch is the other half of a local experiment loop, and the agent tooling in this batch that can point a model provider at a local endpoint is how you would put a locally fine-tuned model to work. If you are on Linux with an NVIDIA GPU, none of this applies and the framework choices are different; if you are on a Mac, it is the framework whose memory model matches the machine.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/ml-explore/mlx" rel="noopener noreferrer nofollow" target="_blank">GitHub — ml-explore/mlx</a></li>
+<li><a href="https://ml-explore.github.io/mlx/" rel="noopener noreferrer nofollow" target="_blank">MLX documentation</a></li>
+<li><a href="https://github.com/ml-explore/mlx-examples" rel="noopener noreferrer nofollow" target="_blank">MLX examples repository</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (28,582 stars, last commit 2026-09-28, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

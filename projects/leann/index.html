@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LEANN · AI Arsenal</title>
+    <meta name="description" content="Vector index that recomputes embeddings on demand, claiming 97 percent storage savings without accuracy loss" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/leann/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LEANN · AI Arsenal">
+    <meta property="og:description" content="Vector index that recomputes embeddings on demand, claiming 97 percent storage savings without accuracy loss">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/leann/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LEANN · AI Arsenal">
+    <meta name="twitter:description" content="Vector index that recomputes embeddings on demand, claiming 97 percent storage savings without accuracy loss">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LEANN · AI Arsenal","description":"Vector index that recomputes embeddings on demand, claiming 97 percent storage savings without accuracy loss","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/leann/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LEANN</h1><p class="ssg-lede">Vector index that recomputes embeddings on demand, claiming 97 percent storage savings without accuracy loss</p><div class="ssg-body"><h2>Overview</h2>
+<p>LEANN is a vector index that computes embeddings on demand instead of storing them all, which is where the storage saving comes from. The method is graph-based selective recomputation combined with high-degree preserving pruning: the graph keeps the connections needed to find neighbours, and the vectors along pruned edges are regenerated when a search needs them rather than persisted. The project reports 97% storage savings against traditional solutions with no accuracy loss, and published the work as a paper, winning an MLsys best-paper distinction. The stated targets are personal-scale corpora on a laptop: the file system, mail, browser history, chat history from services like WeChat and iMessage, agent conversation archives, live data through MCP, and external knowledge bases at sixty million documents. It exposes itself as a semantic-search MCP service and is MIT licensed.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is index size on personal hardware. A personal RAG index over years of mail and chat is dominated by the embedding vectors, and the two obvious answers - use fewer documents, or accept the disk cost - are both unsatisfying. Recomputing the embeddings that a pruned graph does not store moves the cost from storage to CPU, which is a trade that is nearly free on a machine that is idle and prohibitive on a shared server. That framing also explains the honesty of the claim: it is a laptop-first optimisation, and the accuracy equivalence is the load-bearing assumption rather than a side note.</p>
+<h2>Architecture</h2>
+<p>The index is a graph rather than a flat vector list. High-degree preserving pruning keeps the topology that makes nearest-neighbour traversal work, so the structure that matters survives; the vectors for the pruned-away edges are not written to disk. At query time a search traverses the graph, and where a comparison needs a vector that was not stored, the embedding model recomputes it on demand - which is why a local model is a hard requirement rather than a preference. That same locality is what makes the index a drop-in: it presents a vector-search interface over a graph, so an existing backend can swap the index without changing the query layer. Access is through a native client and an MCP server, which is how the Claude Code integration works.</p>
+<h2>Ecosystem Position</h2>
+<p>LEANN competes with the conventional vector stores in content/projects/data-and-retrieval - qdrant, milvus, lancedb - on a single axis: bytes on disk. Those store every embedding and trade storage for latency, while this trades storage for recompute, so the right answer depends on whether you have idle local compute or a latency-bound server. It overlaps with faiss-style graph indexes, which use the same HNSW-like structure but keep the vectors, and the pruning is what differentiates it. Compared with mempalace in content/projects/agent-systems, which is a memory system rather than an index, LEANN is the substrate such a system could sit on. It complements rather than replaces the embedding models in content/projects/model-layer - it depends on them entirely - and the eval tooling in content/projects/benchmark-and-eval is where the accuracy-equivalence claim should be checked on your own corpus.</p>
+<h2>Getting Started</h2>
+<p>Install the package and its CLI, which brings the local embedding model along. The documented flow indexes a directory and then serves semantic search over MCP:</p>
+<pre><code class="language-bash">pip install leann
+leann index your-directory
+leann mcp
+</code></pre>
+<p>The repository also ships a per-package README for the MCP server with the Claude Code setup, and Python 3.10 through 3.14 are supported on macOS, Linux and Windows.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Personal archive search: index several years of mail or chat on a laptop and search it semantically without a multi-gigabyte index.</li>
+<li>Semantic MCP for a coding agent: give Claude Code retrieval over your notes and documents rather than the basic keyword search it ships with.</li>
+<li>Storage-constrained private index: keep an embedding index on a small machine by accepting recompute latency instead of disk.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The storage claim is structural, not a tuning trick: embeddings are recomputed rather than stored, so the saving scales with corpus size.</li>
+<li>Drop-in index shape, so an existing vector backend can adopt it without rewriting the query layer.</li>
+<li>Native MCP server, which is the shortest path from a local index to a coding agent that can use it.</li>
+<li>MIT licensed with a published paper and an MLsys best-paper distinction, so the method is inspectable rather than a black box.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The accuracy claim is the load-bearing assumption and the project asserts it rather than demonstrating it across corpora: 97% storage saved with no loss is measured on their benchmarks, and index quality on your own data with your own embedding model is worth checking before you trust it. On-demand recomputation adds latency proportional to how much the pruning forced you to recompute, which is a poor trade for a latency-bound server and a good one for an idle laptop. It is research-origin work from a university lab, so the roadmap is public and community-driven rather than a support commitment. It also carries the full weight of the local embedding stack, which is a dependency you would otherwise not have.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval phase entry and the storage-optimisation counterpoint to the full vector databases in the same folder. Read it against qdrant, milvus and lancedb, which store every embedding and are the right answer under latency constraints, and against mempalace in content/projects/agent-systems if your goal is personal memory rather than index efficiency. Its dependency is the embedding layer in content/projects/model-layer, and the retrieval quality it claims should be measured with the eval tooling in content/projects/benchmark-and-eval. For a laptop-first RAG application overall, raglite in the same folder is a more complete pipeline around a conventional index.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/StarTrail-org/LEANN" rel="noopener noreferrer nofollow" target="_blank">GitHub - StarTrail-org/LEANN</a></li>
+<li><a href="https://arxiv.org/abs/2506.08276" rel="noopener noreferrer nofollow" target="_blank">Research paper on arXiv 2506.08276</a></li>
+<li><a href="https://github.com/StarTrail-org/LEANN/blob/main/docs/features.md" rel="noopener noreferrer nofollow" target="_blank">Detailed feature documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

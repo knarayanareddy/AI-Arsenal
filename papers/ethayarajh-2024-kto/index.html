@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KTO: Model Alignment as Prospect Theoretic Optimization · AI Arsenal</title>
+    <meta name="description" content="Aligns models from a single binary 'good/bad' label per example instead of pairwise preferences, using a human-aware loss inspired by prospect theory -- removes the need to collect matched preferred/r" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/ethayarajh-2024-kto/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="KTO: Model Alignment as Prospect Theoretic Optimization · AI Arsenal">
+    <meta property="og:description" content="Aligns models from a single binary 'good/bad' label per example instead of pairwise preferences, using a human-aware loss inspired by prospect theory -- removes the need to collect matched preferred/r">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/ethayarajh-2024-kto/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="KTO: Model Alignment as Prospect Theoretic Optimization · AI Arsenal">
+    <meta name="twitter:description" content="Aligns models from a single binary 'good/bad' label per example instead of pairwise preferences, using a human-aware loss inspired by prospect theory -- removes the need to collect matched preferred/r">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"KTO: Model Alignment as Prospect Theoretic Optimization · AI Arsenal","description":"Aligns models from a single binary 'good/bad' label per example instead of pairwise preferences, using a human-aware loss inspired by prospect theory -- removes the need to collect matched preferred/r","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/ethayarajh-2024-kto/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>KTO: Model Alignment as Prospect Theoretic Optimization</h1><p class="ssg-lede">Aligns models from a single binary 'good/bad' label per example instead of pairwise preferences, using a human-aware loss inspired by prospect theory -- removes the need to collect matched preferred/r</p><div class="ssg-body"><h2>Overview</h2>
+<p>KTO (Kahneman-Tversky Optimization) is a model-alignment method that learns from a single binary judgment per output — was this response desirable or undesirable — rather than from pairwise preferences (A is better than B). Its loss draws on prospect theory's model of how humans weigh gains and losses, so it can align a model without matched preferred/rejected pairs.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Preference data (matched pairs) is the expensive bottleneck of RLHF/DPO pipelines. KTO changes the data contract to cheap thumbs-up/thumbs-down labels, which most products already collect, making alignment far more practical.</li>
+<li><code>practical_applicability: high</code>: it is implemented in mainstream alignment libraries (TRL/HALOs) and directly usable on the binary-feedback data teams naturally have.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>DPO and RLHF need paired comparisons, which are costly and often unavailable. KTO's contribution is showing you can align on <em>unpaired</em> binary labels by defining a human-aware loss (HALO) grounded in Kahneman-Tversky prospect theory: it models the utility of a desirable vs undesirable completion relative to a reference point, with loss aversion built in. The mechanism means each example needs only a good/bad tag, not a competitor, and the objective still shapes the policy toward desirable outputs.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Matched or exceeded DPO across a range of model scales while training on unpaired binary feedback (consult the paper for the comparison tables)</li>
+<li>Showed robustness even under imbalanced or noisier desirable/undesirable data, where paired methods are harder to apply</li>
+</ul>
+<h2>Methodology</h2>
+<p>Collect examples each labeled desirable or undesirable (no pairing needed). Optimize the policy against a reference model using the KTO/HALO loss, which rewards desirable completions and penalizes undesirable ones with prospect-theory weighting. As with DPO, no separate reward model or RL loop is required.</p>
+<h2>Practical Applicability</h2>
+<p>KTO is the alignment method to reach for when you have abundant binary feedback (product thumbs up/down, filter pass/fail) but not curated preference pairs — a common real-world situation. It slots into the same tooling as DPO, so switching is low-cost. Watch data balance and label quality, since the signal per example is coarser than a direct comparison.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Binary labels carry less information than pairwise preferences, so on tasks where high-quality pairs exist, DPO-style methods can still be competitive or preferable. Results depend on label quality and the desirable/undesirable ratio, and prospect-theory hyperparameters need tuning. As with all offline alignment, it optimizes against a reference policy and can be gamed if the reward proxy (the labels) is misaligned with true quality.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Official code is released (ContextualAI/HALOs) and KTO is integrated into Hugging Face TRL, so it is widely reproduced and used. It sits in the direct-alignment family with <code>rafailov-2023-dpo</code>, <code>hong-2024-orpo</code>, and <code>meng-2024-simpo</code>, each trading off data format and objective.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Read with <code>rafailov-2023-dpo</code> (the paired-preference method it relaxes), <code>ouyang-2022-instructgpt</code> and <code>christiano-2017-rlhf</code> (the RLHF lineage). Relevant to training tools in the projects catalog such as <code>openrlhf</code> and <code>ms-swift</code> that implement these objectives.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2402.01306" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2402.01306" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/ContextualAI/HALOs" rel="noopener noreferrer nofollow" target="_blank">Official Code (HALOs)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

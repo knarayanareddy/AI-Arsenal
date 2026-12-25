@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Training Verifiers to Solve Math Word Problems · AI Arsenal</title>
+    <meta name="description" content="The GSM8K paper: released the 8.5K grade-school math benchmark that anchored LLM reasoning evaluation for years, and introduced verifier-guided sampling — train a model to judge candidate solutions, s" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/cobbe-2021-gsm8k/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Training Verifiers to Solve Math Word Problems · AI Arsenal">
+    <meta property="og:description" content="The GSM8K paper: released the 8.5K grade-school math benchmark that anchored LLM reasoning evaluation for years, and introduced verifier-guided sampling — train a model to judge candidate solutions, s">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/cobbe-2021-gsm8k/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Training Verifiers to Solve Math Word Problems · AI Arsenal">
+    <meta name="twitter:description" content="The GSM8K paper: released the 8.5K grade-school math benchmark that anchored LLM reasoning evaluation for years, and introduced verifier-guided sampling — train a model to judge candidate solutions, s">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Training Verifiers to Solve Math Word Problems · AI Arsenal","description":"The GSM8K paper: released the 8.5K grade-school math benchmark that anchored LLM reasoning evaluation for years, and introduced verifier-guided sampling — train a model to judge candidate solutions, s","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/cobbe-2021-gsm8k/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Training Verifiers to Solve Math Word Problems</h1><p class="ssg-lede">The GSM8K paper: released the 8.5K grade-school math benchmark that anchored LLM reasoning evaluation for years, and introduced verifier-guided sampling — train a model to judge candidate solutions, s</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper is doubly foundational. As a dataset release, GSM8K — 8,500 linguistically diverse grade-school math word problems with annotated step-by-step solutions — became the reasoning benchmark every model card reported for years. As a method, it introduced verification: instead of trusting one generated solution, train a verifier model to score correctness, sample ~100 candidates, and return the highest-scored one. That verifier-beats-scale result (a 6B model with verification outperforming a fine-tuned 175B) planted the seed of today's test-time-compute and process-reward-model literature.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>GSM8K anchored the chain-of-thought and reasoning-model era — the headline metric for <code>wei-2022-chain-of-thought</code> and hundreds of successors — and reading it explains both what the benchmark measures and why it eventually saturated</li>
+<li>The verification idea matured into the current frontier: process reward models, best-of-N sampling, and reasoning models trading inference compute for accuracy all descend from this paper's core experiment</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Dataset: 8.5K problems built by crowdworkers under quality controls targeting the "conceptually simple but multi-step" regime where large models still failed, with natural-language solutions (2-8 steps) rather than formulaic templates. Method: generate solutions from a fine-tuned generator, label each by final-answer correctness, train a verifier on these labels, then at test time sample many solutions and select by verifier score — converting extra inference compute into accuracy.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Verification: 6B GPT-3 with a trained verifier and 100 samples outperformed a fine-tuned 175B model on GSM8K — verification exhibited a ~30x effective model-size gain (2021)</li>
+<li>Verifier scaling: verification benefits grew with data and model scale, while pure fine-tuning showed much flatter returns on this task family (2021)</li>
+<li>The dataset itself proved durably discriminative: GSM8K remained the standard reasoning report-card until frontier models saturated it years later (2021-2024)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Generator fine-tuned on the training solutions; verifier trained as token-level value prediction on correctness-labeled generator samples (token-level supervision beat solution-level — an early hint toward process rewards). Test-time: sample N solutions at temperature, rank by verifier, report top-1. Careful ablations over N, verifier size, and joint vs. separate objectives; contamination controlled by novel crowdsourced problems.</p>
+<h2>Practical Applicability</h2>
+<p>The verification pattern is now everyday engineering: best-of-N with a reward model or judge, self-consistency voting, and PRM-guided search are standard accuracy levers whenever inference budget exceeds one sample — the practical lineage of this experiment. GSM8K itself is saturated at the frontier and no longer discriminative there (and widely contaminated), but remains useful for evaluating small models and fine-tunes; its harder successors inherit its role.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Benchmark-side: GSM8K's public presence in web corpora makes contamination a persistent concern — studies with perturbed variants (e.g. GSM-Symbolic) show accuracy drops under trivial rephrasing, questioning how much measured "reasoning" is memorization or surface pattern-matching. Method-side: the verifier judges by final-answer correctness, so it rewards right answers reached by wrong reasoning; process-level supervision (later PRM work) exists precisely to fix this gap.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Dataset and verification results are open and widely reproduced; GSM8K became infrastructure (in every eval harness) and the verification thread grew into process reward models ("Let's Verify Step by Step"), best-of-N/self-consistency practice, and the verifier-guided RL of the reasoning-model era. Harder descendants (MATH, GSM-hard, GSM-Symbolic, competition math) took over the discriminative role as frontier models saturated the original.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The benchmark half anchors <code>wei-2022-chain-of-thought</code> (agents-and-reasoning/) and the math-reasoning line through <code>yang-2024-qwen25-math</code> and <code>shao-2024-deepseekmath</code> (training-and-alignment/); the verification half is the conceptual ancestor of the test-time-compute methods behind <code>deepseek-ai-2025-r1</code>. Complements <code>hendrycks-2020-mmlu</code> (evaluation-and-safety/) as the reasoning-vs-knowledge pair of era-defining benchmarks.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2110.14168" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2110.14168" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/openai/grade-school-math" rel="noopener noreferrer nofollow" target="_blank">Dataset + code (openai/grade-school-math)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

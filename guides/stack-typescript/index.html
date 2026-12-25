@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tools by Stack — Typescript · AI Arsenal</title>
+    <meta name="description" content="Tools in the Arsenal filtered by Stack facet Typescript, with an auto-generated routing table that keeps this page current" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/stack-typescript/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Tools by Stack — Typescript · AI Arsenal">
+    <meta property="og:description" content="Tools in the Arsenal filtered by Stack facet Typescript, with an auto-generated routing table that keeps this page current">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/stack-typescript/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Tools by Stack — Typescript · AI Arsenal">
+    <meta name="twitter:description" content="Tools in the Arsenal filtered by Stack facet Typescript, with an auto-generated routing table that keeps this page current">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tools by Stack — Typescript · AI Arsenal","description":"Tools in the Arsenal filtered by Stack facet Typescript, with an auto-generated routing table that keeps this page current","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/stack-typescript/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Tools by Stack — Typescript</h1><p class="ssg-lede">Tools in the Arsenal filtered by Stack facet Typescript, with an auto-generated routing table that keeps this page current</p><div class="ssg-body"><h2>Overview</h2>
+<p>The shortlist for a TypeScript or Node codebase, filtered to what runs in the same runtime as your service. The defining constraint is that the calling language is fixed, which rules out Python-native tooling and makes edge and serverless limits part of the decision.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Sharing a runtime with the service is usually worth more than a feature difference, because it removes a process boundary and a deployment artefact. Grouping by stack surfaces the constraint honestly, including the edge and serverless limits that rule out options a normal Node deployment would accept.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Every entry runs in the same runtime as a Node service, so no second language enters the build.</li>
+<li>Edge and serverless compatibility is stated, since bundle-size and duration limits exclude options a normal deploy accepts.</li>
+<li>Client-library upgrade behaviour is flagged where an upstream API change can land in your application code unnoticed.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Each entry records the runtime it requires and its edge compatibility, because those constraints eliminate options before any feature comparison. The page is generated from the stack and audience frontmatter facets, so a tool that changes runtime support is reflected in its entry.</p>
+<h2>Getting Started</h2>
+<p>Pick a tool from the table below and validate it with a small proof of concept before adoption.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: you are building a TypeScript service and need tooling that shares the runtime rather than crossing a process boundary.</li>
+<li><strong>Scenario</strong>: you are choosing between an npm library and a Python sidecar and want the operational difference for a Node deployment.</li>
+<li><strong>Scenario</strong>: you need streaming in a web or edge runtime and need to know which options are compatible with edge constraints.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Filters to what runs in the same runtime as a Node service, avoiding a sidecar you did not ask for.</li>
+<li>Makes edge and serverless constraints visible, since bundle-size and duration limits rule out options a normal deploy accepts.</li>
+<li>Notes that provider type errors only surface at build time if the SDK tracks the change.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>TypeScript tooling runs wherever Node runs, which is the main argument for it and also the main constraint: native addons and CPU-bound work are awkward.</li>
+<li>Edge and serverless runtimes impose bundle-size and duration limits that quietly rule out options a normal Node deployment would accept.</li>
+<li>Types are generated at build time, so an API change in an upstream provider surfaces as a type error only if the SDK tracks it; otherwise it surfaces at runtime.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Link a TypeScript-native option here from any entry where the JS client is the documented path.</li>
+<li>When an SDK changes its streaming contract, flag it here as well as in the tool entry, because the upgrade lands in application code.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li>Linked tool entries in the table below carry the authoritative detail</li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>This page is a maintained routing surface; the tool table below is auto-refreshed and is not a popularity ranking.</p>
+<p>| Tool | Phase | Jobs | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| <a href="../orchestration/agents-anywhere.md" rel="noopener noreferrer nofollow" target="_blank">Agents-Anywhere</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
+| <a href="../dx-and-tooling/ai-engineering-from-scratch.md" rel="noopener noreferrer nofollow" target="_blank">AI Engineering From Scratch</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, rust, typescript | recommended |
+| <a href="../data-ingestion/aisheets.md" rel="noopener noreferrer nofollow" target="_blank">Hugging Face AI Sheets</a> | data ingestion | data-labeling, prototyping | open-source | Yes | Yes | Yes | typescript | watching |
+| <a href="../dx-and-tooling/amp.md" rel="noopener noreferrer nofollow" target="_blank">Amp</a> | dx and tooling | prototyping, orchestration | freemium | Yes | No | No | typescript | solid-choice |
+| <a href="../orchestration/anything-llm-tool.md" rel="noopener noreferrer nofollow" target="_blank">AnythingLLM</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | best-in-class |
+| <a href="../orchestration/arcade-ai.md" rel="noopener noreferrer nofollow" target="_blank">Arcade</a> | orchestration | orchestration, security-and-guardrails | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../orchestration/atomic-agent-tool.md" rel="noopener noreferrer nofollow" target="_blank">Atomic Agent</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
+| <a href="../dx-and-tooling/baml.md" rel="noopener noreferrer nofollow" target="_blank">BAML</a> | dx and tooling | structured-output | open-source | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../dx-and-tooling/basedash.md" rel="noopener noreferrer nofollow" target="_blank">Basedash</a> | dx and tooling | structured-output | paid | No | No | No | typescript | watching |
+| <a href="../orchestration/beeai-framework.md" rel="noopener noreferrer nofollow" target="_blank">BeeAI Framework</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../data-ingestion/browserbase.md" rel="noopener noreferrer nofollow" target="_blank">Browserbase</a> | data ingestion | web-scraping | open-source | Yes | No | No | typescript | watching |
+| <a href="../dx-and-tooling/chainlit.md" rel="noopener noreferrer nofollow" target="_blank">Chainlit</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, typescript | use-with-caution |
+| <a href="../dx-and-tooling/chrome-devtools-mcp.md" rel="noopener noreferrer nofollow" target="_blank">Chrome DevTools MCP</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../dx-and-tooling/claude-artifact-player.md" rel="noopener noreferrer nofollow" target="_blank">Claude Artifact Player</a> | dx and tooling | structured-output | freemium | Yes | No | No | typescript | watching |
+| <a href="../dx-and-tooling/claude-code.md" rel="noopener noreferrer nofollow" target="_blank">Claude Code</a> | dx and tooling | prototyping | usage-based | No | No | No | typescript | best-in-class |
+| <a href="../dx-and-tooling/cline.md" rel="noopener noreferrer nofollow" target="_blank">Cline</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../serving-and-deployment/cloudflare-ai-gateway.md" rel="noopener noreferrer nofollow" target="_blank">Cloudflare AI Gateway</a> | serving and deployment | production-serving, deployment, monitoring | freemium | Yes | No | No | typescript | recommended |
+| <a href="../data-ingestion/cloudflare-ai-search.md" rel="noopener noreferrer nofollow" target="_blank">Cloudflare AI Search</a> | data ingestion | vector-search, web-scraping | freemium | Yes | No | No | typescript | solid-choice |
+| <a href="../serving-and-deployment/cloudflare-workers-ai.md" rel="noopener noreferrer nofollow" target="_blank">Cloudflare Workers AI</a> | serving and deployment | production-serving | usage-based | Yes | No | No | typescript | solid-choice |
+| <a href="../dx-and-tooling/codex-plugin-cc.md" rel="noopener noreferrer nofollow" target="_blank">Codex Plugin for Claude Code</a> | dx and tooling | prototyping | freemium | Yes | No | Yes | typescript | recommended |
+| <a href="../orchestration/commonly.md" rel="noopener noreferrer nofollow" target="_blank">commonly</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
+| <a href="../orchestration/composio.md" rel="noopener noreferrer nofollow" target="_blank">Composio</a> | orchestration | orchestration | freemium | Yes | No | Yes | python, typescript | watching |
+| <a href="../dx-and-tooling/continue-dev.md" rel="noopener noreferrer nofollow" target="_blank">Continue</a> | dx and tooling | prototyping | freemium | Yes | Yes | Yes | typescript | recommended |
+| <a href="../dx-and-tooling/copilotkit-tool.md" rel="noopener noreferrer nofollow" target="_blank">CopilotKit</a> | dx and tooling | orchestration | open-source | Yes | Yes | Yes | typescript | best-in-class |
+| <a href="../dx-and-tooling/corsair.md" rel="noopener noreferrer nofollow" target="_blank">Corsair</a> | dx and tooling | orchestration, security-and-guardrails | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../serving-and-deployment/csghub.md" rel="noopener noreferrer nofollow" target="_blank">CSGHub</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | typescript, go, python | recommended |
+| <a href="../dx-and-tooling/cursor.md" rel="noopener noreferrer nofollow" target="_blank">Cursor</a> | dx and tooling | prototyping | freemium | Yes | No | No | typescript | recommended |
+| <a href="../dx-and-tooling/dbhub.md" rel="noopener noreferrer nofollow" target="_blank">dbhub</a> | dx and tooling | production-serving | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../orchestration/docsgpt.md" rel="noopener noreferrer nofollow" target="_blank">DocsGPT</a> | orchestration | orchestration, vector-search | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| <a href="../dx-and-tooling/dropstone-3.md" rel="noopener noreferrer nofollow" target="_blank">Dropstone 3</a> | dx and tooling | orchestration, prototyping | freemium | Yes | No | No | typescript | watching |
+| <a href="../orchestration/dust.md" rel="noopener noreferrer nofollow" target="_blank">Dust</a> | orchestration | orchestration, vector-search | freemium | Yes | No | No | typescript | solid-choice |
+| <a href="../orchestration/e2b.md" rel="noopener noreferrer nofollow" target="_blank">E2B</a> | orchestration | orchestration | usage-based | Yes | Yes | Yes | typescript, python, go | recommended |
+| <a href="../dx-and-tooling/factory.md" rel="noopener noreferrer nofollow" target="_blank">Factory</a> | dx and tooling | prototyping, orchestration | freemium | Yes | No | No | typescript | solid-choice |
+| <a href="../data-ingestion/firecrawl-tool.md" rel="noopener noreferrer nofollow" target="_blank">Firecrawl</a> | data ingestion | web-scraping | freemium | Yes | Yes | Yes | typescript | recommended |
+| <a href="../serving-and-deployment/fireworks-ai.md" rel="noopener noreferrer nofollow" target="_blank">Fireworks AI</a> | serving and deployment | production-serving | usage-based | No | No | No | python, typescript | solid-choice |
+| <a href="../orchestration/flowise.md" rel="noopener noreferrer nofollow" target="_blank">Flowise</a> | orchestration | orchestration, prototyping | open-source | Yes | Yes | Yes | typescript | use-with-caution |
+| <a href="../dx-and-tooling/gemini-cli.md" rel="noopener noreferrer nofollow" target="_blank">Gemini CLI</a> | dx and tooling | prototyping | freemium | Yes | No | Yes | typescript | recommended |
+| <a href="../orchestration/genkit-tool.md" rel="noopener noreferrer nofollow" target="_blank">Firebase Genkit</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript, go, python | recommended |
+| <a href="../dx-and-tooling/github-copilot.md" rel="noopener noreferrer nofollow" target="_blank">GitHub Copilot</a> | dx and tooling | prototyping | freemium | Yes | No | No | typescript, python, polyglot | solid-choice |
+| <a href="../orchestration/harness-sdk.md" rel="noopener noreferrer nofollow" target="_blank">Harness SDK</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../orchestration/hatchet.md" rel="noopener noreferrer nofollow" target="_blank">Hatchet</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | go, python, typescript | solid-choice |
+| <a href="../serving-and-deployment/hf-inference-endpoints.md" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Inference Endpoints</a> | serving and deployment | deployment, production-serving | usage-based | Yes | No | No | python, typescript | recommended |
+| <a href="../evaluation-and-observability/humanloop.md" rel="noopener noreferrer nofollow" target="_blank">Humanloop</a> | evaluation and observability | prompt-management, evaluation | paid | No | No | No | python, typescript | solid-choice |
+| <a href="../orchestration/inngest.md" rel="noopener noreferrer nofollow" target="_blank">Inngest</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | No | typescript, python, go | solid-choice |
+| <a href="../dx-and-tooling/instructor.md" rel="noopener noreferrer nofollow" target="_blank">Instructor</a> | dx and tooling | structured-output | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
+| <a href="../dx-and-tooling/jan.md" rel="noopener noreferrer nofollow" target="_blank">Jan</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript, rust | solid-choice |
+| <a href="../evaluation-and-observability/judgeval.md" rel="noopener noreferrer nofollow" target="_blank">Judgment</a> | evaluation and observability | evaluation, tracing, monitoring | freemium | Yes | No | No | python, typescript | solid-choice |
+| <a href="../evaluation-and-observability/laminar.md" rel="noopener noreferrer nofollow" target="_blank">Laminar</a> | evaluation and observability | tracing, monitoring, evaluation | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
+| <a href="../orchestration/langchain-tool.md" rel="noopener noreferrer nofollow" target="_blank">LangChain</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
+| <a href="../orchestration/langflow.md" rel="noopener noreferrer nofollow" target="_blank">Langflow</a> | orchestration | orchestration, prototyping | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| <a href="../dx-and-tooling/langfuse-prompts.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse Prompts</a> | dx and tooling | prompt-management | freemium | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a> | evaluation and observability | evaluation, tracing, monitoring | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../dx-and-tooling/langsmith-hub.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith Hub</a> | dx and tooling | prompt-management | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../evaluation-and-observability/langwatch.md" rel="noopener noreferrer nofollow" target="_blank">LangWatch</a> | evaluation and observability | evaluation, tracing | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| <a href="../evaluation-and-observability/latitude.md" rel="noopener noreferrer nofollow" target="_blank">Latitude</a> | evaluation and observability | evaluation, tracing, monitoring | freemium | Yes | Yes | Yes | typescript | solid-choice |
+| <a href="../orchestration/llama-index.md" rel="noopener noreferrer nofollow" target="_blank">LlamaIndex</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
+| <a href="../serving-and-deployment/llmgateway.md" rel="noopener noreferrer nofollow" target="_blank">LLM Gateway</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | typescript | solid-choice |
+| <a href="../dx-and-tooling/lm-studio.md" rel="noopener noreferrer nofollow" target="_blank">LM Studio</a> | dx and tooling | prototyping | freemium | Yes | Yes | No | typescript, cpp | recommended |
+| <a href="../orchestration/mastra-tool.md" rel="noopener noreferrer nofollow" target="_blank">Mastra</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../dx-and-tooling/mcp-use.md" rel="noopener noreferrer nofollow" target="_blank">mcp-use</a> | dx and tooling | prototyping, orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
+| <a href="../orchestration/mem0.md" rel="noopener noreferrer nofollow" target="_blank">Mem0</a> | orchestration | memory-management | freemium | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../orchestration/n8n.md" rel="noopener noreferrer nofollow" target="_blank">n8n</a> | orchestration | orchestration, prototyping | self-hostable | Yes | Yes | Yes | typescript | recommended |
+| <a href="../orchestration/nod.md" rel="noopener noreferrer nofollow" target="_blank">Nod</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
+| <a href="../dx-and-tooling/open-webui.md" rel="noopener noreferrer nofollow" target="_blank">Open WebUI</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
+| <a href="../orchestration/openagents.md" rel="noopener noreferrer nofollow" target="_blank">OpenAgents</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
+| <a href="../model-layer/openrouter.md" rel="noopener noreferrer nofollow" target="_blank">OpenRouter</a> | model layer | production-serving, prototyping | usage-based | Yes | No | No | typescript, python, polyglot | recommended |
+| <a href="../dx-and-tooling/openui.md" rel="noopener noreferrer nofollow" target="_blank">OpenUI</a> | dx and tooling | prototyping, structured-output | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| <a href="../dx-and-tooling/orca.md" rel="noopener noreferrer nofollow" target="_blank">Orca</a> | dx and tooling | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
+| <a href="../orchestration/orkas.md" rel="noopener noreferrer nofollow" target="_blank">Orkas</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
+| <a href="../data-ingestion/pinecone.md" rel="noopener noreferrer nofollow" target="_blank">Pinecone</a> | data ingestion | vector-search | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../data-ingestion/playwright.md" rel="noopener noreferrer nofollow" target="_blank">Playwright</a> | data ingestion | web-scraping | open-source | Yes | Yes | Yes | typescript, python | recommended |
+| <a href="../serving-and-deployment/portkey.md" rel="noopener noreferrer nofollow" target="_blank">Portkey</a> | serving and deployment | prompt-management, monitoring | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../evaluation-and-observability/promptfoo.md" rel="noopener noreferrer nofollow" target="_blank">promptfoo</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../dx-and-tooling/promptlayer.md" rel="noopener noreferrer nofollow" target="_blank">PromptLayer</a> | dx and tooling | prompt-management | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../dx-and-tooling/prompty.md" rel="noopener noreferrer nofollow" target="_blank">Prompty</a> | dx and tooling | prompt-management, evaluation, prototyping | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
+| <a href="../data-ingestion/puppeteer.md" rel="noopener noreferrer nofollow" target="_blank">Puppeteer</a> | data ingestion | web-scraping | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../dx-and-tooling/qursor.md" rel="noopener noreferrer nofollow" target="_blank">Qursor</a> | dx and tooling | orchestration, structured-output | freemium | Yes | No | No | typescript | watching |
+| <a href="../dx-and-tooling/qwen-code.md" rel="noopener noreferrer nofollow" target="_blank">Qwen Code</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | solid-choice |
+| <a href="../evaluation-and-observability/rebuff.md" rel="noopener noreferrer nofollow" target="_blank">Rebuff</a> | evaluation and observability | security-and-guardrails | open-source | Yes | Yes | Yes | python, typescript | use-with-caution |
+| <a href="../serving-and-deployment/replicate.md" rel="noopener noreferrer nofollow" target="_blank">Replicate</a> | serving and deployment | deployment, production-serving | usage-based | No | No | No | python, typescript | solid-choice |
+| <a href="../dx-and-tooling/repomix.md" rel="noopener noreferrer nofollow" target="_blank">Repomix</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../orchestration/rowboat.md" rel="noopener noreferrer nofollow" target="_blank">rowboat</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../orchestration/scalekit.md" rel="noopener noreferrer nofollow" target="_blank">Scalekit AgentKit</a> | orchestration | orchestration, security-and-guardrails | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../evaluation-and-observability/superlog.md" rel="noopener noreferrer nofollow" target="_blank">Superlog</a> | evaluation and observability | monitoring, tracing | freemium | Yes | No | No | typescript | watching |
+| <a href="../data-ingestion/tabstack.md" rel="noopener noreferrer nofollow" target="_blank">Tabstack</a> | data ingestion | web-scraping | freemium | Yes | No | No | typescript | watching |
+| <a href="../dx-and-tooling/tencentdb-agent-memory.md" rel="noopener noreferrer nofollow" target="_blank">TencentDB Agent Memory</a> | dx and tooling | memory-management | open-source | Yes | Yes | Yes | typescript | watching |
+| <a href="../orchestration/trigger-dev.md" rel="noopener noreferrer nofollow" target="_blank">Trigger.dev</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | typescript, python | solid-choice |
+| <a href="../serving-and-deployment/vercel.md" rel="noopener noreferrer nofollow" target="_blank">Vercel</a> | serving and deployment | deployment, production-serving | freemium | Yes | No | No | typescript | best-in-class |
+| <a href="../serving-and-deployment/vercel-ai-gateway.md" rel="noopener noreferrer nofollow" target="_blank">Vercel AI Gateway</a> | serving and deployment | production-serving, deployment, orchestration | usage-based | Yes | No | No | typescript | solid-choice |
+| <a href="../orchestration/voltagent.md" rel="noopener noreferrer nofollow" target="_blank">VoltAgent</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
+| <a href="../orchestration/windmill.md" rel="noopener noreferrer nofollow" target="_blank">Windmill</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | python, typescript, go | solid-choice |
+| <a href="../dx-and-tooling/windsurf.md" rel="noopener noreferrer nofollow" target="_blank">Windsurf</a> | dx and tooling | prototyping | freemium | Yes | No | No | typescript | solid-choice |
+| <a href="../data-ingestion/xquik.md" rel="noopener noreferrer nofollow" target="_blank">Xquik</a> | data ingestion | web-scraping | usage-based | No | No | No | typescript | use-with-caution |
+| <a href="../orchestration/zep.md" rel="noopener noreferrer nofollow" target="_blank">Zep</a> | orchestration | memory-management | usage-based | Yes | Yes | Yes | python, typescript | recommended |</p>
+</div></article></div>
+  </body>
+</html>

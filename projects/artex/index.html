@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARTEX · AI Arsenal</title>
+    <meta name="description" content="Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/artex/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ARTEX · AI Arsenal">
+    <meta property="og:description" content="Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/artex/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ARTEX · AI Arsenal">
+    <meta name="twitter:description" content="Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ARTEX · AI Arsenal","description":"Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/artex/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ARTEX</h1><p class="ssg-lede">Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence</p><div class="ssg-body"><h2>Overview</h2>
+<p>ARTEX is a self-hosted, LLM-driven penetration-testing platform. It is built around a planner that decomposes a goal into intents, worker agents that execute real security tools, and two linked graphs: one recording what is known about the target and one tracking test progress. Every finding can carry the captured request and response that justify it, and autonomous actions pass through scope rules, approval gates, and budgets.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It treats evidence and scope as platform primitives instead of adding a chat interface to a scanner.</li>
+<li>The planner-worker loop with durable attack chains fills a gap between single-shot security agents and manual pentest toolchains.</li>
+<li>Self-hosting and multiple model-provider workers let teams keep sensitive target data inside their own environment.</li>
+</ul>
+<h2>Architecture</h2>
+<p>A Go service orchestrates a planner and worker pool against an exploration graph and an asset graph. The planner breaks a goal into intents, dispatches work to workers with access to real security tools, and writes outcomes back into the graphs so later steps can reuse assets, credentials, and attack chains. Worker memory, scope rules, approval gates, and budgets live in the control plane; evidence records link findings to HTTP traffic and affected assets. Docker Compose packages the platform and its supporting services.</p>
+<h2>Ecosystem Position</h2>
+<p>ARTEX overlaps Decepticon as an autonomous red-team platform, but ARTEX is organized around dual graphs and evidence-linked findings, while Decepticon offers a CLI and Docker stack with an optional knowledge graph. Compared with a traditional scanner, ARTEX adds planning and adaptive chains; compared with a general agent framework, it is domain-specific and enforces pentest workflow controls. It is not a substitute for a qualified human tester or a legal authorization process.</p>
+<h2>Getting Started</h2>
+<p>Clone the repository and follow the one-click install guide or Docker Compose setup; configure model providers and the target scope, then define an engagement goal. Run a small lab target first, verify that findings carry request and response evidence, and tune approval gates and budgets before touching production-authorized ranges. Review the security and configuration docs before exposing the platform to a network.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Authorized external assessment</strong>: run a scoped engagement where the planner explores the target and workers collect evidence for each finding.</li>
+<li><strong>Lab training</strong>: practice multi-step attack chains in a controlled environment with budgets and approval gates visible.</li>
+<li><strong>Evidence-backed reporting</strong>: export findings that reference the exact asset and HTTP exchange behind each claim.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Evidence-linked findings and dual graphs make results auditable rather than narrative-only.</li>
+<li>Self-hosted, model-agnostic architecture with scope, approval, and budget controls.</li>
+<li>Active AGPL-3.0 project with a clear planner-worker design and install guide.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Automated offensive activity can cause outages, trigger legal issues, or violate third-party terms if scope is misconfigured; authorization and guardrails are mandatory, not optional.</li>
+<li>The platform is young and its LLM planner can make unsafe or inefficient choices; review budgets, logs, and tool allowlists before unattended runs.</li>
+<li>AGPL-3.0 affects redistribution and hosted-service obligations, and the heavy Compose stack needs operational care; the Arsenal did not run an engagement against it.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>ARTEX belongs in the agent-systems phase beside Decepticon and security-oriented agent projects. It is relevant when the question is how to coordinate autonomous offensive security work with evidence and scope controls, not when choosing a general-purpose agent framework. Pair it with sandbox and policy tooling from the catalog.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/BaaRai/ARTEX" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md" rel="noopener noreferrer nofollow" target="_blank">ARTEX install guide</a></li>
+<li><a href="https://github.com/BaaRai/ARTEX/blob/main/SECURITY.md" rel="noopener noreferrer nofollow" target="_blank">Security policy</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

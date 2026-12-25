@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billion-scale similarity search with GPUs · AI Arsenal</title>
+    <meta name="description" content="The FAISS paper — GPU-accelerated similarity search with product quantization that made billion-vector nearest-neighbor search practical, underpinning large-scale retrieval and vector-store backends" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/johnson-2017-faiss/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Billion-scale similarity search with GPUs · AI Arsenal">
+    <meta property="og:description" content="The FAISS paper — GPU-accelerated similarity search with product quantization that made billion-vector nearest-neighbor search practical, underpinning large-scale retrieval and vector-store backends">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/johnson-2017-faiss/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Billion-scale similarity search with GPUs · AI Arsenal">
+    <meta name="twitter:description" content="The FAISS paper — GPU-accelerated similarity search with product quantization that made billion-vector nearest-neighbor search practical, underpinning large-scale retrieval and vector-store backends">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Billion-scale similarity search with GPUs · AI Arsenal","description":"The FAISS paper — GPU-accelerated similarity search with product quantization that made billion-vector nearest-neighbor search practical, underpinning large-scale retrieval and vector-store backends","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/johnson-2017-faiss/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Billion-scale similarity search with GPUs</h1><p class="ssg-lede">The FAISS paper — GPU-accelerated similarity search with product quantization that made billion-vector nearest-neighbor search practical, underpinning large-scale retrieval and vector-store backends</p><div class="ssg-body"><h2>Overview</h2>
+<p>This is the paper behind FAISS, the similarity-search library that a large share of the catalog's retrieval systems and vector stores rely on. Its contribution is making nearest-neighbor search feasible at billion-vector scale by (1) compressing vectors with product quantization so they fit in memory, (2) partitioning the space with an inverted file so only a fraction of vectors are scanned per query, and (3) implementing the whole pipeline — especially the k-nearest selection — efficiently on GPUs. Where <a href="./malkov-2016-hnsw.md" rel="noopener noreferrer nofollow" target="_blank">HNSW</a> is the dominant graph index, FAISS's IVF-PQ family is the dominant <em>quantization</em> approach, and the two represent the main axes of production ANN.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>FAISS is a foundational retrieval building block: many vector databases embed it or its index types, and it is the default for large offline similarity workloads (dedup, clustering, embedding search).</li>
+<li>It grounds the memory side of vector search that HNSW alone does not solve: product quantization is how you fit billions of vectors in limited RAM, at a tunable recall cost.</li>
+<li><code>practical_applicability: high</code> — you use FAISS directly for large-scale embedding search and indirectly whenever a vector store exposes IVF/PQ index types.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper combines three ideas into a system. Product quantization (PQ) splits each vector into sub-vectors and quantizes each against a small codebook, so a high-dimensional float vector is stored as a handful of bytes — massive memory compression with approximate distance computation. An inverted file (IVF) clusters the dataset (e.g. via k-means) and, at query time, searches only the nearest few clusters, cutting the number of candidate comparisons. The paper's distinct engineering contribution is doing this on GPUs: a novel, GPU-friendly k-selection algorithm to find the top-k smallest distances efficiently (the usual bottleneck), plus careful memory layout, achieving order-of-magnitude speedups over CPU baselines. Together, IVF-PQ on GPU makes billion-scale search tractable with controllable recall.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Constructed a k-NN graph over 1 billion vectors in about 12 hours on 4 GPUs (2017), far faster than prior CPU-based approaches</li>
+<li>Reported large speedups (roughly an order of magnitude) over the best prior GPU similarity-search results, with high recall on standard billion-scale benchmarks (SIFT1B/Deep1B)</li>
+<li>Demonstrated that PQ compression allows billion-vector datasets to reside in GPU/host memory at a controllable recall tradeoff</li>
+<li>Numbers are 2017 hardware-specific; the durable significance is FAISS itself, which became a standard retrieval component and index toolkit rather than any single benchmark figure.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors implemented IVF-PQ indexing with GPU kernels for distance computation and a WarpSelect-style k-selection routine, and benchmarked on SIFT1M/1B and Deep1B for recall@k versus throughput and index build time, comparing against CPU FAISS and prior GPU methods. Ablations covered the number of IVF cells probed (<code>nprobe</code>) and PQ code sizes, quantifying the recall/speed/memory frontier. The open-source FAISS library packages these indexes and remains the reference implementation.</p>
+<h2>Practical Applicability</h2>
+<p>FAISS is a workhorse. Use it directly for large offline jobs — searching, clustering, or deduplicating tens of millions to billions of embeddings — where a full vector database is unnecessary. Key levers: choose an index type by scale (flat/exact for small sets; IVF-PQ or IVF-Flat for large; HNSW for in-memory graph search, which FAISS also implements); tune <code>nprobe</code> for the recall/latency tradeoff; and pick PQ code size for the memory/recall tradeoff. When a managed vector store exposes IVF/PQ parameters, this paper explains what they mean.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>FAISS is a library, not a database: it does not provide persistence, filtering, replication, or an API out of the box — those come from vector databases built around it or similar indexes.</li>
+<li>Product quantization is lossy; aggressive compression lowers recall, so high-recall requirements limit how much you can compress.</li>
+<li>Getting the best performance requires GPU expertise and parameter tuning; naive use can underperform simpler in-memory graph indexes for mid-sized data.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>FAISS is heavily used and reproduced; it is embedded in or referenced by many vector stores and is a standard research baseline. It complements graph indexing (<a href="./malkov-2016-hnsw.md" rel="noopener noreferrer nofollow" target="_blank">HNSW</a>, which FAISS also implements) and precedes disk-based large-scale indexes (DiskANN). It indexes embeddings produced by dense retrievers such as <a href="./karpukhin-2020-dpr.md" rel="noopener noreferrer nofollow" target="_blank">DPR</a> and sentence encoders like <a href="./reimers-2019-sentence-bert.md" rel="noopener noreferrer nofollow" target="_blank">Sentence-BERT</a>.</p>
+<h2>Relation to the Arsenal</h2>
+<ul>
+<li>Foundational retrieval infrastructure behind the catalog's vector-search tools and large-scale RAG pipelines.</li>
+<li>Pairs with <a href="./malkov-2016-hnsw.md" rel="noopener noreferrer nofollow" target="_blank">HNSW</a> (the graph-index axis of ANN) and with embedding papers like <a href="./karpukhin-2020-dpr.md" rel="noopener noreferrer nofollow" target="_blank">DPR</a> and <a href="./reimers-2019-sentence-bert.md" rel="noopener noreferrer nofollow" target="_blank">Sentence-BERT</a> that generate the vectors it searches.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1702.08734" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract</a></li>
+<li><a href="https://arxiv.org/pdf/1702.08734" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+<li><a href="https://github.com/facebookresearch/faiss" rel="noopener noreferrer nofollow" target="_blank">FAISS (facebookresearch/faiss)</a></li>
+<li><a href="https://ieeexplore.ieee.org/document/8733051" rel="noopener noreferrer nofollow" target="_blank">IEEE version</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

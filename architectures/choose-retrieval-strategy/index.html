@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dense vs Sparse vs Hybrid Retrieval: How Should You Actually Find the Right Chunks? · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-retrieval-strategy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dense vs Sparse vs Hybrid Retrieval: How Should You Actually Find the Right Chunks? · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-retrieval-strategy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Dense vs Sparse vs Hybrid Retrieval: How Should You Actually Find the Right Chunks? · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dense vs Sparse vs Hybrid Retrieval: How Should You Actually Find the Right Chunks? · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-retrieval-strategy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Dense vs Sparse vs Hybrid Retrieval: How Should You Actually Find the Right Chunks?</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Most RAG quality problems are retrieval problems wearing a generation costume: the model answers badly because the right chunk never made it into the context. This decision is about <em>how</em> you find candidate chunks, and it is a spectrum, not a fork — dense, sparse, and hybrid sit on a line from "match on meaning" to "match on exact tokens" to "do both and reconcile." The mistake that dominates real systems is picking one method by reputation (usually dense, because embeddings feel modern) and never measuring the query types where it silently fails.</p>
+<h2>The Decision</h2>
+<p>Choose based on what your queries actually contain, measured on a real query log — not on which method is fashionable. <strong>Dense</strong> retrieval matches meaning and is the right default for natural-language questions over prose, but it systematically fails on exact tokens (codes, identifiers, citations, rare names), where it returns plausible-but-wrong neighbors instead of admitting no match. <strong>Sparse</strong> (BM25) matches exact terms, is nearly free, works on day one, and is unbeatable on identifier-heavy corpora, but scores a perfect paraphrase with no shared words as zero. <strong>Hybrid</strong> runs both, fuses the results (Reciprocal Rank Fusion is the standard, weight-free starting point), and optionally reranks the merged top-k with a cross-encoder — this is the pragmatic default for any general corpus, because real query logs are almost always a mix and hybrid covers each method's blind spot. The reranker is the highest-leverage addition to any of the three, because it improves the precision of exactly the top-k the generator consumes.</p>
+<h2>Decision Framework</h2>
+<p>The <code>decision_tree</code> in this entry's frontmatter encodes the full logic. In plain language:</p>
+<ol>
+<li><strong>Build a labeled retrieval eval set first.</strong> Recall@k per method on real queries settles this decision faster and more reliably than any argument. Without it you are guessing.</li>
+<li><strong>Profile the query mix.</strong> Exact-token-dominated (codes, IDs, citations) → start sparse. Paraphrase-dominated (natural-language questions) → start dense. Genuinely mixed (most corpora) → hybrid with RRF fusion.</li>
+<li><strong>Attack top-k precision with a reranker.</strong> If the right chunks are being retrieved but ranked below the cutoff the generator sees, add a cross-encoder or LLM reranker on the merged candidates — this is often a bigger win than switching base method.</li>
+<li><strong>Keep the eval set in CI</strong> so a chunking change, an embedding-model swap, or an index-config drift can't silently regress recall.</li>
+</ol>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Dense.</strong> An embedding model maps query and chunks into a shared vector space; nearest-neighbor search (typically HNSW) returns the closest chunks. Its power is vocabulary-independence — a question and its answer retrieve even with no shared words. Its structural weakness is that rare, information-dense tokens (an error code, a function name) get averaged into a dense vector and lose their discriminative power, so dense retrieval is confidently wrong exactly where exact matching matters. Depends on <a href="./choose-embedding-model.md" rel="noopener noreferrer nofollow" target="_blank">choose-embedding-model</a> and <a href="./choose-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">choose-vector-db</a>.</p>
+<p><strong>Sparse (BM25).</strong> An inverted index scores documents by term frequency and inverse document frequency, upweighting rare terms. It is interpretable (you can see which terms matched), needs no training or embedding pipeline, and is the correct baseline every RAG system should measure against before concluding it needs embeddings. Mature engines like <a href="../../tools/data-ingestion/elasticsearch.md" rel="noopener noreferrer nofollow" target="_blank">Elasticsearch</a>/OpenSearch (or even SQLite FTS) run it in single-digit milliseconds.</p>
+<p><strong>Hybrid (fusion + rerank).</strong> Run dense and sparse in parallel, merge with Reciprocal Rank Fusion (which needs no score calibration between the two very different score scales), then rerank the merged top-k with a cross-encoder or LLM reranker that scores each query-chunk pair jointly rather than independently. Vector stores like <a href="../../projects/data-and-retrieval/weaviate.md" rel="noopener noreferrer nofollow" target="_blank">Weaviate</a> and <a href="../../projects/data-and-retrieval/qdrant.md" rel="noopener noreferrer nofollow" target="_blank">Qdrant</a> support dense+sparse natively, and hosted rerankers such as <a href="../../tools/model-layer/cohere.md" rel="noopener noreferrer nofollow" target="_blank">Cohere</a> Rerank slot in with a single call. The cost is latency (a second path plus a rerank pass); the payoff is robustness across query types and sharply better top-k precision.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Defaulting to dense and never testing BM25.</strong> On code/identifier/citation-heavy corpora, keyword search frequently wins outright and is nearly free to compare against.</li>
+<li><strong>Adopting hybrid+rerank before measuring a single method fails.</strong> Hybrid multiplies operational surface area; justify it with a recall number, not a hunch.</li>
+<li><strong>Fixing retrieval misses in the prompt.</strong> If the chunk never entered context, prompt engineering cannot recover it — measure retrieval recall first.</li>
+<li><strong>Leaving fusion weights and rerank depth at defaults.</strong> These are the two highest-leverage knobs in a hybrid pipeline; tune them against the eval set.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>The <code>established</code> confidence reflects that the dense/sparse/hybrid tradeoffs are stable and well-studied. Two things to re-check periodically: (1) long-context models shrink the set of small, static corpora where retrieval is strictly necessary versus stuffing the whole corpus in context — re-evaluate for small corpora specifically; (2) learned sparse representations (e.g. SPLADE-style) and stronger multi-vector/late-interaction retrievers continue to blur the dense/sparse line, so "sparse = BM25" may become an oversimplification — re-verify the state of learned-sparse tooling against your corpus every 6-12 months.</p>
+<h2>Related Decisions</h2>
+<p>This decision sits downstream of <a href="./choose-chunking-strategy.md" rel="noopener noreferrer nofollow" target="_blank">choose-chunking-strategy</a> (what you retrieve <em>over</em>) and <a href="./choose-embedding-model.md" rel="noopener noreferrer nofollow" target="_blank">choose-embedding-model</a> (which model powers the dense side), and upstream/parallel to <a href="./choose-vector-db.md" rel="noopener noreferrer nofollow" target="_blank">choose-vector-db</a> (which store executes it — several support hybrid natively). The whole decision is only worth making after <a href="../system-design/rag-vs-fine-tuning.md" rel="noopener noreferrer nofollow" target="_blank">rag-vs-fine-tuning</a> has established that retrieval is the right tool at all.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../projects/data-and-retrieval/weaviate.md" rel="noopener noreferrer nofollow" target="_blank">Weaviate</a></li>
+<li><a href="../../projects/data-and-retrieval/qdrant.md" rel="noopener noreferrer nofollow" target="_blank">Qdrant</a></li>
+<li><a href="../../tools/data-ingestion/elasticsearch.md" rel="noopener noreferrer nofollow" target="_blank">Elasticsearch</a></li>
+<li><a href="../../tools/model-layer/cohere.md" rel="noopener noreferrer nofollow" target="_blank">Cohere</a></li>
+<li><a href="../../research/foundational/lewis-2020-rag.md" rel="noopener noreferrer nofollow" target="_blank">Retrieval-Augmented Generation (Lewis et al., 2020)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatterbox (Resemble AI) · AI Arsenal</title>
+    <meta name="description" content="Resemble AI's open-source zero-shot TTS family in sizes from 110M to 500M, covering CPU-real-time Nano, one-step Turbo and 23-language Multilingual V3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/chatterbox/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Chatterbox (Resemble AI) · AI Arsenal">
+    <meta property="og:description" content="Resemble AI's open-source zero-shot TTS family in sizes from 110M to 500M, covering CPU-real-time Nano, one-step Turbo and 23-language Multilingual V3">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/chatterbox/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Chatterbox (Resemble AI) · AI Arsenal">
+    <meta name="twitter:description" content="Resemble AI's open-source zero-shot TTS family in sizes from 110M to 500M, covering CPU-real-time Nano, one-step Turbo and 23-language Multilingual V3">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Chatterbox (Resemble AI) · AI Arsenal","description":"Resemble AI's open-source zero-shot TTS family in sizes from 110M to 500M, covering CPU-real-time Nano, one-step Turbo and 23-language Multilingual V3","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/chatterbox/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Chatterbox (Resemble AI)</h1><p class="ssg-lede">Resemble AI's open-source zero-shot TTS family in sizes from 110M to 500M, covering CPU-real-time Nano, one-step Turbo and 23-language Multilingual V3</p><div class="ssg-body"><h2>Overview</h2>
+<p>Chatterbox is a family of MIT-licensed text-to-speech models from Resemble AI, all doing zero-shot voice cloning from a short reference clip rather than fine-tuned per-speaker voices. The current line is four entries: Chatterbox-Nano at 110M and Chatterbox-Turbo at 350M, both English, both sharing an architecture whose speech-token-to-mel decoder was distilled from ten steps to one, with native paralinguistic tags such as <code>[laugh]</code>, <code>[cough]</code> and <code>[chuckle]</code>; Chatterbox-Multilingual V3 at 500M covering 23 languages with improved speaker similarity and reduced hallucination; and a Single Language Pack of six dedicated finetunes at 500M each. The original English Chatterbox stays relevant for its two creative controls, <code>exaggeration</code> (defaults to 0.5) and <code>cfg_weight</code> (defaults to 0.5, drop to around 0.3 for fast speakers or dramatic delivery). Code lives in <code>chatterbox.tts</code> for the English model, <code>chatterbox.tts_turbo</code> for Turbo and Nano, and <code>chatterbox.mtl_tts</code> for multilingual, with Gradio apps and voice-conversion examples at the repo root.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision this resolves is whether a voice feature needs a per-utterance API call at all. Zero-shot cloning from a ten-second reference means voice identity is data you supply rather than a speaker ID you enrol, which is what makes per-customer voices practical outside a studio. The size ladder is the other contribution: the same family covers on-device CPU, low-latency English agents and 23-language localisation, so the deployment target picks the checkpoint instead of forcing one compromise. The cost is that watermarking is unconditional, which matters if your pipeline needs clean audio for downstream training or redistribution.</p>
+<h2>Architecture</h2>
+<p>All models load through <code>from_pretrained(device=...)</code>, and generation is <code>model.generate(text, audio_prompt_path=...)</code> with a fallback to no prompt for the default voice; audio comes back as a tensor written with <code>torchaudio.save(path, wav, model.sr)</code>. Nano is not a separate code path: it loads through the same <code>ChatterboxTurboTTS</code> class with <code>nano=True</code>, which is a clean signal that Turbo and Nano share weights layout and decoder. Multilingual is a separate class, <code>ChatterboxMultilingualTTS</code>, taking a <code>language_id</code> and a <code>t3_model</code> selector of <code>v3</code> or the legacy <code>v2</code> checkpoint. Sampler controls are exposed as generation parameters rather than config files, and every output passes through the Perth implicit watermarker on the way out, with <code>perth.PerthImplicitWatermarker().get_watermark()</code> returning 0.0 or 1.0 for verification. Development is pinned to Python 3.11 on Debian 11 with dependencies locked in <code>pyproject.toml</code>.</p>
+<h2>Ecosystem Position</h2>
+<p>Chatterbox competes with Piper, Kokoro, Coqui TTS and F5-TTS in the same open-TTS category, and the differentiator is the size ladder plus zero-shot cloning rather than a single fixed voice set. It is an alternative to the hosted endpoints (ElevenLabs and Cartesia are the two it publishes Podonos head-to-head comparisons against) for anyone who cannot send text to a third party or who needs per-user voices without onboarding calls. Compared with ChatTTS in the same content/projects/foundation-models phase, Chatterbox is MIT with no non-commercial clause on the weights and covers 23 languages against two, while ChatTTS goes further on explicit prosody tokens. It also overlaps with the ASR entries in content/projects/inference-engines, which handle the other half of a voice pipeline.</p>
+<h2>Getting Started</h2>
+<p>Install from PyPI, then clone a voice from a reference clip with the one-step Turbo decoder:</p>
+<pre><code class="language-bash">pip install chatterbox-tts
+</code></pre>
+<pre><code class="language-python">from chatterbox.tts_turbo import ChatterboxTurboTTS
+model = ChatterboxTurboTTS.from_pretrained(device="cuda")   # nano=True for the 110M CPU model
+wav = model.generate("Calling you back [chuckle], got a minute?", audio_prompt_path="ref.wav")
+</code></pre>
+<p>The project is developed and tested on Python 3.11; a source install uses <code>pip install -e .</code> after cloning.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Low-latency voice agent: serve English dialogue from the 350M Turbo checkpoint so first audio arrives without a ten-step decoder in the path.</li>
+<li>On-device narration: run the 110M Nano model on CPU at three times realtime for a desktop or embedded listener that must not call out to a server.</li>
+<li>Localised voice: clone one speaker and render the same voice across the 23 Multilingual V3 languages, or swap to a Single Language Pack finetune when dialect accuracy matters more than breadth.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>A genuine size ladder from 110M to 500M covering CPU, GPU-agent and multilingual deployment, all from one codebase and one install.</li>
+<li>The distilled single-step speech-token-to-mel decoder is a concrete latency win over the ten-step path it replaces.</li>
+<li>Zero-shot cloning from a short reference clip, with a separate voice-conversion example in the repo for existing recordings.</li>
+<li>MIT licensed with PerTh watermarking included and an extraction script, which is a more complete responsible-release story than most open TTS.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Every file carries a neural watermark, and while the README claims near-perfect detection even after MP3 compression and editing, that is a constraint on your pipeline rather than a feature you can disable; if you need clean audio for training or redistribution, this is the wrong family. Turbo and Nano are English only, so any multilingual requirement jumps to a 500M checkpoint and the associated VRAM. Quality is governed by two generation knobs, <code>exaggeration</code> and <code>cfg_weight</code>, and the README's own advice is that a mismatched reference-clip language leaks its accent into the output unless <code>cfg_weight</code> is set to 0, which is the kind of tuning that needs a held-out set to tune on. Finally, the vendor's own answer for production scale is its paid endpoint, which is an honest signal about where the open weights stop being the recommended path.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the open-weights TTS entry in content/projects/foundation-models and the one to read first if you are choosing a speech model for a product. Its closest neighbour in the same phase is ChatTTS, which trades broad language coverage and permissive licensing for deeper explicit prosody control; compare the two on licence and language count before either. The speech-to-text half of a voice pipeline lives in content/projects/inference-engines, and if you are building the agent that consumes this audio, the harnesses in content/projects/agent-systems are the layer above. Anything serving at production QPS probably belongs closer to content/tools/serving-and-deployment once you leave the vendor's hosted endpoint.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/resemble-ai/chatterbox" rel="noopener noreferrer nofollow" target="_blank">GitHub — resemble-ai/chatterbox</a></li>
+<li><a href="https://resemble-ai.github.io/chatterbox_demopage/" rel="noopener noreferrer nofollow" target="_blank">Audio samples and demo pages</a></li>
+<li><a href="https://podonos.com/resembleai/chatterbox-turbo-vs-elevenlabs-turbo" rel="noopener noreferrer nofollow" target="_blank">Turbo evaluation reports on Podonos</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

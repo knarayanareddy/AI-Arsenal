@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JudgeBench · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/judgebench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="JudgeBench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/judgebench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="JudgeBench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"JudgeBench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/judgebench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>JudgeBench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>JudgeBench evaluates LLM judges on response pairs where the correct answer is objectively known. It contains 350 pairs generated by GPT-4o and 270 pairs generated by Claude-3.5-Sonnet, spanning knowledge, reasoning, math, and coding questions.</p>
+<p>The benchmark is intended to test whether a judge can identify the better answer when one response is wrong. It contrasts with preference benchmarks that measure style or helpfulness, because here the label is correctness rather than taste.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures a judge model's ability to choose the objectively correct response in a challenging pair.</p>
+<p>Does not measure subjective preference, instruction-following quality, or whether a judge explains its decision well. It also does not guarantee that a judge calibrated on JudgeBench will work for open-ended product responses.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 620 response pairs across four categories, with GPT-4o and Claude-3.5-Sonnet generation splits and objective correctness labels.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/ScalerLab/JudgeBench</li>
+<li><strong>Evaluation setup:</strong> present the question and both responses to the judge, collect its preference, and compare with the label. Report accuracy overall and by split/category.</li>
+<li><strong>Version:</strong> ICLR 2025 release.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>judge accuracy:</strong> share of pairs where the judge picks the correct response.</li>
+<li><strong>category and split accuracy:</strong> knowledge, reasoning, math, coding, and model-source breakdowns.</li>
+</ul>
+<h2>How to Run</h2>
+<p>Use the ScalerLab/JudgeBench repository for data and baseline prompts, or submit through the Hugging Face leaderboard space.</p>
+<pre><code class="language-bash">git clone https://github.com/ScalerLab/JudgeBench
+cd JudgeBench
+# Follow the README to evaluate a judge model or run a baseline judge.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Underlying questions come from public benchmarks and may be familiar to models.</li>
+<li>The generated wrong responses can be obviously flawed in style or length, letting a judge guess without deep reasoning.</li>
+<li>Judge prompt and temperature strongly affect results; report them.</li>
+<li>Objective correctness pairs do not cover the full space of judge tasks, especially subjective or safety-critical evaluations.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Read split and category accuracy. A judge that performs well on coding but poorly on reasoning may rely on surface errors. Check whether the judge prompt uses chain-of-thought and whether the leaderboard run matches your prompt. Treat accuracy near random as a warning that the judge is not reliable for your data.</p>
+<h2>Recommended Usage</h2>
+<p>Use JudgeBench as a check on judge models for correctness-critical grading, such as code or math evaluation. Pair it with RM-Bench for reward-model style bias and with an internal human-labelled evaluation for your product's responses.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="../evaluation-methods/llm-as-a-judge.md" rel="noopener noreferrer nofollow" target="_blank">LLM-as-a-Judge</a> — judge methodology concepts</li>
+<li><a href="../evaluation-methods/rm-bench.md" rel="noopener noreferrer nofollow" target="_blank">RM-Bench</a> — reward-model subtlety and style benchmark</li>
+<li><a href="../evaluation-methods/rewardbench.md" rel="noopener noreferrer nofollow" target="_blank">RewardBench</a> — reward-model evaluation</li>
+<li><a href="../evaluation-methods/mt-bench.md" rel="noopener noreferrer nofollow" target="_blank">MT-Bench</a> — multi-turn LLM judge benchmark</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>JudgeBench is the objective-correctness judge benchmark in the catalog. It complements evaluation projects, LLM-judge tips, and guidance on calibrating judges before using them as graders.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/ScalerLab/JudgeBench" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/ScalerLab/JudgeBench" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://huggingface.co/spaces/ScalerLab/JudgeBench" rel="noopener noreferrer nofollow" target="_blank">Leaderboard (Hugging Face)</a></li>
+<li><a href="https://arxiv.org/abs/2410.12784" rel="noopener noreferrer nofollow" target="_blank">Paper</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

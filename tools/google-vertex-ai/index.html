@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Vertex AI · AI Arsenal</title>
+    <meta name="description" content="Google Cloud's managed AI platform — Gemini and Model Garden endpoints, custom training, Model Registry, pipelines, Vector Search and batch prediction" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/google-vertex-ai/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Google Vertex AI · AI Arsenal">
+    <meta property="og:description" content="Google Cloud's managed AI platform — Gemini and Model Garden endpoints, custom training, Model Registry, pipelines, Vector Search and batch prediction">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/google-vertex-ai/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Google Vertex AI · AI Arsenal">
+    <meta name="twitter:description" content="Google Cloud's managed AI platform — Gemini and Model Garden endpoints, custom training, Model Registry, pipelines, Vector Search and batch prediction">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Google Vertex AI · AI Arsenal","description":"Google Cloud's managed AI platform — Gemini and Model Garden endpoints, custom training, Model Registry, pipelines, Vector Search and batch prediction","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/google-vertex-ai/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Google Vertex AI</h1><p class="ssg-lede">Google Cloud's managed AI platform — Gemini and Model Garden endpoints, custom training, Model Registry, pipelines, Vector Search and batch prediction</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> Google's managed AI platform — excellent if your estate is already GCP and your requirements include governance; a large amount of platform to adopt if all you wanted was an endpoint.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Vertex AI is where Google Cloud puts managed model access and managed model operations in one place. On the access side there is Gemini through the Vertex API and Model Garden, which lists first-party and third-party models with deployable or API-served variants. On the operations side there is custom training on managed containers and accelerators, a Model Registry, Endpoints for online prediction, batch prediction, Pipelines for orchestration, Experiments for tracking, Vector Search for retrieval and Feature Store for serving features.</p>
+<p>The unifying property is that all of it runs under a GCP project: the same IAM identity, the same VPC and Private Service Connect paths, the same audit logs, the same billing line, the same quota system. That integration — not any single capability — is the product.</p>
+<p>The client surface is broad: the <code>google-cloud-aiplatform</code> Python SDK, gcloud, REST, and the OpenAI-compatible endpoint that Vertex exposes for Gemini, which lets existing OpenAI-shaped application code point at Google with a base-URL change.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The catalog's other serving entries answer "how do I run this model". Vertex answers a different question: "how does a model get into a regulated enterprise without becoming a shadow IT project".</p>
+<p>Concretely, the things a security review asks for — private networking, customer-managed encryption keys, audit trails on every prediction, regional data residency, quota isolation per team — exist here as configuration. On a self-managed inference stack they are a project; on a consumer model API they may not exist at all. That is why large organisations end up here even when a cheaper path exists.</p>
+<p>The trade is equally concrete: an Endpoint bills while it is deployed, whether or not it serves traffic; the platform's own abstractions (pipelines, registries, endpoints, feature stores) must be learned; and a team that wanted <code>docker run</code> will find itself reading IAM documentation instead.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Gemini and Model Garden access</strong>: first-party Gemini models plus third-party and open models, some as API endpoints and some as deployable containers.</li>
+<li><strong>Online Endpoints</strong>: deploy a model to a managed endpoint with autoscaling, traffic splitting between model versions, and private networking.</li>
+<li><strong>Batch prediction</strong>: offline scoring over large inputs at a substantially lower cost than online endpoints, which is the right path for backfills and evaluations.</li>
+<li><strong>Custom training</strong>: managed training jobs on GPUs and TPUs with custom containers, distributed reduction, and hyperparameter tuning.</li>
+<li><strong>Model Registry</strong>: versioned models with aliases, tied to the training pipeline that produced them.</li>
+<li><strong>Vertex AI Pipelines</strong>: Kubeflow-style orchestration as a managed service, so a training pipeline is a repeatable artifact rather than a notebook sequence.</li>
+<li><strong>Vector Search</strong>: managed vector indexing and querying for retrieval, with streaming and batch index updates.</li>
+<li><strong>Feature Store</strong>: online and offline feature serving, useful when the same features serve training and inference.</li>
+<li><strong>Evaluation and tuning</strong>: managed evaluation runs and supervised fine-tuning or distillation for supported models.</li>
+<li><strong>OpenAI-compatible Gemini endpoint</strong>: existing chat-completion client code can target Vertex by changing the base URL and auth, which lowers the cost of trying it.</li>
+<li><strong>Governance controls</strong>: IAM, VPC-Service-Controls, CMEK, audit logging and regional endpoints — the features that decide enterprise adoption.</li>
+<li><strong>Quotas as a first-class constraint</strong>: per-project and per-region accelerator quotas determine whether a deployment can exist at all, and they are requested, not assumed.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A deployment takes an artifact from the Model Registry and serves it at an Endpoint: Google provisions instances of the chosen machine type, runs your container or a prebuilt model server, and routes prediction requests through an authenticated endpoint URL. Autoscaling has a minimum replica count, and that minimum is what bills — the classic surprise on a first bill is a min-replica of one on a GPU type that was never scaled down.</p>
+<p>Batch prediction runs the same model over a set of input files with no endpoint at all, writing outputs to a bucket. For anything that is not interactive, this is an order of magnitude cheaper, and it is underused.</p>
+<p>Pipelines compile a graph of containerised steps and run it on managed infrastructure, with artifacts flowing through the registry and metadata store. That is what makes a training run reproducible: the pipeline definition, the container digests and the input artifacts are all recorded.</p>
+<p>Request path and auth are GCP-standard: a service account or workload identity obtains a token, the SDK or REST call carries it, and audit logs record the caller. Private connectivity replaces the public endpoint where policy requires it, which is also where the operational complexity concentrates.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install google-cloud-aiplatform
+gcloud auth application-default login
+gcloud config set project my-project
+</code></pre>
+<pre><code class="language-python">from google.cloud import aiplatform
+
+aiplatform.init(project="my-project", location="europe-west4")
+
+# Gemini through the Vertex API with the OpenAI-compatible client
+from openai import OpenAI
+client = OpenAI(
+    base_url="https://europe-west4-aiplatform.googleapis.com/v1/projects/my-project/"
+              "locations/europe-west4/endpoints/openapi",
+    api_key=token,   # a short-lived GCP access token
+)
+r = client.chat.completions.create(model="google/gemini-3.8-flash",
+                                  messages=[{"role": "user", "content": "hello"}])
+
+# bring a model in the registry to an endpoint
+model = aiplatform.Model("projects/my-project/locations/europe-west4/models/1234")
+endpoint = model.deploy(machine_type="n1-standard-8",
+                        min_replica_count=1, max_replica_count=2,
+                        accelerator_type="NVIDIA_L4", accelerator_count=1)
+print(endpoint.predict(instances=[{"prompt": "hello"}]))
+</code></pre>
+<p>Two decisions to make before the first deploy: whether the workload is interactive at all (if not, use <code>BatchPredictionJob</code>), and whether the minimum replica count can be zero-ish through a scaled-down schedule — an idle GPU endpoint is the single most common cost mistake on this platform.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Passing a security review</strong>: a deployment that answers the questionnaire with existing controls — private path in, customer-managed keys at rest, every prediction attributable to an identity in the audit log, data staying in the named region.</li>
+<li><strong>Offline scoring at scale</strong>: batch prediction over a document corpus for classification or extraction, where interactive latency is irrelevant and cost per item dominates.</li>
+<li><strong>Managed training then managed serving</strong>: a custom training job registers a model, the registry aliases it, an endpoint serves it, and the lineage is a platform record rather than a wiki page.</li>
+<li><strong>Retrieval that never leaves the perimeter</strong>: embeddings built from warehouse data, indexed and queried inside the same project, so the retrieval leg inherits the access rules the warehouse already enforces.</li>
+<li><strong>Evaluation and tuning as a service</strong>: supervised fine-tuning and managed evaluation for Gemini models when the team does not want to run RL or SFT infrastructure.</li>
+<li><strong>Traffic-split model rollouts</strong>: deploy a second version behind the same endpoint and shift a percentage of traffic, which is the cheapest canary available on a managed platform.</li>
+<li><strong>BigQuery-adjacent AI features</strong>: models invoked from data pipelines where the data never leaves the warehouse's security boundary.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Governance depth is the differentiator: private networking, CMEK, audit logs, regional endpoints and quota isolation are product features rather than projects.</li>
+<li>The managed pieces compose — registry, pipelines, endpoints and batch prediction share lineage, so a deployed model can be traced to the run that made it.</li>
+<li>Gemini access with an OpenAI-compatible surface means existing client code can try it with a base-URL change.</li>
+<li>Batch prediction makes large offline jobs affordable in a way online endpoints never will, and most teams do not use it early enough.</li>
+<li>Custom training on GPUs and TPUs with the same IAM means no separate cluster to secure.</li>
+<li>Enterprise support and documentation are real, which matters when a quota request is blocking a launch.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Deployed endpoints bill by uptime, not usage.</strong> A minimum replica of one on a GPU is a continuous charge, and scale-to-zero is not a default.</li>
+<li><strong>Adoption cost is real.</strong> IAM roles, quota requests, VPC configuration, service accounts and regional availability are prerequisites, and each one can take days.</li>
+<li><strong>Abstraction stacking.</strong> Pipelines, registries, endpoints and feature stores are Google's vocabulary; a team that wants a container and a load balancer will fight all of it.</li>
+<li><strong>Portability is near zero.</strong> Everything is expressed in GCP primitives, and moving off means rebuilding the orchestration and the identity model.</li>
+<li><strong>Quotas gate feasibility.</strong> Accelerator quota is per-project and per-region and must be granted; a launch date that ignores this slips.</li>
+<li><strong>Pricing is hard to model in advance.</strong> Accelerator hours, prediction requests, storage, egress, pipeline runs and training jobs are separate meters, and the estimator requires knowing all of them.</li>
+<li><strong>Latency depends on proximity and path.</strong> Private connectivity adds hops, cold starts exist on scaled endpoints, and the token-generation latency of a managed endpoint is not always the model's best case.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: one project per environment, endpoints deployed from registry artifacts by CI, and service accounts scoped per workload rather than a shared default.</li>
+<li><em>Cost control</em>: default to batch prediction for anything non-interactive, set explicit min and max replicas with an autoscaling schedule, and alert on endpoint uptime cost rather than only on request volume.</li>
+<li><em>Rollout</em>: deploy the new version, split a small traffic percentage, compare evaluation metrics and latency, then shift — and keep the previous version deployed until the rollback window closes.</li>
+<li><em>Data path</em>: keep the source corpus in GCS or BigQuery, batch-predict into a bucket, and only put an endpoint behind what humans actually wait for.</li>
+<li><em>Alternatives in the same job</em>: <code>aws-bedrock</code> and <code>azure-ai-studio</code> for the equivalent in another cloud, <code>hf-inference-endpoints</code> for a smaller managed footprint, <code>modal</code> and <code>replicate</code> when the need is a GPU endpoint without a platform, and a self-hosted <code>vllm</code> when the model is open and the volume justifies owning it.</li>
+<li><em>Before production</em>: request quota early, confirm the region has the accelerator you need, verify whether the security review requires private connectivity, and model the idle cost of the minimum replica count.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://cloud.google.com/vertex-ai/docs" rel="noopener noreferrer nofollow" target="_blank">Vertex AI documentation</a></li>
+<li><a href="https://cloud.google.com/python/docs/reference/aiplatform/latest" rel="noopener noreferrer nofollow" target="_blank">Python SDK</a></li>
+<li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models" rel="noopener noreferrer nofollow" target="_blank">Model Garden</a></li>
+<li><a href="https://cloud.google.com/vertex-ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://cloud.google.com/vertex-ai/docs/vector-search/overview" rel="noopener noreferrer nofollow" target="_blank">Vector Search</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Enterprise adoption is driven by governance and existing GCP spend rather than by any single capability, which is also why teams outside GCP rarely choose it.</li>
+<li>The complaints are consistent: quota friction, abstraction weight and bills from endpoints nobody remembered to scale down.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-25 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

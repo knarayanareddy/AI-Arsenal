@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decentralized Agent Swarms: How Do Agents Communicate and Coordinate? · AI Arsenal</title>
+    <meta name="description" content="Tests swarms of up to eight coding agents across five benchmarks and finds parallel activity rarely becomes cumulative progress; shared workspaces helped up to 2x, while explicit ownership and stoppin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/shi-2026-decentralized-agent-swarms/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Decentralized Agent Swarms: How Do Agents Communicate and Coordinate? · AI Arsenal">
+    <meta property="og:description" content="Tests swarms of up to eight coding agents across five benchmarks and finds parallel activity rarely becomes cumulative progress; shared workspaces helped up to 2x, while explicit ownership and stoppin">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/shi-2026-decentralized-agent-swarms/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Decentralized Agent Swarms: How Do Agents Communicate and Coordinate? · AI Arsenal">
+    <meta name="twitter:description" content="Tests swarms of up to eight coding agents across five benchmarks and finds parallel activity rarely becomes cumulative progress; shared workspaces helped up to 2x, while explicit ownership and stoppin">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Decentralized Agent Swarms: How Do Agents Communicate and Coordinate? · AI Arsenal","description":"Tests swarms of up to eight coding agents across five benchmarks and finds parallel activity rarely becomes cumulative progress; shared workspaces helped up to 2x, while explicit ownership and stoppin","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/shi-2026-decentralized-agent-swarms/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?</h1><p class="ssg-lede">Tests swarms of up to eight coding agents across five benchmarks and finds parallel activity rarely becomes cumulative progress; shared workspaces helped up to 2x, while explicit ownership and stoppin</p><div class="ssg-body"><h2>Overview</h2>
+<p>Agent swarms are often justified by the hope that parallel exploration and mutual verification will scale test-time compute. Decentralized Agent Swarms tests that assumption by varying communication, workspace and integration mechanisms across swarms of up to eight coding agents, two frontier and two open-weight models, five benchmarks and two harnesses. The headline finding is that more parallel activity does not automatically turn into cumulative progress.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It supplies concrete failure statistics for multi-agent coding, including how often agents verify peers or build on a winning file version.</li>
+<li>The comparison of workspace, communication and ownership mechanisms leads to implementable design rules rather than a general argument for more agents.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper separates three axes that are often bundled together in swarm systems: how agents communicate, whether they share a workspace, and how their work is integrated. By measuring these mechanisms at several swarm sizes and model strengths, it shows that task headroom and organizational rules shape outcomes more than raw agent count or communication richness. The authors also test transferring communication guidance from stronger models to a weaker swarm.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Agents concurrently verified peers' work in fewer than 9% of tasks and produced competing file versions in up to 77%, yet built on the winning version in at most 21% of cases.</li>
+<li>Eight workers improved Qwen3.8-27B by 32% on NL2RepoBench, compared with 19% for GLM-5.3-Flash, suggesting stronger workers leave less headroom for peers.</li>
+<li>In the 2026 benchmark run, restricting frontier swarms to pull-request communication reduced average scores by less than 3%, while sharing a workspace improved scores by up to 2x; explicit ownership and stopping rules cut token consumption by more than 33% without hurting performance.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The experiments vary swarm size up to eight agents, model choice (two frontier and two open-weight models), two harnesses and five benchmarks. They compare communication patterns and shared versus isolated workspaces, measure how often agents verify peers or integrate others' files, and test explicit ownership and stopping rules. A separate experiment transfers communication guidance from stronger models to a weaker swarm and measures reward changes.</p>
+<h2>Practical Applicability</h2>
+<p>If you are designing a multi-agent coding system, start by giving workers a shared workspace and explicit file ownership plus a stopping rule; these changes gave large efficiency gains and sometimes doubled scores. Do not assume that richer peer-to-peer communication is the main lever: on frontier swarms, limiting communication to pull requests cost less than 3% on average. Measure integration behavior directly, because concurrent file versions rarely became shared progress.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The experiments use coding tasks and specific harnesses, so the organizational findings may not transfer unchanged to research, browsing or open-ended analysis swarms. The abstract reports relative changes but not absolute scores or variance, and it does not release a code link in the arXiv metadata checked on 2026-12-25. One result, that communication guidance helps weaker models by about 27 points but is inconsistent for stronger ones, also suggests strong dependence on model capability.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-25. The arXiv record describes the work as a preprint in progress and lists no code repository, so replication requires re-implementing the harness configurations and communication protocols from the paper.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an orchestration and evaluation entry for the agents-and-reasoning phase. It complements multi-agent framework entries and harness design work such as SearchEvo, while giving evaluation engineers concrete interaction metrics to log for swarms.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.31265" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.31265" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+<li><a href="https://huggingface.co/papers/2612.31265" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

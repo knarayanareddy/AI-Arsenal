@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+  <title>Technology Radar · AI Arsenal</title>
+  <meta name="description" content="AI Arsenal tools on Adopt/Trial/Assess/Hold/Removed rings by editorial verdict, with published Adopt evidence criteria and a 30-tool cap, generated from frontmatter.">
+  <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/radar/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Technology Radar · AI Arsenal">
+  <meta property="og:description" content="AI Arsenal tools on Adopt/Trial/Assess/Hold/Removed rings by editorial verdict, with published Adopt evidence criteria and a 30-tool cap, generated from frontmatter.">
+  <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/radar/">
+  <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+  <style>
+    :root { --page:#ffffff; --surface:#ffffff; --field:#f4f5f7; --line:rgba(0,0,0,.08);
+      --ink:#111827; --ink-2:#4b5563; --ink-3:#71717a; --accent:#0369a1; --accent-solid:#00bbff; }
+    .dark { --page:#08080a; --surface:#0e0f14; --field:#15161d; --line:rgba(255,255,255,.1);
+      --ink:#e5e7eb; --ink-2:#9ca3af; --ink-3:#8b98ae; --accent:#38bdf8; }
+    @media (prefers-color-scheme: dark) {
+      html:not(.light) { --page:#08080a; --surface:#0e0f14; --field:#15161d; --line:rgba(255,255,255,.1);
+        --ink:#e5e7eb; --ink-2:#9ca3af; --ink-3:#8b98ae; --accent:#38bdf8; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--page); color:var(--ink);
+      font-family:'Funnel Sans',Inter,system-ui,sans-serif; font-size:15px; line-height:1.65; }
+    .ap-header { border-bottom:1px solid var(--line); padding:.8rem 1.25rem;
+      display:flex; align-items:center; gap:.75rem; background:var(--surface); }
+    .ap-home { font-weight:700; font-family:'Funnel Display','Funnel Sans',sans-serif;
+      color:var(--ink); text-decoration:none; letter-spacing:-.01em; }
+    .ap-home:hover { color:var(--accent); }
+    .ap-header .ap-tag { font-size:12px; font-family:'JetBrains Mono',ui-monospace,monospace;
+      color:var(--ink-3); }
+    main { max-width:56rem; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    .ap-crumb { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12px;
+      text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3); margin:0 0 .4rem; }
+    h1 { font-family:'Funnel Display','Funnel Sans',sans-serif; font-size:1.9rem;
+      font-weight:700; line-height:1.2; margin:0 0 .6rem; }
+    .ap-lede { color:var(--ink-2); margin:0 0 .6rem; max-width:44rem; }
+    .ap-self-note { font-size:13px; color:var(--ink-3); margin:0 0 1.5rem; }
+    .ap-self-note a { color:var(--accent); }
+    table { border-collapse:collapse; width:100%; font-size:14px; background:var(--surface);
+      border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    th, td { border-bottom:1px solid var(--line); padding:.55rem .75rem; text-align:left; }
+    th { background:var(--field); font-size:12px; text-transform:uppercase;
+      letter-spacing:.05em; color:var(--ink-2); font-family:'JetBrains Mono',ui-monospace,monospace; }
+    tr.ap-self td { background:color-mix(in srgb, var(--accent-solid) 8%, transparent); }
+    td a, .ap-card a { color:var(--accent); text-decoration:none; font-weight:600; }
+    td a:hover, .ap-card a:hover { text-decoration:underline; }
+    .ap-badge { font-size:11px; font-family:'JetBrains Mono',ui-monospace,monospace;
+      background:var(--field); color:var(--ink-2); border:1px solid var(--line);
+      border-radius:99px; padding:.1rem .45rem; font-weight:600; margin-left:.35rem; }
+    .ap-cards { display:grid; gap:1rem; margin-top:2rem; }
+    .ap-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem 1.15rem; }
+    .ap-card h2 { font-size:1rem; margin:0 0 .35rem; font-family:'Funnel Sans',sans-serif; }
+    .ap-card p { margin:0; color:var(--ink-2); font-size:14px; }
+    footer { max-width:56rem; margin:0 auto; padding:0 1.25rem 2.5rem; color:var(--ink-3);
+      font-size:12px; font-family:'JetBrains Mono',ui-monospace,monospace; }
+    footer a { color:var(--ink-3); }
+    table { display:block; overflow-x:auto; }
+
+    .ap-ring { border-top: 1px solid var(--line); padding-top: 1.1rem; margin-top: 1.4rem; }
+    .ap-ring h2 { font-size: 1.15rem; margin: 0 0 .2rem; display: flex; align-items: center; gap: .5rem; }
+    .ap-ring-note { color: var(--ink-2); font-size: 14px; margin: 0 0 .3rem; }
+    .ap-ring-criteria { color: var(--ink-3); font-size: 12.5px; margin: 0 0 .7rem; }
+    .ap-ring-criteria strong { color: var(--ink-2); font-weight: 600; }
+    .ap-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .ap-chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+      padding: .28rem .7rem; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .ap-chip:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+  <header class="ap-header">
+    <a class="ap-home" href="./">AI Arsenal</a>
+    <span class="ap-tag">/radar/</span>
+  </header>
+  <main>
+
+    <p class="ap-crumb">Radar</p>
+    <h1>Technology Radar</h1>
+    <p class="ap-lede">Every tool in the catalogue placed on a ring by its editorial verdict — the same
+      verdict shown on each entry, with its written rationale. Adopt additionally requires reviewed or
+      verified content and is capped at the 30 strongest-evidence tools. Generated from
+      frontmatter; no manual placement.</p>
+    <section class="ap-ring" id="adopt">
+      <h2>Adopt <span class="ap-badge">30</span></h2>
+      <p class="ap-ring-note">Field-proven picks with the strongest evidence in the catalogue.</p>
+      <p class="ap-ring-criteria"><strong>Criteria.</strong> Content status reviewed or verified with a best-in-class/recommended verdict, ranked by verification (verified first), verdict tier, then most recent review. Capped at 30.</p>
+      <div class="ap-chips">
+        <a class="ap-chip" href="tools/addyosmani-agent-skills/" title="recommended · ★ —">Agent Skills (Addy Osmani)</a>
+        <a class="ap-chip" href="tools/baml/" title="recommended · ★ —">BAML</a>
+        <a class="ap-chip" href="tools/baseten/" title="recommended · ★ —">Baseten</a>
+        <a class="ap-chip" href="tools/chrome-devtools-mcp/" title="recommended · ★ —">Chrome DevTools MCP</a>
+        <a class="ap-chip" href="tools/claude-code/" title="best-in-class · ★ —">Claude Code</a>
+        <a class="ap-chip" href="tools/cline/" title="recommended · ★ —">Cline</a>
+        <a class="ap-chip" href="tools/codex-plugin-cc/" title="recommended · ★ —">Codex Plugin for Claude Code</a>
+        <a class="ap-chip" href="tools/continue-dev/" title="recommended · ★ —">Continue</a>
+        <a class="ap-chip" href="tools/deepspeed/" title="recommended · ★ —">DeepSpeed</a>
+        <a class="ap-chip" href="tools/dlt/" title="recommended · ★ —">dlt</a>
+        <a class="ap-chip" href="tools/dvc/" title="recommended · ★ —">DVC</a>
+        <a class="ap-chip" href="tools/e2b/" title="recommended · ★ —">E2B</a>
+        <a class="ap-chip" href="tools/evidently/" title="recommended · ★ —">Evidently</a>
+        <a class="ap-chip" href="tools/exa/" title="recommended · ★ —">Exa</a>
+        <a class="ap-chip" href="tools/faiss/" title="best-in-class · ★ —">FAISS</a>
+        <a class="ap-chip" href="tools/fastapi/" title="recommended · ★ —">FastAPI</a>
+        <a class="ap-chip" href="tools/gemini-cli/" title="recommended · ★ —">Gemini CLI</a>
+        <a class="ap-chip" href="tools/hugging-face-hub/" title="best-in-class · ★ —">Hugging Face Hub</a>
+        <a class="ap-chip" href="tools/jina-reader/" title="recommended · ★ —">Jina AI Reader</a>
+        <a class="ap-chip" href="tools/label-studio/" title="recommended · ★ —">Label Studio</a>
+        <a class="ap-chip" href="tools/liger-kernel/" title="recommended · ★ —">Liger Kernel</a>
+        <a class="ap-chip" href="tools/marimo/" title="recommended · ★ —">marimo</a>
+        <a class="ap-chip" href="tools/meilisearch/" title="recommended · ★ —">Meilisearch</a>
+        <a class="ap-chip" href="tools/mineru/" title="recommended · ★ —">MinerU</a>
+        <a class="ap-chip" href="tools/n8n/" title="recommended · ★ —">n8n</a>
+        <a class="ap-chip" href="tools/open-webui/" title="best-in-class · ★ —">Open WebUI</a>
+        <a class="ap-chip" href="tools/openai-codex-cli/" title="recommended · ★ —">OpenAI Codex CLI</a>
+        <a class="ap-chip" href="tools/playwright/" title="recommended · ★ —">Playwright</a>
+        <a class="ap-chip" href="tools/sentence-transformers/" title="best-in-class · ★ —">Sentence Transformers</a>
+        <a class="ap-chip" href="tools/trl/" title="best-in-class · ★ —">TRL</a>
+      </div>
+    </section>
+    <section class="ap-ring" id="trial">
+      <h2>Trial <span class="ap-badge">253</span></h2>
+      <p class="ap-ring-note">Worth a structured spike on a real project.</p>
+      <p class="ap-ring-criteria"><strong>Criteria.</strong> solid-choice verdicts, plus verdict-positive tools that did not meet the Adopt evidence bar (draft content or beyond the cap).</p>
+      <div class="ap-chips">
+        <a class="ap-chip" href="tools/accelerate/" title="recommended · ★ —">Hugging Face Accelerate</a>
+        <a class="ap-chip" href="tools/adk-go/" title="recommended · ★ —">ADK for Go (Agent Development Kit)</a>
+        <a class="ap-chip" href="tools/adk-java/" title="recommended · ★ —">ADK for Java (Agent Development Kit)</a>
+        <a class="ap-chip" href="tools/adk-python/" title="recommended · ★ —">Google ADK (Agent Development Kit)</a>
+        <a class="ap-chip" href="tools/agentgateway/" title="recommended · ★ —">agentgateway</a>
+        <a class="ap-chip" href="tools/agentic-security/" title="solid-choice · ★ —">Agentic Security</a>
+        <a class="ap-chip" href="tools/ai-engineering-from-scratch/" title="recommended · ★ —">AI Engineering From Scratch</a>
+        <a class="ap-chip" href="tools/ai-gateway/" title="recommended · ★ —">Envoy AI Gateway</a>
+        <a class="ap-chip" href="tools/aider/" title="recommended · ★ —">Aider</a>
+        <a class="ap-chip" href="tools/airbyte/" title="solid-choice · ★ —">Airbyte</a>
+        <a class="ap-chip" href="tools/airflow/" title="recommended · ★ —">Apache Airflow</a>
+        <a class="ap-chip" href="tools/amp/" title="solid-choice · ★ —">Amp</a>
+        <a class="ap-chip" href="tools/ante/" title="recommended · ★ —">ante</a>
+        <a class="ap-chip" href="tools/any-agent/" title="solid-choice · ★ —">any-agent</a>
+        <a class="ap-chip" href="tools/any-llm/" title="solid-choice · ★ —">any-llm</a>
+        <a class="ap-chip" href="tools/anyscale/" title="solid-choice · ★ —">Anyscale</a>
+        <a class="ap-chip" href="tools/anything-llm-tool/" title="best-in-class · ★ —">AnythingLLM</a>
+        <a class="ap-chip" href="tools/apify/" title="solid-choice · ★ —">Apify</a>
+        <a class="ap-chip" href="tools/arcade-ai/" title="solid-choice · ★ —">Arcade</a>
+        <a class="ap-chip" href="tools/argilla/" title="recommended · ★ —">Argilla</a>
+        <a class="ap-chip" href="tools/arize-ax/" title="solid-choice · ★ —">Arize AX</a>
+        <a class="ap-chip" href="tools/atomic-agent-tool/" title="solid-choice · ★ —">Atomic Agent</a>
+        <a class="ap-chip" href="tools/autogpt-tool/" title="solid-choice · ★ —">AutoGPT</a>
+        <a class="ap-chip" href="tools/awesome-ai-apps/" title="recommended · ★ —">awesome-ai-apps</a>
+        <a class="ap-chip" href="tools/awesome-aitools/" title="solid-choice · ★ —">Awesome-AITools</a>
+        <a class="ap-chip" href="tools/awesome-llm-agents/" title="solid-choice · ★ —">awesome-llm-agents</a>
+        <a class="ap-chip" href="tools/awesome-opensource-ai/" title="recommended · ★ —">awesome-opensource-ai</a>
+        <a class="ap-chip" href="tools/awesome-prompts/" title="recommended · ★ —">awesome-prompts</a>
+        <a class="ap-chip" href="tools/aws-bedrock/" title="recommended · ★ —">AWS Bedrock</a>
+        <a class="ap-chip" href="tools/axolotl/" title="recommended · ★ —">Axolotl</a>
+        <a class="ap-chip" href="tools/axonhub/" title="solid-choice · ★ —">AxonHub</a>
+        <a class="ap-chip" href="tools/azure-ai-studio/" title="recommended · ★ —">Azure AI Studio</a>
+        <a class="ap-chip" href="tools/bedrock-agentcore-gateway/" title="solid-choice · ★ —">Amazon Bedrock AgentCore Gateway</a>
+        <a class="ap-chip" href="tools/beeai-framework/" title="recommended · ★ —">BeeAI Framework</a>
+        <a class="ap-chip" href="tools/bentoml/" title="recommended · ★ —">BentoML</a>
+        <a class="ap-chip" href="tools/bifrost/" title="solid-choice · ★ —">Bifrost</a>
+        <a class="ap-chip" href="tools/brave-search-api/" title="recommended · ★ —">Brave Search API</a>
+        <a class="ap-chip" href="tools/clearml/" title="solid-choice · ★ —">ClearML</a>
+        <a class="ap-chip" href="tools/cloudflare-ai-gateway/" title="recommended · ★ —">Cloudflare AI Gateway</a>
+        <a class="ap-chip" href="tools/cloudflare-ai-search/" title="solid-choice · ★ —">Cloudflare AI Search</a>
+        <a class="ap-chip" href="tools/cloudflare-workers-ai/" title="solid-choice · ★ —">Cloudflare Workers AI</a>
+        <a class="ap-chip" href="tools/cog/" title="solid-choice · ★ —">Cog (Replicate)</a>
+        <a class="ap-chip" href="tools/cohere/" title="solid-choice · ★ —">Cohere</a>
+        <a class="ap-chip" href="tools/confident-ai/" title="solid-choice · ★ —">Confident AI</a>
+        <a class="ap-chip" href="tools/copilotkit-tool/" title="best-in-class · ★ —">CopilotKit</a>
+        <a class="ap-chip" href="tools/corsair/" title="recommended · ★ —">Corsair</a>
+        <a class="ap-chip" href="tools/coval/" title="solid-choice · ★ —">Coval</a>
+        <a class="ap-chip" href="tools/crawl4ai-tool/" title="recommended · ★ —">Crawl4AI</a>
+        <a class="ap-chip" href="tools/crush/" title="solid-choice · ★ —">Crush</a>
+        <a class="ap-chip" href="tools/csghub/" title="recommended · ★ —">CSGHub</a>
+        <a class="ap-chip" href="tools/cursor/" title="recommended · ★ —">Cursor</a>
+        <a class="ap-chip" href="tools/dagster/" title="recommended · ★ —">Dagster</a>
+        <a class="ap-chip" href="tools/datadog-llm-observability/" title="solid-choice · ★ —">Datadog LLM Observability</a>
+        <a class="ap-chip" href="tools/db-gpt/" title="recommended · ★ —">DB-GPT</a>
+        <a class="ap-chip" href="tools/dbhub/" title="recommended · ★ —">dbhub</a>
+        <a class="ap-chip" href="tools/deepchecks/" title="solid-choice · ★ —">Deepchecks</a>
+        <a class="ap-chip" href="tools/deepinfra/" title="solid-choice · ★ —">DeepInfra</a>
+        <a class="ap-chip" href="tools/docker-mcp-gateway/" title="recommended · ★ —">Docker MCP Gateway</a>
+        <a class="ap-chip" href="tools/docsgpt/" title="solid-choice · ★ —">DocsGPT</a>
+        <a class="ap-chip" href="tools/dust/" title="solid-choice · ★ —">Dust</a>
+        <a class="ap-chip" href="tools/elasticsearch/" title="solid-choice · ★ —">Elasticsearch</a>
+        <a class="ap-chip" href="tools/enkrypt-ai/" title="solid-choice · ★ —">Enkrypt AI</a>
+        <a class="ap-chip" href="tools/evalscope/" title="recommended · ★ —">EvalScope</a>
+        <a class="ap-chip" href="tools/extend-ai/" title="solid-choice · ★ —">Extend</a>
+        <a class="ap-chip" href="tools/factory/" title="solid-choice · ★ —">Factory</a>
+        <a class="ap-chip" href="tools/fastembed/" title="recommended · ★ —">FastEmbed</a>
+        <a class="ap-chip" href="tools/firecrawl-tool/" title="recommended · ★ —">Firecrawl</a>
+        <a class="ap-chip" href="tools/fireworks-ai/" title="solid-choice · ★ —">Fireworks AI</a>
+        <a class="ap-chip" href="tools/fly-io/" title="recommended · ★ —">Fly.io</a>
+        <a class="ap-chip" href="tools/galileo/" title="solid-choice · ★ —">Galileo</a>
+        <a class="ap-chip" href="tools/garak/" title="recommended · ★ —">garak (NVIDIA)</a>
+        <a class="ap-chip" href="tools/genai-agents/" title="recommended · ★ —">GenAI Agents Repository</a>
+        <a class="ap-chip" href="tools/genkit-tool/" title="recommended · ★ —">Firebase Genkit</a>
+        <a class="ap-chip" href="tools/giskard/" title="recommended · ★ —">Giskard</a>
+        <a class="ap-chip" href="tools/github-copilot/" title="solid-choice · ★ —">GitHub Copilot</a>
+        <a class="ap-chip" href="tools/gitingest/" title="solid-choice · ★ —">Gitingest</a>
+        <a class="ap-chip" href="tools/google-vertex-ai/" title="solid-choice · ★ —">Google Vertex AI</a>
+        <a class="ap-chip" href="tools/goose/" title="recommended · ★ —">Goose</a>
+        <a class="ap-chip" href="tools/gptme/" title="recommended · ★ —">gptme</a>
+        <a class="ap-chip" href="tools/gpustack/" title="recommended · ★ —">GPUStack</a>
+        <a class="ap-chip" href="tools/gradio/" title="recommended · ★ —">Gradio</a>
+        <a class="ap-chip" href="tools/great-expectations/" title="recommended · ★ —">Great Expectations (GX Core)</a>
+        <a class="ap-chip" href="tools/groq/" title="recommended · ★ —">Groq</a>
+        <a class="ap-chip" href="tools/guardrails-ai/" title="recommended · ★ —">Guardrails AI</a>
+        <a class="ap-chip" href="tools/guidance/" title="recommended · ★ —">Guidance</a>
+        <a class="ap-chip" href="tools/gym/" title="recommended · ★ —">NVIDIA NeMo Gym</a>
+        <a class="ap-chip" href="tools/harness-sdk/" title="recommended · ★ —">Harness SDK</a>
+        <a class="ap-chip" href="tools/hatchet/" title="solid-choice · ★ —">Hatchet</a>
+        <a class="ap-chip" href="tools/haystack-tool/" title="best-in-class · ★ —">Haystack</a>
+        <a class="ap-chip" href="tools/headroom/" title="recommended · ★ —">headroom</a>
+        <a class="ap-chip" href="tools/hf-inference-endpoints/" title="recommended · ★ —">Hugging Face Inference Endpoints</a>
+        <a class="ap-chip" href="tools/humanloop/" title="solid-choice · ★ —">Humanloop</a>
+        <a class="ap-chip" href="tools/inference/" title="recommended · ★ —">Xinference</a>
+        <a class="ap-chip" href="tools/inference-optimisation-skill/" title="recommended · ★ —">inference-optimisation-skill</a>
+        <a class="ap-chip" href="tools/inngest/" title="solid-choice · ★ —">Inngest</a>
+        <a class="ap-chip" href="tools/inspect-ai/" title="recommended · ★ —">Inspect (UK AI Safety Institute)</a>
+        <a class="ap-chip" href="tools/instructor/" title="best-in-class · ★ —">Instructor</a>
+        <a class="ap-chip" href="tools/jan/" title="solid-choice · ★ —">Jan</a>
+        <a class="ap-chip" href="tools/judgeval/" title="solid-choice · ★ —">Judgment</a>
+        <a class="ap-chip" href="tools/kiro/" title="solid-choice · ★ —">Kiro</a>
+        <a class="ap-chip" href="tools/koog/" title="recommended · ★ —">Koog</a>
+        <a class="ap-chip" href="tools/kserve/" title="solid-choice · ★ —">KServe</a>
+        <a class="ap-chip" href="tools/kubeai/" title="solid-choice · ★ —">KubeAI</a>
+        <a class="ap-chip" href="tools/lakera-guard/" title="solid-choice · ★ —">Check Point AI Agent Security (Lakera Guard)</a>
+        <a class="ap-chip" href="tools/laminar/" title="solid-choice · ★ —">Laminar</a>
+        <a class="ap-chip" href="tools/langchain-tool/" title="best-in-class · ★ —">LangChain</a>
+        <a class="ap-chip" href="tools/langflow/" title="solid-choice · ★ —">Langflow</a>
+        <a class="ap-chip" href="tools/langfuse-prompts/" title="recommended · ★ —">Langfuse Prompts</a>
+        <a class="ap-chip" href="tools/langgraph-tool/" title="best-in-class · ★ —">LangGraph</a>
+        <a class="ap-chip" href="tools/langroid/" title="recommended · ★ —">Langroid</a>
+        <a class="ap-chip" href="tools/langsmith/" title="recommended · ★ —">LangSmith</a>
+        <a class="ap-chip" href="tools/langsmith-hub/" title="recommended · ★ —">LangSmith Hub</a>
+        <a class="ap-chip" href="tools/langwatch/" title="solid-choice · ★ —">LangWatch</a>
+        <a class="ap-chip" href="tools/latitude/" title="solid-choice · ★ —">Latitude</a>
+        <a class="ap-chip" href="tools/letta/" title="recommended · ★ —">Letta</a>
+        <a class="ap-chip" href="tools/linkup/" title="solid-choice · ★ —">Linkup</a>
+        <a class="ap-chip" href="tools/litellm/" title="recommended · ★ —">LiteLLM</a>
+        <a class="ap-chip" href="tools/llama-index/" title="best-in-class · ★ —">LlamaIndex</a>
+        <a class="ap-chip" href="tools/llamafactory/" title="recommended · ★ —">LLaMA-Factory</a>
+        <a class="ap-chip" href="tools/llamaguard/" title="recommended · ★ —">Llama Guard</a>
+        <a class="ap-chip" href="tools/llm-d-tool/" title="recommended · ★ —">llm-d</a>
+        <a class="ap-chip" href="tools/llmfit/" title="recommended · ★ —">llmfit</a>
+        <a class="ap-chip" href="tools/llmgateway/" title="solid-choice · ★ —">LLM Gateway</a>
+        <a class="ap-chip" href="tools/lm-evaluation-harness/" title="best-in-class · ★ —">LM Evaluation Harness (EleutherAI)</a>
+        <a class="ap-chip" href="tools/lm-format-enforcer/" title="solid-choice · ★ —">LM Format Enforcer</a>
+        <a class="ap-chip" href="tools/lm-studio/" title="recommended · ★ —">LM Studio</a>
+        <a class="ap-chip" href="tools/lmcache/" title="recommended · ★ —">LMCache</a>
+        <a class="ap-chip" href="tools/localai-tool/" title="recommended · ★ —">LocalAI</a>
+        <a class="ap-chip" href="tools/markitdown/" title="solid-choice · ★ —">MarkItDown</a>
+        <a class="ap-chip" href="tools/marqo/" title="solid-choice · ★ —">Marqo</a>
+        <a class="ap-chip" href="tools/mastra-tool/" title="recommended · ★ —">Mastra</a>
+        <a class="ap-chip" href="tools/mcp-context-forge/" title="recommended · ★ —">MCP Context Forge</a>
+        <a class="ap-chip" href="tools/mcp-toolbox/" title="recommended · ★ —">mcp-toolbox</a>
+        <a class="ap-chip" href="tools/mcp-use/" title="solid-choice · ★ —">mcp-use</a>
+        <a class="ap-chip" href="tools/megatron-lm/" title="solid-choice · ★ —">Megatron-LM</a>
+        <a class="ap-chip" href="tools/mem0/" title="recommended · ★ —">Mem0</a>
+        <a class="ap-chip" href="tools/metaflow-tool/" title="best-in-class · ★ —">Metaflow</a>
+        <a class="ap-chip" href="tools/mirascope/" title="solid-choice · ★ —">Mirascope</a>
+        <a class="ap-chip" href="tools/ml-engineering/" title="best-in-class · ★ —">ml-engineering</a>
+        <a class="ap-chip" href="tools/mlflow/" title="recommended · ★ —">MLflow</a>
+        <a class="ap-chip" href="tools/mlx-lm/" title="recommended · ★ —">MLX-LM</a>
+        <a class="ap-chip" href="tools/mlx-serve/" title="recommended · ★ —">mlx-serve</a>
+        <a class="ap-chip" href="tools/modal/" title="recommended · ★ —">Modal</a>
+        <a class="ap-chip" href="tools/mooncake/" title="recommended · ★ —">Mooncake</a>
+        <a class="ap-chip" href="tools/nemo-guardrails/" title="recommended · ★ —">NeMo Guardrails</a>
+        <a class="ap-chip" href="tools/neuron-ai/" title="recommended · ★ —">Neuron AI</a>
+        <a class="ap-chip" href="tools/nimbleway/" title="solid-choice · ★ —">Nimble</a>
+        <a class="ap-chip" href="tools/nomic-atlas/" title="solid-choice · ★ —">Nomic Atlas</a>
+        <a class="ap-chip" href="tools/novita-ai/" title="solid-choice · ★ —">Novita AI</a>
+        <a class="ap-chip" href="tools/nvidia-gpu-exporter/" title="recommended · ★ —">nvidia_gpu_exporter</a>
+        <a class="ap-chip" href="tools/nvidia-nim/" title="solid-choice · ★ —">NVIDIA NIM</a>
+        <a class="ap-chip" href="tools/obot/" title="solid-choice · ★ —">Obot</a>
+        <a class="ap-chip" href="tools/octen/" title="solid-choice · ★ —">Octen</a>
+        <a class="ap-chip" href="tools/olmocr/" title="recommended · ★ —">olmOCR</a>
+        <a class="ap-chip" href="tools/omnigent-tool/" title="recommended · ★ —">Omnigent</a>
+        <a class="ap-chip" href="tools/onednn/" title="best-in-class · ★ —">oneDNN</a>
+        <a class="ap-chip" href="tools/open-swe/" title="solid-choice · ★ —">Open-SWE</a>
+        <a class="ap-chip" href="tools/openai-agents-python/" title="recommended · ★ —">openai-agents-python</a>
+        <a class="ap-chip" href="tools/openai-evals/" title="solid-choice · ★ —">OpenAI Evals</a>
+        <a class="ap-chip" href="tools/openguardrails/" title="solid-choice · ★ —">OpenGuardrails</a>
+        <a class="ap-chip" href="tools/openjudge/" title="solid-choice · ★ —">OpenJudge</a>
+        <a class="ap-chip" href="tools/openllm/" title="solid-choice · ★ —">OpenLLM</a>
+        <a class="ap-chip" href="tools/openpipe-art/" title="recommended · ★ —">OpenPipe ART</a>
+        <a class="ap-chip" href="tools/openrouter/" title="recommended · ★ —">OpenRouter</a>
+        <a class="ap-chip" href="tools/openui/" title="solid-choice · ★ —">OpenUI</a>
+        <a class="ap-chip" href="tools/optillm/" title="solid-choice · ★ —">optillm</a>
+        <a class="ap-chip" href="tools/orkas/" title="solid-choice · ★ —">Orkas</a>
+        <a class="ap-chip" href="tools/oumi-tool/" title="recommended · ★ —">Oumi</a>
+        <a class="ap-chip" href="tools/outlines/" title="recommended · ★ —">Outlines</a>
+        <a class="ap-chip" href="tools/pageindex-tool/" title="recommended · ★ —">PageIndex</a>
+        <a class="ap-chip" href="tools/parallel/" title="solid-choice · ★ —">Parallel</a>
+        <a class="ap-chip" href="tools/peft/" title="recommended · ★ —">PEFT</a>
+        <a class="ap-chip" href="tools/pinecone/" title="recommended · ★ —">Pinecone</a>
+        <a class="ap-chip" href="tools/pipedream-connect/" title="solid-choice · ★ —">Pipedream Connect</a>
+        <a class="ap-chip" href="tools/portkey/" title="recommended · ★ —">Portkey</a>
+        <a class="ap-chip" href="tools/praisonai-tool/" title="recommended · ★ —">PraisonAI</a>
+        <a class="ap-chip" href="tools/prefect/" title="recommended · ★ —">Prefect</a>
+        <a class="ap-chip" href="tools/prime-intellect/" title="solid-choice · ★ —">Prime Intellect</a>
+        <a class="ap-chip" href="tools/prodigy/" title="recommended · ★ —">Prodigy</a>
+        <a class="ap-chip" href="tools/promptarmor/" title="solid-choice · ★ —">PromptArmor</a>
+        <a class="ap-chip" href="tools/promptflow/" title="solid-choice · ★ —">Prompt flow (Microsoft)</a>
+        <a class="ap-chip" href="tools/promptfoo/" title="recommended · ★ —">promptfoo</a>
+        <a class="ap-chip" href="tools/promptlayer/" title="solid-choice · ★ —">PromptLayer</a>
+        <a class="ap-chip" href="tools/prompty/" title="solid-choice · ★ —">Prompty</a>
+        <a class="ap-chip" href="tools/provael/" title="solid-choice · ★ —">Provael</a>
+        <a class="ap-chip" href="tools/puppeteer/" title="recommended · ★ —">Puppeteer</a>
+        <a class="ap-chip" href="tools/pydantic-ai-tool/" title="recommended · ★ —">Pydantic AI</a>
+        <a class="ap-chip" href="tools/pyrit/" title="recommended · ★ —">PyRIT</a>
+        <a class="ap-chip" href="tools/pytorch-lightning/" title="recommended · ★ —">PyTorch Lightning</a>
+        <a class="ap-chip" href="tools/qoder/" title="solid-choice · ★ —">Qoder</a>
+        <a class="ap-chip" href="tools/qwen-code/" title="solid-choice · ★ —">Qwen Code</a>
+        <a class="ap-chip" href="tools/ragas/" title="recommended · ★ —">Ragas</a>
+        <a class="ap-chip" href="tools/railway/" title="recommended · ★ —">Railway</a>
+        <a class="ap-chip" href="tools/ramalama/" title="solid-choice · ★ —">RamaLama</a>
+        <a class="ap-chip" href="tools/ray/" title="recommended · ★ —">Ray</a>
+        <a class="ap-chip" href="tools/ray-serve/" title="recommended · ★ —">Ray Serve</a>
+        <a class="ap-chip" href="tools/redis-memory/" title="recommended · ★ —">Redis</a>
+        <a class="ap-chip" href="tools/reducto/" title="solid-choice · ★ —">Reducto</a>
+        <a class="ap-chip" href="tools/replicate/" title="solid-choice · ★ —">Replicate</a>
+        <a class="ap-chip" href="tools/repomix/" title="recommended · ★ —">Repomix</a>
+        <a class="ap-chip" href="tools/rowboat/" title="recommended · ★ —">rowboat</a>
+        <a class="ap-chip" href="tools/rtk/" title="recommended · ★ —">rtk</a>
+        <a class="ap-chip" href="tools/rtp-llm/" title="recommended · ★ —">rtp-llm</a>
+        <a class="ap-chip" href="tools/ruby-llm/" title="recommended · ★ —">RubyLLM</a>
+        <a class="ap-chip" href="tools/runanywhere-sdks/" title="solid-choice · ★ —">RunAnywhere SDKs</a>
+        <a class="ap-chip" href="tools/runpod/" title="solid-choice · ★ —">RunPod</a>
+        <a class="ap-chip" href="tools/scale-ai/" title="solid-choice · ★ —">Scale AI</a>
+        <a class="ap-chip" href="tools/scalekit/" title="solid-choice · ★ —">Scalekit AgentKit</a>
+        <a class="ap-chip" href="tools/scrapegraphai/" title="recommended · ★ —">ScrapeGraphAI</a>
+        <a class="ap-chip" href="tools/screenpipe/" title="solid-choice · ★ —">Screenpipe</a>
+        <a class="ap-chip" href="tools/semantic-router-tool/" title="recommended · ★ —">semantic-router</a>
+        <a class="ap-chip" href="tools/serper/" title="solid-choice · ★ —">Serper</a>
+        <a class="ap-chip" href="tools/serviette/" title="recommended · ★ —">serviette</a>
+        <a class="ap-chip" href="tools/sglang-tool/" title="best-in-class · ★ —">SGLang</a>
+        <a class="ap-chip" href="tools/sie-tool/" title="recommended · ★ —">Superlinked Inference Engine (SIE)</a>
+        <a class="ap-chip" href="tools/skypilot/" title="recommended · ★ —">SkyPilot</a>
+        <a class="ap-chip" href="tools/streamlit/" title="recommended · ★ —">Streamlit</a>
+        <a class="ap-chip" href="tools/superpowers/" title="recommended · ★ —">Superpowers</a>
+        <a class="ap-chip" href="tools/tabby-ml/" title="solid-choice · ★ —">Tabby</a>
+        <a class="ap-chip" href="tools/tavily/" title="recommended · ★ —">Tavily</a>
+        <a class="ap-chip" href="tools/temporal/" title="recommended · ★ —">Temporal</a>
+        <a class="ap-chip" href="tools/text-embeddings-inference/" title="recommended · ★ —">Text Embeddings Inference (TEI)</a>
+        <a class="ap-chip" href="tools/tinker/" title="solid-choice · ★ —">Tinker</a>
+        <a class="ap-chip" href="tools/together-ai/" title="recommended · ★ —">Together AI</a>
+        <a class="ap-chip" href="tools/trae/" title="solid-choice · ★ —">Trae</a>
+        <a class="ap-chip" href="tools/trafilatura/" title="recommended · ★ —">Trafilatura</a>
+        <a class="ap-chip" href="tools/trigger-dev/" title="solid-choice · ★ —">Trigger.dev</a>
+        <a class="ap-chip" href="tools/triton-inference-server/" title="recommended · ★ —">NVIDIA Triton Inference Server</a>
+        <a class="ap-chip" href="tools/truefoundry-mcp-gateway/" title="solid-choice · ★ —">TrueFoundry MCP Gateway</a>
+        <a class="ap-chip" href="tools/trulens/" title="recommended · ★ —">TruLens</a>
+        <a class="ap-chip" href="tools/turbovec/" title="solid-choice · ★ —">turbovec</a>
+        <a class="ap-chip" href="tools/txtai-tool/" title="solid-choice · ★ —">txtai</a>
+        <a class="ap-chip" href="tools/typesense/" title="solid-choice · ★ —">Typesense</a>
+        <a class="ap-chip" href="tools/ultraeval-audio/" title="solid-choice · ★ —">UltraEval-Audio</a>
+        <a class="ap-chip" href="tools/unsloth/" title="recommended · ★ —">Unsloth</a>
+        <a class="ap-chip" href="tools/uqlm/" title="solid-choice · ★ —">UQLM</a>
+        <a class="ap-chip" href="tools/vellum/" title="solid-choice · ★ —">Vellum</a>
+        <a class="ap-chip" href="tools/vercel/" title="best-in-class · ★ —">Vercel</a>
+        <a class="ap-chip" href="tools/vercel-ai-gateway/" title="solid-choice · ★ —">Vercel AI Gateway</a>
+        <a class="ap-chip" href="tools/vespa/" title="solid-choice · ★ —">Vespa</a>
+        <a class="ap-chip" href="tools/vllm-ascend/" title="recommended · ★ —">vLLM Ascend Plugin</a>
+        <a class="ap-chip" href="tools/vllm-tool/" title="best-in-class · ★ —">vLLM</a>
+        <a class="ap-chip" href="tools/voltagent/" title="solid-choice · ★ —">VoltAgent</a>
+        <a class="ap-chip" href="tools/voyage-ai/" title="recommended · ★ —">Voyage AI</a>
+        <a class="ap-chip" href="tools/wandb-weave/" title="solid-choice · ★ —">Weights &amp; Biases Weave</a>
+        <a class="ap-chip" href="tools/warp/" title="solid-choice · ★ —">Warp</a>
+        <a class="ap-chip" href="tools/weights-biases/" title="recommended · ★ —">Weights &amp; Biases</a>
+        <a class="ap-chip" href="tools/windmill/" title="solid-choice · ★ —">Windmill</a>
+        <a class="ap-chip" href="tools/windsurf/" title="solid-choice · ★ —">Windsurf</a>
+        <a class="ap-chip" href="tools/zapier-mcp/" title="solid-choice · ★ —">Zapier MCP</a>
+        <a class="ap-chip" href="tools/zed/" title="solid-choice · ★ —">Zed</a>
+        <a class="ap-chip" href="tools/zenml/" title="recommended · ★ —">ZenML</a>
+        <a class="ap-chip" href="tools/zep/" title="recommended · ★ —">Zep</a>
+      </div>
+    </section>
+    <section class="ap-ring" id="assess">
+      <h2>Assess <span class="ap-badge">62</span></h2>
+      <p class="ap-ring-note">Promising but early — track before committing.</p>
+      <p class="ap-ring-criteria"><strong>Criteria.</strong> watching verdict — promising but early.</p>
+      <div class="ap-chips">
+        <a class="ap-chip" href="tools/adalflow/" title="watching · ★ —">AdalFlow</a>
+        <a class="ap-chip" href="tools/agent-browser-shield/" title="watching · ★ —">Agent Browser Shield</a>
+        <a class="ap-chip" href="tools/agent-reach/" title="watching · ★ —">Agent Reach</a>
+        <a class="ap-chip" href="tools/agenticseek-tool/" title="watching · ★ —">agenticSeek</a>
+        <a class="ap-chip" href="tools/agentops/" title="watching · ★ —">AgentOps</a>
+        <a class="ap-chip" href="tools/agents-anywhere/" title="watching · ★ —">Agents-Anywhere</a>
+        <a class="ap-chip" href="tools/agno/" title="watching · ★ —">Agno</a>
+        <a class="ap-chip" href="tools/agnt-hub/" title="watching · ★ —">AGNT.Hub</a>
+        <a class="ap-chip" href="tools/aisheets/" title="watching · ★ —">Hugging Face AI Sheets</a>
+        <a class="ap-chip" href="tools/astra-autonomous-pentest/" title="watching · ★ —">Astra Autonomous Pentest</a>
+        <a class="ap-chip" href="tools/basedash/" title="watching · ★ —">Basedash</a>
+        <a class="ap-chip" href="tools/browserbase/" title="watching · ★ —">Browserbase</a>
+        <a class="ap-chip" href="tools/cerebras-inference/" title="watching · ★ —">Cerebras Inference</a>
+        <a class="ap-chip" href="tools/claude-artifact-player/" title="watching · ★ —">Claude Artifact Player</a>
+        <a class="ap-chip" href="tools/cloudskill/" title="watching · ★ —">Cloudskill</a>
+        <a class="ap-chip" href="tools/code-arena/" title="watching · ★ —">Code Arena</a>
+        <a class="ap-chip" href="tools/commonly/" title="watching · ★ —">commonly</a>
+        <a class="ap-chip" href="tools/composio/" title="watching · ★ —">Composio</a>
+        <a class="ap-chip" href="tools/conan/" title="watching · ★ —">Conan</a>
+        <a class="ap-chip" href="tools/cubesandbox/" title="watching · ★ —">CubeSandbox</a>
+        <a class="ap-chip" href="tools/docetl/" title="watching · ★ —">DocETL</a>
+        <a class="ap-chip" href="tools/dropstone-3/" title="watching · ★ —">Dropstone 3</a>
+        <a class="ap-chip" href="tools/empromptu-ai/" title="watching · ★ —">Empromptu AI</a>
+        <a class="ap-chip" href="tools/featherless-ai/" title="watching · ★ —">Featherless AI</a>
+        <a class="ap-chip" href="tools/giskard-oss/" title="watching · ★ —">Giskard OSS</a>
+        <a class="ap-chip" href="tools/google-pomelli-2-0/" title="watching · ★ —">Google Pomelli 2.0</a>
+        <a class="ap-chip" href="tools/graphify/" title="watching · ★ —">Graphify</a>
+        <a class="ap-chip" href="tools/honen/" title="watching · ★ —">Honen</a>
+        <a class="ap-chip" href="tools/ideogram/" title="watching · ★ —">Ideogram</a>
+        <a class="ap-chip" href="tools/ideogram-ai/" title="watching · ★ —">Ideogram AI</a>
+        <a class="ap-chip" href="tools/inspect-petri/" title="watching · ★ —">Inspect Petri</a>
+        <a class="ap-chip" href="tools/kimi-k2-5/" title="watching · ★ —">Kimi K2.5</a>
+        <a class="ap-chip" href="tools/kirocrew/" title="watching · ★ —">KiroCrew</a>
+        <a class="ap-chip" href="tools/manus/" title="watching · ★ —">Manus</a>
+        <a class="ap-chip" href="tools/mcp-console/" title="watching · ★ —">MCP Console</a>
+        <a class="ap-chip" href="tools/memoriq/" title="watching · ★ —">Memoriq</a>
+        <a class="ap-chip" href="tools/mesh-llm/" title="watching · ★ —">Mesh-LLM</a>
+        <a class="ap-chip" href="tools/monako-glass/" title="watching · ★ —">Monako Glass</a>
+        <a class="ap-chip" href="tools/nod/" title="watching · ★ —">Nod</a>
+        <a class="ap-chip" href="tools/openagents/" title="watching · ★ —">OpenAgents</a>
+        <a class="ap-chip" href="tools/orca/" title="watching · ★ —">Orca</a>
+        <a class="ap-chip" href="tools/orchestraml/" title="watching · ★ —">OrchestraML</a>
+        <a class="ap-chip" href="tools/qursor/" title="watching · ★ —">Qursor</a>
+        <a class="ap-chip" href="tools/qwen-3/" title="watching · ★ —">Qwen 3</a>
+        <a class="ap-chip" href="tools/ragatouille/" title="watching · ★ —">RAGatouille</a>
+        <a class="ap-chip" href="tools/recursi/" title="watching · ★ —">Recursi</a>
+        <a class="ap-chip" href="tools/reef/" title="watching · ★ —">REEF</a>
+        <a class="ap-chip" href="tools/seaticket/" title="watching · ★ —">SeaTicket</a>
+        <a class="ap-chip" href="tools/shellmate/" title="watching · ★ —">ShellMate</a>
+        <a class="ap-chip" href="tools/skillspector/" title="watching · ★ —">SkillSpector</a>
+        <a class="ap-chip" href="tools/spotlight-by-backplanes/" title="watching · ★ —">Spotlight by Backplanes</a>
+        <a class="ap-chip" href="tools/strands-agents/" title="watching · ★ —">Strands Agents SDK</a>
+        <a class="ap-chip" href="tools/superlog/" title="watching · ★ —">Superlog</a>
+        <a class="ap-chip" href="tools/tabstack/" title="watching · ★ —">Tabstack</a>
+        <a class="ap-chip" href="tools/taste-lab/" title="watching · ★ —">Taste Lab</a>
+        <a class="ap-chip" href="tools/tencentdb-agent-memory/" title="watching · ★ —">TencentDB Agent Memory</a>
+        <a class="ap-chip" href="tools/toolhive/" title="watching · ★ —">ToolHive</a>
+        <a class="ap-chip" href="tools/trnrt/" title="watching · ★ —">trnrt</a>
+        <a class="ap-chip" href="tools/uzu/" title="watching · ★ —">uzu</a>
+        <a class="ap-chip" href="tools/vaani/" title="watching · ★ —">Vaani</a>
+        <a class="ap-chip" href="tools/xiurouter/" title="watching · ★ —">XiuRouter</a>
+        <a class="ap-chip" href="tools/zerostack/" title="watching · ★ —">zerostack</a>
+      </div>
+    </section>
+    <section class="ap-ring" id="hold">
+      <h2>Hold <span class="ap-badge">11</span></h2>
+      <p class="ap-ring-note">Usable with known caveats; read the verdict rationale first.</p>
+      <p class="ap-ring-criteria"><strong>Criteria.</strong> use-with-caution verdict — known caveats; read the rationale first.</p>
+      <div class="ap-chips">
+        <a class="ap-chip" href="tools/ai-infra-guard/" title="use-with-caution · ★ —">AI Infra Guard</a>
+        <a class="ap-chip" href="tools/chainlit/" title="use-with-caution · ★ —">Chainlit</a>
+        <a class="ap-chip" href="tools/codebase-memory-mcp/" title="use-with-caution · ★ —">Codebase Memory MCP</a>
+        <a class="ap-chip" href="tools/flowise/" title="use-with-caution · ★ —">Flowise</a>
+        <a class="ap-chip" href="tools/fuzzyai/" title="use-with-caution · ★ —">FuzzyAI</a>
+        <a class="ap-chip" href="tools/llm-guard/" title="use-with-caution · ★ —">LLM Guard</a>
+        <a class="ap-chip" href="tools/lorax/" title="use-with-caution · ★ —">LoRAX</a>
+        <a class="ap-chip" href="tools/rebuff/" title="use-with-caution · ★ —">Rebuff</a>
+        <a class="ap-chip" href="tools/sambanova-cloud/" title="use-with-caution · ★ —">SambaNova Cloud</a>
+        <a class="ap-chip" href="tools/uptrain/" title="use-with-caution · ★ —">UpTrain</a>
+        <a class="ap-chip" href="tools/xquik/" title="use-with-caution · ★ —">Xquik</a>
+      </div>
+    </section>
+    <section class="ap-ring" id="removed">
+      <h2>Removed <span class="ap-badge">2</span></h2>
+      <p class="ap-ring-note">Archived or superseded — kept for reference only.</p>
+      <p class="ap-ring-criteria"><strong>Criteria.</strong> deprecated verdict — superseded or archived, kept for reference only.</p>
+      <div class="ap-chips">
+        <a class="ap-chip" href="tools/mesop/" title="deprecated · ★ —">Mesop</a>
+        <a class="ap-chip" href="tools/torchtune/" title="deprecated · ★ —">torchtune</a>
+      </div>
+    </section>
+    <p class="ap-self-note">Ring mapping: Adopt ← best-in-class/recommended <em>plus</em> reviewed/verified
+      content (top 30 by verification → verdict tier → review recency;
+      30 of 44 reviewed/verified verdict-positive tools admitted) · Trial ← solid-choice + Adopt overflow ·
+      Assess ← watching · Hold ← use-with-caution · Removed ← deprecated. Projects carry maturity instead
+      of verdicts and are listed per <a href="./tools/">vertical</a>.</p>
+  </main>
+  <footer>
+    Generated from catalogue frontmatter · <a href="./">AI Arsenal</a> ·
+    <a href="./status/">status</a> · <a href="./radar/">radar</a> · <a href="./stack/">stack builder</a>
+  </footer>
+</body>
+</html>

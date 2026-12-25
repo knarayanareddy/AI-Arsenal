@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContextNest: Verifiable Context Governance for Autonomous AI Agent · AI Arsenal</title>
+    <meta name="description" content="A governance spec that adds versioned identities, hash chains and point-in-time reconstruction beneath retrieval." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/sulpovar-2026-contextnest/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ContextNest: Verifiable Context Governance for Autonomous AI Agent · AI Arsenal">
+    <meta property="og:description" content="A governance spec that adds versioned identities, hash chains and point-in-time reconstruction beneath retrieval.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/sulpovar-2026-contextnest/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ContextNest: Verifiable Context Governance for Autonomous AI Agent · AI Arsenal">
+    <meta name="twitter:description" content="A governance spec that adds versioned identities, hash chains and point-in-time reconstruction beneath retrieval.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ContextNest: Verifiable Context Governance for Autonomous AI Agent · AI Arsenal","description":"A governance spec that adds versioned identities, hash chains and point-in-time reconstruction beneath retrieval.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/sulpovar-2026-contextnest/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ContextNest: Verifiable Context Governance for Autonomous AI Agent</h1><p class="ssg-lede">A governance spec that adds versioned identities, hash chains and point-in-time reconstruction beneath retrieval.</p><div class="ssg-body"><h2>Overview</h2>
+<p>ContextNest formalises context governance and ships an open specification plus a reference implementation for governed, AI-consumable knowledge vaults. Its framing is that retrieval pipelines deliver relevance without durable guarantees of provenance, version identity, integrity, traceability or point-in-time reconstruction, and that those guarantees belong beneath retrieval rather than inside it: the system decides which artifacts are approved, current, attributable and integrity-verified before a retriever ever runs. The specification combines typed Markdown documents with metadata, deterministic set-algebraic selectors, contextnest:// URI references, SHA-256 hash-chained version histories, graph-level checkpoints, source nodes that reach live data through the Model Context Protocol, and audit traces of agent context consumption. Two controlled experiments are reported. In a stale-version attack, governed selection strictly Pareto-dominates BM25 sparse retrieval, with a higher answer-quality pass rate of 97% against 93% to 90% at roughly one third of the input-token cost. In a retrieval-determinism experiment over a 1,060-document corpus, deterministic selectors and BM25 return stable document sets across repeated identical queries at Jaccard 1.0, while a dense HNSW baseline is non-deterministic on 80% of queries with a mean Jaccard of 0.611 and a worst case of 0.210. A core engine, CLI and MCP server are released under open licences.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The failure mode this targets is uncomfortable precisely because it is invisible. Nothing errors when an agent answers from a superseded version of a policy document; the answer is fluent, the retrieval score was high, and the only evidence that it was wrong appears when someone checks the source. That is a governance problem rather than a relevance problem, and relevance-optimising tools are structurally unable to catch it, because the stale document is often the closest match. Point-in-time reconstruction is the other half: without a version chain you cannot demonstrate which knowledge was eligible when the agent consumed it, which is the question an auditor actually asks. The recurring decision it resolves is whether to bolt governance onto a retrieval stack afterwards through tagging and access control, or to make version identity, integrity and eligibility properties of the knowledge store itself before anything is indexed.</p>
+<h2>Core Contribution</h2>
+<ul>
+<li>Hash-chained version histories make tampering detectable and a specific version addressable, which no metadata-filter approach gives you.</li>
+<li>Deterministic selectors produce a stable document set where dense retrieval varies, and the paper quantifies that gap with Jaccard rather than asserting it.</li>
+<li>The stale-version experiment reports quality and token cost together, so the governance layer is shown to Pareto-dominate rather than trade off.</li>
+<li>Audit traces of actual context consumption close the loop between what was approved and what an agent used.</li>
+</ul>
+<h2>Key Results</h2>
+<ol>
+<li>Regulated-agent audit: reconstruct the exact document versions that informed a specific agent output, months after the fact.</li>
+<li>Stale-knowledge defence: ensure an agent cannot answer from a superseded policy version even when that version is the closest semantic match.</li>
+<li>Reproducible retrieval: return a stable, inspectable document set for an auditable query where dense vector search would vary between runs.</li>
+</ol>
+<h2>Methodology</h2>
+<p>The specification has six interlocking mechanisms. Typed Markdown documents with structured metadata give every artifact a parseable, governed form rather than free prose in a chunk store. contextnest:// URI references give each document a stable, scheme-addressable identity that agents and selectors can both resolve. SHA-256 hash-chained version histories mean each document version commits to its predecessor, so tampering or divergence in the chain is detectable and a specific version can be addressed. Deterministic set-algebraic selectors define document sets as expressions over typed predicates, so the same query yields the same set every time with no embedding involved, which is what produces the Jaccard 1.0 determinism result. Graph-level checkpoints snapshot the whole vault at a point in time, making point-in-time reconstruction a first-class operation. Source nodes attach live external data through the Model Context Protocol, and audit traces record which context an agent actually consumed, closing the loop between what was approved and what was used.</p>
+<h2>Practical Applicability</h2>
+<p>The release includes a core engine, a CLI and an MCP server, so start by running the CLI against a small vault and inspecting the audit trace before wiring it into an agent.</p>
+<pre><code class="language-bash">git clone https://github.com/ContextNest/contextnest.git
+cd contextnest &amp;&amp; pip install -e .
+</code></pre>
+<pre><code class="language-bash"># address a specific document version deterministically
+contextnest resolve 'contextnest://policy/acceptable-use@v7'
+contextnest audit --agent run-2291 --json
+</code></pre>
+<p>Migration is the real work: documents have to be converted into typed Markdown with metadata before any of the governance guarantees apply, and the paper's own framing is that retrieval quality is unchanged while governance is what improves.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>This is a preprint verified through arXiv metadata only, with all substance from the abstract: the full specification, the selector algebra, the threat model and the authors' own limitations section were not read, and neither experiment was reproduced. Adopting the specification means restructuring your knowledge store as typed Markdown with a version chain, which is a migration with real cost and no partial-credit path. The determinism result is narrower than it first looks: deterministic selectors are stable by construction, so the comparison shows that a dense retriever is unstable rather than that governance improves relevance, and the reported 97% pass rate comes from a purpose-built stale-version corpus unlikely to resemble a real enterprise corpus. Two experiments do not establish scale, since 1,060 documents is small, or adversarial robustness, since the attack is narrow by design. SHA-256 chaining gives tamper evidence, not access control, so a governed store still needs real authentication and authorisation in front of it.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The catalog records no third-party reproduction of ContextNest: Verifiable Context Governance for Autonomous AI Agent (arXiv:2607.02116). The reported numbers are author-reported: they have not been rerun on an independent implementation, so treat the effect sizes as a claim awaiting confirmation rather than an established result. A replication would need the same task set, the same scoring script, and a model family comparable to the one the authors evaluated.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a retrieval-and-memory research entry that sits below the retriever, which makes it the natural companion to the chunking study in this same batch: one asks whether segmentation matters, the other asks whether the segment is even the right version. Its document model depends on the parsers and ingestion tooling in content/projects/data-and-retrieval, and its output feeds the RAG frameworks in content/projects/frameworks rather than replacing them. The version-identity and staleness questions overlap with the versioned-retrieval research under content/research/retrieval-and-memory, and the audit framing connects to the governance-flavored evaluation work in content/research/evaluation-and-safety. It is orthogonal to the serving and inference-cost layers, apart from the token-cost claim in the stale-version experiment.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.02116" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract page</a></li>
+<li><a href="https://arxiv.org/pdf/2607.02116" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

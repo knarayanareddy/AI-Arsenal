@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloudflare AI Search · AI Arsenal</title>
+    <meta name="description" content="Managed search and retrieval service that ingests websites and D1 data for AI agents and apps" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/cloudflare-ai-search/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Cloudflare AI Search · AI Arsenal">
+    <meta property="og:description" content="Managed search and retrieval service that ingests websites and D1 data for AI agents and apps">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/cloudflare-ai-search/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Cloudflare AI Search · AI Arsenal">
+    <meta name="twitter:description" content="Managed search and retrieval service that ingests websites and D1 data for AI agents and apps">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cloudflare AI Search · AI Arsenal","description":"Managed search and retrieval service that ingests websites and D1 data for AI agents and apps","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/cloudflare-ai-search/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Cloudflare AI Search</h1><p class="ssg-lede">Managed search and retrieval service that ingests websites and D1 data for AI agents and apps</p><div class="ssg-body"><h2>Overview</h2>
+<p>Cloudflare AI Search is a managed retrieval service for AI applications. It ingests content from website crawls and D1 databases, indexes it for semantic, full-text and hybrid search, and returns results to Workers or API clients. It sits inside Cloudflare's developer platform alongside Workers AI and AI Gateway.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>RAG prototypes often stall on crawler scheduling, chunk storage and vector index operations. AI Search packages those pieces for teams already deploying on Cloudflare, with search queries and ingestion billed through one account.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Managed ingestion from website crawls and D1 data sources.</li>
+<li>Semantic, vector, hybrid and full-text query modes.</li>
+<li>Per-account AI Search instances with Workers Free and Paid limits.</li>
+<li>Usage-based pricing for ingestion tokens, storage and queries.</li>
+<li>Native fit with Cloudflare Workers, Workers AI and AI Gateway.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A configured AI Search instance crawls allowed pages or reads D1 rows and converts them into indexed chunks with embeddings. Queries from a Worker or API are routed to semantic, full-text or hybrid retrieval and returned with source metadata. Cloudflare manages crawlers, storage and index updates. Billing counts ingestion tokens, stored GB-months and query counts, and each source has page or file limits that cap how much content can be indexed.</p>
+<h2>Getting Started</h2>
+<p>Create an AI Search instance in the Cloudflare dashboard, connect a website or D1 source and wait for ingestion to complete. Query it from a Worker binding with a few representative questions and inspect the retrieved chunks. Review the included monthly usage and crawler limits before pointing it at a large site; billing started on 2026-12-01, so check current pricing on your account.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>A documentation assistant on a Workers site that searches product pages and returns source links.</li>
+<li>An internal tool that indexes structured D1 records alongside static help content.</li>
+<li>Adding hybrid retrieval to an edge chat app without hosting a vector database.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Removes crawler, chunking and index operations from the application team.</li>
+<li>Full-text and semantic modes can be combined without separate search infrastructure.</li>
+<li>Billing is transparently split into included monthly usage and published overage rates.</li>
+<li>Deployment is natural for applications already on Cloudflare Workers.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Teams give up control of the indexing lifecycle: Cloudflare schedules crawls, chooses chunking and embeddings, and owns the index, so a bad parse or stale page is fixed by changing source configuration rather than editing stored vectors. Query and data paths stay inside one cloud account, which is a hard constraint for regulated workloads. The unit economics turn on ingestion and query volume; above the included monthly amounts, token, storage and semantic-query charges accumulate, and the free Workers plan has a daily crawl ceiling that documentation sites hit quickly. The service is aimed at site and D1 content; teams that need graphs, joins across many stores, or fully local development need separate retrieval infrastructure.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Bind AI Search to a Worker that calls Workers AI or AI Gateway for the generation step, keeping retrieval and inference at the edge.</li>
+<li>Schedule recrawls for documentation and store source URLs in answers so users can verify results.</li>
+<li>Monitor ingestion token and semantic query usage per instance to catch overage early.</li>
+<li>Combine full-text search for exact identifiers with semantic search for natural-language queries.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://developers.cloudflare.com/ai-search/" rel="noopener noreferrer nofollow" target="_blank">Cloudflare AI Search documentation</a></li>
+<li><a href="https://developers.cloudflare.com/ai-search/platform/limits-pricing" rel="noopener noreferrer nofollow" target="_blank">Limits and pricing</a></li>
+<li><a href="https://developers.cloudflare.com/workers-ai/" rel="noopener noreferrer nofollow" target="_blank">Cloudflare Workers AI</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Cloudflare documents AI Search limits, included usage and per-unit pricing. This review relies on those pages; no crawl or query benchmark was run. Confirm current billing and crawler limits for your Workers plan before indexing a large site.</p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>conductor · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 Java workflow engine giving long-running agent and microservice tasks durable retries, timers, and human steps" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/conductor-oss-conductor/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="conductor · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 Java workflow engine giving long-running agent and microservice tasks durable retries, timers, and human steps">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/conductor-oss-conductor/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="conductor · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 Java workflow engine giving long-running agent and microservice tasks durable retries, timers, and human steps">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"conductor · AI Arsenal","description":"Apache-2.0 Java workflow engine giving long-running agent and microservice tasks durable retries, timers, and human steps","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/conductor-oss-conductor/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>conductor</h1><p class="ssg-lede">Apache-2.0 Java workflow engine giving long-running agent and microservice tasks durable retries, timers, and human steps</p><div class="ssg-body"><h2>Overview</h2>
+<p>Conductor is an event-driven orchestration platform whose central claim is durable execution: a workflow definition is stored, a workflow instance is started against it, and every task's state transitions are persisted, so a worker crash or a host restart resumes rather than restarts. Workflows are defined in JSON, which names tasks and their inputs, describes transitions between them, and specifies retry counts, timeouts, and rate limits per task. A task is either a prebuilt worker type - HTTP, JSONata transformation, script, or a dynamic or custom task your own service registers - or one implemented by your code through the task worker SDK, in which case Conductor schedules it, retries it, and records the outcome. The Java-based server with a gRPC and HTTP surface plus SDKs for several languages is the practical shape: the control plane owns the queue and the state, and worker processes pull work.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision Conductor resolves is the gap between an agent demo and an agent process. A request-scoped loop holds its state in memory, so a provider timeout, a worker deploy, or a token expiry destroys an hour of work and the only remedy is to start over. Here the definition is data, the state is durable, and a task is retried on a policy rather than being lost with the process - which is what makes a multi-hour agent run a supervised operation instead of a gamble. The second recurring decision is human involvement as a first-class step: an approval is a task with a defined outcome and a recorded actor, not a conversational aside in a model context, which matters the moment someone has to demonstrate why an action was approved. And because it is an established orchestration platform with existing SDKs, adding it does not mean inventing a scheduler, a queue, and a console first.</p>
+<h2>Architecture</h2>
+<p>The server is a state machine store plus a dispatcher. A workflow definition, stored as JSON in the metadata store, is versioned by a version number that tasks pin, so a running instance keeps executing the definition it started with even after the definition is updated. Starting a workflow creates an instance whose tasks are materialized into rows, each with a status - scheduled, in-progress, completed, failed, timed out - and a scheduled execution time. The dispatcher polls for due tasks, assigns them to a free worker, and the worker executes and reports the result, which the server writes back as an event and uses to route to the next task through the transition rules. Retry is per-task with configurable counts and backoff, and timeouts plus rate limits are enforced by the server, so a flaky downstream API produces backoff rather than a failed pipeline. Compensation is expressed as additional tasks on a transition, which is how a saga over several services is written. Task types resolve through a registry: built-in workers cover HTTP calls, JSONata transformation, and scripting, while a custom task is a service that registers a task type and polls for work through the SDK, so your business logic lives in your code and orchestration lives in Conductor. The Java server exposes gRPC internally and REST for the API and console, and persistence is a relational database, which is the piece to back up carefully.</p>
+<h2>Ecosystem Position</h2>
+<p>Conductor competes with the general workflow orchestrators such as Airflow, Temporal, and Camunda, and compared with those it is lighter to adopt and shallower in guarantees: it wins on a clean JSON workflow model and a permissive SDK, while Temporal wins on a much stronger execution model and Airflow on data-pipeline maturity. Inside the Arsenal it overlaps with the event-driven orchestration entry in this batch, which targets data and AI pipelines with a scheduling-first design, and the choice there is about durable-execution depth versus a more approachable pipeline UI. It is an alternative to writing your own queue, scheduler, and retry layer around an agent, and rather than an agent framework it is the substrate one runs on: compared with the LLM agent frameworks in content/projects/agent-systems/, Conductor knows nothing about models and provides the reliability they lack. The observability entries in content/projects/evaluation/ are the natural pair, since a durable pipeline is exactly what needs tracing.</p>
+<h2>Getting Started</h2>
+<p>Run the standalone server with Docker and start a workflow through the REST API:</p>
+<pre><code class="language-bash">docker run --rm -p 8080:8080 --name conductor -d orkesio/conductor-standalone:3.21.11
+</code></pre>
+<pre><code class="language-bash">curl -X POST http://localhost:8080/api/workflow/def \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"summarize-docs","tasks":[{"taskReferenceName":"fetch","type":"HTTP","inputParameters":{"uri":"https://example.com/doc"}}],"inputSchema":[]}'
+curl -X PUT http://localhost:8080/api/workflow/summarize-docs \
+  -H 'Content-Type: application/json' -d '{"correlationId":"run-1"}'
+</code></pre>
+<p>Register a custom task worker in your own service to do the real work; the server schedules, retries, and records it.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>A long agent pipeline - ingest, chunk, embed, index, evaluate - that must survive a worker restart without losing hours of completed work.</li>
+<li>Human approval in an automated action, recorded as a task with an actor and outcome rather than a message inside a model context.</li>
+<li>Multi-service sagas with compensation, where a failure partway through needs an explicit rollback path rather than a manual reconciliation.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Durable, resumable execution with per-task retry, timeouts, and rate limits, which is the reliability the agent frameworks in this space generally lack.</li>
+<li>Human-in-the-loop as a typed task with a recorded actor, so approvals are auditable.</li>
+<li>Permissive task model: HTTP, transformation, and script workers ship in the box, and a custom task is just a service registering a type.</li>
+<li>Versioned workflow definitions pinned to running instances, so a deploy does not change the behavior of work already in flight.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Guarantees are shallower than a purpose-built durable-execution system, so a long-running workflow under heavy failure still needs application-level idempotency and reconciliation. The persistence layer is your responsibility: losing the database loses in-flight tasks, and restore time scales with the workflow history, which grows because every task transition is a row. Operations are correspondingly real - a Java service, a console, a metadata store, and a worker fleet, with upgrades and version compatibility to plan around - and the JSON workflow model, while readable, is less expressive than a real language for complex logic. Custom task workers are separate processes, which adds deployment surface and a failure mode per task type, and debugging a stuck instance means reading server logs and the console rather than a local trace. It is also simply the wrong tool at request latency, where durable persistence costs more than it saves.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The reliability substrate under the agent entries in content/projects/agent-systems/, several of which are single-request loops that would otherwise lose state on failure. It is the event-driven orchestration counterpart to the data-pipeline orchestration entry in this batch; choose between them on whether the workload is scheduled data movement or a long-running process with retries and approvals. It does not know about models, so the checkpoints served to it come from content/projects/foundation-models/ through the serving entries in content/projects/inference-engines/, and the observability tooling in content/projects/evaluation/ is where you would instrument the pipeline it runs. The event-driven agent platform in this batch solves the reliability problem for many independent sources instead of one long process, which is the useful contrast. If you are still prototyping, use a simpler runtime and add this when the work becomes something you cannot afford to lose.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/conductor-oss/conductor" rel="noopener noreferrer nofollow" target="_blank">GitHub — conductor-oss/conductor</a></li>
+<li><a href="https://docs.conductor-oss.org/" rel="noopener noreferrer nofollow" target="_blank">Orchestrator documentation</a></li>
+<li><a href="https://docs.conductor-oss.org/" rel="noopener noreferrer nofollow" target="_blank">Building custom task workers</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (32,238 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

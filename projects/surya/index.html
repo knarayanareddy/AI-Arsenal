@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surya · AI Arsenal</title>
+    <meta name="description" content="650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/surya/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Surya · AI Arsenal">
+    <meta property="og:description" content="650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/surya/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Surya · AI Arsenal">
+    <meta name="twitter:description" content="650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Surya · AI Arsenal","description":"650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/surya/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Surya</h1><p class="ssg-lede">650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker</p><div class="ssg-body"><h2>Overview</h2>
+<p>An OCR stack built around a single 650M-parameter vision-language model that reads a page, labels its regions, orders them and returns each block as HTML. Layout analysis, reading order and table structure come from the same model; text-line detection and OCR-error detection remain separate, smaller models. Datalab uses it as the engine inside Marker, and ships it for direct use when you want the blocks rather than a finished Markdown document.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Surya matters for a different reason than the converter entries: it is the layer you reach for when the output of a converter is not the output you need. Reading order, block labels and per-block confidence are what make a document pipeline debuggable, and this is one of the few open stacks that exposes them as first-class outputs rather than as internals.</p>
+<h2>Architecture</h2>
+<p>Surya v2 replaced the earlier design of five purpose-trained task models with one VLM that does layout, OCR and table recognition in a page-level call, optionally in block mode where layout runs first and each block is decoded separately (which lets the model spend a decode budget proportional to the block's estimated token count). The inference backend is auto-spawned: vLLM on an NVIDIA GPU, <code>llama-server</code> from llama.cpp on CPU or Apple Silicon, or an existing server named by <code>SURYA_INFERENCE_URL</code>. Output is <code>blocks</code> in reading order, each with a canonical label, HTML content (math wrapped in <code>&lt;math&gt;</code>, tables as <code>&lt;table&gt;</code>), polygon, bbox and confidence.</p>
+<p>The migration from v1 is not automatic: <code>FoundationPredictor</code> became <code>SuryaInferenceManager</code>, <code>text_lines</code> became <code>blocks</code>, and table-rec cells lost <code>is_header</code>, <code>colspan</code> and <code>rowspan</code>. That is the kind of schema change worth pinning a version against.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: PyTorch plus a serving runtime (vLLM or llama.cpp), and Hugging Face for weights. Downstream: Marker composes the models into document conversion, and Datalab's hosted platform runs Surya alongside its newer Chandra model. Competing: PaddleOCR (broader industrial coverage, permissive code and weights, much larger community), Tesseract (free but far weaker on layout and scans), docTR, and the hosted OCR APIs.</p>
+<p>The comparison that matters against <code>paddleocr</code> is not accuracy on a shared benchmark but the operational shape: PaddleOCR gives you a two-stage detector/recogniser you can shrink to 1.5M parameters for edge deployment, while Surya gives you one 650M VLM that needs a GPU or llama.cpp to be usable. Pick on where the model has to run, then compare accuracy within that constraint.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install surya-ocr
+# NVIDIA: needs Docker + NVIDIA Container Toolkit for the vLLM server
+# CPU/macOS: brew install llama.cpp
+surya_ocr data/ --keep_server
+surya_layout data/      # attaches to the running server
+surya_table data/
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Custom ingestion pipelines that need block structure</strong>: a RAG index built on heading/table/equation boundaries rather than fixed-size chunks needs the label and polygon for each block, and that is the primary output here.</li>
+<li><strong>Scanned and photographed documents</strong>: the model reads pages as images, so skew, phone photos and stamped forms are handled by the same path as clean scans.</li>
+<li><strong>Table extraction into HTML</strong>: tables come back as <code>&lt;table&gt;</code> markup rather than whitespace-preserved text, which is the difference between parsing rows and guessing at them.</li>
+<li><strong>Reading-order recovery for multi-column layouts</strong>: academic papers, newspapers and reports where extraction order determines whether the text is coherent at all.</li>
+<li><strong>OCR quality telemetry</strong>: per-block confidence plus a separate OCR-error-detection model gives you a signal for routing low-confidence pages to human review or a stronger model.</li>
+<li><strong>Self-hosted document processing where pages cannot leave the network</strong>: weights run locally through vLLM or llama.cpp, so the only outbound dependency is the initial download.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One model for layout, OCR, tables and reading order means the page is read once and the outputs agree with each other, instead of four models disagreeing about the same region.</li>
+<li>Published, methodology-backed numbers rather than a marketing average: 83.3% on olmOCR-bench (reported as best under 3B parameters), 87.2% on an internal 91-language set, 5 pages/s on an RTX 5090.</li>
+<li>Structured output with confidence per block — the field that makes a pipeline debuggable and lets you route on quality rather than hope.</li>
+<li><code>--keep_server</code> and <code>SURYA_INFERENCE_URL</code> make it deployable as a service: spawn per command for one-off work, or run one long-lived server and attach to it.</li>
+<li>CPU and Apple Silicon support through llama.cpp, which is unusual for a document VLM of this size.</li>
+<li>The code is Apache-2.0, so integration into a commercial codebase is not a licensing exercise; only the weights carry the OpenRAIL-M terms.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The weights are not open source in the OSI sense.</strong> Modified OpenRAIL-M is free for research, personal use and startups under $5M funding or revenue; above that the answer is Datalab's pricing page. That threshold is a business decision imposed by a licence file, and it applies to redistribution, not to internal use.</li>
+<li><strong>A GPU is the intended deployment.</strong> 5 pages/s on an RTX 5090 is the headline; a CPU-only path through llama.cpp is viable for modest volumes but changes the batching plan, and the first run pulls a model stack plus a serving runtime.</li>
+<li><strong>It is a component, not a converter.</strong> No document-level assembly, no Markdown layout preservation, no header/footer stripping beyond what the model labels — that work is Marker's, and doing it yourself is where projects lose a month.</li>
+<li><strong>Schema churn between major versions.</strong> The v1→v2 migration renamed predictors and reshaped every output schema; anything written against the old API needs rewriting, and nothing in the release signal communicates that to a downstream consumer.</li>
+<li><strong>The commercial pull is explicit.</strong> The hosted platform bundles Surya with a stronger model (Chandra) and 5,000 free pages a month, so the open path is deliberately the less accurate one.</li>
+<li><strong>201 open issues</strong> and a fast release cadence: pin the version, and re-run a fixed sample of your own pages after each upgrade, because a decode change can shift block boundaries and silently reshape your index.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Upstream of every consumer of parsed text: this is the OCR layer that <code>marker</code> wraps and that feeds chunking, then vector stores such as <code>chroma</code>, <code>qdrant</code> and <code>weaviate</code>, with <code>ragas</code> used to check whether a conversion change actually improved retrieval.</p>
+<p>The closest entries are <code>paddleocr</code> (the permissive-weights, edge-friendly alternative) and <code>marker</code> (the finished-converter option built on this). <code>docling</code> and <code>mineru</code> sit at the converter level and compete with Marker rather than with Surya, so comparing Surya against them directly is a category error.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/datalab-to/surya" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/datalab-to/surya#readme" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://www.datalab.to/pricing" rel="noopener noreferrer nofollow" target="_blank">Datalab pricing and licensing</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-26 by @maintainer; github_stars 21,535 as of 2026-10-26; last commit 2026-10-23; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

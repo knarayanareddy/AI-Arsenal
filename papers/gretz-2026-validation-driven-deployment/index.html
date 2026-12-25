@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads · AI Arsenal</title>
+    <meta name="description" content="Replaying captured agent traces reproduces per-session token load (95th percentile within 1.18x of recorded input tokens vs 4.98x for live re-runs), and a case study on llm-d shows models reached abou" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/gretz-2026-validation-driven-deployment/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads · AI Arsenal">
+    <meta property="og:description" content="Replaying captured agent traces reproduces per-session token load (95th percentile within 1.18x of recorded input tokens vs 4.98x for live re-runs), and a case study on llm-d shows models reached abou">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/gretz-2026-validation-driven-deployment/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads · AI Arsenal">
+    <meta name="twitter:description" content="Replaying captured agent traces reproduces per-session token load (95th percentile within 1.18x of recorded input tokens vs 4.98x for live re-runs), and a case study on llm-d shows models reached abou">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads · AI Arsenal","description":"Replaying captured agent traces reproduces per-session token load (95th percentile within 1.18x of recorded input tokens vs 4.98x for live re-runs), and a case study on llm-d shows models reached abou","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/gretz-2026-validation-driven-deployment/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads</h1><p class="ssg-lede">Replaying captured agent traces reproduces per-session token load (95th percentile within 1.18x of recorded input tokens vs 4.98x for live re-runs), and a case study on llm-d shows models reached abou</p><div class="ssg-body"><h2>Overview</h2>
+<p>Enterprises are moving agentic workloads from closed APIs to their own open-weight model deployments, making lifecycle-wide validation from small-scale testing to production sizing important. Such rollouts are often evaluated with ad hoc tools whose accuracy is rarely checked. This paper presents an end-to-end evaluation pipeline for agentic LLM serving and empirically grounds the design choices that connect its stages.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It gives serving teams a concrete validation method for agent workloads: replay captured traces instead of relying only on public benchmarks or synthetic queries.</li>
+<li>The finding that live re-runs and trace replay cover complementary vLLM code paths is an important warning about what each test actually measures.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes an evaluation pipeline and evidence for how to connect its stages. Replaying captured traces reproduces the per-session load of original agent sessions, while live re-runs amplify token load; code-coverage analysis shows live, replayed and synthetic workloads exercise complementary Python serving paths. A rollout case study on llm-d then shows how the choice of workload changes concurrency and throughput conclusions.</p>
+<h2>Key Results</h2>
+<ul>
+<li>At the 95th percentile, trace replay stayed within 1.18x of recorded input tokens, while live re-runs reached 4.98x, so a small set of recorded sessions gave a repeatable per-session token load.</li>
+<li>Code-coverage analysis of vLLM found that live, replayed and synthetic workloads each exercised serving paths not reached by the others.</li>
+<li>In a case study rolling out four large MoE models on llm-d, target models reached about half the optimal concurrency and about 60% of the throughput on captured workloads compared with public traces; the authors open-source relevant tools and release a trace dataset.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The pipeline captures agent sessions and replays them against a serving stack, comparing replay token load with live re-runs at the 95th percentile. It uses vLLM code coverage to check which serving paths each workload type reaches. The case study deploys four large MoE models on llm-d and compares concurrency and throughput on captured workloads versus public traces.</p>
+<h2>Practical Applicability</h2>
+<p>If you are sizing an open-weight deployment for an agent product, capture and replay a sample of real sessions instead of using only synthetic prompts or a public trace. Measure how replay token load compares with live traffic, and check whether your test mix covers the serving paths your production requests hit. The result also suggests re-checking capacity assumptions when switching from public traces to your own workload.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The evidence comes from a specific vLLM and llm-d configuration and four MoE models; the abstract does not report workload sizes, trace counts or whether replay preserves tool-call timing and concurrency bursts. Replay reproduces token load, not every dynamic of live agents, and the abstract notes coverage differs across workload types. No code link was listed in the arXiv metadata checked on 2026-12-25, although the authors state that tools and a trace dataset are open-sourced.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-25. The arXiv record lists no release URL in its metadata; look for the linked tools and trace dataset in the full paper before attempting a replication.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This inference-and-efficiency entry also fits evaluation practice for production systems. It pairs with serving work such as MARS and TokenRouter, and with observability entries on capturing realistic traces for load testing.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2611.25905" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2611.25905" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

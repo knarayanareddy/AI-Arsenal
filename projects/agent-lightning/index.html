@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Lightning · AI Arsenal</title>
+    <meta name="description" content="Microsoft's roughly 3,500-line agentic RL framework that inserts a proxy between your agent and its model so a real harness can be trained without modification" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/agent-lightning/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent Lightning · AI Arsenal">
+    <meta property="og:description" content="Microsoft's roughly 3,500-line agentic RL framework that inserts a proxy between your agent and its model so a real harness can be trained without modification">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/agent-lightning/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent Lightning · AI Arsenal">
+    <meta name="twitter:description" content="Microsoft's roughly 3,500-line agentic RL framework that inserts a proxy between your agent and its model so a real harness can be trained without modification">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Lightning · AI Arsenal","description":"Microsoft's roughly 3,500-line agentic RL framework that inserts a proxy between your agent and its model so a real harness can be trained without modification","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/agent-lightning/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent Lightning</h1><p class="ssg-lede">Microsoft's roughly 3,500-line agentic RL framework that inserts a proxy between your agent and its model so a real harness can be trained without modification</p><div class="ssg-body"><h2>Overview</h2>
+<p>Agent Lightning treats an agent as a black box that talks to a model. Instead of asking you to expose training hooks, it routes model traffic through a proxy it controls: whatever the agent sends and receives becomes trajectory data the trainer can consume. Version 1.0 was a full rewrite that deliberately kept the codebase small at around 3,500 lines, split into three components - a Trainer running verl and vLLM to build samples and update the policy, an API Gateway that proxies model calls and captures the data, and a Rollout Controller that launches agents locally or as Kubernetes Jobs. The claim is that the agent keeps its real harness, tools, context management, control flow and environment, with zero changes required on your side.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The engineering decision is whether reinforcement learning on agents requires giving up your harness. Traditional RL fine-tuning assumes a training loop you wrote; an agent is a multi-turn program with tools, state and side effects, and converting one into the other is where most agentic RL work stalls. Inserting a proxy in the model path sidesteps that, which means you can take an agent that already works and improve it without a rewrite. The price is the verl and vLLM training stack underneath, plus Kubernetes if you want the rollout isolation the controller provides, and a codebase young enough that the v1.0 refactor reset everyone's mental model.</p>
+<h2>Architecture</h2>
+<p>The data path runs in one direction. The Trainer creates rollouts and asks the Rollout Controller to launch agent processes; the controller runs them either as local processes or as Kubernetes Jobs, which is what lets each rollout get a clean environment without a third-party sandbox service. Every model call an agent makes passes through the API Gateway, a reverse proxy in front of the served model; it observes request and response pairs and turns the sequence into training data - a trajectory of interleaved tool calls, observations and model turns. That data is aggregated into training samples and handed to the Trainer, which runs verl with vLLM for the policy update. Because the gateway is a real proxy, the agent's existing HTTP client configuration is the only integration point, and an asynchronous mode supports collecting rollouts while training with pause and drain semantics. Example workloads cover AutoGen with MCP calculator tools, GSM8K-style maths, and a full coding agent pipeline.</p>
+<h2>Ecosystem Position</h2>
+<p>It sits in the same territory as open-r1 and ms-swift, which also derive from reinforcement learning tooling, but competes with them on a different axis: those expect you to supply a training loop, while this one expects you to supply a finished agent. Where it genuinely overlaps is with verl, which Agent Lightning runs internally as its RL backend, so you get verl's algorithms through this project rather than calling it directly. It complements entries in content/projects/training-and-alignment such as trl or peft-library for the cases where supervised tuning is the right tool and RL on agent trajectories is overkill. Compared with the serving entries in content/projects/inference-engines, vLLM appears here as the rollout inference engine rather than as a product you operate.</p>
+<h2>Getting Started</h2>
+<p>The documented path installs the repo and runs a setup script that builds the verl GPU stack for your CUDA version:</p>
+<pre><code class="language-bash">cd &lt;this-repo&gt;
+uv sync
+bash scripts/setup_verl.sh 0.8.0 cu130
+</code></pre>
+<p>The installation guide covers the base environment and the verl GPU stack; the quick start page walks a local first run end to end, and the Calc-X example is documented as needing only a single GPU.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Train an existing coding agent: leave the harness exactly as it is, point its model traffic at the gateway, and let the trainer learn from trajectories that already occur in real use.</li>
+<li>Reproduce the reference result: run the released coding-agent pipeline, including data cleaning and reward-hacking prevention, on a 9B-class model and compare against the reported baseline.</li>
+<li>Isolate expensive rollouts: run each agent episode as a Kubernetes Job so a tool call that breaks the environment does not poison the training run.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Zero modification required to the agent under training, which is the whole premise and the reason an existing working harness can be improved at all.</li>
+<li>Around 3,500 lines is a genuinely small codebase for an RL system, which makes the data path readable end to end.</li>
+<li>Native Kubernetes rollouts remove the external sandbox service most agentic RL setups depend on.</li>
+<li>The full pipeline is released, not just the framework, including the data cleaning and reward-hacking prevention that would otherwise be your problem.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The hard dependency is the training stack: verl and vLLM, CUDA, and the setup script's version matrix, which makes a trial expensive relative to a library install. The 3,500-line figure cuts both ways - it is a design choice, but it also means fewer of the production concerns in a mature RL system are handled for you. Evaluation is narrow: the reported domains are Search R1, LLM-in-Sandbox and a coding agent, so transfer to your workload is an assumption rather than a result. The v1.0 refactor is recent and the pre-1.0 branch is documented separately, so any configuration or example from before will not line up. And the trajectory-capture design means anything that does not go through the gateway is invisible to the trainer, which matters if your agent talks to a model out of band.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the reinforcement-learning entry in content/projects/training-and-alignment, sitting alongside the supervised-tuning tools such as peft-library, trl and unsloth rather than replacing them. The rollout inference engine it depends on is catalogued in content/projects/inference-engines, and the agent frameworks in content/projects/frameworks supply the harnesses you would be training. If the question is observability rather than training, the evaluation-and-observability phase holds the tracing tools instead.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/microsoft/agent-lightning" rel="noopener noreferrer nofollow" target="_blank">GitHub — microsoft/agent-lightning</a></li>
+<li><a href="https://microsoft.github.io/agent-lightning/stable/" rel="noopener noreferrer nofollow" target="_blank">Official documentation</a></li>
+<li><a href="https://arxiv.org/pdf/2608.17528" rel="noopener noreferrer nofollow" target="_blank">Technical report on arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

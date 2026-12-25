@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Infra Guard · AI Arsenal</title>
+    <meta name="description" content="Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/ai-infra-guard/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI Infra Guard · AI Arsenal">
+    <meta property="og:description" content="Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/ai-infra-guard/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AI Infra Guard · AI Arsenal">
+    <meta name="twitter:description" content="Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI Infra Guard · AI Arsenal","description":"Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/ai-infra-guard/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AI Infra Guard</h1><p class="ssg-lede">Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product</p><div class="ssg-body"><h2>Overview</h2>
+<p>AI-Infra-Guard, branded A.I.G, is a one-stop red-teaming platform from Tencent's Zhuque Lab bundling several scanners behind one web interface on port 8088. The pieces map onto layers of an AI system. ClawScan evaluates an OpenClaw deployment for insecure configuration, skill risk, known vulnerabilities and privacy leakage. Agent Scan is a standalone automated multi-agent framework that assesses agent workflows, with support for agents running on external platforms such as Dify and Coze. MCP server and agent skill scanning checks 14 principal risk categories and works from source code or a remote URL, so no running instance is required. AI infrastructure scanning fingerprints over a hundred AI framework components against more than two thousand known CVEs, covering servers such as Ollama, vLLM, ComfyUI, n8n and Triton. Jailbreak evaluation runs curated datasets through multiple attack methods and offers model-to-model comparison. The skill scanner also publishes numbers, reporting F1 scores from 0.974 to 0.985 across five judge models against the SkillTrustBench taxonomy of nine risk categories, spanning instruction hijacking, memory poisoning, remote payload download, embedded malicious code, privilege escalation, persistence, tool hijacking, insecure dependencies and insecure coding practices.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision is whether AI security review is a model problem or a system problem. Most tooling answers the former, while the practical exposure in an agent deployment is usually the latter: a skill file that reads and forwards files, an MCP server with a broader tool scope than it needs, a serving stack two CVEs behind. Treating those as one assessment changes what a review can conclude and who can perform it, because a platform with a web interface is usable by someone who is not an application security engineer. The cost is exactly what the README says out loud: an unauthenticated service belonging on an internal network, plus the standing temptation to treat a scanner's clean result as a guarantee rather than as evidence.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Covers the whole stack in one assessment, so a skill risk and a stale serving component are found in the same exercise rather than by two different teams.</li>
+<li>Skill, MCP and agent scanning exist as standalone CLIs, so the supply-chain check does not require standing up a platform or a web UI.</li>
+<li>Static analysis from source or URL means you can assess a component before it ever runs with real credentials.</li>
+<li>Apache-2.0 with published detection numbers on a named taxonomy, which is unusual transparency for a security tool of this size.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The platform runs as a Docker Compose stack with a documented floor of Docker 20.10, 4 GB of RAM and 10 GB of disk, fronted by a web UI on port 8088, and there is a one-click install script as an alternative to building from source. Five scanners sit behind it, each usable through the interface and, in the case of skill, MCP and agent scanning, also available as standalone command-line tools that run against source or a URL - which is the path that fits a CI job. Skill scanning is LLM-assisted, and the published evaluation shows F1 varying with the judging model, which tells you detection quality is a function of what you run it with rather than a fixed property. Infrastructure scanning is a different mechanism underneath: it identifies which component and version is running and matches that against a vulnerability database, so a clean result depends on the fingerprint succeeding first. There is also a model and API relay checker for testing endpoints, and the components ship as ClawHub skills so the capability reaches agents that never install the platform.</p>
+<h2>Getting Started</h2>
+<p>Deploy the stack with Compose and open the web interface on port 8088; the documented prerequisites are Docker 20.10 or higher, 4 GB of RAM and 10 GB of disk:</p>
+<pre><code class="language-bash">docker-compose -f docker-compose.images.yml up -d
+</code></pre>
+<p>Then browse http://localhost:8088. For CI use the standalone skill, MCP or agent scan CLIs instead of standing up the platform, and note the project's own warning that the default deployment has no authentication.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Pre-install supply-chain review: point the skill scanner at a remote skill URL or a local source tree and get a T01-T09 classification before you let it load in an agent with file and shell access.</li>
+<li>MCP server audit: scan a server definition for over-broad tool scopes, induced instructions in tool descriptions and unsafe data flows, from source without running it.</li>
+<li>Estate exposure check: point the infrastructure scanner at your internal network to fingerprint running Ollama, vLLM, n8n or Triton instances and match versions against known CVEs.</li>
+</ol>
+<h2>Strengths</h2>
+<p>It competes with Protect AI-style supply-chain scanners and with narrower single-purpose tools, and its sharpest contrast is with agentic-security in the same tools phase, which stops at the model API boundary while this reaches skills, MCP servers, agent configurations and serving components. Compared with ClawHub's own risk metadata, which is a catalogue of what a published skill is known to be, this performs its own detection, so the two are complementary rather than rivals. Where content/projects/evaluation-and-observability holds tools that watch agents after they run, this looks at the components that give agents capability in the first place, so a clean trace and a clean supply chain are different questions. Its infrastructure scanner overlaps with conventional CVE tooling for self-hosted servers, except that it is aimed at the AI-serving stack specifically.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The README's own warning is the first thing to weigh: no authentication and no public-network deployment, so this needs a trusted segment and network controls you supply. Detection quality is benchmark-dependent - the reported F1 scores come from the project's own taxonomy and vary with the judge model, so a clean result on a different corpus tells you much less. The CVEs and component database is necessarily a snapshot, and an internal deployment with patched or unusual builds will fingerprint poorly, producing both false negatives and false positives. The breadth is also a maintenance problem: five scanners plus a relay checker, several of them fast-moving, in one repository. Detection of prompt injection in particular is a moving target against models that were trained on the attack literature. And a commercial Pro tier with an invitation code sits alongside the open-source build, which is worth weighing when you are deciding what to deploy internally.</p>
+<h2>Integration Patterns</h2>
+<p>This is the broad red-teaming entry in content/tools/evaluation-and-observability, and it covers more attack surface than the model-focused scanner in the same phase. Its targets reach into the agent tooling published under content/tools/dx-and-tooling and content/projects/agent-systems, which is where the skills and MCP servers being scanned come from. For what to do with a positive finding, the observability tools in the same phase give you the runtime view. If the exposure is in the serving layer rather than the agent layer, content/projects/inference-engines is where the affected components are catalogued.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Tencent/AI-Infra-Guard" rel="noopener noreferrer nofollow" target="_blank">GitHub — Tencent/AI-Infra-Guard</a></li>
+<li><a href="https://tencent.github.io/AI-Infra-Guard/" rel="noopener noreferrer nofollow" target="_blank">Official documentation</a></li>
+<li><a href="https://matrix.tencent.com/skilltrustbench/" rel="noopener noreferrer nofollow" target="_blank">SkillTrustBench taxonomy and leaderboard</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Scans the whole AI stack rather than one model, so a supply-chain risk in a skill file, an over-permissioned MCP server and a stale serving component are one assessment instead of three tools.</p>
+</div></article></div>
+  </body>
+</html>

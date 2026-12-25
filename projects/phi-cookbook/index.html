@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phi Cookbook · AI Arsenal</title>
+    <meta name="description" content="Microsoft's Phi course: inference, quantization and fine-tuning recipes for the Phi family across ONNX, MLX, Ollama, NIM and mobile" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/phi-cookbook/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Phi Cookbook · AI Arsenal">
+    <meta property="og:description" content="Microsoft's Phi course: inference, quantization and fine-tuning recipes for the Phi family across ONNX, MLX, Ollama, NIM and mobile">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/phi-cookbook/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Phi Cookbook · AI Arsenal">
+    <meta name="twitter:description" content="Microsoft's Phi course: inference, quantization and fine-tuning recipes for the Phi family across ONNX, MLX, Ollama, NIM and mobile">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Phi Cookbook · AI Arsenal","description":"Microsoft's Phi course: inference, quantization and fine-tuning recipes for the Phi family across ONNX, MLX, Ollama, NIM and mobile","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/phi-cookbook/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Phi Cookbook</h1><p class="ssg-lede">Microsoft's Phi course: inference, quantization and fine-tuning recipes for the Phi family across ONNX, MLX, Ollama, NIM and mobile</p><div class="ssg-body"><h2>Overview</h2>
+<p>Phi Cookbook is Microsoft's course-shaped sample repository for the Phi family: markdown modules and Jupyter notebooks arranged as Introduction, Application, QuickStart, Fine-tuning and Hands-On Labs. It is not a library and it ships no weights. What it contains is the answer to "how does this small model actually get onto that device" — an inference module per target, a quantization module per toolchain, and application samples that put the result behind a UI.</p>
+<p>The scope is wider than "notebooks for a language model" suggests. The inference section covers Hugging Face Transformers, GitHub Models, the Foundry model catalogue, Ollama, the AI Toolkit for VS Code, NVIDIA NIM and Foundry Local, then goes to iOS, Android, Jetson, AI PCs, Apple MLX, a local server, Rust, and Phi-Vision. The quantization section does the same for llama.cpp, ONNX Runtime GenAI, Intel OpenVINO and MLX.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Small-model deployment fails at the edges, not in the middle: the model runs fine in a Python notebook and then the iOS build needs a tokenizer conversion, the Jetson needs a specific CUDA and TensorRT combination, and the AI PC needs an NPU-aware runtime. Those steps are documented nowhere in a model card and are usually reconstructed from three unrelated blog posts.</p>
+<p>This is the entry that carries them, from the vendor, for one family. It is also the most honest comparison surface for quantization on Phi: four toolchains, the same checkpoints, with the trade-offs stated per route rather than as a leaderboard. Read it beside <code>phi-4</code> — that entry covers the model, this one covers what it takes to run it somewhere unusual.</p>
+<h2>Architecture</h2>
+<p>The repository is a document tree with code attached, and the split is deliberate. <code>md/01.Introduction</code> holds the narrative modules — the family overview, environment setup, key technologies, AI safety, hardware support, platform availability, and a Guidance-constrained generation example. Each numbered module links out to a <code>code/</code> directory containing the notebook or project that implements it: <code>01.Introduce</code>, <code>03.Inference</code>, <code>03.Finetuning</code>, <code>04.Finetuning</code>, <code>06.E2E</code>, <code>07.Lab</code>, <code>08.RAG</code>, <code>09.UpdateSamples</code>.</p>
+<p>The hands-on labs under <code>md/04.HOL</code> are the part that behaves like software rather than prose: .NET console applications that load a Phi-4 ONNX model through ONNX Runtime and, in a second lab, through Semantic Kernel. Both are ordinary projects you build and run, so they double as a smoke test that the ONNX export and the runtime version agree.</p>
+<p>A GitHub Action translates the whole tree into 50+ languages and commits the results to <code>translations/</code>, which is why the README recommends a sparse checkout — cloning everything pulls the translated images too and is measurably slower.</p>
+<h2>Ecosystem Position</h2>
+<p>Against the model entries themselves (<code>phi-4</code>, <code>qwen</code>, <code>gemma</code>) this is a different artifact class: those document weights and capabilities, this documents deployment mechanics, and the two are complementary rather than competing. Against generic inference stacks such as <code>llama-cpp</code> or <code>onnxruntime</code>, it is a consumer of them — the llama.cpp quantization module is a Phi-specific walkthrough of a tool that entry catalogues generally.</p>
+<p>The closest thing to a competitor is Microsoft's own AI Toolkit and Foundry Local documentation, which overlap on the local-server and model-catalogue paths; the cookbook's advantage is that every path is executed against a named checkpoint rather than described abstractly. The boundary worth knowing is the family boundary: an application built from these samples inherits Phi's chat template and tokenizer, and swapping in a Llama or Qwen checkpoint means redoing the export, not just changing a model id.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Sparse clone: skips the 50+ translated trees, which dominate the download
+git clone --filter=blob:none --sparse https://github.com/microsoft/PhiCookBook.git
+cd PhiCookBook
+git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
+</code></pre>
+<p>Open <code>md/01.Introduction/01/01.EnvironmentSetup.md</code> first, then pick a single target rather than reading breadth-first — the paths are independent and the notebooks assume different environments. For the fastest end-to-end check, <code>code/06.E2E/E2E_Phi-4-mini_Local_Hybrid_RAG_SQLite_FTS5.ipynb</code> runs a local retrieval pipeline with no cloud account, and the dev container or Codespaces badge at the top of the README avoids installing ONNX Runtime or the MLX toolchain by hand.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Getting Phi onto a phone or an embedded board</strong>: the iOS, Android, Jetson and AI PC modules name the runtime, the export step and the known constraints for each target, which is the part that costs days when derived from scratch.</li>
+<li><strong>Choosing a quantization route with evidence</strong>: the same Phi-3.5/Phi-4 checkpoints are quantized through llama.cpp, ONNX Runtime GenAI, OpenVINO and MLX, so the choice can be made on measured behaviour on your target rather than on a comparison table written for a different workload.</li>
+<li><strong>A self-contained RAG starting point</strong>: the SQLite FTS5 hybrid sample builds retrieval and generation on one machine with no external service, which is useful both as a demo and as a way to isolate retrieval quality before adding a hosted vector store.</li>
+<li><strong>Verifying an ONNX export in .NET</strong>: the hands-on labs are buildable console apps, so they answer "does this exported model load and generate in the runtime we actually ship" before the application code exists.</li>
+<li><strong>Teaching or onboarding on small-model deployment</strong>: the modules are written as a course, with the environment setup and hardware-support pages covering the questions a new team member asks first.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Coverage of awkward edges: iOS, Android, Jetson, AI PC, Rust and MLX in one place, each with a working example rather than a paragraph of prose.</li>
+<li>Four quantization toolchains exercised against the same checkpoints, which turns "should we use ONNX or GGUF" into a measurable question.</li>
+<li>Vendor-authored and current — pushed to within four days of this review, with 18 open issues, so the samples track the model releases rather than lagging them.</li>
+<li>The hands-on labs are real projects, not snippets: they compile, run, and therefore verify the whole export-to-runtime chain.</li>
+<li>MIT-licensed with a dev container and Codespaces support, so the evaluation cost is a clone rather than an environment build.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Samples, not software.</strong> Nothing here has an API contract or a version promise. Notebooks are updated in place as models change, so a pinned commit is the only way to reproduce a working setup months later.</li>
+<li><strong>Microsoft-stack gravity.</strong> Foundry, AI Toolkit, Kaito on AKS and Azure AI Search appear as first-class paths, and several modules assume them. The genuinely local routes exist, but they are not the ones the tree is organised around, so a team off Azure reads past a fair amount of it.</li>
+<li><strong>No weights, no model card, no benchmarks.</strong> Capability questions belong to <code>phi-4</code>; this repository cannot answer whether Phi is good enough for a task, only how to run it.</li>
+<li><strong>Phi-specific throughout.</strong> The tokenizer, the chat template and the ONNX exports are all Phi artifacts; the transferable knowledge is the shape of the process, not the code.</li>
+<li><strong>Translation volume bloats the clone.</strong> 50+ translated trees with their own images make a full clone large enough that the README itself recommends sparse checkout, which is a strange thing for a reference repository to require.</li>
+<li><strong>The laboratory notebooks drift with the toolchain.</strong> ONNX Runtime, OpenVINO and MLX all move on their own schedules, and a notebook that pins nothing breaks quietly when one of them ships a breaking change; treat the pinned versions as part of the sample.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Read it beside <code>phi-4</code> for the model itself, <code>llama-cpp</code> and <code>onnxruntime</code> for the runtimes it drives, and <code>mlx-lm</code> for the Apple-silicon path. It is a foundation-model entry only by placement: the artifact is deployment knowledge, and the useful comparison is against other vendors' equivalents rather than against other weight releases.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/microsoft/PhiCookBook" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/microsoft/PhiCookBook/blob/main/md/01.Introduction/01/01.EnvironmentSetup.md" rel="noopener noreferrer nofollow" target="_blank">Environment setup module</a></li>
+<li><a href="https://github.com/microsoft/PhiCookBook/blob/main/md/01.Introduction/04/QuantifyingPhi.md" rel="noopener noreferrer nofollow" target="_blank">Quantization module</a></li>
+<li><a href="https://github.com/microsoft/PhiCookBook/blob/main/code/06.E2E/E2E_Phi-4-mini_Local_Hybrid_RAG_SQLite_FTS5.ipynb" rel="noopener noreferrer nofollow" target="_blank">Zero-cloud local RAG sample</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

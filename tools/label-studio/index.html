@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Label Studio · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/label-studio/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Label Studio · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/label-studio/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Label Studio · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Label Studio · AI Arsenal","description":"Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/label-studio/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Label Studio</h1><p class="ssg-lede">Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> A self-hosted annotation web app where the labelling interface is a configuration file, not code — flexible enough to cover text, image, audio, video and time series, and deliberately not a workforce.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Label Studio is an open-source application for turning raw data into labelled datasets. It runs as a web service — a Docker container on port 8080 with SQLite by default, or a compose stack with Nginx and PostgreSQL for production — and presents each project as a task queue with a labelling interface you define.</p>
+<p>The interface is the interesting design choice. Instead of shipping fixed annotation modes, Label Studio exposes a labelling configuration: an XML document of view elements (<code>&lt;View&gt;</code>, <code>&lt;Text&gt;</code>, <code>&lt;Image&gt;</code>, <code>&lt;Video&gt;</code>, <code>&lt;Audio&gt;</code>, <code>&lt;TimeSeries&gt;</code>) combined with control elements (<code>&lt;Choices&gt;</code>, <code>&lt;Labels&gt;</code>, <code>&lt;RectangleLabels&gt;</code>, <code>&lt;TextArea&gt;</code>, <code>&lt;Rating&gt;</code>, <code>&lt;Relations&gt;</code>) that bind to data fields. A NER task, a bounding-box task and a pairwise ranking task are three configurations over the same engine.</p>
+<p>Around that core sit the operational pieces: multi-user projects with overlap and agreement control, an ML backend interface for pre-annotations, import/export converters for common formats, and a Python SDK for driving projects programmatically.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Every team that trains a model eventually needs a place for humans to label, and the choice is usually between paying a service, buying a seat-based product, or running an annotation app. Label Studio is the third option, and it is the one that survives a budget review.</p>
+<p>Its specific value in an agent-and-RAG world is less obvious than it was in the bounding-box era, and that is worth stating plainly: as fine-tuning and evaluation increasingly need preference data, rubric-scored outputs and human review of model behaviour, the ability to define a custom interface — two completions side by side, a rubric with per-criterion ratings, a free-text critique — matters more than image tooling. Label Studio handles those as configurations rather than as a product decision someone made for you.</p>
+<p>The second reason is that model-assisted labelling is a first-class integration, not an add-on. An ML backend is a small HTTP service that returns predictions for a task; imported as pre-annotations, they turn annotation into correction, which is the only way a 5,000-item dataset gets finished.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Configuration-as-interface</strong>: the labelling UI is XML — view elements bound to data fields, controls for choices, spans, boxes, ratings and relations — so new task types do not need new software.</li>
+<li><strong>Multi-modal coverage</strong>: text, documents, images, audio, video and time series in one installation, with templates for common tasks.</li>
+<li><strong>ML backend integration</strong>: a documented interface for prediction services, with reference backends for common model families, driving pre-annotation and active-learning loops.</li>
+<li><strong>Multi-annotator projects</strong>: overlap, review and agreement settings so inter-annotator agreement is a configuration rather than a spreadsheet exercise.</li>
+<li><strong>Import and export converters</strong>: JSON, CSV, COCO, YOLO, CoNLL and others, so labelled data leaves in the shape the trainer expects.</li>
+<li><strong>Python SDK and API</strong>: create projects, import tasks, read annotations and manage webhooks programmatically.</li>
+<li><strong>Webhook events</strong> on annotation creation and project updates, which is how a training pipeline reacts to new labels.</li>
+<li><strong>Cloud storage linking</strong> for S3, GCS and Azure sources, so media is streamed rather than copied (an Enterprise feature in recent releases — verify for your edition).</li>
+<li><strong>Editions split</strong>: Community is self-hosted and free; Starter Cloud and Enterprise add SSO, cloud storage, analytics and support.</li>
+<li><strong>Prediction-score visibility</strong> for reviewers, and model-version metadata on pre-annotations, which is what makes the retraining loop auditable.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A Django application with a React frontend. Projects own tasks; a task holds the data payload plus any predictions and annotations; the labelling configuration is stored per project and rendered by the frontend into the annotation interface. The default storage is SQLite for single-user or small installs, with PostgreSQL recommended as soon as there are concurrent annotators — the compose file makes that swap for you.</p>
+<p>Data can be uploaded into the app's own storage or linked from S3, GCS or Azure and streamed by a presigned URL, which decides whether your annotation pipeline duplicates a media corpus or streams it.</p>
+<p>The ML backend is the extension point that matters. Label Studio calls an HTTP endpoint with a task, the endpoint returns predictions in Label Studio's format, and those become pre-annotations a human can accept, adjust or reject. Reference backends exist for common model families; anything else is a small service you write and deploy, which is why the loop is portable between model stacks.</p>
+<p>The queue itself is deliberately simple: a project is a list of tasks and an assignment is a filter over them. Complex workforce scheduling, throughput targets and quality sampling are not solved here — they are what the paid editions and the services market provide.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">docker pull heartexlabs/label-studio:latest
+docker run -it -p 8080:8080 -v $(pwd)/mydata:/label-studio/data \
+  heartexlabs/label-studio:latest
+</code></pre>
+<p>Then open <code>http://localhost:8080</code>, create a project, and paste a labelling configuration. A minimal text-classification config:</p>
+<pre><code class="language-xml">&lt;View&gt;
+  &lt;Text name="text" value="$text"/&gt;
+  &lt;Choices name="label" toName="text" choice="single"&gt;
+    &lt;Choice value="bug"/&gt;
+    &lt;Choice value="feature"/&gt;
+    &lt;Choice value="question"/&gt;
+  &lt;/Choices&gt;
+&lt;/View&gt;
+</code></pre>
+<p>For anything shared, switch to the compose stack (<code>docker-compose up</code> gives Label Studio behind Nginx with PostgreSQL) before inviting annotators; SQLite under concurrent writers is where a demo installation stops being usable. Bulk-load tasks with the SDK (<code>label-studio-sdk</code>) rather than the UI import for anything above a few hundred items, and export early — checking that the export format matches the trainer's expectations on ten annotated tasks is cheaper than discovering it on ten thousand.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Rubric-scored model evaluation</strong>: define an interface with per-criterion ratings and a critique field, send model outputs as tasks, and collect the human judgements a judge model is being validated against.</li>
+<li><strong>Preference and pairwise data</strong>: two completions side by side with a choice control produces the comparison data DPO-style training needs, without a bespoke tool.</li>
+<li><strong>NER and document extraction</strong>: span labelling over contracts, invoices or clinical notes, exported in the format the extraction model was trained on.</li>
+<li><strong>Fine-tuning set construction</strong>: pre-annotate with a small model, have humans correct, export, retrain, repeat — the loop that turns a weak model into a labelled dataset.</li>
+<li><strong>Audio and video annotation</strong>: transcription correction, speaker turns and clip-level classification in the same project structure as text work.</li>
+<li><strong>Quality review of an agent's traces</strong>: import traces as tasks, ask reviewers to mark failures against a rubric, and use the result as the regression dataset.</li>
+<li><strong>Domain-expert labelling without a licence fee</strong>: bring clinicians, lawyers or mechanics into a self-hosted project with accounts rather than seats.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The configuration-as-interface model is the reason it covers so many task types without a dozen products.</li>
+<li>Genuinely free to self-host with no seat cap, which is what makes it viable for academic and contractor-heavy projects.</li>
+<li>ML backend integration is documented and language-agnostic — any service that returns predictions in the right JSON shape participates.</li>
+<li>Import/export converters cover the formats trainers actually consume, so the handoff to <code>ultralytics-yolo</code>, spaCy or a fine-tuning stack is not bespoke code.</li>
+<li>The SDK and webhooks make it automatable; a pipeline can create projects, load tasks and react to new annotations without a human clicking.</li>
+<li>Nine hundred open issues against a project with a commercial entity behind it means the community edition is not abandoned, which is the usual failure mode for open annotation tools.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>The Community edition lacks the operational features teams assume.</strong> SSO, cloud-storage linking, analytics and priority support sit in the paid editions, and a large deployment discovers this mid-rollout.</li>
+<li><strong>It is a labelling tool, not an annotation programme.</strong> No workforce, no throughput management, no built-in quality sampling beyond overlap settings.</li>
+<li><strong>Performance degrades on large projects without care.</strong> SQLite and in-app media storage are fine for thousands of tasks and painful for millions; the storage decision is architectural and ideally made before ingestion.</li>
+<li><strong>The XML configuration is a learning curve and a lock-in.</strong> Complex interfaces become long XML documents that only this application understands, and porting them elsewhere means rebuilding the interface.</li>
+<li><strong>Active learning is a pattern, not a feature.</strong> The pre-annotation loop is something you build on top of the ML backend interface; the scheduling and uncertainty sampling are yours.</li>
+<li><strong>959 open issues.</strong> The Community edition moves slower than the commercial product, and an awkward bug can persist for releases.</li>
+<li><strong>Not a data-curation library.</strong> If you want deduplication, label-error detection and dataset slicing programmatically, <code>cleanlab</code>-style tooling or a dataframe is the right tool, not a web application.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: run the compose stack behind your ingress with PostgreSQL and object storage, expose only the annotator path, and drive task creation from the SDK in the pipeline that produces the unlabelled data.</li>
+<li><em>Pre-annotation loop</em>: deploy an ML backend beside the app, import its predictions as pre-annotations, and record the model version on each prediction so the eventual dataset can be filtered by which model proposed what.</li>
+<li><em>Export contract</em>: define the export format per project and test it against the downstream trainer on a ten-task sample; format mismatch is the most common cause of a week lost between annotation and training.</li>
+<li><em>Review workflow</em>: use overlap on a sample rather than everything, compute agreement on the overlapping subset, and treat disagreement as a rubric problem before treating annotators as the problem.</li>
+<li><em>Alternatives in the same job</em>: <code>argilla</code> when the loop is NLP-first with human feedback and you want a Python-native client, <code>prodigy</code> when the scripted model-in-the-loop workflow is the point and a licence fee is acceptable, <code>scale-ai</code> when you need the workforce rather than the software.</li>
+<li><em>Before production</em>: back up the database and the uploaded data together (annotations without media are unrecoverable), and pin the container tag — upgrades have changed storage behaviour between minor versions.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://labelstud.io" rel="noopener noreferrer nofollow" target="_blank">Website</a></li>
+<li><a href="https://labelstud.io/guide/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/HumanSignal/label-studio" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://labelstud.io/guide/label_studio_compare" rel="noopener noreferrer nofollow" target="_blank">Edition comparison</a></li>
+<li><a href="https://github.com/HumanSignal/label-studio-ml-backend" rel="noopener noreferrer nofollow" target="_blank">ML backend repository</a></li>
+<li><a href="https://hub.docker.com/r/heartexlabs/label-studio" rel="noopener noreferrer nofollow" target="_blank">Docker image</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>The most commonly cited open-source annotation tool in ML engineering write-ups, mostly for the reason the catalog lists it: a self-hosted place to label that does not require a procurement conversation.</li>
+<li>Practitioners consistently report the same two friction points — the XML configuration learning curve and the jump from Community to paid editions when storage or SSO is needed.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-25 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

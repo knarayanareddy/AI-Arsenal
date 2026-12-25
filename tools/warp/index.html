@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warp · AI Arsenal</title>
+    <meta name="description" content="Agentic terminal and software-factory platform with cloud sandboxes and usage-based agent hours" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/warp/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Warp · AI Arsenal">
+    <meta property="og:description" content="Agentic terminal and software-factory platform with cloud sandboxes and usage-based agent hours">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/warp/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Warp · AI Arsenal">
+    <meta name="twitter:description" content="Agentic terminal and software-factory platform with cloud sandboxes and usage-based agent hours">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Warp · AI Arsenal","description":"Agentic terminal and software-factory platform with cloud sandboxes and usage-based agent hours","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/warp/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Warp</h1><p class="ssg-lede">Agentic terminal and software-factory platform with cloud sandboxes and usage-based agent hours</p><div class="ssg-body"><h2>Overview</h2>
+<p>Warp is an agentic terminal and development environment that also offers Warp Factories for running cloud coding-agent workflows. The pricing page describes a usage-based model separating agent hours, model inference and compute, with hosted cloud sandboxes on lower tiers and bring-your-own infrastructure and keys on higher tiers.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Running coding agents continuously requires sandboxes, workers and cost control beyond a desktop chat window. Warp packages terminal, agent harnesses and cloud execution with explicit agent-hour billing, which fits teams experimenting with software-factory workflows.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Terminal and agent interface with parallel agent execution.</li>
+<li>Cloud sandboxes for Linux, Mac and Windows workflows.</li>
+<li>Multiple coding-agent harnesses selectable per factory workflow.</li>
+<li>Agent hours billed separately from inference and compute.</li>
+<li>Enterprise controls for custom model routing, self-hosted workers and artifact retention.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Warp runs locally as a terminal or dispatches work to hosted sandboxes and workers. Factory workflows choose which agent harness runs and route model calls either through Warp inference at API rates or through customer keys and compatible endpoints. The platform meters billable agent runtime in agent hours, excluding queueing, pre-start sandbox setup and idle time between turns, while inference and compute are passed through as separate cost lines.</p>
+<h2>Getting Started</h2>
+<p>Install Warp and sign in, connect a repository and try a small agent task locally. For cloud workflows, create a hosted factory and review the agent-hour rate before launching parallel work. If you have provider keys or compute, check which tier supports bring-your-own inference, custom endpoints and self-hosted workers before committing to a production rollout.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Running an agent in a cloud sandbox for a task that should not touch the local machine.</li>
+<li>Running several coding agents in parallel under a software-factory workflow.</li>
+<li>Standardizing terminal and agent tooling across a small team with shared usage pools.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>One product covers terminal, agent harness and cloud sandbox execution.</li>
+<li>Multiple agent harnesses can be chosen per workflow.</li>
+<li>Billing separates agent runtime, inference and compute, making cost components visible.</li>
+<li>Scale and Enterprise tiers add shared usage pools and infrastructure controls.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Warp is proprietary and hosted by default; self-hosted workers and full custom routing sit on Enterprise. The pricing has several layers: agent hours at $3.50 per hour on Start, model inference at API rates or BYOK, and compute pass-through, so long-running agents can cost much more than the $0 starting price. Parallel agents accrue time separately. Hosted sandboxes handle repository code, so access and retention must be reviewed. The Start plan is limited to 10 seats, and higher retained features require Scale or Enterprise commitments.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use agent-hour budgets and parallel-run limits to control spend on long tasks.</li>
+<li>Bring your own model keys on tiers that support them so inference is billed and governed by your provider accounts.</li>
+<li>Keep cloud sandbox secrets scoped per workflow and clean environments between runs.</li>
+<li>Reserve self-hosted workers for code or artifacts that must stay on organization infrastructure.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.warp.dev/pricing" rel="noopener noreferrer nofollow" target="_blank">Warp pricing</a></li>
+<li><a href="https://docs.warp.dev" rel="noopener noreferrer nofollow" target="_blank">Warp documentation</a></li>
+<li><a href="https://www.warp.dev" rel="noopener noreferrer nofollow" target="_blank">Warp home</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Warp publishes detailed usage pricing for agent hours, inference and compute. This review used the pricing page and docs only; no benchmark or trial run was performed. Model your expected parallel-agent hours before adopting.</p>
+</div></article></div>
+  </body>
+</html>

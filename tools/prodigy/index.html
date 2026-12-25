@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prodigy · AI Arsenal</title>
+    <meta name="description" content="Scriptable annotation tool for NLP, data labeling, and model-in-the-loop workflows" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/prodigy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Prodigy · AI Arsenal">
+    <meta property="og:description" content="Scriptable annotation tool for NLP, data labeling, and model-in-the-loop workflows">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/prodigy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Prodigy · AI Arsenal">
+    <meta name="twitter:description" content="Scriptable annotation tool for NLP, data labeling, and model-in-the-loop workflows">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Prodigy · AI Arsenal","description":"Scriptable annotation tool for NLP, data labeling, and model-in-the-loop workflows","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/prodigy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Prodigy</h1><p class="ssg-lede">Scriptable annotation tool for NLP, data labeling, and model-in-the-loop workflows</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> Prodigy is a Python package with a bundled web app that runs entirely on your own machines - no cloud, air-gap capable, lifetime licence. Its distinguishing idea is that a recipe script decides what the annotator sees next, so a model's uncertainty picks the examples and each pass retrains. It is a developer tool for a small expert team, not a managed platform for a crowd of annotators.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Prodigy is a downloadable Python package that ships with a local web application. You install it on a machine you control, start a "recipe" - a Python function that declares where examples come from, which interface to show, and what to do after each decision - and the browser becomes an annotation client against a database on that machine. The vendor's licence page is unusually direct about the deployment model: it never phones home, and it is designed to run on an air-gapped host.</p>
+<p>That makes it the developer's annotation tool in this phase. Label Studio and Argilla are platforms you deploy and hand to a team; Prodigy is a library you script and hand to an expert, with the model-in-the-loop machinery already written.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The self-hosted labelling tools in this phase trade efficiency for control: <code>label-studio</code> and <code>argilla</code> give you a UI and a project model, and you supply the workflow. Prodigy makes the opposite bet - you write the workflow in Python, and the tool's value is the machinery around it: 23 annotation interfaces, active-learning models that reorder the stream by uncertainty, and a database layer (SQLite, MySQL or PostgreSQL) that a <code>train</code> recipe can read from directly. The result is that one expert with a good recipe can label a few thousand items and end up with a retrained model, rather than labelling a few thousand items and then starting the modelling work.</p>
+<p>It is also the only entry here with a hard privacy guarantee rather than a configuration option: the vendor's FAQ states it never phones home, so an air-gapped machine is a supported deployment. That property, not a feature list, is often why a regulated team picks it.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Recipe-driven workflows: the data stream, interface, suggestions and storage are Python functions you write</li>
+<li>Active-learning models for NER, text classification, POS tagging and dependency parsing</li>
+<li>23 annotation interfaces spanning text, image, audio, video, transcription, relations and multiple-choice</li>
+<li>Storage in SQLite, MySQL or PostgreSQL, with JSON export and an open data format</li>
+<li>Bundled web app served locally; runs offline and on air-gapped machines</li>
+<li>Plugins for Hugging Face models, PDF processing and third-party APIs</li>
+<li>Lifetime licence with twelve months of upgrades; SSO on the company tier</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A recipe is a Python function that returns a dictionary describing the workflow: a stream of examples, an <code>update</code> callback that decides what the annotator sees next, a view/interface id, and a database. Prodigy runs that recipe as a local web server, the browser is a thin client over it, and every decision is written to the database as it is made. Active-learning models (for NER, text classification, part-of-speech tagging and dependency parsing) sit inside <code>update</code> and reorder upcoming examples by uncertainty, so the annotator spends their time on the boundary of the model's competence.</p>
+<p>Because the interface, the data loading and the model suggestion are all Python, an LLM can be substituted for the active-learning ranker - the documentation covers that pattern - and the resulting annotations feed <code>train</code> (spaCy) or any Hugging Face model through the plugins. Nothing is uploaded: the browser talks to localhost, and the database is wherever you pointed it.</p>
+<h2>Getting Started</h2>
+<p>Prodigy is a licensed download, not a package you can <code>pip install</code> anonymously; the installer is fetched with your licence key.</p>
+<pre><code class="language-bash"># With a licence key from https://prodi.gy/buy
+pip install -U prodigy -f https://YOUR_KEY@download.prodi.gy
+python -m prodigy stats            # confirms licence, version and DB location
+
+# Start with a built-in recipe before writing your own
+python -m prodigy ner.manual my_dataset en_core_web_sm ./data.jsonl
+</code></pre>
+<p>Try the interfaces at demo.prodi.gy first - Explosion runs no individual trial, and organisational trials are hosted VMs, so the demo and the documentation's rendered examples are how you evaluate the UI before buying.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Active-learning annotation with one or two experts</strong>: a domain expert labels the items the current model is least sure about, the model retrains, and the loop repeats - the setup Prodigy was designed for, and the one that beats bulk labelling on cost per useful example.</li>
+<li><strong>Building a training set for a custom extractor</strong>: NER, span categorisation, relation extraction or text classification where the labels are specific to your domain and no public dataset exists.</li>
+<li><strong>Evaluation-set curation</strong>: the same interfaces work for reviewing and correcting model output, which is how teams produce a gold set that is actually checked rather than inherited.</li>
+<li><strong>Air-gapped or regulated environments</strong>: annotation on a machine with no network path out, with the database on local disk and no external calls to audit.</li>
+<li><strong>LLM-assisted labelling</strong>: swap the uncertainty ranker for a model's suggestion and have the human accept or correct, which keeps the human judgement while cutting keystrokes.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The active-learning loop is the product: it changes the cost per useful label rather than merely storing labels, and that is the difference between needing 20,000 annotations and needing 3,000.</li>
+<li>Customisation is unbounded in the direction that matters - data source, interface, suggestion model and storage are all Python or SQL, so a workflow that does not exist is a recipe away instead of a feature request.</li>
+<li>23 interfaces, including image, audio, video, transcription and speaker diarisation, so a "NLP-only" reading understates it; the real constraint is the scripting model, not the modalities.</li>
+<li>The privacy claim holds up to inspection: no phone-home, air-gap capable, and storage in SQLite/MySQL/PostgreSQL you control.</li>
+<li>Commercial shape suits a small team: pay once, own the version you bought forever, twelve months of upgrades included, and no per-annotation or per-seat rental that grows with use.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Somebody has to own the code.</strong> A recipe can be thirty lines, but it still needs versioning, tests for the update callback and a person to fix it when a data source changes shape. On a team with no engineer attached to the labelling effort, that ownership is usually the reason the project stalls.</li>
+<li><strong>No individual trial.</strong> The demo shows interfaces and the docs show configurations, but the real evaluation is a licence; organisational trials are hosted VMs arranged with the vendor, which slows a bottom-up decision.</li>
+<li><strong>Single-seat workflow, not a managed crowd.</strong> Concurrency and review patterns exist, but there is no queue management, annotator staffing or gold-set auditing of the kind a managed service sells - that is a hiring problem the tool does not solve.</li>
+<li><strong>Licence policy excludes some buyers outright.</strong> Explosion refuses licences to organisations primarily engaged in military, law-enforcement, intelligence or national-security work (regulatory agencies exempt), a policy stated in the licence FAQ rather than negotiated per deal.</li>
+<li><strong>Annotation quality is still yours to establish.</strong> Active learning gives you fewer labels, not better ones; without an adjudication pass and a held-out set, a fast loop produces a large, confidently wrong dataset.</li>
+<li><strong>One vendor, small team.</strong> Explosion is a small company and Prodigy is a licensed product rather than a community project, so continued support is a commercial relationship, not a fork you can keep alive.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: run the recipe as the annotation service and treat the Prodigy database as the integration point - point it at PostgreSQL, then read the same tables from your training job. That keeps the pipeline one hop (annotate, then train) instead of exporting files between tools.</li>
+<li><em>Alternatives</em>: <code>label-studio</code> when the annotators are not programmers and you need a multi-user project UI you host yourself, <code>argilla</code> when feedback has to be collected programmatically next to a running model, <code>scale-ai</code> when the people are the thing you are buying. Prodigy is the answer when the recipe is the thing you are building.</li>
+<li><em>Model-in-the-loop</em>: start with the built-in active-learning models for NER or classification, and swap in an LLM suggestion once the label scheme is stable - suggestions before the schema settles teach the annotator inconsistency.</li>
+<li><em>Before committing</em>: budget the recipe work as part of the cost. A first pipeline is typically a day of Python for someone fluent, and that effort is what turns the licence into an efficient workflow or leaves it as an expensive to-do list.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://prodi.gy/" rel="noopener noreferrer nofollow" target="_blank">Primary site</a></li>
+<li><a href="https://prodi.gy/docs/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://prodi.gy/buy" rel="noopener noreferrer nofollow" target="_blank">Licence and pricing</a></li>
+<li><a href="https://demo.prodi.gy/" rel="noopener noreferrer nofollow" target="_blank">Interface demo</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Cited in production by teams working under strict privacy constraints: the S&amp;P Global commodities case study with spaCy and Prodigy, the Guardian's quote-extraction work, and Nesta's processing of 7M job ads are the published examples Explosion points to.</li>
+<li>The recurring practitioner sentiment in reviews and case studies is about effort per label rather than features - "Prodigy lets us automate as much as possible and focus on valuable decisions and less clicking" is representative of the quotes the vendor collects.</li>
+<li>Its reputation is narrower than its rivals': it is well regarded among NLP engineers who write Python, and largely unknown to annotation teams who expect a managed platform, which is why it rarely appears head-to-head with Label Studio in procurement.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harness² · AI Arsenal</title>
+    <meta name="description" content="Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/harness2/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Harness² · AI Arsenal">
+    <meta property="og:description" content="Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/harness2/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Harness² · AI Arsenal">
+    <meta name="twitter:description" content="Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Harness² · AI Arsenal","description":"Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/harness2/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Harness²</h1><p class="ssg-lede">Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed</p><div class="ssg-body"><h2>Overview</h2>
+<p>Harness² is a Google Research framework for recursive agent harnessing. The README defines a harness as the system around a model: prompts, tools, memory, skills, orchestration, and more, and harnessing as optimizing that system. The project connects task-level recursion, which refines an execution harness through a contrastive Propose-Probe-Compose step, with harnessing-level recursion, which updates a persistent improvement harness from adopted refinements and lessons while keeping model weights fixed.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It treats the agent wrapper as the object of optimization instead of fine-tuning weights, a distinct approach to improving agent performance.</li>
+<li>The two-level recursive design and contrastive refinement are concrete mechanisms that can be compared with hand-written prompting or prompt-optimization tools.</li>
+<li>It is a research-backed Apache-2.0 release with benchmark setup and experiment scripts, useful for studying generalization to unseen tasks.</li>
+</ul>
+<h2>Architecture</h2>
+<p>An agent executes a task inside a configurable harness. At the task level, the system proposes changes to harness components, probes their effect on the current task, and composes a refined harness from behavioral contrasts between runs without ground-truth feedback. At the harnessing level, adopted harnesses and evidence-supported lessons update a persistent improvement harness that guides the next task. The Python repository includes harness components, a JobBench benchmark path, experiment configurations, a web-access option, and result/resume handling; the setup instructions use Vertex AI project and model IDs.</p>
+<h2>Ecosystem Position</h2>
+<p>Harness² overlaps prompt-optimization and agent-scaffolding frameworks, but it optimizes the entire task harness across levels rather than tuning one prompt or choosing a static framework. It is not a production serving framework or a replacement for LangGraph-style orchestration; it is a research method for improving the harness around a fixed model. Compared with manual agent evaluation, its distinguishing claim is contrastive task-level refinement plus a persistent improvement harness for open-world tasks.</p>
+<h2>Getting Started</h2>
+<p>Install the Python package in editable mode with <code>uv pip install -e '.[render]'</code>, configure <code>.env</code> with Google Cloud Vertex AI project and model IDs, run <code>harness2-setup jb</code>, then run a small JobBench experiment with <code>harness2 --bench jb --k 1 --mode parallel</code>. The README documents experiments, web access, and result/resume paths; start with one task and inspect the proposed harness edits and contrastive evidence before scaling.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Harness research</strong>: compare recursive self-improvement of agent scaffolding against static prompts on open-world tasks.</li>
+<li><strong>Generalization experiments</strong>: test whether harness changes adopted on one task improve performance on unseen tasks.</li>
+<li><strong>Task-level refinement studies</strong>: inspect Propose-Probe-Compose traces to understand which harness components drive behavior.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Original research framing: optimizes the whole harness without changing model weights.</li>
+<li>Clear two-level recursion with a persistent improvement harness and contrastive evidence.</li>
+<li>Google Research Apache-2.0 implementation with reproducibility code and benchmark setup.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>This is experimental research software with a last recorded commit on 2026-11-02; APIs, benchmark adapters, and setup are not presented as production-stable, and Vertex AI is required.</li>
+<li>Recursive harness search can consume many model calls and produce changes that overfit one task; the contrastive mechanism helps but does not remove the need for held-out evaluation and budget caps.</li>
+<li>No experiment was run for this entry, and reported results are research claims; reproducing them requires Vertex AI credentials, compute, and careful configuration.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Harness² belongs in the frameworks phase as a research framework for agent improvement. Read it alongside evaluation harnesses, prompt-management tools, and agent frameworks; it sits above those components as a method for optimizing them. It is a study-and-reference entry, not a default runtime for production agents.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/google-research/harness2" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/google-research/harness2#readme" rel="noopener noreferrer nofollow" target="_blank">Harness² README and setup</a></li>
+<li><a href="https://github.com/google-research/harness2#experiments" rel="noopener noreferrer nofollow" target="_blank">JobBench experiment notes</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

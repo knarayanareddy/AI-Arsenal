@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anthropic Sandbox Runtime (srt) · AI Arsenal</title>
+    <meta name="description" content="Lightweight OS-level sandbox for AI agents and MCP servers that restricts filesystem and network access without a container" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/sandbox-runtime/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Anthropic Sandbox Runtime (srt) · AI Arsenal">
+    <meta property="og:description" content="Lightweight OS-level sandbox for AI agents and MCP servers that restricts filesystem and network access without a container">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/sandbox-runtime/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Anthropic Sandbox Runtime (srt) · AI Arsenal">
+    <meta name="twitter:description" content="Lightweight OS-level sandbox for AI agents and MCP servers that restricts filesystem and network access without a container">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anthropic Sandbox Runtime (srt) · AI Arsenal","description":"Lightweight OS-level sandbox for AI agents and MCP servers that restricts filesystem and network access without a container","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/sandbox-runtime/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Anthropic Sandbox Runtime (srt)</h1><p class="ssg-lede">Lightweight OS-level sandbox for AI agents and MCP servers that restricts filesystem and network access without a container</p><div class="ssg-body"><h2>Overview</h2>
+<p>Anthropic Sandbox Runtime, distributed as <code>srt</code>, is a lightweight sandboxing tool for enforcing filesystem and network restrictions on processes at the operating-system level. The README describes it as usable for agents, local MCP servers, bash commands, and arbitrary processes, and notes that it was developed as a research preview for Claude Code. It uses native OS sandboxing primitives, such as <code>sandbox-exec</code> on macOS and bubblewrap on Linux, plus proxy-based network filtering, and can be used as a CLI or a library.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Agent safety often depends on restricting filesystem and network reach; this gives that control without requiring every tool to run in a container.</li>
+<li>It covers both CLI commands and local MCP servers, two common places where an agent gains unintended access.</li>
+<li>The implementation is a useful reference for layered isolation: OS sandbox primitives plus a network proxy with its own policy boundary.</li>
+</ul>
+<h2>Architecture</h2>
+<p>The runtime takes a settings file that declares allowed filesystem paths and network rules, then launches the target command inside a platform sandbox. On macOS it uses the system sandbox profile mechanism; on Linux it uses bubblewrap, and a proxy handles network egress filtering, including JVM and other tool integrations that need helper agents. The design is a dual isolation model: filesystem access is constrained by the OS sandbox while network access is constrained by the proxy. The CLI exposes debug logging and settings-path options, and the npm package includes the helper assets needed by consumers.</p>
+<h2>Ecosystem Position</h2>
+<p>Sandbox Runtime overlaps container sandboxes and full agent-execution platforms, but it occupies a lighter layer: compared with Docker or a VM, it is faster to start and uses OS primitives, at the cost of a weaker isolation boundary. Compared with a policy-only prompt guardrail, it enforces restrictions at process level. It is complementary to agent frameworks and MCP gateways; those decide what an agent may call, while <code>srt</code> limits what a spawned process can touch.</p>
+<h2>Getting Started</h2>
+<p>Install with <code>npm install -g @anthropic-ai/sandbox-runtime</code>, write an <code>srt-settings.json</code> with the allowed filesystem and network rules, and run a command through <code>srt --settings /path/to/srt-settings.json &lt;command&gt;</code>. The README documents using it as a library, sandboxing MCP servers, and Windows installation notes; start with a harmless command and verify that a blocked path and blocked host are actually denied.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Sandbox an agent CLI or MCP server</strong>: launch a tool with read-only project access and an allowlisted network destination set.</li>
+<li><strong>Constrained code execution</strong>: run a generated script with access to a scratch directory while blocking home-directory reads and arbitrary outbound requests.</li>
+<li><strong>Safety prototyping</strong>: compare policy configurations and inspect allowed versus denied operations in debug logs.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Uses native OS primitives and network proxying without requiring a container daemon.</li>
+<li>Works as both a CLI and a library, covering commands, agents, and MCP servers.</li>
+<li>Clear dual-isolation architecture and organization-backed Apache-2.0 implementation.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>This is a beta research preview; settings, platform support, and APIs may change, and the README does not present it as a hardened boundary for hostile multi-tenant code.</li>
+<li>Filesystem and network rules are only as good as their configuration: broad paths, inherited environment variables, proxy bypasses, or unhandled tools can reopen access, so test denied cases explicitly.</li>
+<li>Platform primitives differ across macOS and Linux, and Windows behavior is documented separately; do not assume identical isolation on every host, and no sandbox test was run for this entry.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Sandbox Runtime belongs in the frameworks phase as an agent-safety primitive. Read it beside sandbox and guardrail entries rather than as an alternative to a full container runtime. It is useful when an agent process needs a cheap first boundary around filesystem and network operations.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/anthropics/sandbox-runtime" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://www.npmjs.com/package/@anthropic-ai/sandbox-runtime" rel="noopener noreferrer nofollow" target="_blank">npm package</a></li>
+<li><a href="https://github.com/anthropics/sandbox-runtime#readme" rel="noopener noreferrer nofollow" target="_blank">README overview and settings examples</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

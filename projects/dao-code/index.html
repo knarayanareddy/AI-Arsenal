@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dao-code · AI Arsenal</title>
+    <meta name="description" content="TypeScript terminal coding agent built around DeepSeek V4's prefix cache, keeping the system prefix and tool table byte-stable" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/dao-code/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="dao-code · AI Arsenal">
+    <meta property="og:description" content="TypeScript terminal coding agent built around DeepSeek V4's prefix cache, keeping the system prefix and tool table byte-stable">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/dao-code/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="dao-code · AI Arsenal">
+    <meta name="twitter:description" content="TypeScript terminal coding agent built around DeepSeek V4's prefix cache, keeping the system prefix and tool table byte-stable">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"dao-code · AI Arsenal","description":"TypeScript terminal coding agent built around DeepSeek V4's prefix cache, keeping the system prefix and tool table byte-stable","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/dao-code/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>dao-code</h1><p class="ssg-lede">TypeScript terminal coding agent built around DeepSeek V4's prefix cache, keeping the system prefix and tool table byte-stable</p><div class="ssg-body"><h2>Overview</h2>
+<p>Dao Code is a terminal coding assistant distributed as the dao command, targeting DeepSeek V4 with its 1M-token context window. Its core engineering bet is prefix-cache stability: the system prompt, tool table and memory block are kept byte-stable so DeepSeek's prefix-cache hit price (roughly 1/120 of a miss) applies to nearly every turn, and reflection and memory work runs on cache-reusing forks of that same prefix. The project publishes a cost ledger over seven SWE-bench-style bug fixes across valibot, date-fns, es-toolkit, sqlglot and hono: 3.89M input tokens, 95.8% aggregate cache hit, about ¥1.07 total, with per-run logs committed under evals/runs/ and a /cost command to replay. Skills, MCP and hooks are supported, and Claude Code config compatibility is claimed.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The interesting question is not which model to use but how the harness shape changes the bill. Prompt caching is not a free lunch you can assume: if the prefix mutates every turn, you pay miss pricing forever. Dao Code treats prefix stability as an invariant to engineer, the same way you would treat a database index, and reports its evidence as replayable logs rather than a benchmark chart. The cost is a hard provider dependency and a project identity built on one vendor's pricing mechanics.</p>
+<h2>Architecture</h2>
+<p>The agent keeps the system prefix, tool table and memory segment byte-identical across turns so the provider can serve cached tokens; dynamic content is appended after that stable region rather than injected into it. Reflection and memory operations fork the request rather than starting fresh, which means they reuse the same cacheable bytes and add little cost. An approval gate sits between proposed actions and execution, and reasoning streams to the terminal alongside tool calls. Skills, MCP servers and hooks extend the loop, and a /cost command recomputes spend from the recorded run logs under evals/runs//run-1/agent.log.</p>
+<h2>Ecosystem Position</h2>
+<p>Dao Code is a direct alternative to Claude Code and to the other DeepSeek-tuned harnesses in content/projects/agent-systems, notably DeepSeek-Reasonix and Whale, all of which chase the same cache-stability idea with different mechanisms. Compared with content/projects/frameworks entries such as LangGraph or CrewAI, it is an opinionated terminal product rather than a library, and it differs from the provider-neutral entries here by refusing multi-provider support on purpose. Where Whale scripts orchestration in JavaScript and dao-code does not, dao-code's distinguishing axis is prefix byte-stability and replayable cost, which is the number to compare against any competitor's claims.</p>
+<h2>Getting Started</h2>
+<p>Node 20 or newer, then run the CLI in a project directory:</p>
+<pre><code class="language-bash">npm install -g dao-code
+dao
+</code></pre>
+<p>Configure a DeepSeek API key, then use /cost inside a session to see the running cache-hit rate and spend. The published per-task agent logs can be replayed at any time to check the cost claims.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Cost-controlled long sessions: keep a multi-hour coding session inside a 1M-token context without watching the cache-hit rate decay as history grows.</li>
+<li>Cheap memory and self-correction: run reflection and cross-session recall on cache-reusing forks so the meta-work does not dominate the bill.</li>
+<li>Repricing comparison: replay the same token trace under another vendor's rates to decide whether a cheaper model plus a better harness beats a pricier model.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The cost argument is falsifiable: token counts, per-task hit rates and agent logs are committed, not just summarised, and /cost recomputes them.</li>
+<li>Byte-stable prefix engineering is a real architectural constraint, which means the design has an invariant rather than relying on the provider to be forgiving.</li>
+<li>Cache-reusing forks for reflection and memory make the meta-layer nearly free, which is unusual for this class of tool.</li>
+<li>MIT-licensed, Chinese-first, and reachable without an account-gated subscription.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The economics are DeepSeek-specific: the ~1/120 cache-hit ratio is a property of that vendor's pricing, and the claimed 30x-versus-Opus and 18x-versus-Sonnet multiples move with any price change. Published benchmarks are seven self-selected OSS bug fixes, not an independent evaluation, and absolute success rate on that set is not the claim being made. Reflection and memory on forks sound free but still consume output tokens, and output pricing is not discounted by caching. Being DeepSeek-V4-specific means a pricing change or a model withdrawal directly damages the tool's central premise, and the repository is small with limited outside battle-testing.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the cost-optimised terminal coding agent in content/projects/agent-systems, and it belongs in the same reading list as DeepSeek-Reasonix and Whale, which optimise the same DeepSeek prefix-cache mechanic through different designs (checkpointed single binary and JavaScript workflow scripting respectively). It competes with Claude Code as a daily driver, and where content/projects/frameworks gives you an agent you orchestrate, this gives you a CLI whose loop is tuned for one provider. Model selection itself belongs to content/projects/foundation-models, not to this entry.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/tigicion/dao-code" rel="noopener noreferrer nofollow" target="_blank">GitHub — tigicion/dao-code</a></li>
+<li><a href="https://www.npmjs.com/package/dao-code" rel="noopener noreferrer nofollow" target="_blank">npm package — dao-code</a></li>
+<li><a href="https://github.com/tigicion/dao-code#why-dao-code" rel="noopener noreferrer nofollow" target="_blank">Published cost table and replayable run logs</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

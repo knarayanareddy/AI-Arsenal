@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring · AI Arsenal</title>
+    <meta name="description" content="Zero-rollout agent evaluation that scores capability-specific spans in verified teacher trajectories; it recovered the exact rollout ranking of seven instruction-tuned models, matched capability ranki" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-cats-trajectory-scoring/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring · AI Arsenal">
+    <meta property="og:description" content="Zero-rollout agent evaluation that scores capability-specific spans in verified teacher trajectories; it recovered the exact rollout ranking of seven instruction-tuned models, matched capability ranki">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-cats-trajectory-scoring/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring · AI Arsenal">
+    <meta name="twitter:description" content="Zero-rollout agent evaluation that scores capability-specific spans in verified teacher trajectories; it recovered the exact rollout ranking of seven instruction-tuned models, matched capability ranki">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring · AI Arsenal","description":"Zero-rollout agent evaluation that scores capability-specific spans in verified teacher trajectories; it recovered the exact rollout ranking of seven instruction-tuned models, matched capability ranki","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-cats-trajectory-scoring/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring</h1><p class="ssg-lede">Zero-rollout agent evaluation that scores capability-specific spans in verified teacher trajectories; it recovered the exact rollout ranking of seven instruction-tuned models, matched capability ranki</p><div class="ssg-body"><h2>Overview</h2>
+<p>Standard LLM agent evaluation relies on costly live rollouts that capture coarse-grained capability and are impractical for unadapted base models. Static trajectory scoring with next-token prediction is cheaper but struggles with fine-grained diagnosis and efficiency. CATS (Capability-Aware Trajectory Scoring) is a zero-rollout framework for capability diagnosis across both instruction-tuned and base models. It works by scoring verified teacher trajectories instead of running new agent episodes.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Agent evaluation is often bottlenecked by rollout cost; CATS offers a way to screen models and diagnose capabilities before full rollouts.</li>
+<li>It can evaluate base checkpoints as well as instruction-tuned models, which is useful for tracking capability emergence during pre-training.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>CATS localises distinct capability spans offline in verified teacher trajectories, projects them onto each candidate model's tokens, and aggregates next-token rank signals to quantify each capability. For efficiency, it uses span-anchored First-k selection: it evaluates the union of each capability's earliest k evidence turns, scoring roughly one-tenth of turns while aiming to preserve diagnostic fidelity. This makes capability-level evaluation possible without invoking the model in a live environment.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On multi-turn agent tasks, CATS recovered the exact rollout ranking of seven cross-family instruction-tuned models in the 2026 evaluation.</li>
+<li>It aligned closely across ten capabilities with a macro Spearman rho of 0.975, while cutting total evaluation compute by more than 30x.</li>
+<li>Across pre-training base checkpoints, it tracked capability-specific emergence and predicted downstream agentic potential, supporting pre-rollout screening.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The framework starts from verified teacher trajectories and labels spans associated with distinct capabilities. Candidate models are scored by next-token rank signals projected onto those spans, not by generating new rollouts. Span-anchored First-k selection keeps only the union of each capability's earliest k evidence turns to bound prefill cost. Validation compares CATS rankings with live rollout rankings across seven instruction-tuned models and examines ten capabilities and base checkpoints.</p>
+<h2>Practical Applicability</h2>
+<p>If you need to compare many agent checkpoints or diagnose which capability changed after a training run, CATS offers a cheap pre-rollout screen. Use it as a filter before spending on full environment rollouts, and validate its rankings on your own task suite; the paper's multi-turn tasks may not cover tool-heavy or long-horizon domains where live execution reveals failures static scoring misses.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>CATS depends on verified teacher trajectories and capability-span labels, so its quality is bounded by that supervision and by whether the spans transfer to a different model family. The abstract reports ranking agreement and compute savings but not absolute performance or false-positive rates. No code link was listed in the arXiv metadata checked on 2026-12-25, and no independent reproduction was identified.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-25. The arXiv record lists no code repository; reproducing the scores requires the capability-span annotations, verified trajectories and selection procedure described in the paper.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This evaluation-and-safety entry fits with agent evaluation benchmarks such as Gaia2 and Terminal-Bench, but focuses on cheap capability diagnosis rather than environment-based scoring. It is also relevant to training teams tracking capability emergence across checkpoints.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.11019" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.11019" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

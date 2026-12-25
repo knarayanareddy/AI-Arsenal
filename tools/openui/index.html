@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenUI · AI Arsenal</title>
+    <meta name="description" content="Open generative-UI stack that turns prompts and screenshots into React and Tailwind components" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/openui/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenUI · AI Arsenal">
+    <meta property="og:description" content="Open generative-UI stack that turns prompts and screenshots into React and Tailwind components">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/openui/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenUI · AI Arsenal">
+    <meta name="twitter:description" content="Open generative-UI stack that turns prompts and screenshots into React and Tailwind components">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenUI · AI Arsenal","description":"Open generative-UI stack that turns prompts and screenshots into React and Tailwind components","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/openui/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenUI</h1><p class="ssg-lede">Open generative-UI stack that turns prompts and screenshots into React and Tailwind components</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenUI is an open generative-UI stack: describe a component in words or drop in a screenshot, and it produces React and Tailwind code, rendered live in a sandbox so you can iterate on the result in place. The repository pairs a React front end with a Python and Node orchestration layer that builds prompts, manages conversation context and converts model output into structured components.</p>
+<p>Its reason to exist is ownership. Hosted design-to-code products are convenient and also mean your unreleased interface designs leave your network, get rendered by someone else's model, and come back in a format that keeps you on their platform. OpenUI keeps the pipeline runnable locally against an Ollama endpoint while producing output you can paste into a real codebase.</p>
+<p>Orchestration is delegated to LangChain and Mastra, so the generation step is a configurable workflow rather than a fixed prompt.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal covers generation tasks where the artefact is code, because the evaluation question is concrete: does the output compile, and does it match the intent. Generative UI is the case where a diff is cheaper to judge than a description, which makes it a good fit for a local model and an iterate-until-right loop.</p>
+<p>Cataloguing an open alternative also records the boundary: this generates presentation, not application behaviour, and the distinction matters before anyone plans to replace a frontend engineer with it.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Code generation targeting React, HTML and Tailwind, with live preview inside a sandboxed renderer.</li>
+<li>Image-to-code input for screenshots and hand-drawn wireframes via vision-capable models.</li>
+<li>Local execution against Ollama, keeping the whole pipeline on your hardware.</li>
+<li>Conversational refinement that edits part of a component rather than regenerating the page.</li>
+<li>Orchestration through LangChain and Mastra for prompt templates and structured tool calls during generation.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The front end sends a prompt, an image or both to the orchestration layer, which assembles a system prompt describing the target stack and a structured output contract. The model returns a component payload; the backend validates it into the expected shape and hands it to a sandboxed renderer, which compiles JSX and Tailwind to produce the preview. Refinement turns reuse the existing component as context, which is what keeps follow-up edits local instead of restarting from a blank prompt.</p>
+<p>The sandbox is the security boundary as well as the rendering mechanism: generated code executes there, not in the host application.</p>
+<h2>Getting Started</h2>
+<p>Run the backend and front end from the repository, point the model configuration at a provider key or a local Ollama endpoint, and generate one small component — a card or a form — before attempting a full page. Local models need a component small enough to fit comfortably in context; starting with large layouts on a 7B model produces layout failures that say more about the model than the tool.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Rapid prototyping inside a design review, where several component variants are generated and compared in the same session.</li>
+<li>Turning wireframe sketches into a first React implementation that a developer then refines.</li>
+<li>Restyling an existing component by pasting its code and asking for a variant, rather than editing Tailwind classes by hand.</li>
+<li>Internal-only projects where screenshots of unreleased interfaces must not be sent to a third-party service.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Output is plain React and Tailwind, so generated work is portable and reviewable in the same flow as hand-written code.</li>
+<li>Local model support makes the privacy argument real rather than theoretical.</li>
+<li>The sandboxed preview closes the loop between prompt and result without a build step.</li>
+<li>Conversation-scoped refinement keeps context small, which is what lets a modest model stay useful.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Quality is a function of the attached model: small local models frequently produce broken CSS layout, invalid nesting or unused props.</li>
+<li>Scope is presentation only — no routing, data fetching, state management or API wiring.</li>
+<li>Real-time compilation of deep component trees adds visible latency to the preview loop.</li>
+<li>Beta project with a small maintainer base; expect to read the code when something breaks.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Treat the output as a starting diff: generate into a scratch branch, run your existing lint and type checks, and review before merging. Keep the model endpoint internal and route it through the same egress policy as other tooling, since screenshots and prompts are the sensitive artefacts. If the generated components feed a design system, constrain the prompt with your token names and component primitives — the model mirrors the vocabulary you give it.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/thesysdev/openui" rel="noopener noreferrer nofollow" target="_blank">GitHub — thesysdev/openui</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The entry rests on the repository and project documentation; no systematic comparison of generated output quality across models is recorded here, and the beta status suggests the surface will shift. The claim to test is whether local models produce components your team would actually merge.</p>
+</div></article></div>
+  </body>
+</html>

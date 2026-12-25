@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A hierarchical memory architecture overcomes context limits in long-horizon multi-agent computational modeling · AI Arsenal</title>
+    <meta name="description" content="A multi-agent framework whose capped three-layer memory keeps injected context near 300 tokens over multi-session research work." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/tewari-2026-ensemble-qsp/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A hierarchical memory architecture overcomes context limits in long-horizon multi-agent computational modeling · AI Arsenal">
+    <meta property="og:description" content="A multi-agent framework whose capped three-layer memory keeps injected context near 300 tokens over multi-session research work.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/tewari-2026-ensemble-qsp/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="A hierarchical memory architecture overcomes context limits in long-horizon multi-agent computational modeling · AI Arsenal">
+    <meta name="twitter:description" content="A multi-agent framework whose capped three-layer memory keeps injected context near 300 tokens over multi-session research work.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"A hierarchical memory architecture overcomes context limits in long-horizon multi-agent computational modeling · AI Arsenal","description":"A multi-agent framework whose capped three-layer memory keeps injected context near 300 tokens over multi-session research work.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/tewari-2026-ensemble-qsp/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>A hierarchical memory architecture overcomes context limits in long-horizon multi-agent computational modeling</h1><p class="ssg-lede">A multi-agent framework whose capped three-layer memory keeps injected context near 300 tokens over multi-session research work.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Ensemble QSP is a multi-agent framework aimed at long-horizon research workflows where stateless LLM calls are the limiting factor. Its central mechanism is a three-layer hierarchical memory that bounds what gets injected into context: median 301 tokens and a maximum of 4,050, achieved by capping the number of state categories and evicting completed work rather than retaining a growing transcript. The system orchestrates five specialist worker agents underneath domain-expert principal investigators, and physical constraints are enforced through physics-based checklists plus structured domain knowledge rather than left to the model's judgement. Reported results are domain-specific: autonomous pharmacokinetic-pharmacodynamic model selection, improved parameter recovery against single-agent baselines, and robust handling of linguistically diverse prompts. The authors then replicate the architectural conclusions with open-weight models, naming DeepSeek-V4-Flash and DeepSeek-V4-Pro and Llama 3.1 70B, across PKPD modelling, literature synthesis and PBPK model implementation, and present that as evidence the design is not proprietary-model dependent. Feature-level ablations indicate that memory, retrieval and PI oversight each address distinct scientific failure modes. The authors are Shivendra G. Tewari and Holly Kimko.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Long-horizon research work fails in a specific way: a session that starts with a clear plan degrades as the transcript fills with superseded intermediate results, and by week three the model is reasoning from its own stale output. Truncation and summarisation both lose the constraint information that actually matters, which is why compact-but-wrong context is worse than a long transcript. This framework's answer is to make the context budget a design invariant rather than a policy: if state categories are capped and finished work is evicted, the model can operate continuously without the window growing. The second contribution is organisational, since principal investigators supervising specialist workers with physics-based checklists turns quality control into the architecture rather than a review step. The recurring decision it resolves is whether to compress history and hope, or to bound it and move completed work out of the context entirely.</p>
+<h2>Core Contribution</h2>
+<ul>
+<li>The context bound is structural rather than aspirational, enforced by category caps and eviction with a reported hard maximum of 4,050 tokens.</li>
+<li>Physics-based checklists under a supervisory role turn domain constraints into architecture instead of a review step.</li>
+<li>Ablations separate memory, retrieval and PI oversight, so each subsystem's contribution is distinguishable rather than bundled.</li>
+<li>Replication with named open-weight models makes the claim that the design is not proprietary-model dependent falsifiable.</li>
+</ul>
+<h2>Key Results</h2>
+<ol>
+<li>Multi-session research continuity: run a pharmacometric modelling project over weeks without the context window filling with superseded intermediate fits.</li>
+<li>Quantitative correctness: use physics-based checklists under a PI agent to stop a worker from accepting a parameter set that violates a physical constraint.</li>
+<li>Vendor-neutral agent architecture: evaluate whether the memory design holds with open-weight models before committing to a proprietary provider.</li>
+</ol>
+<h2>Methodology</h2>
+<p>The framework has three layers of memory and two tiers of agent. The memory hierarchy is the load-bearing part: a fixed set of state categories means only the current value of each is ever held, and eviction removes work that has been completed, which together cap injected context at a median of 301 tokens and a hard maximum of 4,050. Retrieval is the second subsystem, drawing on prior sessions' outputs when a worker needs earlier material, and it is ablated separately from memory to show the two address different failures. The agent tier has five specialist workers, each scoped to a subtask, reporting to a domain-expert principal investigator that owns the checklist and the domain knowledge. The checklists are physics-based rather than generic quality prompts, so a worker cannot mark a step complete if the underlying physical constraint is violated, and this is what improves parameter recovery relative to single-agent baselines. The framework is described as structurally agnostic to computational biology in the sense that a new domain requires only a new PI-agent configuration, with memory and retrieval machinery unchanged.</p>
+<h2>Practical Applicability</h2>
+<p>There is no package named in the abstract, so the practical first step is to read the paper's memory schema and checklist format before deciding whether the architecture transfers to your domain.</p>
+<pre><code class="language-bash">curl -L -o ensemble-qsp.pdf https://arxiv.org/pdf/2607.07666
+</code></pre>
+<pre><code class="language-python"># the invariant the whole design turns on: bounded injected state
+injected = {"active_goals": goals[:3], "open_questions": open_qs[:3]}
+assert len(tokenize(injected)) &lt;= 4050
+evict(completed_work)   # finished work leaves the context, not the archive
+</code></pre>
+<p>To test the central claim on your own domain, keep the memory and retrieval subsystems, write a new PI-agent configuration with domain checklists, and compare against a single-agent baseline on parameter recovery. The ablations in the paper suggest you should ablate all three of memory, retrieval and PI oversight rather than assuming the memory layer is doing the work.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>This is a preprint verified through arXiv metadata only, with substance taken from the abstract: the memory schema, the eviction policy, the checklist format and the benchmark protocol were not read, and no result was reproduced. The evidence base is narrow and domain-bound, since PKPD selection, parameter recovery, literature synthesis and PBPK implementation are all computational-biology tasks, and the reported comparison is against single-agent baselines rather than against other long-horizon memory architectures. The headline context numbers, a median of 301 tokens and a maximum of 4,050, describe what the framework injects rather than what the models process overall, so they should not be read as total context cost, and a smaller injection could equally reflect a narrower state model that drops what it should have kept. The authors themselves report that underlying LLM capability remains consequential for the strictest physical-consistency checks, which bounds how far the architecture travels. Adding a domain means writing a new PI configuration, so the claim of structural agnosticism is a claim about effort, not about zero domain work.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The catalog records no third-party reproduction of A hierarchical memory architecture overcomes context limits in long-horizon multi-agent computational modeling (arXiv:2607.07666). The reported numbers are author-reported: they have not been rerun on an independent implementation, so treat the effect sizes as a claim awaiting confirmation rather than an established result. A replication would need the same task set, the same scoring script, and a model family comparable to the one the authors evaluated.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an agents-and-reasoning research entry whose mechanism is memory, so it reads as a constructive counterpoint to the proactive-memory agent in this same batch: that one decides when to intervene, this one bounds what is ever present. Its memory design belongs in the same conversation as the external-memory architectures in content/research/retrieval-and-memory and as the frameworks in content/projects/frameworks that would host it. The models it replicates on are the open-weight entries in content/projects/foundation-models, and the agent orchestration it implements is the pattern the harnesses in content/projects/agent-systems provide. It is indifferent to the serving and cost layers in content/projects/inference-engines, and its evaluation story belongs with the benchmark tooling in content/projects/benchmarks-and-evals.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.07666" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract page</a></li>
+<li><a href="https://arxiv.org/pdf/2607.07666" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoopMax: Aggressive Speculative Decoding for Looped Transformers · AI Arsenal</title>
+    <meta name="description" content="Speculative decoding for looped Transformers reuses the target's weights and final-loop prefix KV cache to draft multiple tokens at shallow depth; across three looped Transformers and seven benchmarks" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/lu-2026-loopmax/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LoopMax: Aggressive Speculative Decoding for Looped Transformers · AI Arsenal">
+    <meta property="og:description" content="Speculative decoding for looped Transformers reuses the target's weights and final-loop prefix KV cache to draft multiple tokens at shallow depth; across three looped Transformers and seven benchmarks">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/lu-2026-loopmax/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LoopMax: Aggressive Speculative Decoding for Looped Transformers · AI Arsenal">
+    <meta name="twitter:description" content="Speculative decoding for looped Transformers reuses the target's weights and final-loop prefix KV cache to draft multiple tokens at shallow depth; across three looped Transformers and seven benchmarks">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LoopMax: Aggressive Speculative Decoding for Looped Transformers · AI Arsenal","description":"Speculative decoding for looped Transformers reuses the target's weights and final-loop prefix KV cache to draft multiple tokens at shallow depth; across three looped Transformers and seven benchmarks","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/lu-2026-loopmax/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LoopMax: Aggressive Speculative Decoding for Looped Transformers</h1><p class="ssg-lede">Speculative decoding for looped Transformers reuses the target's weights and final-loop prefix KV cache to draft multiple tokens at shallow depth; across three looped Transformers and seven benchmarks</p><div class="ssg-body"><h2>Overview</h2>
+<p>Looped Transformers obtain strong quality with compact parameter counts by applying a shared stack of blocks across recurrent depths, but that recurrence increases decoding latency relative to a standard Transformer of similar size. Standard speculative decoding can help, yet mismatches between a separate draft model and the full-depth target shorten the accepted prefix. LoopMax is a speculative decoding framework built specifically for looped Transformers.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It targets the main deployment penalty of looped architectures, which otherwise look attractive for parameter efficiency.</li>
+<li>The drafter reuses the target's own weights and final-loop prefix KV cache rather than training a separate draft model, which simplifies deployment for teams testing looped Transformers.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>LoopMax reuses the target model's pretrained weights and final-loop prefix KV cache to draft multiple tokens in parallel at shallow depth. It also introduces speculative verification across recurrent depths: the drafter proposes several blocks for a single full-depth verification pass, which increases the mean acceptance length. Both design choices exploit the structure of looped Transformers rather than treating them like standard autoregressive models.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across three looped Transformers and seven benchmarks, LoopMax accelerated autoregressive decoding by 9.9x on average.</li>
+<li>It reported 1.9x the speedup of DFlash and 2.8x that of LoopSpec.</li>
+<li>Its mean acceptance length exceeded 16 tokens, which the authors report as 2.8x and 3.5x the acceptance lengths of DFlash and LoopSpec, respectively.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The drafter uses the target weights at shallow depth with the final-loop prefix KV cache to generate candidate tokens in parallel. Candidate blocks are verified by the full-depth target, with speculative verification across recurrent depths allowing multiple blocks per verification pass. Evaluation covers three looped Transformer models and seven benchmarks, comparing decoding speedup and mean acceptance length against DFlash and LoopSpec.</p>
+<h2>Practical Applicability</h2>
+<p>If you serve a looped Transformer, LoopMax offers a way to recover some of the latency cost without training a separate draft model. Test it on your own sequence-length mix: the reported 9.9x is an average across seven benchmarks, and acceptance length depends on the model, task and draft depth. Confirm that the shallow-depth drafter and cross-depth verification match your serving engine's KV-cache layout.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports averages and relative comparisons, not per-benchmark latency or quality; speculative decoding must preserve output distribution, but the abstract does not detail verification guarantees or tail-latency effects. The method is specific to looped Transformers and requires support for reusable final-loop prefix caches. No code link was listed in the arXiv metadata checked on 2026-12-25, and no independent reproduction was identified.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-25. The arXiv record lists no code repository; reproduction depends on the models, draft depths, verification schedule and serving implementation described in the full paper.</p>
+<h2>Relation to the Arsenal</h2>
+<p>LoopMax is an inference-and-efficiency counterpart to architectures work on looped and recurrent models such as Recurloop and LoopTitan. It also sits beside existing speculative-decoding entries in the inference efficiency phase.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.11533" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.11533" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+<li><a href="https://huggingface.co/papers/2612.11533" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

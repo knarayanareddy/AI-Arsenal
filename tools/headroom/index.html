@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>headroom · AI Arsenal</title>
+    <meta name="description" content="Local compression layer for agent context that shrinks tool output, logs, files and RAG chunks before they hit the model" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/headroom/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="headroom · AI Arsenal">
+    <meta property="og:description" content="Local compression layer for agent context that shrinks tool output, logs, files and RAG chunks before they hit the model">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/headroom/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="headroom · AI Arsenal">
+    <meta name="twitter:description" content="Local compression layer for agent context that shrinks tool output, logs, files and RAG chunks before they hit the model">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"headroom · AI Arsenal","description":"Local compression layer for agent context that shrinks tool output, logs, files and RAG chunks before they hit the model","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/headroom/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>headroom</h1><p class="ssg-lede">Local compression layer for agent context that shrinks tool output, logs, files and RAG chunks before they hit the model</p><div class="ssg-body"><h2>Overview</h2>
+<p>Headroom sits between an agent and its context window and compresses the material the agent reads: tool outputs, log dumps, file contents, retrieved RAG chunks and prior conversation turns. It ships four integration shapes so the same engine can be used from a Python or TypeScript library, a local HTTP proxy, a one-command wrapper around a coding agent, and an MCP server exposing compress, retrieve and stats tools. The project reports concrete measurements in its README: a 55,957-token agent prompt compressed to 24,340 tokens sent to the model with a specific FATAL log line preserved byte for byte, and a 10,144-token log dump reduced to 1,260 tokens while keeping the same FATAL line. It is published as the headroom-ai package on both PyPI and npm, and a kompress-v2-base model is published on Hugging Face. Compression is described as running locally, with no prompt or file content leaving the machine, and the original payloads are cached locally for on-demand retrieval, which the README calls reversible CCR.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The economics of long-running agents are dominated by one thing nobody plans for: tool output. A single ls, git diff or pytest invocation can emit thousands of tokens of formatting, passing-test names and repeated structure, and it arrives again on every subsequent turn of the trajectory. Prompt engineering does not touch it, and a larger context window only moves the problem. Headroom's bet is that this content is highly redundant and can be reduced at a single chokepoint before the provider prices it, with a shared cache so the same output is compressed once across many turns and many agents. The recurring decision it removes is whether to spend engineering time hand-trimming tool output at each call site, or install one layer that handles it uniformly.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Four integration shapes, so it fits as a library call, a transparent proxy, an agent wrapper or an MCP server without rewriting the client.</li>
+<li>Reversible by design: originals are cached locally and retrievable, which makes lossy compression safe in debugging workflows.</li>
+<li>Runs locally, so compressing prompts and files does not require trusting a hosted service with their contents.</li>
+<li>The README's measurements are specific and falsifiable, quoting exact token counts and which log line survived.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The pipeline intercepts outbound context, classifies each payload, and rewrites it according to type before it reaches the provider. The library form exposes a compress(messages) call that takes a message array and returns a smaller one; the proxy form listens locally and rewrites traffic without application changes; the wrap form launches a coding agent with a shim in front of it; and the MCP form registers headroom_compress, headroom_retrieve and headroom_stats for any MCP client. Because compression is lossy, originals are written to a local cache and can be fetched on demand, which is what makes a summarising or structural rewrite safe to use in a debugging workflow. Beyond input, the project also trims what the model writes back, and a headroom learn subcommand mines failed sessions and writes corrections into a project instruction file such as CLAUDE.local.md, CLAUDE.md, AGENTS.md, GEMINI.md or GROK.md. A cross-agent memory store is shared between Claude, Codex, Gemini and Grok with automatic deduplication.</p>
+<h2>Getting Started</h2>
+<p>Install the Python or Node package and either call the library directly or start the local proxy, then wrap a coding agent so compression applies without editing its configuration.</p>
+<pre><code class="language-bash">pip install headroom-ai
+</code></pre>
+<pre><code class="language-bash"># zero-code path: start the proxy and point a client at port 8787
+headroom proxy --port 8787
+
+# or wrap an existing agent
+headroom wrap claude
+</code></pre>
+<p>From Python, compression is a single call over the message array:</p>
+<pre><code class="language-python">from headroom import compress
+
+small = compress(messages)
+</code></pre>
+<p>The MCP server exposes the same capability to any MCP client, and <code>headroom learn</code> writes mined corrections into your project's instruction file so failures stop repeating.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Agent context economics: cut input tokens on long trajectories where tool output dominates, without editing each tool call site.</li>
+<li>Log triage: push multi-megabyte error logs through the proxy and let the significant line survive while noise is dropped.</li>
+<li>Cross-agent continuity: keep one deduplicated memory store shared by Claude, Codex, Gemini and Grok so context survives switching tools.</li>
+</ol>
+<h2>Strengths</h2>
+<p>It occupies the same territory as general LLM gateways such as LiteLLM, Portkey and Helicone, but it is not a gateway: those route and observe, while Headroom rewrites content. Its closest neighbour in function is rtk, which compresses shell command output at the CLI layer in a single Rust binary, and the two overlap substantially for coding agents, with Headroom being broader in scope across logs, files and RAG chunks and rtk being faster and narrower. It is an alternative to hand-written truncation in application code, and it complements rather than replaces the retrieval stack in content/projects/data-and-retrieval: compressing a retrieved chunk reduces its token cost but does nothing for whether it was the right chunk. The counterpoint in the ecosystem is provider-side prompt caching, which is cheaper to enable but only pays off for repeated identical prefixes, whereas compression helps on first contact with new content.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Compression is a lossy judgement, and the survival of one cited FATAL line is a demonstration rather than a guarantee across payload types: an unusual structure or a signal the heuristics miss can be dropped. Adding a proxy or wrapper to the request path introduces a component you now own operationally, including its cache directory and its local credentials. The kompress model on Hugging Face is a separate supply chain to review even if inference never leaves the machine. Token reduction is not cost reduction, since output tokens, cached prefixes and provider pricing vary independently, and the README is careful to separate the two. The project is young, created in January 2026, and its headline numbers come from its own documentation rather than independent evaluation.</p>
+<h2>Integration Patterns</h2>
+<p>This is a dx-and-tooling entry that attacks input-token cost at the context layer, and its nearest neighbour in this catalogue is rtk, which does a narrower version of the same job at the shell layer. It sits downstream of the retrieval entries in content/projects/data-and-retrieval, since a compressed RAG chunk still has to be retrieved correctly first. The observability tools in content/tools/evaluation-and-observability are the natural companion, since a token-saving layer is only trustworthy if you can observe what it dropped. Nothing here changes what a model is capable of, so it complements rather than competes with the serving entries in content/projects/inference-engines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/headroomlabs-ai/headroom" rel="noopener noreferrer nofollow" target="_blank">Repository and quickstart</a></li>
+<li><a href="https://docs.headroomlabs.ai/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://pypi.org/project/headroom-ai/" rel="noopener noreferrer nofollow" target="_blank">PyPI package headroom-ai</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Shrinks the largest, most redundant slice of an agent's input tokens at a single chokepoint, locally and reversibly.</p>
+</div></article></div>
+  </body>
+</html>

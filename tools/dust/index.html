@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dust · AI Arsenal</title>
+    <meta name="description" content="Hosted team platform for agents over company data, with connectors, permission-aware retrieval and credit pricing" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/dust/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dust · AI Arsenal">
+    <meta property="og:description" content="Hosted team platform for agents over company data, with connectors, permission-aware retrieval and credit pricing">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/dust/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Dust · AI Arsenal">
+    <meta name="twitter:description" content="Hosted team platform for agents over company data, with connectors, permission-aware retrieval and credit pricing">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dust · AI Arsenal","description":"Hosted team platform for agents over company data, with connectors, permission-aware retrieval and credit pricing","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/dust/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Dust</h1><p class="ssg-lede">Hosted team platform for agents over company data, with connectors, permission-aware retrieval and credit pricing</p><div class="ssg-body"><h2>Overview</h2>
+<p>Dust is a hosted platform where a company assembles assistants over its own documents and tools: connect a data source, pick a model, write the instructions and the assistant appears in Slack, the web app or an API call. Connectors handle Drive, Notion, GitHub and about twenty others, and the same connection can expose both content for retrieval and actions for the agent.</p>
+<p>It competes on the administrative layer rather than on retrieval quality alone. Users, spaces, OAuth-linked identities and per-document permissions are first-class, so an answer in a shared channel is filtered by what that specific person may read rather than by a workspace-wide grant.</p>
+<p>The product is now closed-source. The <code>dust-tt/dust</code> repository that this catalogue previously described is gone, so the self-hosting path is no longer available; enterprise plans offer single-tenant deployment, which is still the vendor's infrastructure.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal's retrieval entries cluster around frameworks you assemble yourself. This one represents the opposite trade: a managed surface where the connectors, the permission model and the chat integrations already exist, and the cost is a per-seat subscription with a credit meter on top.</p>
+<p>It is catalogued with the correction that matters most to anyone following an older link: the open-source repository was withdrawn. Recording that explicitly is more useful than quietly deleting the entry, because teams evaluating it from a stale blog post will otherwise plan around self-hosting that does not exist.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Twenty-plus managed connectors, from Drive and Notion to GitHub, with OAuth handled per user rather than by a shared service account.</li>
+<li>Spaces and per-document permissions applied inside retrieval, so an assistant in a shared channel answers within the reader's access.</li>
+<li>Multi-agent workflows with schedules and event triggers, plus MCP servers for custom tools.</li>
+<li>A choice of more than twenty models per agent, billed through a single credit currency.</li>
+<li>US or EU data residency, SSO with Okta, Entra ID or Jumpcloud, and SOC 2 Type II on the business plans.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Connections index documents into a retrieval layer, storing text alongside the source document identifiers and the permission metadata the source exposes. At query time the assistant's retrieval step joins on the asking user's identity, so chunks from documents that user cannot open never enter the context window. The prompt is assembled with the agent's instructions and tools, the model is called from whichever provider was selected, and tool invocations route back through the connector layer.</p>
+<p>Agents run as workflows: a trigger, a sequence of steps, and optional handoffs between specialised agents. Because everything is hosted, the operator surface is configuration and billing rather than infrastructure, and the failure modes are credit exhaustion and connector scope rather than crashed workers.</p>
+<h2>Getting Started</h2>
+<p>Start with one connector and one space, invite two colleagues, and ask a question whose answer lives in a document only one of them can see — the differential answer is the thing to verify first. Then watch the credit meter for a week of ordinary use before rolling out to a team, because seat price is predictable and consumption is not.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>A sales team querying CRM notes, call transcripts and shared drive documents from Slack without exporting anything.</li>
+<li>Support engineers answering from an internal knowledge base where article visibility differs by region.</li>
+<li>Recurring operational digests built as scheduled multi-agent workflows.</li>
+<li>A pilot where the business, not the platform team, owns the assistant's behaviour and iteration.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Permission-aware retrieval is built in, including the case where two colleagues get different answers to the same question.</li>
+<li>Connector breadth and per-user OAuth remove the integration work that dominates a self-built RAG project.</li>
+<li>Chat surfaces and scheduled workflows meet users where they work, which drives adoption more than features do.</li>
+<li>Model choice per agent lets one team run a cheap model for triage and an expensive one for research.</li>
+<li>Administrative controls — SSO, audit logs, residency, SOC 2 — are the ones a security review asks about.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Closed platform: no source access, no self-hosting, and no ability to fix a retrieval bug by patching code.</li>
+<li>Credits are consumed per message and scale with model choice and tool use, so heavy agentic workflows are hard to forecast.</li>
+<li>Free seats receive a lifetime credit allowance, which makes evaluation cheap and sustained use effectively paid.</li>
+<li>Logic lives in the platform's configuration rather than your repository, so version control and review are weaker than with code.</li>
+<li>Leaving means rebuilding connectors, prompts and permission mapping elsewhere.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Treat it as a product you operate, not infrastructure you own: budget credits per team, alert on consumption, and keep a written inventory of connectors and the scopes each one holds. For anything that must stay inside your network, plan the exit — export prompts and connector lists periodically so a migration is a port rather than an archaeology project. Evaluate the permission model against a real org chart before rollout, not with a test user.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://dust.tt/" rel="noopener noreferrer nofollow" target="_blank">Dust</a></li>
+<li><a href="https://docs.dust.tt/" rel="noopener noreferrer nofollow" target="_blank">Dust documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The vendor reports thousands of teams and hundreds of thousands of deployed agents, which is marketing rather than measurement; what is verifiable is the plan structure, the connector list and the withdrawal of the open repository. Treat adoption numbers as directional and price your own usage from the credit table.</p>
+</div></article></div>
+  </body>
+</html>

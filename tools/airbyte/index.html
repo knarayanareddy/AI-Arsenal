@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airbyte · AI Arsenal</title>
+    <meta name="description" content="Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/airbyte/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Airbyte · AI Arsenal">
+    <meta property="og:description" content="Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/airbyte/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Airbyte · AI Arsenal">
+    <meta name="twitter:description" content="Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Airbyte · AI Arsenal","description":"Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/airbyte/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Airbyte</h1><p class="ssg-lede">Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations</p><div class="ssg-body"><h2>Overview</h2>
+<p>Airbyte is an open-source data movement platform whose stated premise is that only an open-source solution can cover the long tail of data sources while letting engineers customise existing connectors. It publishes a catalogue of 600+ connectors spanning APIs, databases, data warehouses, data lakes and AI applications, and the vision is stated as moving data from any source to any destination. The README splits the product into two clear paths. For ELT into warehouses, lakes and databases, you use Airbyte Open Source from this repository or Airbyte Cloud. For giving AI agents, LLMs or MCP clients real-time access to business data such as CRMs, support tools, SaaS APIs and databases, you use Airbyte Agents, the managed data and context layer, or the open-source Agent SDK installed with uv, which embeds type-safe connectors as LLM tools with built-in retry, exception translation and output-size guardrails and works with pydantic-ai, LangChain, OpenAI Agents and FastMCP.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision it removes is the connector backlog. Every new source system is a small engineering project with pagination, cursor state, schema drift and rate limits, and a team ends up maintaining dozens of bespoke scripts that nobody tests. Airbyte turns that into a catalogue you configure, and the open-source premise is specifically about the long tail that commercial tools skip. The second decision is newer and arguably more interesting: giving an agent access to a CRM or support tool means the same connector has to be safe to call from a model, which is why the Agent SDK adds retries, exception translation and output-size guardrails rather than exposing raw HTTP.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Very broad connector catalogue, and the explicit design goal is the long tail that commercial tools skip.</li>
+<li>Open-source core means connector behaviour can be inspected and customised rather than accepted as a black box.</li>
+<li>Agent SDK wraps the same connectors with retry, exception translation and output-size guardrails, so model-facing calls degrade cleanly.</li>
+<li>ELT orientation pushes transformation into the warehouse, which keeps compute where your existing warehouse tooling and skills already are.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The open-source deployment is a stateful platform that runs connectors on a schedule, each connector owning a cursor or replication state that lets it resume and do incremental syncs rather than full copies. Destination handling is ELT-oriented: raw data lands in the warehouse and transformation happens there, which is why the catalogue emphasises warehouse and lake destinations as much as sources. The control surface is the Airbyte UI, where connections, streams, sync modes and schema are configured. Separately, the Agent SDK packages the same connector definitions as callable tools with type-safe inputs, built-in retry and exception translation so a model calling a failing source gets a clean error rather than a stack trace, and output-size guardrails so a large result does not blow out a context window. That SDK is a library you embed in an agent application, working with the frameworks rather than inside the platform.</p>
+<h2>Getting Started</h2>
+<p>Deploy the open-source platform, or take the much smaller path when you only need connectors as agent tools:</p>
+<pre><code class="language-bash"># open-source platform, per the docs quickstart (docker compose)
+git clone https://github.com/airbytehq/airbyte.git
+cd airbyte
+docker compose up
+</code></pre>
+<pre><code class="language-bash"># agent SDK: embed type-safe connectors as LLM tools
+uv pip install airbyte-agent-sdk
+</code></pre>
+<p>The README links a deploy guide for the platform and an agents documentation page for the SDK path. For a managed deployment, Airbyte Cloud is the hosted option rather than something you run.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Warehouse ingestion: replicate from a long tail of SaaS tools into a warehouse with incremental sync state, replacing a folder of bespoke extraction scripts.</li>
+<li>Agent access to business systems: give an LLM tool access to a CRM or support system through the Agent SDK rather than letting it call raw APIs.</li>
+<li>Custom source handling: extend an existing connector when a source needs behaviour the catalogue does not cover, which is the customisation case the open-source premise targets.</li>
+</ol>
+<h2>Strengths</h2>
+<p>Airbyte competes with Fivetran and the other commercial ELT vendors on connector coverage, where the open-source core is the differentiator, and with Meltano and the Singer-tap ecosystem on the open-source side, where the plugin model and catalogue structure differ. It overlaps with the scrapers in content/projects/data-ingestion, but those scrape pages and APIs for an agent's context whereas Airbyte's job is durable replication with sync state into an analytical destination. The Agent SDK is the genuine overlap with content/projects/agent-systems, since it turns a connector into an agent tool, and it is where the platform is competing with purpose-built MCP tool servers. It complements the orchestration entries in content/projects/orchestration, which is where a sync failure gets scheduled and retried at the pipeline level rather than the connector level.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>This is a stateful platform, not a library, and both the open-source deployment and the cloud product carry persistent connector state, so you are adopting an operational component with its own upgrade and version-scheduling burden. Replication semantics are batch and incremental rather than event streaming, so a source that needs sub-second propagation is outside what this is built for. Connector reliability is uneven across the long tail, and the connectors nobody commercially supports are the ones most likely to break when an upstream API changes. The Agent SDK is a newer surface with a smaller ecosystem than the connector catalogue, and wiring a connector into an agent still requires you to decide which streams a model is allowed to see, which is a permissions question the SDK's guardrails only partly answer.</p>
+<h2>Integration Patterns</h2>
+<p>This belongs in content/projects/data-ingestion as the durable replication answer, and it is the complement to the scrapers in the same phase, which fetch content for retrieval rather than maintain sync state into a warehouse. Its Agent SDK meets the agent frameworks in content/projects/framework, since the connectors are consumed as tools there, and the resulting agent belongs in content/projects/agent-systems. Sync failures and downstream transformations meet the orchestration entries in content/projects/orchestration, which is the layer above this one. The destination side lands in the data-and-retrieval entries, where the loaded warehouse is queried, so read the two phases together if you are building an ELT pipeline end to end.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/airbytehq/airbyte" rel="noopener noreferrer nofollow" target="_blank">GitHub — airbytehq/airbyte</a></li>
+<li><a href="https://docs.airbyte.com/integrations/" rel="noopener noreferrer nofollow" target="_blank">Documentation and connector catalogue</a></li>
+<li><a href="https://github.com/airbytehq/airbyte-agent-sdk" rel="noopener noreferrer nofollow" target="_blank">Agent SDK — airbytehq/airbyte-agent-sdk</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Covers the long tail of unglamorous source systems with maintained connectors, and ships an agent SDK when you need those same sources as tools.</p>
+</div></article></div>
+  </body>
+</html>

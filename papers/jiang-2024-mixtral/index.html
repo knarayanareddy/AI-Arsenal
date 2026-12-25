@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mixtral of Experts · AI Arsenal</title>
+    <meta name="description" content="Proved sparse mixture-of-experts works at open-weights scale: Mixtral 8x7B matched or beat Llama 2 70B while activating only 13B parameters per token, making MoE the default architecture for efficient" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/jiang-2024-mixtral/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mixtral of Experts · AI Arsenal">
+    <meta property="og:description" content="Proved sparse mixture-of-experts works at open-weights scale: Mixtral 8x7B matched or beat Llama 2 70B while activating only 13B parameters per token, making MoE the default architecture for efficient">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/jiang-2024-mixtral/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Mixtral of Experts · AI Arsenal">
+    <meta name="twitter:description" content="Proved sparse mixture-of-experts works at open-weights scale: Mixtral 8x7B matched or beat Llama 2 70B while activating only 13B parameters per token, making MoE the default architecture for efficient">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mixtral of Experts · AI Arsenal","description":"Proved sparse mixture-of-experts works at open-weights scale: Mixtral 8x7B matched or beat Llama 2 70B while activating only 13B parameters per token, making MoE the default architecture for efficient","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/jiang-2024-mixtral/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Mixtral of Experts</h1><p class="ssg-lede">Proved sparse mixture-of-experts works at open-weights scale: Mixtral 8x7B matched or beat Llama 2 70B while activating only 13B parameters per token, making MoE the default architecture for efficient</p><div class="ssg-body"><h2>Overview</h2>
+<p>Mistral AI's technical report on Mixtral 8x7B, a sparse mixture-of-experts language model where each layer holds 8 feed-forward experts and a router selects 2 per token. With 47B total but only 13B active parameters per token, it matched or exceeded Llama 2 70B and GPT-3.5 on standard benchmarks at release — the first open-weights demonstration that MoE was ready to be the default efficiency architecture rather than a research curiosity.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Nearly every current open frontier model is a sparse MoE; Mixtral is the paper that normalized the pattern in open weights, so it is the right starting point for understanding why 'total parameters' and 'active parameters' diverged in every model card you now read</li>
+<li>The routing analysis (experts specialize by syntax/position, not by topic) corrects a common intuition engineers carry about what MoE experts actually learn</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The contribution is less a new mechanism than a decisive existence proof with open weights: top-2 token-choice routing over 8 experts per layer, trained with a 32k context on multilingual data, yields dense-70B quality at roughly 1/5th the active compute per token. Because the weights (Apache-2.0) and inference reference code were released, the community could verify quality, measure the routing behavior, and port MoE support into every serving stack — which is what converted MoE from a lab technique (GShard, Switch Transformer) into the standard open-model architecture.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Mixtral 8x7B matched or outperformed Llama 2 70B on most reported benchmarks (MMLU, commonsense, math, code) while using ~13B active parameters per token (paper Tables 2-3, 2024)</li>
+<li>Mixtral 8x7B-Instruct outperformed GPT-3.5 Turbo, Claude 2.1, and Gemini Pro on human-preference leaderboards at release (2024)</li>
+<li>Router analysis showed experts specialize by token position and syntax rather than by semantic domain — consecutive tokens frequently route to the same expert, informing expert-parallel serving design (paper Section 5, 2024)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Each transformer layer replaces the single feed-forward block with 8 experts; a learned gate computes logits per token and the top-2 experts' outputs are combined by softmax weight. Training used standard next-token prediction with load-balancing losses; evaluation compared against Llama 2 and GPT-3.5 across knowledge, reasoning, math, code, and multilingual benchmarks, plus a dedicated routing-behavior analysis over The Pile validation data.</p>
+<h2>Practical Applicability</h2>
+<p>If you serve or fine-tune modern open models, MoE mechanics decide your infrastructure: memory must hold all experts (47B) while compute scales with active parameters (13B), which is why MoE models are cheap per token but VRAM-hungry, and why expert-parallelism exists as a serving dimension alongside tensor parallelism. Understanding top-k routing also explains why MoE fine-tuning is more delicate (router instability) and why serving frameworks report lower utilization for MoE at small batch sizes.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>MoE's efficiency win is asymmetric: FLOPs drop but memory does not, so single-GPU deployments gain little over a dense model of equal quality — the benefit accrues to batch-serving infrastructure. The paper's routing analysis is descriptive rather than explanatory, and later work (DeepSeek's fine-grained experts, shared experts, loss-free balancing) showed the 8-expert top-2 design point was far from optimal; Mixtral's specific architecture is now superseded even though its thesis stands.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Reproduced and extended pervasively: DeepSeek-V2/V3 introduced fine-grained + shared experts and auxiliary-loss-free balancing, Qwen and GLM families shipped MoE flagships, and Kimi K2 scaled the recipe to 1T parameters. All major inference engines (vLLM, SGLang, TensorRT-LLM, llama.cpp) implement Mixtral-style MoE natively, and the model itself remains a common baseline in MoE research.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Builds on <code>vaswani-2017-attention</code> (foundational/). The MoE lineage it validated runs directly into this catalog's foundation-model entries: <code>deepseek-v3-r1</code>, <code>kimi-k2</code>, and <code>glm-4</code> are all descendants of the sparse-MoE bet Mixtral made public. Served by <code>vllm</code> and <code>llama-cpp</code> (projects/inference-engines/).</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2401.04088" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2401.04088" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/mistralai/mistral-inference" rel="noopener noreferrer nofollow" target="_blank">Code</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LangSmith · AI Arsenal</title>
+    <meta name="description" content="LangChain's observability, evaluation, prompt and agent-deployment platform — cloud by default, self-hosted on the enterprise plan" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/langsmith-platform/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LangSmith · AI Arsenal">
+    <meta property="og:description" content="LangChain's observability, evaluation, prompt and agent-deployment platform — cloud by default, self-hosted on the enterprise plan">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/langsmith-platform/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LangSmith · AI Arsenal">
+    <meta name="twitter:description" content="LangChain's observability, evaluation, prompt and agent-deployment platform — cloud by default, self-hosted on the enterprise plan">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LangSmith · AI Arsenal","description":"LangChain's observability, evaluation, prompt and agent-deployment platform — cloud by default, self-hosted on the enterprise plan","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/langsmith-platform/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LangSmith</h1><p class="ssg-lede">LangChain's observability, evaluation, prompt and agent-deployment platform — cloud by default, self-hosted on the enterprise plan</p><div class="ssg-body"><h2>Overview</h2>
+<p>LangSmith is LangChain's commercial platform, and it has grown well past tracing. The current product covers observability (traces, threads, dashboards, alerts, online evaluators, automation rules), evaluation (datasets, experiments, evaluators, pairwise comparison, annotation queues), prompt engineering (the prompt hub, versioned and deployed through the platform) and LangSmith Deployment, which hosts and scales agent servers. A newer "Engine" feature scans traces for recurring failures and proposes the root cause, which is the same job a human does by hand after an incident.</p>
+<p>Deployment is the part most summaries get wrong. There are three topologies: Cloud (LangChain runs everything), BYOC (LangChain runs the control plane, your data plane stays in your VPC) and self-hosted (you run it, from a Helm chart or docker-compose). Self-hosted and BYOC are enterprise-plan features, not community options, so "managed-only" describes the entry-level product rather than the product.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The entry earns its place on integration depth rather than features. LangChain and LangGraph emit traces through environment variables, so the observability exists before anyone writes a span, and the same run objects feed datasets, experiments and evaluators without an export step. That is a materially shorter path than instrumenting an SDK in an arbitrary application and then rebuilding a dataset by hand.</p>
+<p>It is also the anchor for the category: the trace conventions other tools in this phase follow, the pricing model competitors benchmark against, and the reference point for what an LLM observability product includes in 2026. Reading Langfuse, Phoenix or Helicone without it leaves the comparison half-formed.</p>
+<h2>Architecture</h2>
+<p>Instrumentation is layered: the Python and JavaScript SDKs register a tracer, framework integrations (LangChain, LangGraph, OpenAI, Anthropic, CrewAI, Pydantic AI, the Vercel AI SDK and others) attach spans automatically, and anything else can be instrumented explicitly with decorators or the OTel-compatible API. A run is the unit — an LLM call, a retriever call, a tool call or an arbitrary function — and runs group into traces and threads, which is what makes a multi-turn agent legible instead of a list of calls.</p>
+<p>The backend stores runs, feedback and datasets, and everything else is a view over that store: the tracing UI, the monitoring dashboards, the experiments (a dataset plus an evaluator plus a target function), the annotation queues and the online evaluators that score production traffic. Retention is a first-class design decision rather than a detail — see the limitations, because it changes both cost and what you can do with a trace after the fact.</p>
+<h2>Ecosystem Position</h2>
+<p>LangSmith overlaps Langfuse most directly, and the split is licence plus ecosystem pull: Langfuse is MIT-licensed, framework-agnostic and self-hostable without a sales call, while LangSmith is proprietary but closer to the framework many teams already use. It competes with Phoenix (Arize) and Opik (Comet) on evaluation tooling, where both are more open and LangSmith is broader — traces, datasets, prompts, annotation and hosting in one product. Against Helicone the difference is the integration point: Helicone sees traffic because it proxies the request, whereas LangSmith sees it because instrumented code emits spans to an SDK endpoint, so only one of them observes calls the application never made through a client library.</p>
+<p>The usual arrangement is one tracing backend plus one evaluation harness; LangSmith's argument is that they are the same product, which is also the lock-in to weigh against the shorter setup path. Where it is weakest is the provider boundary: it observes what your instrumented code calls through the SDK, so a gateway or an external proxy layer in front of the model provider sits outside the trace unless you instrument that hop too.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install -U langsmith
+export LANGSMITH_TRACING=true
+export LANGSMITH_API_KEY="&lt;your-key&gt;"
+# Any LangChain/LangGraph call now emits traces; no code change required.
+</code></pre>
+<pre><code class="language-python">from langsmith import traceable
+
+@traceable            # for anything outside a framework
+def retrieve_and_answer(question: str) -&gt; str:
+    return pipeline(question)
+</code></pre>
+<p>Create an account at <code>smith.langchain.com</code> (no card for the developer tier), then set the project with <code>LANGSMITH_PROJECT</code>. Datasets and experiments are built from traces in the UI or from the SDK, and <code>langsmith export</code> is the way out if you need the raw runs.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Debugging an agent in production</strong>: threads and turns turn a multi-step run into something readable, and the Engine feature groups the recurring failures so triage starts from a pattern rather than a single bad trace.</li>
+<li><strong>Evaluation as a gate before release</strong>: a dataset built from real traces, an evaluator written against it and an experiment comparing two prompt versions is the loop the product is built around, and it closes without leaving the UI.</li>
+<li><strong>Online evaluation of live traffic</strong>: evaluators attached to a project score production runs automatically and route them to annotation queues, which is how a team turns an incident into a regression case without manual collection.</li>
+<li><strong>Prompt versioning and deployment</strong>: the hub keeps prompt versions with the traces that motivated each change, which is the audit trail a prompt change usually lacks.</li>
+<li><strong>Agent hosting</strong>: LangSmith Deployment runs the agent server itself in the same topology as the observability data, so an agent built on LangGraph can be deployed and observed under one contract.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The shortest path from a LangChain application to traces that exist: an environment variable, no code, and no span-naming convention to invent.</li>
+<li>One store behind tracing, datasets, experiments and online evaluation means a failing production trace becomes a dataset example in a couple of clicks, which is the single biggest practical advantage over running separate tools.</li>
+<li>Managed polish is real: dashboards, alerts, annotation queues, pairwise experiments and a usable trace viewer are all present, and the team maintains them as a product rather than a side project.</li>
+<li>Deployment topologies cover the compliance argument — Cloud, BYOC and self-hosted, with the same feature set on enterprise — so a data-residency objection does not automatically end the evaluation.</li>
+<li>The pricing model is unusually explicit about trade-offs: cheaper base-retention traces versus extended retention, with a documented list of which actions trigger an upgrade.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Retention shapes what the product can do for you.</strong> SaaS traces are priced in two tiers — 14-day base and 180-day extended — and from September 2026 the maximum SaaS retention for extended traces is 180 days. Anything you want to keep beyond that has to be promoted into a dataset, or the platform itself has to be self-hosted.</li>
+<li><strong>Retention auto-upgrades cost money silently.</strong> Online evaluators, automation rules and API feedback can each promote a trace to the extended tier at a higher price, and the default is on for new evaluators and rules. A team that enables both without reading the billing page gets an invoice that looks wrong and is not.</li>
+<li><strong>Proprietary, and the free tier is not the product.</strong> Self-hosted and BYOC require the enterprise plan, so the licence objection ("can we run it ourselves?") is answerable but not cheaply, and there is no fork to fall back on.</li>
+<li><strong>The LangChain pull is real lock-in.</strong> The deepest integrations assume LangChain or LangGraph, and a team that later replaces the framework keeps the traces but loses the automatic instrumentations — a cost worth pricing before adopting it <em>because</em> it is convenient now.</li>
+<li><strong>The surface is expanding quickly.</strong> Deployment, Engine, prompt hub and evaluation have all been added to what was a tracing tool, and the documentation now spans cloud, BYOC and self-hosted topologies. Expect names and navigation to move between visits, and pin the SDK version your CI depends on.</li>
+<li><strong>The GitHub presence is SDK-only.</strong> The platform itself is closed, so <code>github_stars</code> and <code>last_commit</code> describe the Python client (<code>langchain-ai/langsmith-python</code>, split out of the archived <code>langsmith-sdk</code> in October 2026), not the product; do not read repository activity as a product health signal.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Read it beside <code>langfuse</code> (open-source, framework-agnostic), <code>phoenix</code> and <code>opik</code> (open evaluation tooling), <code>braintrust</code> (the closest commercial peer with a similar tracing-plus-evals shape) and <code>helicone</code> (gateway-based capture). The deciding questions are licence, where the integration lives and what retention you can live with — not the feature list, which converges across all of them.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://docs.langchain.com/langsmith/observability" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://docs.langchain.com/langsmith/platform-setup" rel="noopener noreferrer nofollow" target="_blank">Platform setup: cloud, BYOC, self-hosted</a></li>
+<li><a href="https://docs.langchain.com/langsmith/usage-and-billing" rel="noopener noreferrer nofollow" target="_blank">Usage, retention and billing</a></li>
+<li><a href="https://github.com/langchain-ai/langsmith-python" rel="noopener noreferrer nofollow" target="_blank">Python SDK</a></li>
+<li><a href="https://github.com/langchain-ai/langsmith-javascript" rel="noopener noreferrer nofollow" target="_blank">JavaScript SDK</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>turbovec · AI Arsenal</title>
+    <meta name="description" content="In-process vector index that searches 2- or 4-bit TurboQuant codes directly, at a fraction of float32 memory" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/turbovec/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="turbovec · AI Arsenal">
+    <meta property="og:description" content="In-process vector index that searches 2- or 4-bit TurboQuant codes directly, at a fraction of float32 memory">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/turbovec/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="turbovec · AI Arsenal">
+    <meta name="twitter:description" content="In-process vector index that searches 2- or 4-bit TurboQuant codes directly, at a fraction of float32 memory">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"turbovec · AI Arsenal","description":"In-process vector index that searches 2- or 4-bit TurboQuant codes directly, at a fraction of float32 memory","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/turbovec/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>turbovec</h1><p class="ssg-lede">In-process vector index that searches 2- or 4-bit TurboQuant codes directly, at a fraction of float32 memory</p><div class="ssg-body"><h2>Overview</h2>
+<p>turbovec is an in-process vector index for Python and Rust that implements TurboQuant, the online quantization method published at ICLR 2026. It stores every vector at 2 or 4 bits per dimension and searches that compressed representation directly with SIMD kernels. The headline trade is memory for speed: ten million 768-dimensional float32 embeddings occupy about 31GB, the 4-bit index holds them in roughly 4GB, and the author's benchmarks report 4.4x FAISS FastScan throughput at 4-bit with recall at or near FAISS's at the same bit rate.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The retrieval entries here split into vector databases you deploy (<code>qdrant</code>, <code>lancedb</code>) and libraries you embed (<code>faiss</code>). turbovec belongs to the second group but changes the usual constraint: most compressed indexes (product quantization) need a training pass over a representative sample, so the index is tied to a corpus snapshot and an update means re-encoding. TurboQuant derives its codebook from the geometry of the rotated vector distribution instead, which is why this index has no training step, why an added vector is searchable immediately, and why deletes are cheap. That is the property to evaluate when the corpus is a live store rather than a batch export.</p>
+<h2>Key Features</h2>
+<ul>
+<li>2-bit and 4-bit storage with search directly over the compressed codes</li>
+<li>No training step: add a vector and it is immediately searchable; remove by id in microseconds</li>
+<li>Incremental <code>sync(path)</code> that writes only the delta, crash-safe at any byte</li>
+<li><code>IdMapIndex</code> with application-owned <code>uint64</code> ids, <code>allowlist</code> and bitmask filtering</li>
+<li>Python and Rust APIs over the same file format, with LangChain, LlamaIndex, Haystack and Agno integrations</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Each vector is normalised and its length stored. A single shared random orthogonal matrix rotates every vector, after which each coordinate follows a known distribution regardless of the input, and a Lloyd-Max codebook computed for that distribution quantizes each coordinate to 4 levels at 2-bit or 16 at 4-bit before bit-packing. At query time the query is rotated once and scored against the codebook through SIMD lookup tables; a per-vector scalar fixed at encode time removes the inner-product bias quantization introduces. Search is staged: one bit plane is scanned to build a shortlist, then the shortlist is rescored exactly, which is how a linear scan keeps its recall.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install turbovec
+</code></pre>
+<pre><code class="language-python">import numpy as np
+from turbovec import TurboQuantIndex
+
+vectors = np.load("embeddings.npy").astype(np.float32)   # shape (n, 1536)
+index = TurboQuantIndex(dim=1536, bit_width=4)
+index.add(vectors)
+
+scores, slots = index.search(vectors[:1], k=5)   # inner products, slot positions
+index.sync("index.tv")                            # first sync writes; later ones write the delta
+index = TurboQuantIndex.load("index.tv")
+</code></pre>
+<p>Inputs must be 2-D <code>float32</code>; other dtypes raise rather than converting silently. Scores are inner products, so normalise vectors if you want cosine similarity, and use <code>IdMapIndex</code> when ids have to survive deletes.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>A live embedding store that must fit one machine</strong>: index a few million chunks with <code>IdMapIndex</code>, keep the ids aligned with your document store, and sync the delta after each ingest batch.</li>
+<li><strong>Filtered retrieval at the application edge</strong>: pass the ids an authorisation check already returned as an <code>allowlist</code>, so the index never ranks documents the user cannot see.</li>
+<li><strong>An offline or edge deployment</strong>: a library with a single file format and no service, paired with a local embedding model, gives a retrieval stack that runs without a network.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The memory reduction is large enough to change a deployment decision: 7.8x at 4-bit and 15.5x at 2-bit against float32, at recall matched to FAISS product quantization.</li>
+<li>The absence of training is the engineering win: no sample-selection step, no rebuild when the corpus shifts, and cheap deletes because nothing is repacked.</li>
+<li>Crash-safe incremental persistence (<code>sync</code>) is unusual in an in-process index and removes the "save the whole file on every batch" habit.</li>
+<li>Id-keyed filtering inside the kernel keeps authorisation and time-window constraints out of post-processing.</li>
+<li>The benchmark suite, raw JSON and scripts are published, so the 4.4x claim is checkable rather than asserted.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Query cost is linear in corpus size: an exhaustive scan is 0.13-0.25 ms per query at 100K vectors on eight cores, which is fine for millions and the wrong shape for hundreds of millions behind a strict latency target.</li>
+<li>Quantization is lossy: the true nearest neighbour appears first 96-98% of the time at 4-bit on the OpenAI corpora and 90-93% at 2-bit, with larger losses on low-dimensional embeddings such as GloVe d=200.</li>
+<li>It is a library with a file format, not a server: no network API, replication, tenancy or live index sharing between processes.</li>
+<li>Dimension constraints are hard: multiples of 8 only, at most 16,384 wide, and only 2- or 4-bit widths.</li>
+<li>Eight contributors and a repository created in March 2026 mean the project is young; pin the version and budget for reading the API docs on upgrade.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: replace the in-memory store inside a framework's retriever — <code>turbovec[langchain]</code>, <code>turbovec[llama-index]</code>, <code>turbovec[haystack]</code> and <code>turbovec[agno]</code> expose the same public surface as the store they replace.</li>
+<li><em>Alternatives</em>: <code>faiss</code> for a mature index family with training-based quantization and GPU paths, <code>qdrant</code> and <code>lancedb</code> when you need a service, replication or hybrid search rather than a file.</li>
+<li><em>Persistence</em>: call <code>sync(path)</code> after each ingest batch and treat the file as the source of truth on restart; <code>load</code> accepts either a synced or a <code>write()</code> file.</li>
+<li><em>Before production</em>: measure recall@k on a sample of your own embeddings at both bit widths, then set the bit width from that number rather than from the published benchmark.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/RyanCodrai/turbovec" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/RyanCodrai/turbovec/blob/main/docs/api.md" rel="noopener noreferrer nofollow" target="_blank">API reference</a></li>
+<li><a href="https://github.com/RyanCodrai/turbovec/blob/main/docs/benchmarks.md" rel="noopener noreferrer nofollow" target="_blank">Benchmarks and raw results</a></li>
+<li><a href="https://arxiv.org/abs/2504.19874" rel="noopener noreferrer nofollow" target="_blank">Paper: TurboQuant (ICLR 2026)</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>17,418 stars and 1,489 forks as of 2026-10-24 (GitHub API), with 23 open issues — a small, active backlog rather than a launch spike left unattended.</li>
+<li>Positioned explicitly against FAISS FastScan on speed and memory at matched bit rate, with the benchmark scripts published in the repository.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

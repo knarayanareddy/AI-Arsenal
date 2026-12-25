@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>opendataloader-pdf · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 Java PDF parser producing tagged, structured output for LLM ingestion while also repairing PDFs for accessibility" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/opendataloader-project-opendataloader-pdf/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="opendataloader-pdf · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 Java PDF parser producing tagged, structured output for LLM ingestion while also repairing PDFs for accessibility">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/opendataloader-project-opendataloader-pdf/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="opendataloader-pdf · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 Java PDF parser producing tagged, structured output for LLM ingestion while also repairing PDFs for accessibility">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"opendataloader-pdf · AI Arsenal","description":"Apache-2.0 Java PDF parser producing tagged, structured output for LLM ingestion while also repairing PDFs for accessibility","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/opendataloader-project-opendataloader-pdf/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>opendataloader-pdf</h1><p class="ssg-lede">Apache-2.0 Java PDF parser producing tagged, structured output for LLM ingestion while also repairing PDFs for accessibility</p><div class="ssg-body"><h2>Overview</h2>
+<p>opendataloader-pdf is a PDF processing tool written in Java that does two things with one pipeline. The first is AI-ready extraction: it parses a PDF into structured, tagged output - reading order, paragraphs, headings, lists, tables, and figures with bounding boxes - which is what a retrieval system needs in order to chunk semantically instead of by fixed character windows. The second is accessibility: it produces a tagged PDF conforming to PDF/UA conventions, adding structure, alternative text, and proper reading order, and there is a hosted validation service referenced in the project for checking conformance against the standard. Because the same parsing step serves both goals, repairing a document for screen-reader compliance and extracting it for a model are the same work, and the output formats include JSON, HTML, and Markdown alongside the tagged PDF.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision this project resolves is that a PDF is not a text file. Content streams place glyphs in coordinates; a naive extractor emits fragments in file order rather than reading order, so a two-column paper interleaves its columns, a table becomes a run of numbers, and a caption lands before its figure. Every downstream symptom - a retrieval chunk that crosses a section boundary, an embedding of a half-paragraph, a citation pointing at the wrong span - traces back to that. Emitting a tagged structure tree fixes the extraction and simultaneously produces the artifact an accessibility auditor asks for, which is the unusual argument here: the compliance deliverable and the RAG deliverable are the same file. For a team under a European accessibility obligation, that is not a convenience but a way to fund the engineering with a requirement that already exists.</p>
+<h2>Architecture</h2>
+<p>The implementation is Java, built on a PDF object model that walks the page content stream and the document's structure tree. A tokenizer pass identifies text-showing operators and reconstructs glyph runs into words and lines with their geometric extents, so every extracted element carries a bounding box and a position rather than a bare string. A layout and structure analysis stage then classifies the runs - headings by font size and style against the document's own style inventory, paragraphs by spacing and alignment, lists by markers and indentation, tables by ruled lines and column alignment, and figures by image XObjects - and assembles them into a reading order that respects multi-column regions and page sequence. Text and image are separated at this point: pages whose content is images rather than text are routed to OCR, and recognized text is returned with the same bounding-box and role metadata so downstream chunking treats scanned and born-digital pages identically. The result is emitted as JSON, HTML, and Markdown for consumption, and separately written into a tagged PDF where the structure tree carries the semantics, alternative text is attached to figures, and reading order is declared, which is what a PDF/UA validator checks. Licensing and normalization corrections are applied on the way out, since a conforming tagged PDF requires document metadata and language settings as well as structure.</p>
+<h2>Ecosystem Position</h2>
+<p>opendataloader-pdf competes with the established PDF extraction libraries and with the OCR-first document tools, and compared with those it is distinctive in producing a tagged, conformance-oriented PDF as a primary output rather than treating accessibility as an afterthought. It overlaps with the OCR entries in content/projects/data-and-retrieval/ on the scanned-document path, since it calls recognition for image pages, and it is an alternative to writing a bespoke extractor per document type. It is rather than a general document pipeline: compared with the format-conversion tools in that same folder, this one is specifically about PDF structure, and its differentiator is the accessibility deliverable rather than conversion fidelity. It complements the vector stores and retrieval frameworks in content/projects/data-and-retrieval/ by supplying properly chunked input, and it sits downstream of the OCR layer and upstream of the embeddings stage. The one-line comparison to carry into a decision: choose a plain text extractor when you only need text, and choose this when reading order, tables, or a compliance obligation are in scope.</p>
+<h2>Getting Started</h2>
+<p>Build the JAR and convert a PDF to both tagged PDF and structured Markdown:</p>
+<pre><code class="language-bash">git clone https://github.com/opendataloader-project/opendataloader-pdf.git
+cd opendataloader-pdf
+mvn -DskipTests clean package
+java -jar target/opendataloader-pdf-cli-*-jar-with-dependencies.jar --mode taggedpdf-json --output-dir out sample.pdf
+</code></pre>
+<p>The same run writes the tagged PDF and the JSON structure; a hosted validator is available to check the accessibility conformance of the result.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>RAG over a mixed PDF corpus where two-column papers, tables, and captions are breaking fixed-window chunking, and the structure tree gives you real section boundaries.</li>
+<li>A European Accessibility Act remediation where the deliverable is a PDF/UA-conformant file and your model ingestion is a benefit of the same run.</li>
+<li>A scanned-plus-born-digital document set, with image pages routed to OCR and returned with the same role and bounding-box metadata as native text pages.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Emits a real structure tree with bounding boxes, so chunking follows sections, lists, and tables instead of a fixed character window.</li>
+<li>One run produces both a PDF/UA-oriented tagged PDF and machine-readable JSON, HTML, or Markdown, so compliance and ingestion share a pipeline.</li>
+<li>Handles scanned pages through OCR within the same output schema, so a mixed corpus does not need two downstream code paths.</li>
+<li>Java implementation with a command-line interface and a documented validation path, which makes it scriptable in an existing JVM estate.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Structure inference is a heuristic process, and on documents with unusual layouts - multi-page tables, sidebars, forms, magazines - the roles it assigns can be wrong, which means the tagged output needs review before it is treated as conformant. A fully tagged, conformant PDF is a compliance artifact, not a validated one automatically: the hosted validator is referenced, so a real program still needs an audit step and remediation of what the validator flags. Being Java, it brings a JVM into the pipeline, which is a real deployment cost in a Python-only data stack and usually means a side-car or batch step. Coverage is PDF-specific, so HTML, office documents, and images need other tools. And on very large document collections the pipeline is CPU-bound, so a full-corpus remediation is a scheduling and cost decision rather than a single command.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The PDF ingestion stage of the data-and-retrieval phase, feeding the vector stores, retrieval frameworks, and memory systems in content/projects/data-and-retrieval/ with chunks that respect document structure. The OCR entries in that same folder are the recognition layer it calls for image pages, and the document-conversion tools there are the general-purpose alternative when you only need text. Its structured output is what the embedding and chunking stages downstream actually want, and a correct structure is a prerequisite for the citation quality that the RAG frameworks in that phase are evaluated on. In the agent-systems folder, an agent that reads reports depends on this layer being right; in the evaluation folder, retrieval-quality metrics move when structure is fixed. If a corpus is HTML-first, reach for the crawling and scraping tools instead - this is for the PDF-shaped problem.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/opendataloader-project/opendataloader-pdf" rel="noopener noreferrer nofollow" target="_blank">GitHub — opendataloader-project/opendataloader-pdf</a></li>
+<li><a href="https://opendataloader.org" rel="noopener noreferrer nofollow" target="_blank">Project site and validator</a></li>
+<li><a href="https://pdfa.org/resource/tagged-pdf-best-practice-guide-syntax/" rel="noopener noreferrer nofollow" target="_blank">PDF/UA specification overview from the PDF Association</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (29,391 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SealQA · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/sealqa/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SealQA · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/sealqa/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SealQA · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SealQA · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/sealqa/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SealQA</h1><div class="ssg-body"><h2>Overview</h2>
+<p>SealQA evaluates search-augmented language models on questions where web search is messy. Results may be conflicting, noisy, or incomplete, so the model must reason over multiple sources instead of copying the top snippet.</p>
+<p>It has three subsets: Seal-0 for the hardest questions, Seal-Hard with 254 questions, and LongSeal with 254 long-context multi-document questions. The benchmark is deliberately aimed at reasoning under search noise, which is closer to real research workflows than clean retrieval.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures factual accuracy and multi-source reasoning in search-augmented settings, including long-context evidence selection.</p>
+<p>Does not measure end-to-end browsing actions, source citation quality, or latency. It also does not standardize the search engine, so results depend on the retrieval stack.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> Seal-0, Seal-Hard (254 questions), and LongSeal (254 questions) with retrieved web evidence and long-context settings.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/vtllms/sealqa</li>
+<li><strong>Evaluation setup:</strong> run the search-augmented model on each question, collect the answer, and compare with the reference. Report each subset separately and record the search date.</li>
+<li><strong>Version:</strong> ICLR 2026; dataset card notes updates through 2026.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>answer accuracy:</strong> correctness under the benchmark's evaluation.</li>
+<li><strong>LongSeal accuracy:</strong> multi-document needle-in-a-haystack reasoning.</li>
+</ul>
+<h2>How to Run</h2>
+<p>Load SealQA from Hugging Face and use the question, evidence, and reference fields with your search-augmented agent. The dataset card warns about a canary string and points to older versions.</p>
+<pre><code class="language-python">from datasets import load_dataset
+ds = load_dataset("vtllms/sealqa")
+# Inspect the subset fields, run your search-augmented agent, and score answers per subset.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Search results and web pages change; evaluation dates and search snapshots matter.</li>
+<li>Public questions may be filtered by model builders using the canary, but contamination is still possible.</li>
+<li>The benchmark expects web-search access; a closed-book model will score poorly for a trivial reason.</li>
+<li>Subset sizes are small, so per-subset differences can be noisy.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Report Seal-0, Seal-Hard, and LongSeal separately. A high score with search tools but low score on LongSeal suggests the model can answer from snippets but fails to synthesize distant evidence. Record the search provider and date, because a different search index can move results.</p>
+<h2>Recommended Usage</h2>
+<p>Use SealQA for search-augmented assistants that need to reconcile conflicting evidence. Pair it with AssistantBench for realistic web tasks and with BRIGHT for retrieval quality. For citation-grounded applications, add a separate citation evaluation.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="../agents/assistantbench.md" rel="noopener noreferrer nofollow" target="_blank">AssistantBench</a> — realistic web research tasks</li>
+<li><a href="../retrieval-rag/crag.md" rel="noopener noreferrer nofollow" target="_blank">CRAG</a> — comprehensive RAG factuality</li>
+<li><a href="../retrieval-rag/bright.md" rel="noopener noreferrer nofollow" target="_blank">BRIGHT</a> — reasoning-intensive retrieval</li>
+<li><a href="../retrieval-rag/longbench-v2.md" rel="noopener noreferrer nofollow" target="_blank">LongBench v2</a> — long-context reasoning</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>SealQA is the noisy-search reasoning benchmark in the catalog. It complements web-search projects, RAG evaluation tips, and guidance on conflicting evidence and source verification.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://huggingface.co/datasets/vtllms/sealqa" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://arxiv.org/abs/2506.01062" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv)</a></li>
+<li><a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/a0e0f9c39b7f6d07a266a3326216ec40-Paper-Conference.pdf" rel="noopener noreferrer nofollow" target="_blank">Paper (ICLR 2026 PDF)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

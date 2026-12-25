@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Constitutional AI: Harmlessness from AI Feedback · AI Arsenal</title>
+    <meta name="description" content="Trained a harmless assistant using AI self-critique and AI-judged preferences instead of human harm labels -- consider RLAIF when human labeling of harmful content is a bottleneck, though no reference" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/bai-2022-constitutional-ai/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Constitutional AI: Harmlessness from AI Feedback · AI Arsenal">
+    <meta property="og:description" content="Trained a harmless assistant using AI self-critique and AI-judged preferences instead of human harm labels -- consider RLAIF when human labeling of harmful content is a bottleneck, though no reference">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/bai-2022-constitutional-ai/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Constitutional AI: Harmlessness from AI Feedback · AI Arsenal">
+    <meta name="twitter:description" content="Trained a harmless assistant using AI self-critique and AI-judged preferences instead of human harm labels -- consider RLAIF when human labeling of harmful content is a bottleneck, though no reference">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Constitutional AI: Harmlessness from AI Feedback · AI Arsenal","description":"Trained a harmless assistant using AI self-critique and AI-judged preferences instead of human harm labels -- consider RLAIF when human labeling of harmful content is a bottleneck, though no reference","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/bai-2022-constitutional-ai/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Constitutional AI: Harmlessness from AI Feedback</h1><p class="ssg-lede">Trained a harmless assistant using AI self-critique and AI-judged preferences instead of human harm labels -- consider RLAIF when human labeling of harmful content is a bottleneck, though no reference</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper showed that a model can be trained to be harmless using a two-phase self-supervision process — generating and revising its own responses against a written set of principles, then training a preference model from the AI's own comparisons of response pairs — replacing the human-labeled harm data that <code>ouyang-2022-instructgpt</code>-style RLHF requires for the harmlessness portion of alignment. The technique (RLAIF, reinforcement learning from AI feedback) remains current practice conceptually, and is the general approach underlying later Claude models' alignment work, though this specific paper's exact training code and constitution were never publicly released, which is an important and honest caveat on how directly reproducible it is.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>This paper established RLAIF (AI-generated feedback replacing human-labeled feedback for a specific alignment sub-problem) as a viable alternative to pure RLHF specifically for harmlessness training, which matters whenever human labeling of harmful/toxic content is a bottleneck (due to cost, labeler wellbeing concerns, or the need for principles to scale faster than a labeling pipeline can).</li>
+<li><code>practical_applicability: medium</code> is an honest classification given <code>reproduction_status: no-code</code>: the conceptual technique (write principles, have the model critique/revise against them, train preferences from AI judgments) is broadly reusable and has influenced how later alignment work approaches harmlessness, but the paper's own specific implementation was never released, so most engineers encounter this idea through its influence on later systems rather than by directly running this paper's code.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Standard RLHF for harmlessness (as used in InstructGPT-style pipelines) requires human labelers to identify harmful outputs and rank response pairs by harmfulness — a process that scales linearly with labeling effort and exposes human labelers to harmful content. This paper's contribution is a two-phase alternative: in the supervised phase, the model generates a response, then critiques its own response against a randomly selected principle from a written "constitution," then revises the response based on that self-critique — iterated multiple times to produce a supervised fine-tuning dataset with no human harm labels at all. In the RL phase, the model itself judges which of two sampled responses better satisfies the constitution's principles, producing an AI-generated preference dataset that trains a preference model, which then drives RL exactly as in standard RLHF — except the preference labels come from the model itself rather than human raters. In engineering terms: this replaces the harm-labeling human labor cost with model-generated judgments guided by an explicit, inspectable set of written principles.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The resulting "RL-CAI" model was preferred by crowdworkers over models trained with human-feedback-labeled harmfulness data from the paper's own prior work (Bai et al., 2022a) and related work (Ganguli et al., 2022), per the paper's own human preference evaluation (2022) — the paper's central claim, that AI-feedback-driven harmlessness training can match or exceed human-feedback-driven harmlessness training</li>
+<li>The technique produced a "non-evasive" harmless assistant — one that explains its objections to harmful requests rather than simply refusing or deflecting — a qualitative behavioral property the paper highlights as distinct from purely refusal-trained models (2022)</li>
+<li>Chain-of-thought-style reasoning during the self-critique step improved both human-judged response quality and transparency of the model's decision-making process, per the paper's own ablations (2022) — this specific finding predates and foreshadows the broader adoption of explicit reasoning traces in later alignment and reasoning-model work</li>
+</ul>
+<h2>Methodology</h2>
+<p>The supervised phase samples an initial response from a helpful-only model, generates a self-critique of that response against one of several principles drawn from a written constitution, then generates a revision incorporating that critique — repeated for multiple critique-revision rounds — and the original model is then fine-tuned on the resulting (prompt, revised-response) pairs (paper Section 3.1). The RL phase samples two responses from this fine-tuned model for a given (typically harm-adjacent) prompt, presents the model itself with a multiple-choice comparison asking which response better satisfies a randomly chosen constitutional principle, and uses these AI-generated preference judgments to train a preference model exactly as a human-labeled preference model would be trained in standard RLHF — the resulting preference model then drives a standard RL fine-tuning stage (paper Section 3.4). Both phases can incorporate explicit chain-of-thought reasoning before the model produces its critique or preference judgment, which the paper reports improves both the quality and interpretability of the resulting behavior.</p>
+<h2>Practical Applicability</h2>
+<p>If you are building an alignment pipeline where human labeling of harmful content is a genuine bottleneck — due to cost, scale, or the psychological toll of exposing human labelers to harmful material — this paper's core idea (write explicit principles, have the model self-critique and self-judge against them) is a validated alternative worth adapting, even though you cannot directly reuse this paper's own code or exact constitution since neither was released. If you are evaluating why a production assistant model explains its refusals rather than simply deflecting, this paper's "non-evasive harmlessness" framing is often the underlying design goal, even in systems that don't use this exact RLAIF technique. This is not a plug-and-play recipe: implementing a Constitutional-AI-style pipeline requires writing your own constitution and building your own self-critique/self-judgment loop from the paper's description, since no reference implementation exists.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p><code>has_code: false</code> and <code>reproduction_status: no-code</code> reflect a genuine, significant limitation: Anthropic never publicly released the training code, the exact constitution used, or model weights for this paper, meaning no independent, faithful reproduction of the exact system described exists — this is a meaningfully bigger reproducibility gap than papers with released code but limited third-party validation, since here the core method itself must be reimplemented from the paper's text alone. The paper's own evaluation, like <code>ouyang-2022-instructgpt</code>'s, relies on Anthropic's internal crowdworker preference judgments and internal harm-adjacent prompt sets, which are not independently auditable. A structural risk the paper's own framing does not fully resolve: since both the self-critique and self-judgment steps are performed by variants of the same or a related model, there is an inherent risk of the technique reinforcing the base model's existing blind spots or biases rather than correcting them, since no external (human or differently-trained) signal is present to catch failures the model itself cannot recognize as failures. No independent, direct challenge to this paper's core empirical claims has been identified as of <code>last_reviewed: 2026-07-01</code> — the main limitation is the lack of independent reproducibility, not a documented failed replication.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent, faithful reproduction of this paper's exact system exists, consistent with <code>reproduction_status: no-code</code> — the training code, constitution text, and model weights were never released. The general RLAIF concept (AI-generated feedback replacing or supplementing human feedback) has influenced subsequent alignment approaches broadly, including reported aspects of later Claude models' alignment work, though Anthropic has not published a direct, fully specified successor paper in this catalog as of <code>last_reviewed: 2026-07-01</code>. <code>deepseek-ai-2025-r1</code> (this phase folder) uses a different but conceptually related idea — training via automated, verifiable reward signals rather than human labels — worth reading as a parallel case of reducing dependence on human-labeled training signal, applied to reasoning rather than harmlessness.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper builds on <code>ouyang-2022-instructgpt</code> (this phase folder), explicitly positioning itself as improving upon and partially replacing the human-feedback-labeled harmfulness training that paper's RLHF pipeline requires — read <code>ouyang-2022-instructgpt</code> first for the baseline RLHF pipeline this paper modifies specifically for the harmlessness sub-problem. <code>deepseek-ai-2025-r1</code> (this phase folder) is a useful contrasting case: both papers reduce dependence on human-labeled training signal, but via different mechanisms (AI self-judgment here, verifiable automated rewards there).</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2212.08073" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2212.08073" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://paperswithcode.com/paper/constitutional-ai-harmlessness-from-ai" rel="noopener noreferrer nofollow" target="_blank">Papers With Code</a></li>
+<li><a href="https://queirozf.com/entries/paper-summary-constitutional-ai" rel="noopener noreferrer nofollow" target="_blank">Key Reproduction / Analysis</a> — independent third-party technical summary of the method's supervised and RL phases, useful given no official code was released to consult directly</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

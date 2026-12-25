@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>torchtitan · AI Arsenal</title>
+    <meta name="description" content="PyTorch-native training platform with clean-room implementations of large-scale parallelism and extension points" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/torchtitan/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="torchtitan · AI Arsenal">
+    <meta property="og:description" content="PyTorch-native training platform with clean-room implementations of large-scale parallelism and extension points">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/torchtitan/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="torchtitan · AI Arsenal">
+    <meta name="twitter:description" content="PyTorch-native training platform with clean-room implementations of large-scale parallelism and extension points">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"torchtitan · AI Arsenal","description":"PyTorch-native training platform with clean-room implementations of large-scale parallelism and extension points","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/torchtitan/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>torchtitan</h1><p class="ssg-lede">PyTorch-native training platform with clean-room implementations of large-scale parallelism and extension points</p><div class="ssg-body"><h2>Overview</h2>
+<p>torchtitan is a PyTorch-native platform for training generative models, maintained under the PyTorch organisation and released under BSD-3-Clause. Its stated purpose is not to be the easiest way to train a model but to be the most legible one: it provides minimal clean-room implementations of the scaling techniques — tensor, pipeline, context, and data parallelism — so that a developer can read how they compose and then change them. The design is published rather than only documented, with an accompanying paper accepted at ICLR 2025. It has been developed since 2023-12-13 and reached roughly 5,700 stars by 2026-09-03.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most training frameworks in this catalogue are optimised for getting a run started. torchtitan is optimised for understanding and modifying one, which is a genuinely different artefact and the reason it earns a separate entry from <a href="../../tools/model-layer/torchtune.md" rel="noopener noreferrer nofollow" target="_blank">torchtune</a>. When an engineer needs to change how gradients are sharded or how pipeline stages are scheduled, a framework with a large abstraction surface becomes an obstacle; a codebase small enough to read end to end becomes the tool. Having the reference implementation catalogued also gives reviewers something to compare a vendor's parallelism claims against.</p>
+<h2>Architecture</h2>
+<p>Training is expressed as a composition of parallelism strategies over a model definition, configured rather than hard-coded, so tensor parallelism, pipeline parallelism, context parallelism, and fully-sharded data parallelism can be combined per run. Model definitions live in a separate module with documented instructions for adding a new one, which keeps the scaling machinery independent of any particular architecture. Distributed primitives come from PyTorch itself rather than a bundled layer, so behaviour tracks upstream rather than a fork. Documented extension points allow custom components without patching core, and the repository carries an experimental reinforcement-learning stack that reuses the same model definitions and kernels for generation, so training and rollout share one implementation.</p>
+<h2>Ecosystem Position</h2>
+<p>It overlaps <a href="../../tools/model-layer/megatron-lm.md" rel="noopener noreferrer nofollow" target="_blank">Megatron-LM</a> in subject matter but not in intent: Megatron is a large, production-oriented framework, while torchtitan deliberately stays minimal and readable, which is why it ships as a clean-room implementation. It is distinct from <a href="../../tools/model-layer/torchtune.md" rel="noopener noreferrer nofollow" target="_blank">torchtune</a>, which targets accessible fine-tuning of known models rather than pretraining-scale experimentation. Alongside <a href="./litgpt.md" rel="noopener noreferrer nofollow" target="_blank">LitGPT</a> it shares the "hackable training code" goal, with torchtitan weighted toward distributed scaling. It complements rather than competes with RLHF toolkits such as <a href="./openrlhf.md" rel="noopener noreferrer nofollow" target="_blank">OpenRLHF</a>, and its experimental RL stack reuses the same model definitions rather than replacing them.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install torchtitan
+torchrun --nproc_per_node=8 train.py --job.config_file ./torchtitan/models/llama3/train_configs/debug_model.toml
+</code></pre>
+<p>Runs are configured through TOML files, so parallelism degrees and batch settings are data rather than code changes.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Modifying the training loop</strong> — changing a parallelism strategy or schedule in a codebase small enough to reason about.</li>
+<li><strong>Large-scale pretraining experiments</strong> — composing tensor, pipeline, and context parallelism for a run across many GPUs.</li>
+<li><strong>Reference study</strong> — reading a published account of how PyTorch-native scaling primitives fit together.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Deliberate minimalism is the feature: the scaling techniques are implemented in the open rather than hidden behind abstractions.</li>
+<li>Peer-reviewed documentation of the design means the parallelism claims can be checked against a paper, not only a README.</li>
+<li>Shared model definitions and kernels between training and the experimental RL stack remove a common source of train/serve divergence.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The project describes itself as under extensive development and recommends a PyTorch nightly, so it is not a stable dependency.</li>
+<li>Minimalism means fewer conveniences: dataset handling, checkpoint management, and model coverage are thinner than in a batteries-included framework.</li>
+<li>Tracking nightly PyTorch pushes upgrade risk onto downstream users, which is why hardware vendors maintain their own forks.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Catalogued in the training-and-alignment phase because it is a training platform you build on or fork. For fine-tuning rather than pretraining-scale work, see <a href="../../tools/model-layer/_index.md" rel="noopener noreferrer nofollow" target="_blank">tools/model-layer</a>; for RLHF-specific toolkits, see <a href="./openrlhf.md" rel="noopener noreferrer nofollow" target="_blank">OpenRLHF</a> and <a href="./verl.md" rel="noopener noreferrer nofollow" target="_blank">verl</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/pytorch/torchtitan" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://arxiv.org/abs/2410.06511" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv 2410.06511, ICLR 2025)</a></li>
+<li><a href="https://github.com/pytorch/torchtitan/blob/main/docs/extension.md" rel="noopener noreferrer nofollow" target="_blank">Extension documentation</a></li>
+</ul>
+<hr />
+<p><em>Verified via the GitHub API on 2026-09-03 by @maintainer — enrichment_status: draft. 5,697 stars, 979 forks, BSD-3-Clause, Python, created 2023-12-13, last commit 2026-09-03.</em></p>
+</div></article></div>
+  </body>
+</html>

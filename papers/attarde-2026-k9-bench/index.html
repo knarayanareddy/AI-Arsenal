@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K9-Bench: Evaluating Multimodal LLMs on Canine-Centric Videos · AI Arsenal</title>
+    <meta name="description" content="A 5,000-pair question set over 907 home dog videos, built to test long-horizon reasoning about canine actions and interactions." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/attarde-2026-k9-bench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="K9-Bench: Evaluating Multimodal LLMs on Canine-Centric Videos · AI Arsenal">
+    <meta property="og:description" content="A 5,000-pair question set over 907 home dog videos, built to test long-horizon reasoning about canine actions and interactions.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/attarde-2026-k9-bench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="K9-Bench: Evaluating Multimodal LLMs on Canine-Centric Videos · AI Arsenal">
+    <meta name="twitter:description" content="A 5,000-pair question set over 907 home dog videos, built to test long-horizon reasoning about canine actions and interactions.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"K9-Bench: Evaluating Multimodal LLMs on Canine-Centric Videos · AI Arsenal","description":"A 5,000-pair question set over 907 home dog videos, built to test long-horizon reasoning about canine actions and interactions.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/attarde-2026-k9-bench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>K9-Bench: Evaluating Multimodal LLMs on Canine-Centric Videos</h1><p class="ssg-lede">A 5,000-pair question set over 907 home dog videos, built to test long-horizon reasoning about canine actions and interactions.</p><div class="ssg-body"><h2>Overview</h2>
+<p>K9-Bench is an evaluation dataset for multimodal large language models built from roughly 5,000 question-answer pairs over 907 real domestic dog videos, organised into five task categories. The questions are written to require fine-grained, multi-hop reasoning about canine actions and about temporally extended interaction sequences, which is what separates it from single-frame pet-image classification sets. Construction is automated: a scalable pipeline powered by VLM and LLM calls mines canine-centric video from the web and curates question-answer pairs over the mined clips, and the authors describe bias-mitigation steps intended to remove the biases that VLM curation introduces. The headline empirical result is negative. Frontier multimodal models show limited zero-shot ability on these tasks, with closed-source systems ahead of open-source counterparts but still struggling on compositional reasoning over subtle posture and interaction cues spread across long horizons. Generic chain-of-thought prompting adds only modest gains, and the project page sits at ogmenrobotics.github.io/K9Bench.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>There is a gap between what multimodal benchmarks measure and what household deployments would need. A model that can caption a dog correctly in one frame has not demonstrated that it can tell whether an animal is limping across a two-minute clip, whether two dogs are playing or fighting, or whether a sequence of posture changes signals distress. Those are compositional, long-horizon judgements over subtle cues, and they are exactly the kind of thing a robot companion or a vet-tech triage tool would hinge on. The paper's contribution is to make the gap measurable rather than anecdotal, and its dataset-construction pipeline is separately reusable for other low-data domains where labelled video does not exist.</p>
+<h2>Core Contribution</h2>
+<ul>
+<li>Roughly 5,000 curated pairs over 907 real videos, which is large enough for a per-category breakdown rather than a single noisy score.</li>
+<li>Questions require multi-hop reasoning across interaction sequences, so the benchmark is not satisfiable by single-frame recognition.</li>
+<li>The finding is negative and specific, which is more useful for planning than another leaderboard where everything scores high.</li>
+<li>The construction pipeline is documented as reusable, extending the paper's value beyond canine content.</li>
+</ul>
+<h2>Key Results</h2>
+<ol>
+<li>Multimodal model selection for animal-facing or veterinary-adjacent products, using long-horizon canine questions as a hard filter.</li>
+<li>Measuring long-video reasoning generally: the temporal-spread design transfers as a template to other subjects with subtle state.</li>
+<li>Reusing the curation pipeline: apply the same web-mining, VLM-curation and bias-mitigation sequence to a different low-data video domain.</li>
+</ol>
+<h2>Methodology</h2>
+<p>The benchmark is data plus a categorised question set, with no training component and no model changes. The construction pipeline has four stages: web mining for canine-centric video, VLM and LLM-assisted generation of question-answer pairs that require multi-hop reasoning over actions and interaction sequences, a curation pass that filters the generated pairs, and a bias-mitigation stage that targets the assumptions the VLM curators introduced. Evaluation then reports model accuracy per task category across the five categories, comparing closed-source and open-source multimodal systems and testing whether chain-of-thought prompting improves long-horizon reasoning. The authors position the pipeline itself as a reusable artefact: a general-purpose dataset construction method that can be pointed at a different low-data domain for quantitative analysis, with the caveat that a domain transferred this way inherits whatever biases the mining and curation steps introduce there.</p>
+<h2>Practical Applicability</h2>
+<p>There is no code to install for scoring; the artefact is the dataset and the paper. Start from the arXiv record and the project page, then obtain the video and question data from the authors' release.</p>
+<pre><code class="language-bash"># fetch the preprint
+curl -L -o k9-bench.pdf https://arxiv.org/pdf/2607.02680
+</code></pre>
+<pre><code class="language-python"># treat the released pairs as an ordinary eval set for your own harness
+for item in dataset:
+    answer = model.generate(item.video, item.question)
+    score(exact_match(answer, item.answer))
+</code></pre>
+<p>A 907-video corpus will need a host that can hold the media locally, and any reproduction should state the exact system-prompt and chain-of-thought setting, since the paper's own claim is that CoT helps only modestly.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>This is a preprint and a single-source result: the arXiv metadata was taken from the arXiv API and the content here reflects the abstract, not the full experimental section or any independent reproduction. The dataset is generated by a VLM and LLM curation pipeline, so label quality inherits whatever the curating models assumed about dog behaviour, and the bias-mitigation step is described only at a high level in the abstract. Roughly 907 videos is small by the standards of general video benchmarks, and the videos are mined from the web, so distribution shift to professionally shot or multi-dog-instruction footage is likely. The abstract reports no confidence intervals, no cost accounting for the pipeline, and no detail on which specific models were tested or under what decoding settings, so the comparison between closed and open models cannot be checked from the summary alone.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The catalog records no third-party reproduction of K9-Bench: Evaluating Multimodal LLMs on Canine-Centric Videos (arXiv:2607.02680). The reported numbers are author-reported: they have not been rerun on an independent implementation, so treat the effect sizes as a claim awaiting confirmation rather than an established result. A replication would need the same task set, the same scoring script, and a model family comparable to the one the authors evaluated.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry belongs in content/research/evaluation-and-safety, alongside the other measurement papers in this batch, and it is the domain-narrow counterpart to the general capability benchmarks catalogued in content/research/sota-benchmarks. Its dataset sits downstream of the video and multimodal model entries in content/projects/foundation-models, which are what you would be scoring. The scoring harness it needs is the tooling in content/projects/benchmarks-and-evals, and the reusable curation pattern connects to the dataset and ingestion entries in content/projects/data-and-retrieval. Nothing here touches serving or inference cost; it tells you whether a model should be trusted, not how fast it runs.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.02680" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract page</a></li>
+<li><a href="https://arxiv.org/pdf/2607.02680" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+<li><a href="https://ogmenrobotics.github.io/K9Bench" rel="noopener noreferrer nofollow" target="_blank">Project page</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

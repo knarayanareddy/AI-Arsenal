@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Labeling Tools · AI Arsenal</title>
+    <meta name="description" content="Curated tools for data labeling workflows in AI engineering" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/data-labeling/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Data Labeling Tools · AI Arsenal">
+    <meta property="og:description" content="Curated tools for data labeling workflows in AI engineering">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/data-labeling/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Data Labeling Tools · AI Arsenal">
+    <meta name="twitter:description" content="Curated tools for data labeling workflows in AI engineering">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Data Labeling Tools · AI Arsenal","description":"Curated tools for data labeling workflows in AI engineering","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/data-labeling/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Data Labeling Tools</h1><p class="ssg-lede">Curated tools for data labeling workflows in AI engineering</p><div class="ssg-body"><h2>Overview</h2>
+<p>This guide compares tools for the <code>data-labeling</code> job. Use it as a routing page, then open the linked canonical project or tool entry for full details.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Human judgement data is the bottleneck in most applied work, and the tooling is chosen under time pressure against a budget. Grouping by this job keeps the shortlist next to the decision that actually determines cost: what you pay per item, who adjudicates disagreement, and whether the data can leave your network.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Every entry states the labelling unit and its price, because per-item and per-hour economics change the budget by an order of magnitude at small volumes.</li>
+<li>Agreement and adjudication are treated as part of the cost rather than as an optional quality step.</li>
+<li>Data-handling mode is stated per entry, since a self-hosted interface is often the only compliant option.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The shortlist is derived from the labelling-related frontmatter facets on each tool entry, so a tool that changes its pricing model or hosting mode is reflected here without a separate edit. The comparison axis is the unit you pay in and who bears the data-residency risk, because those two facts eliminate most candidates before feature comparison begins.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Pick one tool from the shortlist and validate it with a small proof of concept.
+</code></pre>
+<h2>Tool Shortlist</h2>
+<h3>Label Studio — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Label Studio is a candidate for <code>data-labeling</code> workflows. Full details: <a href="../data-ingestion/label-studio.md" rel="noopener noreferrer nofollow" target="_blank">Label Studio</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../data-ingestion/label-studio.md" rel="noopener noreferrer nofollow" target="_blank">Label Studio</a>
+<strong>Alternatives:</strong> Argilla, Prodigy, Scale AI</p>
+<h3>Argilla — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Argilla is a candidate for <code>data-labeling</code> workflows. Full details: <a href="../data-ingestion/argilla.md" rel="noopener noreferrer nofollow" target="_blank">Argilla</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../data-ingestion/argilla.md" rel="noopener noreferrer nofollow" target="_blank">Argilla</a>
+<strong>Alternatives:</strong> Label Studio, Prodigy, Scale AI</p>
+<h3>Prodigy — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Prodigy is a candidate for <code>data-labeling</code> workflows. Full details: <a href="../data-ingestion/prodigy.md" rel="noopener noreferrer nofollow" target="_blank">Prodigy</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../data-ingestion/prodigy.md" rel="noopener noreferrer nofollow" target="_blank">Prodigy</a>
+<strong>Alternatives:</strong> Label Studio, Argilla, Scale AI</p>
+<h3>Scale AI — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Scale AI is a candidate for <code>data-labeling</code> workflows. Full details: <a href="../data-ingestion/scale-ai.md" rel="noopener noreferrer nofollow" target="_blank">Scale AI</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../data-ingestion/scale-ai.md" rel="noopener noreferrer nofollow" target="_blank">Scale AI</a>
+<strong>Alternatives:</strong> Label Studio, Argilla, Prodigy</p>
+<p>This table is exhaustive for tools tagged with job = data-labeling.</p>
+<p>| Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
+|---|---|---|---|---|---|---|---|
+| <a href="../data-ingestion/airbyte.md" rel="noopener noreferrer nofollow" target="_blank">Airbyte</a> | data ingestion | open-source | Yes | Yes | Yes | java, python | solid-choice |
+| <a href="../data-ingestion/aisheets.md" rel="noopener noreferrer nofollow" target="_blank">Hugging Face AI Sheets</a> | data ingestion | open-source | Yes | Yes | Yes | typescript | watching |
+| <a href="../data-ingestion/apify.md" rel="noopener noreferrer nofollow" target="_blank">Apify</a> | data ingestion | freemium | Yes | No | No | polyglot | solid-choice |
+| <a href="../data-ingestion/argilla.md" rel="noopener noreferrer nofollow" target="_blank">Argilla</a> | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/dlt.md" rel="noopener noreferrer nofollow" target="_blank">dlt</a> | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/extend-ai.md" rel="noopener noreferrer nofollow" target="_blank">Extend</a> | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
+| <a href="../data-ingestion/label-studio.md" rel="noopener noreferrer nofollow" target="_blank">Label Studio</a> | data ingestion | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/markitdown.md" rel="noopener noreferrer nofollow" target="_blank">MarkItDown</a> | data ingestion | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../data-ingestion/mcp-console.md" rel="noopener noreferrer nofollow" target="_blank">MCP Console</a> | data ingestion | open-source | Yes | Yes | Yes | rust | watching |
+| <a href="../data-ingestion/mineru.md" rel="noopener noreferrer nofollow" target="_blank">MinerU</a> | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/nomic-atlas.md" rel="noopener noreferrer nofollow" target="_blank">Nomic Atlas</a> | data ingestion | usage-based | Yes | No | No | python | solid-choice |
+| <a href="../data-ingestion/olmocr.md" rel="noopener noreferrer nofollow" target="_blank">olmOCR</a> | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/prodigy.md" rel="noopener noreferrer nofollow" target="_blank">Prodigy</a> | data ingestion | paid | No | Yes | No | python | recommended |
+| <a href="../data-ingestion/scale-ai.md" rel="noopener noreferrer nofollow" target="_blank">Scale AI</a> | data ingestion | paid | No | No | No | polyglot | solid-choice |</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: you need human-labelled data and want to know whether an open-source interface, a managed service or an LLM-assisted pipeline fits your budget and privacy constraints.</li>
+<li><strong>Scenario</strong>: labelling quality is your bottleneck and you need to know which agreement and adjudication measures to instrument.</li>
+<li><strong>Scenario</strong>: you are comparing the unit economics of per-item managed labelling against reviewer time you already have.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Splits open-source interfaces from managed services, which also splits who bears the data-residency risk.</li>
+<li>Treats LLM-assisted pre-labelling as a distinct mode with its own review economics, rather than as cheaper human labelling.</li>
+<li>Surfaces agreement and adjudication as part of the cost, since a labelling budget without them underestimates by a wide margin.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Labelling platforms price per item and per annotator, so the real cost includes reviewer onboarding, qualification and the adjudication you will need anyway.</li>
+<li>Agreement metrics are easy to compute and easy to over-read: high inter-annotator agreement can mean the guidelines are too vague to discriminate.</li>
+<li>Data sensitivity decides this choice more than features do; a self-hosted option is often the only compliant one.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Link a labelling tool here from a dataset, fine-tuning or evaluation entry that depends on human judgement data.</li>
+<li>When a project entry claims a data-quality result, point at the labelling and agreement method used to get it.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="../data-ingestion/label-studio.md" rel="noopener noreferrer nofollow" target="_blank">Label Studio</a></li>
+<li><a href="../data-ingestion/argilla.md" rel="noopener noreferrer nofollow" target="_blank">Argilla</a></li>
+<li><a href="../data-ingestion/prodigy.md" rel="noopener noreferrer nofollow" target="_blank">Prodigy</a></li>
+<li><a href="../data-ingestion/scale-ai.md" rel="noopener noreferrer nofollow" target="_blank">Scale AI</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>This page is maintained as a curated shortlist, not a popularity ranking.</p>
+<hr />
+<p><em>Last reviewed: 2026-06-13 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

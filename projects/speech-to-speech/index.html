@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speech To Speech · AI Arsenal</title>
+    <meta name="description" content="Hugging Face's modular open-source voice-agent pipeline (VAD→STT→LLM→TTS) exposed via an OpenAI Realtime-compatible WebSocket API" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/speech-to-speech/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Speech To Speech · AI Arsenal">
+    <meta property="og:description" content="Hugging Face's modular open-source voice-agent pipeline (VAD→STT→LLM→TTS) exposed via an OpenAI Realtime-compatible WebSocket API">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/speech-to-speech/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Speech To Speech · AI Arsenal">
+    <meta name="twitter:description" content="Hugging Face's modular open-source voice-agent pipeline (VAD→STT→LLM→TTS) exposed via an OpenAI Realtime-compatible WebSocket API">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Speech To Speech · AI Arsenal","description":"Hugging Face's modular open-source voice-agent pipeline (VAD→STT→LLM→TTS) exposed via an OpenAI Realtime-compatible WebSocket API","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/speech-to-speech/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Speech To Speech</h1><p class="ssg-lede">Hugging Face's modular open-source voice-agent pipeline (VAD→STT→LLM→TTS) exposed via an OpenAI Realtime-compatible WebSocket API</p><div class="ssg-body"><h2>Overview</h2>
+<p>Hugging Face's open-source voice-agent framework: a low-latency, fully modular VAD → STT → LLM → TTS pipeline exposed through an OpenAI Realtime-compatible WebSocket server. Every stage is swappable — the default local stack uses Parakeet TDT for STT and Qwen3-TTS for speech output, and the LLM slot speaks OpenAI-compatible protocols so it can target a hosted provider, HF Inference Providers, or your own vLLM/llama.cpp server for a fully local stack.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Two mechanisms earn it a place. First, protocol compatibility: by implementing the OpenAI Realtime WebSocket API, it makes the entire hosted-vs-self-hosted decision reversible — existing Realtime clients repoint at it without code changes, which is rare leverage in the voice space. Second, it is production-proven in an unusually concrete way for an open pipeline: it runs as the conversation backend for thousands of Reachy Mini robots. Together those make it the default starting point for open-source voice agents.</p>
+<h2>Architecture</h2>
+<p>A cascaded pipeline server: voice activity detection segments the input stream, an STT model transcribes, an OpenAI-compatible LLM API produces the response, and a TTS model renders speech — all streamed over a Realtime-compatible WebSocket (<code>/v1/realtime</code>). Modularity is the design center: each stage is a swappable component behind a common interface, so the same server config spans fully-local, fully-hosted, and hybrid deployments.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: open STT/TTS models (Parakeet, Qwen3-TTS) and any OpenAI-compatible LLM server (vLLM, llama.cpp, hosted providers). Downstream: realtime voice clients and embodied deployments (Reachy Mini robots). Competing: hosted end-to-end realtime speech models, which lead on latency/prosody but cannot be self-hosted; complementary to the <a href="../inference-engines/_index.md" rel="noopener noreferrer nofollow" target="_blank">inference engines</a> that serve its LLM slot locally.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install speech-to-speech
+export OPENAI_API_KEY=...
+speech-to-speech
+# Starts an OpenAI Realtime-compatible server at ws://localhost:8765/v1/realtime
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: replacing a hosted realtime voice API with a self-hosted backend for data-residency reasons, keeping existing Realtime clients unchanged</li>
+<li><strong>Scenario</strong>: a fully local voice assistant on your own hardware — local STT, local LLM via llama.cpp/vLLM, local TTS, no audio leaving the machine</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>OpenAI Realtime protocol compatibility makes hosted↔self-hosted migration a config change, not a rewrite</li>
+<li>Concrete production deployment (conversation backend for thousands of Reachy Mini robots) — rare hard evidence for an open voice pipeline</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Cascaded pipelines lag native end-to-end speech models on latency and prosody; the modularity is bought at that cost</li>
+<li>Quality is bounded by the open STT/TTS components you choose; expect tuning per language and acoustic environment</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>This is a framework entry: a pipeline you deploy or build on rather than a model. For the runtimes that serve its local LLM slot, see <a href="../inference-engines/_index.md" rel="noopener noreferrer nofollow" target="_blank">Inference Engines</a>; for standalone agent platforms, see <a href="../agent-systems/_index.md" rel="noopener noreferrer nofollow" target="_blank">Agent Systems</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/huggingface/speech-to-speech" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/huggingface/speech-to-speech#readme" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://pypi.org/project/speech-to-speech/" rel="noopener noreferrer nofollow" target="_blank">PyPI</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

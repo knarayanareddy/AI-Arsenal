@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LitGPT · AI Arsenal</title>
+    <meta name="description" content="Lightning AI's hackable library of 20+ LLM implementations with recipes to pretrain, fine-tune and deploy at scale" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/litgpt/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LitGPT · AI Arsenal">
+    <meta property="og:description" content="Lightning AI's hackable library of 20+ LLM implementations with recipes to pretrain, fine-tune and deploy at scale">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/litgpt/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LitGPT · AI Arsenal">
+    <meta name="twitter:description" content="Lightning AI's hackable library of 20+ LLM implementations with recipes to pretrain, fine-tune and deploy at scale">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LitGPT · AI Arsenal","description":"Lightning AI's hackable library of 20+ LLM implementations with recipes to pretrain, fine-tune and deploy at scale","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/litgpt/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LitGPT</h1><p class="ssg-lede">Lightning AI's hackable library of 20+ LLM implementations with recipes to pretrain, fine-tune and deploy at scale</p><div class="ssg-body"><h2>Overview</h2>
+<p>A library of 20+ LLM architectures reimplemented from scratch in readable PyTorch, with command-line recipes for pretraining, LoRA/QLoRA fine-tuning, continued pretraining, and deployment. The design bet is transparency: no framework indirection between you and the model code, while Lightning Fabric supplies distributed training (FSDP, DDP, TPU) when you scale.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most fine-tuning tooling hides the model behind a configuration schema, which is the right trade until the thing you need to change is in the model. LitGPT takes the opposite position: every architecture is a single readable file with a shared GPT base class and dataclass configs, so attention, normalisation and the loss are code you can open, edit and step through. That makes it the entry for teams who are modifying the architecture rather than only selecting one, and it is why several open pretraining efforts used it as a base instead of a higher-level trainer.</p>
+<p>It also demonstrates a specific architectural bet worth seeing in practice: one library covers LoRA, QLoRA, adapter tuning, full fine-tuning, continued pretraining and 1-1000+ GPU/TPU runs through Lightning Fabric, without those becoming separate tools with separate config formats.</p>
+<h2>Architecture</h2>
+<p>Each model family (Llama, Gemma, Qwen, Phi, Mistral, and others) is a standalone implementation sharing a common GPT base class; configs are dataclasses, not registry magic. Training uses Lightning Fabric strategies for sharding; quantization paths (bitsandbytes) enable QLoRA on consumer GPUs; <code>litgpt serve</code> exposes an OpenAI-compatible endpoint for quick deployment.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: PyTorch and Lightning Fabric. Downstream: checkpoints convert to and from Hugging Face format, so a LitGPT-trained adapter can be served by vLLM or llama.cpp, and <code>litgpt serve</code> gives a web endpoint when you do not want a separate server.</p>
+<p>The comparison that decides between LitGPT and <code>axolotl</code> or <code>llamafactory</code> is not features — all three train LoRA on the same GPUs, and the latter two are YAML-first and therefore faster to start. It is what happens when a model needs a change the framework did not anticipate: in LitGPT that is an edit to one file, in a config-driven trainer it is a fork of the trainer or a wait for upstream. Against <code>torchtune</code> the difference is a mature recipe catalogue versus a broad model list, and against plain <code>transformers</code> plus <code>peft</code> it is that LitGPT already wires the training loop, the memory settings and the checkpoint conversion together.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install 'litgpt[extra]'
+litgpt download microsoft/phi-2
+litgpt finetune_lora microsoft/phi-2 --data JSON --data.json_path my_data.json
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Modifying an architecture, not just selecting one</strong>: changing attention, adding a head, swapping the loss or testing a normalisation variant means editing model code, and a single-file implementation is the cheapest place to do that without forking a whole framework.</li>
+<li><strong>Pretraining a small model from scratch</strong>: the repository ships pretraining recipes and a TinyLlama-derived lineage, so the path from raw text to a checkpoint exists end to end rather than starting at someone else's base weights.</li>
+<li><strong>Fine-tuning where the recipe matters more than the UI</strong>: LoRA, QLoRA, adapter and full fine-tuning configurations live in the repository and are tested, which is what you want when a run has to be reproducible rather than clickable.</li>
+<li><strong>Studying how a model is implemented</strong>: reading a 300-line Llama or Gemma implementation next to the paper is a different exercise from reading a <code>transformers</code> modelling file with its compatibility shims, and it is the usual reason teams install LitGPT in the first place.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>No abstraction layers between the training script and the model: debugging a loss spike means reading the code that produced it, not tracing a framework's callback stack.</li>
+<li>One library covers the whole workflow — download, pretrain, finetune (LoRA/QLoRA/adapter/full), evaluate, convert, serve — so a team does not assemble four tools with four config formats to do one job.</li>
+<li>Distributed support is inherited from Lightning Fabric, so FSDP and TPU paths exist without LitGPT reimplementing them, and the same script scales from one GPU to a cluster.</li>
+<li>fp4/fp8/fp16/fp32 options plus bitsandbytes quantisation make QLoRA on a consumer card a documented configuration rather than an exercise in memory arithmetic.</li>
+<li>The from-scratch implementations double as reference code: when a model behaves differently from its paper, comparing against LitGPT's version is a fast way to find whether the discrepancy is in the model or the harness.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The model list lags the field, and the README shows it.</strong> As of October 2026 the supported architectures top out at Llama 3.3, Qwen2.5, Gemma 3 and Phi 4 — no Llama 4, Qwen3, Gemma 4 or DeepSeek base models. Because each architecture is hand-written, a new release is work rather than a config entry, so budget for porting a model yourself or waiting.</li>
+<li><strong>From-scratch implementations mean from-scratch divergence.</strong> A hand-written model can differ subtly from the reference in a way that shows up only in loss curves or long-context behaviour; the repository is well tested, but you are trusting its tests on the architecture you pick, not the upstream lab's.</li>
+<li><strong>317 open issues</strong> at review time against a small maintainer team, and the project is vendor-adjacent: Lightning AI funds it and the README advertises Lightning Cloud GPUs, which is normal but means roadmap priorities and documentation framing follow the company.</li>
+<li><strong>YAML-first teams will find it slower to start.</strong> Axolotl and LLaMA-Factory let a non-engineer fine-tune from a config file; LitGPT assumes someone who will read and edit Python and is comfortable with Fabric's launch model.</li>
+<li><strong>No published throughput numbers for your hardware.</strong> The README's performance claims are qualitative, so time-to-train and memory per GPU at your sequence length and batch size are measurements you take during the first run, not figures you can plan from.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>This is a self-hosted training and fine-tuning stack in content/projects/training-and-alignment, so it occupies the same slot as deepspeed, peft and trl rather than the managed fine-tuning services catalogued in content/tools/model-layer. The trade it makes is control: you supply the GPUs and the checkpoint, and in exchange you own the training loop, the memory configuration and every failure mode that comes with running the job yourself.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Lightning-AI/litgpt" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/Lightning-AI/litgpt/tree/main/tutorials" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-25 by @maintainer; github_stars 13728 as of 2026-10-25; last commit 2026-10-13; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

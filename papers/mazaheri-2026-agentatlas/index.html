@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentAtlas: Beyond Outcome Leaderboards for LLM Agents · AI Arsenal</title>
+    <meta name="description" content="Provides a diagnostic vocabulary for separating agent outcomes, control decisions, trajectory failures, and benchmark coverage instead of relying on one success score." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/mazaheri-2026-agentatlas/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AgentAtlas: Beyond Outcome Leaderboards for LLM Agents · AI Arsenal">
+    <meta property="og:description" content="Provides a diagnostic vocabulary for separating agent outcomes, control decisions, trajectory failures, and benchmark coverage instead of relying on one success score.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/mazaheri-2026-agentatlas/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AgentAtlas: Beyond Outcome Leaderboards for LLM Agents · AI Arsenal">
+    <meta name="twitter:description" content="Provides a diagnostic vocabulary for separating agent outcomes, control decisions, trajectory failures, and benchmark coverage instead of relying on one success score.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AgentAtlas: Beyond Outcome Leaderboards for LLM Agents · AI Arsenal","description":"Provides a diagnostic vocabulary for separating agent outcomes, control decisions, trajectory failures, and benchmark coverage instead of relying on one success score.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/mazaheri-2026-agentatlas/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AgentAtlas: Beyond Outcome Leaderboards for LLM Agents</h1><p class="ssg-lede">Provides a diagnostic vocabulary for separating agent outcomes, control decisions, trajectory failures, and benchmark coverage instead of relying on one success score.</p><div class="ssg-body"><h2>Overview</h2>
+<p>AgentAtlas argues that final task success compresses too many decisions into one number. An agent may succeed by asking for clarification, refuse a dangerous action, recover from a failed tool, or take a long brittle path; an outcome-only leaderboard loses those distinctions. The paper proposes a vocabulary and audit protocol for making them visible.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The framework is useful when benchmark scores are being used to choose an agent architecture or release a tool-enabled system. It gives an evaluator a language for asking whether a benchmark covers control decisions and trajectory quality, not just whether the final answer matched a key.</p>
+<h2>Core Contribution</h2>
+<p>AgentAtlas defines six control states—Act, Ask, Refuse, Stop, Confirm, and Recover—and a trajectory-failure vocabulary that records primary error source and downstream impact. It also audits fifteen existing agent benchmarks with a 0/1/2 coverage scale. The illustrative study uses a synthetic 1,342-item set to show how taxonomy-aware labeling changes the measurement process.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Explicit label menus can materially change mapped-label agreement in the illustrative study (2026).</li>
+<li>The choice of evaluation axis can change apparent model rankings (2026).</li>
+<li>The 1,342-item demonstration is not a public benchmark release and should not be read as a definitive model comparison (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors define the control taxonomy and trajectory-failure fields, score benchmark coverage, and compare taxonomy-aware with taxonomy-blind prompt formats on the synthetic demonstration. The protocol is primarily a measurement design and audit exercise; it does not claim a new agent policy or a universally validated judge.</p>
+<h2>Practical Applicability</h2>
+<p>Use the six states when labeling agent traces and designing acceptance tests. Record whether a tool call should have been made, whether clarification or refusal was appropriate, whether the agent stopped too early, and whether recovery preserved the task contract. Add coverage columns to benchmark reports so an apparent score is tied to the behavior actually tested.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The central experiment is synthetic and illustrative, not a released benchmark with broad independent use. Taxonomy labels can introduce their own judgment and may not transfer cleanly across tasks. Coverage scores are also an audit aid, not a measure of benchmark quality or of an agent’s real-world safety.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Apply the taxonomy to real traces from coding, browser, and enterprise-tool tasks. Measure inter-rater agreement, judge stability without explicit labels, and whether control-state metrics predict incidents or user interventions better than end-to-end success.</p>
+<h2>Relation to the Arsenal</h2>
+<p>AgentAtlas complements agent benchmarks, observability, and evaluation strategy entries. Its strongest contribution is diagnostic vocabulary for failure analysis, not a new leaderboard.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2605.20530" rel="noopener noreferrer nofollow" target="_blank">Primary source</a></li>
+<li><a href="https://arxiv.org/html/2605.20530v2" rel="noopener noreferrer nofollow" target="_blank">HTML paper</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>awesome-japanese-llm · AI Arsenal</title>
+    <meta name="description" content="Volunteer-maintained catalogue of Japanese LLMs with per-model context length, pretraining corpus and license columns" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/awesome-japanese-llm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="awesome-japanese-llm · AI Arsenal">
+    <meta property="og:description" content="Volunteer-maintained catalogue of Japanese LLMs with per-model context length, pretraining corpus and license columns">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/awesome-japanese-llm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="awesome-japanese-llm · AI Arsenal">
+    <meta name="twitter:description" content="Volunteer-maintained catalogue of Japanese LLMs with per-model context length, pretraining corpus and license columns">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"awesome-japanese-llm · AI Arsenal","description":"Volunteer-maintained catalogue of Japanese LLMs with per-model context length, pretraining corpus and license columns","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/awesome-japanese-llm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>awesome-japanese-llm</h1><p class="ssg-lede">Volunteer-maintained catalogue of Japanese LLMs with per-model context length, pretraining corpus and license columns</p><div class="ssg-body"><h2>Overview</h2>
+<p>The project is a curated reference, not a software package. Maintained by the llm-jp community, it organises publicly released Japanese-capable language models into Markdown tables split by use: text generation first, with sections for from-scratch pretraining and for models adapted from existing backbones, then multimodal text generation, then evaluation benchmarks. Each row records release year, architecture including whether the model is dense or mixture-of-experts, the number of input and output tokens it can handle, the pretraining and post-training datasets by name with token counts where published, the developing organisation, and the license or terms of use. Concrete rows include SB Intuitions' Sarashina2-8x70B as a 465B mixture-of-experts model, and the LLM-jp 3 172B family trained on a 2.1T-token Japanese corpus with an enumerated instruction-tuning and DPO dataset list. The content is published in Japanese, English and French, with a rendered web edition at llm-jp.github.io.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Japanese model selection is a genuine research task rather than a leaderboard lookup. Model names in this ecosystem encode lineage, licence and training-data provenance, and the licence column is the single most consequential field: the maintainers carry an explicit warning that some models ship under non-commercial terms such as CC BY-NC-SA 4.0 or organisation-specific contracts, which means a row that looks like an open release can still be unusable in a commercial product. Meanwhile the answer to a general question like which Japanese instruct model to shortlist arrives piecemeal from lab blogs and paper footnotes. The recurring decision this catalogue removes is the archaeology of turning scattered announcements into a shortlist you can defend, with the licence question answered before the download rather than after.</p>
+<h2>Architecture</h2>
+<p>There is no runtime. The deliverable is a set of Markdown files with embedded HTML tables plus VitePress-style admonition blocks and a table of contents, rendered as a static documentation site so that wide comparison tables do not break on GitHub. Content lives in separate language directories, Japanese at the root with English and French mirrors, and the front matter is generated rather than hand-listed. Maintenance is community-driven: corrections and model submissions arrive as GitHub issues, and the maintainers merge them into the tables. Rows are hand-curated from papers, model cards and lab press releases, which means the artefact's quality is a function of editorial care rather than an automated pipeline, and the site build is the only tooling in the loop.</p>
+<h2>Ecosystem Position</h2>
+<p>It sits between the raw model hubs and the evaluation harnesses rather than competing with either. Compared to browsing Hugging Face's model listings, it wins on Japanese-specific comparability because rows are normalised to the same columns, and it loses on automation because nothing here is queryable. It overlaps with the awesome-* list genre, including lists for RAG and for speech models, and it complements evaluation tooling in content/projects/benchmarks-and-evals such as MTEB, which supplies multilingual embedding scoring but knows nothing about Japanese pretraining corpora or Japanese licensing. The Japanese community's own evaluation harness, llm-jp-eval, is a natural companion rather than an alternative: this catalogue tells you which models to score, that harness scores them.</p>
+<h2>Getting Started</h2>
+<p>Clone the repository to read the tables offline, or open the rendered web edition, which the maintainers recommend because the wide tables render poorly in a GitHub README. The repository is the maintained source of truth; the site is generated from it.</p>
+<pre><code class="language-bash">git clone https://github.com/llm-jp/awesome-japanese-llm.git
+cd awesome-japanese-llm
+</code></pre>
+<p>For programmatic use, filter rows by hand or read the site HTML, and always open the linked Hugging Face repository for the authoritative license text before shipping anything commercially.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Shortlisting Japanese instruct models: compare context length, architecture and post-training recipe across LLM-jp, Sarashina and community releases in one pass.</li>
+<li>License triage: spot which candidate checkpoints carry non-commercial or organisation-specific terms before a product or research budget is committed.</li>
+<li>Corpus reconnaissance: read which pretraining and instruction datasets a Japanese model was trained on, then decide whether its Japanese capability is transferable to your domain.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Normalised columns make otherwise incomparable Japanese releases directly comparable on context length, architecture and training data.</li>
+<li>The license column is treated as a first-class field, with an explicit warning about non-commercial variants.</li>
+<li>Community maintained, so new Japanese releases appear without a vendor request, and corrections flow in through public issues.</li>
+<li>Trilingual presentation with a rendered site keeps dense comparison tables readable instead of fighting README layout.</li>
+</ul>
+<h2>Limitations</h2>
+<p>It is editorial work with no automated refresh, so entries go stale, and the maintainers say so themselves: they disclaim completeness and accuracy, and note that some content reflects individual contributors' interpretation. There is no API, no schema and no diff-friendly data file, so anything you want to consume programmatically must be parsed out of Markdown prose. Licence information is a summary written in a table cell, and the underlying terms live in each model's own repository, so an audit still requires opening every weight repository separately. Coverage is scoped to Japanese language models and their benchmarks, which means it says nothing about serving cost, throughput or hardware fit, and English-first teams without a Japanese reader will find the primary edition difficult.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a reference entry inside content/projects/foundation-models, where model weights and their runtimes are the norm, and it is the survey counterpart to the concrete checkpoints catalogued there. Read it before choosing a model to serve with content/projects/inference-engines, since the context length and architecture columns determine whether a given engine and quantisation path is even usable. For evaluation follow-up, the harnesses under content/projects/benchmarks-and-evals give you the scoring, and the research layer under content/research/evaluation-and-safety holds the methodology for building Japanese-specific probes. Nothing here is executable, so it complements rather than replaces anything in the tooling folders.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/llm-jp/awesome-japanese-llm" rel="noopener noreferrer nofollow" target="_blank">Repository (Japanese source of truth)</a></li>
+<li><a href="https://llm-jp.github.io/awesome-japanese-llm" rel="noopener noreferrer nofollow" target="_blank">Rendered web edition</a></li>
+<li><a href="https://github.com/llm-jp/awesome-japanese-llm/tree/main/en" rel="noopener noreferrer nofollow" target="_blank">English edition</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

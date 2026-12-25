@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SWE-bench: Can Language Models Resolve Real-World GitHub Issues? · AI Arsenal</title>
+    <meta name="description" content="SWE-bench: 2,294 real GitHub issues from 12 Python repos, graded by running the repos' own tests against model-generated patches — the benchmark that replaced toy coding problems and became the scoreb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/jimenez-2023-swe-bench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SWE-bench: Can Language Models Resolve Real-World GitHub Issues? · AI Arsenal">
+    <meta property="og:description" content="SWE-bench: 2,294 real GitHub issues from 12 Python repos, graded by running the repos' own tests against model-generated patches — the benchmark that replaced toy coding problems and became the scoreb">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/jimenez-2023-swe-bench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SWE-bench: Can Language Models Resolve Real-World GitHub Issues? · AI Arsenal">
+    <meta name="twitter:description" content="SWE-bench: 2,294 real GitHub issues from 12 Python repos, graded by running the repos' own tests against model-generated patches — the benchmark that replaced toy coding problems and became the scoreb">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SWE-bench: Can Language Models Resolve Real-World GitHub Issues? · AI Arsenal","description":"SWE-bench: 2,294 real GitHub issues from 12 Python repos, graded by running the repos' own tests against model-generated patches — the benchmark that replaced toy coding problems and became the scoreb","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/jimenez-2023-swe-bench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</h1><p class="ssg-lede">SWE-bench: 2,294 real GitHub issues from 12 Python repos, graded by running the repos' own tests against model-generated patches — the benchmark that replaced toy coding problems and became the scoreb</p><div class="ssg-body"><h2>Overview</h2>
+<p>HumanEval-style benchmarks test writing a function from a docstring; real software engineering means reading an issue, navigating a large codebase, and producing a patch that passes the project's tests without breaking others. SWE-bench operationalized exactly that: 2,294 issue-plus-pull-request pairs mined from 12 popular Python repositories, where a candidate patch is graded by executing the repo's own test suite (tests the fix should make pass, plus regression tests it must not break). At release, the best assisted model resolved under 2% — a gap that made the benchmark the coding-agent era's definitive target.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>SWE-bench (and its SWE-bench Verified subset) is <em>the</em> number cited in every coding-agent release — evaluating claims about Devin-class agents, Claude, or GPT coding ability requires knowing what this benchmark actually measures and where it leaks</li>
+<li>Its construction method — mine real artifacts, grade by execution — is the template for the current generation of realistic agent benchmarks, replacing static string-matching evaluation</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The task formulation and the grading harness: given a repository snapshot and an issue description, generate a patch; success requires the PR's "fail-to-pass" tests to pass and previously passing tests to stay green, executed in a containerized environment per instance. The collection pipeline (filter merged PRs that resolve issues and add tests) makes the benchmark cheaply extensible to new repos and time periods — an explicit anti-saturation, anti-contamination design.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Best performing configuration at release (Claude 2 with BM25-retrieved context): 1.96% resolved — establishing how far frontier models were from real SWE (2023)</li>
+<li>Fine-tuned SWE-Llama models validated open evaluation but resolved &lt;1%, showing the gap wasn't retrieval alone (2023)</li>
+<li>The benchmark's difficulty curve held: progress from ~2% to today's frontier scores tracked the emergence of agentic scaffolds (SWE-agent and successors) rather than raw model scaling only (2024)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Scrape merged PRs across 12 repos that (a) resolve at least one issue and (b) modify tests; the modified tests define machine-checkable success. Evaluation supplies the issue text and codebase (with retrieval or oracle-file settings) and executes patches in per-instance Docker environments. Later official refinements — notably SWE-bench Verified, a human-validated 500-instance subset removing ambiguous or under-specified tasks — addressed early grading noise.</p>
+<h2>Practical Applicability</h2>
+<p>For anyone building or buying coding agents, this is the reference evaluation: scores are comparable across systems because grading is executable, and the Verified subset is the honest headline metric. The harness is also directly reusable for private evaluation — teams adapt the mining pipeline to their own repos to build in-house SWE benchmarks, the most faithful way to test an agent against your actual codebase.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Known leaks and biases: solutions to these public GitHub issues exist in training corpora (contamination is mitigated by date-cutoff splits but not eliminated); independent audits found instances where weak or misleading tests allowed incorrect patches to count (motivating Verified); and the benchmark is Python-only, single-repo, and issue-shaped — it doesn't measure feature building, refactoring, or cross-repo work. Scaffold and model contributions are also entangled in reported scores.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Fully open (code, data, containers) and continuously re-run across the industry — the de facto shared leaderboard of coding agents. Official descendants extend it: SWE-bench Verified (human-validated), Multimodal, and multilingual variants, plus community derivatives (SWE-bench Live for contamination-free freshness). <code>yang-2024-swe-agent</code> (agents-and-reasoning/) was built by the same group as the first serious agentic attack on it.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The benchmark counterpart to <code>yang-2024-swe-agent</code> (agents-and-reasoning/) and the evaluation standard implicitly referenced by every coding-agent project entry (<code>strix</code>, coding assistants in tools/dx-and-tooling/). Alongside <code>chiang-2024-chatbot-arena</code> (evaluation-and-safety/), it defines the modern pattern: grade by execution or human preference, not string match.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2310.06770" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2310.06770" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/SWE-bench/SWE-bench" rel="noopener noreferrer nofollow" target="_blank">Code + harness (SWE-bench/SWE-bench)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tools by Cost — Freemium · AI Arsenal</title>
+    <meta name="description" content="Tools in the Arsenal filtered by Cost facet Freemium, with an auto-generated routing table that keeps this page current" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/cost-freemium/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Tools by Cost — Freemium · AI Arsenal">
+    <meta property="og:description" content="Tools in the Arsenal filtered by Cost facet Freemium, with an auto-generated routing table that keeps this page current">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/cost-freemium/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Tools by Cost — Freemium · AI Arsenal">
+    <meta name="twitter:description" content="Tools in the Arsenal filtered by Cost facet Freemium, with an auto-generated routing table that keeps this page current">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tools by Cost — Freemium · AI Arsenal","description":"Tools in the Arsenal filtered by Cost facet Freemium, with an auto-generated routing table that keeps this page current","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/cost-freemium/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Tools by Cost — Freemium</h1><p class="ssg-lede">Tools in the Arsenal filtered by Cost facet Freemium, with an auto-generated routing table that keeps this page current</p><div class="ssg-body"><h2>Overview</h2>
+<p>The shortlist of tooling with a free tier, grouped because the free tier is usually the first thing a team evaluates and the least reliable thing to plan around. Entries here are grouped by what the free tier actually gets you, and by the point at which the free-to-paid step becomes expensive enough to reconsider the architecture.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Free tiers are the most common first contact with a tool and the least reliable basis for a plan, because the limits are rarely contractual and the migration off them is rarely graceful. Grouping by cost model makes the free-to-paid step explicit, which is the point at which a prototype architecture starts costing more than the tool did.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Every entry documents what the free tier includes, because the limit that matters is rarely the headline number.</li>
+<li>The point at which the free-to-paid step is large enough to change your architecture is called out per entry.</li>
+<li>Data retention and handling on the free tier are treated as adoption blockers, not as footnotes.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Each entry records what the free tier includes and where the free-to-paid step lands, because those two facts are what determine whether the tier is a trial or an operating model. The page is generated from the cost-model and free-tier frontmatter facets, so the limit information is as current as the tool entries themselves.</p>
+<h2>Getting Started</h2>
+<p>Pick a tool from the table below and validate it with a small proof of concept before adoption.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: you want to prototype on a free tier and need to know which limits you will actually hit first.</li>
+<li><strong>Scenario</strong>: you are deciding whether a free tier is a viable long-term operating model or only a trial.</li>
+<li><strong>Scenario</strong>: you need to know whether a free tier's data handling and retention meet your compliance requirements.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Separates the trial benefit from a sustainable operating model, which are different things with the same price.</li>
+<li>Makes retention and data handling a first-class consideration, since a free tier often fails compliance before it fails on cost.</li>
+<li>Notes where the free-to-paid step is large, which is where free-tier-led architecture decisions go wrong.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Free-tier limits change without notice and are rarely documented as a contract, so a plan built on one is a plan with an external dependency.</li>
+<li>The jump from free to paid is often a large price step, so the free tier may not lead to the paid tier at a useful point.</li>
+<li>Free tiers frequently differ in more than price — retention, rate limits, feature gating — and the differences are what break the migration.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Link a free-tier tool here from an entry whose free limits affect the design, particularly where rate limits shape the architecture.</li>
+<li>Keep the free-tier limits current: they change without notice and stale limits here become stale assumptions in product design.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li>Linked tool entries in the table below carry the authoritative detail</li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>This page is a maintained routing surface; the tool table below is auto-refreshed and is not a popularity ranking.</p>
+<p>| Tool | Phase | Jobs | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| <a href="../data-ingestion/agent-browser-shield.md" rel="noopener noreferrer nofollow" target="_blank">Agent Browser Shield</a> | data ingestion | security-and-guardrails, web-scraping | freemium | Yes | No | No | python | watching |
+| <a href="../serving-and-deployment/agentgateway.md" rel="noopener noreferrer nofollow" target="_blank">agentgateway</a> | serving and deployment | production-serving, deployment | freemium | Yes | Yes | Yes | rust | recommended |
+| <a href="../evaluation-and-observability/agentops.md" rel="noopener noreferrer nofollow" target="_blank">AgentOps</a> | evaluation and observability | tracing, monitoring, evaluation | freemium | Yes | No | Yes | python | watching |
+| <a href="../dx-and-tooling/amp.md" rel="noopener noreferrer nofollow" target="_blank">Amp</a> | dx and tooling | prototyping, orchestration | freemium | Yes | No | No | typescript | solid-choice |
+| <a href="../data-ingestion/apify.md" rel="noopener noreferrer nofollow" target="_blank">Apify</a> | data ingestion | web-scraping, data-labeling | freemium | Yes | No | No | polyglot | solid-choice |
+| <a href="../orchestration/arcade-ai.md" rel="noopener noreferrer nofollow" target="_blank">Arcade</a> | orchestration | orchestration, security-and-guardrails | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../evaluation-and-observability/arize-ax.md" rel="noopener noreferrer nofollow" target="_blank">Arize AX</a> | evaluation and observability | evaluation, tracing, monitoring | freemium | Yes | Yes | No | polyglot | solid-choice |
+| <a href="../serving-and-deployment/bentoml.md" rel="noopener noreferrer nofollow" target="_blank">BentoML</a> | serving and deployment | deployment, production-serving | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/bifrost.md" rel="noopener noreferrer nofollow" target="_blank">Bifrost</a> | serving and deployment | production-serving, deployment | freemium | Yes | Yes | Yes | go | solid-choice |
+| <a href="../dx-and-tooling/claude-artifact-player.md" rel="noopener noreferrer nofollow" target="_blank">Claude Artifact Player</a> | dx and tooling | structured-output | freemium | Yes | No | No | typescript | watching |
+| <a href="../model-layer/clearml.md" rel="noopener noreferrer nofollow" target="_blank">ClearML</a> | model layer | model-registry, orchestration | freemium | Yes | Yes | Yes | python | solid-choice |
+| <a href="../serving-and-deployment/cloudflare-ai-gateway.md" rel="noopener noreferrer nofollow" target="_blank">Cloudflare AI Gateway</a> | serving and deployment | production-serving, deployment, monitoring | freemium | Yes | No | No | typescript | recommended |
+| <a href="../data-ingestion/cloudflare-ai-search.md" rel="noopener noreferrer nofollow" target="_blank">Cloudflare AI Search</a> | data ingestion | vector-search, web-scraping | freemium | Yes | No | No | typescript | solid-choice |
+| <a href="../evaluation-and-observability/code-arena.md" rel="noopener noreferrer nofollow" target="_blank">Code Arena</a> | evaluation and observability | evaluation | freemium | Yes | No | No | python | watching |
+| <a href="../dx-and-tooling/codex-plugin-cc.md" rel="noopener noreferrer nofollow" target="_blank">Codex Plugin for Claude Code</a> | dx and tooling | prototyping | freemium | Yes | No | Yes | typescript | recommended |
+| <a href="../orchestration/composio.md" rel="noopener noreferrer nofollow" target="_blank">Composio</a> | orchestration | orchestration | freemium | Yes | No | Yes | python, typescript | watching |
+| <a href="../evaluation-and-observability/confident-ai.md" rel="noopener noreferrer nofollow" target="_blank">Confident AI</a> | evaluation and observability | evaluation, monitoring | freemium | Yes | No | No | polyglot | solid-choice |
+| <a href="../dx-and-tooling/continue-dev.md" rel="noopener noreferrer nofollow" target="_blank">Continue</a> | dx and tooling | prototyping | freemium | Yes | Yes | Yes | typescript | recommended |
+| <a href="../dx-and-tooling/crush.md" rel="noopener noreferrer nofollow" target="_blank">Crush</a> | dx and tooling | prototyping | freemium | Yes | Yes | No | go | solid-choice |
+| <a href="../dx-and-tooling/cursor.md" rel="noopener noreferrer nofollow" target="_blank">Cursor</a> | dx and tooling | prototyping | freemium | Yes | No | No | typescript | recommended |
+| <a href="../orchestration/dagster.md" rel="noopener noreferrer nofollow" target="_blank">Dagster</a> | orchestration | orchestration | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/deepchecks.md" rel="noopener noreferrer nofollow" target="_blank">Deepchecks</a> | evaluation and observability | evaluation, monitoring | freemium | Yes | Yes | Yes | python | solid-choice |
+| <a href="../dx-and-tooling/dropstone-3.md" rel="noopener noreferrer nofollow" target="_blank">Dropstone 3</a> | dx and tooling | orchestration, prototyping | freemium | Yes | No | No | typescript | watching |
+| <a href="../orchestration/dust.md" rel="noopener noreferrer nofollow" target="_blank">Dust</a> | orchestration | orchestration, vector-search | freemium | Yes | No | No | typescript | solid-choice |
+| <a href="../data-ingestion/elasticsearch.md" rel="noopener noreferrer nofollow" target="_blank">Elasticsearch</a> | data ingestion | vector-search | freemium | Yes | Yes | Yes | java | solid-choice |
+| <a href="../orchestration/empromptu-ai.md" rel="noopener noreferrer nofollow" target="_blank">Empromptu AI</a> | orchestration | orchestration, deployment | freemium | Yes | No | No | python | watching |
+| <a href="../evaluation-and-observability/enkrypt-ai.md" rel="noopener noreferrer nofollow" target="_blank">Enkrypt AI</a> | evaluation and observability | security-and-guardrails, evaluation, monitoring | freemium | Yes | Yes | No | polyglot | solid-choice |
+| <a href="../evaluation-and-observability/evidently.md" rel="noopener noreferrer nofollow" target="_blank">Evidently</a> | evaluation and observability | evaluation, monitoring | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../dx-and-tooling/factory.md" rel="noopener noreferrer nofollow" target="_blank">Factory</a> | dx and tooling | prototyping, orchestration | freemium | Yes | No | No | typescript | solid-choice |
+| <a href="../data-ingestion/firecrawl-tool.md" rel="noopener noreferrer nofollow" target="_blank">Firecrawl</a> | data ingestion | web-scraping | freemium | Yes | Yes | Yes | typescript | recommended |
+| <a href="../evaluation-and-observability/galileo.md" rel="noopener noreferrer nofollow" target="_blank">Galileo</a> | evaluation and observability | evaluation, monitoring | freemium | Yes | No | No | python | solid-choice |
+| <a href="../dx-and-tooling/gemini-cli.md" rel="noopener noreferrer nofollow" target="_blank">Gemini CLI</a> | dx and tooling | prototyping | freemium | Yes | No | Yes | typescript | recommended |
+| <a href="../dx-and-tooling/github-copilot.md" rel="noopener noreferrer nofollow" target="_blank">GitHub Copilot</a> | dx and tooling | prototyping | freemium | Yes | No | No | typescript, python, polyglot | solid-choice |
+| <a href="../dx-and-tooling/google-pomelli-2-0.md" rel="noopener noreferrer nofollow" target="_blank">Google Pomelli 2.0</a> | dx and tooling | structured-output | freemium | Yes | No | No | python | watching |
+| <a href="../evaluation-and-observability/guardrails-ai.md" rel="noopener noreferrer nofollow" target="_blank">Guardrails AI</a> | evaluation and observability | security-and-guardrails, structured-output | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/hatchet.md" rel="noopener noreferrer nofollow" target="_blank">Hatchet</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | go, python, typescript | solid-choice |
+| <a href="../dx-and-tooling/honen.md" rel="noopener noreferrer nofollow" target="_blank">Honen</a> | dx and tooling | structured-output | freemium | Yes | No | No | python | watching |
+| <a href="../model-layer/hugging-face-hub.md" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Hub</a> | model layer | model-registry | freemium | Yes | No | No | python | best-in-class |
+| <a href="../model-layer/ideogram.md" rel="noopener noreferrer nofollow" target="_blank">Ideogram</a> | model layer | production-serving | freemium | Yes | No | No | python | watching |
+| <a href="../model-layer/ideogram-ai.md" rel="noopener noreferrer nofollow" target="_blank">Ideogram AI</a> | model layer | production-serving | freemium | Yes | No | No | python | watching |
+| <a href="../orchestration/inngest.md" rel="noopener noreferrer nofollow" target="_blank">Inngest</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | No | typescript, python, go | solid-choice |
+| <a href="../data-ingestion/jina-reader.md" rel="noopener noreferrer nofollow" target="_blank">Jina AI Reader</a> | data ingestion | web-scraping | freemium | Yes | No | No | polyglot | recommended |
+| <a href="../evaluation-and-observability/judgeval.md" rel="noopener noreferrer nofollow" target="_blank">Judgment</a> | evaluation and observability | evaluation, tracing, monitoring | freemium | Yes | No | No | python, typescript | solid-choice |
+| <a href="../model-layer/kimi-k2-5.md" rel="noopener noreferrer nofollow" target="_blank">Kimi K2.5</a> | model layer | production-serving, orchestration | freemium | Yes | No | No | python | watching |
+| <a href="../dx-and-tooling/kiro.md" rel="noopener noreferrer nofollow" target="_blank">Kiro</a> | dx and tooling | prototyping | freemium | Yes | No | No | polyglot | solid-choice |
+| <a href="../data-ingestion/label-studio.md" rel="noopener noreferrer nofollow" target="_blank">Label Studio</a> | data ingestion | data-labeling | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../dx-and-tooling/langfuse-prompts.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse Prompts</a> | dx and tooling | prompt-management | freemium | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a> | evaluation and observability | evaluation, tracing, monitoring | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../dx-and-tooling/langsmith-hub.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith Hub</a> | dx and tooling | prompt-management | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../evaluation-and-observability/latitude.md" rel="noopener noreferrer nofollow" target="_blank">Latitude</a> | evaluation and observability | evaluation, tracing, monitoring | freemium | Yes | Yes | Yes | typescript | solid-choice |
+| <a href="../dx-and-tooling/lm-studio.md" rel="noopener noreferrer nofollow" target="_blank">LM Studio</a> | dx and tooling | prototyping | freemium | Yes | Yes | No | typescript, cpp | recommended |
+| <a href="../data-ingestion/marqo.md" rel="noopener noreferrer nofollow" target="_blank">Marqo</a> | data ingestion | vector-search | freemium | Yes | Yes | Yes | python | solid-choice |
+| <a href="../data-ingestion/meilisearch.md" rel="noopener noreferrer nofollow" target="_blank">Meilisearch</a> | data ingestion | vector-search | freemium | Yes | Yes | Yes | rust | recommended |
+| <a href="../orchestration/mem0.md" rel="noopener noreferrer nofollow" target="_blank">Mem0</a> | orchestration | memory-management | freemium | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../orchestration/memoriq.md" rel="noopener noreferrer nofollow" target="_blank">Memoriq</a> | orchestration | memory-management | freemium | Yes | No | No | python | watching |
+| <a href="../serving-and-deployment/obot.md" rel="noopener noreferrer nofollow" target="_blank">Obot</a> | serving and deployment | deployment, orchestration, security-and-guardrails | freemium | Yes | Yes | Yes | go | solid-choice |
+| <a href="../data-ingestion/octen.md" rel="noopener noreferrer nofollow" target="_blank">Octen</a> | data ingestion | web-scraping | freemium | Yes | No | No | polyglot | solid-choice |
+| <a href="../evaluation-and-observability/openguardrails.md" rel="noopener noreferrer nofollow" target="_blank">OpenGuardrails</a> | evaluation and observability | security-and-guardrails, evaluation | freemium | Yes | Yes | Yes | polyglot | solid-choice |
+| <a href="../orchestration/orchestraml.md" rel="noopener noreferrer nofollow" target="_blank">OrchestraML</a> | orchestration | orchestration, fine-tuning | freemium | Yes | No | No | python | watching |
+| <a href="../data-ingestion/pinecone.md" rel="noopener noreferrer nofollow" target="_blank">Pinecone</a> | data ingestion | vector-search | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../orchestration/pipedream-connect.md" rel="noopener noreferrer nofollow" target="_blank">Pipedream Connect</a> | orchestration | orchestration, deployment | freemium | Yes | No | No | polyglot | solid-choice |
+| <a href="../serving-and-deployment/portkey.md" rel="noopener noreferrer nofollow" target="_blank">Portkey</a> | serving and deployment | prompt-management, monitoring | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../orchestration/prefect.md" rel="noopener noreferrer nofollow" target="_blank">Prefect</a> | orchestration | orchestration | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../dx-and-tooling/promptlayer.md" rel="noopener noreferrer nofollow" target="_blank">PromptLayer</a> | dx and tooling | prompt-management | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../evaluation-and-observability/provael.md" rel="noopener noreferrer nofollow" target="_blank">Provael</a> | evaluation and observability | security-and-guardrails, evaluation | freemium | Yes | Yes | Yes | python | solid-choice |
+| <a href="../dx-and-tooling/qoder.md" rel="noopener noreferrer nofollow" target="_blank">Qoder</a> | dx and tooling | prototyping | freemium | Yes | No | No | polyglot | solid-choice |
+| <a href="../dx-and-tooling/qursor.md" rel="noopener noreferrer nofollow" target="_blank">Qursor</a> | dx and tooling | orchestration, structured-output | freemium | Yes | No | No | typescript | watching |
+| <a href="../model-layer/qwen-3.md" rel="noopener noreferrer nofollow" target="_blank">Qwen 3</a> | model layer | production-serving | freemium | Yes | No | No | python | watching |
+| <a href="../dx-and-tooling/recursi.md" rel="noopener noreferrer nofollow" target="_blank">Recursi</a> | dx and tooling | production-serving | freemium | Yes | No | No | python | watching |
+| <a href="../orchestration/scalekit.md" rel="noopener noreferrer nofollow" target="_blank">Scalekit AgentKit</a> | orchestration | orchestration, security-and-guardrails | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../orchestration/seaticket.md" rel="noopener noreferrer nofollow" target="_blank">SeaTicket</a> | orchestration | orchestration | freemium | Yes | No | No | python | watching |
+| <a href="../dx-and-tooling/shellmate.md" rel="noopener noreferrer nofollow" target="_blank">ShellMate</a> | dx and tooling | production-serving | freemium | Yes | No | No | python | watching |
+| <a href="../evaluation-and-observability/spotlight-by-backplanes.md" rel="noopener noreferrer nofollow" target="_blank">Spotlight by Backplanes</a> | evaluation and observability | tracing, monitoring | freemium | Yes | No | No | python | watching |
+| <a href="../dx-and-tooling/streamlit.md" rel="noopener noreferrer nofollow" target="_blank">Streamlit</a> | dx and tooling | prototyping | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/superlog.md" rel="noopener noreferrer nofollow" target="_blank">Superlog</a> | evaluation and observability | monitoring, tracing | freemium | Yes | No | No | typescript | watching |
+| <a href="../data-ingestion/tabstack.md" rel="noopener noreferrer nofollow" target="_blank">Tabstack</a> | data ingestion | web-scraping | freemium | Yes | No | No | typescript | watching |
+| <a href="../data-ingestion/taste-lab.md" rel="noopener noreferrer nofollow" target="_blank">Taste Lab</a> | data ingestion | web-scraping | freemium | Yes | No | No | python | watching |
+| <a href="../data-ingestion/tavily.md" rel="noopener noreferrer nofollow" target="_blank">Tavily</a> | data ingestion | web-scraping | freemium | Yes | No | No | python | recommended |
+| <a href="../dx-and-tooling/trae.md" rel="noopener noreferrer nofollow" target="_blank">Trae</a> | dx and tooling | prototyping | freemium | Yes | No | No | polyglot | solid-choice |
+| <a href="../orchestration/trigger-dev.md" rel="noopener noreferrer nofollow" target="_blank">Trigger.dev</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | typescript, python | solid-choice |
+| <a href="../serving-and-deployment/truefoundry-mcp-gateway.md" rel="noopener noreferrer nofollow" target="_blank">TrueFoundry MCP Gateway</a> | serving and deployment | deployment, production-serving, security-and-guardrails | freemium | Yes | Yes | No | polyglot | solid-choice |
+| <a href="../data-ingestion/typesense.md" rel="noopener noreferrer nofollow" target="_blank">Typesense</a> | data ingestion | vector-search | freemium | Yes | Yes | Yes | cpp | solid-choice |
+| <a href="../dx-and-tooling/vaani.md" rel="noopener noreferrer nofollow" target="_blank">Vaani</a> | dx and tooling | structured-output | freemium | Yes | No | No | python | watching |
+| <a href="../dx-and-tooling/vellum.md" rel="noopener noreferrer nofollow" target="_blank">Vellum</a> | dx and tooling | prompt-management, evaluation | freemium | Yes | No | No | python | solid-choice |
+| <a href="../serving-and-deployment/vercel.md" rel="noopener noreferrer nofollow" target="_blank">Vercel</a> | serving and deployment | deployment, production-serving | freemium | Yes | No | No | typescript | best-in-class |
+| <a href="../evaluation-and-observability/wandb-weave.md" rel="noopener noreferrer nofollow" target="_blank">Weights &amp; Biases Weave</a> | evaluation and observability | tracing, evaluation | freemium | Yes | No | No | python | solid-choice |
+| <a href="../dx-and-tooling/warp.md" rel="noopener noreferrer nofollow" target="_blank">Warp</a> | dx and tooling | prototyping, orchestration | freemium | Yes | No | No | polyglot | solid-choice |
+| <a href="../model-layer/weights-biases.md" rel="noopener noreferrer nofollow" target="_blank">Weights &amp; Biases</a> | model layer | model-registry, evaluation | freemium | Yes | No | No | python | recommended |
+| <a href="../orchestration/windmill.md" rel="noopener noreferrer nofollow" target="_blank">Windmill</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | python, typescript, go | solid-choice |
+| <a href="../dx-and-tooling/windsurf.md" rel="noopener noreferrer nofollow" target="_blank">Windsurf</a> | dx and tooling | prototyping | freemium | Yes | No | No | typescript | solid-choice |
+| <a href="../orchestration/zapier-mcp.md" rel="noopener noreferrer nofollow" target="_blank">Zapier MCP</a> | orchestration | orchestration | freemium | Yes | No | No | polyglot | solid-choice |
+| <a href="../dx-and-tooling/zed.md" rel="noopener noreferrer nofollow" target="_blank">Zed</a> | dx and tooling | prototyping | freemium | Yes | Yes | Yes | rust | solid-choice |
+| <a href="../orchestration/zenml.md" rel="noopener noreferrer nofollow" target="_blank">ZenML</a> | orchestration | orchestration | freemium | Yes | Yes | Yes | python | recommended |</p>
+</div></article></div>
+  </body>
+</html>

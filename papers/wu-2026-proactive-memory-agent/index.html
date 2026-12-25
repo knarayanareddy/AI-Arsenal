@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents · AI Arsenal</title>
+    <meta name="description" content="A separate memory agent decides when to inject a reminder into an unchanged action agent, lifting terminal-task pass rates." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/wu-2026-proactive-memory-agent/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents · AI Arsenal">
+    <meta property="og:description" content="A separate memory agent decides when to inject a reminder into an unchanged action agent, lifting terminal-task pass rates.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/wu-2026-proactive-memory-agent/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents · AI Arsenal">
+    <meta name="twitter:description" content="A separate memory agent decides when to inject a reminder into an unchanged action agent, lifting terminal-task pass rates.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents · AI Arsenal","description":"A separate memory agent decides when to inject a reminder into an unchanged action agent, lifting terminal-task pass rates.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/wu-2026-proactive-memory-agent/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents</h1><p class="ssg-lede">A separate memory agent decides when to inject a reminder into an unchanged action agent, lifting terminal-task pass rates.</p><div class="ssg-body"><h2>Overview</h2>
+<p>The paper names the failure mode it targets as behavioural state decay: in long-horizon tasks, decision-relevant state is scattered across an expanding trajectory, and requirements, environment facts, prior attempts, diagnoses and open subgoals end up buried in the context window or pushed beyond it, so they stop influencing decisions. Its proposal is to treat memory as an active intervention rather than a passive store. A separate memory agent runs alongside an unmodified action agent, updating a structured memory bank from the recent trajectory and, critically, deciding whether to inject a memory-grounded reminder or to stay silent. The module is described as plug-and-play with frontier action agents and existing agent harnesses. Reported gains are pass@1 improvements for both weaker and stronger action agents, of +8.3 percentage points on Terminal-Bench 2.0 and +6.8 points on tau-squared-Bench. Ablations report that selective intervention beats passive bank exposure, always-on injection, advisor-only guidance and generic retrieval, which is the evidence for the silence option mattering. As a step toward open-weight memory policies, the authors train Qwen3.5-27B on SETA with SFT and GRPO, improving validation reward with only partial transfer to Terminal-Bench. The authors are Yifan Wu, Lizhu Zhang, Yuhang Zhou, Mingyi Wang, Bo Peng, Serena Li, Xiangjun Fan and Zhuokai Zhao.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Memory work has largely assumed that if you give a model access to its own history it will use what matters, and the ablations here say that is false: simply exposing a memory bank is worse than an active policy, and always injecting is worse still. Constant injection has a specific failure mode, since a reminder that is not relevant right now displaces what the model was about to do, and over a long trajectory the model spends its attention on reminders it did not need. Treating the decision as an intervention, with silence as a first-class option, is what produces the reported gains and what makes the ablations interpretable. The recurring decision it resolves is whether to store more or to intervene less, and it answers that the second is the lever worth engineering on.</p>
+<h2>Core Contribution</h2>
+<ul>
+<li>The silence option is the design, since the ablations show that not injecting beats both always-on injection and passive bank exposure.</li>
+<li>The action agent is left unmodified, so the module drops into existing harnesses without a fork or a retrain.</li>
+<li>Gains reported for both weaker and stronger action agents, which argues the improvement is architectural rather than a frontier-model artefact.</li>
+<li>Trajectory-level evaluation on two distinct long-horizon benchmarks rather than a single proxy task.</li>
+</ul>
+<h2>Key Results</h2>
+<ol>
+<li>Long-horizon tool use: raise pass@1 on terminal and retail-style agent tasks where requirements and prior diagnoses get buried in the trajectory.</li>
+<li>Memory-policy design: choose between a passive store, always-on injection and selective intervention using the reported ablation ordering.</li>
+<li>Vendor-agnostic memory: add memory to a frontier action agent you cannot or should not fine-tune, by running a second agent beside it.</li>
+</ol>
+<h2>Methodology</h2>
+<p>The system has two agents and one shared artefact. The action agent is deliberately unmodified, which is what makes the module plug-and-play against frontier agents and existing harnesses rather than requiring a fork or a fine-tune. The memory agent reads the recent slice of the trajectory and updates a structured memory bank, meaning organised state rather than an append-only transcript, so requirements, environment facts, diagnoses and open subgoals have defined slots. The decision step is the contribution: the memory agent emits either a memory-grounded reminder that gets injected into the action agent's next turn, or nothing at all. Because the bank is structured and the injection is selective, the intervention is a function of what the action is currently doing rather than a periodic digest. Evaluation is trajectory-level pass@1 on Terminal-Bench 2.0 and tau-squared-Bench, with ablations substituting passive bank exposure, always-on injection, advisor-only guidance and generic retrieval for the selective policy. The open-weight extension trains Qwen3.5-27B on SETA with SFT and GRPO to stand in as the memory policy, which improves validation reward but transfers only partially.</p>
+<h2>Practical Applicability</h2>
+<p>The module is described as plug-and-play with existing harnesses, so the practical path is to wrap an agent loop you already run and add a second call that decides whether to speak.</p>
+<pre><code class="language-bash">curl -L -o proactive-memory.pdf https://arxiv.org/pdf/2607.08716
+</code></pre>
+<pre><code class="language-python">def step(observation, action_agent, memory_agent, bank):
+    bank = memory_agent.update(bank, recent=observation.trajectory_tail)
+    if memory_agent.should_speak(bank, observation):
+        observation = observation.with_reminder(bank.grounded_in(bank))
+    return action_agent.act(observation)   # action agent itself is unchanged
+</code></pre>
+<p>The first thing to test is the ablation, not the headline number: run passive bank exposure and always-on injection alongside the selective policy on your own tasks. If selective injection does not beat both on your trajectory distribution, the paper's central claim does not transfer to your workload.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>This is a preprint verified through arXiv metadata only, with content taken from the abstract: the memory bank schema, the should-speak decision rule, the SETA dataset and the ablations were not read, and no pass rate was reproduced. Running a second agent on every turn roughly doubles inference cost and adds a latency step to a loop that is often latency-bound, and the paper as described does not quantify that overhead against the pass-rate gain. The open-weight extension is explicitly partial: Qwen3.5-27B trained on SETA improved validation reward but transferred only partially to Terminal-Bench, so the trained-policy path is a direction rather than a result. Two benchmarks and one memory design is a narrow evidence base for a claim about long-horizon agents generally, and terminal-style tasks with discrete success criteria may not represent the open-ended work where behavioural state decay is hardest. Whether the memory agent's own trajectory reading grows with session length is not addressed in the abstract, which is precisely where a memory solution could reintroduce the problem it is solving.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The catalog records no third-party reproduction of Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents (arXiv:2607.08716). The reported numbers are author-reported: they have not been rerun on an independent implementation, so treat the effect sizes as a claim awaiting confirmation rather than an established result. A replication would need the same task set, the same scoring script, and a model family comparable to the one the authors evaluated.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an agents-and-reasoning research entry and the counterpart to the bounded-memory architecture in this same batch: one intervenes selectively, the other evicts deterministically, and together they mark a clear shift away from passive retrieval. Its placement in content/research/agents-and-reasoning is deliberate, since the object of study is an agent's decision policy rather than a store. It depends on the harnesses in content/projects/agent-systems and the frameworks in content/projects/frameworks, and it is a natural target for the benchmark tooling in content/projects/benchmarks-and-evals because its own evaluation is pass@1 on public agent benchmarks. The memory-design conversation it belongs to continues in content/research/retrieval-and-memory, while the trained-policy angle connects to the training entries in content/projects/training-and-alignment through the SFT and GRPO recipe.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.08716" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract page</a></li>
+<li><a href="https://arxiv.org/pdf/2607.08716" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hugging Face Accelerate · AI Arsenal</title>
+    <meta name="description" content="Thin PyTorch wrapper that runs an existing training loop on CPU, TPU, or single and multi-GPU with fp8, fp16 and bf16 mixed precision" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/accelerate/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Hugging Face Accelerate · AI Arsenal">
+    <meta property="og:description" content="Thin PyTorch wrapper that runs an existing training loop on CPU, TPU, or single and multi-GPU with fp8, fp16 and bf16 mixed precision">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/accelerate/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Hugging Face Accelerate · AI Arsenal">
+    <meta name="twitter:description" content="Thin PyTorch wrapper that runs an existing training loop on CPU, TPU, or single and multi-GPU with fp8, fp16 and bf16 mixed precision">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Hugging Face Accelerate · AI Arsenal","description":"Thin PyTorch wrapper that runs an existing training loop on CPU, TPU, or single and multi-GPU with fp8, fp16 and bf16 mixed precision","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/accelerate/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Hugging Face Accelerate</h1><p class="ssg-lede">Thin PyTorch wrapper that runs an existing training loop on CPU, TPU, or single and multi-GPU with fp8, fp16 and bf16 mixed precision</p><div class="ssg-body"><h2>Overview</h2>
+<p>Accelerate keeps a raw PyTorch script intact and pushes three concerns behind one Accelerator object: where tensors live, what precision they run at, and how a DataLoader is sharded. The README diff shows the whole contract - construct Accelerator, swap a hardcoded device string for accelerator.device, pass model, optimizer and dataloader through accelerator.prepare(), and replace loss.backward() with accelerator.backward(loss). Because prepare() returns wrapped objects, the same training body runs unmodified on single CPU, single GPU, multi-GPU on one node, multi-GPU across nodes, or TPU. Checkpointing goes through accelerator.unwrap_model(), accelerator.get_state_dict() and accelerator.save(), and notebook_launcher() brings the same abstraction into Colab and Kaggle.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The recurring decision is whether one training script can be the only training script. Teams accumulate per-cluster launch branches, hand-written GradScaler blocks and device-placement bugs that only appear on the multi-node path nobody tests locally. Accelerate collapses that into a config file, so the tradeoff becomes whether the thin wrapper fits your loop. The honest boundary the README draws is control: you still own scheduling, gradient accumulation and pipeline shape, and the CLI is explicitly optional because you can always go back to plain python or torchrun.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Small, auditable surface: the README states the entire API is the Accelerator object, so there is little to learn and little to debug.</li>
+<li>The same code path covers CPU, TPU, single GPU, multi-GPU single node and multi-GPU multi node, which removes the divergence between local and cluster runs.</li>
+<li>fp8 support via Transformer Engine or MS-AMP is a first-class mixed-precision option rather than a patch.</li>
+<li>Apache-2.0, and it is the backend Transformers uses on the PyTorch side, so upstream model releases assume it works.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>accelerate config writes a YAML to the default cache location and accelerate launch starts the processes, so the runtime has no launcher of its own. On init the Accelerator resolves distributed state through torch.distributed, wraps the model in DDP, FSDP or a DeepSpeed engine depending on configuration, and moves the DataLoader into an AcceleratorDataLoader that performs batch sharding and optional step-based skipping. Mixed precision is a context manager around the model call combined with a GradScaler for fp16; fp8 instead delegates to Transformer Engine or MS-AMP, and Megatron-LM is another backend behind the same prepare() surface. DeepSpeedPlugin lets you pass zero_stage and gradient_accumulation_steps from Python when the config file is not enough, and examples/config_yaml_templates holds ready-made configurations for common hardware layouts.</p>
+<h2>Getting Started</h2>
+<p>Install into a virtual environment, write the config once interactively, then launch the same script you already debugged:</p>
+<pre><code class="language-bash">pip install accelerate
+accelerate config
+accelerate launch --multi_gpu --num_processes 2 examples/nlp_example.py
+</code></pre>
+<p>Skip the config step by passing torchrun arguments straight through, or use mpirun -np 2 python your_script.py for multi-CPU runs.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Cluster porting without a rewrite: take a script that hardcodes device='cpu', add the five lines from the README, and get a TPU or multi-GPU run from the same file.</li>
+<li>Mixed precision as a config change: switch fp16 to bf16 to fp8 for a new accelerator generation without touching the loss or optimizer code.</li>
+<li>Notebook and TPU development: wrap a training_function in notebook_launcher() and use the same script in a Colab TPU cell and on the training cluster.</li>
+</ol>
+<h2>Strengths</h2>
+<p>It competes with calling torchrun and torch.distributed yourself, which buys the same portability but leaves precision, dataloader sharding and checkpoint unwrapping as your code, and it overlaps with writing a DeepSpeed or FSDP block directly into the script. Compared with the high-level trainers the README lists - fastai, Catalyst, Kornia, Animus and pytorch-accelerated - Accelerate is deliberately rather than a framework: it adds no Runner, no experiment config and no callback system, so it is not a substitute if you wanted those. It complements entries in content/projects/training-and-alignment such as peft-library and trl, which sit above it and expect a prepared model, and it consumes nothing from the serving side.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The obvious limitation is that it will not write your training loop: the README explicitly says not to use it if you want that, which means experiment tracking, LR scheduling conventions and resume logic remain yours. Three of the four distributed backends the README lists - DeepSpeed, FSDP and Megatron-LM - are still marked experimental, so a production ZeRO-3 pipeline inherits an upstream caveat. The stated floor is PyTorch 1.10.0 and Python 3.8, which means you are testing against a wide range of PyTorch versions across the ecosystem. There is also no abstraction above the loop, so anything the library does not model - heterogeneous per-rank precision, custom sharding strategies, pipeline parallelism - needs custom code inside your loop again.</p>
+<h2>Integration Patterns</h2>
+<p>This is the portability layer for the model and fine-tuning work in content/projects/training-and-alignment, sitting underneath peft-library, trl and ms-swift rather than beside them. Its own phase folder, content/tools/model-layer, holds the other training-adjacent utilities; if you need serving rather than training, content/projects/inference-engines covers the deployment side. For the RL and agent-training entries in the same training phase, the optimizer loop lives in those tools and Accelerate is what keeps the underlying script multi-device.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/huggingface/accelerate" rel="noopener noreferrer nofollow" target="_blank">GitHub — huggingface/accelerate</a></li>
+<li><a href="https://huggingface.co/docs/accelerate/index.html" rel="noopener noreferrer nofollow" target="_blank">Official docs — huggingface.co/docs/accelerate</a></li>
+<li><a href="https://github.com/huggingface/accelerate/tree/main/examples/config_yaml_templates" rel="noopener noreferrer nofollow" target="_blank">CLI reference and config templates</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Five added lines make one training script portable across CPU, TPU and multi-node GPU without adopting a higher-level training framework.</p>
+</div></article></div>
+  </body>
+</html>

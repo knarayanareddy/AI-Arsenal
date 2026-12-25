@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LMArena (Chatbot Arena) · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/lmarena/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LMArena (Chatbot Arena) · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/lmarena/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LMArena (Chatbot Arena) · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LMArena (Chatbot Arena) · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/lmarena/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LMArena (Chatbot Arena)</h1><div class="ssg-body"><h2>Overview</h2>
+<p>LMArena, formerly Chatbot Arena, ranks language models by human preference. Users submit a prompt, see two anonymized responses, and vote for the better one; the platform aggregates those pairwise votes into Elo-style ratings.</p>
+<p>The platform now runs multiple arenas, including text, vision, search, document, web development, and media generation. It also publishes historical leaderboard snapshots as a Hugging Face dataset, making trend analysis possible even though the live board changes continuously.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures aggregate human preference on real user prompts and revealed-style comparisons across arenas.</p>
+<p>Does not measure factual accuracy, safety, instruction-following precision, latency, or cost. It also does not control who submits prompts or how providers test and release models, which is why the leaderboard is a popularity and preference signal rather than an objective capability test.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> historical leaderboard snapshots and pairwise vote data across arena subsets.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset</li>
+<li><strong>Evaluation setup:</strong> collect anonymous pairwise human votes on prompts, fit an arena rating model, and publish leaderboard snapshots. Style-controlled views adjust for response length and formatting.</li>
+<li><strong>Version:</strong> live platform in 2026; arena sets and model rosters change continuously.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>arena rating:</strong> Elo/Bradley-Terry-style preference score with confidence intervals.</li>
+<li><strong>style-controlled rating:</strong> adjusted score that reduces style and length effects.</li>
+<li><strong>arena breakdown:</strong> text, vision, search, document, webdev, and media leaderboards.</li>
+</ul>
+<h2>How to Run</h2>
+<p>There is no local benchmark harness for the live arena. Use the public leaderboard for a snapshot and the Hugging Face dataset for historical analysis or custom weighting.</p>
+<pre><code class="language-python">from datasets import load_dataset
+# Example: load the latest text style-controlled snapshot.
+ds = load_dataset("lmarena-ai/leaderboard-dataset", "text_style_control", split="latest")
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Providers can test private model variants before release and choose which score to publish, as documented in The Leaderboard Illusion.</li>
+<li>Battle sampling is unequal across providers and models; this can skew ratings even with a large vote count.</li>
+<li>Crowd preferences may reward verbosity, confidence, and formatting rather than correctness.</li>
+<li>Public leaderboard snapshots can be cited long after the arena composition changed; version and date are essential.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Read the arena subset and date first. Prefer style-controlled views when comparing models whose outputs differ strongly in length. Check confidence intervals; overlapping intervals mean the rank difference is not established. Treat LMArena as one input to a broader evaluation, not proof of task competence.</p>
+<h2>Recommended Usage</h2>
+<p>Use LMArena to gauge general user preference and to discover models worth testing on your workload. Pair it with task-specific evaluations such as SWE-bench Pro, HealthBench, or IFBench. For a reproducible regression test, build a private prompt set rather than relying on the live arena.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="../evaluation-methods/arena-hard.md" rel="noopener noreferrer nofollow" target="_blank">Arena-Hard-Auto</a> — automated arena-style evaluation</li>
+<li><a href="../evaluation-methods/alpacaeval.md" rel="noopener noreferrer nofollow" target="_blank">AlpacaEval 2.0</a> — automated pairwise preference benchmark</li>
+<li><a href="../evaluation-methods/mixeval.md" rel="noopener noreferrer nofollow" target="_blank">MixEval</a> — benchmark mixture designed to correlate with arena preference</li>
+<li><a href="../evaluation-methods/wildbench.md" rel="noopener noreferrer nofollow" target="_blank">WildBench</a> — real-world user query evaluation</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>LMArena is the human-preference leaderboard in the catalog. It complements evaluation projects, LLM-judge tips, and guidance on preference bias and style control.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arena.ai/leaderboard" rel="noopener noreferrer nofollow" target="_blank">Arena leaderboard</a></li>
+<li><a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" rel="noopener noreferrer nofollow" target="_blank">Leaderboard dataset (Hugging Face)</a></li>
+<li><a href="https://arena.ai/blog/arena-leaderboard-dataset" rel="noopener noreferrer nofollow" target="_blank">Arena Leaderboard Dataset blog post</a></li>
+<li><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/70a93f260a51123b3c0e33ecd1b4de97-Paper-Datasets_and_Benchmarks_Track.pdf" rel="noopener noreferrer nofollow" target="_blank">The Leaderboard Illusion paper (NeurIPS 2025)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

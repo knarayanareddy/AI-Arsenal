@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Bedrock AgentCore Gateway · AI Arsenal</title>
+    <meta name="description" content="AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/bedrock-agentcore-gateway/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Amazon Bedrock AgentCore Gateway · AI Arsenal">
+    <meta property="og:description" content="AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/bedrock-agentcore-gateway/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Amazon Bedrock AgentCore Gateway · AI Arsenal">
+    <meta name="twitter:description" content="AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Amazon Bedrock AgentCore Gateway · AI Arsenal","description":"AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/bedrock-agentcore-gateway/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Amazon Bedrock AgentCore Gateway</h1><p class="ssg-lede">AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents</p><div class="ssg-body"><h2>Overview</h2>
+<p>Amazon Bedrock AgentCore Gateway is a managed entry point for agentic traffic on AWS. It converts existing APIs, Lambda functions and services into MCP-compatible tools, provides passthrough targets for other agents and HTTP services including A2A, and routes model inference requests. It is part of the broader AgentCore platform for running agents.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Many enterprises already have their business logic behind AWS APIs and Lambda functions. AgentCore Gateway lets agents reach that logic as tools without writing a separate MCP server for every service, while keeping traffic inside AWS governance.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Managed MCP-compatible gateway for tools, agents and model inference.</li>
+<li>Converts OpenAPI, Lambda and existing services into callable agent tools.</li>
+<li>Passthrough targets for A2A and HTTP services.</li>
+<li>Central endpoint with AWS identity and policy-based access controls.</li>
+<li>Integrated with Amazon Bedrock AgentCore runtime and related agent services.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A gateway resource defines targets: tool schemas backed by Lambda or APIs, passthrough endpoints for agents, and model routes. When an agent calls the gateway, AWS authenticates the request, applies authorization policy, maps the call to the target and returns the result. Because the service is managed, AWS handles scaling and endpoint availability, while the customer defines target schemas, IAM permissions and network boundaries.</p>
+<h2>Getting Started</h2>
+<p>Create an AgentCore Gateway in an AWS account, add a target such as a Lambda function or OpenAPI specification, and attach the required gateway role and permissions. Register the gateway endpoint with your MCP-capable agent runtime, then test tool discovery and invocation with least-privilege IAM. Follow the AgentCore developer guide for region and quota details.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Exposing internal Lambda business functions as MCP tools for an AWS-hosted support agent.</li>
+<li>Fronting multiple REST services with one governed endpoint and consistent authentication.</li>
+<li>Routing agent-to-agent traffic and model requests through a single managed boundary.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Avoids hand-writing and hosting an MCP server for APIs that already exist in AWS.</li>
+<li>Managed availability and scaling fit teams that do not want another gateway fleet to operate.</li>
+<li>Combines MCP tools, A2A passthrough and inference routing at one endpoint.</li>
+<li>Uses AWS identity and policy mechanisms that many enterprises already audit.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>The gateway is AWS-specific and managed, so it cannot run on-premises or in another cloud and its behavior follows AWS quotas and release cadence. Teams must design IAM roles, target schemas and network access correctly; a mis-scoped gateway role can expose more than intended. Pricing is usage-based and depends on the wider AgentCore service, so cost forecasting takes care. It is not a general-purpose API gateway or model router for workloads outside the AWS agent stack.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Register Lambda or OpenAPI targets and give each agent role a gateway policy that allows only the required tools.</li>
+<li>Put existing HTTP agents behind passthrough targets so one endpoint serves both MCP and A2A traffic.</li>
+<li>Log gateway invocations to CloudWatch and correlate them with agent traces for incident review.</li>
+<li>Use separate gateways per environment or business domain to keep permissions and quotas isolated.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html" rel="noopener noreferrer nofollow" target="_blank">AgentCore Gateway developer guide</a></li>
+<li><a href="https://aws.amazon.com/bedrock/agentcore/" rel="noopener noreferrer nofollow" target="_blank">Amazon Bedrock AgentCore</a></li>
+<li><a href="https://aws.amazon.com/bedrock/pricing/" rel="noopener noreferrer nofollow" target="_blank">Amazon Bedrock pricing</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>AWS documents AgentCore Gateway as a fully managed gateway for agentic traffic and tool conversion. This review relies on that documentation. No independent AWS deployment or cost measurement was performed; confirm regional availability, quotas and IAM requirements before adopting.</p>
+</div></article></div>
+  </body>
+</html>

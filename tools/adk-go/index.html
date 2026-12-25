@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADK for Go (Agent Development Kit) · AI Arsenal</title>
+    <meta name="description" content="Google's code-first Go toolkit for building, evaluating and deploying multi-agent systems" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/adk-go/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ADK for Go (Agent Development Kit) · AI Arsenal">
+    <meta property="og:description" content="Google's code-first Go toolkit for building, evaluating and deploying multi-agent systems">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/adk-go/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ADK for Go (Agent Development Kit) · AI Arsenal">
+    <meta name="twitter:description" content="Google's code-first Go toolkit for building, evaluating and deploying multi-agent systems">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ADK for Go (Agent Development Kit) · AI Arsenal","description":"Google's code-first Go toolkit for building, evaluating and deploying multi-agent systems","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/adk-go/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ADK for Go (Agent Development Kit)</h1><p class="ssg-lede">Google's code-first Go toolkit for building, evaluating and deploying multi-agent systems</p><div class="ssg-body"><h2>Overview</h2>
+<p>The Google Agent Development Kit for Go is a code-first framework for constructing, coordinating and evaluating autonomous agents inside a compiled Go process. It exists because the agent ecosystem is Python-shaped by default, and the runtime characteristics that matter in a large service fleet — static typing, bounded memory, cheap concurrency — are exactly the ones a Python interpreter makes expensive to obtain.</p>
+<p>Agents are modelled as stateful values that exchange structured messages, tool calls and environment context. The toolkit wraps model invocation but leaves the execution loop, system instructions and tool schemas visible in the caller's code, so guardrails, cost accounting and step-level debugging are ordinary middleware rather than framework extensions. Gemini and Vertex AI are the first-class backends, with function calling, structured output and multimodal inputs reachable from the same compiled binary.</p>
+<p>The differentiator is protocol alignment: Model Context Protocol primitives are implemented directly, so a tool server written once is discoverable by any MCP-compatible agent regardless of which framework the agent runs in.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal documents the recurring decision of where agent orchestration should run. The default answer — a Python service behind an HTTP hop — is fine until the agent sits on a hot request path, at which point the interpreter and the serialisation boundary dominate the budget. ADK for Go makes the other answer practical: agents share the process, the goroutine scheduler and the memory profile of the service that already owns the request.</p>
+<p>It also resists the abstraction style that makes multi-agent systems hard to operate. There is no hidden planner loop to reason about; the graph you declare is the graph that executes, which is what makes per-step tracing and token accounting tractable in production.</p>
+<h2>Key Features</h2>
+<ul>
+<li>MCP implemented natively, so agents can discover, query and invoke external tool servers through a standard interface instead of per-integration glue.</li>
+<li>Tool schemas derived from Go structs, which moves argument-shape errors from runtime deserialisation into the compiler.</li>
+<li>Built-in collaboration patterns for sequential, hierarchical routing and broadcast-style fan-out across sub-agents.</li>
+<li>Gemini and Vertex AI bindings exposing system instructions, safety settings and search grounding.</li>
+<li>Evaluation and testing primitives for asserting agent behaviour against deterministic checks and model-as-judge criteria.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The runtime is a loop over an agent definition: assemble the prompt from instructions plus conversation state, call the configured model connector, and dispatch any tool calls the response requests. Each agent can hold a sub-agent list, and the coordination strategies decide whether control passes to one child, several in parallel, or back to the parent after a handoff. Because tools are Go interfaces with typed arguments, the JSON schema handed to the model is generated from the struct and the result is validated on return, so a malformed tool call fails at the boundary rather than inside domain code.</p>
+<p>State and context are explicit values rather than implicit framework globals, which is what allows several agent sessions to run concurrently in one process without contention. Model connectors sit behind an interface, so a Gemini call and an OpenAI-compatible endpoint are the same call site with a different implementation.</p>
+<h2>Getting Started</h2>
+<p>Consume the toolkit as a Go module in a new or existing module, then supply credentials for the model backend — a Gemini API key for the direct path, or a Google Cloud project and location for Vertex AI. Define a tool as a typed function, register it on an agent, and run the agent with an initial prompt; the ADK samples in the repository are the fastest way to see the loop, the tool wiring and the multi-agent handoff side by side before adapting them.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Placing a planning agent inside an existing Go API gateway so the request path never leaves the process, with tool calls to internal services expressed as typed interfaces.</li>
+<li>Fan-out workloads such as per-document extraction or per-ticket triage, where goroutines run hundreds of concurrent agent turns while memory stays predictable.</li>
+<li>Durable multi-agent topologies where a router agent delegates to specialists over MCP servers that are maintained and versioned independently of the orchestrator.</li>
+<li>Evaluation harnesses that replay recorded transcripts against a candidate agent definition and assert on tool sequences rather than free text.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Compile-time validation of tool signatures removes an entire class of runtime failures that other frameworks only discover when a model emits a malformed argument object.</li>
+<li>Goroutines and channels give concurrency without a worker pool, which is the mechanism behind running many agent sessions per process at low memory cost.</li>
+<li>The explicit execution loop keeps prompts, state transitions and stop conditions inspectable, so instrumentation attaches to ordinary code paths.</li>
+<li>MCP support decouples tool servers from the orchestrator's language, letting a Python or TypeScript tool implementation serve a Go agent unchanged.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Ecosystem gravity: vector-store clients, document parsers and evaluation libraries are mostly published for Python first, so each gap becomes a Go client you own and maintain.</li>
+<li>Verbosity is inherent to the language. Declaring a tool, its schema and its validation in Go takes more lines than the equivalent dynamic-language registration, and that cost is paid per tool.</li>
+<li>Fewer community recipes and templates than the established Python frameworks, which shifts more orchestration design onto your team.</li>
+<li>The project is beta, so interfaces can still move between releases; pin the module version and read the release notes before upgrading a production deployment.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Agents typically sit behind an existing HTTP or gRPC service: the handler builds the prompt, the agent runs in-process with tool calls routed to internal APIs, and MCP servers cover third-party capabilities such as search or ticket systems. Telemetry is emitted from the tool boundary and the model connector, which makes latency and token spend attributable per tool rather than per request. For multi-agent designs, keep the router thin — its only job is choosing a specialist — and put domain logic in the leaf agents so that retries and circuit breakers apply where the side effects are.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/google/adk-go" rel="noopener noreferrer nofollow" target="_blank">GitHub — google/adk-go</a></li>
+<li><a href="https://github.com/google/adk-go/tree/main/examples" rel="noopener noreferrer nofollow" target="_blank">ADK for Go documentation and samples</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Adoption signals for this entry are repository activity and Google's own documentation rather than independent write-ups: no third-party production account of a Go ADK deployment has been reviewed here. Treat the beta interface as the main risk to verify, and check release cadence before committing a service to it.</p>
+</div></article></div>
+  </body>
+</html>

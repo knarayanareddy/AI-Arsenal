@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>verl · AI Arsenal</title>
+    <meta name="description" content="ByteDance-initiated RL post-training library implementing HybridFlow, with FSDP/Megatron backends and vLLM/SGLang rollouts for GRPO and PPO" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/verl/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="verl · AI Arsenal">
+    <meta property="og:description" content="ByteDance-initiated RL post-training library implementing HybridFlow, with FSDP/Megatron backends and vLLM/SGLang rollouts for GRPO and PPO">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/verl/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="verl · AI Arsenal">
+    <meta name="twitter:description" content="ByteDance-initiated RL post-training library implementing HybridFlow, with FSDP/Megatron backends and vLLM/SGLang rollouts for GRPO and PPO">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"verl · AI Arsenal","description":"ByteDance-initiated RL post-training library implementing HybridFlow, with FSDP/Megatron backends and vLLM/SGLang rollouts for GRPO and PPO","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/verl/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>verl</h1><p class="ssg-lede">ByteDance-initiated RL post-training library implementing HybridFlow, with FSDP/Megatron backends and vLLM/SGLang rollouts for GRPO and PPO</p><div class="ssg-body"><h2>Overview</h2>
+<p>verl is the open implementation of HybridFlow, a EuroSys paper about how to structure RLHF training when generation and optimisation want different parallelism. It was started by ByteDance's Seed team, migrated to its own <code>verl-project</code> organisation in January 2026, and is now maintained by a community that has spun out an ecosystem around it.</p>
+<p>The library trains language models with reinforcement learning — GRPO and PPO being the two everyone uses — by composing a controller graph: a rollout stage that generates with vLLM or SGLang, a reward stage, an advantage computation, and a training stage that updates with FSDP or Megatron-LM. The controller decides <em>what</em> happens; the workers decide <em>where</em> it runs, across an arbitrary device mapping.</p>
+<p>It is not a small library. It is the thing you reach for when a single-GPU alignment script is no longer the constraint.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>RL post-training is where the reasoning-model wave actually happened, and verl is the infra that made it reproducible outside a handful of labs. When an open GRPO recipe reproduces an o1-style result on a 7B model, the odds are good that the training loop came from here.</p>
+<p>The technical reason is 3D-HybridEngine. RL training oscillates between two modes with incompatible memory layouts: generation wants paged KV caches and many parallel sequences; training wants model-parallel shards and activation buffers. Naively, each switch means re-sharding the actor, and at scale that resharding is a large fraction of wall-clock. verl's contribution is to reshard efficiently between the two layouts, eliminating memory redundancy and communication that otherwise dominates.</p>
+<p>The second reason is the field's direction. verl's ecosystem now includes <code>verl-vla</code> for robot policies, <code>verl-omni</code> for diffusion and omni-modal RL, <code>verl-SpeCo</code> for speculative decoding co-training, <code>uni-agent</code> for agent training, and <code>RL-Insight</code> for observability. RL post-training is broadening past text reasoning, and this is where that work is landing.</p>
+<h2>Architecture</h2>
+<p>The hybrid controller is a single-process program that drives distributed workers through a Ray-based or single-controller backend. Writing a new algorithm means writing a controller: call <code>generate</code>, compute rewards, call <code>update_actor</code>. The dataflow is Python control flow, which is why custom multi-turn or tool-use RL is expressible rather than a fork.</p>
+<p>Workers are role-based: actor, reference, critic, reward model. Each role can be placed on its own GPU group with its own parallel strategy, so an actor trained with Megatron tensor parallelism can generate through vLLM with a different sharding — <code>fsdp_workers</code> and <code>megatron_workers</code> are separate implementations of the same interface.</p>
+<p>Data flows through a transfer queue between stages, which is what allows asynchronous and partially off-policy variants to be built without rewriting the algorithm. The <code>experimental</code> tree holds fully-async and one-step-off-policy implementations, plus a transfer-queue module that is being folded into the core.</p>
+<p>The recipes moved out in January 2026: <code>recipe/</code> is now a <code>verl-recipe</code> submodule, with GRPO, DAPO, GSPO and multi-turn examples living there. Initialise it with <code>git submodule update --init --recursive recipe</code> or the examples you expect will be missing.</p>
+<h2>Ecosystem Position</h2>
+<p>Against <code>openrlhf</code> the difference is architecture: OpenRLHF is a Ray-based, more monolithic trainer that is easier to stand up for standard PPO and harder to bend into a novel dataflow. verl's controller model is more work to learn and more capable once learned.</p>
+<p>Against <code>trl</code> the boundary is scale. TRL is the right answer for DPO on one node or a first RLHF experiment, with a clean API and Hugging Face integration. It does not offer device mapping across heterogeneous GPU groups or Megatron-scale actor training, and it is not trying to.</p>
+<p><code>deepspeed</code> and <code>megatron-lm</code> are infrastructure rather than alternatives: verl uses them as training backends and <code>vllm</code>/<code>sglang</code> as rollout backends, which is why an existing investment in any of those is preserved rather than replaced.</p>
+<p>Within this catalog, <code>open-r1</code>-style reproductions and <code>torchtune</code>/<code>litgpt</code> occupy adjacent ground — those cover SFT and fine-tuning, verl covers the RL stage that follows. The honest framing: if your plan stops at SFT or DPO, you do not need this; if it includes verifiable-reward RL, you probably do.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">git clone https://github.com/verl-project/verl &amp;&amp; cd verl
+git submodule update --init --recursive recipe
+pip install -e .
+</code></pre>
+<pre><code class="language-bash"># GRPO on a small model with vLLM rollouts, 8 GPUs
+python3 -m verl.trainer.main_ppo \
+  algorithm.adv_estimator=grpo \
+  data.train_files=$HOME/data/gsm8k/train.parquet \
+  actor_rollout_ref.model.path=Qwen/Qwen3.5-4B \
+  actor_rollout_ref.rollout.name=vllm \
+  actor_rollout_ref.rollout.n=5 \
+  trainer.n_gpus_per_node=8
+</code></pre>
+<p>Two things to get right before a long run: the rollout engine's GPU memory fraction (a vLLM instance that grabs too much leaves the trainer no room, which surfaces as an OOM during the first update rather than at startup), and the number of samples per prompt, since GRPO's advantage estimate depends on it and a value of 1 silently degrades to REINFORCE-like behaviour.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Verifiable-reward RL on reasoning tasks</strong>: maths and code problems with programmatic rewards, GRPO across a node of GPUs, which is the workload that made this library popular.</li>
+<li><strong>Agentic RL with tools</strong>: multi-turn rollouts where the reward depends on environment state — the controller graph expresses the loop, and the rollout engine handles the generation.</li>
+<li><strong>Custom algorithm research</strong>: implementing a new advantage estimator or a variant of PPO is a controller edit rather than a patch to a trainer.</li>
+<li><strong>Scale-out from the start</strong>: Megatron backends for trillion-parameter-scale actor training with LoRA and router replay, per the project's own conference material.</li>
+<li><strong>Post-training multimodal and diffusion models</strong>: <code>verl-omni</code> extends the same controller model to diffusion RL and omni-modal training.</li>
+<li><strong>Robot policy post-training</strong>: <code>verl-vla</code> applies the stack to vision-language-action models across simulators and real hardware.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The hybrid-controller model genuinely delivers: a new RL dataflow is a Python function, not a fork of a training loop.</li>
+<li>3D-HybridEngine resharding attacks the real cost of RL training — the repeated transition between generation and optimisation layouts.</li>
+<li>Backend coverage means no lock-in: FSDP or Megatron for training, vLLM or SGLang for rollouts, chosen per role.</li>
+<li>Device mapping across separate GPU groups lets a rollout fleet and a training fleet share a cluster with different parallelisms.</li>
+<li>The paper is public and the code matches it, which is rare among RL frameworks and makes the design auditable.</li>
+<li>A large, active ecosystem — recipes, observability, VLA, omni-modal and speculative decoding — signals that the abstraction is being reused rather than merely cited.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The abstraction has a cost.</strong> Understanding the controller/worker split, device mapping and transfer queue takes real time; teams expecting <code>trainer.train()</code> will be lost for a week.</li>
+<li><strong>1,394 open issues.</strong> Velocity is high and so is the ratio of open questions to answers; expect to debug against source rather than documentation.</li>
+<li><strong>Internals move.</strong> The recipe extraction to a submodule and the org migration both changed workflows in 2026, and experimental modules are explicitly unstable.</li>
+<li><strong>Cluster assumptions are baked in.</strong> A single-GPU run is possible but pointless — the value is in multi-node scheduling, and the setup burden reflects that.</li>
+<li><strong>Rollout/training mismatch is a silent quality risk.</strong> Numerical differences between the inference and training implementations of the same weights distort the policy gradient, which is what the separate <code>vexact</code> project exists to address.</li>
+<li><strong>Reward design is yours.</strong> The framework makes RL runnable; it does not tell you whether your reward is gameable, and reward hacking will show up as improving curves with degrading outputs.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Pair it with <code>vllm</code> or <code>sglang</code> for rollouts and <code>megatron-lm</code>, <code>deepspeed</code> or FSDP for updates. Compare with <code>openrlhf</code> (simpler, more monolithic) and <code>trl</code> (single-node, recipe-style). For the SFT stage that precedes RL, see <code>torchtune</code>, <code>litgpt</code> and <code>axolotl</code>; for the evaluation that must catch reward hacking, see <a href="../benchmarks-and-evals/_index.md" rel="noopener noreferrer nofollow" target="_blank">Benchmarks and Evals</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/verl-project/verl" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://verl.readthedocs.io/en/latest/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://arxiv.org/abs/2409.19256v2" rel="noopener noreferrer nofollow" target="_blank">HybridFlow paper</a></li>
+<li><a href="https://github.com/verl-project/verl-recipe" rel="noopener noreferrer nofollow" target="_blank">Recipes</a></li>
+<li><a href="https://github.com/verl-project/rl-insight" rel="noopener noreferrer nofollow" target="_blank">RL-Insight (observability)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

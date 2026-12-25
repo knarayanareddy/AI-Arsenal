@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MemGPT: Towards LLMs as Operating Systems · AI Arsenal</title>
+    <meta name="description" content="Framed context-window management as an OS problem: the LLM manages its own memory hierarchy via self-editing function calls, paging information between in-context 'main memory' and external storage — " />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/packer-2023-memgpt/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MemGPT: Towards LLMs as Operating Systems · AI Arsenal">
+    <meta property="og:description" content="Framed context-window management as an OS problem: the LLM manages its own memory hierarchy via self-editing function calls, paging information between in-context 'main memory' and external storage — ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/packer-2023-memgpt/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MemGPT: Towards LLMs as Operating Systems · AI Arsenal">
+    <meta name="twitter:description" content="Framed context-window management as an OS problem: the LLM manages its own memory hierarchy via self-editing function calls, paging information between in-context 'main memory' and external storage — ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MemGPT: Towards LLMs as Operating Systems · AI Arsenal","description":"Framed context-window management as an OS problem: the LLM manages its own memory hierarchy via self-editing function calls, paging information between in-context 'main memory' and external storage — ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/packer-2023-memgpt/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MemGPT: Towards LLMs as Operating Systems</h1><p class="ssg-lede">Framed context-window management as an OS problem: the LLM manages its own memory hierarchy via self-editing function calls, paging information between in-context 'main memory' and external storage — </p><div class="ssg-body"><h2>Overview</h2>
+<p>MemGPT observed that fixed context windows make long-running conversations and large-document tasks structurally impossible, and borrowed the answer from operating systems: give the LLM a memory hierarchy — a small always-in-context core memory it can edit via function calls, plus external recall/archival storage it pages data into and out of — with an event loop and interrupts for control flow. The agent decides what to remember, revise, and retrieve, making effectively unbounded memory usable through a bounded window.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Agent memory is a first-class engineering problem in every long-running agent this catalog covers, and MemGPT is the paper that named the design space: self-editing memory, memory tiers, paging via tool calls — the vocabulary of <code>letta</code>, <code>mem0</code>, <code>zep</code>, and <code>graphiti</code> design docs</li>
+<li>The OS analogy (main memory vs external storage, interrupts) remains the clearest mental model for reasoning about what belongs in-context versus retrieved</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The self-managed memory hierarchy as an agent design pattern: memory operations (core_memory_append/replace, archival insert/search, conversation search) exposed as ordinary tool calls so the model itself performs memory management, guided by warnings as context pressure grows (the 'memory pressure interrupt'). This inverted the then-dominant framing of memory as an external RAG pipeline bolted around the model, and it is the inversion that agent-memory products adopted.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On deep-memory-retrieval and conversation-opener tasks over multi-session dialogue, MemGPT substantially outperformed fixed-context baselines including recursive-summarization approaches (paper Section 4, 2023)</li>
+<li>On document QA over corpora far exceeding the context window, MemGPT with paged retrieval matched or beat truncation and retrieval-augmented fixed-context baselines as document count scaled (2023)</li>
+<li>Nested key-value retrieval tasks showed self-directed multi-hop memory access that fixed-context agents could not perform (2023)</li>
+</ul>
+<h2>Methodology</h2>
+<p>A tiered memory: main context (system instructions + editable core memory + FIFO message queue) and external context (recall storage for full history, archival storage as a vector DB). The LLM operates in an event loop, emitting function calls for memory edits, searches, and pagination; a queue manager evicts messages to recall storage under pressure, inserting summaries and warnings. Evaluated on multi-session consistency benchmarks and scaled document-analysis QA against fixed-context and summarization baselines.</p>
+<h2>Practical Applicability</h2>
+<p>The pattern, not the artifact, is what you deploy: production agent-memory systems (Letta — the paper's own successor — plus mem0, Zep, and the memory features in agent frameworks) all implement recognizable variants of core-memory + archival tiers with model-driven writes. When designing a long-running agent, MemGPT's decomposition remains the right checklist: what is always in-context and editable, what is retrievable, who decides writes, and how is memory pressure signaled — with the known caveat that model-driven memory writes need evaluation, since models both over-write trivia and miss salient facts.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Self-managed memory inherits the model's judgment: the paper's own error analysis notes weaker models mismanage memory functions, and reliably deciding what is worth storing remains unsolved — production systems often add heuristic or learned write policies rather than trusting the agent fully. The evaluations are narrow (synthetic retrieval tasks, two domains) and predate rigorous long-horizon agent benchmarks; and expanding effective memory via paging costs tokens and latency per hop, a real trade against simply using a long-context model for mid-sized tasks.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The project became Letta, an open agent platform with persistent memory as its core primitive; the memory-tier pattern reappears across <code>mem0</code>, <code>zep</code>/<code>graphiti</code> (temporal knowledge graphs), and agent-framework memory modules. Academic follow-ups on agentic memory (e.g. memory benchmarks like LoCoMo, and graph-structured agent memory such as MRAgent) treat MemGPT as the canonical baseline.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The founding paper for the agent-memory sub-area this catalog covers through <code>letta</code>, <code>mem0</code>, <code>zep</code>, <code>graphiti</code>, and <code>cognee</code> (projects/data-and-retrieval and agent-systems); complements retrieval-centric entries (<code>karpukhin-2020-dpr</code>, <code>edge-2024-graphrag</code>) by moving the write path, not just the read path, under model control. See also <code>ji-2026-mragent</code> (same phase) for a recent graph-memory successor.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2310.08560" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2310.08560" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/letta-ai/letta" rel="noopener noreferrer nofollow" target="_blank">Code</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

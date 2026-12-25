@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kokoro TTS · AI Arsenal</title>
+    <meta name="description" content="82M-parameter open TTS that punches far above its size — Apache-2.0 weights, near-instant CPU-capable synthesis, and browser/edge deployment via ONNX" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/kokoro/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Kokoro TTS · AI Arsenal">
+    <meta property="og:description" content="82M-parameter open TTS that punches far above its size — Apache-2.0 weights, near-instant CPU-capable synthesis, and browser/edge deployment via ONNX">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/kokoro/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Kokoro TTS · AI Arsenal">
+    <meta name="twitter:description" content="82M-parameter open TTS that punches far above its size — Apache-2.0 weights, near-instant CPU-capable synthesis, and browser/edge deployment via ONNX">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kokoro TTS · AI Arsenal","description":"82M-parameter open TTS that punches far above its size — Apache-2.0 weights, near-instant CPU-capable synthesis, and browser/edge deployment via ONNX","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/kokoro/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Kokoro TTS</h1><p class="ssg-lede">82M-parameter open TTS that punches far above its size — Apache-2.0 weights, near-instant CPU-capable synthesis, and browser/edge deployment via ONNX</p><div class="ssg-body"><h2>Overview</h2>
+<p>Kokoro is an 82M-parameter open-weight TTS model (StyleTTS2-lineage architecture) released under Apache-2.0 with a set of prebuilt voices across English variants and several other languages. Its defining property is the quality-per-parameter ratio: synthesis quality that ranked at or near the top of community TTS arenas from a model small enough to run real-time on CPUs, in browsers via ONNX/WASM, and on edge devices.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most TTS decisions aren't "best possible voice" but "good voice at negligible cost," and Kokoro redefined that trade-off: two orders of magnitude smaller than flagship systems at comparable perceived quality for short-form speech. Its Apache-2.0 license and ONNX portability made it the default embedded/self-hosted voice for open assistants and apps — the efficiency anchor against which larger TTS entries should be judged.</p>
+<h2>Architecture</h2>
+<p>A StyleTTS2-derived non-autoregressive pipeline: phoneme input (espeak-ng G2P via the misaki library) conditioned on per-voice style embeddings ("voicepacks"), a decoder-only acoustic path with ISTFTNet-style vocoding — no diffusion at inference, which is where the speed comes from. Distributed as PyTorch weights and community ONNX exports.</p>
+<h2>Ecosystem Position</h2>
+<p>Lineage: StyleTTS2 (architecture), trained largely on synthetic audio. It competes with peer models <code>f5-tts</code> and <code>chatterbox</code> (which add cloning) and Piper (the older edge-TTS standard it largely superseded on quality). Downstream: kokoro-onnx, kokoro-web, FastAPI wrappers, and integrations in open assistant stacks (Open WebUI-class ecosystems).</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install kokoro soundfile
+</code></pre>
+<pre><code class="language-python">from kokoro import KPipeline
+pipeline = KPipeline(lang_code="a")  # American English
+for _, _, audio in pipeline("Hello from Kokoro.", voice="af_heart"):
+    ...  # 24kHz audio chunks
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: adding spoken responses to a self-hosted assistant or app with CPU-only real-time synthesis and no licensing friction</li>
+<li><strong>Scenario</strong>: fully client-side TTS — browser reading modes, offline devices — via ONNX/WASM ports where cloud APIs aren't an option</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The quality-per-parameter outlier of open TTS: the 82M size is the capability (CPU real-time, browser-deployable, pennies to serve)</li>
+<li>Apache-2.0 weights with a clean voicepack system and a large downstream integration ecosystem</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>No cloning, fixed voices, limited expressive range — by design; pair with a cloning system when voices must be custom</li>
+<li>Single-maintainer release cadence (last repo push 2025-08); language coverage beyond English varies in quality</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>The small-fast pole of the TTS trio with <code>f5-tts</code> (cloning/quality) and <code>chatterbox</code> (production cloning); the natural voice-output stage after <code>faster-whisper</code> recognition in self-hosted voice pipelines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/hexgrad/kokoro" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://huggingface.co/hexgrad/Kokoro-82M" rel="noopener noreferrer nofollow" target="_blank">Model weights</a></li>
+<li><a href="https://huggingface.co/spaces/hexgrad/Kokoro-TTS" rel="noopener noreferrer nofollow" target="_blank">Demo Space</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOFT (Long-Context Frontiers) · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/loft/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LOFT (Long-Context Frontiers) · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/loft/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LOFT (Long-Context Frontiers) · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LOFT (Long-Context Frontiers) · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/loft/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LOFT (Long-Context Frontiers)</h1><div class="ssg-body"><h2>Overview</h2>
+<p>LOFT (Google DeepMind, 2024) asks a question long-context models make urgent: can you just put the whole corpus in the prompt and skip retrieval? It evaluates context-in retrieval, multi-hop RAG, SQL-style reasoning over structured data, and many-shot in-context learning at scales up to a million-plus tokens, and it explicitly compares this "long-context prompting" approach against specialized retrievers and RAG pipelines. The result is a grounded look at where long context genuinely substitutes for retrieval and where it does not.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures a long-context model's ability to perform retrieval- and RAG-style tasks directly from an in-context corpus, across several task types and context lengths, versus dedicated pipelines.</p>
+<p>Does not measure: serving cost/latency (which it deliberately ignores in scoring), retriever quality in isolation, or streaming/updateable corpora — the corpus is fixed in the prompt.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 6 task areas (retrieval, RAG, SQL, many-shot ICL, and more) at 32k / 128k / 1M token scales</li>
+<li><strong>Dataset URL:</strong> https://github.com/google-deepmind/loft</li>
+<li><strong>Evaluation setup:</strong> corpus placed fully in context, no external retriever; accuracy per task and per context length, compared to retrieval/RAG baselines</li>
+<li><strong>Version:</strong> 2024 release</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>task accuracy</strong> — higher is better — per-task correctness reported across context lengths</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">git clone https://github.com/google-deepmind/loft
+# follow the repo to assemble corpora at the target context length
+# run tasks with the corpus in-context; score per task and length, compare to a RAG baseline
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Million-token contexts are costly/slow — scores can be impractical to deploy</li>
+<li>In-context corpora may overlap pretraining data, aiding some tasks unfairly</li>
+<li>Highly prompt/layout sensitive</li>
+<li>RAG comparisons hinge on the chosen retrieval baseline's strength</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Always read scores against the context length and its token cost: as of <strong>2026-07-08</strong>, long-context prompting is competitive with RAG on some tasks at moderate lengths but degrades and becomes expensive at the largest scales.</li>
+<li>Per-length curves reveal where each model's effective long-context ability collapses — often well before its advertised window.</li>
+<li>A LOFT win over a weak RAG baseline is not a win over a well-tuned retriever; check the baseline.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use it to decide long-context-prompting vs. retrieval at your corpus scale</li>
+<li>Factor token cost/latency into any "replace RAG" decision</li>
+<li>Inspect per-length degradation curves</li>
+<li>Combine with RULER and an in-domain RAG eval before removing a retriever</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./ruler.md" rel="noopener noreferrer nofollow" target="_blank">RULER</a> — effective context-length capacity probe</li>
+<li><a href="./beir.md" rel="noopener noreferrer nofollow" target="_blank">BEIR</a> — retrieval-system quality across domains (the RAG side of the comparison)</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Long-context-vs-retrieval benchmark in the retrieval-rag category; directly informs the retrieval-vs-long-context tradeoff in <code>content/architectures/</code> and RAG stack choices in the Arsenal's projects.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/google-deepmind/loft" rel="noopener noreferrer nofollow" target="_blank">google-deepmind/loft repo</a></li>
+<li><a href="https://arxiv.org/abs/2406.13121" rel="noopener noreferrer nofollow" target="_blank">LOFT paper — Lee et al., 2024</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

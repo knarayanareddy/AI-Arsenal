@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>anysearch-mcp-server · AI Arsenal</title>
+    <meta name="description" content="An MCP server exposing general and vertical web search, parallel batch queries, and full-page Markdown extraction over one hosted API" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/anysearch-mcp-server/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="anysearch-mcp-server · AI Arsenal">
+    <meta property="og:description" content="An MCP server exposing general and vertical web search, parallel batch queries, and full-page Markdown extraction over one hosted API">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/anysearch-mcp-server/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="anysearch-mcp-server · AI Arsenal">
+    <meta name="twitter:description" content="An MCP server exposing general and vertical web search, parallel batch queries, and full-page Markdown extraction over one hosted API">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"anysearch-mcp-server · AI Arsenal","description":"An MCP server exposing general and vertical web search, parallel batch queries, and full-page Markdown extraction over one hosted API","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/anysearch-mcp-server/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>anysearch-mcp-server</h1><p class="ssg-lede">An MCP server exposing general and vertical web search, parallel batch queries, and full-page Markdown extraction over one hosted API</p><div class="ssg-body"><h2>Overview</h2>
+<p>The server implements four capabilities: general web search for open-ended natural-language queries, vertical domain search that returns structured results for finance, academic, security, legal, and code, parallel batch search that runs several independent queries in one call, and URL content extraction that fetches a page and returns it as Markdown. Authentication is optional, and the documented key priority order is a CLI --api_key flag or Authorization header first, then the ANYSEARCH_API_KEY environment variable, then a .env file, then anonymous access. Registration is a single POST to /v1/auth/email/register that returns a one-time plaintext key. The README is unusually explicit about failure: 409 or email_already_registered means stop and point the user at the login URL, code 42901 or a Rate limited message means honor Retry-After or back off, and a message beginning with Key creation failed means the account exists but the key does not.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether an agent should scrape and parse search results itself, pay for a managed search API, or bundle several providers behind glue code. This takes the middle path: one hosted endpoint, one MCP surface, and an anonymous tier that keeps early prototyping unblocked. The batch-search call matters more than it sounds, because the common failure of research agents is serial round trips, and the documented error taxonomy means an agent can distinguish retryable rate limits from terminal registration failures without guessing.</p>
+<h2>Architecture</h2>
+<p>A thin MCP server translates tool calls into requests to a production REST endpoint over HTTPS, returning results as text or JSON to the MCP client. Nothing is cached locally and no index is built, so response quality is entirely a function of the upstream service and its rate limits. Keys are resolved through a four-level priority chain at call time rather than stored in one place, and the server is designed to be added as a single stdio or HTTP entry in a client's MCP config. Errors surface as HTTP status, an application-level code, or a message, and the README warns explicitly not to assume every failure arrives as code -1.</p>
+<h2>Ecosystem Position</h2>
+<p>The project overlaps with Brave Search, Tavily, Exa, and Serper as a search backend an agent can call, and competes with anysearch's own hosted console as the supported path. Compared with Exa or Tavily, the differentiator is free anonymous access with vertical-domain modes rather than a metered API key requirement; compared with a local crawler stack, there is no index you own and no parse to debug. It is an alternative to writing Playwright scraping logic per target, and it complements the agent frameworks in content/projects/frameworks, which need retrieval tools but usually ship none. On the standards axis it speaks MCP rather than a bespoke plugin API, so it drops into the same client config as the other MCP servers catalogued under content/projects/data-and-retrieval.</p>
+<h2>Getting Started</h2>
+<p>Point an MCP client at the hosted endpoint; anonymous access works without a key at lower rate limits. Registering a key is one POST.</p>
+<pre><code class="language-bash">curl -s -X POST "https://api.anysearch.com/v1/auth/email/register" \
+  -H "Content-Type: application/json" \
+  -d '{"email": "you@example.com"}'
+</code></pre>
+<p>Then put the returned <code>data.api_key.key</code> into your MCP server config as an <code>Authorization: Bearer</code> value, or export it as ANYSEARCH_API_KEY.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Power a research agent: issue a natural-language question, get ranked live results instead of relying on the model's training cutoff.</li>
+<li>Compare across verticals: run a batch query across finance, academic, and legal sources in one call and read structured results.</li>
+<li>Read a specific page: hand a URL to the extraction tool and get full page content as Markdown for the model to reason over.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Anonymous tier means a prototype works before any signup, which removes the usual first blocker.</li>
+<li>Batch search collapses serial round trips into one call, the main latency win for research agents.</li>
+<li>Vertical modes return structured results for specific domains instead of general web pages.</li>
+<li>The README documents a concrete error taxonomy, so an agent can distinguish retryable rate limits from terminal failures.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Every query leaves your infrastructure to a third-party hosted API, so there is no self-hosted option and no way to keep sensitive search terms inside your own network. Anonymous access is explicitly rate-limited, and the README treats key exhaustion as a routine state you must handle, which means sustained volume needs a paid plan. Result quality and coverage are a black box: no index is published, no ranking logic is documented, and you cannot tune it. Account creation by email is a single unauthenticated POST, which some security reviews will flag even though the flow is legitimate.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This data-and-retrieval-phase entry is a retrieval surface with no index and no local storage, which places it alongside the vector stores and connectors in the sibling phase rather than among them. Its MCP transport makes it a drop-in tool for any framework in content/projects/frameworks, and it returns text rather than embeddings, so it complements content/projects/inference-engines embeddings only indirectly through whatever downstream model consumes the result.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/anysearch-ai/anysearch-mcp-server" rel="noopener noreferrer nofollow" target="_blank">Repository and MCP setup</a></li>
+<li><a href="https://www.anysearch.com" rel="noopener noreferrer nofollow" target="_blank">AnySearch service and console</a></li>
+<li><a href="https://anysearch.com/console/api-keys" rel="noopener noreferrer nofollow" target="_blank">API key console</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Skills (Addy Osmani) · AI Arsenal</title>
+    <meta name="description" content="Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/addyosmani-agent-skills/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent Skills (Addy Osmani) · AI Arsenal">
+    <meta property="og:description" content="Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/addyosmani-agent-skills/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent Skills (Addy Osmani) · AI Arsenal">
+    <meta name="twitter:description" content="Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Skills (Addy Osmani) · AI Arsenal","description":"Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/addyosmani-agent-skills/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent Skills (Addy Osmani)</h1><p class="ssg-lede">Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents</p><div class="ssg-body"><h2>Overview</h2>
+<p>This repository packages engineering process as agent-readable skills. Each skill is a directory containing a SKILL.md with concrete steps, verification gates and what the author calls anti-rationalisation tables - patterns for the excuses an agent reaches for when it wants to skip a step. The catalogue follows the delivery lifecycle: defining work through interview-me, idea-refine and spec-driven-development; planning with planning-and-task-breakdown; building with incremental-implementation, test-driven-development, context-engineering, source-driven-development, doubt-driven-development, frontend-ui-engineering and api-and-interface-design; verifying with browser-testing-with-devtools and debugging-and-error-recovery; reviewing with code-review-and-quality, code-simplification, security-and-hardening and performance-optimization; and shipping with git-workflow-and-versioning, ci-cd-and-automation, deprecation-and-migration, documentation-and-adrs, observability-and-instrumentation and shipping-and-launch. A meta-skill maps incoming work to the right workflow, and separate agent personas for code review, test engineering and security auditing apply the same content from a different stance.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision it resolves is how you make an agent's process consistent rather than dependent on which engineer is prompting it. Two people on one codebase get different quality from the same model because their instructions differ, and prompt files scattered across personal config directories are not reviewable. Putting the process in the repository as Markdown makes it a code-review artefact: a change to the test gate is a diff anyone can see. The tradeoff is that this is pure instruction, so it works only as far as the underlying model follows it, and it competes for the same context window as the code you are asking about.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Zero runtime: it is Markdown, so there is nothing to deploy, version-pin or keep alive.</li>
+<li>Two dozen skills map onto a real delivery lifecycle rather than a grab-bag of prompts, and each carries verification gates rather than vague advice.</li>
+<li>Works across the major harnesses through a single npx installer plus native plugin paths for the most-used ones.</li>
+<li>MIT licensed and explicitly reusable, with a documented comparison against the two main alternatives.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>There is no executable core. Each skill is a Markdown document under skills/ with front matter that names it and describes when to use it, and the harness decides when to load one - either because the user invoked a slash command or because the described task matches. A using-agent-skills meta-skill sits above the rest and maps a request to the correct workflow, which is how activation works without every skill sitting in the prompt at once. Alongside them, agents/ holds persona definitions that shift stance rather than procedure: a senior staff engineer for review, a QA specialist for test strategy, a security engineer for threat modelling. Installation is either a native plugin per harness - a marketplace manifest for Claude Code, a plugin.json path for Codex, agy plugin install for Antigravity, gemini skills install for the Gemini CLI - or a generic npx skills add that writes into a target agent's skills directory. Native installs carry the repository's references/ directory; the single-skill path does not.</p>
+<h2>Getting Started</h2>
+<p>The generic installer covers seventy-plus agents in one command; browse before you commit to the full set:</p>
+<pre><code class="language-bash">npx skills add addyosmani/agent-skills --list
+npx skills add addyosmani/agent-skills
+</code></pre>
+<p>On Claude Code the native marketplace path is <code>/plugin marketplace add addyosmani/agent-skills</code> followed by <code>/plugin install agent-skills@addy-agent-skills</code>; if the marketplace clone fails over SSH, add your key or pass the full HTTPS URL to force HTTPS cloning.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Standardise a team workflow: install the lifecycle pack into every contributor's agent so everyone gets the same spec, test and review gates from a checked-in file.</li>
+<li>Fix a specific failure mode: pull just the one skill that addresses it, such as debugging-and-error-recovery for a flaky suite or code-simplification for a module nobody can maintain.</li>
+<li>Run a review pass with a persona: invoke the code-reviewer or security-auditor agent definition so the same checklist is applied with the appropriate seniority framing.</li>
+</ol>
+<h2>Strengths</h2>
+<p>It competes with Superpowers and with Matt Pocock's skills, and the repository is candid enough to ship a side-by-side comparison of all three rather than claiming a monopoly. It also overlaps with the ad-hoc prompt-file and rules-file conventions every coding agent already supports: this is the same mechanism as a .cursorrules file or a CLAUDE.md, formalised and made large. Compared with content/projects/frameworks entries such as langgraph or crewai, this is not a framework at all - it supplies no loop, no tool interface and no state, only the written workflow a harness you already run will follow. It complements the coding-agent tools in content/tools/dx-and-tooling, including aider and the agenta workspace, by setting expectations for how they should be driven.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The fundamental limitation is that instructions are not enforcement. Nothing here stops an agent from skipping a gate, and a weaker model will follow the workflow less reliably than a stronger one, so quality gains vary with the model you pair it with. Token cost is real: each activated skill occupies context, and the full lifecycle pack is not something to load into every conversation. The portability gap the README documents is the sharpest practical problem - a per-skill install omits the repository-level references directory, so shared checklists become unreachable and a skill degrades rather than fails loudly. Each agent also has a slightly different install shape, so maintaining an installation across a mixed fleet is a recurring chore. And because the content is a snapshot of one engineer's process, adopting it wholesale means adopting their opinions about change size, commit granularity and review standards.</p>
+<h2>Integration Patterns</h2>
+<p>This sits in content/tools/dx-and-tooling as the process layer rather than a tool with a binary. It is the natural companion to the coding agents in the same phase, and to agenta in particular, whose permission tiers and background agents supply the runtime these skills assume exists. For the agent frameworks in content/projects/frameworks, contrast a written workflow against a programmatic orchestration graph; for anything you then need to serve, the serving layer lives in content/projects/inference-engines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/addyosmani/agent-skills" rel="noopener noreferrer nofollow" target="_blank">GitHub — addyosmani/agent-skills</a></li>
+<li><a href="https://github.com/addyosmani/agent-skills/blob/main/docs/comparison.md" rel="noopener noreferrer nofollow" target="_blank">Comparison against Superpowers and Matt Pocock's skills</a></li>
+<li><a href="https://github.com/addyosmani/agent-skills/blob/main/docs/adoption-guide.md" rel="noopener noreferrer nofollow" target="_blank">Adoption guide for greenfield and existing codebases</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Turns an engineer's quality process into version-controlled markdown any coding agent loads on demand, so the workflow travels with the repository instead of living in one person's habits.</p>
+</div></article></div>
+  </body>
+</html>

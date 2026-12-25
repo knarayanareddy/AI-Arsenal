@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale · AI Arsenal</title>
+    <meta name="description" content="Splits an image into fixed patches, embeds them like tokens, and feeds them to a plain Transformer encoder -- shows that with enough pretraining data a convolution-free model matches or beats CNNs on " />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/dosovitskiy-2020-vit/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale · AI Arsenal">
+    <meta property="og:description" content="Splits an image into fixed patches, embeds them like tokens, and feeds them to a plain Transformer encoder -- shows that with enough pretraining data a convolution-free model matches or beats CNNs on ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/dosovitskiy-2020-vit/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale · AI Arsenal">
+    <meta name="twitter:description" content="Splits an image into fixed patches, embeds them like tokens, and feeds them to a plain Transformer encoder -- shows that with enough pretraining data a convolution-free model matches or beats CNNs on ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale · AI Arsenal","description":"Splits an image into fixed patches, embeds them like tokens, and feeds them to a plain Transformer encoder -- shows that with enough pretraining data a convolution-free model matches or beats CNNs on ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/dosovitskiy-2020-vit/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</h1><p class="ssg-lede">Splits an image into fixed patches, embeds them like tokens, and feeds them to a plain Transformer encoder -- shows that with enough pretraining data a convolution-free model matches or beats CNNs on </p><div class="ssg-body"><h2>Overview</h2>
+<p>The Vision Transformer (ViT) showed that the Transformer architecture, dominant in NLP, transfers to computer vision with almost no changes. An image is cut into fixed-size patches (e.g. 16x16), each patch is linearly embedded into a token, position embeddings are added, and the sequence is processed by a standard Transformer encoder — no convolutions. With large-scale pretraining, ViT matches or beats the best CNNs.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is the foundational bridge that made "Transformers everywhere" real: modern multimodal models (CLIP, LLaVA, the vision towers in VLMs this catalog documents) rely on ViT-style patch encoders. Understanding ViT explains how images enter today's LLM stacks.</li>
+<li><code>practical_applicability: high</code> because ViT backbones are the default vision encoder in current multimodal pipelines, not just a historical result.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>CNNs bake in strong image priors (locality, translation equivariance) that were assumed necessary for vision. ViT's contribution is showing those priors are <em>replaceable by data</em>: a near-pure Transformer with only patch-embedding structure underperforms CNNs on mid-sized datasets but overtakes them once pretrained on very large corpora (JFT-300M scale). The mechanism is that self-attention over patches learns global relationships directly, and scale supplies the priors that architecture no longer encodes.</p>
+<h2>Key Results</h2>
+<ul>
+<li>ViT pretrained on large data matched or exceeded contemporary CNN state of the art on ImageNet and transfer benchmarks at lower pretraining compute (specific numbers should be read from the paper directly)</li>
+<li>Made explicit the data-scale threshold: below it CNNs win (their inductive bias helps); above it ViT wins (attention + data generalizes better)</li>
+</ul>
+<p>The reported gains should be read with their baseline and variance in view in the foundational phase; with <code>dosovitskiy-2020-vit</code>, <code>title</code>, <code>image</code>: a delta inside the run-to-run spread of the baseline is not evidence of an improvement.</p>
+<h2>Methodology</h2>
+<p>Patchify the image, flatten and linearly project each patch to a token, prepend a learnable [class] token, add position embeddings, run a standard Transformer encoder, and classify from the [class] token representation. Pretrain supervised on a large image dataset, then fine-tune at higher resolution on downstream tasks.</p>
+<h2>Practical Applicability</h2>
+<p>If you build multimodal systems, the applicable takeaway is architectural: image inputs are tokenized into patch embeddings and fused with text through attention — this is why VLMs pair a ViT encoder with an LLM via a projector. The failure mode to remember is data hunger: ViT-from-scratch on small datasets underperforms a CNN, so you use pretrained ViT backbones rather than training your own.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>Plain ViT is data- and compute-hungry to train from scratch and lacks CNN locality priors, which later work (DeiT's distillation, Swin's hierarchical windows, hybrid conv-ViT models) addressed for smaller-data regimes. Quadratic attention cost also limits native high-resolution inputs. ViT is foundational, not the final word — treat it as the base pattern that many variants refine.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Official code and weights are released (google-research/vision_transformer) and ViT has been reproduced and re-implemented across every major framework, making it one of the most independently validated vision results. Direct descendants include DeiT, Swin Transformer, BEiT/MAE (self-supervised ViT), and the vision encoders inside CLIP and modern VLMs.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Foundational context for this catalog's multimodal models — <code>radford-2021-clip</code>, <code>liu-2023-llava</code>, and the VLM <code>minicpm-v</code> project all build on ViT-style patch encoding. Read alongside <code>vaswani-2017-attention</code> (the Transformer this adapts) to see the architecture generalize from text to vision.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2010.11929" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2010.11929" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/google-research/vision_transformer" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

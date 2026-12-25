@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvokeAI · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 creative engine for Stable Diffusion with a managed asset database, board, and metadata stored per generation" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/invoke-ai-invokeai/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="InvokeAI · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 creative engine for Stable Diffusion with a managed asset database, board, and metadata stored per generation">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/invoke-ai-invokeai/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="InvokeAI · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 creative engine for Stable Diffusion with a managed asset database, board, and metadata stored per generation">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"InvokeAI · AI Arsenal","description":"Apache-2.0 creative engine for Stable Diffusion with a managed asset database, board, and metadata stored per generation","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/invoke-ai-invokeai/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>InvokeAI</h1><p class="ssg-lede">Apache-2.0 creative engine for Stable Diffusion with a managed asset database, board, and metadata stored per generation</p><div class="ssg-body"><h2>Overview</h2>
+<p>InvokeAI is a creative application for Stable Diffusion and related models, with the distinguishing feature that it treats an image as a versioned artifact rather than a file. Every generation is written to an asset database with its prompt, negative prompt, seed, sampler, steps, guidance, model, and any ControlNet or IPAdapter conditioning attached, and each image can be placed on boards, tagged, and rated. The generation UI presents a curated set of controls - txt2img, img2img, inpainting, outpainting - with a gallery-driven workflow where selecting a result seeds the next generation from its settings, so iterating is a sequence of related assets rather than re-typed parameters. The same settings export as a workflow file that the backend can execute outside the UI, and an API exposes generation and asset operations for pipeline integration. A node-based canvas exists for more complex compositions, and the backend does model management, including loading, memory-aware swapping, and low-VRAM configuration.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision InvokeAI resolves is that image generation is a process with history, not a prompt box. Anyone who has made more than a few hundred images knows the real questions: which one of these six was good, what were the exact settings, and can I get it again. Tools that write a PNG lose that, while an asset database with per-generation metadata makes the work searchable, comparable, and reproducible, and the gallery-driven workflow turns a good result into the starting point of the next one rather than a lucky output to re-derive. The second decision is a middle ground in interface complexity: a curated set of controls and presets rather than a free-form graph, which is why non-specialists can produce repeatable work, while the node canvas is there when composition demands it. The cost is the database and the app in the loop, which is more to run than a bare UI and more overhead per request than a headless sampler.</p>
+<h2>Architecture</h2>
+<p>The application is a Python backend with a web front end and a local database. The backend owns model management: a model manager loads checkpoints, VAEs, LoRAs, and ControlNet models from configured directories, keeps them resident according to available VRAM, and can swap or offload under a low-memory configuration, which is what makes SDXL-scale workflows runnable on a single consumer card. The generation service builds a pipeline from the selected base model plus its textual inversion embeddings, LoRA weights, ControlNet guidance images, and IPAdapter reference images, then runs the diffusion sampling loop with the chosen scheduler, seed, and step count, decoding latents through the VAE. Rather than only returning pixels, the service persists an asset record holding the image plus the full generation configuration and provenance, and the asset API exposes create, update, and query operations. The front end consumes those APIs, so the gallery, boards, and workflow state are views over the database rather than over files on disk. A node-graph layer composes the same primitives as a directed graph for compositions that exceed the single-form UI, and workflow definitions are serializable so a run can be reproduced from a file, from the UI, or from an API call. An API key mechanism and a separate API surface exist for pipeline integration, and the front end is a bundled web application served by the backend.</p>
+<h2>Ecosystem Position</h2>
+<p>InvokeAI competes with the graph-oriented entry in this batch and with the minimal-form entry in this batch for desktop image generation, and compared with the node graph it wins on asset management, metadata, and a curated workflow while losing on free-form composition control; compared with the minimal form it is the opposite - more surface, much more provenance. It overlaps with cloud generation services on the model side rather than the interface side, since the local model is the differentiator, and it is an alternative to calling a hosted image API when the images cannot leave your infrastructure. It is rather than a model training stack: the fine-tuning entries in content/projects/training-and-alignment/ are where you would adapt a checkpoint, and this consumes the result. It complements the document and OCR entries in content/projects/data-and-retrieval/ on the input side when you condition on a reference image, and the video-generation tooling in the Arsenal's multimodal surface is the extension for temporal output. The practical comparison to bring to a decision is provenance: if the metadata does not matter, the minimal form is faster to start; if it does, an asset database is not optional.</p>
+<h2>Getting Started</h2>
+<p>Install the launcher for your platform, or run the backend directly and open the web UI:</p>
+<pre><code class="language-bash">python3 -m venv invokeai
+source invokeai/bin/activate
+python3 -m pip install InvokeAI
+invokeai-web
+</code></pre>
+<p>Place checkpoints in the models directory, pick one in the model manager, and use the gallery to iterate; export a workflow file or call the API to reproduce a result outside the UI.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>A production image workflow where every output is versioned with prompt, seed, sampler, and model, so a good result can be found and reproduced months later.</li>
+<li>Delegating generation to designers who need a curated UI with presets rather than a node graph, while the underlying settings remain reproducible and exportable.</li>
+<li>Integrating generation into an automated pipeline through the API, using an exported workflow file so the same artifact can be produced headlessly and verified against the UI run.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Every generation persisted with full provenance - prompt, seed, sampler, steps, guidance, model, and conditioning - which is what makes results findable and reproducible.</li>
+<li>Boards, tags, and a gallery-driven workflow where selecting an image seeds the next generation from its exact settings.</li>
+<li>Memory-aware model management and a low-VRAM configuration, so SDXL-scale work is feasible on a single consumer GPU.</li>
+<li>Apache-2.0 licensing with a documented API and serializable workflows, so integration and automation do not require driving the UI.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The application stack - Python backend, database, web front end - is meaningfully heavier than a bare sampler, which shows up in startup time and per-request overhead, and it is a creative tool first, so a bulk unattended generation job pays overhead it does not need. The model ecosystem is the open one: checkpoints, LoRAs, and ControlNets carry their own licenses and quality varies, so the platform being Apache-2.0 does not make your outputs unambiguously clear. Node-graph composition is available but is not where the project invests most, so a genuinely complex pipeline is easier in the graph-oriented tool. Frontend and model-release compatibility produces upgrade friction, and the API surface is versioned loosely, so pipeline integrations need pinning. And a creative UI optimized for a person iterating on images is the wrong ergonomics for a headless batch service with a throughput target.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The provenance-first image generation entry for the Arsenal, sitting alongside the graph-oriented and minimal-form entries in this batch as the asset-managed point on a spectrum from maximum composition control to minimum interface. The checkpoints it runs come from content/projects/foundation-models/ and their adaptation recipes live in content/projects/training-and-alignment/, so the training entry is the upstream of a custom LoRA you would load here. It is a sibling of the video-generation tooling in the same multimodal surface. In content/projects/agent-systems/ it is the visual tool an agent would call for generation tasks, and in content/projects/data-and-retrieval/ the document and image parsing entries are the counterpart for understanding images rather than making them. Choose it when reproducibility and asset management matter; choose the graph interface when composition control does.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/invoke-ai/InvokeAI" rel="noopener noreferrer nofollow" target="_blank">GitHub — invoke-ai/InvokeAI</a></li>
+<li><a href="https://invoke-ai.github.io/InvokeAI/" rel="noopener noreferrer nofollow" target="_blank">InvokeAI documentation</a></li>
+<li><a href="https://invoke-ai.github.io/InvokeAI/" rel="noopener noreferrer nofollow" target="_blank">Invocation and configuration reference</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (28,309 stars, last commit 2026-09-27, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

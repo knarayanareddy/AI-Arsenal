@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenViking · AI Arsenal</title>
+    <meta name="description" content="Self-evolving context database that organizes agent knowledge, memory, and skills as an inspectable virtual filesystem" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/openviking/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenViking · AI Arsenal">
+    <meta property="og:description" content="Self-evolving context database that organizes agent knowledge, memory, and skills as an inspectable virtual filesystem">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/openviking/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenViking · AI Arsenal">
+    <meta name="twitter:description" content="Self-evolving context database that organizes agent knowledge, memory, and skills as an inspectable virtual filesystem">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenViking · AI Arsenal","description":"Self-evolving context database that organizes agent knowledge, memory, and skills as an inspectable virtual filesystem","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/openviking/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenViking</h1><p class="ssg-lede">Self-evolving context database that organizes agent knowledge, memory, and skills as an inspectable virtual filesystem</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenViking is an open-source context database for AI agents from Volcengine. Its README describes one filesystem for everything an agent knows: knowledge, memory, and skills. Instead of an opaque embedding store, OpenViking organizes context under a <code>viking://</code> virtual filesystem so agents can navigate with <code>ls</code>, <code>tree</code>, <code>read</code>, <code>write</code>, and <code>grep</code>, and people can inspect or edit what the agent knows. Directories carry generated summaries so an agent can scan before reading.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It proposes a concrete alternative to black-box memory: filesystem navigation with human-inspectable context.</li>
+<li>Combining knowledge, memory, and skills in one store simplifies an agent's context model.</li>
+<li>It ships a CLI, Studio UI, Python package, and deployment guidance, making the design testable rather than only conceptual.</li>
+</ul>
+<h2>Architecture</h2>
+<p>OpenViking presents context as a virtual filesystem tree and backs it with storage and retrieval services. Each directory has generated summaries so an agent can scan structure and choose what to read; resources hold documents and knowledge, while other paths hold memory and skills. A Python package, CLI, and Web Studio expose the same tree, and the repository documents self-hosted and production deployment paths, plus commercial editions and research links. The summaries and retrieval layer are model-assisted, so storage updates, summary freshness, and access control matter as much as the file interface.</p>
+<h2>Ecosystem Position</h2>
+<p>OpenViking overlaps Basic Memory and Hindsight on agent context, but it is a context database with virtual filesystem semantics rather than Markdown files on disk or a retain/recall API. Compared with a vector database, it adds a navigable structure and summaries; compared with a plain file-based memory, it adds generated summaries and retrieval services. It is not a general document parser or RAG pipeline, and AGPL-3.0 plus commercial editions distinguish its licensing from MIT memory tools.</p>
+<h2>Getting Started</h2>
+<p>Install the Python package with <code>pip install "openviking[bot]"</code>, or run the self-hosted Studio and CLI from the repository. Create a context tree, add documents or memory, then inspect it with CLI commands and ask an agent to navigate directories. The README links Studio demo, production deployment, and agent integration notes; start with a small tree and check generated summaries for accuracy.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Inspectable agent memory</strong>: store memories and project knowledge in a tree that developers can browse and correct.</li>
+<li><strong>Skill and knowledge routing</strong>: let an agent scan directory summaries and load only the relevant skill or document.</li>
+<li><strong>Shared context layer</strong>: run one context database for multiple agents or applications through the service API.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Human-readable virtual filesystem semantics for agent knowledge, memory, and skills.</li>
+<li>Generated directory summaries help agents navigate without loading everything.</li>
+<li>Active organization-backed project with CLI, Studio UI, Python package, and deployment docs.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Summaries are model-generated and can drift from underlying content; stale or wrong summaries can route an agent to the wrong directory, so regeneration and validation are needed.</li>
+<li>The project is young and fast-moving, with AGPL-3.0 terms and separate commercial editions; licensing and feature parity must be checked before production adoption.</li>
+<li>No end-to-end context store was run for this entry, and README performance or self-evolving claims are not independently verified; secure the service and test access boundaries with sensitive data.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>OpenViking belongs in the data-and-retrieval phase as an agent context database beside Basic Memory and Hindsight. Read it when the design question is how to organize and inspect knowledge, memory, and skills together, not when choosing a vector index. It complements observability and evaluation entries because context quality needs inspection and tests.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/volcengine/OpenViking" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://openviking.ai" rel="noopener noreferrer nofollow" target="_blank">OpenViking website</a></li>
+<li><a href="https://studio.openviking.ai" rel="noopener noreferrer nofollow" target="_blank">OpenViking Studio</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

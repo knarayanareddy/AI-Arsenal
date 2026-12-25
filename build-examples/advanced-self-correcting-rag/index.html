@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Self-Correcting RAG · AI Arsenal</title>
+    <meta name="description" content="A RAG pipeline that grades retrieved context, rewrites the query on insufficient evidence, and falls back honestly after bounded retries" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/build-examples/advanced-self-correcting-rag/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Self-Correcting RAG · AI Arsenal">
+    <meta property="og:description" content="A RAG pipeline that grades retrieved context, rewrites the query on insufficient evidence, and falls back honestly after bounded retries">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/build-examples/advanced-self-correcting-rag/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Self-Correcting RAG · AI Arsenal">
+    <meta name="twitter:description" content="A RAG pipeline that grades retrieved context, rewrites the query on insufficient evidence, and falls back honestly after bounded retries">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Self-Correcting RAG · AI Arsenal","description":"A RAG pipeline that grades retrieved context, rewrites the query on insufficient evidence, and falls back honestly after bounded retries","url":"https://knarayanareddy.github.io/AI-Arsenal/build-examples/advanced-self-correcting-rag/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Self-Correcting RAG</h1><p class="ssg-lede">A RAG pipeline that grades retrieved context, rewrites the query on insufficient evidence, and falls back honestly after bounded retries</p><div class="ssg-body"><h2>What You're Building</h2>
+<p>A RAG workflow that retrieves context, grades whether that context can actually answer the question, rewrites the query and retries when the grade fails, and only generates an answer once the grade passes — falling back to an honest "insufficient evidence" response after a bounded number of retries rather than looping forever or generating an ungrounded answer. This extends <a href="../rag-systems/intermediate-production-rag-api.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG API</a> by inserting a grade-and-retry loop between retrieval and generation.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>[ ] <a href="../rag-systems/intermediate-production-rag-api.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG API</a> working already — this build adds a correction loop on top of that retrieval pipeline</li>
+<li>[ ] A set of golden questions with known evidence, so you can measure whether the grader is actually improving answer quality rather than just adding latency</li>
+<li>[ ] A defined failure policy — what exactly the system says when it truly cannot find sufficient evidence, decided before you write the fallback node</li>
+<li>[ ] A max retry count and a latency budget, since every retry adds a full retrieval+grading round trip</li>
+</ul>
+<h2>Architecture Overview</h2>
+<pre><code class="language-mermaid">flowchart TD
+    Q[Question] --&gt; RET[Retrieve]
+    RET --&gt; GRADE{Context sufficient?}
+    GRADE --&gt;|Yes| GEN[Generate answer]
+    GRADE --&gt;|No, retries remain| REWRITE[Rewrite query]
+    REWRITE --&gt; RET
+    GRADE --&gt;|No, retries exhausted| FALLBACK[Insufficient-evidence response]
+    GEN --&gt; OUT[Answer + citations]
+    FALLBACK --&gt; OUT
+</code></pre>
+<h2>Implementation</h2>
+<h3>1. Install pinned dependencies</h3>
+<pre><code class="language-bash">pip install "langgraph==1.2.7" "langchain-openai==1.0.5"
+</code></pre>
+<h3>2. Define state and the retrieve/grade/rewrite/generate nodes</h3>
+<pre><code class="language-python"># rag_graph.py
+import os
+from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
+from langchain_openai import ChatOpenAI
+from retriever import retrieve as qdrant_retrieve  # from Production RAG API
+
+MAX_RETRIES = 2
+model = ChatOpenAI(model="gpt-4o-mini", api_key=os.environ["OPENAI_API_KEY"])
+
+
+class RAGState(TypedDict):
+    question: str
+    query: str
+    retrieved: list[str]
+    sufficient: bool
+    retry_count: int
+    answer: str
+
+
+def retrieve(state: RAGState) -&gt; dict:
+    results = qdrant_retrieve(state["query"], tenant_id="default")
+    return {"retrieved": [r.payload["text"] for r in results]}
+
+
+def grade(state: RAGState) -&gt; dict:
+    if not state["retrieved"]:
+        return {"sufficient": False}
+    response = model.invoke(
+        f"Question: {state['question']}\nRetrieved context: {state['retrieved']}\n"
+        f"Does this context contain enough information to answer confidently? Answer only YES or NO."
+    )
+    return {"sufficient": response.content.strip().upper().startswith("YES")}
+
+
+def rewrite_query(state: RAGState) -&gt; dict:
+    response = model.invoke(
+        f"The search query '{state['query']}' did not return sufficient results for the "
+        f"question '{state['question']}'. Rewrite it to be more specific or use different terms."
+    )
+    return {"query": response.content.strip(), "retry_count": state["retry_count"] + 1}
+
+
+def generate(state: RAGState) -&gt; dict:
+    response = model.invoke(
+        f"Answer using only this context: {state['retrieved']}\nQuestion: {state['question']}"
+    )
+    return {"answer": response.content}
+
+
+def fallback(state: RAGState) -&gt; dict:
+    return {"answer": "I don't have sufficient evidence in the indexed documents to answer this confidently."}
+
+
+def route_after_grade(state: RAGState) -&gt; str:
+    if state["sufficient"]:
+        return "generate"
+    if state["retry_count"] &gt;= MAX_RETRIES:
+        return "fallback"
+    return "rewrite_query"
+</code></pre>
+<h3>3. Wire the graph</h3>
+<pre><code class="language-python"># build_graph.py
+from langgraph.graph import StateGraph, START, END
+from rag_graph import RAGState, retrieve, grade, rewrite_query, generate, fallback, route_after_grade
+
+graph = StateGraph(RAGState)
+graph.add_node("retrieve", retrieve)
+graph.add_node("grade", grade)
+graph.add_node("rewrite_query", rewrite_query)
+graph.add_node("generate", generate)
+graph.add_node("fallback", fallback)
+graph.add_edge(START, "retrieve")
+graph.add_edge("retrieve", "grade")
+graph.add_conditional_edges("grade", route_after_grade, {"generate": "generate", "rewrite_query": "rewrite_query", "fallback": "fallback"})
+graph.add_edge("rewrite_query", "retrieve")
+graph.add_edge("generate", END)
+graph.add_edge("fallback", END)
+
+app = graph.compile()
+
+if __name__ == "__main__":
+    result = app.invoke({
+        "question": "How many vacation days do employees get?",
+        "query": "How many vacation days do employees get?",
+        "retrieved": [], "sufficient": False, "retry_count": 0, "answer": "",
+    })
+    print("Retries used:", result["retry_count"])
+    print("Answer:", result["answer"])
+</code></pre>
+<h2>Verify It Worked</h2>
+<p>The grade→retry→generate/fallback control flow was verified directly in this sandbox against a tiny fake corpus and fake grader, across three realistic scenarios:</p>
+<pre><code>Test 1 (query matches immediately):   answer generated, 0 retries used
+Test 2 (vague query, needs rewrite):  fell back after 2 retries -- see What Can Go Wrong
+Test 3 (no matching evidence exists): fell back after 2 retries, correctly
+</code></pre>
+<p>A working build should show: for a question with clearly indexed evidence, <code>retry_count == 0</code> and a generated answer; for a question with no indexed evidence at all, a fallback response after exactly <code>MAX_RETRIES</code> retries, never an infinite loop and never a confidently-worded hallucination.</p>
+<h2>What Can Go Wrong</h2>
+<ul>
+<li><strong>Query rewriting does not guarantee improved retrieval — and this was directly observed, not theoretical.</strong> In this build's own verification run, rewriting "how much time off" by appending a generic term did not surface the vacation-policy document (which uses the word "vacation," not "time off"), so the system correctly exhausted its retries and fell back rather than hallucinating — but a better rewrite strategy (synonym expansion, HyDE) would have succeeded on the first retry. Measure your rewrite strategy's actual hit-rate improvement on a golden set; don't assume it works.</li>
+<li><strong>A bad grader can block good answers just as easily as a good grader blocks bad ones.</strong> If <code>grade()</code> is miscalibrated toward "insufficient," you will burn retry budget and eventually show a false "insufficient evidence" fallback for questions the corpus could have actually answered on the first retrieval — always evaluate the grader's own precision/recall against a labeled set before trusting it in production.</li>
+<li><strong>Every retry doubles latency and cost roughly linearly</strong> — a <code>MAX_RETRIES=2</code> policy means a worst-case question can trigger 3 full retrieve+grade cycles plus generation, which is very different from this build's baseline latency. Set the retry budget based on your actual latency SLA, not an arbitrary default.</li>
+<li><strong>The fallback response must be explicitly product-approved</strong>, not just "whatever seemed reasonable to write here" — "insufficient evidence" is a specific product decision (do you suggest contacting a human? do you show partial evidence anyway?) with real UX consequences.</li>
+<li><strong>Not tracing every retry's grade decision and rewritten query makes this system nearly impossible to debug in production</strong> — without that trace, a spike in fallback responses looks identical whether the cause is a genuinely-uncovered topic, a broken retriever, or a miscalibrated grader.</li>
+</ul>
+<h2>Cost</h2>
+<p>Baseline cost matches <a href="../rag-systems/intermediate-production-rag-api.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG API</a> (~$0.005-0.02/query) plus one grading call per retrieval attempt and one rewrite call per retry — with <code>MAX_RETRIES=2</code>, worst case is roughly 3-4x the baseline generation cost, or ~$0.01-0.08 per question depending on how often retries actually trigger.</p>
+<h2>Extensions</h2>
+<p>Replace the LLM-based grader with a cheaper, faster classifier (even a smaller model, per <a href="../../tips-and-tricks/cost-and-performance/route-simple-tasks-to-smaller-models.md" rel="noopener noreferrer nofollow" target="_blank">Route Simple Tasks to Smaller Models</a>) once you've validated what "sufficient context" looks like on your golden set — grading doesn't need frontier-model reasoning. Track fallback rate as a first-class production metric; a rising fallback rate is an early signal of either corpus coverage gaps or retriever regressions, and is cheaper to monitor than waiting for user complaints.</p>
+<h2>Related Entries</h2>
+<ul>
+<li>Decision tree: <a href="../../architectures/system-design/rag-vs-fine-tuning.md" rel="noopener noreferrer nofollow" target="_blank">RAG vs Fine-Tuning</a></li>
+<li>Framework: <a href="../../projects/frameworks/langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a></li>
+<li>Evaluation: <a href="../../projects/benchmarks-and-evals/ragas-rag-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">RAGAS</a></li>
+<li>Tip: <a href="../../tips-and-tricks/rag-and-retrieval/prefer-reranking-before-rechunking.md" rel="noopener noreferrer nofollow" target="_blank">Add a Reranker Before Changing Your Chunking Strategy</a></li>
+<li>Tip: <a href="../../tips-and-tricks/rag-and-retrieval/use-query-rewriting-for-vague-questions.md" rel="noopener noreferrer nofollow" target="_blank">Rewrite Vague Queries Before Embedding Them</a></li>
+<li>Extends: <a href="../rag-systems/intermediate-production-rag-api.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG API</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

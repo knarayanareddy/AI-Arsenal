@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zep · AI Arsenal</title>
+    <meta name="description" content="Zep Cloud's examples and integration packages for temporal knowledge-graph agent memory, with the OSS engine in Graphiti" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/zep/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Zep · AI Arsenal">
+    <meta property="og:description" content="Zep Cloud's examples and integration packages for temporal knowledge-graph agent memory, with the OSS engine in Graphiti">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/zep/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Zep · AI Arsenal">
+    <meta name="twitter:description" content="Zep Cloud's examples and integration packages for temporal knowledge-graph agent memory, with the OSS engine in Graphiti">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Zep · AI Arsenal","description":"Zep Cloud's examples and integration packages for temporal knowledge-graph agent memory, with the OSS engine in Graphiti","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/zep/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Zep</h1><p class="ssg-lede">Zep Cloud's examples and integration packages for temporal knowledge-graph agent memory, with the OSS engine in Graphiti</p><div class="ssg-body"><h2>Overview</h2>
+<p>The zep repository is explicitly not the product: it holds example code, framework integrations and tooling for building agent memory on Zep Cloud, with official SDKs published separately as zep-cloud for Python, the npm package for TypeScript and zep-go/v3 for Go. Contents include examples across three languages, independently released integration packages, a zep-ingest bulk pipeline for Slack, documents, email, JSON or CSV and fact triples, default ontology definitions, agent plugins for Claude Code, Codex and Cursor, memory benchmarks for LoCoMo and LongMemEval, and a zep-eval-harness. The underlying open-source temporal knowledge graph framework is Graphiti.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision it addresses is how to structure memory so that time is a first-class dimension. Vector search over messages answers what was said; a temporal knowledge graph records what was true, when it became true and what superseded it, which is the difference between a support agent recalling a customer's address and recalling the address they moved from. This repository is where you see that model expressed as runnable integrations against frameworks you already use.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Temporal validity intervals let a system answer questions about past and current state instead of only nearest text.</li>
+<li>Integration packages cover Google ADK, LangGraph, CrewAI, AutoGen, AG2, Pydantic AI, Strands, Mastra and the Vercel AI SDK, releasing independently.</li>
+<li>Bulk ingestion beyond chat history, including Slack, documents, email and fact triples, which most memory layers do not handle.</li>
+<li>The open-source engine is available separately as Graphiti, so the graph approach is inspectable outside the managed tier.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Ingestion extracts entities and relationships into a temporal knowledge graph, where edges carry validity intervals so superseded facts are still retrievable with their timestamps. The zep-ingest pipeline bulk-loads Slack, documents, email and structured records, and default ontology definitions constrain what entity types the graph accepts. Retrieval queries traverse that graph rather than ranking message chunks. Framework integration packages wrap a small client against Zep Cloud and release independently, with Go, Python and TypeScript coverage per framework.</p>
+<h2>Getting Started</h2>
+<p>The official SDKs are separate packages, one per language:</p>
+<pre><code class="language-bash">pip install zep-cloud
+</code></pre>
+<pre><code class="language-bash">npm install @getzep/zep-cloud
+</code></pre>
+<p>Zep Cloud itself is a signup at getzep.com; this repository supplies the examples and integrations you build against.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Customer-support memory where an answer depends on when a fact changed, which the temporal validity intervals on graph edges are built for.</li>
+<li>Bulk agent onboarding: load months of Slack, documents, email or CSV through zep-ingest rather than replaying conversations one turn at a time.</li>
+<li>Framework evaluation: run LoCoMo and LongMemEval through zep-eval-harness to compare graph retrieval against a vector baseline on your own data shape.</li>
+</ol>
+<h2>Strengths</h2>
+<p>It competes with mem0 and Letta in agent memory, and the axis is explicitness: Zep's temporal knowledge graph makes relationships and validity intervals first-class, while mem0's approach is embedding-centric with entity linking. It is distinct from content/projects/data-and-retrieval entries in this catalog, and graphiti is not a competitor but the open-source engine underneath, so citing one implies the other. Compared with a plain vector store, Zep answers temporal questions a vector index structurally cannot.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>This repository is not the product, which trips people up constantly: installing from here gets you examples and integrations, not a memory server. The Community Edition is deprecated and its code sits in an unsupported legacy directory, so the self-hosted path means Graphiti rather than this project. Zep Cloud is a hosted service, so the whole design assumes your conversation data can leave your environment. And a knowledge graph is operationally heavier than a vector store: ingestion cost, ontology design and graph queries all add work a pure embedding pipeline avoids.</p>
+<h2>Integration Patterns</h2>
+<p>This entry in content/tools/orchestration is the integration face of a memory platform; the substance sits in the graph engine and the managed service. Read it against mem0, which is the other entry in this folder with an embedding-centric memory model, and treat Graphiti as the related project rather than an alternative. Its integration packages target the frameworks in content/projects/frameworks, and the LoCoMo and LongMemEval numbers are directly comparable to the entries in content/tools/evaluation-and-observability.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/getzep/zep" rel="noopener noreferrer nofollow" target="_blank">GitHub — getzep/zep (examples and integrations)</a></li>
+<li><a href="https://help.getzep.com" rel="noopener noreferrer nofollow" target="_blank">Zep Cloud docs — help.getzep.com</a></li>
+<li><a href="https://github.com/getzep/graphiti" rel="noopener noreferrer nofollow" target="_blank">Graphiti, the open-source temporal knowledge graph engine</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>This repo is integration glue, not the product: the temporal knowledge graph that powers Zep Cloud memory is open source separately as Graphiti.</p>
+</div></article></div>
+  </body>
+</html>

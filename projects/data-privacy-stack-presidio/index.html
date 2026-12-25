@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>presidio · AI Arsenal</title>
+    <meta name="description" content="PII detection and redaction framework with NLP and pattern recognizers plus context-aware scoring" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/data-privacy-stack-presidio/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="presidio · AI Arsenal">
+    <meta property="og:description" content="PII detection and redaction framework with NLP and pattern recognizers plus context-aware scoring">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/data-privacy-stack-presidio/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="presidio · AI Arsenal">
+    <meta name="twitter:description" content="PII detection and redaction framework with NLP and pattern recognizers plus context-aware scoring">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"presidio · AI Arsenal","description":"PII detection and redaction framework with NLP and pattern recognizers plus context-aware scoring","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/data-privacy-stack-presidio/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>presidio</h1><p class="ssg-lede">PII detection and redaction framework with NLP and pattern recognizers plus context-aware scoring</p><div class="ssg-body"><h2>Overview</h2>
+<p>Presidio is a framework for detecting, masking, and anonymising personally identifiable information, organised as an API, an analyser, an anonymiser, and per-format front ends. The AnalyzerEngine runs a list of recognisers over text: a spaCy-based NER recogniser for names, locations, and organisations, plus PatternRecognizer and ContextAwareEnhancer which add regex-defined entities with context words that raise confidence — so a nine-digit number near the word invoice scores differently from one in a random string. The AnonymizerEngine takes the detected spans plus a mapping or operator config and applies an operator per entity: replace, redact, mask, hash, or encrypt, with pseudonymisation available where a stable reversible mapping is required. An image redactor detects text and faces in images and inpaints. The API package exposes a REST service so detection can be called independently of a model pipeline, and the whole recogniser list is configuration, so an organisation adds its own internal identifier formats rather than waiting for upstream support.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is where the PII check lives in an LLM pipeline. The usual position is nowhere — raw user text goes into a prompt, the response is logged, and the compliance question is answered by policy. Presidio makes the scrubbing layer a component with a defined position: text in, spans out, and an anonymised string onward, with the detected entities returned as structured results so a pipeline can log exactly what it removed rather than asserting that it removed something. The second decision is coverage: built-in entity lists never include an organisation's internal account numbers, case IDs, or licence keys, and a configurable recogniser list is what closes that gap without a fork.</p>
+<h2>Architecture</h2>
+<p>Analysis is a pipeline over a request holding text, language, and score threshold. The AnalyzerEngine first runs its NLP engine — by default a spaCy model — producing candidate entities with positions and confidence, then runs the pattern recognisers, each a named entity type with a regex and a list of context words with their context score. The ContextAwareEnhancer takes the NLP candidates, looks at words near each match, and raises or lowers the score accordingly, so a sequence resembling a phone number gets a different confidence depending on whether the surrounding text supports it. Results above the threshold are returned as recognizer result objects carrying entity type, start, end, and score, with overlapping spans resolved. Anonymisation then consumes those results: the AnonymizerEngine looks up an operator per entity type, computes the replacement for each span, and rewrites the text — replace with a placeholder, redact with asterisks, mask preserving length format, hash for pseudonymisation, or encrypt with a key for reversibility. The REST API package wraps the same engines as a service, and the image redactor runs detection over a frame and inpaints the regions.</p>
+<h2>Ecosystem Position</h2>
+<p>Presidio competes with regex-and-hash approaches built in-house and with cloud DLP and PII-detection APIs from the major providers, which usually win on coverage of rare formats and managed accuracy at a per-call cost. It overlaps with scrubadub, a lighter pure-pattern library without context scoring, and with the de-identification tooling inside spacy-transformers, where the NER model is the piece Presidio wraps. Compared with cloud DLP, Presidio is a self-hosted, free, inspectable component whose accuracy is exactly as good as its recogniser list, which is the honest framing. It is a complement rather than a replacement for a data-loss-prevention system: this scrubs text on its way to a model, it does not enforce policy across a data estate, and the RAG entries in the same folder need it applied at ingestion rather than at query time.</p>
+<h2>Getting Started</h2>
+<p>Add the analyser and anonymiser and redact a string before it leaves your process:</p>
+<pre><code class="language-bash">pip install presidio-analyzer presidio-anonymizer
+</code></pre>
+<pre><code class="language-python">from presidio_analyzer import AnalyzerEngine
+from presidio_anonymizer import AnonymizerEngine
+
+text = "Contact Jane Doe at jane.doe@example.com or 415-555-0199."
+analyzer = AnalyzerEngine()
+results = analyzer.analyze(text=text, language="en")
+print([(r.entity_type, r.start, r.end, round(r.score, 2)) for r in results])
+
+engine = AnonymizerEngine()
+print(engine.anonymize(text=text, analyzer_results=results).text)
+</code></pre>
+<p>Add your own identifier format with <code>PatternRecognizer(supported_entity="internal_case_id", pattern=..., context=["case", "ticket"])</code> rather than forking the library.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Scrubbing user messages before they are sent to a hosted model API, logging the detected entity types as an audit record of what left the boundary.</li>
+<li>De-identifying a support or clinical dataset before release, using hash or encrypt operators to keep joinability without keeping identity.</li>
+<li>Adding organisation-specific recognisers — internal account numbers, case IDs, licence keys — as configuration, so coverage matches the data you actually hold.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Configurable recogniser list, so entity coverage is a configuration decision rather than an upstream feature request or a fork.</li>
+<li>Context-aware scoring reduces false positives on ambiguous numeric patterns instead of treating every regex hit as a detection.</li>
+<li>Multiple anonymisation operators including stable pseudonymisation, so a redacted dataset can still be joined or reproduced.</li>
+<li>The API package lets detection be a separate service, which is what makes an audit of what was removed tractable.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Recall is bounded by the spaCy model and the recogniser list, so free-form text with unusual identifier formats will produce misses; there is no recall guarantee, only a confidence score you have to threshold, and a wrong threshold trades false positives for leaks. The default NLP model is English-centric, so other languages need a different spaCy pipeline. Performance is a real concern: pattern and context evaluation over large documents is the bottleneck when you are scrubbing at ingestion across a big corpus, and the image redactor is far less mature than the text path. Hash-based pseudonymisation is trivially reversible for low-entropy values, so it is a weak privacy control against a determined attacker, and the framework does nothing about PII already stored in model weights, embeddings, or a vector index.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the privacy layer in content/projects/frameworks, and it is the step that has to run before anything in content/projects/data-and-retrieval ingests user text into an index or a dataset. In practice it sits in front of the RAG entries — chroma, qdrant, and the retrieval frameworks all index whatever you give them, including the sensitive parts. The langfuse and opik entries in the observability fold are the other place it applies, since traces capture prompt and completion text. Where it is not sufficient is enforcement across a data estate, which is a DLP problem, and cleanlab is the different problem of finding and fixing mislabelled training data rather than removing personal data.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://microsoft.github.io/presidio/" rel="noopener noreferrer nofollow" target="_blank">Presidio documentation</a></li>
+<li><a href="https://github.com/microsoft/presidio" rel="noopener noreferrer nofollow" target="_blank">Presidio GitHub organization and repos</a></li>
+<li><a href="https://microsoft.github.io/presidio/analyzer/" rel="noopener noreferrer nofollow" target="_blank">Presidio Analyzer API reference</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (11,074 stars, last commit 2026-09-24, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

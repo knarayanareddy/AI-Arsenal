@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantization Everywhere with Rotated Fourier Surrogate · AI Arsenal</title>
+    <meta name="description" content="Replaces the straight-through estimator's identity gradient with a Rotated Fourier Surrogate that reflects quantization's structure; across integer/float, weight/activation and QAT/distillation/PTQ se" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-rfs-quantization/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Quantization Everywhere with Rotated Fourier Surrogate · AI Arsenal">
+    <meta property="og:description" content="Replaces the straight-through estimator's identity gradient with a Rotated Fourier Surrogate that reflects quantization's structure; across integer/float, weight/activation and QAT/distillation/PTQ se">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-rfs-quantization/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Quantization Everywhere with Rotated Fourier Surrogate · AI Arsenal">
+    <meta name="twitter:description" content="Replaces the straight-through estimator's identity gradient with a Rotated Fourier Surrogate that reflects quantization's structure; across integer/float, weight/activation and QAT/distillation/PTQ se">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Quantization Everywhere with Rotated Fourier Surrogate · AI Arsenal","description":"Replaces the straight-through estimator's identity gradient with a Rotated Fourier Surrogate that reflects quantization's structure; across integer/float, weight/activation and QAT/distillation/PTQ se","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-rfs-quantization/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Quantization Everywhere with Rotated Fourier Surrogate</h1><p class="ssg-lede">Replaces the straight-through estimator's identity gradient with a Rotated Fourier Surrogate that reflects quantization's structure; across integer/float, weight/activation and QAT/distillation/PTQ se</p><div class="ssg-body"><h2>Overview</h2>
+<p>Quantization is a core tool for efficient neural-network deployment, but its optimization overwhelmingly relies on the Straight-Through Estimator (STE). STE replaces the quantization operator's derivative with an identity mapping, discarding its structure and creating a mismatch between forward and backward passes that can limit quantized model quality. Rotated Fourier Surrogate (RFS) introduces a gradient estimator that reflects quantization's structure while remaining stable and cheap.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It questions a default component in almost every quantization-aware training stack, and the proposed estimator is designed to be plug-and-play rather than tied to one quantization scheme.</li>
+<li>The evaluation spans integer and floating-point, weight and activation, and training, distillation and post-training quantization, making it relevant across model types.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>RFS extends STE with a principled gradient estimator that analytically reflects the quantization operator while remaining stable and computationally efficient. The authors provide theoretical guarantees for well-conditioned gradients and favourable optimization properties. They also supply an optimized kernel that keeps computational overhead negligible, and position the method as a unified surrogate across quantization paradigms rather than a specialised fix for one format. Experiments compare the estimator against strong quantization baselines across model architectures and training regimes, including benchmark metrics on reasoning and classification tasks.</p>
+<h2>Key Results</h2>
+<ul>
+<li>RFS was evaluated across integer and floating-point quantization, weight and activation quantization, quantization-aware training, quantization-aware distillation and post-training quantization.</li>
+<li>Experiments covered large language models, diffusion language models, vision transformers and convolutional neural networks, and applications including generative recommendation, image classification, pre-training and reasoning post-training.</li>
+<li>Across these settings the authors report consistent improvements over strong state-of-the-art quantization baselines, with negligible computational overhead from the optimized kernel.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The paper defines the Rotated Fourier Surrogate as a gradient estimator for the quantization operator, analyses its gradient conditioning and optimization properties, and implements an optimized kernel. Evaluation sweeps quantization formats (integer and floating point), weight versus activation quantization, optimization regimes (QAT, quantization-aware distillation, PTQ), model architectures and downstream applications, comparing against established quantization baselines.</p>
+<h2>Practical Applicability</h2>
+<p>If you are fine-tuning or distilling quantized models, RFS is a candidate drop-in replacement for STE in the backward pass; test it first on your existing QAT or PTQ recipe with the same evaluation suite. Because the paper reports consistent improvements across paradigms but no single headline number, budget for benchmarking on your model family, precision format and hardware kernel.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract claims broad improvements but gives no numeric tables, model sizes or calibration budgets, so effect size and cost cannot be sized from the summary. Theoretical guarantees for gradient conditioning do not guarantee downstream accuracy gains for every architecture or quantization granularity. No code link was listed in the arXiv metadata checked on 2026-12-25, and no independent reproduction was identified.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-25. The arXiv record lists no code repository; the paper describes an optimized kernel, so replication requires the surrogate derivation and kernel implementation.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry belongs in inference-and-efficiency with quantization work such as GPTQ and AWQ in the catalog, and with training-and-alignment methods for quantized fine-tuning. It is also relevant to post-training recipes that use distillation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.00568" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.00568" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+<li><a href="https://huggingface.co/papers/2612.00568" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strix · AI Arsenal</title>
+    <meta name="description" content="Autonomous multi-agent penetration tester that runs your code dynamically and validates findings with working exploits" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/strix/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Strix · AI Arsenal">
+    <meta property="og:description" content="Autonomous multi-agent penetration tester that runs your code dynamically and validates findings with working exploits">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/strix/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Strix · AI Arsenal">
+    <meta name="twitter:description" content="Autonomous multi-agent penetration tester that runs your code dynamically and validates findings with working exploits">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Strix · AI Arsenal","description":"Autonomous multi-agent penetration tester that runs your code dynamically and validates findings with working exploits","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/strix/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Strix</h1><p class="ssg-lede">Autonomous multi-agent penetration tester that runs your code dynamically and validates findings with working exploits</p><div class="ssg-body"><h2>Overview</h2>
+<p>Strix ships autonomous AI penetration-testing agents that run application code dynamically, discover vulnerabilities and validate them with actual proofs of concept rather than static heuristics. The feature set covers a full reconnaissance, exploitation and validation toolkit, multi-agent orchestration where teams of AI pentesters collaborate and scale, a developer-first CLI with actionable findings and remediation guidance, and automatic patch generation plus compliance-ready reports. Recent additions include GitHub Actions integration so a pull request can be scanned and insecure code blocked before it reaches production, alongside a hosted Strix Cloud and an enterprise tier.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring security-engineering decision is whether a finding is worth an engineer's afternoon. Static analysers produce a volume of plausible issues that triage cannot clear, so teams learn to ignore the tool; a dynamic agent that actually runs the payload either reproduces the bug or does not, which converts a hypothesis into evidence. The cost moves from triage time to agent runtime and to the governance work of letting autonomous software execute attack techniques inside your environment.</p>
+<h2>Architecture</h2>
+<p>A team of specialised agents runs the engagement: reconnaissance maps the target surface, exploitation agents attempt to chain attacks, and validation agents execute the candidate exploit against the running application to confirm it. Findings that reproduce come with a proof of concept, and the reporting stage turns confirmed issues into remediation guidance and a generated patch. Orchestration across the agent team is what allows parallel workstreams to scale an engagement, and the CLI plus GitHub Actions integration are the delivery surfaces for developer workflows.</p>
+<h2>Ecosystem Position</h2>
+<p>It competes with traditional scanners and static analysis suites, and it sits alongside the LLM safety-probing tools such as garak in content/tools/evaluation-and-observability, where the target is a model rather than an application. It complements the runtime isolation entries such as content/projects/agent-systems/nono, since an exploit-executing agent needs the same containment a coding agent needs. Compared with manual pentesting it trades scenario depth and contractual credibility for speed and repeatability.</p>
+<h2>Getting Started</h2>
+<p>The package is published on PyPI as strix-agent, and the CLI is the documented entry point:</p>
+<pre><code class="language-bash">pip install strix-agent
+strix --target https://your-app.example.com
+</code></pre>
+<p>GitHub Actions integration is available from the hosted onboarding path at app.strix.ai, which the README describes as requiring no setup beyond adding the workflow.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Pre-merge security gate: run Strix in GitHub Actions on each pull request so a demonstrated exploit blocks the change rather than a static-analysis warning.</li>
+<li>Continuous validation: point an agent at a staging deployment nightly to catch authorisation and injection flaws that a code scanner cannot see.</li>
+<li>Triage replacement: receive confirmed issues with proof of concept, remediation steps and a proposed patch instead of a ranked list of suspects.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Validates by execution, so a finding arrives as a working proof of concept and the false-positive load drops sharply.</li>
+<li>Multi-agent orchestration parallelises reconnaissance and exploitation across workstreams.</li>
+<li>Developer-first output: a CLI, remediation guidance, patch generation and a report rather than a raw scanner dump.</li>
+<li>Apache-2.0 licensed, which matters more than usual because security tooling is often embedded in internal pipelines.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Autonomous exploitation against systems you do not own or have written authorisation to test is a legal problem the tool cannot solve for you. Running real attack techniques against a live application can damage it, so staging discipline and blast-radius limits are your responsibility. Findings vary between runs, which makes it a poor deterministic gate without a triage step, and the false-negative risk of an agent that fails to find a bug is invisible in the output. The hosted tiers are where the orchestration features are polished, and the open-source build needs its own runtime and containment.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry in content/projects/agent-systems is the offensive-security member of the agent family. Its nearest cousins in this catalog are the LLM red-teaming tools in content/tools/evaluation-and-observability such as garak, and its containment story points at content/projects/agent-systems/nono. If you are building the defensive pipeline around it, the CI and workflow orchestration entries in content/tools/orchestration are where the gating logic would live.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/usestrix/strix" rel="noopener noreferrer nofollow" target="_blank">GitHub — usestrix/strix</a></li>
+<li><a href="https://docs.strix.ai" rel="noopener noreferrer nofollow" target="_blank">Docs — docs.strix.ai</a></li>
+<li><a href="https://pypi.org/project/strix-agent/" rel="noopener noreferrer nofollow" target="_blank">PyPI — strix-agent</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ComfyUI · AI Arsenal</title>
+    <meta name="description" content="GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/comfy-org-comfyui/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ComfyUI · AI Arsenal">
+    <meta property="og:description" content="GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/comfy-org-comfyui/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ComfyUI · AI Arsenal">
+    <meta name="twitter:description" content="GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ComfyUI · AI Arsenal","description":"GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/comfy-org-comfyui/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ComfyUI</h1><p class="ssg-lede">GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay</p><div class="ssg-body"><h2>Overview</h2>
+<p>ComfyUI is a graph-based execution engine for diffusion, image-to-image, and video generation models. A workflow is a directed graph of typed nodes - a checkpoint loader feeding a text encoder and a KSampler, an empty latent feeding the same sampler, a VAE decode feeding an image save - and the graph is stored as JSON, which is what makes it shareable and diffable. Custom nodes register themselves through Python mappings, so a model release usually has working support within days. It also exposes an HTTP API accepting the same JSON in a fixed prompt format, which turned the graph into a contract that third-party services and model providers can call without a custom integration.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision ComfyUI resolves is reproducibility of a creative pipeline. Prompt text does not capture seed, scheduler, sampler, CFG, denoise strength, LoRA weights, or node ordering, and those missing fields are exactly what makes a good image unreproducible. Here the whole recipe is the graph, so it can be version-controlled, diffed, parameterized, and shipped. The second decision is separation of concerns for a new model: writing nodes for LoRA loading, IPAdapter conditioning, or a video VAE is cheap and immediately composable, so support arrives from the community without waiting on a core release. The cost is that you have inherited a GPL-licensed, community-maintained dependency where interface stability is a social contract, not an API promise.</p>
+<h2>Architecture</h2>
+<p>Execution is a graph traversal over typed tensors: each node declares input and output types plus a <code>RETURN_TYPES</code> signature, the engine allocates intermediate values in a shared backend store, and the <code>KSampler</code> node drives the denoising loop with scheduler, seed, cfg, steps, and denoise-strength parameters. Model management is a memory cache - checkpoints, VAEs, LoRAs, and CLIP text encoders are loaded on first use and evicted under <code>--lowvram</code> or explicit offload settings, so a graph mixing two SDXL variants does not hold both full weight sets resident. On top of the classic PyTorch backend sit optional accelerators, including SageAttention and a <code>torch.compile</code> path, chosen at startup. The HTTP server accepts a workflow in the API prompt format, validates it against node input schemas, queues it, and streams results over a WebSocket; the frontend is a separate static bundle that renders and edits the same JSON, so headless and interactive use share one representation.</p>
+<h2>Ecosystem Position</h2>
+<p>ComfyUI competes with the Automatic1111 WebUI and with InvokeAI, but compared to those it wins on pipeline exactness while losing on the curated, asset-managed workflow experience. It overlaps heavily with the ComfyUI-adjacent cloud APIs and with node packs that wrap diffusers, though it is rather than a library: you are running the whole backend, not importing a module. Fooocus in this batch is the same author's stripped-down alternative for people who want a form instead of a graph, and it is a reasonable fork base precisely because ComfyUI keeps the execution model legible. In the Arsenal it is the deployment target that the custom-node ecosystem and model providers optimize for, sitting alongside the retrieval and document stages in content/projects/data-and-retrieval/ as an upstream input consumer.</p>
+<h2>Getting Started</h2>
+<p>Clone the repo, install the Python dependencies, and launch the web UI on a CUDA or Apple-silicon machine:</p>
+<pre><code class="language-bash">git clone https://github.com/Comfy-Org/ComfyUI.git
+cd ComfyUI
+python3 -m pip install -r requirements.txt
+python main.py --listen 127.0.0.1 --port 8188
+</code></pre>
+<p>Open <code>http://127.0.0.1:8188</code>, load a default SD workflow, and switch to the <code>api</code> tab to copy a graph in the JSON prompt format you can POST directly to <code>/prompt</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Hand a fixed, reproducible image pipeline to a designer as a workflow JSON that opens in the browser with the seed, LoRA weights, and node order already pinned.</li>
+<li>Drive generation from a service by POSTing the API-format workflow to <code>/prompt</code> and streaming artifacts over the WebSocket progress channel.</li>
+<li>Prototype a new model family - a video VAE, a new text encoder, an IPAdapter variant - as a custom node, so the community composes it with existing graphs on day one.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Exact reproducibility: seed, scheduler, cfg, denoise, and node order are all captured in the saved graph, not hidden in a prompt.</li>
+<li>A real API: the same JSON that the frontend edits is what the HTTP endpoint accepts, so headless automation needs no second representation.</li>
+<li>Deep custom-node ecosystem, so new architectures, quantizers, and adapters land as composable nodes rather than core patches.</li>
+<li>Flexible memory management that lets an SDXL-scale graph run on 12-16GB of VRAM by evicting and reloading weights on demand.</li>
+<li>Strong local-image support: outputs land on disk with an embedded workflow and metadata payload, which is how lineage is preserved after the fact.</li>
+</ul>
+<h2>Limitations</h2>
+<p>GPL-3.0 is the central constraint for anything shipped as a closed service, and the custom-node layer inherits that license posture, so a permissive pipeline often has to reimplement the node logic. There is no formal API stability promise: node schemas, sampler internals, and the prompt format have changed across releases, and third-party nodes break on major bumps. The engine is tuned for interactive single-user latency, so a headless farm of small requests pays Python graph overhead per job, and heavy custom-node sprawl is a genuine supply-chain risk since nodes run in-process with full filesystem access. Memory pressure is unpredictable across heterogeneous graphs, and debugging a bad output means bisecting the graph by hand.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The generation-side counterpart to the model-definition layer in this frameworks folder and to the data stages in content/projects/data-and-retrieval/, which is what typically conditions these graphs through ControlNet or IPAdapter. Inside the agent-systems folder it is the visual branch that InvokeAI and Fooocus also occupy. The inference-engines entries in content/projects/inference-engines/ cover the text-serving analogue of the same reproducibility problem, and the GPU-kernel entries such as flash-attention sit one layer below where ComfyUI chooses its attention backend. Treat it as the deployment surface for diffusion pipelines, not as a training stack.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Comfy-Org/ComfyUI" rel="noopener noreferrer nofollow" target="_blank">GitHub — Comfy-Org/ComfyUI</a></li>
+<li><a href="https://docs.comfy.org" rel="noopener noreferrer nofollow" target="_blank">ComfyUI documentation and examples</a></li>
+<li><a href="https://registry.comfy.org" rel="noopener noreferrer nofollow" target="_blank">Custom node registry</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (135,314 stars, last commit 2026-09-28, license GPL-3.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

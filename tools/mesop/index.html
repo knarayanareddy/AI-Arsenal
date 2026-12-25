@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mesop · AI Arsenal</title>
+    <meta name="description" content="Python UI framework from Google for internal apps and AI demos — archived on 30 September 2026, so it is a design reference rather than a dependency" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/mesop/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mesop · AI Arsenal">
+    <meta property="og:description" content="Python UI framework from Google for internal apps and AI demos — archived on 30 September 2026, so it is a design reference rather than a dependency">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/mesop/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Mesop · AI Arsenal">
+    <meta name="twitter:description" content="Python UI framework from Google for internal apps and AI demos — archived on 30 September 2026, so it is a design reference rather than a dependency">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mesop · AI Arsenal","description":"Python UI framework from Google for internal apps and AI demos — archived on 30 September 2026, so it is a design reference rather than a dependency","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/mesop/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Mesop</h1><p class="ssg-lede">Python UI framework from Google for internal apps and AI demos — archived on 30 September 2026, so it is a design reference rather than a dependency</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> A well-designed Python UI framework that stopped being maintained on 30 September 2026 — useful to read, and the wrong thing to build on.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Mesop let you write a web UI in Python: page functions decorated with <code>@me.page</code>, a component tree assembled from <code>me.text</code>, <code>me.button</code>, <code>me.input</code> and layout primitives, state held in <code>me.state</code>, and navigation by path. It rendered to a real frontend over a websocket, and unlike Gradio or Streamlit it did not rerun your whole script on every interaction — a state change re-rendered the components that depended on it.</p>
+<p>It was built and used at Google for internal tools, demos and rapid prototyping, and shipped helpers in <code>mesop.labs</code> for common demo shapes such as text-to-text streaming. The repository moved from <code>google/mesop</code> to the <code>mesop-dev</code> organisation.</p>
+<p>On 30 September 2026 it was archived, with an explicit notice that no further updates, bug fixes or support would be provided.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Because "archived" is information, and a catalog that silently deletes a dead project leaves the next person to rediscover it from a stale blog post.</p>
+<p>Mesop is also a useful reference in a way its competitors are not. The script-rerun model — Streamlit's and Gradio's default — is easy to learn and subtly wrong for anything stateful: every interaction recomputes the page, so expensive work must be cached manually and multi-step flows become an exercise in session-state bookkeeping. Mesop's component tree plus keyed state is the more conventional design, and reading 200 lines of it explains why a "real" frontend framework behaves the way it does.</p>
+<p>So the entry has a narrow, honest use: study the design, migrate off the dependency.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Component tree in Python</strong>: composable functions returning components, with layout primitives rather than an HTML string.</li>
+<li><strong>Targeted re-render</strong>: state changes update the components that read them, not the entire script — the structural difference from Streamlit and Gradio.</li>
+<li><strong><code>me.state</code> with dataclasses</strong>: typed state containers with change notification, which is the part most Python UI tools lack.</li>
+<li><strong>Hot reload that preserves state</strong>: edit the file, the browser updates, the app is still where you left it.</li>
+<li><strong>Navigation and routing</strong>: multiple pages by path, so an internal tool with several screens was expressible.</li>
+<li><strong><code>mesop.labs</code> helpers</strong>: ready-made streaming text-to-text and similar patterns for LLM demos.</li>
+<li><strong>Strong typing and IDE support</strong>: components and events were typed, so autocomplete worked.</li>
+<li><strong>Google-internal provenance</strong>: it was used for real internal applications, which is why the design is closer to a framework than to a notebook wrapper.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The Python process owns the component tree and the state; the browser holds a rendered mirror and a websocket. An event from the browser (a click, an input change) travels to Python, a handler mutates state, and the framework computes which components to re-render and sends the diffs back.</p>
+<p>That is the same architecture as a server-driven UI framework, and it inherits the same trade-off: no client-side logic without an extension point, and a round trip for every interaction. For an internal tool on a LAN that is fine; for a public product at latency it is not.</p>
+<p>The typescript frontend and the Python package were versioned together, which is why the project could not be revived by a community fork without also maintaining the frontend half — and probably why the archived state is terminal rather than a pause.</p>
+<h2>Getting Started</h2>
+<p>Only as a reproduction of an existing app or a reading exercise:</p>
+<pre><code class="language-bash">pip install mesop
+</code></pre>
+<pre><code class="language-python">import mesop as me
+
+@me.stateclass
+class State:
+    name: str = ""
+
+@me.page(path="/")
+def app():
+    state = me.state(State)
+    me.input(label="Your name", on_input=lambda e: setattr(state, "name", e.value))
+    me.text(f"Hello, {state.name or 'world'}")
+</code></pre>
+<pre><code class="language-bash">mesop main.py     # serves on http://localhost:32123
+</code></pre>
+<p>Pin the version in any environment that still runs Mesop, and check whether your dependency tree pulls in a transitive requirement that no longer resolves — there will be no upstream fix when it does.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Reading the design</strong>: the clearest small implementation of component-tree Python with keyed state, and a good argument for why script-rerun is not the only option.</li>
+<li><strong>Maintaining an internal tool</strong>: if a team's admin page runs on Mesop, this entry is the warning that patches are now the team's responsibility.</li>
+<li><strong>Planning a migration</strong>: the app's surface (pages, state classes, event handlers) maps onto a real frontend one-to-one, so the port is mechanical rather than a rewrite.</li>
+<li><strong>Teaching UI architecture</strong>: a 200-line Mesop app demonstrates server-driven UI, diff-based re-render and state ownership without JavaScript in the way.</li>
+<li><strong>Assessing framework claims</strong>: when a new Python UI tool promises "no rerun", comparing its design against Mesop's shows what the promise actually costs.</li>
+<li><strong>Evaluating Google-internal tooling</strong> for a build-versus-adopt decision — the same patterns reappear in other internal-first projects, and the archive date is a data point about support lifecycles.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The component-and-state model is the right design for anything beyond a single-screen demo, and it avoided the rerun-everything cost that limits Streamlit apps.</li>
+<li>Hot reload with preserved state made the edit loop genuinely fast, which is most of the value in a prototyping tool.</li>
+<li>Typed components and dataclass state meant IDE support, which is rare in this category.</li>
+<li>Provenance was real: it ran internal Google applications, not only demos.</li>
+<li>The Python surface was small enough to read end to end, which makes it a good teaching artifact.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Archived as of 30 September 2026.</strong> No fixes, no security patches, no compatibility work with new Python or browser versions; anything you find stays broken.</li>
+<li><strong>A fork means owning a TypeScript frontend too.</strong> Reviving it is not a matter of patching a Python package.</li>
+<li><strong>Server round trip per interaction.</strong> Fine on a LAN, wrong for a public product with latency expectations.</li>
+<li><strong>Never a production frontend.</strong> The documented path for anything real was to build a proper frontend once the prototype proved the idea.</li>
+<li><strong>Small community even while alive.</strong> 109 open issues with limited external contribution, so answers were thin and Stack Overflow coverage thinner.</li>
+<li><strong>Not the default Google recommendation.</strong> A team assuming "Google-backed" means "supported" had it backwards; company provenance is not a support contract.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Exit plan first</em>: inventory the pages, state classes and handlers before touching code, then rebuild against <code>streamlit</code> or <code>gradio</code> for another prototype, or <code>fastapi</code> plus a real frontend for something that ships.</li>
+<li><em>Containment</em>: if you must keep one running, pin the version, vendor the dependency set, and isolate it behind an internal reverse proxy so a browser-side break does not block other tools.</li>
+<li><em>Alternatives in the same job</em>: <code>streamlit</code> for the fastest path from script to demo, <code>gradio</code> for model interfaces with shareable links, <code>chainlit</code> for conversational agent UIs specifically, <code>fastapi</code> when the UI is going to become a real product.</li>
+<li><em>Learning path</em>: read Mesop's state handling, then read how a React app manages the same state — the concepts transfer and only the language changes.</li>
+<li><em>Before adopting anything similar</em>: check the commit date, the archive badge and the release notes for a maintenance statement; a dead project with good documentation reads exactly like a live one from a blog post.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/mesop-dev/mesop" rel="noopener noreferrer nofollow" target="_blank">GitHub (archived)</a></li>
+<li><a href="https://mesop-dev.github.io/mesop/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://pypi.org/project/mesop/" rel="noopener noreferrer nofollow" target="_blank">PyPI</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Noted at launch for bringing a component model to Python UI work and for being used inside Google; the archival notice now supersedes most of that coverage.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-25 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost in the Middle: How Language Models Use Long Contexts · AI Arsenal</title>
+    <meta name="description" content="Documented the U-shaped curve: LLMs use information at the beginning and end of long contexts far better than the middle — sometimes scoring worse with relevant context mid-prompt than with no context" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2023-lost-in-the-middle/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Lost in the Middle: How Language Models Use Long Contexts · AI Arsenal">
+    <meta property="og:description" content="Documented the U-shaped curve: LLMs use information at the beginning and end of long contexts far better than the middle — sometimes scoring worse with relevant context mid-prompt than with no context">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2023-lost-in-the-middle/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Lost in the Middle: How Language Models Use Long Contexts · AI Arsenal">
+    <meta name="twitter:description" content="Documented the U-shaped curve: LLMs use information at the beginning and end of long contexts far better than the middle — sometimes scoring worse with relevant context mid-prompt than with no context">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Lost in the Middle: How Language Models Use Long Contexts · AI Arsenal","description":"Documented the U-shaped curve: LLMs use information at the beginning and end of long contexts far better than the middle — sometimes scoring worse with relevant context mid-prompt than with no context","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2023-lost-in-the-middle/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Lost in the Middle: How Language Models Use Long Contexts</h1><p class="ssg-lede">Documented the U-shaped curve: LLMs use information at the beginning and end of long contexts far better than the middle — sometimes scoring worse with relevant context mid-prompt than with no context</p><div class="ssg-body"><h2>Overview</h2>
+<p>As context windows raced upward, this paper asked the question vendors skipped: do models actually <em>use</em> all that context? Using multi-document QA where exactly one retrieved document contains the answer, the authors slid that document through every position and measured accuracy. The result is the field's most famous curve: high at the start, high at the end, cratering in the middle — in the worst cases, below the same model's closed-book performance. "Lost in the middle" became both a finding and a design constraint.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is the single most operationally consequential evaluation result for RAG builders: retrieval order is not neutral, and stuffing more chunks into context can <em>reduce</em> accuracy — this paper is why reranking-then-reordering exists as a practice</li>
+<li>Its methodology (controlled position sweeps) became the template for long-context evaluation, feeding the needle-in-a-haystack test culture that now accompanies every long-context model release</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The controlled-position experimental design and its two headline findings: (1) the U-shaped positional curve — primacy and recency effects — robust across models, open and closed; (2) the gap between <em>having</em> and <em>using</em> context: models with extended windows showed no advantage in using mid-context information, and performance degrades with more documents even when the answer is always present. A synthetic key-value retrieval task isolated the effect from world knowledge.</p>
+<h2>Key Results</h2>
+<ul>
+<li>GPT-3.5-Turbo's multi-document QA accuracy dropped over 20 points as the answer document moved from the edges to the middle of a 20-document context — mid-context performance fell below its closed-book baseline (2023)</li>
+<li>The U-shape replicated across all evaluated models (GPT-3.5/4, Claude, and open long-context models), with extended-context variants performing no better at equal lengths (2023)</li>
+<li>Adding more retrieved documents degraded performance well before context limits — early quantitative evidence for "retrieve less, retrieve better" (2023)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Multi-document QA built from NaturalQuestions with distractor passages from real retrieval; the gold document's position permuted systematically at 10, 20, and 30 documents. The synthetic key-value task (retrieve a value from a JSON of random UUID pairs) tested pure in-context lookup with no linguistic confounds. Query-aware contextualization and instruction-tuning ablations probed causes.</p>
+<h2>Practical Applicability</h2>
+<p>Directly encoded into RAG best practice: rerank retrieved chunks, then <em>reorder</em> so the strongest evidence sits at the context's start or end; cap retrieved chunks by measured quality rather than window capacity; and evaluate your own pipeline with position sweeps rather than trusting the context-length spec. Long-context marketing numbers still routinely exceed effective-use performance, so the paper's skepticism remains the correct prior when choosing between long-context stuffing and retrieval.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The evaluation covers extractive QA-style tasks; positional effects on generation, reasoning, and aggregation tasks are less cleanly characterized. Results are a 2023 snapshot: subsequent frontier models trained explicitly for long-context use show much flatter curves on these diagnostics (near-perfect needle tests), though harder multi-needle and aggregation variants still expose mid-context weaknesses. The paper diagnoses the phenomenon more than it explains the mechanism.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Reproduced widely — code and data are public, and the position-sweep design was absorbed into standard long-context evaluation (needle-in-a-haystack, RULER, and successors are its descendants). Follow-up work attributes the bias partly to attention patterns and training-data position distributions, and mitigations (positional interpolation training, attention calibration, context reordering strategies) form an active literature. Model improvements have narrowed but not eliminated the effect.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The evaluation counterweight to the retrieval entries: it motivates the reranking step in <code>khattab-2020-colbert</code>-style pipelines and the retrieve-less discipline in RAG architecture entries (architectures/data-strategy/). Pairs with <code>gao-2023-rag-survey</code> (surveys/) as required reading before designing context assembly.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2307.03172" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2307.03172" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/nelson-liu/lost-in-the-middle" rel="noopener noreferrer nofollow" target="_blank">Code (nelson-liu/lost-in-the-middle)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

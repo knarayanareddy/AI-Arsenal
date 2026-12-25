@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scrapling · AI Arsenal</title>
+    <meta name="description" content="BSD-3-Clause adaptive scraping framework that detects blocking, escalates to a stealth browser, and re-locates selectors when markup shifts" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/d4vinci-scrapling/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Scrapling · AI Arsenal">
+    <meta property="og:description" content="BSD-3-Clause adaptive scraping framework that detects blocking, escalates to a stealth browser, and re-locates selectors when markup shifts">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/d4vinci-scrapling/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Scrapling · AI Arsenal">
+    <meta name="twitter:description" content="BSD-3-Clause adaptive scraping framework that detects blocking, escalates to a stealth browser, and re-locates selectors when markup shifts">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Scrapling · AI Arsenal","description":"BSD-3-Clause adaptive scraping framework that detects blocking, escalates to a stealth browser, and re-locates selectors when markup shifts","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/d4vinci-scrapling/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Scrapling</h1><p class="ssg-lede">BSD-3-Clause adaptive scraping framework that detects blocking, escalates to a stealth browser, and re-locates selectors when markup shifts</p><div class="ssg-body"><h2>Overview</h2>
+<p>Scrapling is an adaptive web-scraping framework that treats anti-bot defense and layout churn as expected conditions rather than exceptions. It starts with a fast HTTP request layer, inspects the response for block indicators such as challenge pages or missing expected content, and can escalate automatically to a stealth browser session built on a patched Firefox build. Beyond fetching, the parsing side is adaptive: an element locator is retried by text and attribute similarity when its original CSS or XPath stops matching, so a routine class-name change degrades into a warning instead of an empty dataframe. The project also ships an MCP server mode, which is what lets a coding agent use it as a retrieval tool rather than only as a library.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision Scrapling resolves is what to do when a fetch returns something that is not the page you asked for. A naive scraper treats a 200 with a Cloudflare interstitial as success and passes challenge markup downstream, where it surfaces as mysteriously empty results hours later. Detection-plus-escalation moves that failure to the boundary where it can be handled, and adaptive selectors address the other half of the problem: brittle extractors. Both are cross-cutting concerns that a pipeline handling many domains would otherwise implement four slightly different ways, which is the actual duplication Scrapling removes. The flip side is real and worth stating plainly: it is a tool for scraping material you are permitted to scrape, and the same machinery is a liability against sites that have said no.</p>
+<h2>Architecture</h2>
+<p>The fetch layer is polymorphic over four drivers sharing one response contract: a plain HTTP fetcher for the cheap path, a session-based fetcher that reuses cookies and connection state, a Playwright-backed driver for JavaScript execution, and a stealth driver that launches a patched Firefox with fingerprint and automation traits altered. Each response is handed to an adaptive parser whose locators hold the original CSS/XPath plus a structural fingerprint; on a miss, the matcher scores candidate elements by tag shape, attribute overlap, and text similarity to recover the target instead of returning None. A scheduler runs the crawl with concurrency, retry, and delay controls, and the element wrappers returned to the caller expose <code>.css()</code>, <code>.xpath()</code>, <code>.attrib</code>, and <code>.find_all</code> so extraction code reads like ordinary DOM traversal. Because the same object graph serves the library and the MCP surface, an agent can call the parser without importing anything.</p>
+<h2>Ecosystem Position</h2>
+<p>Scrapling competes with Scrapy for crawl architecture, with Playwright and Puppeteer for rendering, and with cloud extraction APIs such as Apify and Zyte for the anti-bot end of the problem, where it trades a per-record service fee for the operational burden of running browsers yourself. It overlaps with browser-use rather than complementing it, since both give an agent a web-fetch capability; the difference is that browser-use targets an LLM decision loop while Scrapling is a deterministic parser you can call without a model in the loop. It complements the document-ingestion entries in content/projects/data-and-retrieval/ by handling live HTML, where those tools handle files. The mainstream opinion is that a first-party API beats all of these, which is the boundary this framework sits right up against.</p>
+<h2>Getting Started</h2>
+<p>Install the library and fetch a page with the adaptive fetcher, escalating when a block is detected:</p>
+<pre><code class="language-bash">python -m pip install scrapling
+</code></pre>
+<pre><code class="language-python">from scrapling.fetchers import Fetcher
+
+page = Fetcher.get("https://example.com/listings")
+print(page.css("a.item::attr(href)")[:5])
+</code></pre>
+<p>Use <code>StealthyFetcher</code> for the same call when the site is behind a challenge; the library is also runnable as an MCP server so an agent can call it as a tool.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Build a research agent that must retrieve live pages from a handful of sources that mix plain HTML with client-rendered and lightly defended listings.</li>
+<li>Maintain a wide extractor fleet where selectors break routinely, and get a warning plus an automatic content-based rematch instead of a silent empty result.</li>
+<li>Expose a controlled fetch capability to a coding agent over MCP, so browsing stays inside a sandboxed tool boundary rather than arbitrary network access from the model.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One API across the cheap HTTP path and the expensive stealth-browser path, so a prototype does not have to be rewritten when a site escalates its defenses.</li>
+<li>Adaptive locators that recover from selector drift using text and attribute similarity, which is the failure mode that quietly ruins unattended extractors.</li>
+<li>MCP server mode, making it usable by agents without granting the model raw network access.</li>
+<li>BSD-3-Clause licensing and a <code>Selector</code> API close enough to familiar CSS/XPath usage that extraction code is cheap to review.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The stealth path costs a real browser process per page, so a large crawl is materially slower and heavier than plain HTTP - a thousand guarded pages is an infrastructure decision, not a script. Adaptive matching is heuristic: when a site genuinely changes content, recovery can latch onto a plausible wrong element and produce confident garbage rather than an error. Escalation is also not a guarantee, because vendors continuously fingerprint browsers and the framework is always a version or two behind the arms race. Legal and terms-of-service exposure is entirely on the operator, and the BSD license does nothing about that. Expect churn: the project is young and the API surface has moved between minor versions.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The live-web branch of the data-and-retrieval phase, sitting alongside the file-oriented document parsers in content/projects/data-and-retrieval/ such as opendataloader-project-opendataloader-pdf, which handle PDFs rather than dynamic pages. Its agent-facing role overlaps the browser entry in content/projects/agent-systems/ and Lightpanda in this batch: use Lightpanda when you need fast navigation without a rendering engine, and Scrapling when you need rendered content plus defense escalation. Downstream it feeds retrieval stages in content/projects/data-and-retrieval/ as the document source, and the model side of that pipeline is covered by content/projects/foundation-models/.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/D4Vinci/Scrapling" rel="noopener noreferrer nofollow" target="_blank">GitHub — D4Vinci/Scrapling</a></li>
+<li><a href="https://scrapling.readthedocs.io/en/latest/" rel="noopener noreferrer nofollow" target="_blank">Scrapling documentation</a></li>
+<li><a href="https://parsel.readthedocs.io/en/latest/" rel="noopener noreferrer nofollow" target="_blank">Parsel documentation, the selector syntax it builds on</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (84,212 stars, last commit 2026-09-27, license BSD-3-Clause, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

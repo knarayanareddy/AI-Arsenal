@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scale AI · AI Arsenal</title>
+    <meta name="description" content="Managed annotation and RLHF workforce plus a data engine covering generation, red teaming and model evaluation, sold as enterprise projects" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/scale-ai/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Scale AI · AI Arsenal">
+    <meta property="og:description" content="Managed annotation and RLHF workforce plus a data engine covering generation, red teaming and model evaluation, sold as enterprise projects">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/scale-ai/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Scale AI · AI Arsenal">
+    <meta name="twitter:description" content="Managed annotation and RLHF workforce plus a data engine covering generation, red teaming and model evaluation, sold as enterprise projects">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Scale AI · AI Arsenal","description":"Managed annotation and RLHF workforce plus a data engine covering generation, red teaming and model evaluation, sold as enterprise projects","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/scale-ai/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Scale AI</h1><p class="ssg-lede">Managed annotation and RLHF workforce plus a data engine covering generation, red teaming and model evaluation, sold as enterprise projects</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> Scale AI sells annotation capacity and a data engine as enterprise projects — collection, labeling, RLHF, red teaming and evaluation across text, image, video and LiDAR. It is the right buy when the constraint is specialist human labour you do not want to employ. It is the wrong buy when the constraint is confidentiality: nothing here is self-hostable, and since Meta took 49% in 2025 the supplier-neutrality argument no longer holds.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Scale AI is a managed labelling and training-data business rather than a tool you install. You hand over raw data and an annotation specification; Scale's distributed workforce and its internal pipelines do the collection, labelling, quality assurance and delivery, and increasingly the RLHF preference collection, red-teaming and model evaluation that sit around a training run. The public product surface is the Data Engine, which spans text, image, video and 3D/LiDAR sensor fusion, and every path on the site ends at "book a demo" — there is no signup, no self-serve tier and no published pricing.</p>
+<p>That shape decides what the entry is for. It is not a comparison you make on features; it is a procurement of labour, instructions and throughput, where the deliverable is a dataset and the risk is that the specification, not the vendor's capacity, was the weak link.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The other three entries for this job (<code>label-studio</code>, <code>argilla</code>, <code>prodigy</code>) are software you run: they give you an interface, a schema and an active-learning loop, and you supply the annotators. That works until the annotators are the problem — recruiting radiologists to label scans, or coordinating 40 people across four languages, or building a review queue that survives 200k items. Scale is the entry that prices that problem instead of solving it in-house, and it is also the one that covers modalities the self-hosted tools treat as an afterthought (video, LiDAR, sensor fusion).</p>
+<p>It is also the most consequential vendor in the category to get the context right on: a catalogue that described Scale as "the managed option" without mentioning the 2025 Meta investment would be leaving out the fact most likely to change a buyer's decision.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Managed workforce, including domain experts</strong>: labelling done by Scale's contributors rather than yours; the company states 25% hold advanced degrees, which is the part that matters for medical, legal and scientific annotation.</li>
+<li><strong>Generative-AI data engine</strong>: prompt-response generation after pre-training, RLHF preference collection, red-teaming with prompt injection, and model evaluation against a prompt suite — the tasks around a post-training run, not just classification labels.</li>
+<li><strong>Modality coverage</strong>: text (documents, NLP, transcription), image (electro-optical, infrared), video (full-motion video), and 3D sensor fusion including LiDAR.</li>
+<li><strong>Annotation types as products</strong>: bounding boxes, segmentation, keypoints, classification and free-form collection each have a delivery pipeline and a QA process behind them.</li>
+<li><strong>Programme-level scoping</strong>: task design, workforce allocation and acceptance criteria are agreed up front, so the unit of work is a project with a statement of work rather than a per-seat licence.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A Scale engagement has four stages, and the first is the one that decides quality. You write an annotation specification — label definitions, edge cases, disagreement policy — and Scale turns it into task instructions and a qualification test that contributors must pass before they see your data. Work then flows through task queues with inter-annotator overlap on a sample; disagreements route to review, and reviewers are themselves rated on agreement with a gold set. Delivery is as files (JSON/JSONL, COCO, custom schemas) or through API into your storage.</p>
+<p>The feedback loops matter more than the queue mechanics: the specification is revised from disagreement data, and the revised version is what later batches are labelled against, which is why the first batch is always the most expensive per item. For RLHF and evaluation work the same pipeline collects preference pairs or adversarial prompts instead of labels, and the output is a dataset that feeds a training or scoring run outside the platform.</p>
+<p>Scale publishes no uptime or SLA figures on its public pages, so those are contractual terms to negotiate rather than documented properties of the service.</p>
+<h2>Getting Started</h2>
+<p>There is no install and no free tier; access starts with a scoping conversation.</p>
+<pre><code class="language-bash"># Nothing to install: engagements start at https://scale.com/demo
+# Bring: a sample of your data, a draft label taxonomy, and the delivery format
+# your training pipeline already reads.
+</code></pre>
+<p>Come to that first call with three things: a labelled sample of a few hundred items you consider correct, a written specification for the edge cases you already know about, and a pilot scope small enough to measure per-item cost and inter-annotator agreement before committing to a volume. The pilot result — agreement rate on your own gold set at a stated price — is the only comparison that means anything between vendors here.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Specialist labelling you cannot staff</strong>: radiology, legal documents, robotics or geospatial imagery where the annotator needs a credential. The recruiting problem is the whole problem, and this is what you are buying.</li>
+<li><strong>RLHF and preference data at volume</strong>: thousands of prompt-response pairs collected with human preferences, and a red-team pass over the same prompts, run as one programme instead of two vendors.</li>
+<li><strong>Multimodal and sensor data</strong>: video and LiDAR annotation pipelines that would otherwise mean building a custom review tool with 3D playback before you can label a single frame.</li>
+<li><strong>A benchmark you need to be defensible</strong>: expert evaluation of model outputs on a domain task where the grading rubric has to be written, applied and audited by people qualified to apply it.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The capability you cannot replicate cheaply is recruiting and managing qualified annotators; that is the actual product, and it is why the alternative to Scale is usually a hiring plan, not a download.</li>
+<li>Coverage of the awkward modalities — video, infrared, LiDAR, sensor fusion — is deeper than the self-hosted tools in this phase, which are built around text and images.</li>
+<li>Post-training tasks (generation, RLHF, red teaming, evaluation) are products with defined pipelines rather than things you assemble from a labelling UI and a set of scripts.</li>
+<li>The qualification-test and gold-set machinery is a genuine quality mechanism when the specification is good, and it produces an auditable agreement rate you can put in a report.</li>
+<li>Financially stable in the way an enterprise buyer cares about: just under $1B revenue in 2025 with a contracted Meta commitment of at least $450M a year for five years.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>No self-hosted or on-premises path.</strong> Your data is shown to a third-party workforce and leaves your infrastructure. For regulated health, financial or government data that is usually the end of the evaluation, and <code>label-studio</code> or <code>argilla</code> inside your VPC is the answer.</li>
+<li><strong>The Meta stake changed the neutrality calculation.</strong> Meta took a 49% non-voting stake in June 2025, and Google — then Scale's largest customer — moved to split, while OpenAI wound down its work and xAI halted projects. If you compete with Meta, or your procurement scores supplier independence, that is a decision-changing fact, not a footnote. The company cut roughly 14% of staff in July 2025 and refocused on enterprise and government work.</li>
+<li><strong>Opaque pricing.</strong> No published rates, no self-serve tier, and a cost that scales with both item count and specification complexity — the same dataset costs very different amounts depending on how much judgement each item needs. Budget from the pilot's measured per-item cost, never from a quoted average.</li>
+<li><strong>You cannot evaluate it the way you evaluate software.</strong> There is no repository, changelog or version to track, so the diligence that applies to the rest of this phase (read the code, run the tests) becomes contract review: SLA, data-retention terms, who owns the labelled output, and what happens to in-flight work if the relationship ends.</li>
+<li><strong>The specification is still yours.</strong> Scale executes a taxonomy; it does not decide what "correct" means for your task. A vague spec returns confidently labelled data that is wrong in a consistent way, and no amount of workforce quality fixes that.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: the integration surface is a delivery contract, not an SDK — agree the schema (COCO, JSONL, or your own), the delivery cadence and the acceptance check, then validate every batch on arrival with a schema validator plus a sample re-review. Put that validator in the same pipeline that consumes the data so a malformed batch fails before training starts.</li>
+<li><em>Alternatives</em>: <code>label-studio</code> for a self-hosted human-in-the-loop UI you operate, <code>argilla</code> for programmematic feedback collection that lives next to your model, <code>prodigy</code> for a single expert annotator working with active learning on text. The dividing question is who supplies the people: if you do, the three above are cheaper and keep data in-house; if you are buying people, they are not competitors.</li>
+<li><em>Cost control</em>: model the spend as items × judgement per item, and reduce both before signing — pre-label with a model and have humans correct only disagreements, which is the standard way to cut per-item cost by an order of magnitude on a well-defined task.</li>
+<li><em>Data governance</em>: settle retention, deletion and derived-model rights in the contract, and record in your own data catalogue which datasets were labelled by a third party, because that provenance outlives the engagement.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://scale.com/data-engine" rel="noopener noreferrer nofollow" target="_blank">Scale Data Engine</a></li>
+<li><a href="https://scale.com/generative-ai-data-engine" rel="noopener noreferrer nofollow" target="_blank">Generative AI data engine</a></li>
+<li><a href="https://scale.com/guides/data-labeling-annotation-guide" rel="noopener noreferrer nofollow" target="_blank">Data annotation guide</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li><a href="https://www.reuters.com/business/finance/meta-finalizes-investment-scale-ai-valuing-startup-29-billion-2025-06-13/" rel="noopener noreferrer nofollow" target="_blank">Meta's $14.3B investment for a 49% non-voting stake</a> (June 2025) is the event that shaped current perception of the company: it funded Scale and simultaneously triggered customer departures, with <a href="https://www.cnbc.com/2025/06/14/google-scale-ais-largest-customer-plans-split-after-meta-deal.html" rel="noopener noreferrer nofollow" target="_blank">Google — its largest customer — moving to split</a> and OpenAI winding down its relationship.</li>
+<li><a href="https://www.forbes.com/sites/richardnieva/2026/05/14/scale-meta-deal/" rel="noopener noreferrer nofollow" target="_blank">Scale told Forbes</a> in May 2026 that revenue reached just under $1B in 2025 and that it expects to pass $1B in 2026, with Meta contractually committed to at least $450M a year for five years — the clearest public evidence of both its scale and its new dependence on one customer.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-25 by @maintainer; vendor facts from scale.com and the 2025-2026 reporting cited above.</em></p>
+</div></article></div>
+  </body>
+</html>

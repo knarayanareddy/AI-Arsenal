@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BigCodeBench · AI Arsenal</title>
+    <meta name="description" content="Code-generation benchmark testing diverse function calls and complex instructions across 139 libraries — the harder successor to HumanEval" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/bigcodebench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="BigCodeBench · AI Arsenal">
+    <meta property="og:description" content="Code-generation benchmark testing diverse function calls and complex instructions across 139 libraries — the harder successor to HumanEval">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/bigcodebench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="BigCodeBench · AI Arsenal">
+    <meta name="twitter:description" content="Code-generation benchmark testing diverse function calls and complex instructions across 139 libraries — the harder successor to HumanEval">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"BigCodeBench · AI Arsenal","description":"Code-generation benchmark testing diverse function calls and complex instructions across 139 libraries — the harder successor to HumanEval","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/bigcodebench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>BigCodeBench</h1><p class="ssg-lede">Code-generation benchmark testing diverse function calls and complex instructions across 139 libraries — the harder successor to HumanEval</p><div class="ssg-body"><h2>Overview</h2>
+<p>A benchmark for code generation with diverse function calls and complex instructions: 1,140 Python tasks that require composing calls across 139 libraries and 7 domains, each verified by rigorous test suites. It was built by the BigCode community (the org behind StarCoder and The Stack) explicitly to replace saturated algorithm-puzzle benchmarks with practically-flavored tasks.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>BigCodeBench appears in this catalog as a reference point for the benchmark-and-eval phase; the useful question is whether the number it produces would change a decision you are actually facing. The sections below state what it claims to do and what adopting it would commit you to.</p>
+<h2>Architecture</h2>
+<p>Each task couples a natural-language-rich prompt (Complete: full docstring; Instruct: terse instruction; Hard: a curated difficult subset) with a hidden test suite averaging 5.6 cases at ~99% branch coverage, executed in a sandboxed evaluation harness. Scoring is calibrated pass@k; an Evaluation-as-a-Service leaderboard (with Hugging Face-hosted execution) keeps results comparable across submissions.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: BigCode's open-governance data/model ecosystem. Competing/complementary: HumanEval/MBPP (predecessors, now saturated), LiveCodeBench (contamination-resistant rolling problems), SWE-bench (repo-level fixes). Model releases from Qwen, DeepSeek and Meta routinely cite BigCodeBench-Hard scores, making it part of the standard code-model report card.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install bigcodebench
+bigcodebench.generate --model &lt;model-id&gt; --split complete --subset hard --backend vllm
+bigcodebench.evaluate --split complete --subset hard --samples &lt;generated&gt;.jsonl
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Running BigCodeBench on your own workload</strong>: the published score conditions on someone else's tasks, harness and prompt, so reproduce it on a slice of your data before treating it as a decision input.</li>
+<li><strong>What the BigCodeBench scenarios have in common</strong>: each describes a measurement that would change a decision rather than a number that is merely interesting.</li>
+<li><strong>Choosing between candidates</strong>: compare BigCodeBench against <code>swe-bench</code>, <code>livecodebench</code> on the same task with the same data, and record which you would abandon first — that decision, not the feature list, is what this entry should inform.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Beyond the headline description, BigCodeBench's architecture section is the honest source: each task couples a natural-language-rich prompt (Complete: full docstring; Instruct: terse instruction; Hard: a curated difficult subset) with a hidden test suite averaging 5.6 cases at ~99% branch coverage, executed in a sandboxed evaluation harness. Scoring is calibrated pass@k; an Evaluation-as-a-Service leaderboard (with Hugging Face-hosted execution) keeps results comparable across submissions.</li>
+<li>Sits in the benchmark-and-eval phase alongside the alternatives named in its Ecosystem Position section; cross-phase comparison is usually a category error rather than a useful alternative.</li>
+<li>Maturity is recorded as production, so the interface is treated as stable enough to build against — which still says nothing about behaviour at your load, and that is the gap to measure.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Adoption risk for BigCodeBench is mostly operational rather than technical — resource cost at your scale, dependency failure behaviour, and the upgrade path when interfaces move.</li>
+<li>Nothing in this entry substitutes for running BigCodeBench against your own data; the specifics that decide adoption — your corpus, your latency budget, your ops capacity — are not represented here.</li>
+<li>Where BigCodeBench overlaps <code>swe-bench</code>, <code>livecodebench</code>, the overlap is real and choosing between them on feature lists alone is the mistake; the deciding axis is usually operational.</li>
+<li>The repository is archived, so the dataset and harness are frozen: fine for reproducing a published number, not for tracking a model released after that date.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>This is the practical-coding benchmark in content/projects/benchmarks-and-evals, and the number to read it alongside is HumanEval for self-contained single-function tasks and SWE-Bench for repository-scale work: the unit of evaluation here is a generated function graded by executing it against unit tests, not a merged patch. Where you want to grade your own product instead of a public model, the evaluation tooling in content/tools/evaluation-and-observability is the place to look.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/bigcode-project/bigcodebench" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://bigcode-bench.github.io/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; github_stars 513 as of 2026-07-08; last commit 2026-01-03; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

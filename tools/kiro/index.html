@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiro · AI Arsenal</title>
+    <meta name="description" content="Spec-driven agentic IDE with free credit tier, shared team credit pools and add-on credits" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/kiro/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Kiro · AI Arsenal">
+    <meta property="og:description" content="Spec-driven agentic IDE with free credit tier, shared team credit pools and add-on credits">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/kiro/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Kiro · AI Arsenal">
+    <meta name="twitter:description" content="Spec-driven agentic IDE with free credit tier, shared team credit pools and add-on credits">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kiro · AI Arsenal","description":"Spec-driven agentic IDE with free credit tier, shared team credit pools and add-on credits","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/kiro/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Kiro</h1><p class="ssg-lede">Spec-driven agentic IDE with free credit tier, shared team credit pools and add-on credits</p><div class="ssg-body"><h2>Overview</h2>
+<p>Kiro is a desktop IDE in which an agent turns a written specification into tasks, code changes and test runs while model calls draw down credits. It sells access through monthly credit plans, with a perpetual free tier of 50 credits and paid tiers from Pro to Power. Team administrators can pool credits across seats and buy add-on credits at a fixed unit price.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Spec-driven workflows aim to keep agent changes tied to requirements and design before code is generated. Kiro packages that IDE workflow with clear credit tiers and team pooling, which is useful for teams comparing agentic IDEs beyond plain chat-driven editors.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Spec-driven development workflow in an agentic IDE.</li>
+<li>Perpetual free tier with 50 credits per month.</li>
+<li>Paid individual tiers at $20, $40, $100 and $200 per month.</li>
+<li>Shared team pools where each seat adds 500 credits per month.</li>
+<li>Add-on credits at $0.04 each and admin dashboards with usage alerts.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Kiro is a desktop IDE client that talks to hosted model and agent services. Requests consume credits from the individual or team pool. Spec-driven workflows turn a feature request into structured requirements, design and task artifacts that guide the agent's edits. On team plans, pool owners assign seats, set per-user or group spending limits and buy add-on credits when the shared balance runs low; the dashboard tracks usage and spend.</p>
+<h2>Getting Started</h2>
+<p>Download Kiro and sign in to use the free tier and its 50 monthly credits. Start with a small feature request and follow the spec workflow through requirements and tasks to edits. If the free credit allowance is too small, evaluate Pro first; new upgrades include trial credits, and admins can later move to pooled seats and add-on credits.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Developers who want requirements and design artifacts before agent-generated code changes.</li>
+<li>Teams pooling credits so heavy and light users share monthly capacity.</li>
+<li>Trying agentic development with a no-cost initial allowance.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Perpetual free tier makes initial evaluation easy.</li>
+<li>Shared credit pools let teams reallocate capacity through admin settings.</li>
+<li>Add-on credits have a published per-credit price, avoiding opaque overage.</li>
+<li>Admin dashboards and usage alerts support budget oversight.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Kiro is proprietary and hosted, with no self-hosted deployment for the agent service. The free tier includes only 50 credits and limited model access; sustained agent work quickly moves to paid tiers. Credits are consumed by model calls, so cost depends on workflow intensity and model choice, and add-on credits cost extra beyond plan quotas. Spec-driven workflows add upfront ceremony that may feel heavy for tiny edits. Data handling, source access and enterprise terms should be reviewed before pointing the IDE at sensitive repositories.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use spec-driven workflows for multi-file features and reserve faster edits for small fixes.</li>
+<li>Run the repository's test suite and typecheck in the agent workflow before merging a spec's tasks; keep spec files in git so reviewers can diff requirements against the prompt that produced the patch.</li>
+<li>On teams, pool credits across seats and set per-user limits so one heavy session does not exhaust the group balance.</li>
+<li>Watch dashboard alerts and buy add-on credits deliberately rather than allowing surprise usage.</li>
+<li>If the team already routes model calls through a gateway or API, confirm how Kiro's hosted client fits that policy before standardizing on it.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://kiro.dev/pricing" rel="noopener noreferrer nofollow" target="_blank">Kiro pricing</a></li>
+<li><a href="https://kiro.dev/docs" rel="noopener noreferrer nofollow" target="_blank">Kiro documentation</a></li>
+<li><a href="https://kiro.dev" rel="noopener noreferrer nofollow" target="_blank">Kiro home</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Kiro publishes credit tiers, team pool rules and model access in its pricing page and docs. This review used official materials only; no hands-on IDE evaluation was performed.</p>
+</div></article></div>
+  </body>
+</html>

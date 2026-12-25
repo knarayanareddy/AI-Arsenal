@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Novita AI · AI Arsenal</title>
+    <meta name="description" content="Model API and agent sandbox platform with per-token inference across language, image, audio and video" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/novita-ai/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Novita AI · AI Arsenal">
+    <meta property="og:description" content="Model API and agent sandbox platform with per-token inference across language, image, audio and video">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/novita-ai/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Novita AI · AI Arsenal">
+    <meta name="twitter:description" content="Model API and agent sandbox platform with per-token inference across language, image, audio and video">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Novita AI · AI Arsenal","description":"Model API and agent sandbox platform with per-token inference across language, image, audio and video","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/novita-ai/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Novita AI</h1><p class="ssg-lede">Model API and agent sandbox platform with per-token inference across language, image, audio and video</p><div class="ssg-body"><h2>Overview</h2>
+<p>Novita AI is a hosted model platform offering serverless and dedicated endpoints for LLM, image, audio and video models, along with Agent Sandbox compute and AI search services. LLM billing is usage-based with separate rates for input, output and cached tokens; sandbox and dedicated endpoint resources are priced as separate products.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Agent applications often need more than one model type plus sandboxed execution. Novita exposes those capabilities through one platform account, which simplifies procurement and SDK setup compared with stitching together several specialized providers.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Serverless and dedicated model endpoints across LLM, image, audio and video.</li>
+<li>Per-token pricing with cache read and write rates.</li>
+<li>Batch inference with an introductory 50% discount on supported models.</li>
+<li>Agent Sandbox resources for agent workloads.</li>
+<li>AI search and caching services in the same platform.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Requests hit Novita's hosted API and are routed to serverless model pools or to dedicated endpoints reserved for a customer. For LLMs, billing combines input, output and cache token counts at model-specific rates. Sandbox workloads run in separate resource pools with their own billing, while batch jobs use offline capacity and a separate discount schedule. The platform manages model hosting and scaling; customers choose endpoints and monitor usage.</p>
+<h2>Getting Started</h2>
+<p>Create a Novita account and API key, then run a representative prompt through one LLM and one media endpoint to compare rate and latency. If the agent needs code execution or long-lived tools, test Agent Sandbox separately and inspect its pricing. Enable batch mode for offline jobs where supported and track token categories in the dashboard.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Serving chat and reasoning models alongside image or audio generation in one product.</li>
+<li>Running batch enrichment jobs with the introductory batch discount.</li>
+<li>Giving an agent a hosted sandbox plus model APIs under one billing relationship.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Broad model coverage across text, image, audio and video.</li>
+<li>Transparent token categories including cache-read and cache-write billing.</li>
+<li>Batch discount and dedicated endpoints give cost and capacity options.</li>
+<li>Agent Sandbox extends the platform beyond plain inference.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Novita is a hosted, proprietary platform with no self-hosted deployment for its public endpoints. Prices are model-specific and subject to change, and trial credits depend on eligibility rather than a guaranteed free tier. Sandbox, batch, model API and dedicated resources have separate pricing, so total cost requires per-product monitoring. Capacity and latency vary by model popularity, and dedicated guarantees are a commercial arrangement. Data-residency and retention terms need review for sensitive workloads.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use LiteLLM or an OpenAI-compatible client for text models and a separate adapter for media endpoints.</li>
+<li>Send offline enrichment to batch inference and keep interactive agent calls on serverless or dedicated endpoints.</li>
+<li>Track token categories per feature and set account spend alerts.</li>
+<li>Keep sandbox usage isolated from model API budgets so one workload does not hide the cost of the other.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://novita.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Novita AI pricing</a></li>
+<li><a href="https://novita.ai/docs" rel="noopener noreferrer nofollow" target="_blank">Novita AI documentation</a></li>
+<li><a href="https://novita.ai" rel="noopener noreferrer nofollow" target="_blank">Novita AI home</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Novita publishes a detailed pricing page covering model tokens, batch, endpoints and sandbox resources. This review uses official pages only; no independent latency or price benchmark was run.</p>
+</div></article></div>
+  </body>
+</html>

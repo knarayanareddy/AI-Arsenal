@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candle · AI Arsenal</title>
+    <meta name="description" content="Rust machine-learning framework from Hugging Face built around a small Tensor type with CPU, CUDA, Metal and WASM backends and safetensors-native weight loading" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/candle/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Candle · AI Arsenal">
+    <meta property="og:description" content="Rust machine-learning framework from Hugging Face built around a small Tensor type with CPU, CUDA, Metal and WASM backends and safetensors-native weight loading">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/candle/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Candle · AI Arsenal">
+    <meta name="twitter:description" content="Rust machine-learning framework from Hugging Face built around a small Tensor type with CPU, CUDA, Metal and WASM backends and safetensors-native weight loading">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Candle · AI Arsenal","description":"Rust machine-learning framework from Hugging Face built around a small Tensor type with CPU, CUDA, Metal and WASM backends and safetensors-native weight loading","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/candle/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Candle</h1><p class="ssg-lede">Rust machine-learning framework from Hugging Face built around a small Tensor type with CPU, CUDA, Metal and WASM backends and safetensors-native weight loading</p><div class="ssg-body"><h2>Overview</h2>
+<p>Candle is Hugging Face's minimalist ML framework for Rust, dual-licensed MIT and Apache-2.0, organised as a workspace of crates: candle-core for tensors and devices, candle-nn for layers and activations, candle-transformers for model implementations and quantized variants, candle-datasets, candle-onnx, candle-pyo3 for Python bindings, plus dedicated flash-attention and Metal kernel crates and a cuTile opt-in feature for JIT-compiled CUDA kernels. The core abstraction is <code>Tensor</code> over a <code>Device</code>, and the README's cheat sheet maps PyTorch idioms onto the Rust API: <code>Tensor::new</code> for construction, <code>.i((.., ..4))</code> for slicing, <code>.reshape</code>, <code>.matmul(&amp;b)?</code>, <code>.to_device</code> and <code>.to_dtype</code>, and <code>candle::safetensors</code> for save and load. Examples cover LLaMA v1-v3 including SOLAR-10.7B, Falcon, CodeGeeX4, GLM4, Gemma v1 and v2, RecurrentGemma, Phi-1 through Phi-3, StableLM-3B-4E1T, Mamba, Whisper, YOLO, Segment Anything, BLIP, Stable Diffusion XL and Wuerstchen, with WASM builds of Whisper, LLaMA2, T5, Phi and SAM runnable in the browser.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it removes is whether a deployed model has to drag Python along. The README's own framing is that full frameworks are large, which makes creating instances on a cluster slow, and that Python overhead hurts performance; Candle exists so the same model can compile to a few megabytes and start in milliseconds. The second decision is build-versus-bind: if you already have a working Python model you would rather call than rewrite, tch-rs is the honest answer, and Candle only wins when you are prepared to own the Rust port.</p>
+<h2>Architecture</h2>
+<p><code>candle-core</code> provides <code>Tensor</code> as a lazily-evaluated handle over a storage buffer, a <code>Device</code> enum selecting CPU, CUDA or Metal, and an indexable operator set; the same code runs unchanged across backends because backends are chosen at device construction, so <code>Device::Cpu</code> becomes <code>Device::new_cuda(0)?</code> with one line changed. Weights move through the <code>safetensors</code> format rather than pickle, and <code>candle-transformers</code> supplies the layer primitives, quantized linear layers and the per-model implementations the examples instantiate. Backend features are Cargo flags (<code>cuda</code>, <code>cudnn</code>, <code>mkl</code>, <code>metal</code>, <code>cutile</code>) resolved at compile time, which is why a CUDA build needs <code>nvcc</code> and a pinned <code>CUDA_COMPUTE_CAP</code>. Cross-compilation to WASM goes through a separate example set served by <code>trunk</code>, and <code>candle-pyo3</code> exposes the same types to Python for incremental migration.</p>
+<h2>Ecosystem Position</h2>
+<p>Candle is the Rust alternative to tch-rs and sits alongside burn and dfdx in the same crate ecosystem, and the README names all three explicitly when explaining why it was built. Compared with the inference engines in content/projects/inference-engines such as llama-cpp, it is not a model server at all: llama-cpp is a C++ inference runtime with a GGUF loader, while Candle is a tensor and layer library you link into a program you write, which is why candle-vllm exists in the same phase to put a serving layer on top of it. It also overlaps with the ONNX Runtime and OpenVINO entries in the same phase as a deployment target, but from the model-authoring side rather than the graph-execution side. Where a foundation-model entry such as whisper or phi is a checkpoint, Candle is the code that runs it.</p>
+<h2>Getting Started</h2>
+<p>Add the core crate to a fresh Rust app, then swap the device to reach the GPU:</p>
+<pre><code class="language-bash">cargo new myapp &amp;&amp; cd myapp
+cargo add --git https://github.com/huggingface/candle.git candle-core
+# CUDA: cargo add --git https://github.com/huggingface/candle.git candle-core --features "cuda"
+# macOS GPU: add the same crate with --features "metal"
+cargo run
+</code></pre>
+<p>The README's first example multiplies two random tensors on <code>Device::Cpu</code> and prints <code>Tensor[[2, 4], f32]</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Serverless or edge inference: compile a Whisper or YOLO runner into a static binary that starts without importing a Python interpreter.</li>
+<li>Single-model microservices: embed one transformer in a Rust service so cold start and resident memory stay small compared with a full framework.</li>
+<li>Browser-side models: build the WASM examples with trunk and ship a local T5, Phi, Llama or SAM demo with no server round trip.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Static Rust binaries with no Python runtime, which is the whole argument and the reason the project exists.</li>
+<li>One codebase across CPU, CUDA, cuDNN, MKL, Metal and WASM, selected by Cargo feature at build time.</li>
+<li>safetensors-native weight loading, so no pickle in the loading path and the format is shared with the wider Hugging Face ecosystem.</li>
+<li>Double MIT and Apache-2.0 licensing, and a workspace split into small crates so a dependency can pull candle-core alone.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Coverage is per-model rather than universal: the example list is long but each entry is a specific checkpoint, and a model with no candle-transformers implementation means you write the forward pass yourself. Build ergonomics are the sharp edge. The FAQ documents missing-symbol linker errors with the mkl and accelerate features, a gcc-11 compile failure in flash-attention that requires pointing <code>NVCC_CCBIN</code> at gcc-10, and Docker builds that fail silently because <code>nvidia-smi</code> cannot detect compute capability inside a container without an explicit <code>CUDA_COMPUTE_CAP</code>. Model downloads are gated too: the LLaMA v2 examples return HTTP 401 until you accept Meta's conditions on the Hub and set a token. Finally, this is a framework, not a server, so anything resembling an API, batching or multi-client scheduling is your code or a third-party layer such as candle-vllm.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the foundational runtime entry in content/projects/inference-engines, and everything else in that phase either builds on it or competes for the same workload. Read it next to the candle-vllm entry in the same phase, which adds an OpenAI-compatible server on top of this tensor stack, and next to llama-cpp if you are choosing between a Rust tensor library and a C++ GGUF runtime. Model weights themselves live in content/projects/foundation-models, and the ONNX and OpenVINO entries in the same phase are the alternative route when you would rather execute an exported graph than build a Rust forward pass. For training rather than inference, this entry stops where content/projects/training-and-alignment begins.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/huggingface/candle" rel="noopener noreferrer nofollow" target="_blank">GitHub — huggingface/candle</a></li>
+<li><a href="https://huggingface.github.io/candle/guide/installation.html" rel="noopener noreferrer nofollow" target="_blank">Installation guide with backend feature flags</a></li>
+<li><a href="https://docs.rs/candle-core" rel="noopener noreferrer nofollow" target="_blank">API docs — docs.rs/candle-core</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

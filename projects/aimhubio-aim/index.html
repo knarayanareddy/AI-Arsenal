@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aim · AI Arsenal</title>
+    <meta name="description" content="Self-hostable experiment tracker with a fast comparison UI, a terminal client for diffing runs, and RocksDB-backed metric storage" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/aimhubio-aim/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="aim · AI Arsenal">
+    <meta property="og:description" content="Self-hostable experiment tracker with a fast comparison UI, a terminal client for diffing runs, and RocksDB-backed metric storage">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/aimhubio-aim/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="aim · AI Arsenal">
+    <meta name="twitter:description" content="Self-hostable experiment tracker with a fast comparison UI, a terminal client for diffing runs, and RocksDB-backed metric storage">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"aim · AI Arsenal","description":"Self-hostable experiment tracker with a fast comparison UI, a terminal client for diffing runs, and RocksDB-backed metric storage","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/aimhubio-aim/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>aim</h1><p class="ssg-lede">Self-hostable experiment tracker with a fast comparison UI, a terminal client for diffing runs, and RocksDB-backed metric storage</p><div class="ssg-body"><h2>Overview</h2>
+<p>Aim is an open-source experiment tracker that positions itself as a faster, more pleasant alternative to heavyweight tracking platforms. The Python SDK exposes a Run object you instantiate in a script, then log to with run.track, run.log, and run.report, covering scalars, distributions, image and text artifacts, audio, confusion matrices, and arbitrary metadata. Runs are stored in a local RocksDB-backed store behind a lightweight server, and the front end is a web UI built for fast navigation of large run lists with grouping, filtering, and a comparison view that overlays metrics from any set of runs. A Rust core handles the search and query path, and a terminal client can browse and diff runs without opening a browser, which is the feature that makes it pleasant on an ssh session.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether experiment tracking is worth the operational weight of a full platform. Many teams do not need distributed writers, lineage graphs, or an approval queue; they need to answer what happened in the last two hundred runs quickly. Aim keeps the write path cheap enough that you instrument every experiment without thinking about it, and the compare view plus terminal client remove the two friction points that push people back to scrolling log files. The prompt-and-text logging is the other reason teams adopt it, since a single run can carry the prompt, the completion, and the score in one place, which is not what a curve logger was designed for.</p>
+<h2>Architecture</h2>
+<p>The Python client batches metric updates and ships them over HTTP to the Aim server, which writes them into a column-oriented RocksDB layout with an inverted search index rather than a relational schema, which is what allows fast text search over run names and metric names without a query planner. The Rust core exposes the search and aggregation API consumed by the UI and the CLI. Each run carries a hashed set of tracked entities: metrics, distributions, images, texts, and audio, each with a name and optional tags, and the comparison view works by issuing multi-run range queries per metric and aligning the x-axes. A tracking server can run in-process for notebooks or as a separate process for shared team use, and the storage directory is a plain filesystem path you can back up or move.</p>
+<h2>Ecosystem Position</h2>
+<p>Aim competes with Weights and Biases and MLflow as an experiment tracker, and it is a lighter alternative to both: it lacks their registry, lineage, and artifact store, but it starts in seconds and costs nothing to run. It overlaps with MLflow specifically in tracking, though MLflow leans toward run-and-artifact management with a heavier storage contract, whereas Aim optimizes the run-comparison loop. Compared to TensorBoard, Aim is a genuine replacement rather than a supplement, since it provides run-level search and cross-run comparison that TensorBoard only approximates. It complements the serving entries in the inference phase, where per-request latency traces come from an observability stack instead, and it is a natural companion to the DALI entry since data pipeline throughput is a metric worth tracking alongside model curves.</p>
+<h2>Getting Started</h2>
+<p>Install the SDK, point it at a server, and log a run:</p>
+<pre><code class="language-bash">pip install aim
+aim up --host 0.0.0.0 --port 5381   # starts the tracking server
+</code></pre>
+<pre><code class="language-python">from aim import Run
+
+run = Run(name="lr-sweep-b32", experiment="resnet-baseline")
+run.track("params/lr", 3e-4, context={"subset": "val"})
+run.track("eval/accuracy", 0.871, step=12)
+run.log_text(prompt, name="examples/prompt")
+run.add_artifact("weights/best.pt")
+run.close()
+</code></pre>
+<pre><code class="language-bash"># browse and diff runs without leaving the terminal
+aim runs ls --experiment resnet-baseline
+aim runs diff 7f3a 9c21 --metrics eval/accuracy
+</code></pre>
+<p>Set <code>AIM_TRACKING_URI</code> to point clients at a shared server on another host.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Prompt and LLM experiment tracking, where the prompt, the completion, the token count, and the score are logged as one run.</li>
+<li>Ablation sweeps on a single GPU box, where the compare view is the only artifact that matters at the end of the day.</li>
+<li>Sharing a tracker with a small team on existing infrastructure, avoiding both a hosted vendor and the footprint of a warehouse-backed platform.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Starts almost instantly and stores data in a plain directory on RocksDB, so the operational cost is one small server rather than a warehouse.</li>
+<li>A genuine compare-and-diff workflow in both the web UI and a terminal client, which removes the tedium of reading log files.</li>
+<li>First-class logging for text, images, audio, and distributions, not just scalars, which suits multimodal and LLM work.</li>
+<li>Supports embedding a tracking server in-process for notebooks, so a local run needs no separate daemon.</li>
+</ul>
+<h2>Limitations</h2>
+<p>There is no identity or access management: anyone who reaches the port can read or write runs, so it is a team-on-a-trusted-network tool, not a governed platform. RocksDB on a single node is a real ceiling once metadata and artifacts grow into millions of rows or you need concurrent writers across hosts. Artifact storage is file-based and ad hoc, so there is no lineage graph or model registry comparable to a full platform. The Python SDK adds instrumentation overhead in hot loops, and the project is community-maintained, so migration paths between major versions are not always smooth.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a framework-phase entry in the evaluation category, read next to the benchmarking entries in the benchmarks-and-evals phase: Aim records runs, while those tools produce the scores you record. It pairs naturally with the training-and-alignment phase, since fine-tuning jobs are the usual producers of these runs, and with the DALI entry, whose pipeline throughput is a metric this tracker can chart next to model accuracy. For request-level production tracing, the observability phase is the better fit.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/aimhubio/aim" rel="noopener noreferrer nofollow" target="_blank">Aim GitHub repository</a></li>
+<li><a href="https://aimstack.io" rel="noopener noreferrer nofollow" target="_blank">AimStack documentation</a></li>
+<li><a href="https://aimstack.readthedocs.io/en/stable/getting_started/quick_start.html" rel="noopener noreferrer nofollow" target="_blank">Aim quickstart guide</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (6,269 stars, last commit 2026-09-27, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

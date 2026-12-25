@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions · AI Arsenal</title>
+    <meta name="description" content="The reference taxonomy for hallucination: splits it into factuality vs faithfulness, traces causes through data, training, and inference, and catalogs detection benchmarks and mitigation strategies — " />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/huang-2023-hallucination-survey/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions · AI Arsenal">
+    <meta property="og:description" content="The reference taxonomy for hallucination: splits it into factuality vs faithfulness, traces causes through data, training, and inference, and catalogs detection benchmarks and mitigation strategies — ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/huang-2023-hallucination-survey/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions · AI Arsenal">
+    <meta name="twitter:description" content="The reference taxonomy for hallucination: splits it into factuality vs faithfulness, traces causes through data, training, and inference, and catalogs detection benchmarks and mitigation strategies — ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions · AI Arsenal","description":"The reference taxonomy for hallucination: splits it into factuality vs faithfulness, traces causes through data, training, and inference, and catalogs detection benchmarks and mitigation strategies — ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/huang-2023-hallucination-survey/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions</h1><p class="ssg-lede">The reference taxonomy for hallucination: splits it into factuality vs faithfulness, traces causes through data, training, and inference, and catalogs detection benchmarks and mitigation strategies — </p><div class="ssg-body"><h2>Overview</h2>
+<p>This survey (arXiv 2023, published in ACM TOIS 2025) systematizes LLM hallucination end to end: definition — refining the classic intrinsic/extrinsic split into factuality hallucinations (conflicts with verifiable world knowledge) and faithfulness hallucinations (conflicts with user instructions or provided context); causes — flawed or missing data knowledge, architectural and exposure-bias issues in training, and decoding randomness or attention decay at inference; detection — benchmarks and methods for both types; and mitigation — organized by which cause each addresses, from data curation and RLHF variants to retrieval augmentation and decoding interventions.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Hallucination is the operating risk every production LLM system manages, and this survey's factuality/faithfulness split is the load-bearing distinction: RAG grounding, faithfulness metrics (RAGAS-style), and citation-checking tools each target one side, and conflating them produces mis-aimed mitigations</li>
+<li>Its cause taxonomy (data, training, inference) maps mitigations to root causes — the difference between adding a reranker and adding a decoding constraint — which is exactly the engineering decision structure</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Two structural moves the field adopted: (1) the factuality/faithfulness bifurcation, which cleanly separates 'the model doesn't know' from 'the model ignored what it was given' — different phenomena with different detectors and fixes; and (2) cause-aligned mitigation review, which organizes the sprawling countermeasure literature (curation, editing, RAG, decoding constraints, self-consistency) by mechanism rather than by publication order, making it usable as an engineering decision aid rather than a reading list.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Established the two-type taxonomy with sub-types (factual contradiction vs fabrication; instruction, context, and logical inconsistency) now used across the evaluation literature (survey Section 2, 2023)</li>
+<li>Traced hallucination causally through the LLM lifecycle — pretraining data (misinformation, knowledge gaps, biases), training (exposure bias, capability misalignment from RLHF), inference (sampling randomness, softmax bottleneck, attention decay over long context) (2023)</li>
+<li>Cataloged detection benchmarks (TruthfulQA, FActScore, HaluEval lineage) and matched mitigation families to causes, including analysis of when RAG helps (knowledge gaps) versus doesn't (faithfulness failures persist with perfect retrieval) (2023)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Systematic survey: definitions are fixed first with worked examples per hallucination sub-type; causes are analyzed per lifecycle stage with supporting empirical literature; detection methods are classified by target (fact-checking against external knowledge vs consistency/uncertainty-based internal signals); mitigations are reviewed against the cause taxonomy; open challenges (hallucination in long-form generation, self-verification limits, knowledge boundaries) close the analysis. A maintained companion reading list tracks the area.</p>
+<p>The methodology is the part to read for transferability: the dataset, the baseline, the evaluation protocol and the compute budget behind the reported number in the surveys phase; with <code>huang-2023-hallucination-survey</code>, <code>title</code>, <code>survey</code>. A method strong on one benchmark and untested on another tells you about the benchmark, so check which of those four are documented and which are assumed.</p>
+<h2>Practical Applicability</h2>
+<p>The taxonomy is directly operational: production grounding failures split into retrieval problems (factuality side — fix knowledge access) and generation problems (faithfulness side — the model contradicts retrieved context, requiring faithfulness metrics, citation enforcement, or entailment checking, not better retrieval). Evaluation stacks in this catalog implement exactly this split (context-adherence vs correctness metrics), and the survey's inference-stage causes explain practitioner observations like hallucination increasing with context length and temperature.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>It predates the strongest recent results it would need to cover: reasoning-model hallucination dynamics, abstention training, and the 2025-era work formalizing why calibrated models must sometimes hallucinate under current training objectives (OpenAI's 'why language models hallucinate' line), so its mitigation frontier is dated. As with most surveys, it catalogs without benchmarking — few controlled comparisons across mitigations — and its faithfulness sub-taxonomy overlaps awkwardly with instruction-following evaluation, a boundary the field still hasn't settled.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Published in ACM TOIS (2025) after wide citation as a preprint; its taxonomy structures subsequent hallucination benchmarks and surveys, and the factuality/faithfulness vocabulary is embedded in evaluation frameworks and observability products. Follow-up research it frames includes uncertainty-based detection (semantic entropy), abstention/refusal training, and domain-specific hallucination suites (medical, legal, code).</p>
+<h2>Relation to the Arsenal</h2>
+<p>Supplies the risk taxonomy behind this catalog's evaluation and guardrails coverage: faithfulness metrics in <code>es-2023-ragas</code> (evaluation-and-safety/) operationalize its faithfulness side, RAG entries (<code>lewis-2020-rag</code>, <code>gao-2023-rag-survey</code>) are its principal factuality mitigation, and the observability/eval tooling in tools/evaluation-and-observability/ ships detectors for both hallucination types it defines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2311.05232" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2311.05232" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/LuckyyySTA/Awesome-LLM-hallucination" rel="noopener noreferrer nofollow" target="_blank">Code</a></li>
+<li><a href="https://dl.acm.org/doi/10.1145/3703155" rel="noopener noreferrer nofollow" target="_blank">Venue</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

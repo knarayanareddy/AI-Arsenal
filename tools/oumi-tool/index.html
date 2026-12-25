@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oumi · AI Arsenal</title>
+    <meta name="description" content="An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/oumi-tool/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Oumi · AI Arsenal">
+    <meta property="og:description" content="An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/oumi-tool/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Oumi · AI Arsenal">
+    <meta name="twitter:description" content="An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Oumi · AI Arsenal","description":"An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/oumi-tool/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Oumi</h1><p class="ssg-lede">An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…</p><div class="ssg-body"><h2>Overview</h2>
+<p>Architecturally, Oumi sits atop industry-standard engine backends including PyTorch, DeepSpeed, Hugging Face Transformers, TRL, vLLM, and LM-Evaluation-Harness. Rather than reinventing distributed compute backends, Oumi provides a canonical interface and execution engine (<code>oumi train</code>, <code>oumi evaluate</code>, <code>oumi infer</code>, <code>oumi deploy</code>) driven by structured YAML configs. This architecture guarantees reproducible training recipes across diverse model families such as Qwen, Gemma, Llama, and modern agentic vision-language architectures.</p>
+<p>The framework places strong emphasis on operational consistency across training paradigms. Whether running low-rank adaptation (LoRA) on a single local GPU or scaling full-parameter alignment across multi-node H100 clusters via SkyPilot or Ray, Oumi maintains deterministic data pipelines, guardrail monitoring, and standardized logging targets (e.g., Weights &amp; Biases, TensorBoard).</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Oumi fills a critical gap in the generative AI stack by eliminating glue-code churn between training, evaluation, and inference systems. Traditionally, engineering teams use disparate tools—TRL or Axolotl for training, LM-Evaluation-Harness or Ragas for evaluation, and vLLM or TGI for serving—each requiring distinct data formats and hardware setups. Oumi provides a single, audited ecosystem that bridges these stages seamlessly.</p>
+<p>A key differentiator is Oumi's native support for Vision-Language Models (VLMs) and advanced Reinforcement Learning from Human/AI Feedback (RLHF/RLAIF) alignment methods like GRPO alongside traditional SFT and DPO. Its declarative engine allows teams to swap underlying model checkpoints, quantization modes, or distributed strategies by modifying configuration keys without altering application logic or rewriting PyTorch training loops.</p>
+<p>Additionally, Oumi simplifies multi-cloud and local deployment. Through unified launcher configs, jobs can be dispatched interchangeably to local hardware, AWS, GCP, Azure, or specialized GPU clouds, enforcing infrastructural flexibility and preventing vendor lock-in during scale-out operations.</p>
+<h2>Key Features</h2>
+<p>Declarative Training Engine: Execute SFT, DPO, and GRPO using structured YAML definitions with command-line invokers like <code>oumi train -c configs/recipes/qwen2_5/sft/7b_lora.yaml</code>.</p>
+<p>Multimodal &amp; VLM Support: Native primitives for fine-tuning and evaluating multimodal architectures (e.g., Qwen2-VL, Gemma-Vision) with specialized image processing, dataset tokenization, and multi-turn prompt templates.</p>
+<p>Integrated Evaluation Suite: Standardized evaluation hooks wrappered around LM-Evaluation-Harness and custom LLM-as-a-judge evaluators triggered directly via <code>oumi evaluate -c eval_config.yaml</code>.</p>
+<p>High-Throughput Inference Backend: Embedded integrations with vLLM and Hugging Face pipelines for optimized token generation, batching, and interactive CLI/API interfaces (<code>oumi infer</code>).</p>
+<p>Multi-Cloud Orchestration: Seamless integration with cloud orchestration tools (SkyPilot, Ray) allowing single-command remote job submission and cluster provisioning via <code>oumi launch</code>.</p>
+<h2>Architecture / How It Works</h2>
+<p>Oumi is an end-to-end, open-source framework designed to streamline the lifecycle of open-weights Large Language Models (LLMs) and Vision-Language Models (VLMs). It unifies data preprocessing, distributed fine-tuning (Supervised Fine-Tuning, Direct Preference Optimization, and Group Relative Policy Optimization), evaluation, and inference under a cohesive, declarative configuration system. By abstracting lower-level distributed execution details, Oumi standardizes workflows across diverse execution environments ranging from single-node GPUs to distributed cloud clusters.</p>
+<h2>Getting Started</h2>
+<p>Oumi is developed at https://github.com/oumi-ai/oumi. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Model Layer tooling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: work that hinges on declarative Training Engine — Execute SFT, DPO, and GRPO using structured YAML definitions with command-line invokers like `oumi train -c configs/recipes/qwen2_5/sft/7b_lora.</li>
+<li><strong>Scenario</strong>: work that hinges on multimodal &amp; VLM Support — Native primitives for fine-tuning and evaluating multimodal architectures (e.</li>
+<li><strong>Scenario</strong>: work that hinges on integrated Evaluation Suite — Standardized evaluation hooks wrappered around LM-Evaluation-Harness and custom LLM-as-a-judge evaluators triggered directly via `oumi evaluate -c eval_config.</li>
+<li><strong>Scenario</strong>: work that hinges on high-Throughput Inference Backend — Embedded integrations with vLLM and Hugging Face pipelines for optimized token generation, batching, and interactive CLI/API interfaces (<code>oumi infer</code>).</li>
+</ol>
+<h2>Strengths</h2>
+<p>On the recorded stack (python), the concrete case for adopting it is:</p>
+<p>Oumi simplifies the fragmented open-weights LLM/VLM lifecycle by presenting unified YAML schemas for SFT, preference alignment (DPO, GRPO), evaluation, and inference across local and multi-cloud backends.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Abstraction Overhead: High-level configuration abstractions can make deep custom PyTorch debugging or non-standard gradient modification harder than writing raw PyTorch scripts.</p>
+<p>Ecosystem Dependency: Because Oumi wraps third-party libraries (vLLM, TRL, DeepSpeed, LM-Eval-Harness), underlying breaking changes or version incompatibilities in upstream dependencies can propagate into Oumi recipes.</p>
+<p>Learning Curve for YAML Schemas: While declarative configs standardise production pipelines, mastering Oumi's extensive YAML key schema requires dedicated onboarding relative to standard Hugging Face scripts.</p>
+<h2>Integration Patterns</h2>
+<p>Oumi sits at the Model Layer layer of an AI stack, where its primary job is to fine-tuning. It exposes its native API/SDK surface for wiring into surrounding systems, and the implementation is primarily python.</p>
+<p>No vendor-specific ecosystem ties are recorded for Oumi yet — see this entry's tags for its general surface.</p>
+<p>Pair it with the alternatives and dependencies recorded on this entry when composing a full stack; Oumi's own best-fit and avoid-fit conditions are stated under Use Cases and Limitations above.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/oumi-ai/oumi" rel="noopener noreferrer nofollow" target="_blank">Oumi</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Oumi has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-07 and last reviewed 2026-11-07; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.</p>
+</div></article></div>
+  </body>
+</html>

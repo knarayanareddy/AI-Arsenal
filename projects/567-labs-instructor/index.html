@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>instructor · AI Arsenal</title>
+    <meta name="description" content="Library that constrains LLM output to a Pydantic model, validating and retrying until it parses" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/567-labs-instructor/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="instructor · AI Arsenal">
+    <meta property="og:description" content="Library that constrains LLM output to a Pydantic model, validating and retrying until it parses">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/567-labs-instructor/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="instructor · AI Arsenal">
+    <meta name="twitter:description" content="Library that constrains LLM output to a Pydantic model, validating and retrying until it parses">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"instructor · AI Arsenal","description":"Library that constrains LLM output to a Pydantic model, validating and retrying until it parses","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/567-labs-instructor/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>instructor</h1><p class="ssg-lede">Library that constrains LLM output to a Pydantic model, validating and retrying until it parses</p><div class="ssg-body"><h2>Overview</h2>
+<p>instructor takes a Pydantic model and a language model client, sends the schema to the model, and returns an instance of that model. The interesting work is in the retry layer: on a validation error the library captures the specific Pydantic error, appends it to the conversation as a correction message, and asks the model again, so a schema violation becomes a repair step rather than an exception. Mode selection picks the best available mechanism per provider — native structured output, a tool-call variant, or JSON mode with a grammar or a re-ask — and the same client wrapper works across OpenAI, Anthropic, Gemini, Mistral, Groq, Cohere, Azure, and local backends through the model provider abstraction. Beyond extraction there is a streaming path that yields partially constructed objects as fields arrive, iterable helpers for extracting a list of objects from a single response, a patch mode for oversized responses, and adapter support so custom clients can be taught the same contract. Type conversion runs through Pydantic v2, so literals, enums, constrained numerics, and nested models are all enforced.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is what happens when a model does not return the shape your code expects. The common approach — ask nicely in the prompt, then parse the JSON, then hope — fails in production for reasons that are hard to debug: a stringified number, a wrapped object, a field hallucinated from a different example, a list flattened into prose. Instructor moves that failure inside the library: the Pydantic schema becomes the contract, the error message becomes the feedback, and the retry loop repairs the output against real field-level errors. That converts a whole class of brittle parsing code into a function call and makes the schema the single source of truth that the model, the validator, and your type checker all agree on.</p>
+<h2>Architecture</h2>
+<p>A create call wraps a completion: the library patches the client so the response is routed through the mode-specific handler, which either uses a provider's native structured-output parameter with the JSON schema, a function or tool call with the schema as parameters, or JSON mode with a constrained grammar. The response is then validated by Pydantic. On failure, a retry hook catches the ValidationError, appends the model output plus the structured error to the message list, and re-issues the request; the loop is bounded by max_retries and each attempt uses a fresh seed so a deterministic failure does not repeat verbatim. For lists, the extraction path asks for a wrapper object containing an array, then validates the container, which lets a whole response be validated at once rather than item by item. Streaming uses a partial-model pattern: as partial JSON arrives it is parsed against the schema and a best-effort instance is yielded, so downstream code can consume fields early without giving up validation. Provider adapters implement a small common interface over create, create_partial, and model parameters, so adding an unsupported provider means writing one adapter rather than changing the core.</p>
+<h2>Ecosystem Position</h2>
+<p>Instructor competes with outlines and lm-format-enforcer, which solve the same problem with grammar-based constrained decoding: those guarantee the token stream is valid by construction, whereas instructor primarily validates and repairs, with optional grammar backends layered on. Compared to jsonformer it is a much smaller surface and Pydantic-native. Against a provider's own structured-output feature, instructor is a compatibility layer rather than a competitor — models that support native schemas work better through it, and the library's win is portability across providers plus a uniform retry policy. It is not a validation library: pydantic handles typing and cleanlab handles data quality, and it does not replace an eval harness for measuring extraction accuracy, which is where ragas-rag-evaluation sits.</p>
+<h2>Getting Started</h2>
+<p>Ask for a validated object from any supported provider, with retries on failure:</p>
+<pre><code class="language-bash">pip install instructor
+</code></pre>
+<pre><code class="language-python">import instructor, openai
+from pydantic import BaseModel, Field
+
+client = instructor.from_openai(openai.OpenAI())
+
+class Ticket(BaseModel):
+    title: str = Field(max_length=60)
+    severity: int = Field(ge=1, le=5)
+    tags: list[str]
+
+ticket = client.chat.completions.create(
+    model="gpt-4o-mini",
+    response_model=Ticket,
+    messages=[{"role": "user", "content": "Login endpoint 500s on SSO. Triage it."}],
+    max_retries=3,
+)
+print(ticket.severity, ticket.tags)
+</code></pre>
+<p>Swap from_openai for from_anthropic or from_groq and the call site is unchanged; use create_partial with a Pydantic partial model for streaming.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>An agent whose tools take typed arguments, where a malformed number or an unexpected enum value would otherwise be a runtime crash rather than a repairable error.</li>
+<li>Document extraction into a nested Pydantic schema, where one wrong field fails the record and a repair loop is cheaper than a manual re-parse.</li>
+<li>A multi-provider service that must not lose its integration when a provider changes or lacks native structured output, since the schema contract stays fixed at the boundary.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Pydantic-native, so one schema definition serves validation, type hints, documentation, and the model's structured output.</li>
+<li>Field-level validation errors are fed back to the model, which repairs a malformed response instead of failing the request.</li>
+<li>One adapter layer across many hosted and local providers removes per-provider integration code.</li>
+<li>Supports lists, partial streaming, and bounded multi-retry policies, covering extraction cases a single-object call misses.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Retries cost tokens and latency, and a model that is poor at schemas will burn the retry budget without converging, so max_retries is a real cost knob rather than a safety net. Validation is post-hoc rather than constrained decoding, so a malformed intermediate can consume tokens before failing, and a field returned as a string is coerced by Pydantic only where the type allows it. The API is a patched client, so stack traces and error types come from a shim and can be harder to read than a plain SDK error, and a provider adapter that falls back to a weaker mode will quietly give you different guarantees than the native path. Streaming yields best-effort partial objects, so downstream code must tolerate fields that later change, and there is no first-class schema versioning for a model already deployed against production data.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the structured-output entry in content/projects/frameworks, and it is the layer that makes the tool-calling contracts in content/projects/agent-systems dependable — the agent frameworks there either use it directly or reimplement the same validate-and-retry loop. It is also the natural companion to the Pydantic entry and to the evaluation work that measures extraction accuracy with ragas-rag-evaluation. Where the model is being tuned rather than prompted, the training entries in content/projects/training-and-alignment explain the other half of improving schema adherence, and provider gateways like litellm and portkey-gateway sit upstream of the same adapters.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://python.useinstructor.com/" rel="noopener noreferrer nofollow" target="_blank">Instructor documentation</a></li>
+<li><a href="https://github.com/567-labs/instructor" rel="noopener noreferrer nofollow" target="_blank">Instructor GitHub repository</a></li>
+<li><a href="https://python.useinstructor.com/concepts/reask_validation/" rel="noopener noreferrer nofollow" target="_blank">Reask and validation recipes</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (13,953 stars, last commit 2026-09-27, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

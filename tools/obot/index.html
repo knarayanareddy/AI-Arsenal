@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Obot · AI Arsenal</title>
+    <meta name="description" content="Open-source platform for governing MCP servers, LLM access, skills and device activity across AI clients" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/obot/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Obot · AI Arsenal">
+    <meta property="og:description" content="Open-source platform for governing MCP servers, LLM access, skills and device activity across AI clients">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/obot/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Obot · AI Arsenal">
+    <meta name="twitter:description" content="Open-source platform for governing MCP servers, LLM access, skills and device activity across AI clients">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Obot · AI Arsenal","description":"Open-source platform for governing MCP servers, LLM access, skills and device activity across AI clients","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/obot/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Obot</h1><p class="ssg-lede">Open-source platform for governing MCP servers, LLM access, skills and device activity across AI clients</p><div class="ssg-body"><h2>Overview</h2>
+<p>Obot is an open-source management platform for an organization's AI ecosystem. It connects clients to approved models and tools, distributes MCP servers and skills, hosts MCP servers, manages credentials and records activity across hosted services and user devices. The docs describe both an MCP gateway and an LLM gateway around a catalog of approved resources.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>As teams add Claude Code, Codex, Cursor and internal agents, the hard problem shifts from connecting one client to controlling which tools and models each person can reach. Obot addresses that governance layer while staying client- and provider-neutral.</p>
+<h2>Key Features</h2>
+<ul>
+<li>MCP Gateway with virtual MCP servers built from catalog entries and shared as one connection URL.</li>
+<li>LLM Gateway for routing model access through shared credentials.</li>
+<li>Registries and skills for distributing approved MCP servers and agent skills.</li>
+<li>Device management through Sentry for laptops and developer machines.</li>
+<li>Access control, audit records and support for hosted or remote custom MCP servers.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Obot runs as a control plane with a database and proxies for MCP and model traffic. Administrators select servers from a catalog, choose tools, and publish a virtual MCP server that clients connect to. The gateway enforces user and group access, injects credentials and logs requests. A local Docker deployment is available for evaluation; the docs also cover production reference architectures and enterprise SSO.</p>
+<h2>Getting Started</h2>
+<p>Evaluate locally with the documented Docker install, open the admin interface and create a vMCP from a catalog server. Share the generated endpoint with a supported client such as Claude Code, Codex, Cursor or VS Code. For production, review the deployment overview for database, TLS, identity provider and backup requirements before migrating users.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Publishing a curated internal MCP endpoint that exposes only approved tools to every coding agent in a company.</li>
+<li>Managing model provider keys centrally while letting teams use their preferred AI client.</li>
+<li>Auditing which MCP tools and devices were used across engineering groups.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Treats MCP servers, LLM access, skills and devices as one governance surface rather than separate point tools.</li>
+<li>Client-neutral design fits mixed Claude, Codex, Cursor and VS Code environments.</li>
+<li>Self-hosting with an MIT license keeps tool definitions and activity records inside the organization.</li>
+<li>Virtual MCP servers provide a practical way to compose approved tools without exposing every backend.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Obot is a platform with a server, database, identity configuration and upgrades, so the operational cost is much higher than a single-binary proxy. The documentation at review time was on the v0.30.x line, which indicates a fast-moving product surface. Advanced organization controls and hosted convenience sit behind the cloud or enterprise offerings, and device management requires installing an agent on user machines. It governs traffic that passes through it; local client features and unmanaged tools remain outside its visibility.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use vMCP endpoints as the only MCP configuration shipped to developer machines, with profiles per role.</li>
+<li>Put Obot in front of internal MCP servers that talk to databases or ticketing systems so credentials never land in client configs.</li>
+<li>Route supported model traffic through the LLM gateway to centralize provider keys and quotas.</li>
+<li>Export audit activity to a SIEM and pair device inventory with endpoint management tooling.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://docs.obot.ai" rel="noopener noreferrer nofollow" target="_blank">Obot documentation</a></li>
+<li><a href="https://github.com/obot-platform/obot" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://obot.ai" rel="noopener noreferrer nofollow" target="_blank">Product site</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Obot is MIT licensed and documented as an open-source platform with self-hosted and hosted options. The docs mention an Obot Cloud trial and enterprise features, but no public self-serve cloud price was found in the pages reviewed. No independent deployment review was performed; validate SSO, backup and upgrade behavior in your environment.</p>
+</div></article></div>
+  </body>
+</html>

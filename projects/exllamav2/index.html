@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExLlamaV2 · AI Arsenal</title>
+    <meta name="description" content="Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/exllamav2/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ExLlamaV2 · AI Arsenal">
+    <meta property="og:description" content="Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/exllamav2/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ExLlamaV2 · AI Arsenal">
+    <meta name="twitter:description" content="Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ExLlamaV2 · AI Arsenal","description":"Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/exllamav2/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ExLlamaV2</h1><p class="ssg-lede">Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI</p><div class="ssg-body"><h2>Overview</h2>
+<p>An inference library optimized for running quantized LLMs on consumer GPUs, built around the EXL2 format: weights are quantized with variable bitrates (mixing 2–8 bits within the same model, allocated by measured sensitivity), which delivers better quality at aggressive compression than uniform formats. The successor ExLlamaV3 introduces the QTIP-based EXL3 format.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>ExLlamaV2 appears in this catalog as a reference point for the inference-engine phase; the useful question is which hardware and load it is good for, since that is what separates runtimes in practice. The sections below state what it claims to do and what adopting it would commit you to.</p>
+<h2>Architecture</h2>
+<p>Custom CUDA kernels implement fused attention and quantized matmul over EXL2 tensors; quantization allocates bitrate per layer/matrix by optimizing measured KL-divergence against calibration data. Paged attention, LoRA loading, speculative decoding, and Q4/Q6/Q8 quantized KV cache round out the runtime; TabbyAPI provides the OpenAI-compatible serving layer.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: PyTorch + custom CUDA extensions. Downstream: TabbyAPI, text-generation-webui, SillyTavern ecosystems standardize on it for GPU-rich local setups. It competes with llama.cpp/GGUF (broader hardware, larger community) and AWQ/GPTQ paths in vLLM (server-side). The EXL2-vs-GGUF choice is the canonical local-inference trade-off: EXL2 for CUDA speed and bitrate precision, GGUF for portability.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install exllamav2
+# Quantize (or download EXL2 weights from HF), then:
+python examples/chat.py -m &lt;path-to-exl2-model&gt; -mode llama3
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Reading it as a design reference</strong>: EXL2 established variable-bitrate quantisation for consumer GPUs, and the idea — choose bits per layer by measured sensitivity rather than one global width — is why 6-bit-ish weights run on a 24 GB card.</li>
+<li><strong>Understanding the successor's model support</strong>: ExLlamaV3 (EXL3, based on QTIP) is where the line continues, with 2-8 bit cache quantisation, tensor and expert parallelism, and CPU offloading for large MoE models.</li>
+<li><strong>Choosing a local runtime for a single consumer GPU</strong>: the decision is between ExLlamaV3 via TabbyAPI and <code>llama.cpp</code> via its server — the former for CUDA-only throughput, the latter for portability across hardware.</li>
+<li><strong>Serving local models behind an OpenAI-compatible API</strong>: TabbyAPI wraps the library with HF downloads, embeddings and Jinja2 chat templates, which is what makes it usable in an existing application.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>EXL2 quantisation is the contribution: bitrate is allocated per layer and per matrix by optimising measured KL-divergence against calibration data, so a 6-bit-ish mix usually beats a flat 4-bit model of the same size — that is the claim to test, not accept, and it is reproducible with the repo's own tooling.</li>
+<li>Consumer-GPU focus throughout: kernels are written for one or two cards, not a datacentre node, and the memory budget assumes VRAM you actually have.</li>
+<li>The dynamic generator consolidated batching, prompt caching, K/V cache deduplication and speculative decoding into one API — features that later became table stakes in every local runtime.</li>
+<li>A clean handover: the README states the archive and names the successor, which is more than most archived projects manage.</li>
+<li>MIT licensed and small enough to read; the quantisation code is a usable reference for anyone writing a runtime.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>It is archived.</strong> Development continues in ExLlamaV3; anything built on this API is frozen, and EXL2-specific tooling is where the risk concentrates.</li>
+<li><strong>CUDA and consumer GPUs only.</strong> No Apple Silicon, no ROCm path worth the name, no CPU fallback — a portability ceiling that <code>llama.cpp</code> does not have.</li>
+<li><strong>The serving layer was always separate.</strong> The official server is TabbyAPI (AGPL-3.0), so a deployment is two projects with two licences and two release cycles.</li>
+<li><strong>Smaller ecosystem than llama.cpp or vLLM.</strong> Fewer quantised releases, fewer integrations, and less documentation written by other people.</li>
+<li><strong>Not a multi-tenant server.</strong> No request queueing policy or adapter multiplexing comparable to vLLM or SGLang; it serves a model, not a fleet.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>The consumer-GPU branch of the inference-engine phase: beside <code>llama-cpp</code> (portable, CPU-capable, slower on CUDA) and against <code>vllm</code> and <code>sglang</code> (server-class throughput on datacentre GPUs). For local use in 2026 the live path is ExLlamaV3 through TabbyAPI; this entry is retained because the quantisation approach it introduced is still what most single-GPU local setups rely on.</p>
+<p>The serving layer that consumes it belongs to <code>tools/serving-and-deployment/</code> — <code>ray-serve</code> for orchestration and <code>replicate</code> when the model should not run on your own hardware at all.</p>
+<h2>Strengths</h2>
+<ul>
+<li>Custom CUDA kernels implement fused attention and quantized matmul over EXL2 tensors; quantization allocates bitrate per layer/matrix by optimizing measured KL-divergence against calibration data. Paged attention, LoRA loading, speculative decoding, and Q4/Q6/Q8 quantized KV cache round out the runtime; TabbyAPI provides the OpenAI-compatible serving layer.</li>
+<li>Sits in the inference-engine phase alongside the alternatives named in its Ecosystem Position section; cross-phase comparison is usually a category error rather than a useful alternative.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The repository is archived.</strong> No fixes, no new model architectures, no security patches — the README points to ExLlamaV3, and anything built against this API is frozen.</li>
+<li><strong>CUDA-only in practice.</strong> No Apple Silicon path, no usable CPU fallback, so the portability ceiling is the hardware you bought.</li>
+<li><strong>Two projects, two licences, one deployment.</strong> The serving layer is TabbyAPI under AGPL-3.0, which is a real licensing question for a commercial product.</li>
+<li><strong>The ecosystem moved.</strong> Quantised EXL2 releases are still published, but integration effort follows the maintained successors (<code>vllm</code>, <code>sglang</code>, <code>llama.cpp</code>).</li>
+<li><strong>Not a multi-tenant server.</strong> No adapter multiplexing or queue policy comparable to LoRAX-style designs or vLLM's LoRA support.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>ExLlamaV2 is the enthusiast quantized-inference engine, using the variable-bitrate EXL2 format to fit large models on consumer VRAM. This is an inference-engine entry: it documents the serving runtime itself. For the model weights it serves, see <a href="../foundation-models/_index.md" rel="noopener noreferrer nofollow" target="_blank">Foundation Models</a>. For hosted/managed serving alternatives, see <a href="../../tools/serving-and-deployment/_index.md" rel="noopener noreferrer nofollow" target="_blank">tools/serving-and-deployment/</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/turboderp-org/exllamav2" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/turboderp-org/exllamav2#readme" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/turboderp-org/exllamav3" rel="noopener noreferrer nofollow" target="_blank">Successor: ExLlamaV3</a></li>
+<li><a href="https://github.com/theroyallab/tabbyAPI" rel="noopener noreferrer nofollow" target="_blank">TabbyAPI server</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-10-26 by @maintainer — repository confirmed archived via the GitHub API (4,647 stars, last push 2026-03-04); development continues in ExLlamaV3.</em></p>
+</div></article></div>
+  </body>
+</html>

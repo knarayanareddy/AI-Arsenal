@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InsForge · AI Arsenal</title>
+    <meta name="description" content="Backend-as-a-service that exposes Postgres, auth, storage and edge functions to coding agents over MCP" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/insforge/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="InsForge · AI Arsenal">
+    <meta property="og:description" content="Backend-as-a-service that exposes Postgres, auth, storage and edge functions to coding agents over MCP">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/insforge/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="InsForge · AI Arsenal">
+    <meta name="twitter:description" content="Backend-as-a-service that exposes Postgres, auth, storage and edge functions to coding agents over MCP">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"InsForge · AI Arsenal","description":"Backend-as-a-service that exposes Postgres, auth, storage and edge functions to coding agents over MCP","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/insforge/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>InsForge</h1><p class="ssg-lede">Backend-as-a-service that exposes Postgres, auth, storage and edge functions to coding agents over MCP</p><div class="ssg-body"><h2>Overview</h2>
+<p>InsForge is a backend platform whose primary user is a coding agent rather than a human developer. It bundles Postgres with pgvector, auth with OAuth2 providers, object storage, edge functions, hosting and an AI gateway into one deployable. Agents reach it two ways: an MCP server (self-hosted or cloud) that exposes operations as tools, or a CLI paired with Skills (cloud only) that the agent invokes from a terminal. The tool surface covers reading backend context — documentation, schemas, metadata about deployed functions and bucket contents, runtime logs — and configuring primitives: running migrations, deploying edge functions, creating buckets, wiring auth providers.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it removes is the dead end where an agent writes a frontend against an imagined backend. A coding agent can produce a data model and a route handler, but unless it can create the table, store the file and start the function, none of it runs. InsForge puts that whole verb set behind one interface, and the read-back direction matters just as much: schemas, metadata and runtime logs are what let the agent notice that its migration failed instead of claiming success. The bet is that backend work is the missing half of agentic full-stack development.</p>
+<h2>Architecture</h2>
+<p>The platform is TypeScript and Postgres-centric: relational storage with vector support, object storage, an edge function runtime, and an OAuth2-based auth layer, all behind one API surface that is mirrored into two client interfaces. The MCP server translates API operations into tool definitions with schemas the model can select against, so the agent reasons over capabilities rather than raw HTTP. The CLI-plus-Skills path ships the same operations as shell commands plus agent-readable skill documents, which is cheaper in tokens than a large tool list. Because both interfaces read the same metadata, an agent that deploys through the CLI can verify through MCP or the other way round.</p>
+<h2>Ecosystem Position</h2>
+<p>InsForge competes with Supabase and Firebase at the BaaS layer and, unusually for that category, is aimed at agents rather than at application developers, which is the whole differentiator. It overlaps with the MCP server entries such as context7 and chrome-devtools-mcp in that the integration contract is the same tool-calling protocol, but those expose developer tooling while this exposes a backend. Compared with InsForge's own AI gateway, litellm handles model routing only, with no database or storage behind it. It complements rather than replaces n8n in content/tools/orchestration, which orchestrates calls into services rather than being the service, and it sits downstream of the model-layer entries that supply the gateway traffic.</p>
+<h2>Getting Started</h2>
+<p>The README steers you to let a coding agent do the setup. The underlying path is a self-hosted container with the MCP server pointed at it:</p>
+<pre><code class="language-bash">docker run -d -p 7130:7130 -e INSFORGE_ACCESS_KEY=change-me \
+  -e INSFORGE_SECRET_KEY=change-me insforge/insforge:latest
+</code></pre>
+<p>Then register that endpoint as an MCP server in your agent, and the database, auth, storage and function tools become callable. A cloud instance gets you the CLI and Skills interface as well.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Agent-built full-stack app: the agent creates tables, runs migrations, configures an auth provider and deploys an edge function without a human touching the backend console.</li>
+<li>Vector-backed features: pgvector is in the same Postgres, so a semantic search or RAG feature is a migration plus a query rather than a second service.</li>
+<li>Verify-then-fix loop: the agent reads runtime logs and deployed-function metadata after a failure and repairs the deployment itself.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One platform for Postgres, vector search, auth, storage, functions and a model gateway, which is fewer moving parts than composing each separately.</li>
+<li>Bidirectional tool surface: not only configure, but read schemas, metadata and logs so the agent can verify its own work.</li>
+<li>Two agent integration shapes — MCP for MCP-native agents, CLI plus Skills where a shell is cheaper than a tool list.</li>
+<li>Apache-2.0, with a self-hosted path that does not require the cloud tier.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The interface is asymmetric by design: the CLI and Skills route is cloud-only, so self-hosting gets you a narrower tool surface than the hosted product. At 13k stars and a recent commit cadence, expect churn in tool names and schema shapes, and pin versions if agents depend on them. There is no published SLA, audit or migration story for the hosted tier in the README, and the AGPL-adjacent questions that plague BaaS licensing do not apply here but the data-residency questions do. Cost is not documented in the excerpt, so a self-hosted footprint — Postgres plus a function runtime — is entirely on your budget.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an agent-systems phase entry that functions as infrastructure, and it is the backend half of a stack you would otherwise build from the orchestration entries in content/tools/orchestration. Pair it with the MCP-shaped dev tooling in content/tools/developer-experience — context7, chrome-devtools-mcp — since they share the protocol; contrast it with openhands in the same phase, which owns the code-editing loop rather than the backend. Downstream of it sit the vector database entries such as qdrant if you outgrow pgvector, and the gateway entries such as litellm if routing complexity grows.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/InsForge/InsForge" rel="noopener noreferrer nofollow" target="_blank">GitHub — InsForge/InsForge</a></li>
+<li><a href="https://insforge.dev" rel="noopener noreferrer nofollow" target="_blank">Project site — insforge.dev</a></li>
+<li><a href="https://github.com/InsForge/InsForge" rel="noopener noreferrer nofollow" target="_blank">MCP and CLI integration guides in the README</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

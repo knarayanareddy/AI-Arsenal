@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptArmor · AI Arsenal</title>
+    <meta name="description" content="AI security platform for assessing and monitoring prompt injection, data exfiltration and vendor AI risk" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/promptarmor/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PromptArmor · AI Arsenal">
+    <meta property="og:description" content="AI security platform for assessing and monitoring prompt injection, data exfiltration and vendor AI risk">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/promptarmor/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="PromptArmor · AI Arsenal">
+    <meta name="twitter:description" content="AI security platform for assessing and monitoring prompt injection, data exfiltration and vendor AI risk">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PromptArmor · AI Arsenal","description":"AI security platform for assessing and monitoring prompt injection, data exfiltration and vendor AI risk","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/promptarmor/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>PromptArmor</h1><p class="ssg-lede">AI security platform for assessing and monitoring prompt injection, data exfiltration and vendor AI risk</p><div class="ssg-body"><h2>Overview</h2>
+<p>PromptArmor is an AI security product focused on assessing and monitoring AI risk across applications, agents, models, skills, connectors and plugins. It analyzes indirect prompt injection and data-exfiltration paths, maps findings to frameworks including OWASP Top 10 for LLMs, NIST AI RMF and MITRE ATLAS, and monitors changes to AI scope, permissions and data access.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Organizations now buy and build AI in many forms, and security teams lack an inventory of what each AI asset can reach. PromptArmor addresses that discovery and assessment layer, including the growing set of skills and connectors that sit outside traditional application security review.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Risk assessment across applications, agents, models, skills, connectors and plugins.</li>
+<li>Analysis of indirect prompt injection and data-exfiltration paths.</li>
+<li>26 risk vectors mapped to OWASP LLM Top 10, NIST AI RMF and MITRE ATLAS.</li>
+<li>Continuous monitoring for changes in AI scope, permissions and data access.</li>
+<li>Free trial covering up to five applications.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>PromptArmor connects to or inspects the AI assets in scope, collecting configuration, permissions and integration details. Analysis checks these inputs against its risk models to identify prompt-injection and data-flow weaknesses. Ongoing monitoring compares change in scope, permissions and data access over time and reports drift. Outputs are framed as risk findings for security and governance teams rather than as per-request model guardrail decisions.</p>
+<h2>Getting Started</h2>
+<p>Start with the free trial for up to five applications and register the highest-risk AI asset first. Provide the configuration and integration context the assessment needs and review the mapped risk findings. Before adopting, confirm with PromptArmor how the product connects to your AI platforms, what data it needs and whether runtime enforcement is part of the package.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Reviewing a third-party AI vendor application before procurement.</li>
+<li>Mapping prompt-injection and data-exfiltration exposure for internal agents and connectors.</li>
+<li>Monitoring an AI inventory for permission or data-access changes after releases.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Covers modern AI assets such as skills, plugins and connectors, not only chat applications.</li>
+<li>Explicit mapping to common security and governance frameworks helps communicate findings.</li>
+<li>Continuous monitoring addresses drift after the initial assessment.</li>
+<li>Free trial for five applications allows a targeted proof of value.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Pricing is enterprise-only with no public list price, and the five-application trial is not a permanent free tier. The product is positioned around risk assessment and monitoring; teams that need inline request blocking or a self-hosted guardrail proxy should confirm whether the architecture provides that and operate appropriate runtime controls separately. Assessment quality depends on access to accurate configuration and permission data, and prompt-injection risk can change with new tools or connectors. It does not replace application security testing, model evaluation or incident response processes.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Register each external and internal AI agent, connector and model in one inventory with its permission scope and data-access path, and prioritize those with write access to sensitive data.</li>
+<li>Run assessments on a schedule and compare changes in permissions after each release; feed the findings into the security team's governance workflow and application onboarding.</li>
+<li>Use assessment output to set policy requirements for runtime guardrails, then verify them with synthetic prompt-injection tests before granting write tools.</li>
+<li>Pair policy findings with runtime guardrail tooling such as LLM Guard for defensive enforcement.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://promptarmor.com" rel="noopener noreferrer nofollow" target="_blank">PromptArmor</a></li>
+<li><a href="https://promptarmor.com/pricing" rel="noopener noreferrer nofollow" target="_blank">PromptArmor pricing</a></li>
+<li><a href="https://promptarmor.com/enterprise-demo" rel="noopener noreferrer nofollow" target="_blank">PromptArmor enterprise demo</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>PromptArmor publishes a five-application trial and framework mappings on its site. This review used public pages only; no hands-on assessment was run. Confirm scope, deployment model and pricing directly with the vendor.</p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepSeek-V3 / R1 · AI Arsenal</title>
+    <meta name="description" content="DeepSeek open-weight MoE and reasoning model family known for strong cost-performance" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/deepseek-v3-r1/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeepSeek-V3 / R1 · AI Arsenal">
+    <meta property="og:description" content="DeepSeek open-weight MoE and reasoning model family known for strong cost-performance">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/deepseek-v3-r1/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DeepSeek-V3 / R1 · AI Arsenal">
+    <meta name="twitter:description" content="DeepSeek open-weight MoE and reasoning model family known for strong cost-performance">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DeepSeek-V3 / R1 · AI Arsenal","description":"DeepSeek open-weight MoE and reasoning model family known for strong cost-performance","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/deepseek-v3-r1/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DeepSeek-V3 / R1</h1><p class="ssg-lede">DeepSeek open-weight MoE and reasoning model family known for strong cost-performance</p><div class="ssg-body"><h2>Overview</h2>
+<p>An open-weight Mixture-of-Experts language model family from DeepSeek AI: V3 is the general-purpose base/chat model, and R1 is a reasoning-focused variant post-trained on top of it, both released under the MIT license.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The reason to keep this family in the catalogue is economic rather than architectural: R1 was the first open-weight reasoning model to reach o1-class benchmark scores — 79.8% pass@1 on AIME 2024 and 96.3% on MATH-500 in the paper's own evaluation — while publishing the training recipe and the 671B/37B MoE weights under MIT. That combination made "reason about it locally, with a model you can inspect" a real option instead of a hosted-API-only one, and it is why the family is the baseline later open reasoning models are compared against.</p>
+<h2>Architecture</h2>
+<p>671 billion total parameters with only 37 billion activated per token via a sparse Mixture-of-Experts design (256 routed experts, DeepSeekMoE). Uses Multi-head Latent Attention (MLA) to compress the KV cache and reduce memory pressure at inference, an auxiliary-loss-free load-balancing strategy across experts, a Multi-Token Prediction (MTP) module for speculative-decoding-style training/inference speedups, and native FP8 mixed-precision training — trained on 14.8 trillion tokens for roughly 2.788M H800 GPU-hours.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: builds on standard transformer and MoE research; R1 is post-trained on top of the V3-Base checkpoint. Downstream: supported directly by vLLM and SGLang for efficient MoE serving, and referenced heavily in subsequent open-weight reasoning-model research as a baseline. Competing: Qwen3/Qwen3.6, Llama 4, and Mistral Large 3 among open-weight frontier models; against closed models it is frequently benchmarked against GPT-4o-class and o1-class reasoning systems. Complementary: distilled smaller variants (DeepSeek-R1-Distill) are fine-tuned from other open base models (Llama, Qwen) using R1-generated training data.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install transformers accelerate
+</code></pre>
+<pre><code class="language-python">from transformers import pipeline
+
+# Full weights and smaller distills live under the deepseek-ai org on Hugging Face (see Resources).
+generate = pipeline("text-generation", model="deepseek-ai/DeepSeek-R1-Distill-Qwen-7B")
+print(generate("Explain retrieval augmented generation in one sentence.", max_new_tokens=64)[0]["generated_text"])
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Self-hosted reasoning over sensitive text</strong>: the full R1 weights behind vLLM or SGLang when prompts cannot leave your network and the workload benefits from explicit chain-of-thought (log analysis, contract review, internal search synthesis).</li>
+<li><strong>Distillation into a smaller model you already run</strong>: <code>DeepSeek-R1-Distill-Qwen-7B</code>/<code>32B</code> and the Llama-8B distill are dense checkpoints fine-tuned on R1 trajectories, so a 7B model fits a single 24GB GPU while keeping part of the reasoning behaviour — the usual path when the 671B model is out of reach.</li>
+<li><strong>A published baseline for reasoning comparisons</strong>: MIT weights plus a paper that reports AIME, MATH-500, GPQA and LiveCodeBench numbers make it the reference point against which newer open reasoning models are measured.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Sparse activation is the whole design: 37B of 671B parameters fire per token, so serving throughput tracks the active path while quality tracks the full model — the reason vLLM and SGLang both ship dedicated DeepSeek MoE kernels.</li>
+<li>MLA compresses the KV cache rather than quantizing it, which is what makes long-context serving of a 671B model practical on a single node of H800s.</li>
+<li>R1's reasoning is trained, not prompted: GRPO reinforcement learning on verifiable tasks produced the long chain-of-thought behaviour, and the 7B/32B distills transfer part of it to dense models.</li>
+<li>MIT licence on weights and code, with the training and evaluation methodology published — rare among frontier-scale releases and the basis for independent reproduction.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The 671B checkpoint needs roughly 350GB+ of weights before KV cache, so it is a multi-GPU (or multi-node) deployment; the distills exist precisely because most teams cannot serve the full model.</li>
+<li>Reasoning traces are long by construction: output tokens dominate cost on R1-class models, and the latency profile is unsuitable for interactive chat without a smaller model in front.</li>
+<li>Safety filtering is lighter than on comparable Western releases, and the model is a text-only LLM — no image or audio input.</li>
+<li>Upstream is a released-weights repository rather than an evolving codebase: the last push was 2025-08-28, so improvements arrive as new model generations (V3.x, R1-0528) rather than as commits here.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>As a foundation-model entry this documents the DeepSeek-V3/R1 weights and MoE architecture, not serving. The full 671B model needs multi-GPU serving (vLLM/SGLang handle its MoE efficiently), while the distilled 1.5B-70B variants run on far smaller setups — see <a href="../../tools/serving-and-deployment/_index.md" rel="noopener noreferrer nofollow" target="_blank">content/tools/serving-and-deployment/</a> and <a href="../../tools/model-layer/_index.md" rel="noopener noreferrer nofollow" target="_blank">content/tools/model-layer/</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/deepseek-ai/DeepSeek-V3" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/deepseek-ai/DeepSeek-V3" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

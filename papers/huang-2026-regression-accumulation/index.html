@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regression Accumulation in Multi-Turn LLM Programming Conversations · AI Arsenal</title>
+    <meta name="description" content="Shows that later coding-agent turns can break earlier requirements and evaluates a verification gate that retests prior behavior before accepting a change." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/huang-2026-regression-accumulation/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Regression Accumulation in Multi-Turn LLM Programming Conversations · AI Arsenal">
+    <meta property="og:description" content="Shows that later coding-agent turns can break earlier requirements and evaluates a verification gate that retests prior behavior before accepting a change.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/huang-2026-regression-accumulation/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Regression Accumulation in Multi-Turn LLM Programming Conversations · AI Arsenal">
+    <meta name="twitter:description" content="Shows that later coding-agent turns can break earlier requirements and evaluates a verification gate that retests prior behavior before accepting a change.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Regression Accumulation in Multi-Turn LLM Programming Conversations · AI Arsenal","description":"Shows that later coding-agent turns can break earlier requirements and evaluates a verification gate that retests prior behavior before accepting a change.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/huang-2026-regression-accumulation/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Regression Accumulation in Multi-Turn LLM Programming Conversations</h1><p class="ssg-lede">Shows that later coding-agent turns can break earlier requirements and evaluates a verification gate that retests prior behavior before accepting a change.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Regression Accumulation studies a failure that single-turn coding benchmarks hide: a later request can cause the agent to remove or break behavior that an earlier turn implemented correctly. The paper treats iterative coding as a sequence of contracts, so the current patch must preserve tests for previous requirements as well as satisfy the newest request.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>This is directly relevant to coding-agent harness design. A high final-turn pass rate can still produce an unreliable workflow if the agent repeatedly regresses old behavior. The paper supplies a simple evaluation change—rerun earlier tests at every turn—that can be added to an existing agent loop before investing in more elaborate planning or memory.</p>
+<h2>Core Contribution</h2>
+<p>The authors construct 542 tasks from HumanEval+ and MBPP+ and turn each into an eight-turn requirement-evolution chain. They evaluate six language models over 26,016 turn instances and label 384 failure cases. The resulting taxonomy distinguishes cross-turn conflicts from other regression patterns and provides a testbed for a verification gate.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across the six models, 40%-73% of tasks lose previously correct behavior by the end of the multi-turn conversation (2026).</li>
+<li>Final-turn quality is lower than initial-turn quality, especially when later requirements add validation or broaden input types (2026).</li>
+<li>A verification gate raises reported final-turn quality from 75.8% to 87.9% for DeepSeek-V3 and from 31.6% to 47.3% for Llama-3.1-8B in the stated experiments (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>At each turn, the current code is tested against the earlier benchmark requirements. The study compares ordinary iterative suggestions with a gate that checks prior tests and triggers rollback/retry when behavior regresses. Independent annotators then classify a sample of failures, making the result more informative than a single pass/fail aggregate.</p>
+<h2>Practical Applicability</h2>
+<p>Add a requirement ledger and regression-preservation gate to coding agents that edit the same repository over multiple turns. Track which tests protect which requirement, rerun the affected set before accepting a patch, and expose rollback decisions to the operator. Measure the added test latency and the cases missed by incomplete tests.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>HumanEval+ and MBPP+ are small function-level tasks, not repository-scale software with build systems, migrations, or non-functional requirements. A test-preserving gate cannot protect requirements absent from the suite, and repeated tests add cost. The model and prompt choices are also specific to the paper; independent reproduction is pending.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Reproduce the eight-turn protocol, then extend it to repository tasks with hidden tests, lint/type checks, security properties, and tool failures. Report regression rate by requirement type and compare full retest, dependency-aware retest, rollback, and human approval policies.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper informs coding-agent reliability, evaluation, and observability. It complements agent harnesses by making “preserve earlier behavior” an explicit contract instead of an assumption about the model’s conversation memory.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.01855" rel="noopener noreferrer nofollow" target="_blank">Primary source</a></li>
+<li><a href="https://arxiv.org/pdf/2607.01855" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

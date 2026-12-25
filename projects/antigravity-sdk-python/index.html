@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>antigravity-sdk-python · AI Arsenal</title>
+    <meta name="description" content="Google's Python SDK that wraps the Antigravity runtime so one Agent object owns binary discovery, tools, hooks, and policy" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/antigravity-sdk-python/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="antigravity-sdk-python · AI Arsenal">
+    <meta property="og:description" content="Google's Python SDK that wraps the Antigravity runtime so one Agent object owns binary discovery, tools, hooks, and policy">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/antigravity-sdk-python/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="antigravity-sdk-python · AI Arsenal">
+    <meta name="twitter:description" content="Google's Python SDK that wraps the Antigravity runtime so one Agent object owns binary discovery, tools, hooks, and policy">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"antigravity-sdk-python · AI Arsenal","description":"Google's Python SDK that wraps the Antigravity runtime so one Agent object owns binary discovery, tools, hooks, and policy","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/antigravity-sdk-python/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>antigravity-sdk-python</h1><p class="ssg-lede">Google's Python SDK that wraps the Antigravity runtime so one Agent object owns binary discovery, tools, hooks, and policy</p><div class="ssg-body"><h2>Overview</h2>
+<p>The SDK exposes Agent and LocalAgentConfig from google.antigravity, with the agent used as an async context manager: entering it performs binary discovery, tool wiring, hook registration, and policy defaults, and awaiting agent.chat(...) returns a ChatResponse whose text is read with response.text(). Iteration over that response with async for yields conversational string tokens as they arrive and is advertised as adding no network overhead. Authentication is deliberately dual-path - Express Mode takes an API key with vertex=True and skips project and region setup, while Standard Mode takes a project and location and authenticates through Application Default Credentials after gcloud auth application-default login. The same settings can arrive as environment variables, and explicit keyword arguments always win over them.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it removes is whether to build the agent loop, the tool registry, and the runtime lifecycle yourself before writing a single line of agent logic. Google bundles a compiled runtime that discovers itself on disk and owns tool and policy wiring, and the SDK's job is to expose that as an ordinary async object so application code reads as chat calls. The dual authentication path targets the other recurring snag, where moving from a quick prototype to a regional enterprise endpoint normally forks your config code.</p>
+<h2>Architecture</h2>
+<p>Three layers stack: a Python surface that models config and responses, an agentic loop that sequences model calls with tool invocations, and the platform-specific compiled runtime binary that the wheels carry. LocalAgentConfig merges two configuration sources, explicit keyword arguments first and environment variables as fallback, with GOOGLE_GENAI_USE_VERTEXAI or GOOGLE_GENAI_USE_ENTERPRISE selecting Vertex behavior plus GOOGLE_CLOUD_PROJECT and GOOGLE_CLOUD_LOCATION for the region. ChatResponse is a thin wrapper exposing text() for the full body and async iteration for streamed tokens, so streaming is a property of the same call rather than a separate API. Examples under examples/getting_started include hello_world.py and vertex.py as executable documentation of both auth modes.</p>
+<h2>Ecosystem Position</h2>
+<p>The SDK overlaps with the OpenAI Agents SDK and Pydantic AI at the agent-loop level and competes with hand-rolled asyncio loops that wire tool calls by hand. Compared with Pydantic AI, which makes schema-typed structured output the central abstraction, Antigravity shifts the center of gravity to a bundled runtime and lifecycle management, so the two answer different questions about where agent state lives. It is not a general tool framework and does not aim to replace LangChain or CrewAI, and it sits above content/projects/inference-engines serving stacks only in the sense that it decides which Gemini endpoint receives the request. It complements content/projects/frameworks entries by giving one of them a ready loop, but it cannot be mixed with them without losing the runtime it wraps.</p>
+<h2>Getting Started</h2>
+<p>Install from PyPI so the compiled runtime binary is present, export a key, and run the bundled example. Cloning the repository is explicitly not enough.</p>
+<pre><code class="language-bash">pip install google-antigravity
+export GEMINI_API_KEY="your_api_key_here"
+python ./examples/getting_started/hello_world.py
+</code></pre>
+<p>For Vertex Standard Mode, run <code>gcloud auth application-default login</code> first, then set GOOGLE_CLOUD_PROJECT and GOOGLE_CLOUD_LOCATION.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Bootstrap an agent service: enter the context manager once and let the SDK handle runtime discovery, tool registration, and policy defaults before you write business logic.</li>
+<li>Stream to a console or UI: iterate ChatResponse with async for and render tokens as they arrive on the same call surface you already use for the full response.</li>
+<li>Move a prototype into a regional deployment: flip to Vertex mode and supply project and location, keeping the agent code unchanged.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One async context manager owns binary discovery, tool wiring, hooks, and policy defaults, which is real plumbing removed.</li>
+<li>Streaming and non-streaming share a single call surface, so you do not maintain two request paths.</li>
+<li>Dual authentication modes let a prototype start on an API key and graduate to ADC-backed regional Vertex endpoints.</li>
+<li>Explicit kwargs take precedence over environment variables, which removes the usual surprise where a shell export silently changes production behavior.</li>
+</ul>
+<h2>Limitations</h2>
+<p>This is a vendor lock-in by construction: the compiled runtime binary is closed-shipped, ships only in platform-specific wheels, and ties the agent loop to Gemini and Antigravity. Vendored binaries are hard to audit and hard to run on unusual architectures or fully offline air-gapped images. The README documents concepts through short examples rather than a reference manual, so hooks, policy defaults, and tool-registration semantics have to be discovered by reading code, and there is no stated compatibility policy for the agent loop shape. Tool registration is the framework's integration seam, and it is not documented in the excerpt, which is where most custom-tool work will land.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This framework-phase entry is a thin, vendor-specific agent loop, best compared against the other runtime frameworks catalogued under content/projects/frameworks. It talks to Gemini directly, so it sits above content/projects/inference-engines only insofar as model hosting is a separate concern from which agent loop you drive. Its tool-wiring surface is where retrieval connectors from content/projects/data-and-retrieval would attach, and it provides nothing for evaluation, so any quality gating has to come from the benchmark tooling elsewhere in the catalog.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/google-antigravity/antigravity-sdk-python" rel="noopener noreferrer nofollow" target="_blank">Repository and examples</a></li>
+<li><a href="https://pypi.org/project/google-antigravity/" rel="noopener noreferrer nofollow" target="_blank">PyPI package and wheel list</a></li>
+<li><a href="https://antigravity.google/product/antigravity-sdk" rel="noopener noreferrer nofollow" target="_blank">Antigravity product page</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

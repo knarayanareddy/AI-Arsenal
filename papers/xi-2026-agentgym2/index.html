@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentGym2: Benchmarking Large Language Model Agents in De-Idealized Real-World Environments · AI Arsenal</title>
+    <meta name="description" content="Evaluates agents in de-idealized environments where tools must be discovered, inputs are noisy or incomplete, and success requires end-to-end procedures rather than clean API calls." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/xi-2026-agentgym2/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AgentGym2: Benchmarking Large Language Model Agents in De-Idealized Real-World Environments · AI Arsenal">
+    <meta property="og:description" content="Evaluates agents in de-idealized environments where tools must be discovered, inputs are noisy or incomplete, and success requires end-to-end procedures rather than clean API calls.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/xi-2026-agentgym2/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AgentGym2: Benchmarking Large Language Model Agents in De-Idealized Real-World Environments · AI Arsenal">
+    <meta name="twitter:description" content="Evaluates agents in de-idealized environments where tools must be discovered, inputs are noisy or incomplete, and success requires end-to-end procedures rather than clean API calls.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AgentGym2: Benchmarking Large Language Model Agents in De-Idealized Real-World Environments · AI Arsenal","description":"Evaluates agents in de-idealized environments where tools must be discovered, inputs are noisy or incomplete, and success requires end-to-end procedures rather than clean API calls.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/xi-2026-agentgym2/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AgentGym2: Benchmarking Large Language Model Agents in De-Idealized Real-World Environments</h1><p class="ssg-lede">Evaluates agents in de-idealized environments where tools must be discovered, inputs are noisy or incomplete, and success requires end-to-end procedures rather than clean API calls.</p><div class="ssg-body"><h2>Overview</h2>
+<p>AgentGym2 is a benchmark for the gap between idealized agent demos and real deployment. It treats clean tool schemas and fully specified inputs as an optimistic special case. The benchmark instead asks an agent to discover capabilities, compose tools for an unfamiliar task, handle noise and missing information, and complete an end-to-end procedure.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>An agent can score well on a pre-packaged tool benchmark while failing at the first deployment step: finding the right tool, interpreting an incomplete request, or recovering from a broken action. AgentGym2 is included because it evaluates those upstream capabilities explicitly and provides a better diagnostic target for production-readiness claims.</p>
+<h2>Core Contribution</h2>
+<p>The framework grounds tasks in real-world end-to-end working demands and measures exploration, tool discovery, tool composition, robustness to noisy or underspecified inputs, and execution. It evaluates 15 proprietary and open-source models under conditions intended to expose the difference between a base model’s ability and the agent framework’s scaffolding.</p>
+<h2>Key Results</h2>
+<ul>
+<li>In the 2026 evaluation, even leading systems including Gemini and GPT-5 struggle on the de-idealized tasks (2026).</li>
+<li>The benchmark reports a substantial gap between current agent capability and the demands of real-world applications (2026).</li>
+<li>The result is diagnostic rather than a single model ranking: failure can arise from exploration, planning, execution, or framework design (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>AgentGym2 uses end-to-end task instances with non-clean inputs and tool environments that do not reveal every useful capability in advance. Agents must explore, select and compose tools, and execute the procedure. The paper compares multiple models and emphasizes that an evaluation should not attribute every failure to reasoning when the framework or tool-discovery policy is the actual bottleneck.</p>
+<h2>Practical Applicability</h2>
+<p>Use the benchmark’s failure taxonomy when designing agent acceptance tests. Add tasks with ambiguous requirements, unavailable tools, schema drift, partial failures, and multi-step completion criteria. Record tool discovery, retries, handoffs, and recovery—not only whether the final answer was correct.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The benchmark’s environments, task construction, and tool interfaces still encode the authors’ choices and may not represent a particular organization. “Real-world” is not a guarantee of domain or security realism. The paper’s current results also require careful reproduction because model versions, framework adapters, and tool availability strongly affect outcomes.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Re-run the benchmark with pinned environments and model snapshots, then add private tasks from the target product. Report capability-level failures, intervention cost, and error recovery alongside end-to-end success; compare clean and de-idealized versions of the same task.</p>
+<h2>Relation to the Arsenal</h2>
+<p>AgentGym2 complements planning, proactive-agent, and long-horizon evaluation work. It belongs in the evaluation-and-safety layer because it measures whether an agent can operate under the conditions that create deployment risk.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.05174" rel="noopener noreferrer nofollow" target="_blank">Primary source</a></li>
+<li><a href="https://arxiv.org/html/2607.05174v1" rel="noopener noreferrer nofollow" target="_blank">HTML paper</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

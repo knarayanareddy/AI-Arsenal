@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fooocus · AI Arsenal</title>
+    <meta name="description" content="GPL-3.0 minimal UI over SDXL and Flux that reduces image generation to prompt, style, aspect ratio, and advanced knobs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/lllyasviel-fooocus/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fooocus · AI Arsenal">
+    <meta property="og:description" content="GPL-3.0 minimal UI over SDXL and Flux that reduces image generation to prompt, style, aspect ratio, and advanced knobs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/lllyasviel-fooocus/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Fooocus · AI Arsenal">
+    <meta name="twitter:description" content="GPL-3.0 minimal UI over SDXL and Flux that reduces image generation to prompt, style, aspect ratio, and advanced knobs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Fooocus · AI Arsenal","description":"GPL-3.0 minimal UI over SDXL and Flux that reduces image generation to prompt, style, aspect ratio, and advanced knobs","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/lllyasviel-fooocus/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Fooocus</h1><p class="ssg-lede">GPL-3.0 minimal UI over SDXL and Flux that reduces image generation to prompt, style, aspect ratio, and advanced knobs</p><div class="ssg-body"><h2>Overview</h2>
+<p>Fooocus is a deliberately small image-generation interface over Stable Diffusion XL and later the Flux family of models. Its premise is that most of the diffusion pipeline's parameters - scheduler, guidance internals, latent handling, base-model resolution buckets, refiner placement - can be chosen for the user once, leaving three visible controls: a prompt, a style selection, and an aspect ratio, with the rest tucked behind an advanced panel. Underneath, the model definition and sampling path are kept close to the upstream diffusers-style structure so the pipeline can be modified directly, which is why it also serves as a readable fork base. The project is GPL-3.0 licensed and distributed as a desktop application with a local web interface.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision Fooocus resolves is interface surface. Node graphs are powerful precisely because they expose everything, which means a first-time user has to make twenty decisions before seeing a picture. Fooocus hard-codes those twenty, and the visible surface collapses to prompt, style, and aspect ratio - the parameters that actually change what the picture looks like. For model developers this cuts evaluation latency to under a minute per checkpoint, and for a demo or internal tool it removes the training curve entirely. The cost is the honest mirror image of that design: composition workflows are gone, and a project that reduces the surface this aggressively stops moving when the underlying models do.</p>
+<h2>Architecture</h2>
+<p>The application is a Python backend that owns model loading and sampling, paired with a browser-based front end served locally. The default pipeline loads a base SDXL checkpoint with its refiner, and a Flux path uses the single-model latent-diffusion flow with its own guidance handling. Sampling runs a KSampler-equivalent loop with a configurable scheduler and step count that are chosen by preset rather than exposed directly, and results go through a VAE decode with the model's expected latent format. The aspect-ratio control selects a matching generation resolution from a table of preset dimensions rather than accepting arbitrary pixel sizes, which is what keeps the model's composition behaving as trained. The front end posts a generate request with prompt, style, and aspect, and receives a returned image plus a metadata block the same UI can rehydrate. Advanced settings expose the negative prompt, seed, guidance, and the model variant switch, and the codebase keeps model definitions, styles, and default settings in separate, easily forked files.</p>
+<h2>Ecosystem Position</h2>
+<p>Fooocus competes with the Automatic1111 WebUI and with InvokeAI for the single-user desktop image-generation slot, and compared with those it wins on first-run simplicity while losing on asset management, batch queues, and extensibility. Each points at a diffusers-format checkpoint, so switching backends does not mean re-downloading weights. It overlaps with ComfyUI in this batch on the same underlying checkpoints, but it is deliberately rather than the graph-based alternative: ComfyUI is the reproducibility tool where an exact pipeline is the artifact, and Fooocus is the form. A custom-node-style extension ecosystem exists for both, though ComfyUI's is far larger. It is an alternative to calling diffusers from a notebook when you want pictures back in under a minute without writing a sampling loop, and for the training counterpart to these checkpoints the fine-tuning entries in content/projects/training-and-alignment/ are where to look.</p>
+<h2>Getting Started</h2>
+<p>Install the dependencies and run the bundled launcher, which serves the local UI:</p>
+<pre><code class="language-bash">cd Fooocus
+python -m pip install -r requirements_versions.txt
+python entry_with_update.py
+</code></pre>
+<p>Put SDXL or Flux checkpoints in the checkpoints folder before launching; the interface opens in a browser once the model is loaded.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Evaluate a newly released SDXL or Flux checkpoint in under a minute per image, with no pipeline configuration step between the download and a result.</li>
+<li>Ship a single-page image generation demo where the audience will not learn a node graph and the model is the only variable being demonstrated.</li>
+<li>Fork a minimal image-generation UI: the model definition and default-settings files are small and clearly separated, so a divergent sampler path is a local edit.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Lowest time-to-first-image of the desktop tools, since the model is loaded and the defaults already chosen when the window opens.</li>
+<li>Very small, readable codebase, which makes it a practical base for forking a purpose-built generation UI.</li>
+<li>Direct support for both the SDXL and Flux paths behind the same three controls, so a model-family swap does not mean a new interface.</li>
+<li>Runs locally with no account, telemetry, or hosted dependency, which keeps generated images inside the machine.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The project is effectively frozen - the last commit is dated 2025-12-01 - so expect no fixes for new hardware, new driver stacks, or model architectures released since, and plan on maintaining your own fork. GPL-3.0 rules out embedding it in a closed commercial product without accepting those terms. The minimal design is genuinely minimal: no asset database, no batch queue, no multi-user accounts, no reproducible pipeline export beyond the metadata block, and no inpainting or ControlNet composition. Prompt handling is model-appropriate rather than general, and quality is bounded by whatever checkpoint you supply, with no upscaling or face-restoration path built in. Because it depends on specific diffusers-era dependency versions, resolving them into an existing environment is often the first real task.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The deliberately minimal end of the image-generation surface represented in content/projects/agent-systems/, sitting alongside ComfyUI and InvokeAI in this batch as the reproducibility-first and asset-managed counterparts respectively. The checkpoints it runs are distributed through content/projects/foundation-models/ and their adaptation recipes live in content/projects/training-and-alignment/. Its local-inference analogue for text is the tool entry in content/projects/inference-engines/, which faces the same interface-versus-control trade-off. Given the frozen commit date, treat it as a fork base and reference implementation rather than an active dependency.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/lllyasviel/Fooocus" rel="noopener noreferrer nofollow" target="_blank">GitHub — lllyasviel/Fooocus</a></li>
+<li><a href="https://github.com/lllyasviel/Fooocus/blob/main/README.md" rel="noopener noreferrer nofollow" target="_blank">Repository README with install and model notes</a></li>
+<li><a href="https://github.com/lllyasviel/Fooocus/discussions" rel="noopener noreferrer nofollow" target="_blank">Community discussion index for model-specific guidance</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (53,209 stars, last commit 2025-12-01, license GPL-3.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

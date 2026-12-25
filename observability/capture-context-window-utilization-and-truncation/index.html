@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capture Context-Window Utilization and Truncation on Every Call, So Silent Prompt Clipping Is Visible Before It Degrades Output · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/capture-context-window-utilization-and-truncation/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Capture Context-Window Utilization and Truncation on Every Call, So Silent Prompt Clipping Is Visible Before It Degrades Output · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/capture-context-window-utilization-and-truncation/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Capture Context-Window Utilization and Truncation on Every Call, So Silent Prompt Clipping Is Visible Before It Degrades Output · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Capture Context-Window Utilization and Truncation on Every Call, So Silent Prompt Clipping Is Visible Before It Degrades Output · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/capture-context-window-utilization-and-truncation/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Capture Context-Window Utilization and Truncation on Every Call, So Silent Prompt Clipping Is Visible Before It Degrades Output</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Context windows fail silently. When an assembled prompt exceeds the model's window, most provider APIs and client libraries do not error — they truncate, dropping tokens from one end (often the oldest conversation history or the tail of retrieved context) and returning a normal-looking response built on incomplete input. The symptom is subtly worse answers, missing information the user knows they provided, or an agent that "forgets" earlier steps — none of which raises an exception. This entry defines the instrumentation that turns that invisible failure into a first-class, alertable signal, and gives early warning as utilization creeps toward the ceiling.</p>
+<h2>What to Capture</h2>
+<ul>
+<li><code>prompt_tokens</code> and <code>context_window</code> as separate fields — the raw token count is meaningless without the model-specific limit it is measured against</li>
+<li><code>utilization_ratio</code> (<code>prompt_tokens / context_window</code>) — the derived field that makes the signal comparable across models and directly alertable</li>
+<li><code>was_truncated</code> — a boolean set true whenever the assembled prompt was clipped to fit, either by your own pre-call budgeting or by the provider server-side; this is the rare, high-impact event that must never be sampled away</li>
+<li><code>max_output_tokens_reserved</code> — how much of the window you held back for the completion, since input plus reserved output is what actually competes for the window, not input alone</li>
+<li><code>component_breakdown</code> (optional) — per-section token counts labelled <code>system_prompt</code>, <code>retrieved_context</code>, <code>history</code>, <code>tools</code>, so when utilization is high you can immediately see which component is the driver rather than guessing</li>
+<li><code>prompt_version</code> — because a single prompt change (longer system prompt, higher retrieval top-k, more few-shot examples) is the usual cause of a utilization regression</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>Example <code>context_utilization</code> event, computed immediately before dispatching the call:</p>
+<pre><code class="language-json">{
+  "event_name": "context_utilization",
+  "timestamp": "2026-07-08T14:02:11.000Z",
+  "request_id": "req_5c2a9f10",
+  "feature_name": "support-triage",
+  "prompt_version": "support-triage-v4",
+  "model": "gpt-4o-mini",
+  "prompt_tokens": 118940,
+  "context_window": 128000,
+  "utilization_ratio": 0.929,
+  "max_output_tokens_reserved": 4096,
+  "was_truncated": false,
+  "truncation_strategy": "drop-oldest-history",
+  "component_breakdown": {
+    "system_prompt": 1840,
+    "retrieved_context": 96500,
+    "history": 18200,
+    "tools": 2400
+  }
+}
+</code></pre>
+<p>Utilization and headroom math:</p>
+<pre><code class="language-text">utilization_ratio = prompt_tokens / context_window
+effective_headroom = context_window - prompt_tokens - max_output_tokens_reserved
+# truncation becomes necessary when effective_headroom &lt; 0
+</code></pre>
+<h2>Implementation</h2>
+<pre><code class="language-python">from dataclasses import dataclass, field
+
+CONTEXT_WINDOWS = {
+    "gpt-4o-mini": 128_000,
+    # ... other models
+}
+
+
+@dataclass
+class ContextUtilization:
+    request_id: str
+    model: str
+    prompt_tokens: int
+    context_window: int
+    utilization_ratio: float
+    was_truncated: bool
+    max_output_tokens_reserved: int = 0
+    feature_name: str | None = None
+    prompt_version: str | None = None
+    component_breakdown: dict[str, int] = field(default_factory=dict)
+
+
+def emit_context_utilization(request_id: str, model: str, prompt_tokens: int,
+                             reserved_output: int, components: dict[str, int],
+                             feature_name: str | None = None,
+                             prompt_version: str | None = None) -&gt; ContextUtilization:
+    window = CONTEXT_WINDOWS[model]
+    headroom = window - prompt_tokens - reserved_output
+    item = ContextUtilization(
+        request_id=request_id,
+        model=model,
+        prompt_tokens=prompt_tokens,
+        context_window=window,
+        utilization_ratio=round(prompt_tokens / window, 4),
+        was_truncated=headroom &lt; 0,
+        max_output_tokens_reserved=reserved_output,
+        feature_name=feature_name,
+        prompt_version=prompt_version,
+        component_breakdown=components,
+    )
+    write_observability_event(item)  # persist to your telemetry store
+    return item
+</code></pre>
+<h2>Dashboards &amp; Alerts</h2>
+<ul>
+<li>Dashboard: utilization percentiles (p50/p95/p99) per feature and <code>prompt_version</code>, with the context limit drawn as a reference line, so creeping utilization is visible well before it hits the ceiling</li>
+<li>Dashboard: truncation rate per feature (fraction of calls with <code>was_truncated: true</code>), which should be zero or near-zero in a well-budgeted feature</li>
+<li>Dashboard: stacked <code>component_breakdown</code> so a spike is immediately attributable to retrieval, history, tools, or the system prompt</li>
+<li>Alert rule: truncation rate for any feature exceeds 1% of calls over a rolling hour</li>
+<li>Alert rule: p95 utilization crosses 85% of the window, giving time to react before truncation starts</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>Capturing <code>prompt_tokens</code> without <code>context_window</code>.</strong> You can see tokens rising but not how close to the limit you are; <code>utilization_ratio</code> is the field that makes the signal actionable and cross-model comparable.</li>
+<li><strong>Trusting the provider to error on overflow.</strong> Most APIs and client libraries silently truncate rather than fail, so the regression shows up only as quietly worse output with no exception to catch.</li>
+<li><strong>Aggregate-only measurement.</strong> Without per-<code>prompt_version</code> breakdown, you cannot tell that a specific prompt or retrieval-top-k change pushed a feature over the edge.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p>Utilization line items contain only token counts and boolean/enum flags — no prompt or response content — so no content redaction is required. The optional <code>component_breakdown</code> labels sections by fixed name (<code>system_prompt</code>, <code>retrieved_context</code>, <code>history</code>, <code>tools</code>) with integer counts only, never their text. Per-call line items are retained for 30 days for debugging; daily utilization percentiles and truncation-rate rollups (no per-call content) are retained for 13 months to support prompt-budget and capacity planning. Correlation identifiers follow the same internal-sensitivity access boundary as other instrumentation fields.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] Every LLM call emits a utilization event with both <code>prompt_tokens</code> and <code>context_window</code> populated</li>
+<li>[ ] <code>utilization_ratio</code> is computed as a derived field, not left for dashboards to recompute inconsistently</li>
+<li>[ ] <code>was_truncated</code> is set true both when your own budgeting clips the prompt and when the provider truncates server-side (verified by forcing an overflow in a test)</li>
+<li>[ ] <code>max_output_tokens_reserved</code> is included so effective headroom (input + reserved output vs window) is computable</li>
+<li>[ ] <code>prompt_version</code> is populated so a utilization regression can be tied to a specific prompt change</li>
+<li>[ ] The truncation-rate alert has been dry-run and does not fire on normal traffic, and the p95-utilization alert fires before truncation in a load test</li>
+<li>[ ] A dashboard shows per-component token breakdown, not just a single total</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Extends the per-call record defined in <a href="./capture-the-llm-call-event.md" rel="noopener noreferrer nofollow" target="_blank">Capture a Structured Event for Every LLM Call</a> with window-relative fields that the base call event does not compute. Its cost dimension complements <a href="../cost-usage/instrument-cost-per-feature.md" rel="noopener noreferrer nofollow" target="_blank">Attribute Every LLM Call's Cost to a Feature</a>, since context bloat is a leading cost driver. Directly supports the tips <a href="../../tips-and-tricks/agents-and-orchestration/budget-context-before-adding-tools.md" rel="noopener noreferrer nofollow" target="_blank">Budget Context Before Adding Tools</a>, <a href="../../tips-and-tricks/cost-and-performance/compress-retrieved-context-before-generation.md" rel="noopener noreferrer nofollow" target="_blank">Compress Retrieved Context Before Generation</a>, and <a href="../../tips-and-tricks/cost-and-performance/cap-max-output-tokens-per-request.md" rel="noopener noreferrer nofollow" target="_blank">Cap Max Output Tokens Per Request</a>.</p>
+<h2>Resources</h2>
+<p>Evidence for <code>verification_status: production-verified</code>: token-usage and context-window telemetry are standard fields in production LLM observability platforms, and silent server-side truncation on context overflow is documented behavior of major provider client libraries. The tools and platforms referenced below expose prompt-token and context metrics directly.</p>
+<ul>
+<li><a href="../../tools/evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a></li>
+<li><a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a></li>
+<li><a href="../../projects/benchmarks-and-evals/helicone.md" rel="noopener noreferrer nofollow" target="_blank">Helicone</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

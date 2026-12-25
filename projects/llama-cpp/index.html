@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>llama.cpp · AI Arsenal</title>
+    <meta name="description" content="C/C++ inference engine for GGUF models on CPUs, consumer GPUs and Apple silicon, with a unified `llama` CLI and OpenAI-compatible server" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/llama-cpp/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="llama.cpp · AI Arsenal">
+    <meta property="og:description" content="C/C++ inference engine for GGUF models on CPUs, consumer GPUs and Apple silicon, with a unified `llama` CLI and OpenAI-compatible server">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/llama-cpp/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="llama.cpp · AI Arsenal">
+    <meta name="twitter:description" content="C/C++ inference engine for GGUF models on CPUs, consumer GPUs and Apple silicon, with a unified `llama` CLI and OpenAI-compatible server">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"llama.cpp · AI Arsenal","description":"C/C++ inference engine for GGUF models on CPUs, consumer GPUs and Apple silicon, with a unified `llama` CLI and OpenAI-compatible server","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/llama-cpp/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>llama.cpp</h1><p class="ssg-lede">C/C++ inference engine for GGUF models on CPUs, consumer GPUs and Apple silicon, with a unified `llama` CLI and OpenAI-compatible server</p><div class="ssg-body"><h2>Overview</h2>
+<p>llama.cpp is the C/C++ engine that made running a language model on ordinary hardware normal. It runs GGUF-quantised weights on CPUs and consumer GPUs, treats Apple silicon as a first-class target through ARM NEON, Accelerate and Metal, and covers NVIDIA through custom CUDA kernels, AMD through HIP, Intel and other GPUs through Vulkan and SYCL, and Moore Threads through MUSA.</p>
+<p>The 2026 shape of the project is more product than the historical build-it-yourself repo. There is a unified <code>llama</code> binary installed by a shell or PowerShell script from llama.app, with <code>llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF</code> for a chat session and <code>llama serve -hf …</code> for an OpenAI-compatible API with a built-in web UI. Docker images, winget packages and pre-built release binaries exist for every platform, so the compile step is now optional.</p>
+<p>Underneath it all is ggml, the tensor library that supplies the kernels, and GGUF, the file format that became the de facto interchange standard for quantised models.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Two contributions outlive any single benchmark comparison.</p>
+<p>The first is GGUF. Quantised weights needed a container that could describe architecture, tokeniser, chat template and per-tensor quantisation in one file, and GGUF became it. Every download named <code>*-Q4_K_M.gguf</code> is evidence that a C++ project won a format war against well-funded alternatives, and that decision is why a model can move between llama.cpp, llamafile, Ollama, LM Studio and a phone app without conversion.</p>
+<p>The second is hardware reach. A model that runs on an AMD iGPU through Vulkan, an Apple M-series laptop, an AVX-512 server and a RISC-V board from the same source tree is a different kind of artifact from a CUDA-only serving stack. When the constraint is "this must run on the hardware we already own", llama.cpp is usually the only answer that does not require replacing the hardware.</p>
+<p>The trade is throughput. One request stream at low latency is its design centre; many concurrent users are not.</p>
+<h2>Architecture</h2>
+<p>ggml provides the backend abstraction: tensors, graph execution, and per-device kernels selected at build time and runtime. llama.cpp layers the model graph, the KV cache, tokeniser and sampling on top, with a <code>llama</code> frontend that dispatches to the CLI, the server, or benchmark and quantisation tools.</p>
+<p>Quantisation is the technical heart. Integer formats from 1.5-bit to 8-bit, with k-quants (<code>Q4_K_M</code> and friends) packing groups of weights into mixed-precision blocks so the sensitive tensors keep more bits. The practical consequence: a 30B model at Q4_K_M fits in about 18GB and runs at usable speed on a single consumer card, where the BF16 original would not fit at all.</p>
+<p>CPU+GPU hybrid inference is the other structural feature. Layers that fit in VRAM go to the GPU, the rest stay in system memory and are computed on the CPU, so a model larger than available VRAM still runs — slowly, but it runs. That is the difference between a workload starting today and a hardware purchase.</p>
+<p>The server exposes an OpenAI-compatible HTTP surface with streaming, tool-call parsing for the model families that need it, and a web UI for testing, so an application written against the OpenAI schema needs only a base-URL change.</p>
+<h2>Ecosystem Position</h2>
+<p>The catalog is largely downstream of this entry. <code>ollama</code> wraps llama.cpp in a daemon and model registry; <code>llamafile</code> welds it to Cosmopolitan Libc for single-file distribution; <code>localai</code> adds a multi-backend API layer. Those are packaging and product decisions on top of the same kernels, and knowing that changes how you debug them — a slow generation in Ollama is usually a llama.cpp offload decision.</p>
+<p>Against <code>mlc-llm</code> the boundary is design philosophy: hand-written kernels per backend versus a compiler that generates them. llama.cpp lands faster on new hardware and new model quirks; MLC reaches WebGPU, iOS and Android with one model definition and pays in lag on novel architectures.</p>
+<p>Against <code>vllm</code> and <code>sglang</code> the split is workload, not quality. Continuous batching, PagedAttention and prefix caching exist to keep datacentre GPUs saturated with concurrent requests. llama.cpp's modest batching is fine for a handful of streams and wasteful at fifty. Attempting to serve a team from one llama.cpp instance is the most common misuse of a very good tool.</p>
+<p>Against <code>exllamav2</code> the overlap is single-user GPU speed: ExLlamaV2 is faster on NVIDIA cards with mixed-bit quantisation, but it is NVIDIA-only with a smaller model catalogue.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">curl -LsSf https://llama.app/install.sh | sh     # or: irm https://llama.app/install.ps1 | iex
+</code></pre>
+<pre><code class="language-bash">llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF         # interactive session, downloads the GGUF
+llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF       # OpenAI-compatible API + web UI on :8080
+</code></pre>
+<p>With a model you already have, <code>llama serve -m ./model-Q4_K_M.gguf -c 8192 -ngl 99</code> gives an 8K context with all layers offloaded to the GPU; drop <code>-ngl</code> when VRAM is short and let the hybrid path spill to RAM. To produce a quantisation from full-precision weights, <code>llama-quantize</code> takes the source GGUF and a target type, and the choice of type is the single largest quality decision in a local deployment.</p>
+<p>If you build from source instead, the CMake flags decide which backends exist at all: <code>-DGGML_CUDA=ON</code>, <code>-DGGML_VULKAN=ON</code>, <code>-DGGML_METAL=ON</code>. A binary compiled without the flag for your GPU runs on CPU and looks mysteriously slow rather than broken.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Laptop and desktop assistants</strong>: a quantised 8B or 30B model on consumer hardware, with Metal on Apple silicon and CUDA or Vulkan on Windows and Linux, inside an app that never calls a cloud API.</li>
+<li><strong>Air-gapped and regulated deployments</strong>: weights and engine on the same machine, no outbound network, and a licence (MIT) that a legal review will not block.</li>
+<li><strong>Edge and embedded products</strong>: a C library with no runtime, cross-compiled for ARM boards, phones or appliances, with the model and engine shipped as two files.</li>
+<li><strong>Batch processing on CPU fleets</strong>: converting documents, transcripts or logs at scale where GPU capacity is unavailable and throughput per hour matters more than tokens per second.</li>
+<li><strong>Quantisation research and QA</strong>: the toolchain for producing and comparing GGUF variants is part of the same repo, so quality-versus-size experiments do not need a second framework.</li>
+<li><strong>A reference OpenAI-compatible endpoint for development</strong>: <code>llama serve</code> gives a local API with tool-call support, which is the cheapest way to test application code before pointing it at a paid provider.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Hardware coverage is unmatched: CUDA, HIP, MUSA, Vulkan, SYCL, Metal, CPU with AVX/AVX2/AVX-512/AMX and RISC-V vector extensions, from one codebase.</li>
+<li>GGUF is the interchange standard for quantised models, so weights move between this and almost every other local runtime without conversion.</li>
+<li>The quantisation range — 1.5-bit to 8-bit with k-quants — lets you trade quality for fit deliberately rather than picking from two options.</li>
+<li>CPU+GPU hybrid inference runs models larger than VRAM, which saves a hardware purchase in the common case where the model is slightly too big.</li>
+<li>MIT licence, no telemetry, no account, no network requirement after the weights are on disk.</li>
+<li>132,000 stars and a daily merge cadence mean any bug you hit on mainstream hardware has likely been reported and fixed.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Concurrency is the wrong shape for serving.</strong> Batching is limited and there is no paged KV cache or prefix sharing, so request latency degrades quickly as concurrent users rise.</li>
+<li><strong>Two thousand five hundred open issues.</strong> The project moves fast and the tracker is enormous; a niche backend bug can sit indefinitely, and the maintainers' priorities follow the hardware vendors who contribute.</li>
+<li><strong>Quantisation quality needs measuring.</strong> 4-bit k-quants are good, but degradation is workload-dependent and shows up in structured output and long-context recall rather than in perplexity — the metric people check.</li>
+<li><strong>The build matrix is the hard part.</strong> Backend flags, CUDA toolkit versions, ROCm quirks and per-architecture compile options are where most first attempts fail, and the error messages are compiler errors rather than guidance.</li>
+<li><strong>CLI churn.</strong> The unified <code>llama</code> binary replaced the older <code>llama-cli</code>/<code>llama-server</code> invocations; tutorials, scripts and LLM-generated commands still reference the old names and will fail.</li>
+<li><strong>No supported contract.</strong> For a product on the critical path, the absence of a vendor, an SLA or a security-response process is a governance decision, not a technical one.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Read it as the engine under <code>ollama</code>, <code>llamafile</code> and <code>localai</code>, and as the single-machine counterweight to <code>vllm</code>, <code>sglang</code> and <code>tensorrt-llm</code> in <a href="../inference-engines/_index.md" rel="noopener noreferrer nofollow" target="_blank">Inference Engines</a>. <code>mlc-llm</code> is the compiler-based alternative for mobile and browser targets, <code>exllamav2</code> the NVIDIA-only speed alternative.</p>
+<p>For weights to quantise, see <a href="../foundation-models/_index.md" rel="noopener noreferrer nofollow" target="_blank">Foundation Models</a>. For the ggml tensor library the kernels live in, see <code>ggml-org-ggml</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://llama.app" rel="noopener noreferrer nofollow" target="_blank">Install and docs</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/docker.md" rel="noopener noreferrer nofollow" target="_blank">Docker guide</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md" rel="noopener noreferrer nofollow" target="_blank">Build guide</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/releases" rel="noopener noreferrer nofollow" target="_blank">Releases</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

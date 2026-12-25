@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement · AI Arsenal</title>
+    <meta name="description" content="Omni-modal model report on scaling RL compute with 1,568 samples and 2.7-3.7B tokens per asynchronous step at up to 1M context, diverse agent environments and groupwise agentic grading; router freezin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/mimo-team-2026-mimo-v2-6/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement · AI Arsenal">
+    <meta property="og:description" content="Omni-modal model report on scaling RL compute with 1,568 samples and 2.7-3.7B tokens per asynchronous step at up to 1M context, diverse agent environments and groupwise agentic grading; router freezin">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/mimo-team-2026-mimo-v2-6/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement · AI Arsenal">
+    <meta name="twitter:description" content="Omni-modal model report on scaling RL compute with 1,568 samples and 2.7-3.7B tokens per asynchronous step at up to 1M context, diverse agent environments and groupwise agentic grading; router freezin">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement · AI Arsenal","description":"Omni-modal model report on scaling RL compute with 1,568 samples and 2.7-3.7B tokens per asynchronous step at up to 1M context, diverse agent environments and groupwise agentic grading; router freezin","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/mimo-team-2026-mimo-v2-6/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement</h1><p class="ssg-lede">Omni-modal model report on scaling RL compute with 1,568 samples and 2.7-3.7B tokens per asynchronous step at up to 1M context, diverse agent environments and groupwise agentic grading; router freezin</p><div class="ssg-body"><h2>Overview</h2>
+<p>MiMo-V2.6 is an omni-modal model family report focused on scaling reinforcement-learning compute for self-improvement. Before RL, the authors run mid-training on a broad multimodal corpus to widen exploration, then scale RL along three axes: larger batches and throughput, more diverse and complex environments, and more grader compute. The report also describes the infrastructure needed for mixed-task agentic RL and stability mechanisms for large runs.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It gives a concrete engineering account of what scaled agentic RL consumes: samples and tokens per step, rollout infrastructure, context lengths, environment diversity and grader budgets.</li>
+<li>The mixed-task trajectory representation, high-concurrency multi-framework rollout and decoupled control/data planes are useful reference points for teams building their own RL stack.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The report contributes a recipe for scaling RL on a pretrained hybrid-SWA model and infrastructure for mixed-task agentic RL. On compute, it uses asynchronous training that consumes 1,568 samples and 2.7-3.7B tokens per step at context lengths up to 1M, alongside environments spanning code, general, visual and cyber domains under a mixture of agent harnesses. Grader compute is scaled through groupwise agentic grading for long-horizon tasks. Stability measures include freezing the MoE router and a multi-layer defense against reward hacking.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The RL training stack consumes 1,568 samples and 2.7-3.7B tokens per step with asynchronous training and supports context lengths up to 1M.</li>
+<li>Groupwise agentic grading provides more accurate reward signals for long-horizon tasks and steers the model toward shorter, more token-efficient solutions, according to the authors.</li>
+<li>Scaling spans code, general, visual and cyber environments under mixed agent harnesses; the training infrastructure includes a unified trajectory representation, high-concurrency multi-framework rollout, decoupled control and data planes, and training-inference consistency.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The report describes mid-training on a multimodal corpus, then RL with asynchronous training at large batch sizes and long contexts. Environments combine code, general, visual and cyber domains across multiple agent harnesses, and grading uses groupwise agentic grading. Stability uses a frozen MoE router and layered defenses against reward hacking. The authors state that training dynamics, RL environments and the RL framework are open-sourced to support reproduction.</p>
+<h2>Practical Applicability</h2>
+<p>For teams scaling agentic RL, this report is a checklist of dimensions to budget: rollout throughput and token volume per step, environment and harness diversity, grader capacity, and consistency between training and inference. The reward-hacking defenses and frozen-router choice are practical stability levers to test, though the abstract does not isolate their individual contribution.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports training configuration and infrastructure but no model benchmark scores, ablations or failure rates, so it cannot be used to compare MiMo-V2.6 against other models. It is a first-party technical report from the model's developers, and no independent reproduction was identified as of 2026-12-25. Although the authors state that training dynamics, environments and framework are open-sourced, the arXiv metadata checked on 2026-12-25 contained no release URL.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-25. The arXiv record lists no code or data URL in its metadata; look for the linked release information in the full report before attempting to reuse the environments or framework.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This training-and-alignment entry is relevant to teams building agentic RL infrastructure. It complements method papers such as ArtRL and ECOS by showing the system scale, data mixture and stability engineering around a frontier-style RL run.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2610.11959" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2610.11959" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+<li><a href="https://huggingface.co/papers/2610.11959" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

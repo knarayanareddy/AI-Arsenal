@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RD-Agent · AI Arsenal</title>
+    <meta name="description" content="Microsoft agent framework that automates R&amp;D — proposing ideas, writing and running code, and iterating on data-science/quant modeling and factor mining" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/rd-agent/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RD-Agent · AI Arsenal">
+    <meta property="og:description" content="Microsoft agent framework that automates R&amp;D — proposing ideas, writing and running code, and iterating on data-science/quant modeling and factor mining">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/rd-agent/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RD-Agent · AI Arsenal">
+    <meta name="twitter:description" content="Microsoft agent framework that automates R&amp;D — proposing ideas, writing and running code, and iterating on data-science/quant modeling and factor mining">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RD-Agent · AI Arsenal","description":"Microsoft agent framework that automates R&amp;D — proposing ideas, writing and running code, and iterating on data-science/quant modeling and factor mining","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/rd-agent/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RD-Agent</h1><p class="ssg-lede">Microsoft agent framework that automates R&amp;D — proposing ideas, writing and running code, and iterating on data-science/quant modeling and factor mining</p><div class="ssg-body"><h2>Overview</h2>
+<p>RD-Agent is a Microsoft Research framework for automating research and development. It frames R&amp;D as two collaborating roles — a Researcher that proposes ideas/hypotheses and a Developer that implements and runs them — iterating on the results. It targets data-science and quantitative-finance workflows such as model tuning and factor mining.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>It represents a distinct agent category: automating the propose→implement→evaluate research loop rather than generic coding. For teams doing data-science or quant modeling, that specialization is the point. It is a comparison/reference entry in the agent-system phase, not a general coding-agent recommendation.</p>
+<h2>Architecture</h2>
+<p>RD-Agent separates idea generation from implementation: the Research component proposes changes/hypotheses; the Development component turns them into runnable code, executes experiments, and returns metrics; the loop then refines based on evaluation. Domain scenarios (e.g. quant factor mining, Kaggle-style modeling) provide the environment and scoring the agent optimizes against.</p>
+<h2>Ecosystem Position</h2>
+<p>It contrasts with general coding agents (Aider, OpenHands) and with orchestration frameworks. Its niche is closed-loop, evaluation-driven R&amp;D automation from a major research lab.</p>
+<p>Read RD-Agent beside the entries it overlaps in this phase rather than alone: the meaningful comparison is what each option asks you to operate, not what its feature list contains in the agent-system phase; under a open-source cost model; with <code>rd-agent</code>, <code>name</code>, <code>version</code>. Where capability is similar, the deciding axis is deployment model, cost structure and the failure behaviour you inherit rather than fix.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install rdagent
+# configure an LLM backend, then run a scenario (e.g. data-science or quant factor mining) via the CLI
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: automate iterative model tuning / factor mining in a quant or data-science pipeline</li>
+<li><strong>Scenario</strong>: study how an agent improves solutions across evaluation-driven iterations</li>
+<li><strong>Scenario where this is NOT the right fit</strong>: everyday general software tasks — a general coding agent is a better fit</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Specialized for iterative, evaluation-driven R&amp;D</li>
+<li>Researcher/Developer separation with concrete scenarios</li>
+<li>Research-backed and org-maintained</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Research-forward; expects data-science literacy and compute</li>
+<li>Narrower than general coding agents by design</li>
+<li>Running loops can incur significant LLM/compute cost</li>
+</ul>
+<p>The engineering question with RD-Agent is not whether it works but what it commits you to in the agent-system phase; under a open-source cost model; with <code>rd-agent</code>, <code>name</code>, <code>version</code>: hardware or spend, a version to track, and a failure mode to handle. Those three are usually absent from the documentation and present in production.</p>
+<h2>Relation to the Arsenal</h2>
+<ul>
+<li>Compare against general coding agents (Aider, OpenHands) for non-R&amp;D work.</li>
+<li>Reference this project by its canonical ID <code>rd-agent</code>.</li>
+<li>Budget LLM/compute cost per iteration before running long loops.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/microsoft/RD-Agent" rel="noopener noreferrer nofollow" target="_blank">GitHub Repository</a></li>
+<li><a href="https://rdagent.readthedocs.io/en/latest/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://arxiv.org/abs/2505.14738" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zword · AI Arsenal</title>
+    <meta name="description" content="Reverse-engineering engine and MCP server for AI agents that decompiles binaries into typed C with byte-level evidence" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/zword/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Zword · AI Arsenal">
+    <meta property="og:description" content="Reverse-engineering engine and MCP server for AI agents that decompiles binaries into typed C with byte-level evidence">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/zword/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Zword · AI Arsenal">
+    <meta name="twitter:description" content="Reverse-engineering engine and MCP server for AI agents that decompiles binaries into typed C with byte-level evidence">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Zword · AI Arsenal","description":"Reverse-engineering engine and MCP server for AI agents that decompiles binaries into typed C with byte-level evidence","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/zword/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Zword</h1><p class="ssg-lede">Reverse-engineering engine and MCP server for AI agents that decompiles binaries into typed C with byte-level evidence</p><div class="ssg-body"><h2>Overview</h2>
+<p>Zword is a reverse-engineering engine built for AI agents. It reads executables, libraries, firmware, and app packages, finds functions and references, and decompiles machine code into typed C pseudocode with byte-level evidence. The project ships a <code>zword</code> terminal tool and a <code>zword-mcp</code> server that several agents can share, plus an optional desktop preview built on the same server.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Whole-binary decompilation with a stable evidence trail is a useful tool primitive for agents doing security or interoperability work.</li>
+<li>The shared MCP server lets multiple agents query one analysis store instead of each loading a separate binary.</li>
+<li>The speed claims target a real bottleneck: decompiling every function before an agent starts reasoning.</li>
+</ul>
+<h2>Architecture</h2>
+<p>The Rust engine parses a binary, builds function and reference indexes, decompiles machine code to C, and persists an analysis store that the CLI and MCP server query. Agent calls ask for a function, its callers, pseudocode, and evidence; the engine returns structured responses tied to the original bytes. The MCP server exposes the same store to multiple clients at once, and the README documents supported formats and upgrade notes for the store format. An optional desktop preview is a thin client over the same server rather than a separate analyzer.</p>
+<h2>Ecosystem Position</h2>
+<p>Zword overlaps REA and Reverse API Engineer on agent-driven reverse engineering, but it is a decompilation engine first rather than a multi-target workflow pack or a website-to-API generator. It is closer to a fast headless decompiler that agents can call repeatedly; it does not replace an interactive decompiler for deep manual work and does not provide runtime debugging. Its MCP server is complementary to agent skills such as REA, which can drive Zword as one analysis backend.</p>
+<h2>Getting Started</h2>
+<p>Build from source with <code>cargo install --locked --path . --bin zword --bin zword-mcp</code>, or download a prebuilt release for the platform. Run <code>zword</code> on a binary, index the functions you need, and connect an MCP client to <code>zword-mcp</code> for agent access. The README links format and documentation sections; start with a small binary and verify a known function before running whole-firmware jobs.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Agent-led binary triage</strong>: decompile a suspicious file, list functions and callers, and let the agent narrow to the relevant code path.</li>
+<li><strong>Interoperability analysis</strong>: recover pseudocode for a file format or protocol before writing a clean implementation.</li>
+<li><strong>Shared analysis store</strong>: run one MCP server for several agents so they query the same decompilation evidence without recomputing it.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Rust engine with both CLI and MCP interfaces.</li>
+<li>Function, caller, pseudocode, and byte-evidence responses designed for agent consumption.</li>
+<li>Persistent store format supports repeated queries and shared server access.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Decompiled pseudocode is not source code; types, names, and control flow can be misleading, so an agent's answer still needs validation against tests or a debugger.</li>
+<li>README speed and benchmark numbers are self-reported, have different hardware and binary sets, and were not reproduced here; store-format upgrades can require re-indexing.</li>
+<li>Static decompilation does not observe runtime behavior or protected code packing, and legal authorization for the target remains the user's responsibility.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Zword sits in the agent-systems phase beside REA and Reverse API Engineer as an analysis backend for agents. It is relevant to security tooling and to any workflow where an agent needs to read compiled code; pair it with sandboxed execution and explicit scope controls when handling untrusted binaries.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/sai2fast/zword" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/sai2fast/zword/tree/main/docs" rel="noopener noreferrer nofollow" target="_blank">Zword documentation</a></li>
+<li><a href="https://github.com/sai2fast/zword/releases" rel="noopener noreferrer nofollow" target="_blank">Releases</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

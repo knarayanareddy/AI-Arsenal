@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fabric · AI Arsenal</title>
+    <meta name="description" content="MIT-licensed Go binary that runs named AI patterns against piped text from any shell, with a crowdsourced strategy library" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/danielmiessler-fabric/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fabric · AI Arsenal">
+    <meta property="og:description" content="MIT-licensed Go binary that runs named AI patterns against piped text from any shell, with a crowdsourced strategy library">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/danielmiessler-fabric/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Fabric · AI Arsenal">
+    <meta name="twitter:description" content="MIT-licensed Go binary that runs named AI patterns against piped text from any shell, with a crowdsourced strategy library">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Fabric · AI Arsenal","description":"MIT-licensed Go binary that runs named AI patterns against piped text from any shell, with a crowdsourced strategy library","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/danielmiessler-fabric/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Fabric</h1><p class="ssg-lede">MIT-licensed Go binary that runs named AI patterns against piped text from any shell, with a crowdsourced strategy library</p><div class="ssg-body"><h2>Overview</h2>
+<p>Fabric is a command-line framework that turns AI work into named, composable patterns: a directory of Markdown files, each with a YAML front matter block carrying the model, temperature, and a system prompt, and a Go binary that resolves the name, assembles the request with the piped or referenced input, and returns the model's text. A small set of strategies ships by default - create a summary, extract wisdom, improve writing, identify risk, generate a code review - and the model can be swapped per pattern in front matter, so a diff review and a long-context summarization can use different backends in the same repository. There is also a helper that strips markup and boilerplate from a web page so the pattern sees text rather than HTML. A session mode keeps a conversation with the model, and a REST API surface lets other tools invoke patterns over HTTP.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision Fabric resolves is prompt reuse. Teams accumulate the same summarization, extraction, and review instructions across notebooks, scripts, chat histories, and wiki pages, where none of them are reviewable as a change and none are guaranteed to be the version people actually use. A pattern is a file: it gets committed, diffed, code-reviewed, and pinned per model, so a prompt improvement is an ordinary pull request and a regression in style is traceable to a diff. That is the same argument as any configuration-as-code move, applied to prompts, and it is why the project grew a crowdsourced pattern library: the unit of sharing is the pattern, so improvements propagate without changing anyone's code. What it deliberately does not try to be is an agent - no loop, no tools, no memory - which keeps latency and cost predictable and each invocation auditable in a way an agent session is not.</p>
+<h2>Architecture</h2>
+<p>The CLI is a Go binary with a plugin chain. A strategy loader walks the configured pattern directory, parses each file's front matter into a configuration struct - model, provider, temperature, strategy text, and optional context - and builds a registry keyed by pattern name. On invocation, the binary resolves the pattern, reads input from stdin or from files named on the command line, optionally runs the web-extraction helper to convert HTML into readable text, then assembles a chat completion request against the configured provider and writes the response to stdout. A middle layer applies the configured plugin sequence: context files that prepend persistent instructions, a strategy that shapes the request, and a language model step that executes it, so the same file format can carry a pure transformation as easily as a model call. The model and provider are resolved from front matter with CLI flags overriding them, which is what allows one pattern directory to mix a local endpoint with a hosted frontier model. A session subcommand keeps multi-turn state, and an HTTP API mode exposes the same resolution and execution path for other applications, so shell and service callers get identical behavior.</p>
+<h2>Ecosystem Position</h2>
+<p>Fabric competes with prompt-template systems and with a plain scripting approach, and compared with putting a prompt string in a Python script it wins on reviewability and reuse while losing on programmatic branching - there is no Python escape hatch inside a pattern, so complex logic means a real program. It overlaps with the CLI wrappers in content/projects/agent-systems/, which add tool use and a loop to the same call-a-model-from-a-shell idea, and it is a lightweight sibling of the skill and pattern layers inside the self-hosted application entry in this batch. It is an alternative to hand-maintaining a prompts directory, and rather than an agent framework it is a single-shot transformation engine: compared with an LLM agent, a Fabric run is faster, cheaper, and reproducible. It complements the retrieval entries in content/projects/data-and-retrieval/ by giving fetched text a standard set of analyses, and it runs against the serving entries in content/projects/inference-engines/ when you point the model at a local endpoint.</p>
+<h2>Getting Started</h2>
+<p>Install the binary and run one of the bundled strategies against text on stdin:</p>
+<pre><code class="language-bash">brew install danielmiessler/fabric/fabric
+curl -s https://example.com | fabric --pattern summarize
+cat notes.md | fabric -p create_cot
+</code></pre>
+<p>Patterns live under your user pattern directory; create one with fabric new and edit its front matter to pin a model, temperature, and system prompt.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Standardize code review or threat-model analysis across a team by committing the pattern file so every invocation uses the reviewed prompt rather than a personal variation.</li>
+<li>Pipe scraped or fetched text through a named extraction or summarization pattern in a shell pipeline, with the model and temperature chosen per pattern rather than globally.</li>
+<li>Run the same task against several local or hosted backends for comparison, overriding the model on the command line while keeping the strategy text fixed.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Prompts become reviewable, diffable files, which is the property that makes prompt quality a team concern rather than a personal habit.</li>
+<li>Go binary with fast startup and no runtime dependency, so it drops into an existing shell pipeline without a Python environment to reconcile.</li>
+<li>Per-pattern model configuration, so long-context summarization and short classification prompts can use different backends in the same directory.</li>
+<li>A large crowdsourced pattern library that covers common tasks before you write anything, plus an HTTP mode for programmatic invocation.</li>
+</ul>
+<h2>Limitations</h2>
+<p>There is no agent loop, no tool use, and no state between invocations, so any task needing iteration, file access, or multi-step reasoning belongs in an agent tool rather than here. Prompts remain prompt-dependent, which means a pattern can be quietly degraded by a model change without any test failing, and the project offers no regression harness for style or output structure. The plugin chain is configured per pattern in front matter rather than through a composable graph, so multi-stage pipelines mean running several invocations and piping output yourself. Provider keys and endpoints are resolved from local configuration, which is convenient for one person and awkward for a shared multi-user deployment. And because strategies are largely free text, quality across the library is uneven - some are genuinely good, others are unreviewed community drafts.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The lightest-weight agent-side pattern runner in the Arsenal and a natural companion to the CLI agents in content/projects/agent-systems/, which add the edit-run-test loop Fabric deliberately omits. Its document-level analyses are useful upstream of the retrieval and summarization work in content/projects/data-and-retrieval/, and it calls the same model endpoints served by content/projects/inference-engines/ or a local runtime. The self-hosted application entry in this batch bundles a similar skills concept behind an API; compare the two on whether you need a service or a command. The evaluation entries in content/projects/evaluation/ are where you would go to check that a pattern's output is actually good rather than merely plausible.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/danielmiessler/Fabric" rel="noopener noreferrer nofollow" target="_blank">GitHub — danielmiessler/Fabric</a></li>
+<li><a href="https://docs.fabric.so" rel="noopener noreferrer nofollow" target="_blank">Fabric documentation</a></li>
+<li><a href="https://github.com/danielmiessler/fabric/tree/main/patterns" rel="noopener noreferrer nofollow" target="_blank">Patterns directory</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (44,095 stars, last commit 2026-09-27, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

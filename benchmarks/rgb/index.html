@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RGB · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/rgb/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RGB · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/rgb/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RGB · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RGB · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/rgb/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RGB</h1><div class="ssg-body"><h2>Overview</h2>
+<p>RGB (Retrieval-Augmented Generation Benchmark) is a targeted stress test for LLMs under RAG, probing four abilities that production RAG systems need: noise robustness, negative rejection, information integration, and counterfactual robustness. It ships English and Chinese subsets and a fixed evaluation script that injects controlled noise into retrieved passages.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures: how well an LLM extracts correct answers from noisy/conflicting retrieved context, abstains when evidence is missing, integrates multiple documents, and resists counterfactual misinformation.</p>
+<p>Does not measure: end-to-end answer faithfulness, citation quality, latency/cost, or general QA accuracy outside the four robustness abilities.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> RGB — English + Chinese subsets, four ability testbeds</li>
+<li><strong>Dataset URL:</strong> https://github.com/chen700564/RGB</li>
+<li><strong>Evaluation setup:</strong> <code>python evalue.py --dataset en --modelname chatgpt --noise_rate 0.6 --passage_num 5</code>; four abilities scored separately</li>
+<li><strong>Version:</strong> –</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>accuracy</strong> — higher is better — per-ability accuracy over the four RGB testbeds</li>
+<li><strong>rejection_rate</strong> — higher is better — negative-rejection ability (abstain when evidence is absent)</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">git clone https://github.com/chen700564/RGB
+cd RGB
+python evalue.py --dataset en --modelname chatgpt --noise_rate 0.6 --passage_num 5
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>English + Chinese only — no other multilingual coverage</li>
+<li>Robustness depends on retriever quality and noise_rate — must be stated</li>
+<li>Negative-rejection/counterfactual mix generation + reasoning — low scores may reflect priors</li>
+<li>Narrow slice (4 abilities) — no faithfulness/citation/answer-usefulness signal</li>
+<li>Fixed 2023 corpus — contamination/aging risk grows over time</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Report all four abilities separately; an aggregate hides where the model breaks</li>
+<li>State noise_rate, passage_num, and language — results shift sharply with these</li>
+<li>High noise-robustness accuracy does not imply strength on rejection/integration/counterfactual</li>
+<li>RGB measures robustness, not answer quality — pair with an end-to-end RAG eval</li>
+</ul>
+<p><strong>SOTA-safe wording – mandatory if mentioning leading models:</strong></p>
+<blockquote>
+<p>As of <strong>2026-07-06</strong>, the <strong>RGB benchmark</strong> (protocol: <strong>English subset, 5 passages, noise_rate 0.6, accuracy</strong>) shows that even strong LLMs such as <strong>GPT-4 and ChatGPT</strong> stay robust to retrieval noise yet score markedly lower on negative rejection, information integration, and counterfactual robustness — the original study reported these three as the weakest abilities across all six tested models. This is a <strong>behavioral snapshot</strong>, not a stable ranking.</p>
+</blockquote>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Stress-test RAG robustness (noise, rejection, integration, counterfactual)</li>
+<li>Report all four abilities separately; state noise_rate / passage_num / language</li>
+<li>Pair with an end-to-end RAG eval (e.g. RAGAS)</li>
+<li>Re-check the live repository before citing any 'SOTA'</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./beir.md" rel="noopener noreferrer nofollow" target="_blank">BEIR</a> — zero-shot retrieval generalization (complements RGB's generation-side robustness view)</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>RGB is the controlled counterpart to Natural Questions: same retrieval setting, but the queries vary in difficulty in ways NQ's naturally-occurring questions do not, which makes it the better choice for isolating whether a retrieval change helped. It is smaller and newer, so published numbers are noisier. Use NQ for comparability with existing work and RGB when you need the ablation to be interpretable.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/chen700564/RGB" rel="noopener noreferrer nofollow" target="_blank">Dataset – GitHub (chen700564/RGB)</a></li>
+<li><a href="https://arxiv.org/abs/2312.10336" rel="noopener noreferrer nofollow" target="_blank">Paper – Chen et al., "Benchmarking Large Language Models in Retrieval-Augmented Generation", arXiv:2312.10336</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

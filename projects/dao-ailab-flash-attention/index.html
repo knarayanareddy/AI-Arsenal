@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>flash-attention · AI Arsenal</title>
+    <meta name="description" content="BSD-3-Clause exact-attention kernels that avoid materializing the attention matrix, cutting memory and speeding up sequence length" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/dao-ailab-flash-attention/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="flash-attention · AI Arsenal">
+    <meta property="og:description" content="BSD-3-Clause exact-attention kernels that avoid materializing the attention matrix, cutting memory and speeding up sequence length">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/dao-ailab-flash-attention/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="flash-attention · AI Arsenal">
+    <meta name="twitter:description" content="BSD-3-Clause exact-attention kernels that avoid materializing the attention matrix, cutting memory and speeding up sequence length">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"flash-attention · AI Arsenal","description":"BSD-3-Clause exact-attention kernels that avoid materializing the attention matrix, cutting memory and speeding up sequence length","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/dao-ailab-flash-attention/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>flash-attention</h1><p class="ssg-lede">BSD-3-Clause exact-attention kernels that avoid materializing the attention matrix, cutting memory and speeding up sequence length</p><div class="ssg-body"><h2>Overview</h2>
+<p>FlashAttention is a family of fused attention kernels that compute the same output as a reference attention implementation while never materializing the full attention matrix in memory. The insight is IO-aware: instead of writing intermediate tiles of the score matrix to HBM and reading them back for the softmax, each block keeps its score tile in on-chip shared memory, applies the online softmax update, and accumulates into the output accumulator, so global memory traffic is reduced by orders of magnitude and the operation becomes memory-bound rather than launch- and bandwidth-bound. The repository ships multiple generations, each with a forward and backward kernel: the second version tiles for both the forward and the backward pass with a parallelization scheme over query blocks that improved GPU utilization substantially, the third reorganizes the work across thread blocks and warp specialisation for Hopper-class hardware, and separate paths handle multi-query and grouped-query attention, the causal case, and a sliding-window variant. Because the computation is exact, a model using these kernels is numerically equivalent to one using the naive path, only faster and with a much smaller memory footprint.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision this library resolves is where the quadratic memory wall is felt in practice. In a naive attention implementation, the score matrix of size sequence-length-squared times heads times batch is the largest tensor in the model, and for long contexts it dominates memory and is written and reread several times, so both memory capacity and bandwidth - not arithmetic - are what limit you. Fusing the tiles so the softmax happens on-chip removes that traffic, which is why the speedups are large and why they scale with sequence length rather than being a constant factor. The second decision is exactness: every design in the family deliberately avoids approximation, so a team can adopt the kernels without a quality argument and without a different accuracy story to defend. The third is that the backward pass is engineered as carefully as the forward, which is what made the library usable for training rather than inference only - and a training speedup compounds across every future run.</p>
+<h2>Architecture</h2>
+<p>The kernels are written in CUDA and built through a compilation path that targets the architecture in use. In the forward pass, a block of queries loads its Q tile and iterates over K and V tiles for the keys it attends to; for each K tile it computes scores on-chip, applies the online softmax update by rescaling the running accumulator and statistics rather than normalizing twice, and accumulates the corresponding V tile into the output. For the causal case, the loop is triangular and query blocks are assigned to thread blocks according to a schedule that balances the causal workload across the GPU, which is where a large part of the speedup over the first version came from. The backward pass recomputes the score tiles from Q, K, V, and the saved output and log-sum-exp statistics, so no score matrix is ever stored; gradients for Q, K, and V are accumulated in separate passes. Variants exist for multi-query and grouped-query attention, where several query heads share one key-value head so the K and V tiles are loaded once and reused, a sliding-window version that bounds the key range, and heads beyond the supported dimension handled by splitting. Python bindings expose the kernels as drop-in functions, and the ecosystem reaches them through most deep learning frameworks, which select them when a request's shape and dtype qualify.</p>
+<h2>Ecosystem Position</h2>
+<p>FlashAttention is upstream of nearly every long-context engine and training stack, and compared with the PyTorch scaled-dot-product attention it replaces, it is the same mathematical function with a different memory schedule - so it is not a competing library but a kernel that frameworks adopt. It overlaps with other memory-efficient and sparse attention implementations, where the distinction is exactness: approximate and sparse variants trade accuracy or coverage for length, while this family trades nothing. It is an alternative to shortening the context, which is what most teams reach for first, and it is rather than a serving engine or a training framework - compared with those in content/projects/inference-engines/, this is the layer underneath them, and most of them already use it. The model-definition layer in content/projects/frameworks/ is where a model is configured to use the kernel, and the serving engines decide which requests qualify. It complements the vision kernels in content/projects/agent-systems/ only in the sense that both exploit hardware locality, and it composes with them the same way. The practical consequence: enabling these kernels is usually the first thing to try when a long-context request OOMs, because the fix is usually in a backend flag rather than in code.</p>
+<h2>Getting Started</h2>
+<p>Build the package against your CUDA toolkit and check the forward path against the reference implementation:</p>
+<pre><code class="language-bash">git clone https://github.com/Dao-AILab/flash-attention.git
+cd flash-attention
+python3 -m pip install .
+</code></pre>
+<pre><code class="language-python">import torch
+import flash_attn
+
+q = torch.randn(4, 2048, 8, 64, device="cuda", dtype=torch.float16)
+out = flash_attn.flash_attn_qkvpacked_func(q, q, q, causal=True)
+print(out.shape)
+</code></pre>
+<p>In practice most teams enable it through their framework's attention implementation setting rather than calling the kernels directly.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Serving long context where the naive attention matrix is the largest memory allocation, and a linear-in-length memory schedule is the difference between fitting and not.</li>
+<li>Fine-tuning a long-sequence model where the backward pass is the bottleneck and a fused backward kernel cuts step time across every subsequent run.</li>
+<li>A model using grouped-query or multi-query attention, where sharing one key-value head across query heads makes the K and V tile loads amortize across heads and the dedicated kernel path realizes that.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Exact attention with the same output as the reference implementation, so adoption needs no quality argument and no change to model behavior.</li>
+<li>Memory scaling becomes linear rather than quadratic in sequence length, which changes what context lengths are servable rather than merely making them faster.</li>
+<li>Memory-bandwidth-bound rather than launch-bound, so the speedup grows with sequence length instead of saturating at a constant factor.</li>
+<li>A backward kernel engineered to the same standard, so the benefit applies to training as well as inference and compounds over a project.</li>
+</ul>
+<h2>Limitations</h2>
+<p>CUDA-first: the fast paths target NVIDIA GPUs, and other hardware either falls back to a slower implementation or has no path at all, so portability is a real constraint. The kernels are hand-tuned to specific head dimensions, dtypes, and sequence-length regimes, and a shape outside the supported set either fails or silently uses a slower path, which makes a matrix of model shapes a deployment variable. Compilation is not free - the build compiles for target architectures and the wheels are built per CUDA version, so a mismatched environment is a common first-hour problem. Because attention is exact rather than approximate, it improves what fits but does not change the fundamental cost of processing a very long sequence, so extreme contexts still need a different algorithm. And it is a kernel library, not a model system: adopting it correctly means understanding which requests your serving stack actually routes through the fast path.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The kernel layer underneath the long-context work in the Arsenal: the serving engines in content/projects/inference-engines/ and the training frameworks in content/projects/frameworks/ both select these kernels as an attention implementation, so this entry is a dependency of those rather than an alternative to them. The checkpoints it makes trainable and servable live in content/projects/foundation-models/, and the evaluation entries in content/projects/evaluation/ are where you would measure whether a longer context actually improved a metric rather than assuming it. Where the array frameworks in this batch compete for the same hardware with a different programming model, this is the specialized implementation of one operation for one vendor's GPUs. The ordering to keep in mind: reach for a shorter context or an approximate attention scheme when length is the problem, and reach for this when memory capacity and bandwidth are.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Dao-AILab/flash-attention" rel="noopener noreferrer nofollow" target="_blank">GitHub — Dao-AILab/flash-attention</a></li>
+<li><a href="https://arxiv.org/abs/2205.14135" rel="noopener noreferrer nofollow" target="_blank">FlashAttention paper on arXiv</a></li>
+<li><a href="https://arxiv.org/abs/2307.08691" rel="noopener noreferrer nofollow" target="_blank">FlashAttention-2 paper on arXiv</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (25,025 stars, last commit 2026-09-28, license BSD-3-Clause, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apache Arrow · AI Arsenal</title>
+    <meta name="description" content="Apache Software Foundation columnar format, IPC serialization and Flight RPC underpinning in-memory data exchange" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/apache-arrow/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Apache Arrow · AI Arsenal">
+    <meta property="og:description" content="Apache Software Foundation columnar format, IPC serialization and Flight RPC underpinning in-memory data exchange">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/apache-arrow/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Apache Arrow · AI Arsenal">
+    <meta name="twitter:description" content="Apache Software Foundation columnar format, IPC serialization and Flight RPC underpinning in-memory data exchange">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Apache Arrow · AI Arsenal","description":"Apache Software Foundation columnar format, IPC serialization and Flight RPC underpinning in-memory data exchange","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/apache-arrow/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Apache Arrow</h1><p class="ssg-lede">Apache Software Foundation columnar format, IPC serialization and Flight RPC underpinning in-memory data exchange</p><div class="ssg-body"><h2>Overview</h2>
+<p>Arrow is an Apache Software Foundation project defining a universal columnar format plus a multi-language toolbox around it. The components named in the README are the Arrow Columnar Format for in-memory plain and nested datatypes, the Arrow IPC Format for serialising that data and its metadata between processes, ADBC for database access, the Arrow Flight RPC protocol for remote services exchanging Arrow data, Gandiva as an LLVM-based expression compiler in the C++ codebase, and per-language libraries for C++, Go, Java, JavaScript, Julia, Python, R, Ruby, Rust and Swift, several of which live in separate repositories.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The engineering decision Arrow removes is the conversion tax at every boundary in a data system. A dataframe in Python, a vectorised engine in C++, a database in Java and a frontend in JavaScript each have a native representation, and shuttling between them means serialise, deserialise, repeat. Arrow makes the shared representation the contract instead, so the boundary crosses carry zero-copy buffers and the expensive part disappears rather than getting optimised.</p>
+<h2>Architecture</h2>
+<p>At the centre is the columnar specification: buffers of typed values plus validity buffers plus a schema describing the layout, which every language library reads directly rather than translating. The IPC format frames those buffers for transport with zero-copy reads on the receiving side, and Flight layers an RPC protocol on top of the same framing so a storage server or database can ship Arrow batches over the wire. ADBC standardises the database driver interface against Arrow results, and Gandiva compiles vectorised expressions to native code so filter and projection push down without a per-row interpreter.</p>
+<h2>Ecosystem Position</h2>
+<p>Arrow competes with no single project, because it is the columnar memory format that DuckDB, Polars, PySpark, Dask and Ray all read and write rather than rival. The nearest thing to a direct alternative is Apache Parquet on disk, and the two divide labour rather than overlap: Parquet is the columnar file format you persist, Arrow is the in-memory table format you compute on, and PyArrow is the library that moves data across that boundary with zero-copy reads where the layout allows it. Compared with pandas, which stores columnar data in its own blocks and pays a copy to cross into Arrow, Arrow's memory layout is the shared contract, so a process that speaks Arrow can hand a table to DuckDB or Polars without serialising it. Apache ORC and Apache Avro sit further away: ORC is Hive-era columnar storage, and Avro is row-oriented schema-plus-payload, which is the opposite trade from Arrow's fixed-width column buffers.</p>
+<h2>Getting Started</h2>
+<p>The Python library is the shortest path to a working example:</p>
+<pre><code class="language-bash">pip install pyarrow
+</code></pre>
+<pre><code class="language-python">import pyarrow as pa
+table = pa.table({"embedding": [[1.0, 2.0], [3.0, 4.0]]})
+sink = pa.OSFile("batch.arrow", "wb")
+with pa.ipc.new_file(sink, table.schema) as writer:
+    writer.write_table(table)
+</code></pre>
+<p>Rust, C++ and Go are installed through their respective package managers.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>A query engine that avoids copies: pass Arrow batches between a Rust scanner, a Python transform and a C++ kernel with no serialisation step.</li>
+<li>Zero-copy columnar ingestion: read Parquet into Arrow and hand the same buffers to a training loop instead of materialising Python lists.</li>
+<li>A remote data service over Flight: return Arrow batches to clients so the payload they parse is the one you already built.</li>
+<li>Vectorised expression evaluation: compile filter and projection expressions with Gandiva rather than interpreting Python row by row.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One in-memory representation across a dozen languages, so multi-language data systems stop paying conversion costs at every hop.</li>
+<li>Zero-copy IPC framing, which is what makes in-memory exchange genuinely fast rather than nominally fast.</li>
+<li>Flight RPC lets application-defined remote services ship the same batches, collapsing the client/server boundary.</li>
+<li>ASF governance with per-language implementations maintained as first-class components rather than community ports.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Arrow is a specification with many implementations, so picking the wrong library or the wrong component for a job is a real and common mistake. Nested and union types are expressive but slower than flat columns, so a schema full of structs can erase the performance advantage. Buffer alignment rules are strict and produce memory errors that are tedious to debug. And adoption implies a dependency floor across languages, since every component in your pipeline must agree on the version and the format, which is a real tax in a polyglot organisation.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the foundational interchange entry in content/projects/data-and-retrieval, and it is the substrate underneath several others in this catalog: DuckDB, Polars and the vector-search entries all speak Arrow. It pairs with Parquet for the disk tier and with content/tools/data-ingestion entries such as Elasticsearch when a search index needs a bulk-load path that does not serialise rows. Read it alongside pgvector in the same phase when you are choosing between an in-process columnar index and a database extension.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/apache/arrow" rel="noopener noreferrer nofollow" target="_blank">GitHub — apache/arrow</a></li>
+<li><a href="https://arrow.apache.org/" rel="noopener noreferrer nofollow" target="_blank">Project site — arrow.apache.org</a></li>
+<li><a href="https://arrow.apache.org/docs/" rel="noopener noreferrer nofollow" target="_blank">Flight and ADBC documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

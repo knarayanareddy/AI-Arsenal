@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatTTS · AI Arsenal</title>
+    <meta name="description" content="AGPL-3.0 dialogue-oriented TTS from 2noise with token-level prosody control, zero-shot speaker sampling and a streaming audio path" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/chattts/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ChatTTS · AI Arsenal">
+    <meta property="og:description" content="AGPL-3.0 dialogue-oriented TTS from 2noise with token-level prosody control, zero-shot speaker sampling and a streaming audio path">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/chattts/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ChatTTS · AI Arsenal">
+    <meta name="twitter:description" content="AGPL-3.0 dialogue-oriented TTS from 2noise with token-level prosody control, zero-shot speaker sampling and a streaming audio path">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ChatTTS · AI Arsenal","description":"AGPL-3.0 dialogue-oriented TTS from 2noise with token-level prosody control, zero-shot speaker sampling and a streaming audio path","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/chattts/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ChatTTS</h1><p class="ssg-lede">AGPL-3.0 dialogue-oriented TTS from 2noise with token-level prosody control, zero-shot speaker sampling and a streaming audio path</p><div class="ssg-body"><h2>Overview</h2>
+<p>ChatTTS is a generative speech model from 2noise aimed squarely at dialogue, such as an LLM assistant speaking its replies, and the repository is described as algorithm infrastructure plus simple examples rather than a product. Its distinguishing feature is fine-grained prosody control: the released model exposes only three token-level control units, <code>[laugh]</code>, <code>[uv_break]</code> and <code>[lbreak]</code>, and the advanced usage path shows sentence-level control through <code>RefineTextParams(prompt='[oral_2][laugh_0][break_6]')</code> and word-level control by embedding those tokens directly in the text with <code>skip_refine_text=True</code>. The API is <code>ChatTTS.Chat()</code> with <code>chat.load(compile=False)</code>, <code>chat.sample_random_speaker()</code> returning a Gaussian-sampled speaker embedding you can cache, and <code>chat.infer(texts, params_refine_text=..., params_infer_code=...)</code> returning waveforms at 24kHz. The training corpus is Chinese and English, the main model used 100,000+ hours, and the released Hugging Face checkpoint is the 40,000-hour pre-trained base without supervised fine-tuning. Vocoder work is credited to Vocos, with the codebase acknowledging bark, XTTSv2, VALL-E, fish-speech and the Westlake audio lab.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring problem in assistant speech is that the same sentence sounds like a manual read-out whether the answer is a joke, a warning or a list. ChatTTS treats prosody as something the caller can author, and the design bet is that a small set of control tokens plus a reusable speaker embedding is enough to make an assistant sound like a participant rather than a narrator. What you give up is predictability: an autoregressive decoder with documented instability means you pay in sampling attempts and review time, and the deliberate degradation applied to the public weights limits how good it can sound.</p>
+<h2>Architecture</h2>
+<p>Generation runs in two stages. <code>infer</code> first refines text, optionally rewriting it against the prosody prompt and control tokens, then decodes semantic codes conditioned on a speaker embedding plus sampler parameters (temperature, top_p, top_k) passed as <code>InferCodeParams</code>; those codes are turned into a waveform at 24kHz. <code>sample_random_speaker()</code> draws a speaker embedding from a Gaussian over the published spk_stats distribution, and passing that embedding back on a later call preserves timbre without a reference audio file. DVAE is the open-sourced encoder path that supports zero-shot inference from an audio sample, and streaming generation is implemented rather than aspirational. Output is written with <code>torchaudio.save(..., 24000)</code>, and the WebUI at examples/web/webui.py plus the command-line runner at examples/cmd/run.py cover the two entry points; the maintainers explicitly warn against installing FlashAttention-2 or TransformerEngine in the current state.</p>
+<h2>Ecosystem Position</h2>
+<p>ChatTTS competes with Piper, Coqui XTTS, Fish Speech and F5-TTS in open TTS, and it is an alternative to Chatterbox in content/projects/foundation-models for anyone who weighs prosody control above language breadth and licence permissiveness: two supported languages against Chatterbox's 23, and CC BY-NC 4.0 weights against MIT. It also overlaps with Bark and VALL-E, which the acknowledgements credit for the autoregressive TTS approach, and with fish-speech for using a generative vector-quantised audio tokeniser inside an LLM-style decoder. Where the ASR entries in content/projects/inference-engines cover the listening half, this is the speaking half tuned for turn-taking. Compared with the agent harnesses in content/projects/agent-systems, it supplies a voice, not the loop that decides when to use it.</p>
+<h2>Getting Started</h2>
+<p>Install the package from PyPI and drive it from Python, saving at the model's 24kHz sample rate:</p>
+<pre><code class="language-bash">pip install ChatTTS
+</code></pre>
+<pre><code class="language-python">import ChatTTS, torch, torchaudio
+chat = ChatTTS.Chat(); chat.load(compile=False)
+spk = chat.sample_random_speaker()   # cache this to keep the same voice later
+wavs = chat.infer(["Good to see you again."])
+torchaudio.save("out.wav", torch.from_numpy(wavs[0]).unsqueeze(0), 24000)
+</code></pre>
+<p>A web UI is available via <code>python examples/web/webui.py</code> from a source checkout.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Assistant with personality: have the LLM emit a prosody prompt alongside its reply so a joke gets a laugh token and a warning gets a longer break.</li>
+<li>Multi-turn voice consistency: sample a speaker embedding once, cache it, and reuse it across every reply in a session so the assistant does not change voice each turn.</li>
+<li>Dialogue research: use the open DVAE encoder plus zero-shot path to clone a research-speaker voice for controlled expressive-tts experiments, which is what the academic licensing is aimed at.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Explicit prosody control at sentence and word granularity through a small documented token vocabulary rather than only global knobs.</li>
+<li>Speaker embeddings are sampleable and reusable, so voice identity is a value you persist rather than a re-clone per request.</li>
+<li>Streaming audio generation and the DVAE encoder with zero-shot inference are both open-sourced, which is unusual for this class of model.</li>
+<li>Seven README translations and a published Colab notebook make the barrier to a first run low for both English and Chinese users.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The licensing is the hard stop: the weights are CC BY-NC 4.0 for educational and research use, the code is AGPLv3+, and the maintainers state the model is released for academic purposes only. Output quality is intentionally capped, with a small amount of high-frequency noise added during training on the 40,000-hour model and MP3 compression applied, plus an internally trained detection model they plan to open-source. Stability is the second limit and the maintainers are explicit that autoregressive models of this class struggle with multi-speaker output and occasionally poor audio, so you sample until you get something usable. Hardware is real: 4GB of VRAM minimum for a 30-second clip and an RTF near 0.3 on a 4090. Control is narrow, limited to three token types, with multi-emotion control still unchecked on the roadmap. The last recorded commit is also several months behind the other entries in this phase, so upstream breakage risk is higher than the star count implies.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the dialogue-first TTS entry in content/projects/foundation-models, and the comparison to make in that phase is against Chatterbox on the two axes where they genuinely differ, licence and language coverage. Its Chinese-English focus makes it a natural fit for a bilingual assistant, and the streaming path matters if the agent harness in content/projects/agent-systems needs to start speaking before a turn finishes generating. For transcription, the ASR entries in content/projects/inference-engines are the mirror image. If you need a permissive licence, look at the serving and voice-modeling options in content/tools/serving-and-deployment rather than working around CC BY-NC.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/2noise/ChatTTS" rel="noopener noreferrer nofollow" target="_blank">GitHub — 2noise/ChatTTS</a></li>
+<li><a href="https://huggingface.co/2Noise/ChatTTS" rel="noopener noreferrer nofollow" target="_blank">Weights on Hugging Face — 2Noise/ChatTTS</a></li>
+<li><a href="https://github.com/libukai/Awesome-ChatTTS/tree/en" rel="noopener noreferrer nofollow" target="_blank">Community index of end-user products — Awesome-ChatTTS</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

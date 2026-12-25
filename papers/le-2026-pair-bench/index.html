@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benchmarking Code Improvement with Progressive, Adaptive, and Interactive Feedback · AI Arsenal</title>
+    <meta name="description" content="A repair benchmark that scores feedback-guided code improvement on trajectories rather than a single pass/fail verdict." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/le-2026-pair-bench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Benchmarking Code Improvement with Progressive, Adaptive, and Interactive Feedback · AI Arsenal">
+    <meta property="og:description" content="A repair benchmark that scores feedback-guided code improvement on trajectories rather than a single pass/fail verdict.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/le-2026-pair-bench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Benchmarking Code Improvement with Progressive, Adaptive, and Interactive Feedback · AI Arsenal">
+    <meta name="twitter:description" content="A repair benchmark that scores feedback-guided code improvement on trajectories rather than a single pass/fail verdict.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Benchmarking Code Improvement with Progressive, Adaptive, and Interactive Feedback · AI Arsenal","description":"A repair benchmark that scores feedback-guided code improvement on trajectories rather than a single pass/fail verdict.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/le-2026-pair-bench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Benchmarking Code Improvement with Progressive, Adaptive, and Interactive Feedback</h1><p class="ssg-lede">A repair benchmark that scores feedback-guided code improvement on trajectories rather than a single pass/fail verdict.</p><div class="ssg-body"><h2>Overview</h2>
+<p>PAIR-Bench measures code improvement: turning an incorrect or incomplete program into a more correct one through feedback-guided refinement. The critique it starts from is that conventional code-generation and program-repair evaluation is binary, a patch either passes a test suite or it does not, and that binary outcome discards partial progress, feedback use, regression risk and the shape of the refinement trajectory. The design replaces that with progressive hinting plus a structured feedback protocol with two independent controls. Failure-region control groups hidden failing tests into failure scenarios, which determines what the feedback targets, so a model can be pointed at a specific class of defect rather than a random error. Hint-depth control determines how much repair-relevant information the feedback reveals, ranging from coarse symptoms up to implementation-level guidance. Scoring repair-trajectory metrics rather than only the final verdict lets the benchmark distinguish a model that fixed the targeted failure, a model that generalised beyond the hint, a model that preserved already-correct behaviour, and how much assistance each required along the way. The authors are Cuong Chi Le, Aashish Yadavally, Minh Le-Anh and Tien N. Nguyen.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The pass/fail protocol that dominates code-model evaluation cannot answer the question an engineering team actually has, which is whether a model is improving a codebase or overfitting to a test. A model that rewrites half the module and happens to pass has demonstrated something quite different from one that makes a targeted two-line fix, and the binary score says they are equal. Worse, a benchmark that reveals the failing assertion has told the model where to look, so a high pass rate may be measuring how much of the answer the harness leaked. PAIR-Bench makes both of those confounds explicit as controlled variables. The recurring decision it resolves is how to tell a genuinely repairing model from one exploiting a leaked test, and how much hinting your own agent loop has to supply before results stop meaning anything.</p>
+<h2>Core Contribution</h2>
+<ul>
+<li>The two orthogonal controls separate what the feedback points at from how much it reveals, which is the confound that makes binary repair scores uninterpretable.</li>
+<li>Trajectory metrics expose generalisation and regression, two properties a terminal pass/fail score cannot represent at all.</li>
+<li>Test-based scoring means no judge model, so results are reproducible and cheap compared with LLM-as-judge benchmarks.</li>
+<li>Hint depth is an explicit capability measure, which directly answers how much assistance a model needs.</li>
+</ul>
+<h2>Key Results</h2>
+<ol>
+<li>Model comparison under leakage control: sweep hint depth and check whether the ranking survives once the feedback stops naming the fix.</li>
+<li>Regression testing for agent loops: use the already-passing-behaviour metric to see whether iterative repair breaks code that worked before.</li>
+<li>Prompt-engineering validation: measure how much your agent's own scaffolding contributes by comparing performance at coarse versus implementation-level hints.</li>
+</ol>
+<h2>Methodology</h2>
+<p>The benchmark has three components. The task layer supplies programs that are incorrect or incomplete together with a hidden test suite, so the model does not know in advance which assertions will fail. The feedback layer is the protocol with two orthogonal controls: failure-region control clusters the hidden failing tests into failure scenarios and decides which scenario the emitted feedback describes, while hint-depth control sets the granularity of that feedback from a coarse symptom such as a failing assertion with no detail through to implementation-level guidance naming the function and the fix. The scoring layer then computes trajectory metrics over the refinement sequence rather than a terminal pass or fail, covering four things: whether the targeted failure was repaired, whether the improvement generalises to failures outside the hinted region, whether already-passing behaviour was preserved, and how many hint escalations were needed to get there. That structure is what lets the same task instance be replayed at different hint depths and produce a capability profile instead of a single number.</p>
+<h2>Practical Applicability</h2>
+<p>The artefact is a benchmark design, so read the paper, then build a task instance from an existing repository and a hidden test suite before you can score anything with it.</p>
+<pre><code class="language-bash">curl -L -o pair-bench.pdf https://arxiv.org/pdf/2607.01360
+</code></pre>
+<pre><code class="language-python"># the scoring distinction the design turns on: trajectory, not terminal state
+metrics = {
+    "targeted_repair": passes(hidden_tests[fail_region]),
+    "generalisation": passes(hidden_tests[other_regions]),
+    "regression_free": passes(passing_tests_before),
+    "assistance_used": hint_depths_consumed,
+}
+</code></pre>
+<p>For a reproduction, hold the model, decoding settings and test suite fixed and sweep hint depth from zero upward, which is the axis that reveals how much of the score was leakage in the first place.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>This is a preprint read from its abstract, with arXiv metadata verified through the API; the full paper, task inventory, language distribution and metric definitions were not read, and no score was reproduced. Designing a benchmark is not the same as releasing a runnable harness, and the abstract describes no package, dataset URL or leaderboard, so adoption means implementing the protocol yourself. Grouping hidden failing tests into failure scenarios requires per-repository annotation, which is labour-intensive and is the main hidden cost of running it. Trajectory scoring is a different measurement with different failure modes, including partial-credit metrics that reward timid edits, and it is not obviously comparable to published binary numbers. The design also says nothing about languages, repository sizes or real-world task distribution, none of which appear in the summary.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The catalog records no third-party reproduction of Benchmarking Code Improvement with Progressive, Adaptive, and Interactive Feedback (arXiv:2607.01360). The reported numbers are author-reported: they have not been rerun on an independent implementation, so treat the effect sizes as a claim awaiting confirmation rather than an established result. A replication would need the same task set, the same scoring script, and a model family comparable to the one the authors evaluated.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This sits in content/research/evaluation-and-safety with the other measurement papers in this batch, and unlike the creativity or medical-judge instruments it needs no external judge, which makes it the cheapest of the group to reproduce. The models it scores are the coding-capable entries in content/projects/foundation-models, and its results would be a corrective lens on the SWE-bench-style numbers quoted there. The harness machinery comes from content/projects/benchmarks-and-evals, while the agent loops that consume its feedback profile are the frameworks in content/projects/frameworks and the harnesses in content/projects/agent-systems. Read it alongside the training-and-alignment research in content/research/training-and-alignment, since refinement under feedback is exactly the capability RL recipes claim to improve.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.01360" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract page</a></li>
+<li><a href="https://arxiv.org/pdf/2607.01360" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

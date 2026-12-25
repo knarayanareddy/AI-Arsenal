@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xquik · AI Arsenal</title>
+    <meta name="description" content="Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/xquik/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Xquik · AI Arsenal">
+    <meta property="og:description" content="Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/xquik/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Xquik · AI Arsenal">
+    <meta name="twitter:description" content="Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Xquik · AI Arsenal","description":"Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/xquik/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Xquik</h1><p class="ssg-lede">Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors</p><div class="ssg-body"><h2>Overview</h2>
+<p>Xquik is a hosted service that exposes X (Twitter) data — posts, replies, profiles, followers, timelines, lists, communities and Spaces — through a REST API, a streamable-HTTP MCP server at a single URL, and SDKs in TypeScript, Python, Go, C# and Kotlin, with companion integrations for n8n, Prefect, OpenClaw and Hermes. Public reads need no connected X account; writes and private reads (DMs, bookmarks, home timeline) require one. Billing is credit-based: public reads cost USD 0.00015 per result and empty or failed reads are free, so a filtered query only pays for what matched. The MCP endpoint speaks OAuth 2.1 or an API key, defaults to Code Mode, and also serves stateless 2025-era clients. Signed webhooks push new posts to your service instead of a polling loop, and account management lets one key cover unlimited X accounts.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Fetching X content inside an agent usually means browser automation: fragile selectors, rate limits, and a scraper that breaks when the page changes. Xquik replaces that with a documented API whose MCP server is one URL in a client config — the same shape as Exa's hosted endpoint, but specialised to one platform rather than general web search. Against <code>exa</code>, which searches and fetches arbitrary pages, Xquik knows the structure of posts, threads and follower graphs and returns them as objects; against <code>firecrawl-tool</code>, which turns whole sites into markdown for crawling, Xquik is not a crawler at all but a social-data API; against <code>jina-reader</code>, which converts a URL you already have into readable text, Xquik can find the posts in the first place. The pricing model is the other reason to look: charging only for matched results makes monitoring queries — the "tell me when this account posts" shape — cost predictable instead of paying per attempt.</p>
+<h2>Key Features</h2>
+<ul>
+<li>One MCP endpoint (<code>https://xquik.com/mcp</code>) with OAuth 2.1 or API-key auth serves Claude, ChatGPT, Cursor and any streamable-HTTP client; Code Mode is the default, with a native one-tool-per-operation mode available.</li>
+<li>Public reads — tweets, replies, profiles, followers, timelines, communities, lists, Spaces — require no connected X account; every write and private read requires one.</li>
+<li>Filter-then-bill pricing: USD 0.00015 per public result, empty or failed reads free, credits from a $10 no-expiry top-up or $20 / $99 / $199 monthly plans.</li>
+<li>Signed webhooks and account monitors deliver new posts to your endpoint, with per-second monitoring claimed for high-frequency accounts; account management covers unlimited X accounts per key.</li>
+<li>The same API is reachable from REST, SDKs (TypeScript, Python, Go, C#, Kotlin) and workflow tools (n8n nodes, Prefect tasks), so the integration point can move without changing the data model.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A client connects to the streamable-HTTP endpoint and authenticates with OAuth 2.1 discovery or a bearer API key from the dashboard; the server answers <code>initialize</code> and <code>tools/list</code> without a credential so clients can discover the tool surface before sign-in, and every <code>tools/call</code> afterwards is challenged with <code>WWW-Authenticate</code> until a credential arrives. Code Mode — the default — lets the model compose against the REST surface through a smaller tool set, while native mode exposes one tool per OpenAPI operation for clients that prefer explicit calls. Queries are executed server-side against X: public reads are resolved without your account, authenticated reads and writes use the connected account you registered, and the vendor's infrastructure is the only party that touches X on your behalf. Monitors run on the vendor's side and push signed webhooks to your URL; a separate docs MCP server at the same host serves documentation search. Because the service is hosted, every request carries your query — and, for writes, your account credentials — through the vendor.</p>
+<h2>Getting Started</h2>
+<p>Add the endpoint to any MCP client, then sign in when the app asks:</p>
+<pre><code class="language-bash">codex mcp add xquik --url https://xquik.com/mcp
+</code></pre>
+<pre><code class="language-json">{
+  "mcpServers": {
+    "xquik": { "type": "streamable-http", "url": "https://xquik.com/mcp" }
+  }
+}
+</code></pre>
+<p>For clients without OAuth, create an API key in the dashboard and send it as <code>Authorization: Bearer $XQUIK_API_KEY</code>. REST users start at the quickstart in the docs; workflow users can install the published n8n node or Prefect tasks. Budget check first: credits are visible in the dashboard and public reads bill per matched result.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Agent research that includes X</strong>: a research agent pulls posts, threads and reply context on a topic as structured data instead of screenshots or browser automation.</li>
+<li><strong>Filtered monitors</strong>: watch an account or keyword and receive only matched posts via signed webhook — empty or failed reads cost nothing, so the monitor is cheap while the signal is quiet.</li>
+<li><strong>Social data into workflows</strong>: n8n or Prefect pipelines fetch timelines and follower lists through the same API the MCP server uses, keeping one integration across tools.</li>
+<li><strong>Posting automation with review</strong>: connected X accounts accept write actions from your service, for scheduled posts and reply flows where the account is yours to risk.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The pricing model is unusually legible: one published per-result price, no-expiry top-ups, and free empty reads, which makes monitoring queries cost predictable rather than metered per attempt.</li>
+<li>One endpoint covers MCP clients, REST and five language SDKs, so the same integration serves a chat client and a batch pipeline without parallel code paths.</li>
+<li>Public reads without a connected X account remove the biggest operational snag of X automation — credential churn — for the read-only half of the workload.</li>
+<li>The surface is documented down to protocol behaviour: OAuth discovery documents, request-scoped sessions, cache hints and error semantics are all written out in the docs rather than implied.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Terms of service.</strong> Xquik is an unofficial scraper. Automated collection and automation of X access can violate X Corp's terms; if your use must be defensible under those terms or an enterprise data agreement, this is the wrong tool regardless of its technical quality.</li>
+<li><strong>Credential custody.</strong> Posting, DMs, bookmarks and the home timeline require connecting your X account to a hosted third party. A vendor breach or misuse is a risk to your accounts, not just your API key.</li>
+<li><strong>No self-hosting.</strong> The service is proprietary and hosted; every request leaves your infrastructure, and there is no deployment that keeps queries inside your network.</li>
+<li><strong>Scale costs scale linearly.</strong> USD 0.00015 per result is cheap per item but unbounded per workload — a full-follower export of a large account multiplies directly, and the vendor's marketing claim of being "fastest and cheapest" is not independently verified here.</li>
+<li><strong>Platform dependency.</strong> The data model follows X's; when X changes its rules or endpoints, an unofficial API adapts or breaks on the vendor's schedule, not yours.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><strong>MCP clients</strong>: one streamable-HTTP URL plus OAuth or an API key integrates Claude, ChatGPT, Cursor and other MCP hosts; the <code>?app=claude</code> and <code>?app=chatgpt</code> variants preconfigure those clients.</li>
+<li><strong>Workflow automation</strong>: the published n8n node and Prefect tasks wrap the same REST API for scheduled pipelines — monitors, digests, exports — without custom code.</li>
+<li><strong>Agent Skills and A2A</strong>: the vendor publishes a hosted SKILL.md with a SHA-256 digest for verification and an A2A docs agent, for agents that discover tools through catalogs rather than fixed configs.</li>
+<li><strong>SDKs where you need code</strong>: TypeScript, Python, Go, C# and Kotlin SDKs cover typed access; the open-source <code>x-twitter-scraper</code> repository is the public adapter the service is built around.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://xquik.com" rel="noopener noreferrer nofollow" target="_blank">Website</a></li>
+<li><a href="https://docs.xquik.com" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://docs.xquik.com/mcp/overview" rel="noopener noreferrer nofollow" target="_blank">MCP server documentation</a></li>
+<li><a href="https://docs.xquik.com/x-api-quickstart" rel="noopener noreferrer nofollow" target="_blank">API quickstart</a></li>
+<li><a href="https://github.com/Xquik-dev/x-twitter-scraper" rel="noopener noreferrer nofollow" target="_blank">Open-source scraper repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The service is listed on Apify and RapidAPI, carries an OpenSSF best-practices badge, and its npm package is tracked by Socket's supply-chain scanner — distribution signals a real product rather than a landing page. The docs include a public demonstration of Framer building a live tweet ticker with the MCP server on a June 2026 YouTube stream. The submission in issue #113 asked that the vendor's overview be reproduced verbatim; per editorial rules this entry was written independently from the docs and pricing pages instead, and the vendor's performance superlatives were left out. No independent production reviews were found during this pass, which — together with the terms-of-service and credential-custody caveats — is why the verdict is use-with-caution rather than a recommendation.</p>
+</div></article></div>
+  </body>
+</html>

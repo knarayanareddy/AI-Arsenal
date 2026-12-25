@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration? · AI Arsenal</title>
+    <meta name="description" content="Benchmark of 70 full-stack websites that agents must rebuild from browser exploration; across eight frontier models overall pass rates ranged from 7.3% to 26.1%, and agents failed to reproduce 89.7% o" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/zhang-2026-websitebench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration? · AI Arsenal">
+    <meta property="og:description" content="Benchmark of 70 full-stack websites that agents must rebuild from browser exploration; across eight frontier models overall pass rates ranged from 7.3% to 26.1%, and agents failed to reproduce 89.7% o">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/zhang-2026-websitebench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration? · AI Arsenal">
+    <meta name="twitter:description" content="Benchmark of 70 full-stack websites that agents must rebuild from browser exploration; across eight frontier models overall pass rates ranged from 7.3% to 26.1%, and agents failed to reproduce 89.7% o">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration? · AI Arsenal","description":"Benchmark of 70 full-stack websites that agents must rebuild from browser exploration; across eight frontier models overall pass rates ranged from 7.3% to 26.1%, and agents failed to reproduce 89.7% o","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/zhang-2026-websitebench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?</h1><p class="ssg-lede">Benchmark of 70 full-stack websites that agents must rebuild from browser exploration; across eight frontier models overall pass rates ranged from 7.3% to 26.1%, and agents failed to reproduce 89.7% o</p><div class="ssg-body"><h2>Overview</h2>
+<p>WebsiteBench asks whether AI agents can rebuild a website by interacting with it. The benchmark contains 70 full-stack websites built and reviewed by experts. In each task an agent has 16 hours to explore a reference website through a browser and build an offline replica matching its appearance and behaviour. The agent can revisit the reference but has no access to source code. Reconstructions are graded with 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions and state persistence across restarts.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It tests a realistic, long-horizon computer-use task with hidden tests rather than a demo rubric, and the failure analysis is directly useful for agent design.</li>
+<li>The three reported failure modes (underexploration, failure to implement observed behaviour, early stopping) map to concrete improvements in planning, memory and stopping criteria.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>WebsiteBench contributes the task suite, hidden-test evaluation and trajectory analysis. Its tests separate individual page responses from interactive workflows and stateful behaviour, exposing where agents fail even when local pages look right. The paper also tests whether human exploration traces help: on 18 websites, giving Grok 4.6 human traces raised its mean per-site score from 2.8% to 9.8%.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across eight frontier models in the 2026 evaluation, overall test pass rates ranged from 7.3% to 26.1%.</li>
+<li>The best-performing model, Claude Opus 5.5, passed 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows; agents failed to reproduce 89.7% of stateful workflows they explored on reference websites.</li>
+<li>On 18 websites, providing human exploration traces increased Grok 4.6's mean per-site score from 2.8% to 9.8%, and trajectory analysis identified underexploration, failure to implement observed behaviour and early stopping as failure modes.</li>
+</ul>
+<h2>Methodology</h2>
+<p>Experts built and reviewed 70 full-stack websites. Agents explore each reference site through a browser for up to 16 hours and build an offline replica without source access. Hidden tests check page responses, visual fidelity, multi-step interactions and state persistence across restarts. The authors evaluate eight frontier models, analyse trajectories for failure modes, and run a human-trace experiment on 18 websites.</p>
+<h2>Practical Applicability</h2>
+<p>If you use browser agents for reverse engineering or UI reproduction, WebsiteBench shows discovery and implementation are separate bottlenecks: an agent may understand a page but fail to implement observed interactions and state persistence. Test interactive workflows, not only rendered pages, and consider whether exploration traces or better memory of observed behaviour improve your agent before adding more time budget, since early stopping was a common failure.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The task suite is 70 expert-built websites, and the abstract does not report contamination checks or variance across runs. The human-trace experiment covers 18 websites and one model; its gain, while large relatively, still left scores low. The abstract states code and data are on the project page, but the arXiv metadata checked on 2026-12-25 listed no repository URL; no independent reproduction was identified.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-25. The arXiv record lists a project page but no code URL in its metadata; locate the linked project page in the paper to verify code and data availability.</p>
+<h2>Relation to the Arsenal</h2>
+<p>WebsiteBench is an evaluation-and-safety entry that pairs with Terminal-Bench and Gaia2 for long-horizon agents and with computer-use and browser-agent projects. It is also relevant to agents-and-reasoning work on exploration, memory and stopping rules.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.39766" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.39766" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+<li><a href="https://huggingface.co/papers/2612.39766" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

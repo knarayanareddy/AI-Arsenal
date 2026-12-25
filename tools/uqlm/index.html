@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UQLM · AI Arsenal</title>
+    <meta name="description" content="Python uncertainty-quantification library for detecting unreliable LLM responses" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/uqlm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="UQLM · AI Arsenal">
+    <meta property="og:description" content="Python uncertainty-quantification library for detecting unreliable LLM responses">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/uqlm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="UQLM · AI Arsenal">
+    <meta name="twitter:description" content="Python uncertainty-quantification library for detecting unreliable LLM responses">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"UQLM · AI Arsenal","description":"Python uncertainty-quantification library for detecting unreliable LLM responses","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/uqlm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>UQLM</h1><p class="ssg-lede">Python uncertainty-quantification library for detecting unreliable LLM responses</p><div class="ssg-body"><h2>Overview</h2>
+<p>UQLM is a Python library for uncertainty quantification over LLM responses. It exposes response-level scorers that estimate how likely an answer is to be unreliable, including black-box methods that compare multiple sampled answers and white-box methods that can use model internals or token probabilities.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>UQLM earns a slot because it turns the vague question 'how much should I trust this answer?' into a set of testable scoring strategies. The CVS Health project brings recent uncertainty methods into a reusable package, while its own documentation is appropriately narrower than a factuality guarantee: a confidence score is a signal for triage and mitigation, not proof that an answer is true.</p>
+<h2>Key Features</h2>
+<p>The package includes consistency-style black-box scorers, semantic entropy and semantic-set approaches, non-contradiction and entailment probabilities, exact-match and BERTScore-style comparisons, and mitigation that can select a lower-uncertainty response. It works with LangChain chat models and separates scorer choice from the application that consumes the score.</p>
+<h2>Architecture / How It Works</h2>
+<p>A scorer receives a prompt and one or more model responses, then maps agreement, semantic clustering, entailment, or token-level evidence to a confidence value between zero and one. Black-box scorers do not need hidden model states but usually require multiple generations; white-box variants can be cheaper or more direct when log probabilities and internal representations are available.</p>
+<h2>Getting Started</h2>
+<p>Install UQLM from PyPI and connect a supported chat model:</p>
+<pre><code class="language-bash">pip install uqlm
+</code></pre>
+<p>The README's examples initialize a <code>ChatOpenAI</code> model and call a response scorer with <code>use_best=True</code> when selecting the lowest-uncertainty answer. Recalibrate the threshold on held-out domain questions before wiring the score to an automated rejection or escalation policy.</p>
+<h2>Use Cases</h2>
+<p>Use UQLM to route uncertain medical or finance-support answers to review, to compare uncertainty before and after retrieval changes, or to select among several sampled completions for a low-risk drafting workflow. It is also useful for measuring whether a model change increases disagreement, even when the application still requires a separate factuality check.</p>
+<h2>Strengths</h2>
+<p>UQLM presents several families of uncertainty methods behind a consistent Python interface, including approaches that work when only API access is available. The library also makes mitigation explicit, so teams can test whether uncertainty scoring improves answer selection rather than merely adding another dashboard number.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Agreement can be confidently wrong, and semantic similarity or entailment models can inherit the same blind spots as the generator. Multiple samples add latency and cost, white-box methods narrow model compatibility, and thresholds are domain-dependent; a UQLM score should therefore be validated against labeled errors and paired with provenance or retrieval checks.</p>
+<h2>Integration Patterns</h2>
+<p>Log the score, scorer version, sampling parameters, and eventual human outcome together so calibration can be revisited. Use UQLM as one feature in an evaluation pipeline or review router, and combine it with RAG citation checks and application-specific validators before allowing an answer to trigger an external action.</p>
+<h2>Buzz &amp; Reception</h2>
+<p>1,186 GitHub stars verified during the 2026-07-19 discovery sweep; CVS Health open-source research library with a JMLR reference.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://cvs-health.github.io/uqlm/latest/index.html" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/cvs-health/uqlm" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://www.jmlr.org/papers/v27/25-1557.html" rel="noopener noreferrer nofollow" target="_blank">JMLR reference</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

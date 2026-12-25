@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP Console · AI Arsenal</title>
+    <meta name="description" content="Sandboxed MCP workbench that gives agents persistent R, Python and SQL sessions for data analysis" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/mcp-console/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MCP Console · AI Arsenal">
+    <meta property="og:description" content="Sandboxed MCP workbench that gives agents persistent R, Python and SQL sessions for data analysis">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/mcp-console/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MCP Console · AI Arsenal">
+    <meta name="twitter:description" content="Sandboxed MCP workbench that gives agents persistent R, Python and SQL sessions for data analysis">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MCP Console · AI Arsenal","description":"Sandboxed MCP workbench that gives agents persistent R, Python and SQL sessions for data analysis","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/mcp-console/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MCP Console</h1><p class="ssg-lede">Sandboxed MCP workbench that gives agents persistent R, Python and SQL sessions for data analysis</p><div class="ssg-body"><h2>Overview</h2>
+<p>MCP Console is an interactive data workbench for AI agents from Posit. It runs as a standalone Rust binary and MCP server, giving clients such as Codex and Claude Code persistent sessions in R, Python and SQL. Code executes in an operating-system sandbox, and the project is currently labeled a development preview.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Data analysis agents often reload the same CSV on every turn because tool calls are stateless. MCP Console keeps the interpreter and data objects alive between calls, embeds R, Python and DuckDB in one process and applies sandbox rules that the model cannot bypass from inside the session.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Persistent interactive sessions in R, Python and SQL (DuckDB).</li>
+<li>Switching languages inside one session without exporting intermediate files.</li>
+<li>Automatic environment and package preparation.</li>
+<li>OS-level sandbox with a read-only default that blocks project writes and direct network access.</li>
+<li>Support for long-running computations, interrupts, restarts and parallel sessions.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The MCP server exposes a console session tool to a compatible client. User code is evaluated inside an OS-level sandbox that restricts filesystem and network access for the process and any subprocesses it starts. The runtime holds interpreter state between calls, so plots, variables, help output and debugger sessions persist. Session configuration can widen permissions when a task needs project writes or network access; client setup presets determine the starting policy.</p>
+<h2>Getting Started</h2>
+<p>Install the binary or use <code>uvx mcp-console configure-client codex</code> or the Claude equivalent, then restart the client. Ask the agent to load a small dataset in an in-memory session and inspect the output. Before enabling project writes or network access, read the sandbox configuration documentation and decide which files the agent may read.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Exploratory analysis of a local CSV where several rounds of R or Python code reuse the same loaded data.</li>
+<li>Interactive statistical modeling, residual inspection and plotting without rerunning earlier steps.</li>
+<li>Combining SQL queries in DuckDB with Python or R steps in one agent session.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Persistent sessions remove repeated data loading and setup from agent workflows.</li>
+<li>Multi-language execution inside one process is convenient for mixed R, Python and SQL teams.</li>
+<li>OS-enforced sandboxing gives stronger boundaries than prompt-level permission instructions.</li>
+<li>Developed by Posit and MIT licensed, so the implementation is inspectable and free to use.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>The documentation explicitly calls this a development preview and warns that interfaces may change. The default <code>read_only</code> sandbox blocks writes and direct network access but still allows reading anything your account can read, including readable secret files, so sensitive workstations need a tighter policy or isolated user account. Package preparation performs approved downloads and cache writes outside the main sandbox path. It is an analysis workbench, not a durable data warehouse, a multi-tenant service or a security boundary for hostile code; self-hosting still requires managing the binary, runtimes and OS support.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Run analysis sessions under a dedicated low-privilege account or container to limit readable files.</li>
+<li>Start with <code>read_only</code> and grant project write or network access only for sessions that explicitly need it.</li>
+<li>Pair the workbench with a database MCP server for governed reads while keeping exploratory transforms local.</li>
+<li>Export confirmed analyses and plots into project artifacts after the session rather than leaving results only in memory.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://posit-dev.github.io/mcp-console/" rel="noopener noreferrer nofollow" target="_blank">MCP Console documentation</a></li>
+<li><a href="https://github.com/posit-dev/mcp-console" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://opensource.posit.co/blog/2026-12-04_announcing-mcp-console" rel="noopener noreferrer nofollow" target="_blank">Posit announcement</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Posit announced MCP Console on 2026-12-04 as an open-source project and its docs mark it as a development preview. No independent security review or benchmark was performed; treat sandbox configuration and readable-file scope as the first things to verify.</p>
+</div></article></div>
+  </body>
+</html>

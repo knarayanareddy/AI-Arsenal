@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dinov2 · AI Arsenal</title>
+    <meta name="description" content="Self-supervised vision foundation model whose ViT backbones are the default feature extractor when no labels exist" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/facebookresearch-dinov2/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="dinov2 · AI Arsenal">
+    <meta property="og:description" content="Self-supervised vision foundation model whose ViT backbones are the default feature extractor when no labels exist">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/facebookresearch-dinov2/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="dinov2 · AI Arsenal">
+    <meta name="twitter:description" content="Self-supervised vision foundation model whose ViT backbones are the default feature extractor when no labels exist">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"dinov2 · AI Arsenal","description":"Self-supervised vision foundation model whose ViT backbones are the default feature extractor when no labels exist","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/facebookresearch-dinov2/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>dinov2</h1><p class="ssg-lede">Self-supervised vision foundation model whose ViT backbones are the default feature extractor when no labels exist</p><div class="ssg-body"><h2>Overview</h2>
+<p>DINOv2 is the self-supervised method and model release from Meta that trains a Vision Transformer on images with no labels, using a self-distillation objective with a multi-crop strategy plus a centering and sharpening of the teacher output to avoid collapse. The released weights come in several sizes and patch configurations, and the practical contribution is the distilled variants: small, base, and large ViT-S/14, ViT-B/14, and ViT-L/14 models trained with a teacher-student distillation objective, which retain much of the linear-probe accuracy of the large model at a fraction of the cost. The public API is deliberately thin: torch.hub.load with the facebookresearch/dinov2 repository, a get_intermediate_layers method that returns patch tokens and the class token from chosen blocks, and a standard forward returning the class embedding. Because the features are used as a frozen representation, the fine-tuning path is ordinary PyTorch — attach a head, unfreeze, and train — and reference notebooks cover k-NN, linear, and attentive probes.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is what to do when a vision task has no labels and no matching pretrained checkpoint. Training a backbone from scratch is not viable at typical data scale, and reaching for ImageNet-supervised weights imports their label bias. A self-supervised backbone resolves both: it was trained on images alone, so its features are not tied to a label taxonomy, and its linear separability means a linear probe on a few hundred labels already works. The distilled variants make this practical rather than theoretical — a small DINOv2 model is cheap enough to embed a large image collection on one GPU, which is what turns it into the default answer rather than a research curiosity.</p>
+<h2>Architecture</h2>
+<p>Training is self-distillation with no labels. A teacher and a student share the architecture; the student sees several smaller global crops plus local crops, the teacher sees only the global crops, and the student is trained to match a sharpened, centered version of the teacher's distribution. The centering operation subtracts a running batch mean from the teacher output to prevent the trivial all-same-vector solution, and sharpening raises the temperature. For the distilled release, the teacher is a larger model with EMA-updated weights and the student regresses the teacher's features over many patch-level and global crops, which is why the small models are cheap and the large ones are not. Inference is a standard ViT: images are split into 14x14 patches, linearly embedded, given a class token, passed through transformer blocks with interpolated position embeddings for non-training resolutions, and the class token — or a pooled patch representation — is the feature vector. get_intermediate_layers exposes hidden states at chosen block indices, which makes the model usable as a dense feature extractor for segmentation, correspondence, and depth probing rather than only as a global embedder.</p>
+<h2>Ecosystem Position</h2>
+<p>DINOv2 competes with CLIP and OpenCLIP for general-purpose visual representation, and the choice turns on whether you need language alignment: DINOv2 is vision-only and tends to be stronger on dense and geometric tasks, while CLIP's text tower is what makes zero-shot classification and text-to-image retrieval possible. It overlaps with MAE and SimCLR, which are training methods rather than checkpoints, and with SAM and DINO-detect for segmentation, where similar features feed different heads. Compared to ImageNet-supervised ResNet backbones it avoids label bias and generalises better out of domain; compared to MAE, DINOv2 is stronger as a frozen feature extractor. It is a complement to the annotation and detection entries rather than a replacement, since it supplies representations that heads are built on, and an alternative to training a self-supervised model yourself when the compute is not justified.</p>
+<h2>Getting Started</h2>
+<p>Load a distilled backbone through torch.hub and extract features:</p>
+<pre><code class="language-bash">pip install torch torchvision
+</code></pre>
+<pre><code class="language-python">import torch
+
+model = torch.hub.load("facebookresearch/dinov2", "dinov2_vits14")
+model.eval()
+
+with torch.no_grad():
+    x = torch.randn(8, 3, 518, 518)
+    cls_token, patch_tokens = model.get_intermediate_layers(x, n=1)[:1]
+
+features = torch.nn.functional.normalize(cls_token, dim=-1)   # (B, 384)
+linear = torch.nn.Linear(384, num_classes)                    # probe head
+</code></pre>
+<p>Resize to 518 for the best reported linear-probe numbers, and pass n=1 to get patch-level features for a dense task.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Embedding a large unlabelled image collection for clustering, deduplication, or similarity search before any labels exist.</li>
+<li>Linear or k-NN probing of a new classification task with a few hundred labels, which sets a strong baseline in under an hour of compute.</li>
+<li>Fine-tuning ViT-B/14 on a domain-specific detection or segmentation dataset, with get_intermediate_layers supplying the patch features the head needs.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Strong frozen features with no labels and no ImageNet label taxonomy, which transfers better out of domain than supervised backbones.</li>
+<li>Distilled ViT-S/14, ViT-B/14, and ViT-L/14 variants give a real cost and accuracy choice rather than one large model.</li>
+<li>A simple torch.hub entry point with get_intermediate_layers, so dense-feature use needs no custom forward code.</li>
+<li>Apache-2.0 weights, which matters for commercial deployment where a research-only licence would block you.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Inference is a plain ViT forward pass, so cost scales with resolution and the release offers no aggressive pruning or token reduction; embedding a large corpus needs batched GPU work. The models are vision-only, so any text-conditioned task needs a different backbone entirely, and dense tasks still need a trained head. Training is not part of this release, so reproducing or extending the self-supervised objective means reimplementing multi-crop distillation and its collapse-avoidance tricks. Resolutions other than the training one rely on interpolated position embeddings, which works but is not free, and benchmark advantages over CLIP or MAE are task-specific — dense and geometric in particular — so the choice should be validated on your data.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the vision counterpart to the language-model entries in content/projects/foundation-models and the natural feature source for detection and segmentation work in content/projects/frameworks. It pairs with segmentation heads and with the annotation tooling in content/projects/data-and-retrieval, since features are only as good as the labels used to fine-tune a head on top of them. In the serving direction, onnxruntime is the export path when this backbone has to run outside PyTorch, and the evaluation entries in content/projects/evaluation are where you decide whether a linear probe beat the baseline you started with.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/facebookresearch/dinov2" rel="noopener noreferrer nofollow" target="_blank">DINOv2 GitHub repository</a></li>
+<li><a href="https://huggingface.co/facebook/dinov2-base" rel="noopener noreferrer nofollow" target="_blank">DINOv2 Hugging Face model collection</a></li>
+<li><a href="https://github.com/facebookresearch/dinov2/" rel="noopener noreferrer nofollow" target="_blank">Self-supervised vision foundation models announcement</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (13,376 stars, last commit 2026-06-03, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRIGHT · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/bright/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="BRIGHT · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/bright/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="BRIGHT · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"BRIGHT · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/bright/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>BRIGHT</h1><div class="ssg-body"><h2>Overview</h2>
+<p>BRIGHT is a retrieval benchmark built around queries that require reasoning to know what is relevant. The queries come from StackExchange, coding problems, and math competitions, and the relevant documents are often linked through a proof, explanation, or indirect clue rather than direct keyword overlap.</p>
+<p>It has 1,385 queries across 12 datasets. The benchmark matters because production RAG often faces questions where semantic similarity alone retrieves the wrong passage; a retriever that can follow a reasoning chain or query decomposition has an advantage.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures ranking quality on reasoning-intensive retrieval, reported primarily as nDCG@10 across domains.</p>
+<p>Does not measure end-to-end answer correctness, citation formatting, or long-context generation. It also does not isolate retrieval quality from expensive LLM-based query rewriting when systems use it.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 1,385 queries across 12 datasets in domains such as code, math, biology, economics, and robotics.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/xlangai/BRIGHT</li>
+<li><strong>Evaluation setup:</strong> retrieve and rank documents from each domain corpus for every query, then compute nDCG@10 against relevance labels. Report overall and per-domain results.</li>
+<li><strong>Version:</strong> ICLR 2025 release.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>nDCG@10:</strong> main retrieval quality metric.</li>
+<li><strong>per-domain nDCG@10:</strong> domain-level breakdown.</li>
+<li><strong>latency and cost:</strong> additional operational metrics when using query expansion or reranking.</li>
+</ul>
+<h2>How to Run</h2>
+<p>Load BRIGHT from Hugging Face and use the repository evaluation script. You provide the retriever; the script runs queries over the domain corpora and computes nDCG@10.</p>
+<pre><code class="language-bash">git clone https://github.com/xlang-ai/BRIGHT
+cd BRIGHT
+# Follow the README to load xlangai/BRIGHT and evaluate a retriever.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Public relevance labels and queries can be used to tune models; hold out an internal domain set if you care about generalization.</li>
+<li>Reasoning-heavy retrieval often depends on an LLM rewrite, which can be expensive and may leak the answer into the query.</li>
+<li>Domain corpora vary in size and style, so the average can be dominated by one dataset.</li>
+<li>Scores are not comparable to lexical or dense retrieval results on BEIR because the task and query distribution differ.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Compare BRIGHT scores only within BRIGHT and report the domain breakdown. A retriever that performs modestly on plain BEIR but well on BRIGHT may be using query reasoning effectively. Check whether the system uses an LLM for query expansion and include that cost in the comparison.</p>
+<h2>Recommended Usage</h2>
+<p>Use BRIGHT when your RAG queries involve code, math, or multi-step technical questions. Pair it with MTEB for general embedding quality and with CRAG or MultiHop-RAG for end-to-end RAG evaluation. For low-latency production, measure the cost of any reasoning step.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="../retrieval-rag/beir.md" rel="noopener noreferrer nofollow" target="_blank">BEIR</a> — zero-shot retrieval generalization</li>
+<li><a href="../../projects/benchmarks-and-evals/mteb.md" rel="noopener noreferrer nofollow" target="_blank">MTEB</a> — broad embedding benchmark</li>
+<li><a href="../retrieval-rag/crag.md" rel="noopener noreferrer nofollow" target="_blank">CRAG</a> — comprehensive RAG factuality benchmark</li>
+<li><a href="../retrieval-rag/multihop-rag.md" rel="noopener noreferrer nofollow" target="_blank">MultiHop-RAG</a> — multi-hop evidence retrieval</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>BRIGHT is the reasoning-retrieval benchmark in the catalog. It complements hybrid-search and reranking tips, retrieval projects, and guidance on query rewriting.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://brightbenchmark.github.io/" rel="noopener noreferrer nofollow" target="_blank">BRIGHT website and leaderboard</a></li>
+<li><a href="https://github.com/xlang-ai/BRIGHT" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/xlangai/BRIGHT" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://arxiv.org/abs/2407.12883" rel="noopener noreferrer nofollow" target="_blank">Paper</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

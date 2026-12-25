@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dlt · AI Arsenal</title>
+    <meta name="description" content="Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/dlt/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="dlt · AI Arsenal">
+    <meta property="og:description" content="Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/dlt/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="dlt · AI Arsenal">
+    <meta name="twitter:description" content="Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"dlt · AI Arsenal","description":"Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/dlt/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>dlt</h1><p class="ssg-lede">Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference</p><div class="ssg-body"><h2>Overview</h2>
+<p>dlt, the data load tool, is an open-source Python library for automating data loading, designed to drop into a Google Colab notebook, a Lambda function, an Airflow DAG, a laptop or an AI coding agent. The core idea is declarative source description: you name the base URL and the resource endpoints, and the library handles requests, pagination, schema inference and typing. Destinations are chosen at pipeline construction, with extras covering DuckDB locally and BigQuery, Snowflake, Postgres, Redshift, Databricks or Athena in the cloud, plus filesystem, SQL source and hub extras. Python 3.10 through 3.14 are supported, with 3.14 experimental for some extras.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The recurring data-engineering decision is whether an API integration deserves a bespoke extractor. The answer is usually that it does not, because the tedious parts are pagination, rate limiting and schema drift rather than the business logic, and those three get rewritten badly for every source. dlt makes the source a declaration so the plumbing is handled once, which means a new API takes an afternoon instead of a sprint and the schema is inferred rather than guessed.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Declarative sources with schema inference eliminate the bulk of custom extractor code per API.</li>
+<li>Library-first, so the same pipeline runs in a notebook, a Lambda, a DAG or an agent with no platform dependency.</li>
+<li>Destination is a construction-time choice, which makes local DuckDB prototyping and warehouse promotion the same code.</li>
+<li>Incremental state is built in, which is the single biggest cause of needless re-ingestion in homegrown loaders.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A source, such as the REST API source, is described with a client base URL and a list of resources each naming an endpoint. The extractor walks the declared resources, following pagination and issuing the requests, while inferring a schema from the observed payloads and typing columns accordingly. A pipeline binds that source to a destination and carries state so subsequent runs load incrementally rather than refetching everything. Because it is a library, the same code path runs in a notebook, a scheduled DAG or an agent invocation, with destination selection isolated in pipeline construction.</p>
+<h2>Getting Started</h2>
+<p>Install the base library plus the extras for your source and destination:</p>
+<pre><code class="language-bash">pip install dlt
+pip install "dlt[duckdb]"
+</code></pre>
+<p>Then declare the source with the REST API helper and bind it to a pipeline; <code>uv add "dlt[duckdb]"</code> is the documented uv equivalent.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>API to warehouse: describe a paginated REST endpoint, let dlt infer the schema, and land it in BigQuery or Snowflake by changing the destination.</li>
+<li>Notebook-to-production: prototype the load in Colab, then import the same source object into a Lambda or Airflow task with no rewrite.</li>
+<li>Incremental ingestion: rely on pipeline state so a rerun loads only new records instead of re-pulling the full history.</li>
+<li>Agent-triggered loads: call a declared pipeline from a coding agent rather than maintaining a bespoke integration for each source.</li>
+</ol>
+<h2>Strengths</h2>
+<p>It competes with Airbyte and Fivetran for the ingestion slot, but the axis is where the logic lives: dlt gives you a Python library you version and test, whereas those are platforms you configure and operate. It overlaps with content/tools/orchestration entries such as Prefect and Airflow, since a dlt pipeline is normally a task inside a workflow rather than a replacement for one. Compared with a hand-written requests-plus-pandas script, dlt trades a bit of magic for schema inference, incremental state and a destination abstraction you would otherwise rebuild.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>You operate it, so schedules, alerting and lineage are yours to build rather than a product's job. Schema inference is convenient and occasionally wrong, and a source that returns polymorphic payloads will need explicit hints rather than the inferred shape. Support across a wide matrix of sources, destinations and Python versions means some combinations are uneven, and the README explicitly flags Python 3.14 as experimental for several extras. And for genuinely streaming sources the batch-oriented model is the wrong shape.</p>
+<h2>Integration Patterns</h2>
+<p>This is the ELT entry in content/tools/data-ingestion, and it is the ingestion step you would call from the orchestrators in content/tools/orchestration such as Prefect. It lands data into the warehouses and vector stores in content/projects/data-and-retrieval, and its hub extras for data quality and transformation connect it to the pipeline tooling in the same folder. Read it against Airbyte in this catalog's coverage terms if you are choosing platform versus library.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/dlt-hub/dlt" rel="noopener noreferrer nofollow" target="_blank">GitHub — dlt-hub/dlt</a></li>
+<li><a href="https://dlthub.com/docs" rel="noopener noreferrer nofollow" target="_blank">Docs — dlthub.com/docs</a></li>
+<li><a href="https://dlthub.com/docs/" rel="noopener noreferrer nofollow" target="_blank">Verified source marketplace</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Declares a source once and infers its schema, handling pagination and typing so an API becomes a table in DuckDB or a warehouse without custom extract code.</p>
+</div></article></div>
+  </body>
+</html>

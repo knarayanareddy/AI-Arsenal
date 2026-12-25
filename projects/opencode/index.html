@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>opencode · AI Arsenal</title>
+    <meta name="description" content="Terminal coding agent with a full TUI, provider-agnostic model access, and client/server split" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/opencode/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="opencode · AI Arsenal">
+    <meta property="og:description" content="Terminal coding agent with a full TUI, provider-agnostic model access, and client/server split">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/opencode/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="opencode · AI Arsenal">
+    <meta name="twitter:description" content="Terminal coding agent with a full TUI, provider-agnostic model access, and client/server split">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"opencode · AI Arsenal","description":"Terminal coding agent with a full TUI, provider-agnostic model access, and client/server split","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/opencode/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>opencode</h1><p class="ssg-lede">Terminal coding agent with a full TUI, provider-agnostic model access, and client/server split</p><div class="ssg-body"><h2>Overview</h2>
+<p>opencode is an open-source coding agent whose primary surface is a terminal UI rather than an editor extension. Its defining structural decision is the client/server split: the agent loop, tool execution, and session state live in a server process, and the TUI is a client that attaches to it. That separation is what allows the same session to be driven from a terminal, scripted, or driven from another frontend without reimplementing the reasoning loop. Written in TypeScript and distributed under MIT, it accumulated roughly 203,400 stars and 26,500 forks between its 2025-04-30 creation and 2026-09-03.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The catalogue carries several coding agents, but almost all of them assume an IDE host or a headless batch invocation. opencode is the reference for the third shape: an interactive agent that owns its own full-screen interface and keeps session state in a server that outlives any single client connection. That process model matters when an agent run spans a long test suite or a multi-file refactor and you want to detach, inspect, and reattach. It is also the useful comparison point for anyone evaluating whether to build a terminal agent on top of an existing loop rather than writing their own.</p>
+<h2>Architecture</h2>
+<p>The server process owns the conversation graph: it holds message history, plans tool calls, and executes them against a sandboxed view of the working tree, streaming partial output back over a local transport. File edits are applied as explicit diffs so a failed change can be reverted rather than leaving the tree dirty. Tool execution covers shell commands, file reads and writes, and searches, with the model deciding the sequence. Model access is bring-your-own-key across hosted APIs and local runtimes, and additional tools can be attached through Model Context Protocol servers, which keeps capability growth outside the core. The TUI renders the stream, the diff view, and session history as a client of that server.</p>
+<h2>Ecosystem Position</h2>
+<p>It competes most directly with <a href="../../tools/dx-and-tooling/aider.md" rel="noopener noreferrer nofollow" target="_blank">Aider</a>, which shares the terminal-first, BYOK stance but runs as a single process without a persistent server to detach from. Against <a href="../../tools/dx-and-tooling/cline.md" rel="noopener noreferrer nofollow" target="_blank">Cline</a> and <a href="../frameworks/openhands.md" rel="noopener noreferrer nofollow" target="_blank">OpenHands</a> it trades IDE integration and sandboxed container execution for a lighter local footprint. It sits below <a href="../../tools/dx-and-tooling/claude-code.md" rel="noopener noreferrer nofollow" target="_blank">Claude Code</a> in licensing terms rather than capability terms: both are terminal agents, one is open source and provider-agnostic, the other is a proprietary client bound to one provider. Its MCP support means it complements the reference server implementations rather than duplicating their tool surface.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">npm install -g opencode-ai
+cd your-repository
+opencode            # starts the server and attaches the TUI
+</code></pre>
+<p>Model credentials are supplied through environment variables, so the same profile works across providers without editing a config per repository.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Interactive refactors in the terminal</strong> — streaming diffs and test output for multi-file changes without switching to an editor.</li>
+<li><strong>Long-running sessions</strong> — the server keeps state, so a client can detach during a slow test run and reattach to inspect results.</li>
+<li><strong>CI-adjacent scripting</strong> — driving the agent loop from a script when a full-screen UI is not wanted.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The client/server boundary is the real contribution: session state is not tied to the lifetime of the interface, which is unusual among terminal agents.</li>
+<li>Diff-based editing with explicit rollback keeps the working tree recoverable after a failed change.</li>
+<li>MIT licensing with provider-agnostic keys avoids both licence lock-in and provider lock-in at the same time.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>A full-screen TUI does not compose with editor workflows; teams that live in an IDE will feel the context switch.</li>
+<li>Running shell commands with the invoking user's privileges means the security boundary is the operator's machine, not a container.</li>
+<li>Very fast release cadence means configuration keys and the client transport have shifted between versions, so pinning matters for team rollouts.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Catalogued as an agent-system because it is a deployable, self-contained runtime. For the library you would embed instead, see <a href="../frameworks/_index.md" rel="noopener noreferrer nofollow" target="_blank">Frameworks</a>; for tool-level alternatives in the developer-tooling lane, see <a href="../../tools/dx-and-tooling/_index.md" rel="noopener noreferrer nofollow" target="_blank">tools/dx-and-tooling</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/anomalyco/opencode" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/anomalyco/opencode#readme" rel="noopener noreferrer nofollow" target="_blank">README</a></li>
+</ul>
+<hr />
+<p><em>Checked 2026-09-03 via the GitHub API by @maintainer — enrichment_status: draft. 203,399 stars, 26,532 forks, MIT, TypeScript, last commit 2026-09-03.</em></p>
+</div></article></div>
+  </body>
+</html>

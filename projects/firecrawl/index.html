@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firecrawl · AI Arsenal</title>
+    <meta name="description" content="Web data API with search, scrape, crawl and map endpoints, AGPL-licensed and also sold as a hosted service" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/firecrawl/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Firecrawl · AI Arsenal">
+    <meta property="og:description" content="Web data API with search, scrape, crawl and map endpoints, AGPL-licensed and also sold as a hosted service">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/firecrawl/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Firecrawl · AI Arsenal">
+    <meta name="twitter:description" content="Web data API with search, scrape, crawl and map endpoints, AGPL-licensed and also sold as a hosted service">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Firecrawl · AI Arsenal","description":"Web data API with search, scrape, crawl and map endpoints, AGPL-licensed and also sold as a hosted service","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/firecrawl/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Firecrawl</h1><p class="ssg-lede">Web data API with search, scrape, crawl and map endpoints, AGPL-licensed and also sold as a hosted service</p><div class="ssg-body"><h2>Overview</h2>
+<p>Firecrawl is a web data API organised around a small set of endpoints. Search returns web results with full page content. Scrape converts any single URL to markdown, HTML, screenshots or structured JSON. Interact scrapes a page and then drives it with AI prompts or code. Around those sit Agent for describe-what-you-need data gathering, Crawl for all URLs of a site in one request, Map for instant URL discovery, and Batch Scrape for thousands of URLs asynchronously. Output targets LLM consumption directly - clean markdown, structured JSON, screenshots - with the stated goal of spending fewer tokens. It also parses media: web-hosted PDFs and DOCX go through the same path. Actions cover click, scroll, write, wait and press before extraction, and any agent or MCP client can connect with a single command.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is who owns the failure modes. Scraping at scale fails on proxies, rate limits, JavaScript walls and layout changes, none of which are your application's problem and all of which are somebody's full-time job. The endpoint split is the design choice worth noticing: discovery, single-page retrieval, whole-site acquisition and structured extraction are distinct operations with distinct cost and latency profiles, so a pipeline picks the cheap one it needs rather than paying for a full crawl to read a single page. The price is delegation - you are renting someone else's browser fleet and your request data goes with it.</p>
+<h2>Architecture</h2>
+<p>The service is TypeScript and wraps a browser-based fetch stack behind HTTP. A scrape is a page load plus a content extraction pass, with the requested representation selected at request time, which is why markdown, raw HTML, a screenshot and a schema-validated JSON object are all outputs of the same underlying fetch. Actions are commands issued against the loaded page before extraction runs, so interaction and extraction share one session. Crawl and Batch Scrape are the asynchronous layer: map enumerates URLs, crawl walks them within a request, and batch handles thousands of URLs as a job with results retrieved separately. On the agent side the API is exposed over MCP with a single-command registration, so the same capabilities a script can call are available to an agent as tools.</p>
+<h2>Ecosystem Position</h2>
+<p>Firecrawl competes with Crawl4AI, and the difference is precisely the thing it sells: Firecrawl runs the browsers and the proxies so you do not, while Crawl4AI is a free library that hands you the browser and the responsibility. Both return Markdown, so the deciding test is whether your targets block your IP. It overlaps with trafilatura in this batch's ingestion set for lightweight static extraction, and with the scraping layer inside agent-reach, which takes the routing view of the same sites. Compared with a hand-rolled browser pipeline, this is less control and far less operational burden. It complements rather than replaces the downstream stack: the markdown it returns is what you chunk, embed and store in the vector databases in content/projects/data-and-retrieval, and the OCR entry chandra-ocr handles the document side it parses.</p>
+<h2>Getting Started</h2>
+<p>Sign up for a key and instantiate the client; the same key covers the other endpoints:</p>
+<pre><code class="language-python">from firecrawl import Firecrawl
+
+app = Firecrawl(api_key="YOUR_API_KEY")
+</code></pre>
+<p>The README's Search and Scrape examples both start from that client, and the playground on the site lets you confirm behaviour before writing the pipeline. Self-hosting is possible under AGPL-3.0, and you bring your own proxy and browser capacity in that case.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Whole-site acquisition: map a documentation site, crawl every URL in one request, and land Markdown in a vector store without writing a scraper.</li>
+<li>Structured extraction: scrape a page once and get schema-shaped JSON instead of prose you have to parse per template.</li>
+<li>Hard targets: sites behind JavaScript walls or IP-based blocking, where running your own browser fleet is not an option.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Endpoint taxonomy that matches real pipelines, so discovery, one page, a whole site and a bulk job are separate cheap operations.</li>
+<li>Multiple representations from a single fetch, letting you take markdown for context, JSON for structure and screenshots for verification.</li>
+<li>The hard infrastructure - rotating proxies, rate-limit handling, JS-blocked content - is the product rather than your problem.</li>
+<li>Actions before extraction, so a page behind a click-through is reachable without a separate browser session.</li>
+</ul>
+<h2>Limitations</h2>
+<p>AGPL-3.0 is the constraint to check first: hosting the server yourself means modifications to a network service come with source obligations, which is fine internally and awkward in a redistributed product. The hosted tier is metered per request with no rate card in the README, and a whole-site crawl at scale is a line item that grows with the site. Every URL and its content transit a third party, which is a real constraint for confidential targets. The performance claims - coverage and a P95 in seconds across millions of pages - are the vendor's own marketing, benchmarked by the vendor, and should be measured on your own target list before you rely on them.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval phase entry and the counterpart to crawl4ai in the same data-ingestion set, which is the free self-hosted route to the same output. Read it alongside trafilatura, which is the right answer for static pages that need no browser at all, and chandra-ocr and docling for the document and PDF side of the same ingestion problem. Its MCP surface pairs it with the coding agents in content/tools/developer-experience. Downstream, everything it returns is input to the chunking and vector-store entries in this same folder, and the eval tooling in content/projects/benchmark-and-eval is where you would measure extraction fidelity on your own sites.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/firecrawl/firecrawl" rel="noopener noreferrer nofollow" target="_blank">GitHub - firecrawl/firecrawl</a></li>
+<li><a href="https://firecrawl.dev" rel="noopener noreferrer nofollow" target="_blank">Project site and playground</a></li>
+<li><a href="https://www.firecrawl.dev/blog/the-worlds-best-web-data-api-v25" rel="noopener noreferrer nofollow" target="_blank">Benchmark post behind the coverage and latency claims</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

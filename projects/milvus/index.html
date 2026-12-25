@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Milvus · AI Arsenal</title>
+    <meta name="description" content="Distributed vector database in Go and C++ with HNSW and DiskANN indexes plus a single-binary Lite mode" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/milvus/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Milvus · AI Arsenal">
+    <meta property="og:description" content="Distributed vector database in Go and C++ with HNSW and DiskANN indexes plus a single-binary Lite mode">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/milvus/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Milvus · AI Arsenal">
+    <meta name="twitter:description" content="Distributed vector database in Go and C++ with HNSW and DiskANN indexes plus a single-binary Lite mode">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Milvus · AI Arsenal","description":"Distributed vector database in Go and C++ with HNSW and DiskANN indexes plus a single-binary Lite mode","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/milvus/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Milvus</h1><p class="ssg-lede">Distributed vector database in Go and C++ with HNSW and DiskANN indexes plus a single-binary Lite mode</p><div class="ssg-body"><h2>Overview</h2>
+<p>Milvus is a vector database built for scale, written in Go and C++ with hardware acceleration for both CPU and GPU. It stores and searches unstructured data - text, images, multimodal payloads - organised as collections of vectors with attached metadata. The architecture is fully distributed and Kubernetes-native, so it scales horizontally, handles tens of thousands of concurrent search queries over billions of vectors, and keeps data fresh with real-time streaming ingestion. It also supports Standalone mode on a single machine, and Milvus Lite is a lightweight build installable with pip for quickstarts. The index options cover the usual ground plus DiskANN for the out-of-core case. The project sits under the LF AI and Data Foundation, is Apache-2.0, and is offered as a managed service through Zilliz Cloud with serverless, dedicated and bring-your-own-cloud options.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is the point where a vector index stops fitting on one box. Single-node embedded stores are simpler and faster until the corpus, the write rate or the concurrent query load makes a single process the bottleneck - and at that point you are doing a migration under load. Milvus's answer is to be the same software at both scales, with partitioning and streaming ingestion built in rather than bolted on, so the operational story is horizontal scale and a distributed deployment rather than a rewrite. The trade is complexity proportional to that capability: a distributed vector database is a system you have to operate, size and observe.</p>
+<h2>Architecture</h2>
+<p>The engine is split into Go for the distributed coordination and service layer and C++ for the compute and index layer, with hardware acceleration paths for both CPU and GPU. Collections are partitioned, which is what makes a distributed scan and a scoped retrieval both possible, and streaming ingestion keeps a write path separate from bulk load so index freshness is not a batch concern. Index choice is the main performance lever: HNSW in memory for the hot case, DiskANN on disk for the large one, with the graph structure maintained as vectors arrive. The client is pymilvus, exposing a MilvusClient for the common path, and the same project ships a Lite variant that runs in-process so the code you write locally is close to what you run in the cluster.</p>
+<h2>Ecosystem Position</h2>
+<p>Milvus competes with qdrant and the other distributed stores in content/projects/data-and-retrieval, and the honest comparison is that qdrant is Rust and simpler to operate while Milvus has the longer history of running very large clusters and a broader index menu including DiskANN. It overlaps with zvec in the same folder, which targets the embedded case where Milvus would be oversized, and with the local retrieval entries a small team would use instead. Compared with a hosted vector service, running it yourself means owning capacity planning for a distributed system. It complements rather than replaces the embedding models in content/projects/model-layer and the ingestion tools that produce the vectors, and the RAG frameworks in content/projects/frameworks are its most common consumers.</p>
+<h2>Getting Started</h2>
+<p>Install the Python SDK and connect a client; the Lite build is the pip-installable path for a quickstart:</p>
+<pre><code class="language-bash">pip install -U pymilvus
+</code></pre>
+<pre><code class="language-python">from pymilvus import MilvusClient
+
+client = MilvusClient(uri="http://localhost:19530")
+</code></pre>
+<p>A local server runs from the project docker-compose, and a fully managed alternative is available on Zilliz Cloud with a free tier for evaluation.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Large-scale similarity search: index billions of vectors and serve tens of thousands of concurrent queries from a horizontally scaled cluster.</li>
+<li>Streaming freshness: keep an index current from a live event stream rather than rebuilding on a batch schedule, so new content is queryable immediately.</li>
+<li>Disk-resident index: use the DiskANN path for a corpus that no longer fits in memory, trading some latency for capacity.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One codebase from a pip-installed Lite quickstart to a distributed Kubernetes deployment, so prototype and production are the same software.</li>
+<li>Index menu includes a disk-based option for corpora beyond RAM, not only the in-memory graph every other store ships.</li>
+<li>GPU and CPU acceleration paths in C++ alongside a Go service layer, which is the combination that makes very large indexes practical.</li>
+<li>Apache-2.0 under a foundation, so governance is not a single vendor's roadmap.</li>
+</ul>
+<h2>Limitations</h2>
+<p>A distributed vector database is a system to operate: capacity planning, partition configuration, monitoring and upgrades are all your work, and the operational cost is real even at moderate scale. The architecture is Go plus C++ with Kubernetes as the assumed deployment, which is a heavier assumption than a single binary or an embedded library. Performance comparisons in this space are largely vendor-run, and the index-selection logic interacts with your data distribution in ways that require benchmarking on your own corpus. Being the older and larger of the two dominant open vector stores, it also carries more surface area - more configuration, more components - than the Rust alternatives.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval phase entry and the distributed-scale counterpoint to the embedded stores in the same folder such as lancedb and zvec. Read it against qdrant for the Rust-versus-Go operational comparison, and against the Lite-versus-cluster decision the project itself frames. Upstream of it sit the ingestion tools in content/tools/data-ingestion and the embedding models in content/projects/model-layer; downstream sit the RAG frameworks in content/projects/frameworks and the eval tooling in content/projects/benchmark-and-eval where you would measure recall rather than trust a throughput number.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/milvus-io/milvus" rel="noopener noreferrer nofollow" target="_blank">GitHub - milvus-io/milvus</a></li>
+<li><a href="https://github.com/milvus-io/milvus" rel="noopener noreferrer nofollow" target="_blank">Project site and docs</a></li>
+<li><a href="https://zilliz.com/cloud" rel="noopener noreferrer nofollow" target="_blank">Zilliz Cloud managed service</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

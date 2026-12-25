@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>catboost · AI Arsenal</title>
+    <meta name="description" content="Gradient-boosting library with native categorical features and ordered target statistics" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/catboost-catboost/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="catboost · AI Arsenal">
+    <meta property="og:description" content="Gradient-boosting library with native categorical features and ordered target statistics">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/catboost-catboost/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="catboost · AI Arsenal">
+    <meta name="twitter:description" content="Gradient-boosting library with native categorical features and ordered target statistics">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"catboost · AI Arsenal","description":"Gradient-boosting library with native categorical features and ordered target statistics","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/catboost-catboost/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>catboost</h1><p class="ssg-lede">Gradient-boosting library with native categorical features and ordered target statistics</p><div class="ssg-body"><h2>Overview</h2>
+<p>CatBoost is a GBDT library in C++ with Python, R, Java, and C APIs, and its defining contribution is native categorical feature support. Rather than encoding a category as an integer, which imposes an artificial order on an unordered set, CatBoost uses ordered target statistics: for each training row it computes the average target of the rows that came before it in a randomised permutation of the category group, so the encoding of a category value is derived from the other rows in its group rather than from the whole dataset. The permutation is what prevents leakage — a row never contributes to its own encoding. The library also applies symmetric oblivious trees, a tree structure with the same split at every level, which enables efficient categorical handling and fast GPU training, plus one-hot thresholds for low-cardinality features and a MaxCatToOnehot policy that switches strategy automatically. Objective functions cover regression, classification, ranking with several pairwise and listwise losses, and survival analysis. The Python API adds ordered boosting mode, several boosting types, categorical feature declaration by name, a cross-validation helper, and SHAP value computation on the trained model.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is how to get categorical features into a gradient-boosted model. The standard path is one-hot, target encoding, or count encoding, and each has a specific failure: one-hot blows up dimensionality at high cardinality, count encoding throws away the target relationship, and target encoding leaks unless you compute it out-of-fold or with strict ordering — a bug that produces a validation score that does not survive contact with production. CatBoost resolves this by making the encoding internal and ordered, so there is no preprocessing step to get wrong and no leakage to guard against. That is why it is the default recommendation for ranking and CTR problems where a user or item ID column carries a large part of the signal.</p>
+<h2>Architecture</h2>
+<p>The training loop is symmetric-tree boosting: at each iteration, the current leaf values are the scores, the gradient and hessian are computed, and one oblivious tree is fitted where every node at a given depth tests the same feature and threshold. Continuous features are binned into a fixed number of borders once. Categorical features are handled by partition-based statistics: rather than splitting a category directly, it builds CTR tables of target statistics over combinations of categories, and a split selects a subset of categories in a partition, with a one-hot split used for categories below a cardinality threshold. The ordered statistic is computed against a random permutation, so each row's CTR is built from a prefix of the permutation and never includes itself; at prediction time the CTR is the full-group average. This is what makes the feature usable without leakage. The implementation runs as OpenMP-parallel C++ on CPU with a separate GPU kernel path, and the categorical CTR tables and binned continuous histograms are the main memory consumers, which is why a model with many high-cardinality categories is physically larger. The Python layer wraps the C API, adding the fit, predict, cv, and feature-importance surface plus a plotting helper.</p>
+<h2>Ecosystem Position</h2>
+<p>CatBoost is the categorical-first member of the GBDT trio and competes most directly with LightGBM, which is usually faster on wide numeric data, and with XGBoost, which has the broadest objective and tooling support. Against LightGBM the choice is usually data shape: if the signal lives in the categories, CatBoost wins on accuracy and on preprocessing simplicity; if it is numeric and wide, LightGBM's histogram path is faster. It overlaps with target-encoder-style libraries because that is essentially what it does internally, but as part of the model rather than a preprocessing step, which removes a whole category of leakage bugs. Compared with h2o-3 it is a single fast learner rather than a distributed platform, and against deep tabular models it is usually the stronger baseline on modest data, which is the usual argument for reaching for it first.</p>
+<h2>Getting Started</h2>
+<p>Train on a mixed-type frame with no encoding step:</p>
+<pre><code class="language-bash">pip install catboost
+</code></pre>
+<pre><code class="language-python">from catboost import CatBoostClassifier, Pool
+
+cat_cols = ["user_id", "country", "device"]
+train = Pool(X_train, y_train, cat_features=cat_cols)
+
+model = CatBoostClassifier(
+    iterations=2000, learning_rate=0.05, depth=8,
+    loss_function="Logloss", eval_metric="AUC",
+    early_stopping_rounds=200, verbose=200,
+)
+model.fit(train, eval_set=Pool(X_valid, y_valid, cat_features=cat_cols))
+print(model.get_feature_importance(prettified=True).head())
+</code></pre>
+<p>Set <code>one_hot_max_size</code> and <code>max_ctr_complexity</code> to trade CTR precision against model size and training time; the defaults suit most tables.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>A CTR or recommendation model with user, item, and contextual categories, where ordered target statistics give leakage-free encoding with no preprocessing.</li>
+<li>A mixed-type tabular problem with several high-cardinality columns, where one-hot is not viable and manual target encoding is a leak waiting to happen.</li>
+<li>A fast strong baseline for a competition-style tabular problem, where CatBoost handles categoricals and reaches competitive scores with little tuning.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Native categorical handling with ordered target statistics, which removes both the preprocessing step and the leakage risk of manual target encoding.</li>
+<li>Symmetric oblivious trees make GPU training practical for a GBDT, a genuine speed advantage on large datasets.</li>
+<li>Little feature engineering needed: a small typed table goes straight into a competitive model.</li>
+<li>Good defaults for depth, learning rate, and CTR settings, so a small dataset trains well without a long search.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Ordered statistics cost more than plain histogram binning, so on wide numeric data CatBoost is often slower to train and its models are larger than LightGBM's. The objective set is narrower than XGBoost's, and custom objectives and some ranking variants are less flexible, so exotic losses push you toward a different library. Categorical CTR combinations can explode: max_ctr_complexity and the number of categoricals interact to make memory grow fast, and a table with many high-cardinality columns needs these capped deliberately. The GPU path has constraints on task type and does not support every CPU feature, so an offline and an online model can differ. And it is still a GBDT: on high-dimensional data such as raw text or images a neural model is the better tool.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the categorical-first tabular learner in content/projects/frameworks and the direct comparison for the LightGBM and h2o-3 entries in the same folder; reading all three is how you pick for a given table's shape. It also sits in the ensemble picture: AutoGluon trains CatBoost as one of its base learners, so the same table can be a quick CatBoost run and a later AutoGluon experiment. Its input is the feature table built by dbt, and its predictions feed ranking models and the serving stack, where the exported model runs through onnxruntime or a native service. The training entries in content/projects/training-and-alignment are the alternative when the data is too high-dimensional for a tree.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://catboost.ai/docs/" rel="noopener noreferrer nofollow" target="_blank">CatBoost documentation</a></li>
+<li><a href="https://github.com/catboost/catboost" rel="noopener noreferrer nofollow" target="_blank">CatBoost GitHub repository</a></li>
+<li><a href="https://catboost.ai/docs/en/features/categorical-features" rel="noopener noreferrer nofollow" target="_blank">CatBoost categorical features handling guide</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (9,119 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Textbooks Are All You Need · AI Arsenal</title>
+    <meta name="description" content="The phi-1 paper: a 1.3B model trained on 7B tokens of filtered 'textbook-quality' and synthetic data hit 50.6% HumanEval — the flagship argument that data quality can substitute for orders of magnitud" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/gunasekar-2023-phi-1/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Textbooks Are All You Need · AI Arsenal">
+    <meta property="og:description" content="The phi-1 paper: a 1.3B model trained on 7B tokens of filtered 'textbook-quality' and synthetic data hit 50.6% HumanEval — the flagship argument that data quality can substitute for orders of magnitud">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/gunasekar-2023-phi-1/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Textbooks Are All You Need · AI Arsenal">
+    <meta name="twitter:description" content="The phi-1 paper: a 1.3B model trained on 7B tokens of filtered 'textbook-quality' and synthetic data hit 50.6% HumanEval — the flagship argument that data quality can substitute for orders of magnitud">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Textbooks Are All You Need · AI Arsenal","description":"The phi-1 paper: a 1.3B model trained on 7B tokens of filtered 'textbook-quality' and synthetic data hit 50.6% HumanEval — the flagship argument that data quality can substitute for orders of magnitud","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/gunasekar-2023-phi-1/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Textbooks Are All You Need</h1><p class="ssg-lede">The phi-1 paper: a 1.3B model trained on 7B tokens of filtered 'textbook-quality' and synthetic data hit 50.6% HumanEval — the flagship argument that data quality can substitute for orders of magnitud</p><div class="ssg-body"><h2>Overview</h2>
+<p>Against the scaling-laws consensus that capability is bought with parameters and tokens, phi-1 made the data-quality counterargument concrete: a 1.3B-parameter model trained on just 7B tokens — web code filtered for "educational value" by an LLM-based classifier, plus GPT-3.5-generated synthetic textbooks and exercises — reached 50.6% pass@1 on HumanEval, competitive with models tens of times larger. The provocation in the title stuck: curation and synthesis, not just scale, moved the frontier of what small models can do.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is the founding document of the small-language-model program (the phi series and its many imitators) and the most-cited evidence in every "quality over quantity" data argument — a debate that now shapes how all pretraining corpora are built</li>
+<li>Its synthetic-data recipe (generate diverse textbook-style content with a stronger model, train a smaller one) became one of the standard tools of modern training pipelines — and the center of an ongoing contamination controversy worth understanding</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Three data sources engineered for learning value: (1) web code filtered by a GPT-4-seeded quality classifier selecting self-contained, instructive examples from The Stack (~6B tokens); (2) &lt;1B tokens of GPT-3.5-generated synthetic "textbooks" targeting diversity via constrained topic prompting; (3) ~180M tokens of synthetic exercises for fine-tuning. The striking secondary finding: the small exercise fine-tune unlocked capabilities (library use, instruction following) beyond its direct content — "emergence" driven by data alignment, not scale.</p>
+<h2>Key Results</h2>
+<ul>
+<li>phi-1 (1.3B, 7B unique tokens): 50.6% pass@1 HumanEval / 55.5% MBPP — above much larger contemporary code models at a fraction of training compute (2023)</li>
+<li>Ablations: the same architecture trained on unfiltered data performed dramatically worse — isolating filtering and synthesis, not architecture, as the driver (2023)</li>
+<li>phi-1-small (350M) still reached 45% HumanEval, underlining how far the recipe compresses capability (2023)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Standard decoder-only transformer, deliberately unremarkable — the paper varies only data. Quality classifier: GPT-4 annotates a sample of code for educational value, a random-forest classifier over embeddings scales the judgment to the corpus. Synthetic diversity is forced by conditioning generation on random topic/audience constraints. Contamination is addressed with n-gram overlap checks plus an alternative graded evaluation of unconventional problems.</p>
+<h2>Practical Applicability</h2>
+<p>The recipe generalized well beyond code: classifier-based quality filtering is now standard in open corpus construction (FineWeb-Edu is essentially this idea at web scale), and stronger-model-generates-training-data is ubiquitous in post-training. For practitioners, the transferable lesson is that for a fixed compute budget, data engineering is often the highest-leverage variable — especially when targeting narrow capabilities with small deployable models.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The core criticism is evaluation trust: training on GPT-generated data aimed at coding skills invites subtle benchmark alignment that n-gram decontamination cannot detect, and skeptics argued HumanEval numbers overstate general coding ability (later phi releases faced recurring versions of this charge). Neither the datasets nor the training data pipeline were released, so the result is not independently verifiable. Scope is narrow (Python, docstring-style tasks), and the model is fragile to prompt variation relative to larger models.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Not directly reproduced (data unreleased), but the <em>approach</em> was validated repeatedly: the phi series (phi-1.5, phi-2, phi-3/4) scaled the recipe with open weights, and independent efforts (FineWeb-Edu's classifier filtering, countless synthetic-textbook datasets) reproduced the quality-filtering effect on public data. The SLM category it launched — capable sub-4B models for edge deployment — is now a standard segment of every model family.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The data-quality counterpoint to <code>kaplan-2020-scaling-laws</code> and <code>hoffmann-2022-chinchilla</code> (foundational/) — read all three to understand the modern compute/data/quality triangle. Its filtering lineage leads to the <code>fineweb</code> dataset entry (community/datasets/); its synthetic-data pattern recurs in <code>yang-2024-qwen25-math</code> (training-and-alignment/).</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2306.11644" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2306.11644" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

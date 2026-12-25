@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qwen-VL-Series-Finetune · AI Arsenal</title>
+    <meta name="description" content="Single-repo training scripts for Qwen2-VL, Qwen2.5-VL, Qwen3-VL and Qwen3.5 spanning SFT, DPO, GRPO and classification" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/qwen-vl-series-finetune/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Qwen-VL-Series-Finetune · AI Arsenal">
+    <meta property="og:description" content="Single-repo training scripts for Qwen2-VL, Qwen2.5-VL, Qwen3-VL and Qwen3.5 spanning SFT, DPO, GRPO and classification">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/qwen-vl-series-finetune/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Qwen-VL-Series-Finetune · AI Arsenal">
+    <meta name="twitter:description" content="Single-repo training scripts for Qwen2-VL, Qwen2.5-VL, Qwen3-VL and Qwen3.5 spanning SFT, DPO, GRPO and classification">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Qwen-VL-Series-Finetune · AI Arsenal","description":"Single-repo training scripts for Qwen2-VL, Qwen2.5-VL, Qwen3-VL and Qwen3.5 spanning SFT, DPO, GRPO and classification","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/qwen-vl-series-finetune/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Qwen-VL-Series-Finetune</h1><p class="ssg-lede">Single-repo training scripts for Qwen2-VL, Qwen2.5-VL, Qwen3-VL and Qwen3.5 spanning SFT, DPO, GRPO and classification</p><div class="ssg-body"><h2>Overview</h2>
+<p>This repository is a training script set for the Qwen-VL family, covering Qwen2-VL, Qwen2.5-VL, Qwen3-VL and Qwen3.5 using Hugging Face Transformers and Liger-Kernel only. Supported training modes include full supervised fine-tuning, LoRA and DoRA, DPO, GRPO, video training and a classification path with an optional two-layer MLP head. The feature set is unusually deep for a single-repo trainer: multi-image and video input, mixed-modality datasets with ZeRO-3 sharding, separate learning rates for the visual projector and the vision tower, partial unfreezing of only a few LLM and vision layers, reasoning-mode training for Qwen3-VL and Qwen3.5, in-training evaluation driven by a user-supplied compute_metrics function, and LoRA weight merging. There is also a monkey patch of Qwen2.5-VL window attention and forward added in August 2025 to cut memory and speed up training, and Gradio inference for quick checks. Its author maintains parallel sibling repositories for Phi3-Vision, Llama 3.2 Vision, Molmo, Pixtral, SmolVLM and Gemma 3, which tells you exactly how the project's scope is meant to be read.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Qwen-VL has a habit of shipping architecture that upstream Transformers supports only after the fact, so users end up patching their own trainers. The recurring work is not writing an SFT loop, it is getting a specific Qwen detail right: the visual tower's learning rate, window attention memory, the reasoning chat template, MoE expert routing in Qwen3-VL, or the DPO and GRPO variant that actually runs for a video model. This repository consolidates those Qwen-specific answers into one script set, and the sibling repos show the same treatment applied per model family. The decision it removes is whether to write and maintain a bespoke trainer with your own patches, or adopt a Qwen-specialised reference and spend your time on data and evaluation instead.</p>
+<h2>Architecture</h2>
+<p>Training runs through plain Transformers Trainer subclasses with Liger-Kernel supplying fused, memory-efficient kernels for the Qwen transformer blocks, which is what makes single-node fine-tuning of a 7B VL model practical on consumer GPUs. Data is supplied as a dataset directory with a declared modality mix, and the script builds Qwen chat-template-formatted conversations; a dedicated reasoning-format section describes the think-then-answer structure required for Qwen3-VL and Qwen3.5 reasoning checkpoints. Parameter-efficient modes attach LoRA or DoRA adapters, optionally limited to a chosen number of LLM layers and vision-tower layers, and support different learning rates for the projector versus the vision backbone. Preference and RL paths reuse the same data plumbing: DPO consumes chosen and rejected pairs, and GRPO adds the extra prerequisites the README lists separately. Video training resolves memory by lowering image resolution, and evaluation during training is wired through a compute_metrics function the user implements for their own task. Inference after training is available through a Gradio web UI, and LoRA adapters can be merged back into the base weights.</p>
+<h2>Ecosystem Position</h2>
+<p>It is a Qwen-specialised alternative to the general trainers in content/projects/training-and-alignment such as LLaMA-Factory, ms-swift and XTuner, all of which cover many families with more polished experiment management, and a peer rather than a replacement for the Roboflow maestro entry in this batch, which covers fewer models with easier defaults. It overlaps directly with unsloth, which pursues the same low-memory, kernel-optimised fine-tuning goal with broader framework support, and the difference is that here the optimisation is bolted onto stock Transformers with Liger-Kernel rather than replacing the model internals. It complements rather than duplicates the alignment research in content/research/training-and-alignment, which supplies the DPO and GRPO derivations the scripts implement, and it produces checkpoints for the serving engines in content/projects/inference-engines.</p>
+<h2>Getting Started</h2>
+<p>Create an isolated environment and install either the requirements file or the conda environment file, then edit the dataset path in the training script. The repository ships a Dockerfile for the CUDA setup if you would rather not assemble it yourself.</p>
+<pre><code class="language-bash">git clone https://github.com/2U1/Qwen-VL-Series-Finetune.git
+cd Qwen-VL-Series-Finetune
+conda env create -f environment.yaml &amp;&amp; conda activate qwen_vl_finetune
+</code></pre>
+<p>For a LoRA run, edit <code>MODEL_ID</code>, <code>DATA_ID</code> and the LoRA flags near the top of the relevant training script and launch it with deepspeed or plain torch. The README notes <code>liger_kernel==0.8.0</code> and a <code>transformers==5.3.0</code>-class codebase as the tested pairing at the time of writing.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>SFT a Qwen2.5-VL or Qwen3-VL model on your own image or video instruction data, with LoRA or DoRA on a single workstation GPU.</li>
+<li>Preference and RL training: run DPO on chosen/rejected pairs, or GRPO where the README's prerequisites are met, including for video data.</li>
+<li>Task-specific heads: train the classification path with the optional two-layer MLP head when you want labels rather than free-form generation.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One repository covers SFT, LoRA, DoRA, full fine-tuning, DPO, GRPO, classification and video across four Qwen-VL generations.</li>
+<li>Qwen-specific detail is handled in-repo, including window-attention memory patches, split learning rates for projector and vision tower, and reasoning-mode templates.</li>
+<li>Liger-Kernel fused kernels keep memory low enough for single-node fine-tuning without a custom model implementation.</li>
+<li>In-training evaluation, Gradio inference and LoRA merging make a script-based workflow usable without building surrounding tooling.</li>
+</ul>
+<h2>Limitations</h2>
+<p>It is scripts, not a product: there is no experiment tracker, no job queue, no checkpoint lifecycle management, and debugging a failed run means reading the code. The scope is one model family by design, and the author's sibling repositories exist precisely because nothing here generalises, so supporting another architecture means starting over. Dependency churn is a genuine operational cost, with a March 2026 jump to transformers 5.3.0 and a May 2026 bump to liger-kernel 0.8.0 both landing in the same codebase, and a working environment can break without a code change on your side. GRPO and video-DPO paths are recent and less exercised than SFT, and several options such as the classification head and partial unfreezing are described as experimental. The monkey patch for Qwen2.5-VL window attention is exactly the kind of change that requires re-validation whenever upstream Transformers changes.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/training-and-alignment next to the general trainers, and its outputs feed content/projects/foundation-models and content/projects/inference-engines, since a fine-tuned Qwen-VL checkpoint is only useful once an engine can serve it. Read it alongside the alignment research in content/research/training-and-alignment for the DPO and GRPO formulations, and alongside the retrieval entries in content/projects/data-and-retrieval if your data starts as documents rather than images. The alternative path through a managed toolchain lives in content/tools, and the evaluation wiring here is the lightweight counterpoint to content/tools/evaluation-and-observability.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/2U1/Qwen-VL-Series-Finetune" rel="noopener noreferrer nofollow" target="_blank">Repository and training scripts</a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel" rel="noopener noreferrer nofollow" target="_blank">Liger-Kernel (LinkedIn)</a></li>
+<li><a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct" rel="noopener noreferrer nofollow" target="_blank">Qwen2.5-VL-7B-Instruct base checkpoint</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

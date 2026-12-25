@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GAIA2 · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/gaia2/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="GAIA2 · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/gaia2/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="GAIA2 · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GAIA2 · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/gaia2/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>GAIA2</h1><div class="ssg-body"><h2>Overview</h2>
+<p>GAIA2 extends the general-assistant idea of GAIA into a simulated, time-aware environment built on Meta's Agents Research Environments. Agents operate a phone-like set of apps with email, messaging, calendars, contacts, and other tools while the world continues to change.</p>
+<p>The benchmark shifts evaluation from read-only search toward read-and-write behaviour. Scenarios include failing tools, ambiguous instructions, time constraints, and collaboration, which makes it closer to an operations or personal-assistant workload than a static QA task.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures the ability to execute multi-step tasks, search for missing information, adapt when events or tool results change, respect deadlines, resolve ambiguous requests, and coordinate with other agents. The write-action verifier checks the state left behind rather than only the final text answer.</p>
+<p>Does not measure open-ended assistant helpfulness, production reliability, long-term memory beyond a scenario, or GUI skill on real devices. It also does not isolate a model from the ARE harness that provides tools and time.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 800 standard validation scenarios and 320 augmentation scenarios across ten universes, with 101 tools per universe; a 160-scenario mini set exists for cheaper iteration.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/meta-agents-research-environments/gaia2</li>
+<li><strong>Evaluation setup:</strong> run the agent in ARE against the scenario, then verify state changes and task outcomes with the benchmark verifier. Report each capability separately and an equal-weight overall score.</li>
+<li><strong>Version:</strong> GAIA2 public validation release; private test set is not distributed.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>overall accuracy:</strong> equal-weight aggregate across seven capability groups.</li>
+<li><strong>per-capability accuracy:</strong> execution, search, adaptability, temporal reasoning, ambiguity handling, and collaboration breakdowns.</li>
+</ul>
+<h2>How to Run</h2>
+<p>Use the Meta ARE framework and the evaluation guide for Gaia2, then submit validation-set results to the Hugging Face leaderboard.</p>
+<pre><code class="language-bash">git clone https://github.com/facebookresearch/meta-agents-research-environments
+cd meta-agents-research-environments
+# Follow the Gaia2 evaluation guide and link an agent to the ARE tools.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The public validation set is the basis for leaderboard submissions; the private test set limits leaderboard verification.</li>
+<li>Submission is voluntary and not centrally run, so different agent scaffolds and trial counts can mix on one board.</li>
+<li>ARE is a simulator. Tool failures and app semantics are representative by design, but not identical to any real phone OS.</li>
+<li>Scenarios with time pressure can fail for harness scheduling reasons as well as reasoning reasons; inspect traces before blaming the model.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Look at the capability table before the overall number. A high search score with weak temporal reasoning means the agent is not ready for scheduling or operations work. Treat small overall deltas as noise, because the test set is private and submissions are self-run.</p>
+<h2>Recommended Usage</h2>
+<p>Use GAIA2 for agent evaluation that involves side effects, deadlines, and noisy tool output. It is a good companion to AppWorld for API-heavy coding agents and to tau2-bench for conversational tool use. Do not compare GAIA2 numbers with GAIA numbers.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./gaia.md" rel="noopener noreferrer nofollow" target="_blank">GAIA</a> — static general-assistant questions with tool use</li>
+<li><a href="./appworld.md" rel="noopener noreferrer nofollow" target="_blank">AppWorld</a> — app APIs and state-based verification</li>
+<li><a href="./tau-bench.md" rel="noopener noreferrer nofollow" target="_blank">TAU-bench</a> — customer-service tool-agent conversations</li>
+<li><a href="./tau2-bench.md" rel="noopener noreferrer nofollow" target="_blank">tau2-bench</a> — dual-control tool-agent-user tasks</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>GAIA2 is a current-generation agent benchmark for environments that change while the agent works. It fits the catalog's agent projects, observability playbooks, and tips about checkpoints, idempotent tools, and wall-clock budgets.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://huggingface.co/datasets/meta-agents-research-environments/gaia2" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://huggingface.co/spaces/meta-agents-research-environments/leaderboard" rel="noopener noreferrer nofollow" target="_blank">Leaderboard (Hugging Face)</a></li>
+<li><a href="https://facebookresearch.github.io/meta-agents-research-environments/user_guide/gaia2_evaluation.html" rel="noopener noreferrer nofollow" target="_blank">ARE evaluation guide</a></li>
+<li><a href="https://arxiv.org/abs/2602.11964" rel="noopener noreferrer nofollow" target="_blank">Paper (ICLR 2026)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

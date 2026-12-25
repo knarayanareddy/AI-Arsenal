@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SillyTavern · AI Arsenal</title>
+    <meta name="description" content="Local LLM front end unifying text, image and TTS backends with lorebooks, Visual Novel mode and a large extension ecosystem" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/sillytavern/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SillyTavern · AI Arsenal">
+    <meta property="og:description" content="Local LLM front end unifying text, image and TTS backends with lorebooks, Visual Novel mode and a large extension ecosystem">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/sillytavern/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SillyTavern · AI Arsenal">
+    <meta name="twitter:description" content="Local LLM front end unifying text, image and TTS backends with lorebooks, Visual Novel mode and a large extension ecosystem">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SillyTavern · AI Arsenal","description":"Local LLM front end unifying text, image and TTS backends with lorebooks, Visual Novel mode and a large extension ecosystem","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/sillytavern/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SillyTavern</h1><p class="ssg-lede">Local LLM front end unifying text, image and TTS backends with lorebooks, Visual Novel mode and a large extension ecosystem</p><div class="ssg-body"><h2>Overview</h2>
+<p>SillyTavern is a locally installed user interface for interacting with text generation LLMs, image generation engines and TTS voice models, described as a front end for power users. It provides a single unified interface over many backends including KoboldAI/CPP, Horde, NovelAI, Ooba, Tabby, OpenAI, OpenRouter, Claude and Mistral, with a mobile-friendly layout, Visual Novel Mode, Automatic1111 and ComfyUI image generation integration, text-to-speech, WorldInfo lorebooks, a customizable UI and auto-translate, plus a deliberately large number of prompt options. The project began in February 2023 as a fork of TavernAI 1.2.8 and by the README's account has over 300 contributors and three years of independent development. Hardware needs are minimal: anything that runs NodeJS 20 or higher, with a 3000-series NVIDIA card and 6GB of VRAM recommended if you also run local inference.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it removes is how much control you have over what actually reaches the model. A chat API gives you a messages array; SillyTavern gives you a prompt construction surface, sampling parameters, and lorebooks that inject world knowledge on keyword match, which is what long-form and roleplay workflows need and ordinary SDKs do not expose. It also removes the need to run separate tools for images and speech in the same session, since ComfyUI and TTS hang off the same conversation. The trade is the interface's own complexity: the vision section openly names a steep learning curve as intentional, and the extension ecosystem is a surface you have to keep an eye on.</p>
+<h2>Architecture</h2>
+<p>A NodeJS 20 server renders the chat interface locally and holds the conversation state, prompt assembly and sampler configuration. Backend connections are adapters over the supported text providers, so the same session can move between a local KoboldAI-compatible server, a hosted API such as OpenAI or Claude, or a Horde worker, and the prompt is built according to whichever template that backend expects. WorldInfo lorebooks sit in the prompt assembly path and inject entries when their keywords appear, which is the mechanism behind persistent world context. Image generation routes to Automatic1111 or ComfyUI over their HTTP APIs, and TTS routes to a voice model, so text, image and speech results share one conversation view. Extensibility is via third-party extensions loaded into the server, and the UI is restyleable, which is why both count as first-class features rather than afterthoughts.</p>
+<h2>Ecosystem Position</h2>
+<p>SillyTavern occupies the local chat front-end niche alongside Open WebUI and LM Studio's own chat, and it competes on prompt control and model flexibility rather than on multi-user features: this is a single-operator interface, not a shared assistant. It overlaps with the agent entries in content/projects/agent-systems only loosely, since the conversation is human-driven rather than tool-calling, though extensions are the path to adding tools. Compared with a hosted chat product, it is the same conversation with the weights on your machine and the provider bill removed, which is the trade every local-first front end makes. It complements rather than competes with the inference entries in content/projects/inference-engines, which supply the local server SillyTavern talks to. Its extension ecosystem is also the main supply-chain surface, which is a category-wide concern rather than specific to this project.</p>
+<h2>Getting Started</h2>
+<p>Clone the repository, install Node dependencies, and start the server, which serves the interface locally:</p>
+<pre><code class="language-bash">git clone https://github.com/SillyTavern/SillyTavern.git
+cd SillyTavern
+npm install
+node server.js
+</code></pre>
+<p>Open the printed local URL, then add a connection in the API connections panel for a local KoboldAI-compatible endpoint or a hosted provider key. NodeJS 20 or higher is the stated requirement, and the project publishes separate Windows, macOS and Linux install guides under docs.sillytavern.app.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Local model exploration: run a GGUF or full-precision model through llama.cpp or a KoboldAI-compatible server and tune sampling and prompt templates interactively.</li>
+<li>Long-form and roleplay writing: use WorldInfo lorebooks for persistent world context and Visual Novel Mode for a scene-oriented interface.</li>
+<li>Unified creative session: generate text, images through ComfyUI or Automatic1111, and speech in one conversation without switching tools.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Deep prompt and sampling control, with the project's stated goal of maximising utility and control over prompts rather than hiding them.</li>
+<li>One interface over many backends including local servers, Horde and major hosted APIs, so model comparison needs no reconfiguration.</li>
+<li>Integrated image generation and TTS in the same conversation, avoiding tool-switching for multimodal creative work.</li>
+<li>Minimal hardware requirements, running on anything with NodeJS 20 while inference happens elsewhere.</li>
+</ul>
+<h2>Limitations</h2>
+<p>AGPL-3.0 rules it out of most closed-source commercial products without a separate arrangement, and the project itself is positioned as a free community passion project with no hosted offering, so support is community Discord rather than an SLA. It is a single-operator local interface with no multi-user auth, tenancy or centralised policy, which is exactly the wrong shape for a shared team assistant. The extension ecosystem is the largest risk surface: third-party extensions run inside the server process, and there is no curation layer comparable to a package registry's trust process. The breadth of prompt and backend options is a real learning cost, and a large community product with 300-plus contributors will accumulate settings that only make sense to people who have read the documentation site.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/agent-systems as the local human-in-the-loop chat surface, and it is the natural client for the inference entries in content/projects/inference-engines that expose a local completion endpoint. Compare it against the other self-hosted front ends in this batch to decide which UI suits your workflow, and against the agent frameworks in content/projects/framework if you actually need tool-calling rather than a chat. The retrieval entries in content/projects/data-and-retrieval become relevant the moment you want grounding in your own documents, which SillyTavern does not do natively. For batch or scheduled work, none of this applies and the orchestration entries are the right place.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/SillyTavern/SillyTavern" rel="noopener noreferrer nofollow" target="_blank">GitHub — SillyTavern/SillyTavern</a></li>
+<li><a href="https://docs.sillytavern.app/" rel="noopener noreferrer nofollow" target="_blank">Documentation — docs.sillytavern.app</a></li>
+<li><a href="https://docs.sillytavern.app/installation/" rel="noopener noreferrer nofollow" target="_blank">Installation guides, including Windows and macOS</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

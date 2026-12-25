@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BAML · AI Arsenal</title>
+    <meta name="description" content="DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/baml/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="BAML · AI Arsenal">
+    <meta property="og:description" content="DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/baml/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="BAML · AI Arsenal">
+    <meta name="twitter:description" content="DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"BAML · AI Arsenal","description":"DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/baml/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>BAML</h1><p class="ssg-lede">DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output</p><div class="ssg-body"><h2>Overview</h2>
+<p>BAML (Boundary AI Markup Language) treats LLM calls as typed functions defined in <code>.baml</code> files: you declare input/output schemas and the prompt, and BAML generates a type-safe client for Python/TypeScript. Its "Schema-Aligned Parsing" coerces and repairs imperfect model output into the declared type rather than relying solely on constrained decoding, so it works across providers.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>It earns a place because it tackles two recurring pains at once: unversioned, untyped prompt sprawl and unreliable structured output. It is a comparison point against other structured-output libraries in the dx-and-tooling phase, not an unconditional recommendation — see Strengths / Limitations.</p>
+<h2>Key Features</h2>
+<ul>
+<li><code>.baml</code> DSL for typed prompts and input/output schemas</li>
+<li>Generated, type-safe clients for Python and TypeScript</li>
+<li>Schema-Aligned Parsing that repairs near-miss JSON from any model</li>
+<li>Playground/VS Code tooling and testable prompt functions</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>You author functions in <code>.baml</code>; the BAML compiler generates client code binding those functions to your language's types. At runtime the client renders the prompt, calls the model, and parses the response through the schema-aligned parser, which fixes common deviations (trailing text, minor format errors) to satisfy the declared type — decoupling reliability from any single provider's structured-output feature.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">npm install -g @boundaryml/baml   # or: pip install baml-py
+baml-cli init
+# define a function in baml_src/, run generate, then call the typed client
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: manage prompts as typed, versioned source with generated clients across a Python + TS codebase</li>
+<li><strong>Scenario</strong>: get dependable structured extraction from models that lack strong native JSON modes</li>
+<li><strong>Scenario where this is NOT the right fit</strong>: you prefer staying in plain Python with decorators and no DSL — a lighter library fits better</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Prompts-as-code: typed, testable, version-controlled</li>
+<li>Provider-agnostic reliable structured output</li>
+<li>Polyglot (Python + TypeScript) with good editor tooling</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>
+<p>Requires learning a DSL and adding a codegen build step</p>
+</li>
+<li>
+<p>Overhead for tiny/one-off prompt use</p>
+</li>
+<li>
+<p>Another artifact type (<code>.baml</code>) in the repo to maintain</p>
+</li>
+<li>
+<p><em>Verified for BAML: stars, license and last-commit come from the GitHub API as of 2026-07-08; the feature list and integration surface are read from the project's own documentation. The best_when/avoid_when judgement above is documentation-derived and has not been re-confirmed against hands-on production use in this environment, so treat the cost, limits and failure modes as claims to check against your workload.</em></p>
+</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Compare against <code>instructor</code>, <code>outlines</code>, and <code>guidance</code> before adopting — they compete for the same structured-output job.</li>
+<li>Link this tool from job guides using its canonical ID <code>baml</code>.</li>
+<li>Record prompt-versioning and codegen workflow assumptions before production adoption.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.boundaryml.com" rel="noopener noreferrer nofollow" target="_blank">Official Site</a></li>
+<li><a href="https://docs.boundaryml.com/home" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/BoundaryML/baml" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>8,528 stars on GitHub as of 2026-07-08 (verified via the GitHub API).</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

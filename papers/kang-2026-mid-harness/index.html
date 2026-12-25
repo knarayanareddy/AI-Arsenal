@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents · AI Arsenal</title>
+    <meta name="description" content="Samples and verifies several candidate actions at the model-harness boundary before execution; a strong verifier raised TerminalBench-Lite Pass@1 from 50.00% to 68.03% with 8 sampled actions." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/kang-2026-mid-harness/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents · AI Arsenal">
+    <meta property="og:description" content="Samples and verifies several candidate actions at the model-harness boundary before execution; a strong verifier raised TerminalBench-Lite Pass@1 from 50.00% to 68.03% with 8 sampled actions.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/kang-2026-mid-harness/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents · AI Arsenal">
+    <meta name="twitter:description" content="Samples and verifies several candidate actions at the model-harness boundary before execution; a strong verifier raised TerminalBench-Lite Pass@1 from 50.00% to 68.03% with 8 sampled actions.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents · AI Arsenal","description":"Samples and verifies several candidate actions at the model-harness boundary before execution; a strong verifier raised TerminalBench-Lite Pass@1 from 50.00% to 68.03% with 8 sampled actions.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/kang-2026-mid-harness/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents</h1><p class="ssg-lede">Samples and verifies several candidate actions at the model-harness boundary before execution; a strong verifier raised TerminalBench-Lite Pass@1 from 50.00% to 68.03% with 8 sampled actions.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Terminal agents fail when a model samples a plausible command that damages the environment, such as installing the wrong package or changing files needed for later steps. Mid-Harness attacks this at the boundary between the policy and the harness: it samples several candidate actions, verifies them, and forwards one for execution while leaving both the generator and the surrounding harness unchanged. The paper treats action selection, not just full-trajectory sampling, as a place to spend extra test-time compute.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It gives agent builders a concrete, implementable place to add test-time compute when tool actions have side effects and a wrong command is expensive to undo.</li>
+<li>The result separates the value of a strong verifier from the value of a stronger generator, which is the distinction teams need when deciding where to spend latency and tokens.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The central claim is that sampling candidate actions at a single decision point can raise trajectory success even when the underlying policy is fixed. The authors show that the benefit depends on verification quality: extra action samples under a weak verifier buy little, while a capable verifier can select useful alternatives already present in the sampler. They also evaluate pairwise verification when the same small model acts as verifier, and show that distilling the stronger verifier back into the policy improves the base agent without replacing the generator.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On TerminalBench-Lite, the base agent reaches 50.00% Pass@1 with a TMAX-9B generator; adding a GPT-5.6 Sol verifier and 8 sampled actions raises it to 68.03% Pass@1.</li>
+<li>With TMAX-9B serving as its own verifier, pairwise verification performed best among the tested verification mechanisms, though gains were smaller than with the stronger verifier.</li>
+<li>Combining action scaling with trajectory scaling gave higher success at lower estimated token cost than generating more trajectories alone for TMAX-9B on TerminalBench-Lite.</li>
+</ul>
+<h2>Methodology</h2>
+<p>At each step, the harness draws multiple candidate actions from the unchanged generator, scores or compares them with a verifier, and executes the selected action. The experiments vary verifier capability (a strong external model versus the same TMAX-9B model), verification mechanism (including pairwise comparison), number of sampled actions, and whether verifier outputs are distilled into the generator. The paper reports results on TerminalBench-Lite plus additional models, benchmarks and harnesses, and compares action scaling against trajectory scaling under an estimated token budget.</p>
+<h2>Practical Applicability</h2>
+<p>If you operate a terminal or coding agent whose bad commands have durable side effects, this paper suggests adding a verifier before execution rather than only retrying after failure. Start with a cheap verifier or pairwise self-verification, measure Pass@1 and token cost per task, and move to a stronger verifier only when the task value justifies its extra latency. The distillation result is relevant when you have a strong offline judge and want to fold part of its selection behavior into a smaller local policy.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract shows that weak verifiers erase much of the benefit, so the approach shifts cost and reliability risk onto the verifier rather than eliminating it. Verification at every action also adds latency and token spend, and the headline result uses a strong external verifier on TerminalBench-Lite, a smaller slice of terminal work. The abstract does not report failure rates by task family or a deployment cost model; no official code link was present on the arXiv record checked on 2026-12-25, so independent replication is not yet documented.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction or third-party evaluation was identified as of 2026-12-25. The arXiv record lists a project page but no code repository in the metadata; check the paper PDF before attempting to reproduce the verifier prompts, sampling counts and token-cost estimates.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This sits in <code>agents-and-reasoning/</code> alongside tool-use and long-horizon agent work, and is most useful next to entries on action reliability and evaluation of terminal agents. It is also relevant to the inference-and-efficiency material on spending test-time compute where verification is cheaper than a failed execution.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2609.39982" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2609.39982" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+<li><a href="https://huggingface.co/papers/2609.39982" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

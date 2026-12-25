@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chroma · AI Arsenal</title>
+    <meta name="description" content="Developer-focused vector database with a four-function core API, automatic embedding and indexing, and a hosted cloud tier" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/chroma/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Chroma · AI Arsenal">
+    <meta property="og:description" content="Developer-focused vector database with a four-function core API, automatic embedding and indexing, and a hosted cloud tier">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/chroma/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Chroma · AI Arsenal">
+    <meta name="twitter:description" content="Developer-focused vector database with a four-function core API, automatic embedding and indexing, and a hosted cloud tier">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Chroma · AI Arsenal","description":"Developer-focused vector database with a four-function core API, automatic embedding and indexing, and a hosted cloud tier","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/chroma/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Chroma</h1><p class="ssg-lede">Developer-focused vector database with a four-function core API, automatic embedding and indexing, and a hosted cloud tier</p><div class="ssg-body"><h2>Overview</h2>
+<p>Chroma is a vector database aimed at developers, installable with pip or npm and runnable either in-process or as a client-server instance. The README's pitch is that the core API is only four functions, with get_collection, get_or_create_collection and delete_collection available alongside create. The add call is the interesting part: pass documents and Chroma handles tokenisation, embedding and indexing automatically, or pass your own embeddings and skip the built-in model. Metadata is a first-class argument on both add and query, with a where clause for metadata equality filters and a where_document clause for full-text containment inside the document text, and query returns the n nearest results for query_texts. On top of the open-source project sits Chroma Cloud, a hosted service described as serverless vector, hybrid and full-text search with a free credits entry point.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it removes is how many decisions you make before the first retrieval works. Most vector stores make you choose an embedding model, decide dimensionality, manage an index type and write a collection lifecycle before anything returns. Chroma collapses that: give it documents and it tokenises, embeds and indexes them, which means the first useful query is three lines rather than a configuration exercise. Keeping that ergonomics while remaining a real server is the design bet, and the where/where_document filter pair is the detail that matters later, because unfiltered nearest-neighbour search is rarely what a RAG system should ship.</p>
+<h2>Architecture</h2>
+<p>The client owns the small API surface: create a client, create a collection, add documents with metadata and ids, and query with query_texts, n_results and optional filters. On add, the default path runs the embedding function over the text, produces vectors, and writes them into the collection's index along with the document and its metadata; supplying your own embeddings bypasses the built-in model entirely, which is the escape hatch for teams with a specific embedding requirement. Query executes a nearest-neighbour search over the collection and then applies the where metadata filter and the where_document containment filter, either of which can be omitted. Collections are the unit of organisation, with get, get_or_create and delete operations for lifecycle. The architecture has two deployment shapes: an in-process client for prototyping, which the README recommends because persistence can be added, and a client-server mode started with a run command against a database path, which is the production-shaped one. Chroma Cloud is the hosted equivalent with serverless vector, hybrid and full-text search.</p>
+<h2>Ecosystem Position</h2>
+<p>Chroma competes with the other vector databases in content/projects/data-and-retrieval, and the differentiator is the developer ergonomics: four functions and automatic embedding versus a collection lifecycle and an index configuration you own. It overlaps with Qdrant and the embedded stores on the same workload, where the honest boundary is operational maturity and scaling rather than retrieval capability, since both do filtered nearest-neighbour search. It is not a full-text search engine, so it meets the search-engine entries in content/projects/data-ingestion only at the hosted tier, where hybrid and full-text search are named. Against a retrieval framework in content/projects/framework, Chroma is the store rather than the pipeline: you would use both, with the framework doing chunking and prompting and Chroma holding the vectors.</p>
+<h2>Getting Started</h2>
+<p>Install the client and go from an in-process database to a query in a few lines:</p>
+<pre><code class="language-bash">pip install chromadb
+# for client-server mode instead: chroma run --path /chroma_db_path
+</code></pre>
+<pre><code class="language-python">import chromadb
+
+client = chromadb.Client()
+collection = client.create_collection("all-my-documents")
+collection.add(
+    documents=["This is document1", "This is document2"],
+    metadatas=[{"source": "notion"}, {"source": "google-docs"}],
+    ids=["doc1", "doc2"],
+)
+results = collection.query(query_texts=["What changed?"], n_results=2,
+                           where={"source": "notion"})
+</code></pre>
+<p>The README links a Google Colab that runs the same snippet, and Chroma Cloud has a separate signup path if you would rather not operate the server.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>RAG prototyping: stand up a working vector search in minutes, then swap the in-process client for a server deployment when the workload is real.</li>
+<li>Filtered retrieval: use the where metadata filter or where_document containment filter to restrict results by source or by text present in the document.</li>
+<li>Bring your own embeddings: supply precomputed vectors to add so an existing embedding pipeline stays authoritative and Chroma only handles storage and search.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Extremely small API surface, four functions, with get_or_create and delete available, so the concept count is genuinely low.</li>
+<li>Automatic tokenisation, embedding and indexing on add, with a documented path to supply your own vectors instead.</li>
+<li>Metadata filtering and full-text document containment in the query path, which most prototypes skip and most RAG systems need.</li>
+<li>Two deployment shapes, an in-process client and a client-server mode, plus a hosted cloud tier with hybrid and full-text search.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The in-process client is framed as being for easy prototyping, so the production shape is the server deployment and the operational work that comes with it, and the scaling story in the README belongs to the hosted cloud rather than the open-source project. Automatic embedding is convenient and a trap at the same time: it means the default path chooses a model for you, and switching models later means re-embedding everything you have added. Chroma is a vector store, not a search engine, so lexical and hybrid retrieval beyond the where_document filter is not what it is for. Chroma Cloud is a separate commercial product with its own pricing, and the license field on the repository should be confirmed rather than assumed.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the default vector store entry for content/projects/data-and-retrieval and the storage layer the retrieval frameworks in content/projects/framework expect to be handed. Compare it against the other vector databases in the same phase on operational maturity rather than on API shape, and against the search engines in content/projects/data-ingestion when lexical or hybrid retrieval is the actual requirement. The ingestion entries in the same phase supply the chunking and extraction that produces the documents you add. For hosted search at scale, the Chroma Cloud tier overlaps the managed options rather than replacing the self-hosted vector databases.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/chroma-core/chroma" rel="noopener noreferrer nofollow" target="_blank">GitHub — chroma-core/chroma</a></li>
+<li><a href="https://docs.trychroma.com" rel="noopener noreferrer nofollow" target="_blank">Documentation — docs.trychroma.com</a></li>
+<li><a href="https://trychroma.com/signup" rel="noopener noreferrer nofollow" target="_blank">Chroma Cloud signup</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

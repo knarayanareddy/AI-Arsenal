@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects · AI Arsenal</title>
+    <meta name="description" content="571 Projects entries in the AI Arsenal catalogue." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projects · AI Arsenal">
+    <meta property="og:description" content="571 Projects entries in the AI Arsenal catalogue.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Projects</h1><p class="ssg-lede">571 Projects entries in the AI Arsenal catalogue.</p><ul class="ssg-list"><li><a href="2fastlabs-agent-squad/">agent-squad</a> — Multi-agent framework that routes requests across specialised agents with per-agent model selection</li>
+<li><a href="567-labs-instructor/">instructor</a> — Library that constrains LLM output to a Pydantic model, validating and retrying until it parses</li>
+<li><a href="9router/">9router</a> — Local OpenAI-compatible proxy that tiers provider calls and rewrites tool_result payloads before forwarding them upstream</li>
+<li><a href="a2ui/">A2UI</a> — Open generative-UI protocol and renderers that let agents stream native interface layouts instead of text-only replies</li>
+<li><a href="aaif-goose-goose/">goose</a> — Apache-2.0 Rust agent that installs dependencies, edits files, and runs commands locally, extended through provider-agnostic MCP tools</li>
+<li><a href="agensh/">Agensh</a> — Microsoft research harness for self-organized multi-agent work that scales to 1,024 agents with shared workspace, messaging, and context</li>
+<li><a href="agent-browser/">Agent Browser</a> — Native Rust browser-automation CLI for AI agents that returns compact accessibility snapshots with element refs</li>
+<li><a href="agent-desktop/">Agent Desktop</a> — Computer-use CLI and C library that exposes desktop-app accessibility trees to AI agents without screenshot matching</li>
+<li><a href="agent-lightning/">Agent Lightning</a> — Microsoft's roughly 3,500-line agentic RL framework that inserts a proxy between your agent and its model so a real harness can be trained without modification</li>
+<li><a href="agent-memory-techniques/">Agent_Memory_Techniques</a> — Thirty executable notebooks that rebuild one chat assistant on progressively richer memory backends, then score them against the LoCoMo benchmark</li>
+<li><a href="agent-rules-books/">agent-rules-books</a> — AGENTS.md rule sets distilled from Clean Code, Clean Architecture, DDD, and DDIA, each shipped in mini, nano, and full sizes</li>
+<li><a href="agent-s/">Agent S</a> — Open-source computer-use agent framework that operates desktop and web apps, with a private on-device model mode</li>
+<li><a href="agenta/">Agenta</a> — Self-hostable workspace where you build agents by chatting with them, then share them with a team and run them in the background on schedules or events</li>
+<li><a href="agentic-radar/">Agentic Radar</a> — Security scanner and visualizer for LLM agent workflows that scans, hardens prompts, and tests for vulnerabilities</li>
+<li><a href="agenticseek/">agenticSeek</a> — Self-hosted Python agent that routes browsing, coding and planning work to a local Ollama or LM Studio model through a bundled SearXNG instance</li>
+<li><a href="agents-best-practices/">agents-best-practices</a> — A provider-neutral Agent Skill covering harness design, permission ladders, typed tool contracts, and production-readiness audits</li>
+<li><a href="agentscope/">AgentScope</a> — Apache-2.0 agent framework pairing composable SDK building blocks with a batteries-included FastAPI agent service, web UI, channels and scheduling</li>
+<li><a href="aibrix/">AIBrix</a> — Cloud-native control plane from the vLLM project for deploying, routing, autoscaling and serving LLM inference on Kubernetes</li>
+<li><a href="aimhubio-aim/">aim</a> — Self-hostable experiment tracker with a fast comparison UI, a terminal client for diffing runs, and RocksDB-backed metric storage</li>
+<li><a href="aionui/">AionUi</a> — Electron desktop client that drives dozens of external CLI coding agents plus a bundled Office-document agent behind one visual workspace</li>
+<li><a href="airllm/">airllm</a> — Runs 70B-plus checkpoints by streaming transformer layers from host RAM into a few GB of VRAM instead of quantizing weights</li>
+<li><a href="airunner/">airunner</a> — PySide6 desktop application bundling a local chat companion and a layered image canvas over llama.cpp and whisper.cpp sidecar processes</li>
+<li><a href="airweave/">Airweave</a> — Archived context-retrieval layer that continuously syncs apps and databases behind one LLM-friendly search API</li>
+<li><a href="aisoc/">AiSOC</a> — A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step</li>
+<li><a href="alignment-handbook/">The Alignment Handbook (Hugging Face)</a> — Hugging Face's reproducible post-training recipes — the exact configs and scripts behind Zephyr-class models for SFT, DPO, and ORPO on open weights</li>
+<li><a href="allenai-dolma/">dolma</a> — Toolkit for generating, annotating, and inspecting OLMo pretraining data, with stage-wise tools and a decontamination pass</li>
+<li><a href="amphion/">Amphion</a> — An open toolkit for audio, music, and speech generation that gathers reproducible implementations of TTS, singing-voice, vocoder, and audio-generation models</li>
+<li><a href="anomalyco-opencode/">opencode</a> — MIT-licensed terminal coding agent in TypeScript that edits files, runs shell commands, and exposes a client/server session protocol</li>
+<li><a href="anthropic-cybersecurity-skills/">Anthropic-Cybersecurity-Skills</a> — Eight hundred eighteen agent skills across thirty-four security domains, each mapped to the frameworks that apply to its type</li>
+<li><a href="antigravity-sdk-python/">antigravity-sdk-python</a> — Google's Python SDK that wraps the Antigravity runtime so one Agent object owns binary discovery, tools, hooks, and policy</li>
+<li><a href="anysearch-mcp-server/">anysearch-mcp-server</a> — An MCP server exposing general and vertical web search, parallel batch queries, and full-page Markdown extraction over one hosted API</li>
+<li><a href="anything-llm/">AnythingLLM</a> — All-in-one local AI workspace for chatting with documents, running agents, and multi-user setups with minimal setup friction</li>
+<li><a href="anythingllm/">AnythingLLM</a> — All-in-one desktop and Docker chat workspace bundling document RAG, agents and multi-user access</li>
+<li><a href="apache-arrow/">Apache Arrow</a> — Apache Software Foundation columnar format, IPC serialization and Flight RPC underpinning in-memory data exchange</li>
+<li><a href="apache-tvm/">tvm</a> — Compiler stack that lowers deep-learning graphs through tensor IR to code for CPUs, GPUs, and accelerators</li>
+<li><a href="arize-ai-openinference/">openinference</a> — OpenTelemetry semantic conventions and instrumentors for generative-AI spans, so LLM calls carry standard attributes regardless of which SDK issued them</li>
+<li><a href="arkflow/">ArkFlow</a> — High-performance Rust stream-processing engine integrating messaging, databases, SQL/DataFusion, and machine-learning model execution</li>
+<li><a href="artex/">ARTEX</a> — Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence</li>
+<li><a href="astrbot/">AstrBot</a> — Python IM-platform bot framework that fronts many LLM providers, a plugin marketplace, MCP servers and a code sandbox behind chat adapters</li>
+<li><a href="atomic-agent/">atomic-agent</a> — TypeScript terminal agent whose control loop runs on a TurboQuant-patched llama.cpp, with SQLite FTS5 memory and Playwright browser control</li>
+<li><a href="attackgen/">attackgen</a> — Generates tailored incident-response exercise scenarios from threat-actor profiles and MITRE ATT&amp;CK or ATLAS technique sets</li>
+<li><a href="audiocraft/">AudioCraft (Meta)</a> — Meta's audio-generation library and open models — MusicGen for text-conditioned music, AudioGen for sound effects, built on the EnCodec codec</li>
+<li><a href="autocve/">AutoCVE</a> — A multi-agent platform that audits source code for reportable vulnerabilities and produces CVE-ready findings with reproduction steps</li>
+<li><a href="autogen/">AutoGen</a> — Microsoft multi-agent framework now maintained as legacy after Agent Framework convergence</li>
+<li><a href="autogluon-autogluon/">autogluon</a> — AutoML that fits, tunes, and ensembles models behind a few lines and returns a fitted predictor</li>
+<li><a href="autogpt/">AutoGPT</a> — Autonomous agent platform and classic agent project for accessible AI automation</li>
+<li><a href="autorag/">AutoRAG</a> — AutoRAG 2.0 self-evolving librarian agent that searches across retrieval methods, opens sources to verify, and curates cited answers</li>
+<li><a href="awesome-japanese-llm/">awesome-japanese-llm</a> — Volunteer-maintained catalogue of Japanese LLMs with per-model context length, pretraining corpus and license columns</li>
+<li><a href="bark/">Bark</a> — A transformer text-to-audio model from Suno that generates speech, non-speech sounds, music, and sound effects from text prompts via GPT-style audio tokens and</li>
+<li><a href="basalt/">Basalt</a> — Local LLM inference engine for NVIDIA Blackwell GPUs with MoE expert offloading and OpenAI/Anthropic-compatible APIs</li>
+<li><a href="basic-memory/">Basic Memory</a> — Local-first Markdown knowledge base and MCP server that lets AI assistants remember and edit notes users can read</li>
+<li><a href="bge-embeddings/">BGE / FlagEmbedding (BAAI)</a> — BAAI's open embedding and reranker family — BGE-M3's dense+sparse+multi-vector retrieval made it the default self-hosted choice for multilingual RAG</li>
+<li><a href="bigcodebench/">BigCodeBench</a> — Code-generation benchmark testing diverse function calls and complex instructions across 139 libraries — the harder successor to HumanEval</li>
+<li><a href="bisheng/">BISHENG</a> — Enterprise LLM devops platform pairing a flowchart workflow canvas with RAG pipelines, agent tools and model management in one console</li>
+<li><a href="blinkdl-rwkv-lm/">RWKV-LM</a> — RNN-architecture language model that trains in parallel and decodes one token at a time with no KV cache</li>
+<li><a href="braintrust/">Braintrust</a> — TypeScript SDK that emits traces, runs scored evals and wraps OpenAI, LangChain, OpenTelemetry and Temporal code for the Braintrust platform</li>
+<li><a href="browser-harness/">browser-harness</a> — Python harness that attaches a coding agent to your real Chrome over an editable CDP websocket and lets the agent write reusable helpers</li>
+<li><a href="browser-use/">Browser Use</a> — Open-source browser agent that drives Chrome for LLM, available as a Python library, a CLI, or hosted cloud browsers</li>
+<li><a href="butterbase/">butterbase</a> — A Postgres-backed backend-as-a-service with auth, storage, functions, an LLM gateway, and an MCP server for agents</li>
+<li><a href="camel-ai/">CAMEL</a> — Apache-2.0 multi-agent research framework with ChatAgent, agent societies, synthetic data generation and benchmark suites for studying agent behaviour at scale</li>
+<li><a href="candle/">Candle</a> — Rust machine-learning framework from Hugging Face built around a small Tensor type with CPU, CUDA, Metal and WASM backends and safetensors-native weight loading</li>
+<li><a href="candle-vllm/">candle-vllm</a> — Rust LLM serving engine on Hugging Face's candle, with an OpenAI-compatible API, Web UI, PagedAttention, continuous batching and TurboQuant KV compression</li>
+<li><a href="catboost-catboost/">catboost</a> — Gradient-boosting library with native categorical features and ordered target statistics</li>
+<li><a href="caveman/">caveman</a> — A prompt-shrinking skill and proxy that rewrites agent output into clipped caveman grammar to cut billed tokens</li>
+<li><a href="chandra-ocr/">Chandra</a> — Document OCR model from Datalab that renders pages to HTML, Markdown or JSON with layout, and runs locally on Hugging Face or against a vLLM server</li>
+<li><a href="chatterbox/">Chatterbox (Resemble AI)</a> — Resemble AI's open-source zero-shot TTS family in sizes from 110M to 500M, covering CPU-real-time Nano, one-step Turbo and 23-language Multilingual V3</li>
+<li><a href="chattts/">ChatTTS</a> — AGPL-3.0 dialogue-oriented TTS from 2noise with token-level prosody control, zero-shot speaker sampling and a streaming audio path</li>
+<li><a href="cherry-studio/">Cherry Studio</a> — AGPL-3.0 Electron desktop client for many LLM providers, with 300+ preset assistants, local Ollama and LM Studio support, MCP and an enterprise tier</li>
+<li><a href="chroma/">Chroma</a> — Developer-focused vector database with a four-function core API, automatic embedding and indexing, and a hosted cloud tier</li>
+<li><a href="cjpais-handy/">Handy</a> — MIT-licensed Rust desktop app for fully offline Whisper-family speech-to-text, built as a Tauri v2 native client</li>
+<li><a href="claude-mem/">claude-mem</a> — Coding-agent memory plugin that records sessions, compresses them, and recalls relevant context in later sessions</li>
+<li><a href="claude-video-vision/">claude-video-vision</a> — Claude Code plugin that gives it ffmpeg-extracted video frames plus timestamped audio transcriptions from Whisper, Gemini or OpenAI</li>
+<li><a href="claw-orchestrator/">Claw Orchestrator</a> — Unified runtime that runs coding-agent CLIs and remote agents as persistent sessions behind one API with shared checks and cost logs</li>
+<li><a href="cleanlab/">cleanlab</a> — Data-centric AI library that finds label errors, duplicates and outliers using your own trained model's predictions</li>
+<li><a href="clickhouse-clickhouse/">ClickHouse</a> — Apache-2.0 columnar OLAP engine with vectorized execution, MergeTree storage, and sub-second scans over event and trace data</li>
+<li><a href="clip/">CLIP (OpenAI)</a> — OpenAI's Contrastive Language-Image Pre-training model, MIT-licensed, aligning image and text encoders into one embedding space for zero-shot classification</li>
+<li><a href="code-graph-rag/">Code-Graph-RAG</a> — Multi-language codebase knowledge-graph RAG with deterministic graph queries, semantic search, AST-safe refactoring, and MCP access</li>
+<li><a href="codeseek/">codeseek</a> — A Rust CLI that indexes seven languages with tree-sitter call graphs plus hybrid dense and sparse search, exposed as MCP tools</li>
+<li><a href="codewhale/">Codewhale</a> — Rust terminal agent that reads a repo, edits files and runs commands on hosted or local models, with fleet mode for multi-agent work</li>
+<li><a href="codexpro/">codexpro</a> — Local MCP server that hands a ChatGPT session bounded access to repositories you explicitly allow, over a local tunnel</li>
+<li><a href="cognee/">Cognee</a> — Memory platform that turns documents, code and conversations into a self-hosted knowledge graph agents can query</li>
+<li><a href="cognita/">Cognita</a> — Archived RAG platform from TrueFoundry that wraps LangChain and LlamaIndex into a modular, API-driven, UI-configurable production structure</li>
+<li><a href="colossalai/">Colossal-AI (HPC-AI Tech)</a> — Large-model training system bundling tensor, pipeline, and sequence parallelism plus ZeRO/offload behind one API for training past single-GPU memory</li>
+<li><a href="comfy-org-comfyui/">ComfyUI</a> — GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay</li>
+<li><a href="comfyui/">ComfyUI</a> — Node-graph engine for visual generative AI: the standard open-source interface for building diffusion and video-generation pipelines</li>
+<li><a href="command-r-plus/">Command R+</a> — Cohere model family oriented toward enterprise RAG, tool use, and multilingual workflows</li>
+<li><a href="conductor-oss-conductor/">conductor</a> — Apache-2.0 Java workflow engine giving long-running agent and microservice tasks durable retries, timers, and human steps</li>
+<li><a href="context-mode/">Context Mode</a> — Local plugin for coding agents that keeps large tool output out of the context window and reduces transcript size</li>
+<li><a href="context7/">Context7</a> — Up-to-date code documentation platform for LLMs and AI coding editors through retrieval and MCP access</li>
+<li><a href="continue/">Continue</a> — Open-source coding agent shipped as a CLI, VS Code extension and JetBrains plugin, now frozen at a final 2.0.0 release</li>
+<li><a href="copilotkit/">CopilotKit</a> — React/TypeScript frontend framework for building in-app copilots, agent chat, and generative UI, and the reference implementation of the AG-UI protocol</li>
+<li><a href="coqui-tts/">Coqui TTS</a> — A deep-learning toolkit for text-to-speech with dozens of pretrained models, training recipes, and the XTTS multilingual voice-cloning model</li>
+<li><a href="cosyvoice/">CosyVoice</a> — Multilingual text-to-speech model family from Alibaba with zero-shot voice cloning, cross-lingual synthesis, and streaming generation</li>
+<li><a href="cowagent/">CowAgent</a> — Python agent harness with three-tier memory, a knowledge wiki, self-evolution loops and multi-agent teams on any major LLM provider</li>
+<li><a href="coze-loop/">Coze Loop</a> — Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization</li>
+<li><a href="crawl4ai/">Crawl4AI</a> — Open-source crawler that turns any page into LLM-ready Markdown, runnable locally or through a hosted API with MCP</li>
+<li><a href="crewai/">CrewAI</a> — Role-based framework for orchestrating collaborative AI agent crews and flows</li>
+<li><a href="cua/">Cua</a> — Open drivers, virtual-machine fleets, and benchmarks for computer-use agents across macOS, Windows, and Linux</li>
+<li><a href="cvat-ai-cvat/">cvat</a> — Web platform for annotating images, video, and 3D scenes with review workflows, consensus, and AI-assisted labeling</li>
+<li><a href="cve-mcp-server/">cve-mcp-server</a> — A FastMCP server exposing 28 security tools across 24 APIs behind one triage_cve call that computes a composite risk score</li>
+<li><a href="d4vinci-scrapling/">Scrapling</a> — BSD-3-Clause adaptive scraping framework that detects blocking, escalates to a stealth browser, and re-locates selectors when markup shifts</li>
+<li><a href="daft/">Daft</a> — Python-native distributed data engine in Rust that processes images, audio, video and structured data together with LLM and embedding operations</li>
+<li><a href="danielmiessler-fabric/">Fabric</a> — MIT-licensed Go binary that runs named AI patterns against piped text from any shell, with a crowdsourced strategy library</li>
+<li><a href="dao-ailab-flash-attention/">flash-attention</a> — BSD-3-Clause exact-attention kernels that avoid materializing the attention matrix, cutting memory and speeding up sequence length</li>
+<li><a href="dao-code/">dao-code</a> — TypeScript terminal coding agent built around DeepSeek V4's prefix cache, keeping the system prefix and tool table byte-stable</li>
+<li><a href="data-privacy-stack-presidio/">presidio</a> — PII detection and redaction framework with NLP and pattern recognizers plus context-aware scoring</li>
+<li><a href="datachain/">DataChain</a> — Versioned, typed dataset layer over S3, GCS and Azure with local query and an agent-facing knowledge base</li>
+<li><a href="dbt-labs-dbt/">dbt</a> — SQL-first transformation tool that compiles a project of models into a warehouse DAG with tests and lineage</li>
+<li><a href="decepticon/">Decepticon</a> — Open-source autonomous red-team agent with a CLI, Docker Compose stack, Python SDK, and optional attack-chain knowledge graph</li>
+<li><a href="deep-searcher/">DeepSearcher</a> — Deep research agent that searches a private corpus in Milvus and writes a cited report from the retrieved evidence</li>
+<li><a href="deepanalyze/">DeepAnalyze</a> — Agentic LLM research system that runs the full data-science pipeline and writes analyst-grade reports</li>
+<li><a href="deepcode-cli/">deepcode-cli</a> — TypeScript terminal assistant tuned specifically for DeepSeek V4, exposing thinking mode, reasoning effort and agent skills</li>
+<li><a href="deepeval/">DeepEval</a> — A pytest-shaped evaluation framework for LLM apps, with RAG, agent-trajectory and multimodal metrics in one Apache-2.0 Python library</li>
+<li><a href="deeplake/">Deep Lake</a> — Storage format and database for AI holding embeddings, media, text and annotations with vector search, versioning and lineage</li>
+<li><a href="deepseek-harness/">DeepSeek Harness</a> — DeepSeek's open agent harness (dsh): every component — model adapter, tool registry, agent loop — is a replaceable plugin on the Cordis framework</li>
+<li><a href="deepseek-ocr/">DeepSeek-OCR</a> — DeepSeek vision-language OCR model studying optical context compression by encoding long text as compact vision tokens</li>
+<li><a href="deepseek-reasonix/">DeepSeek-Reasonix</a> — Single-binary Go coding agent organised around prefix-cache stability, with plan mode, checkpoints and one engine reachable four ways</li>
+<li><a href="deepseek-v3-r1/">DeepSeek-V3 / R1</a> — DeepSeek open-weight MoE and reasoning model family known for strong cost-performance</li>
+<li><a href="deepseek-vl/">DeepSeek-VL</a> — DeepSeek's open vision-language model family for real-world multimodal understanding, combining a hybrid vision encoder with an LLM for document, chart</li>
+<li><a href="deepspec/">DeepSpec</a> — DeepSeek's full-stack codebase for preparing data, training draft models, and evaluating speculative-decoding acceptance rates</li>
+<li><a href="deer-flow/">DeerFlow</a> — Open-source deep-research multi-agent framework built on LangChain/LangGraph that plans, searches, codes, and synthesizes long-horizon tasks into reports</li>
+<li><a href="deezer-spleeter/">spleeter</a> — MIT-licensed TensorFlow library with pretrained models that split a music mix into vocals, drums, bass, and accompaniment</li>
+<li><a href="detectron2/">Detectron2 (Meta)</a> — Meta's modular library for detection, segmentation, and visual recognition — the reference research platform behind a decade of detection work</li>
+<li><a href="dia-tts/">Dia</a> — A 1.6B-parameter open dialogue text-to-speech model from Nari Labs that generates multi-speaker conversational audio, including non-verbal cues</li>
+<li><a href="dify/">Dify</a> — Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API</li>
+<li><a href="dmlc-xgboost/">xgboost</a> — Apache-2.0 gradient-boosted decision tree library with a scikit-learn API, GPU support, and distributed training</li>
+<li><a href="docext/">docext</a> — On-premises document toolkit using vision-language models for image-to-markdown conversion, key information extraction, and IDP benchmarking</li>
+<li><a href="docling/">Docling</a> — IBM-originated document parser producing a unified DoclingDocument with layout, tables, formulas and OCR</li>
+<li><a href="dspy/">DSPy</a> — A framework for programming and optimizing language model pipelines</li>
+<li><a href="duckdb/">DuckDB</a> — In-process analytical SQL engine that queries Parquet and CSV files directly from the FROM clause</li>
+<li><a href="dynamo/">NVIDIA Dynamo</a> — Datacenter-scale distributed inference serving framework for large language and multimodal models</li>
+<li><a href="easyocr/">EasyOCR</a> — Ready-to-use Python OCR package with 80-plus supported languages, a Gradio web demo, and a simple reader API</li>
+<li><a href="ecc/">ECC</a> — MIT-licensed harness layer installing 68 agents, 286 skills, hooks, memory and AgentShield scanning into Claude Code, Codex and others</li>
+<li><a href="emotivoice/">EmotiVoice</a> — A multi-voice, prompt-controlled text-to-speech engine from NetEase Youdao that synthesizes English and Chinese speech with explicit emotion control via style</li>
+<li><a href="enricoros-big-agi/">big-AGI</a> — Browser-and-server AI workbench bundling multi-provider chat, personas, image generation, voice, and sandboxed code execution behind one local interface</li>
+<li><a href="eosphoros-ai-db-gpt/">DB-GPT</a> — Agentic data platform connecting LLMs to enterprise databases via text-to-SQL, RAG, and multi-agent roles</li>
+<li><a href="espnet/">ESPnet</a> — An end-to-end speech-processing toolkit covering ASR, TTS, speech translation, and enhancement, with Kaldi-style data pipelines and PyTorch models</li>
+<li><a href="evalplus-evalplus/">evalplus</a> — Hardened successor to HumanEval and MBPP that adds far more test inputs to catch solutions passing weak tests</li>
+<li><a href="exllamav2/">ExLlamaV2</a> — Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI</li>
+<li><a href="exo/">exo (exo-explore)</a> — Clusters your everyday devices — phones, laptops, desktops — into one inference pool, sharding a model too big for any single machine</li>
+<li><a href="explosion-spacy/">spaCy</a> — MIT-licensed industrial NLP library with Cython pipelines for tokenization, tagging, NER, parsing, and entity linking</li>
+<li><a href="f5-tts/">F5-TTS</a> — Flow-matching open TTS with zero-shot voice cloning from seconds of reference audio — the fully non-autoregressive design that made open cloning fast and simple</li>
+<li><a href="facebook-mmf/">MMF</a> — Facebook AI Research's modular PyTorch framework for vision-and-language multimodal research, with datasets, pretrained models, and reproducible task pipelines</li>
+<li><a href="facebookresearch-dinov2/">dinov2</a> — Self-supervised vision foundation model whose ViT backbones are the default feature extractor when no labels exist</li>
+<li><a href="falcon-3/">Falcon 3</a> — TII open model family with compact 1B to 10B text-only variants for local deployment</li>
+<li><a href="fara/">Fara</a> — Microsoft's Fara-7B multimodal agentic model for computer use, with browser-task training and the WebTailBench benchmark</li>
+<li><a href="farama-foundation-gymnasium/">Gymnasium</a> — Standard API for reinforcement-learning environments with spaces, vectorisation, and a curated env registry</li>
+<li><a href="faster-whisper/">faster-whisper</a> — Whisper reimplemented on CTranslate2 — up to 4x faster transcription than openai/whisper at equal accuracy, with int8 quantization for CPU and modest GPUs</li>
+<li><a href="fastgpt/">FastGPT</a> — Knowledge-base and visual workflow platform for LLM apps with RAG retrieval, data processing and Flow orchestration</li>
+<li><a href="fastvideo/">FastVideo</a> — A unified inference and post-training framework for accelerating video-generation models via techniques like sliding-tile attention and distillation</li>
+<li><a href="feast-dev-feast/">feast</a> — Declarative feature definitions in a registry, materialized offline for training and materialized online for low-latency serving reads</li>
+<li><a href="feynman/">Feynman</a> — Open-source terminal research agent for planned investigations, literature reviews, paper audits, and citation checks</li>
+<li><a href="finsight-ai/">FinSight-AI</a> — A Spring Boot equity-research workspace with recoverable workflows, snapshot-bound reports, and hybrid pgvector retrieval</li>
+<li><a href="firecrawl/">Firecrawl</a> — Web data API with search, scrape, crawl and map endpoints, AGPL-licensed and also sold as a hosted service</li>
+<li><a href="fish-speech/">Fish Speech</a> — An open text-to-speech model family using a dual autoregressive transformer over grouped audio tokens with the Firefly neural codec for fast</li>
+<li><a href="flashinfer-ai-flashinfer/">flashinfer</a> — JIT-compiled CUDA kernels for attention, sampling, and quantization, dispatched to by high-throughput LLM serving engines</li>
+<li><a href="flashrag/">FlashRAG</a> — Python toolkit for modular RAG research with retrievers, rerankers, generators, datasets, and benchmark pipelines</li>
+<li><a href="flue/">flue</a> — A TypeScript agent harness where an agent is a function that composes its own model, sandbox, skills, tools, and durability</li>
+<li><a href="flux/">FLUX (Black Forest Labs)</a> — Black Forest Labs' rectified-flow image generation family — FLUX.1 [dev]/[schnell] set the open-weights quality bar after Stable Diffusion's momentum stalled</li>
+<li><a href="flyte/">Flyte</a> — Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced</li>
+<li><a href="freefall/">Freefall</a> — Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model</li>
+<li><a href="funasr/">FunASR</a> — An industrial speech-recognition toolkit from Alibaba DAMO offering ASR, VAD, punctuation, diarization</li>
+<li><a href="future-agi/">Future AGI</a> — Open-source platform for tracing, evaluating, simulating, and improving AI agents with datasets, gateway, and guardrails</li>
+<li><a href="future-agi-omega/">Omega</a> — TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops</li>
+<li><a href="gemini-skills/">Gemini API Skills</a> — Library of agent skills for the Gemini API, SDK, and model interactions that installs into coding agents and skills CLIs</li>
+<li><a href="gemma/">Gemma</a> — The 2024 Gemma 1 and Gemma 2 open-weight checkpoints (2B-27B, 8K context, text-only) that precede Gemma 3 and Gemma 4</li>
+<li><a href="gemma-3/">Gemma 3</a> — Google open model family with efficient text and multimodal variants for local and hosted use</li>
+<li><a href="genai-processors/">GenAI Processors</a> — Lightweight Python library from Google for building asynchronous, streaming, multimodal content-processing pipelines around Gemini and other models</li>
+<li><a href="genkit/">Genkit</a> — Open-source framework for building AI applications and agents in JavaScript, Go, and Python</li>
+<li><a href="ggml-org-ggml/">ggml</a> — C tensor library with a build-graph execution model, providing quantized matmul kernels for local inference</li>
+<li><a href="gini-agent/">gini-agent</a> — Bun-runtime personal agent whose gateway is the system of record, serving web, CLI, mobile, MCP and messaging clients over one API contract</li>
+<li><a href="gllm/">gLLM</a> — Research-grade serving engine combining paged attention, chunked prefill and composable tensor, expert and pipeline parallelism</li>
+<li><a href="glm-4/">GLM-4 / GLM-4.5</a> — Zhipu AI's open-weights model family unifying reasoning, coding, and agentic capability, with MoE flagships and strong small dense variants</li>
+<li><a href="glm-5/">GLM-5</a> — Z.ai's open-weight GLM-5 series for long-horizon agentic coding, with 1M-token context and sparse-attention IndexShare</li>
+<li><a href="glm-ocr/">GLM-OCR</a> — Compact 0.9B multimodal OCR model from Z.ai (Zhipu) for complex document understanding, built on GLM-V</li>
+<li><a href="google-adk/">Google ADK</a> — Google code-first Python toolkit for building, evaluating, and deploying AI agents</li>
+<li><a href="google-ai-edge-mediapipe/">mediapipe</a> — Apache-2.0 cross-platform pipeline for live media shipping ready-made face, hand, pose, and segmentation graphs that run on-device</li>
+<li><a href="google-brax/">brax</a> — Massively parallel rigid-body simulation library where entire environments are vmapped and jitted on TPU or GPU</li>
+<li><a href="google-deepmind-alphafold3/">alphafold3</a> — AlphaFold 3 inference pipeline for biomolecular complex structure and interaction prediction</li>
+<li><a href="google-flax/">flax</a> — JAX neural network library whose Linen and nnx module systems keep parameters as explicit pytrees for jit-compatible training</li>
+<li><a href="google-research-scenic/">scenic</a> — JAX vision research library that expresses data loading, model, loss, and metrics as whole composable functions rather than mutable modules</li>
+<li><a href="gpt-engineer/">GPT Engineer</a> — Archived Python CLI that specified software in natural language and let a model write and execute it</li>
+<li><a href="gpt-neox/">GPT-NeoX</a> — EleutherAI's library for large-scale model-parallel autoregressive transformer training on GPUs, built on Megatron and DeepSpeed</li>
+<li><a href="gpt-oss/">gpt-oss</a> — OpenAI open-weight language models for reasoning, agentic tasks, and developer applications</li>
+<li><a href="gpt-researcher/">GPT Researcher</a> — Autonomous research agent that plans questions, fans out parallel scrapers, and publishes a cited report from web or local sources</li>
+<li><a href="gpt-sovits/">GPT-SoVITS</a> — Few-shot voice cloning and TTS toolkit that clones a voice from ~1 minute of audio, with WebUI for data prep, training, and inference</li>
+<li><a href="gptcache/">GPTCache</a> — A semantic cache for LLM applications that stores past query embeddings and responses to serve similar future queries from cache, cutting API cost and latency</li>
+<li><a href="graphiti/">Graphiti</a> — Framework for temporal knowledge graphs that track how facts change over time with provenance, incremental updates and hybrid retrieval</li>
+<li><a href="graphrag/">GraphRAG</a> — Microsoft's knowledge-graph RAG — LLM-extracted entity graphs with hierarchical community summaries that answer global questions vector RAG can't</li>
+<li><a href="grounding-dino/">Grounding DINO</a> — An open-set object detector that localizes arbitrary objects from free-text prompts by fusing language and vision in a DINO-style detection transformer</li>
+<li><a href="h2o-llmstudio/">H2O LLM Studio</a> — A framework and no-code GUI from H2O.ai for fine-tuning LLMs, supporting LoRA/QLoRA, RLHF/DPO, and experiment tracking without writing training code</li>
+<li><a href="h2oai-h2o-3/">h2o-3</a> — Distributed ML platform spanning AutoML, GLM, GBM, and model serving across data frames and Spark</li>
+<li><a href="harness-anything/">harness-anything</a> — Windows-only Python toolset driving WPS, Microsoft Office, Zotero, Illustrator and Photoshop through 47 CLI commands over COM automation</li>
+<li><a href="harness2/">Harness²</a> — Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed</li>
+<li><a href="haru/">Haru</a> — Low-latency multilingual full-duplex spoken dialogue model that listens and speaks simultaneously</li>
+<li><a href="haystack/">Haystack</a> — Modular framework for production search, RAG, agents, routing, and generation pipelines</li>
+<li><a href="helicone/">Helicone</a> — Apache-2.0 AI gateway plus observability: one base-URL change covers 100+ providers with routing, fallbacks, cost tracking and sessions</li>
+<li><a href="hermes-agent/">Hermes Agent</a> — Nous Research's self-improving personal agent with a TUI, messaging gateway, skill authoring and seven terminal backends</li>
+<li><a href="hf-diffusers/">Hugging Face Diffusers</a> — The de facto Python library for diffusion models, providing pipelines, schedulers, and model components for image, video, and audio generation in PyTorch</li>
+<li><a href="hf-optimum/">Hugging Face Optimum</a> — Hugging Face's extension of Transformers that accelerates training and inference on specialized hardware via ONNX Runtime, TensorRT, OpenVINO</li>
+<li><a href="hf-tokenizers/">Hugging Face Tokenizers</a> — Hugging Face's fast Rust-backed tokenizers library for training and running BPE, WordPiece, and Unigram tokenizers with full alignment tracking</li>
+<li><a href="hindsight/">Hindsight</a> — Agent memory system focused on learning from experience with retain, recall, and reflect operations and self-hosted or cloud modes</li>
+<li><a href="hive/">hive</a> — Python agent harness where a Queen agent loop spawns worker clones coordinated through a shared ledger, with crash-safe park and resume</li>
+<li><a href="hiyouga-llamafactory/">LlamaFactory</a> — Apache-2.0 fine-tuning workbench covering 100+ LLM and VLM families behind one YAML config for LoRA, QLoRA, and RLHF</li>
+<li><a href="huggingface-datasets/">datasets</a> — Loads, caches, and streams Hugging Face Hub corpora as Arrow-backed map-style or iterable datasets</li>
+<li><a href="huggingface-evaluate/">evaluate</a> — A metrics registry where each metric declares the columns it needs, so a score is computed the same way in every project that uses it</li>
+<li><a href="huggingface-huggingface-hub/">huggingface_hub</a> — Official Python client and CLI for the Hugging Face Hub, covering download, upload, cache management, and repo operations</li>
+<li><a href="huggingface-lerobot/">lerobot</a> — Apache-2.0 robotics learning stack standardizing datasets, policies, and evaluation so imitation learning transfers across robot hardware</li>
+<li><a href="huggingface-pytorch-image-models/">pytorch-image-models</a> — Apache-2.0 collection of PyTorch image encoders with matched training, validation, and ONNX export scripts for fair comparison</li>
+<li><a href="huggingface-sentence-transformers/">sentence-transformers</a> — Wraps hundreds of embedding, cross-encoder, and sparse retrieval checkpoints behind one encode API</li>
+<li><a href="huggingface-transformers/">transformers</a> — Apache-2.0 model-definition layer exposing one AutoModel API over thousands of text, vision, audio, and multimodal checkpoints</li>
+<li><a href="huggingface-transformers-js/">transformers.js</a> — Runs Transformer models in browsers and Node with ONNX Runtime Web, WebGPU, and WASM backends</li>
+<li><a href="huginn-huginn/">huginn</a> — MIT-licensed Ruby event-driven platform where agents watch sites, feeds, files, and webhooks and react on a schedule</li>
+<li><a href="hunyuan3d-2/">Hunyuan3D-2</a> — Tencent's open model for generating high-resolution textured 3D assets from images or text using a two-stage shape-then-texture diffusion pipeline</li>
+<li><a href="hunyuanvideo/">HunyuanVideo</a> — Tencent's large open text-to-video generation model with a diffusion-transformer backbone and a 3D VAE, targeting cinematic-quality clips</li>
+<li><a href="ifixai/">iFixAi</a> — Independent auditor for AI agents that simulates a workday, sends policy-challenging requests, and grades every response</li>
+<li><a href="ii-agent/">ii-agent</a> — Apache-2.0 agent framework and web app for building apps, slides, storybooks and research briefs, out of beta with BYOK model config</li>
+<li><a href="illuin-tech-colpali/">colpali</a> — Vision-language retrieval models that index document page images directly with one embedding per image patch instead of OCR text</li>
+<li><a href="index-tts/">IndexTTS</a> — An industrial-grade controllable zero-shot text-to-speech system from Bilibili, designed for efficient</li>
+<li><a href="inferrax/">Inferrax</a> — Independent Rust and Metal LLM inference engine for Apple Silicon that hosts large MoE models with bounded selective residency</li>
+<li><a href="infiniflow-infinity/">infinity</a> — C++ database that runs dense, sparse, tensor, and full-text search plus relational filtering in a single engine over one table</li>
+<li><a href="insforge/">InsForge</a> — Backend-as-a-service that exposes Postgres, auth, storage and edge functions to coding agents over MCP</li>
+<li><a href="internlm-internlm/">InternLM</a> — Shanghai AI Laboratory's bilingual model family, shipping InternLM, InternLM2, InternLM2.5, and InternLM3 weights alongside training and RLHF code</li>
+<li><a href="internvideo/">InternVideo</a> — Open-source family of video foundation models and datasets from OpenGVLab for video understanding, retrieval, and multimodal tasks</li>
+<li><a href="invoke-ai-invokeai/">InvokeAI</a> — Apache-2.0 creative engine for Stable Diffusion with a managed asset database, board, and metadata stored per generation</li>
+<li><a href="janus/">Janus</a> — DeepSeek's unified multimodal model that decouples visual understanding from generation, letting one model both interpret images and generate them</li>
+<li><a href="jax-ml-jax/">jax</a> — Apache-2.0 composable array framework whose jit, grad, vmap, and pmap transformations differentiate and compile Python programs</li>
+<li><a href="jina-serve/">Jina-serve</a> — A cloud-native framework for building and serving multimodal AI services and pipelines as scalable microservices with gRPC/HTTP/WebSocket APIs and Kubernetes</li>
+<li><a href="jingyaogong-minimind/">minimind</a> — Apache-2.0 minimal LLM codebase that pretrains and instruction-tunes a 64M-parameter model on one consumer GPU in roughly two hours</li>
+<li><a href="kagent-dev-kagent/">kagent</a> — Kubernetes-native platform that runs AI agents as cluster workloads with declared tools, scheduled tasks, and event-driven triggers</li>
+<li><a href="karpathy-micrograd/">micrograd</a> — Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines</li>
+<li><a href="karpathy-nanochat/">nanochat</a> — MIT-licensed single-GPU recipe that pretrains, midtrains, and instruction-tunes a small chat model end to end in one repository</li>
+<li><a href="kedro/">Kedro</a> — A Python framework that applies software-engineering best practices to data science, structuring reproducible, maintainable</li>
+<li><a href="kestra-io-kestra/">kestra</a> — Apache-2.0 Java orchestration platform with event-driven triggers, durable execution, and a UI for data and AI pipelines</li>
+<li><a href="khoj/">Khoj</a> — Self-hostable personal AI that searches your documents and the web, answers with citations, and runs scheduled automations from any surface</li>
+<li><a href="kiln/">Kiln</a> — A desktop and library toolkit to build, evaluate, and optimize AI systems, covering evals, synthetic data, fine-tuning, RAG</li>
+<li><a href="kilocode/">Kilo Code</a> — IDE-based agentic coding platform shipped as a VS Code and JetBrains extension with a model-agnostic gateway</li>
+<li><a href="kimi-k2/">Kimi K2</a> — Moonshot AI's trillion-parameter open-weights MoE model optimized for agentic tool use and coding, with 32B active parameters</li>
+<li><a href="kokoro/">Kokoro TTS</a> — 82M-parameter open TTS that punches far above its size — Apache-2.0 weights, near-instant CPU-capable synthesis, and browser/edge deployment via ONNX</li>
+<li><a href="kornia-kornia/">kornia</a> — Differentiable geometric computer-vision library of batched PyTorch operators for warps, homographies, and pose</li>
+<li><a href="ktransformers/">KTransformers</a> — CPU/GPU heterogeneous inference for giant MoE models — experts on CPU with AMX kernels, attention on GPU, running DeepSeek-class models on desktops</li>
+<li><a href="ktx/">ktx</a> — An executable context layer that ingests warehouse metadata and company docs, then serves approved metrics as read-only SQL to agents</li>
+<li><a href="lancedb/">LanceDB</a> — Embedded multimodal lakehouse on the Lance columnar format, with vector, full-text and SQL search in one engine</li>
+<li><a href="langchain/">LangChain</a> — The Python (and JS) framework that standardised LLM component interfaces — now positioned as an agent-engineering layer above LangGraph</li>
+<li><a href="langchain4j/">LangChain4j</a> — An idiomatic Java library for building LLM applications on the JVM, with a unified API over providers and vector stores plus tool calling, MCP, agents, and RAG</li>
+<li><a href="langextract/">LangExtract</a> — Python library for grounded structured extraction from unstructured text with source spans and visualization</li>
+<li><a href="langfuse/">Langfuse</a> — Open-source LLM observability platform for traces, evals, prompts, metrics, and datasets</li>
+<li><a href="langgraph/">LangGraph</a> — Graph-based framework for building stateful, durable LLM agents and workflows</li>
+<li><a href="langmem/">LangMem</a> — LangChain library for extracting and managing long-term agent memory and refining prompts from interactions over time</li>
+<li><a href="langsmith-platform/">LangSmith</a> — LangChain's observability, evaluation, prompt and agent-deployment platform — cloud by default, self-hosted on the enterprise plan</li>
+<li><a href="latex-ocr/">LaTeX-OCR (pix2tex)</a> — A vision-transformer model that converts images of mathematical equations into LaTeX code, with CLI, GUI, and API interfaces</li>
+<li><a href="leann/">LEANN</a> — Vector index that recomputes embeddings on demand, claiming 97 percent storage savings without accuracy loss</li>
+<li><a href="learn-claude-code/">learn-claude-code</a> — A from-scratch teaching build of a coding-agent harness, arguing that agency comes from training and the harness is the vehicle</li>
+<li><a href="leon/">Leon</a> — TypeScript and Python personal assistant with native skills, layered memory and progressive computer use</li>
+<li><a href="librechat/">LibreChat</a> — Self-hostable ChatGPT-style web client with multi-user auth, agents, MCP, skills and a sandboxed code interpreter</li>
+<li><a href="lightagent/">LightAgent</a> — A compact Python agent framework with hooks, durable sessions, graph memory, MCP adapters, and SQLite FTS5 retrieval</li>
+<li><a href="lighteval/">LightEval</a> — Hugging Face's all-in-one LLM evaluation toolkit for running benchmarks across multiple inference backends with reproducible</li>
+<li><a href="lightgbm-org-lightgbm/">LightGBM</a> — Histogram-based gradient boosting library with leaf-wise tree growth and GOSS/EFB sampling, written in C++</li>
+<li><a href="lightllm/">LightLLM</a> — A lightweight, pure-Python LLM inference and serving framework emphasizing scalability and high throughput via token-level scheduling and efficient attention</li>
+<li><a href="lightpanda-io-browser/">browser</a> — AGPL-3.0 headless browser written in Zig that speaks CDP for fast agent navigation without a full rendering engine</li>
+<li><a href="lightrag/">LightRAG</a> — Graph-based RAG that builds an entity/relationship knowledge graph over your corpus and does dual-level (local + global) retrieval</li>
+<li><a href="liteparse/">Liteparse</a> — A fast open-source document parser from LlamaIndex, written in Rust, that converts PDFs and documents into structured, LLM-ready output</li>
+<li><a href="litgpt/">LitGPT</a> — Lightning AI's hackable library of 20+ LLM implementations with recipes to pretrain, fine-tune and deploy at scale</li>
+<li><a href="litserve/">LitServe</a> — Lightning-built serving engine for AI models on top of FastAPI, adding batching, streaming, GPU autoscaling, and multi-model workers with minimal code</li>
+<li><a href="livekit-agents/">LiveKit Agents</a> — Framework for realtime voice and video AI agents that join a LiveKit room as participants</li>
+<li><a href="llama-3/">Llama 3.x</a> — Meta open-weight Llama 3 family for general, multilingual, code, and multimodal applications</li>
+<li><a href="llama-cpp/">llama.cpp</a> — C/C++ inference engine for GGUF models on CPUs, consumer GPUs and Apple silicon, with a unified `llama` CLI and OpenAI-compatible server</li>
+<li><a href="llamafile/">Llamafile</a> — Single-file LLM distribution: llama.cpp plus Cosmopolitan Libc in one executable that runs uninstalled on Windows, macOS, Linux and BSD</li>
+<li><a href="llamaindex/">LlamaIndex</a> — Data framework for building document agents, retrieval pipelines, and production RAG systems</li>
+<li><a href="llamaparse/">LlamaParse</a> — Deprecated SDK repository for LlamaParse, the managed document-parsing and knowledge-agent service</li>
+<li><a href="llava-onevision-2/">LLaVA-OneVision-2</a> — Open 8B vision-language model releasing data, encoders, training code, checkpoints and logs for image, video and spatial tasks</li>
+<li><a href="lllyasviel-fooocus/">Fooocus</a> — GPL-3.0 minimal UI over SDXL and Flux that reduces image generation to prompt, style, aspect ratio, and advanced knobs</li>
+<li><a href="llm-compressor/">LLM Compressor</a> — Library for quantizing, compressing, and optimizing LLMs for production inference with vLLM using compressed-tensors</li>
+<li><a href="llm-d/">llm-d</a> — Kubernetes-native distributed LLM inference framework with routing, disaggregation, and batch-serving components</li>
+<li><a href="lm-sys-fastchat/">FastChat</a> — Apache-2.0 research platform from LMSYS covering model training, multi-backend serving, and the Chatbot Arena evaluation harness</li>
+<li><a href="lmdeploy/">LMDeploy</a> — Toolkit for compressing, deploying, and serving LLMs with TurboMind and PyTorch backends</li>
+<li><a href="lmms-eval/">lmms-eval</a> — Multimodal evaluation toolkit spanning text, image, video, and audio tasks and model adapters</li>
+<li><a href="lobe-chat/">LobeChat (LobeHub)</a> — Self-hostable chat and agent workspace that hires, schedules and reports on a fleet of configured agents</li>
+<li><a href="localai/">LocalAI</a> — Self-hosted drop-in OpenAI API replacement serving text, embeddings, images, and audio from one binary — multiple backends, consumer hardware, no GPU required</li>
+<li><a href="loongforge/">LoongForge</a> — Baidu training framework for LLMs, VLMs, diffusion, and embodied models with configs for 40+ open models and large-scale runs</li>
+<li><a href="loop-engineering/">loop-engineering</a> — Pattern library and npx CLI for running recurring agent loops around a codebase, with autonomy levels, cost tiers and a Loop Ready score</li>
+<li><a href="lora-diffusion/">LoRA for Diffusion (cloneofsimo)</a> — An early, influential implementation of Low-Rank Adaptation for quickly fine-tuning Stable Diffusion, popularizing lightweight, composable diffusion adapters</li>
+<li><a href="ltx-2/">LTX-2</a> — Lightricks' DiT-based synchronized audio-and-video foundation model, released with open weights, a Python package, LoRA training, and an API</li>
+<li><a href="ltx-video/">LTX-Video</a> — Lightricks' open DiT-based video-generation model optimized for real-time, high-resolution text-to-video and image-to-video synthesis on a single GPU</li>
+<li><a href="ludwig/">Ludwig</a> — A declarative, low-code framework for building custom models and fine-tuning LLMs from a YAML config, without writing training code</li>
+<li><a href="lunary/">Lunary</a> — Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC</li>
+<li><a href="maestro/">maestro</a> — Roboflow's fine-tuning toolkit that packages config, data loading and training loops for Florence-2, PaliGemma 2 and Qwen2.5-VL</li>
+<li><a href="magenta-realtime/">Magenta RealTime 2</a> — Google Magenta open-weight model for real-time and offline live-music generation</li>
+<li><a href="marker/">Marker</a> — Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode</li>
+<li><a href="mastra/">Mastra</a> — TypeScript framework for building AI agents, workflows, evals, and application backends</li>
+<li><a href="maxkb/">MaxKB</a> — Open-source knowledge-base agent platform with built-in RAG chunking, a workflow engine and MCP tool use in one Docker image</li>
+<li><a href="mcp-memory-service/">MCP Memory Service</a> — Self-hosted persistent memory service for AI agents with REST API, MCP, OAuth, CLI, and a dashboard</li>
+<li><a href="mcp-servers/">MCP Reference Servers</a> — Reference implementations of Model Context Protocol servers that expose files, search, and APIs to agents</li>
+<li><a href="mcpkernel/">mcpkernel</a> — An MCP and A2A gateway that enforces policy, tracks taint, sandboxes tool calls, and signs audit records with Sigstore attestations</li>
+<li><a href="medusa/">medusa</a> — A single-binary security scanner with over forty thousand patterns targeting AI apps, agents, MCP servers, and leaked credentials</li>
+<li><a href="meetily/">meetily</a> — Tauri desktop app that captures meetings, transcribes locally with Parakeet or Whisper and summarises through Ollama or a hosted provider</li>
+<li><a href="mem-os/">MemOS</a> — Memory operating system for LLM and AI agents that unifies long-term memory storage, retrieval, management, and multimodal memory</li>
+<li><a href="memoryos/">MemoryOS</a> — EMNLP 2025 memory operating system for personalized agents with hierarchical storage and retrieval</li>
+<li><a href="mempalace/">MemPalace</a> — Local-first memory system that stores conversation history verbatim and retrieves it with scoped semantic search</li>
+<li><a href="memvid/">Memvid</a> — Single-file memory layer for agents that packs content, embeddings and search structure into an append-only sequence of Smart Frames</li>
+<li><a href="metaflow/">Metaflow</a> — Netflix's human-centric framework for building and managing real-life ML/AI systems, structuring workflows as DAGs with versioning, scaling to cloud</li>
+<li><a href="metagpt/">MetaGPT</a> — Research framework encoding software-team SOPs as role-based agents that turn a one-line requirement into specs and code; last pushed January 2026</li>
+<li><a href="microsoft-agent-framework/">Microsoft Agent Framework</a> — Microsoft framework for Python and .NET agents, workflows, and production orchestration</li>
+<li><a href="microsoft-diskann/">DiskANN</a> — Disk-based approximate-nearest-neighbour index with filtered search, built for vector collections larger than one machine's memory</li>
+<li><a href="microsoft-mcp-gateway/">Microsoft MCP Gateway</a> — Kubernetes-oriented MCP reverse proxy and control plane for stateless request routing, authorization, and server lifecycle management</li>
+<li><a href="microsoft-nni/">NNI (Neural Network Intelligence)</a> — Microsoft's AutoML toolkit automating hyperparameter tuning, neural architecture search, and model compression across training frameworks and compute</li>
+<li><a href="milvus/">Milvus</a> — Distributed vector database in Go and C++ with HNSW and DiskANN indexes plus a single-binary Lite mode</li>
+<li><a href="mindee-doctr/">doctr</a> — OCR library for documents that pairs a text-detection backend with a recognizer and reconstructs word-level geometry for downstream extraction</li>
+<li><a href="mini-swe-agent/">mini-swe-agent</a> — Deliberately minimal software-engineering agent: bash as the only tool, linear message history, stateless action execution</li>
+<li><a href="minicpm-v/">MiniCPM-V</a> — Efficient open vision-language model series from OpenBMB that runs strong image/video/OCR understanding on-device, including phones</li>
+<li><a href="mirage/">MIRAGE</a> — Family of streaming video models that decide on every frame whether to reply or stay silent</li>
+<li><a href="mistral-models/">Mistral / Mixtral</a> — Mistral open-weight model family including dense and mixture-of-experts language models</li>
+<li><a href="mistral-multimodal-embed/">Mistral Multimodal Embed (Clipstral)</a> — Open-weight 1.24B dual encoder that embeds images, videos, and multilingual text into one shared 1024-dimensional space</li>
+<li><a href="mistral-rs/">mistral.rs</a> — Pure-Rust cross-modality LLM inference server — text, vision, image generation, and speech behind OpenAI-compatible APIs with ISQ in-place quantization</li>
+<li><a href="mistral-vibe/">Mistral Vibe</a> — Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support</li>
+<li><a href="ml-explore-mlx/">mlx</a> — MIT-licensed array framework with a NumPy-like API and lazy evaluation built on Apple silicon's unified memory</li>
+<li><a href="ml-intern/">ml-intern</a> — Retired Hugging Face agent that researched, wrote and shipped ML code, now archived with its CLI and hosted app shut down</li>
+<li><a href="mlc-llm/">MLC LLM</a> — ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops</li>
+<li><a href="mllm/">mllm</a> — C++ multimodal LLM runtime for mobile and edge devices with vision and inference benchmarks</li>
+<li><a href="mlx-audio/">MLX Audio</a> — Speech library for Apple Silicon built on MLX, providing text-to-speech, speech-to-text, and speech-to-speech inference optimized for on-device use</li>
+<li><a href="mlx-tune/">mlx-tune</a> — Apple Silicon MLX fine-tuning toolkit for language, vision, audio, OCR, embedding, SFT, DPO, and GRPO workflows</li>
+<li><a href="mmagic/">MMagic</a> — OpenMMLab's multimodal generative toolbox for AIGC, covering text-to-image, image/video super-resolution, inpainting, matting</li>
+<li><a href="mmdetection/">MMDetection</a> — OpenMMLab's PyTorch object-detection toolbox with modular components and hundreds of reproducible detector/segmentation model implementations and pretrained</li>
+<li><a href="mobileagent/">Mobile-Agent</a> — Alibaba Tongyi Lab's GUI agent family pairing Mobile-Agent orchestration with GUI-Owl vision-language models</li>
+<li><a href="mobilerun/">MobileRun</a> — Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals</li>
+<li><a href="model-optimizer/">NVIDIA Model Optimizer (ModelOpt)</a> — NVIDIA library for quantization, pruning, distillation, NAS, speculative decoding, and sparsity across PyTorch, ONNX, and Hugging Face models</li>
+<li><a href="moshi/">Moshi</a> — Full-duplex speech-to-speech foundation model from Kyutai that listens and speaks simultaneously with low latency, no explicit ASR/TTS pipeline</li>
+<li><a href="moss-tts/">MOSS-TTS</a> — Open-source speech and sound generation model family for expressive, long-form, multi-speaker, and streaming audio</li>
+<li><a href="moss-vl/">MOSS-VL</a> — Open-weight 11B model series for long-form and real-time video understanding built on a unified cross-attention architecture</li>
+<li><a href="mova/">MOVA</a> — An OpenMOSS generative model that denoises video and audio jointly through asymmetric towers joined by cross-attention</li>
+<li><a href="ms-swift/">ms-swift</a> — ModelScope's one-stop fine-tuning framework supporting 600+ LLMs and 300+ multimodal models with SFT, DPO, GRPO and Megatron backends</li>
+<li><a href="mteb/">MTEB</a> — The Massive Text Embedding Benchmark — the standard evaluation suite and leaderboard for embedding and reranker models across 1000+ tasks</li>
+<li><a href="nanobot/">nanobot</a> — Lightweight self-hosted Python agent runtime with WebUI, chat channels, MCP tools, memory and an OpenAI-compatible API in one small core</li>
+<li><a href="nanogpt/">nanoGPT</a> — Karpathy's frozen ~600-line GPT training repository — still the clearest complete implementation of a pretraining loop, superseded for new work by nanochat</li>
+<li><a href="nemo-data-designer/">NeMo Data Designer</a> — Toolkit for generating synthetic data from scratch or seed data with configurable schemas, constraints, and model providers</li>
+<li><a href="nmslib-hnswlib/">hnswlib</a> — Header-only C++ HNSW implementation with Python bindings, tunable memory versus recall, and no server or daemon</li>
+<li><a href="noca/">NVIDIA Open Computer Agent (NOCA)</a> — NVIDIA tool for running computer-use agent experiments across isolated desktops, browsers, and terminals with recorded actions</li>
+<li><a href="nono/">nono</a> — Rust sandbox from the Sigstore team that confines coding agents with least-privilege policy and no daemon or container</li>
+<li><a href="nunchaku/">Nunchaku (SVDQuant)</a> — An inference engine implementing SVDQuant 4-bit quantization for diffusion transformers, absorbing outliers via low-rank components to run big image models on</li>
+<li><a href="nvidia-dali/">DALI</a> — GPU-accelerated data loading and augmentation library whose operator graph and execution engine keep accelerators busy during training and inference</li>
+<li><a href="nvidia-isaac-gr00t/">Isaac-GR00T</a> — Generalist robot foundation model pairing a vision-language-action backbone with synthetic data in Isaac</li>
+<li><a href="nvidia-nemo/">NVIDIA NeMo</a> — NVIDIA's scalable generative-AI framework for building, training, and fine-tuning speech (ASR/TTS), LLM, and multimodal models with GPU-optimized pipelines</li>
+<li><a href="nvidia-nemo-agent-toolkit/">NeMo-Agent-Toolkit</a> — NVIDIA's library for connecting LLMs to tools and data, with profiling, guardrails, and evaluation built into the agent workflow</li>
+<li><a href="nvidia-nemo-speech/">Speech</a> — NVIDIA NeMo speech stack for training and serving ASR, TTS, diarization, and translation models</li>
+<li><a href="nvidia-tensorrt/">TensorRT</a> — NVIDIA inference SDK that fuses and specialises a framework graph into an optimised engine plan for one GPU</li>
+<li><a href="nvidia-transformerengine/">TransformerEngine</a> — NVIDIA library of fused transformer primitives with FP8 and FP4 GEMM paths, low-precision attention, and framework plugin integration</li>
+<li><a href="ocrmypdf/">OCRmyPDF</a> — A command-line tool that adds a searchable OCR text layer to scanned PDFs using Tesseract while preserving the original page images and metadata</li>
+<li><a href="ollama/">Ollama</a> — Local runtime for downloading, running, and serving open-weight models on developer machines</li>
+<li><a href="olmo/">OLMo</a> — AI2's fully-open language model family: weights, training data, code, and checkpoints all released — the reference for reproducible LLM science</li>
+<li><a href="omlx/">oMLX</a> — LLM inference server for Apple Silicon with continuous batching, tiered KV caching, and a macOS menu-bar app</li>
+<li><a href="omnigent/">omnigent</a> — Python meta-harness giving one orchestration, policy and sandboxing layer over Claude Code, Codex, Cursor, OpenCode, Hermes and custom agents</li>
+<li><a href="omnilingual-asr/">Omnilingual ASR</a> — Meta's speech recognition family covering more than 1,600 languages, including zero-shot adaptation to languages with few paired examples</li>
+<li><a href="onnx-onnx/">onnx</a> — Versioned serialization format and operator schema for ML graphs, plus checker and shape-inference tooling</li>
+<li><a href="onnxruntime/">ONNX Runtime</a> — Microsoft's cross-platform inference runtime for the ONNX graph format — one exported model runs on CPU, GPU, mobile, and browser via execution providers</li>
+<li><a href="onyx/">Onyx (formerly Danswer)</a> — Self-hostable enterprise context layer that indexes 50-plus connected apps with permissions preserved</li>
+<li><a href="oobabooga-textgen/">textgen</a> — AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs</li>
+<li><a href="open-autoglm/">Open-AutoGLM</a> — Z.ai's Phone Agent framework that uses AutoGLM, VLM screen perception, planning, and ADB to control Android applications with confirmation and takeover paths</li>
+<li><a href="open-code-review/">Open Code Review</a> — Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments</li>
+<li><a href="open-codex-computer-use/">open-codex-computer-use</a> — MCP server giving Codex, Claude Code and Gemini CLI non-intrusive desktop control through the OS accessibility API</li>
+<li><a href="open-connector/">open-connector</a> — A self-hostable connector gateway exposing 1500-plus SaaS providers and 10000-plus actions through SDK, CLI, MCP, and OpenAPI</li>
+<li><a href="open-design/">Open Design</a> — Local-first collaborative AI design workspace where agents produce prototypes, decks, images, motion graphics, and video</li>
+<li><a href="open-mmlab-mmcv/">mmcv</a> — Vision operator library and config-runner stack that the OpenMMLab detection and segmentation projects are built on</li>
+<li><a href="open-r1/">Open R1 (Hugging Face)</a> — Hugging Face's fully open reproduction of the DeepSeek-R1 reasoning pipeline — scripts and recipes to train reasoning models with GRPO-style RL</li>
+<li><a href="open-sora/">Open-Sora</a> — Open-source text/image-to-video generation model and training pipeline from HPC-AI Tech, aiming for an accessible reproduction of Sora-style video synthesis</li>
+<li><a href="openai-agents-sdk/">OpenAI Agents SDK</a> — Lightweight Python framework for OpenAI-style agents, tools, handoffs, guardrails, and tracing</li>
+<li><a href="openai-swarm/">OpenAI Swarm</a> — OpenAI's educational Python framework built on two primitives: an Agent and a handoff to another agent</li>
+<li><a href="openclaw/">OpenClaw</a> — Self-hosted personal AI agent that runs on your own hardware and reaches you through messaging channels you already use</li>
+<li><a href="opencode/">opencode</a> — Terminal coding agent with a full TUI, provider-agnostic model access, and client/server split</li>
+<li><a href="opencompass/">OpenCompass</a> — LLM evaluation platform that runs 100+ benchmark datasets against local and hosted models under one configuration</li>
+<li><a href="opencv-opencv/">opencv</a> — Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference</li>
+<li><a href="opendataloader-project-opendataloader-pdf/">opendataloader-pdf</a> — Apache-2.0 Java PDF parser producing tagged, structured output for LLM ingestion while also repairing PDFs for accessibility</li>
+<li><a href="openenv/">OpenEnv</a> — Hugging Face's Gymnasium-style interface library for isolated agent environments used in reinforcement-learning post-training and HF Spaces deployment</li>
+<li><a href="opengui/">OpenGUI</a> — Kotlin backend and Android accessibility client that lets a vision-language agent read and operate real Android app interfaces</li>
+<li><a href="openhands/">OpenHands</a> — Self-hosted Agent Canvas that runs OpenHands, Claude Code, Codex or any ACP agent across local, Docker, VM and cloud backends, with Slack/GitHub automations</li>
+<li><a href="openkb/">OpenKB</a> — CLI knowledge-base compiler that turns raw documents into an interlinked LLM-maintained wiki using vectorless PageIndex retrieval</li>
+<li><a href="openlit/">OpenLIT</a> — Apache-2.0, OpenTelemetry-native platform for agent tracing, evals, guardrails, prompt management and GPU cost monitoring</li>
+<li><a href="openllmetry/">OpenLLMetry</a> — OpenTelemetry instrumentation for GenAI and LLM applications from Traceloop</li>
+<li><a href="openmaic/">OpenMAIC</a> — Multi-agent interactive classroom platform that turns lessons into immersive agent-led learning scenarios</li>
+<li><a href="openmontage/">OpenMontage</a> — AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant</li>
+<li><a href="openosint/">OpenOSINT</a> — Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph</li>
+<li><a href="openphone/">OpenPhone</a> — HKUDS phone-agent models plus PhoneCLI, which exposes Android and iOS app actions as callable commands for mobile agents</li>
+<li><a href="openrlhf/">OpenRLHF</a> — High-performance RLHF/RL training framework built on Ray, vLLM and DeepSpeed for PPO, GRPO and DPO at scale</li>
+<li><a href="openscience/">openscience</a> — A local-first research agent with a visible trace, real Python and R kernels, and bundled domain skills across biology and chemistry</li>
+<li><a href="openshell/">OpenShell</a> — NVIDIA's Rust sandboxed runtime for autonomous agents, governed by declarative YAML policies for files, network, and data exfiltration</li>
+<li><a href="opensquilla/">opensquilla</a> — Python microkernel agent whose local SquillaRouter picks the cheapest capable model per turn, with tool compression and one shared runtime</li>
+<li><a href="openviking/">OpenViking</a> — Self-evolving context database that organizes agent knowledge, memory, and skills as an inspectable virtual filesystem</li>
+<li><a href="openvino/">OpenVINO</a> — Intel's open toolkit for optimizing and deploying AI inference across CPUs, integrated GPUs, and NPUs, with model conversion, quantization</li>
+<li><a href="openvoice/">OpenVoice</a> — An instant voice-cloning model from MIT and MyShell that separates tone color from a base speaker, enabling cross-lingual cloning and style control</li>
+<li><a href="opik/">Opik</a> — Open-source Comet platform for LLM tracing, evaluation, prompt optimization, and dashboards</li>
+<li><a href="optuna-optuna/">optuna</a> — Define-by-run hyperparameter optimization with pruning, distributed trials, and a study-based API</li>
+<li><a href="orama/">Orama</a> — A tiny TypeScript search engine and RAG pipeline that runs full-text, vector, and hybrid search in the browser, on the server</li>
+<li><a href="orcareplay/">OrcaReplay</a> — Record, replay, fork, and debug AI agent runs offline, including byte-for-byte replay and model comparison at any step</li>
+<li><a href="orchestrator-ao/">Orchestrator</a> — Local desktop workspace that runs fleets of coding agents with isolated branches, worktrees, review, and CI feedback</li>
+<li><a href="otari/">Otari</a> — Self-hosted AI gateway that routes one endpoint to 40+ providers with virtual keys, budgets, and usage tracking</li>
+<li><a href="oumi/">Oumi</a> — An end-to-end open platform to fine-tune, evaluate, and deploy foundation LLMs and VLMs, spanning data prep, training, evaluation</li>
+<li><a href="paddleocr/">PaddleOCR</a> — Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment</li>
+<li><a href="paddlepaddle-paddledetection/">PaddleDetection</a> — PaddlePaddle object-detection toolkit covering detection, instance segmentation, tracking, and pose</li>
+<li><a href="paddlepaddle-paddlenlp/">PaddleNLP</a> — PaddlePaddle library of pretrained NLP and multimodal models with LLM and SLM training and serving paths</li>
+<li><a href="paddlespeech/">PaddleSpeech</a> — An easy-to-use speech toolkit on PaddlePaddle covering streaming ASR with punctuation, streaming TTS, speaker verification, speech translation</li>
+<li><a href="paddlex/">PaddleX</a> — PaddlePaddle's all-in-one, low-code development toolkit offering ready model pipelines for OCR, vision, time series</li>
+<li><a href="page-agent/">PageAgent</a> — JavaScript in-page GUI agent from Alibaba that controls web interfaces with natural language</li>
+<li><a href="pageindex/">PageIndex</a> — Vectorless, reasoning-based document indexing system for structured retrieval over long documents</li>
+<li><a href="parlor/">parlor</a> — Python FastAPI voice stack giving a browser full-duplex-feel conversation with Gemma 4 via llama.cpp, Kokoro TTS and smart-turn detection</li>
+<li><a href="pathway-llm-app/">Pathway LLM App</a> — Ready-to-run RAG and AI pipeline templates that stay synchronized with live enterprise data sources</li>
+<li><a href="pgvector/">pgvector</a> — PostgreSQL extension for vector similarity search inside an existing relational database</li>
+<li><a href="phi-4/">Phi-4</a> — Microsoft small language model family optimized for efficient reasoning and local-friendly deployment</li>
+<li><a href="phi-cookbook/">Phi Cookbook</a> — Microsoft's Phi course: inference, quantization and fine-tuning recipes for the Phi family across ONNX, MLX, Ollama, NIM and mobile</li>
+<li><a href="phoenix/">Phoenix</a> — Arize Phoenix open-source observability and evaluation platform for LLM, RAG, and agent systems</li>
+<li><a href="photo-agents/">Photo-agents</a> — Python package with a perceive-reason-act loop, layered memory and CDP browser control, shipped with Streamlit, PyQt and IM bot clients</li>
+<li><a href="pinecone-vector-db/">Pinecone</a> — Official Python client for the Pinecone managed vector database, with a schema-declared document index as the current API</li>
+<li><a href="pipecat/">Pipecat</a> — Frame-pipeline framework for building realtime voice agents and multimodal conversational applications</li>
+<li><a href="pipelock/">Pipelock</a> — AI-agent firewall for MCP, A2A, HTTP, and WebSocket egress with exfiltration and SSRF controls</li>
+<li><a href="piper-tts/">Piper</a> — A fast, local neural text-to-speech system optimized for the Raspberry Pi and low-power devices, using VITS-based voices exported to onnxruntime</li>
+<li><a href="pixelrag/">PixelRAG</a> — Renders documents as screenshot tiles and retrieves over the images, with an 8.28M-page Wikipedia index and a pixelbrowse agent skill</li>
+<li><a href="pixeltable/">Pixeltable</a> — Unified multimodal backend for AI data apps with tables, computed columns, media, and model functions</li>
+<li><a href="playwright-mcp/">Playwright MCP</a> — Model Context Protocol server that lets LLM clients automate browsers through Playwright accessibility snapshots</li>
+<li><a href="pocketflow/">PocketFlow</a> — A hundred-line Python LLM framework whose Node, Flow, and nested-Flow primitives express multi-agent, RAG, and workflow patterns</li>
+<li><a href="polars/">Polars</a> — A fast, multi-threaded DataFrame library in Rust with a lazy query optimizer and Arrow memory model, a high-performance alternative to pandas for AI/ML data</li>
+<li><a href="polyaxon-polyaxon/">polyaxon</a> — Control plane that tracks runs, pipelines, and agents with full lineage from experiment through to deployment and restart</li>
+<li><a href="ponytail/">ponytail</a> — An agent skill that pushes agents toward the laziest sufficient solution, with a benchmarked code-volume reduction writeup</li>
+<li><a href="portkey-gateway/">Portkey AI Gateway</a> — Open-source AI gateway routing to 1,600+ language, vision, audio and image models with retries, fallbacks, guardrails and load balancing</li>
+<li><a href="pr-agent/">PR-Agent</a> — Open-source pull-request reviewer that summarises, reviews, and suggests changes from the diff</li>
+<li><a href="praisonai/">PraisonAI</a> — Python multi-agent framework for building autonomous agents with built-in memory, RAG, and tool support across many LLM providers, configured in code or YAML</li>
+<li><a href="pyannote-pyannote-audio/">pyannote-audio</a> — Neural building blocks for speaker diarization: activity detection, change detection, and speaker embeddings</li>
+<li><a href="pydantic-ai/">Pydantic AI</a> — A Python agent framework built around typed models and structured outputs</li>
+<li><a href="pymupdf/">PyMuPDF</a> — A high-performance Python library binding the MuPDF engine for fast text, image, and table extraction and manipulation of PDFs and other document formats</li>
+<li><a href="pyod/">PyOD</a> — A comprehensive Python library for anomaly and outlier detection with 60+ algorithms spanning classical, ensemble</li>
+<li><a href="pyspur/">pyspur</a> — A visual playground for agentic workflows with trace capture, evals, RAG tooling, and one-click deployment as an API</li>
+<li><a href="pytorch-audio/">audio</a> — TorchAudio's audio I/O, transforms, and metrics, covering backends, effects, and functional DSP for PyTorch pipelines</li>
+<li><a href="pytorch-vision/">vision</a> — Torchvision's datasets, image transforms, and reference vision models built directly on torch tensors</li>
+<li><a href="qdrant/">Qdrant</a> — Rust vector database for high-performance similarity search with filtering and hybrid search</li>
+<li><a href="qwen/">Qwen</a> — Alibaba's current open-weight flagship line (Qwen3.5, Qwen3.6, Qwen3.8) — hybrid gated-attention/MoE models with native vision and tunable reasoning depth</li>
+<li><a href="qwen-2-5/">Qwen 2.5 / QwQ</a> — Alibaba Qwen open-weight family spanning small, large, coding, math, and reasoning models</li>
+<li><a href="qwen-agent/">Qwen-Agent</a> — Alibaba's agent framework for Qwen models with RAG, code interpreter, MCP and a Gradio demo application</li>
+<li><a href="qwen-vl-series-finetune/">Qwen-VL-Series-Finetune</a> — Single-repo training scripts for Qwen2-VL, Qwen2.5-VL, Qwen3-VL and Qwen3.5 spanning SFT, DPO, GRPO and classification</li>
+<li><a href="qwen3-omni/">Qwen3-Omni</a> — Qwen's end-to-end omni-modal model family that accepts text, images, audio, and video and can return text plus streaming speech</li>
+<li><a href="qwen3-tts/">Qwen3-TTS</a> — Alibaba's open-source TTS series for expressive speech synthesis, voice cloning, and voice design across ten languages</li>
+<li><a href="qwen3-vl/">Qwen3-VL</a> — Alibaba's open vision-language model family — image, video, and document understanding with strong OCR and GUI-grounding across sizes from edge to flagship</li>
+<li><a href="qwenpaw/">QwenPaw</a> — AgentScope-based personal assistant with three-layer memory, kernel sandboxing, sub-agents and channels from DingTalk to Discord</li>
+<li><a href="ragas-rag-evaluation/">Ragas for RAG Evaluation</a> — Evaluation framework for measuring retrieval-augmented generation quality and regressions</li>
+<li><a href="ragflow/">RAGFlow</a> — Open-source RAG engine combining document understanding, retrieval, and agent capabilities</li>
+<li><a href="raglite/">RAGLite</a> — Python RAG toolkit using DuckDB or PostgreSQL with late chunking, late interaction, reranking, and query adapters</li>
+<li><a href="rd-agent/">RD-Agent</a> — Microsoft agent framework that automates R&amp;D — proposing ideas, writing and running code, and iterating on data-science/quant modeling and factor mining</li>
+<li><a href="re-gent/">re_gent</a> — Go CLI that version-controls agent activity in .regent/, so any line can be blamed to the prompt that wrote it</li>
+<li><a href="rea/">REA</a> — MCP server and agent skill pack that lets coding agents reverse engineer binaries, apps, games, and websites with evidence</li>
+<li><a href="refact/">Refact.ai</a> — Archived Rust coding agent that planned, executed and iterated on engineering tasks inside the IDE</li>
+<li><a href="repoprompt-ce/">repoprompt-ce</a> — A native macOS app that assembles reviewable CodeMaps, file selections, and Git diffs, then hands that context to agents via MCP</li>
+<li><a href="rerun/">Rerun</a> — Visualize, query, and stream multimodal and robotics data for AI development</li>
+<li><a href="reverse-api-engineer/">Reverse API Engineer</a> — CLI and agent skill that captures a website's network traffic and generates a typed API client in one of several languages</li>
+<li><a href="rf-detr/">RF-DETR</a> — Roboflow real-time DETR architecture for object detection, instance segmentation, and preview keypoint detection</li>
+<li><a href="rig/">Rig</a> — A Rust library for building modular, scalable LLM applications with typed abstractions for completions, embeddings, vector stores, tools, and agents</li>
+<li><a href="rllm/">rLLM</a> — Reinforcement-learning framework for training language agents across model backends, sandboxes, rollouts, and benchmarks</li>
+<li><a href="run-llama-llama-deploy/">llama_deploy</a> — Deployment layer that turns a LlamaIndex agentic workflow into running services with API and control-plane surfaces</li>
+<li><a href="s3prl-s3prl/">s3prl</a> — Research toolkit that wraps dozens of self-supervised speech pretraining methods behind one hidden-state interface, so comparisons run through a single call</li>
+<li><a href="sam-3d-objects/">SAM 3D Objects</a> — Meta's foundation model for reconstructing object shape, texture, and layout in 3D from a single masked image</li>
+<li><a href="sam-audio/">SAM-Audio</a> — Meta's promptable audio foundation model for isolating sounds from mixtures with text, visual, or temporal prompts</li>
+<li><a href="sam2/">SAM 2 (Segment Anything Model 2)</a> — Meta's promptable segmentation foundation model unified across images and video — click/box prompts yield masks tracked through time via streaming memory</li>
+<li><a href="sana/">SANA</a> — NVlabs family of efficient generative models and training/inference engines for image, video, world modeling, and robotics</li>
+<li><a href="sandbox-runtime/">Anthropic Sandbox Runtime (srt)</a> — Lightweight OS-level sandbox for AI agents and MCP servers that restricts filesystem and network access without a container</li>
+<li><a href="scikit-learn-scikit-learn/">scikit-learn</a> — BSD-3-Clause classical ML library defining the estimator, transformer, and Pipeline contracts that tabular and structured stages still use</li>
+<li><a href="screenshot-to-code/">screenshot-to-code</a> — Converts screenshots, mockups, and Figma designs into working frontend code (HTML/Tailwind, React, Vue) using multimodal LLMs — with video-to-prototype support</li>
+<li><a href="sculta/">Sculta</a> — Compact pure-Rust headless 3D modeling engine with a CLI, WASM build, and MCP server for AI agents</li>
+<li><a href="secure-code-game/">secure-code-game</a> — A browser-based in-editor game where players secure a simulated AI agent across four self-contained seasons</li>
+<li><a href="segment-anything/">Segment Anything (SAM)</a> — Meta's promptable segmentation foundation model that produces high-quality object masks from point, box, or text-free prompts, with zero-shot generalization</li>
+<li><a href="semantic-kernel/">Semantic Kernel</a> — An SDK for integrating AI orchestration into production applications</li>
+<li><a href="semantic-router/">Semantic Router (vLLM)</a> — An intelligent mixture-of-models router that classifies each request semantically and routes it to the most suitable model for efficient heterogeneous LLM</li>
+<li><a href="semble/">Semble</a> — MinishLab's CPU code-search library for agents, returning relevant snippets through natural-language retrieval, CLI, MCP, or subagent integrations</li>
+<li><a href="sensenova-vision/">SenseNova-Vision</a> — Open multimodal model that treats vision tasks as unified text and image generation across understanding and geometry</li>
+<li><a href="sensevoice/">SenseVoice</a> — A non-autoregressive multilingual speech-understanding model from Alibaba that jointly does ASR, spoken-language identification, emotion recognition</li>
+<li><a href="sentencepiece/">SentencePiece</a> — Google's unsupervised text tokenizer and detokenizer implementing BPE and unigram models directly on raw text, widely used to train tokenizers for LLMs and NMT</li>
+<li><a href="sglang/">SGLang</a> — High-performance serving framework for large language and multimodal models</li>
+<li><a href="shap-shap/">shap</a> — MIT-licensed explainability library computing Shapley-value attributions for any model, including black-box scorers and rankers</li>
+<li><a href="sherpa-onnx/">sherpa-onnx</a> — An offline, on-device speech toolkit (STT, TTS, diarization, VAD, enhancement) built on next-gen Kaldi and onnxruntime with bindings for a dozen languages and</li>
+<li><a href="shibing624-pycorrector/">pycorrector</a> — Text error-correction toolkit that packages MacBERT, SoftMask, KenLM, and seq2seq correction models behind one short call</li>
+<li><a href="shimmy/">Shimmy</a> — A pure-Rust, OpenAI-API-compatible local inference server that is GGUF-native, supports WebGPU, and avoids Python or llama.cpp dependencies</li>
+<li><a href="sie/">Superlinked Inference Engine</a> — Superlinked open-source inference server and production cluster for serving the model mix used by agent applications</li>
+<li><a href="sillytavern/">SillyTavern</a> — Local LLM front end unifying text, image and TTS backends with lorebooks, Visual Novel mode and a large extension ecosystem</li>
+<li><a href="simplemem/">SimpleMem</a> — Efficient lifelong memory framework for text and multimodal LLM agents</li>
+<li><a href="skillopt/">SkillOpt</a> — Microsoft's text-space optimizer for improving reusable natural-language agent skills from trajectory feedback while keeping the underlying LLM frozen</li>
+<li><a href="skyvern/">Skyvern</a> — Vision-LLM browser automation with a Playwright-compatible SDK and a no-code workflow builder</li>
+<li><a href="smolagents/">Smolagents</a> — Hugging Face library for lightweight agents that can reason and act through code</li>
+<li><a href="snakers4-silero-vad/">silero-vad</a> — Small CPU-fast voice-activity detector that gates streaming ASR and realtime voice interfaces</li>
+<li><a href="speculators/">vLLM Speculators</a> — Unified library for building, evaluating, and storing speculative-decoding algorithms for LLM inference</li>
+<li><a href="speech-to-speech/">Speech To Speech</a> — Hugging Face's modular open-source voice-agent pipeline (VAD→STT→LLM→TTS) exposed via an OpenAI Realtime-compatible WebSocket API</li>
+<li><a href="speechbrain/">SpeechBrain</a> — A PyTorch-based conversational-AI toolkit spanning ASR, TTS, speaker recognition, enhancement, and spoken-language understanding with reproducible training</li>
+<li><a href="speechrecognition/">SpeechRecognition (Python)</a> — A long-standing Python library offering one simple API over many speech-to-text engines and APIs, both offline and online, including Whisper, Vosk</li>
+<li><a href="spotify-annoy/">annoy</a> — Read-only memory-mapped approximate nearest-neighbour index built on a forest of random-projection trees</li>
+<li><a href="spring-ai/">Spring AI</a> — The Spring ecosystem's official AI framework: portable LLM, RAG, tool-calling and MCP abstractions with Spring Boot auto-configuration for enterprise Java</li>
+<li><a href="stability-generative-models/">Stability AI Generative Models</a> — Stability AI's official repository for its generative image models including SDXL and Stable Diffusion 3, with training, sampling, and model definitions</li>
+<li><a href="stable-diffusion-webui/">Stable Diffusion WebUI</a> — AUTOMATIC1111's browser-based application for local Stable Diffusion image generation with an extensive extension ecosystem for control, upscaling</li>
+<li><a href="stagehand/">Stagehand</a> — Browser agent SDK whose observe() returns real CSS selectors so credentials never reach the model</li>
+<li><a href="stanford-futuredata-colbert/">ColBERT</a> — Late-interaction retrieval model that embeds every token separately and scores query-document pairs with a MaxSim pass at query time</li>
+<li><a href="stanford-oval-storm/">storm</a> — MIT-licensed research system that researches a topic through perspective-guided questioning and writes a cited, Wikipedia-style article</li>
+<li><a href="stanfordnlp-corenlp/">CoreNLP</a> — Java NLP suite of tokenizers, parsers, and annotators behind a stable pipeline API</li>
+<li><a href="strands-agents-harness-sdk/">harness-sdk</a> — Agent harness SDK that owns the control loop, session state, and tool routing for agents in Python and TypeScript</li>
+<li><a href="strix/">Strix</a> — Autonomous multi-agent penetration tester that runs your code dynamically and validates findings with working exploits</li>
+<li><a href="styletts2/">StyleTTS 2</a> — A text-to-speech model that reaches human-level naturalness using style diffusion and adversarial training with large speech language models as discriminators</li>
+<li><a href="supabase/">Supabase</a> — Open-source backend platform: Postgres database, auth, storage, and realtime APIs</li>
+<li><a href="superagi/">SuperAGI</a> — Dev-first autonomous agent platform with a GUI, action console, toolkit marketplace and vector-backed memory</li>
+<li><a href="supermemory/">Supermemory</a> — Memory and context engine with user profiles, connectors, and search modes, offered as a hosted API and open-source stack</li>
+<li><a href="supervision/">Supervision</a> — Roboflow's model-agnostic CV utilities — one Detections API over any detector, plus annotators, zone/line analytics, tracking, and dataset tools</li>
+<li><a href="surogate/">Surogate Engine</a> — Native C++/CUDA toolkit that combines LLM fine-tuning and serving with GGUF, FP4, BF16, and FP8 support</li>
+<li><a href="surrealdb/">SurrealDB</a> — Multi-model database combining graph, document, vector, and time-series for AI agents</li>
+<li><a href="surya/">Surya</a> — 650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker</li>
+<li><a href="swe-agent-swe-agent/">SWE-agent</a> — Agent harness that attempts a real fix for a GitHub issue using a chosen LM inside a shell sandbox</li>
+<li><a href="swe-bench-swe-bench/">SWE-bench</a> — Real GitHub issues paired with hidden fail-to-pass and pass-to-pass test suites, and the harness that turns a patch into a resolution rate</li>
+<li><a href="symphony/">Symphony</a> — OpenAI engineering preview that monitors a work tracker and spawns isolated agent runs that deliver pull requests with proof of work</li>
+<li><a href="t3-code/">T3 Code</a> — Open-source control plane that runs coding-agent CLIs locally and lets you supervise threads from desktop, web, or phone</li>
+<li><a href="tabby/">Tabby</a> — Self-hosted coding assistant that runs completion and chat on your own GPU with no DBMS or cloud dependency</li>
+<li><a href="taipy/">Taipy</a> — A Python framework for turning data and AI algorithms into production-ready web applications, pairing an interactive GUI layer with a pipeline/scenario</li>
+<li><a href="tanstack-ai/">TanStack AI</a> — Type-safe provider-agnostic TypeScript SDK for streaming chat, tool calling, agents, and multimodal apps</li>
+<li><a href="tensorflow-tensorflow/">tensorflow</a> — Apache-2.0 tensor and autodiff framework with graph execution, distributed strategies, and the broadest export surface of any DL stack</li>
+<li><a href="tensorrt-llm/">TensorRT-LLM</a> — NVIDIA's open-source LLM inference library with hand-tuned kernels, in-flight batching and FP8/FP4 quantization for peak GPU throughput</li>
+<li><a href="tensorzero/">TensorZero</a> — Rust LLMOps platform unifying a unified LLM gateway, observability, evaluation, optimization and experimentation in one deployment</li>
+<li><a href="terminal-bench/">Terminal-Bench</a> — Benchmark measuring AI agents on real end-to-end tasks in a sandboxed terminal environment, from compiling code to training models</li>
+<li><a href="tesseract-js/">Tesseract.js</a> — A pure-JavaScript OCR library that runs Tesseract compiled to WebAssembly in the browser and Node, supporting 100+ languages without a server</li>
+<li><a href="tesseract-ocr/">Tesseract OCR</a> — The long-standing open-source OCR engine that recognizes text in 100+ languages using an LSTM line recognizer, widely used as the default OCR backend</li>
+<li><a href="text-generation-inference/">Text Generation Inference</a> — Hugging Face's Rust-and-Python LLM server, now archived after entering maintenance mode in December 2025</li>
+<li><a href="text-generation-webui/">text-generation-webui (oobabooga)</a> — The Gradio-based local LLM workbench — multiple loader backends, deep sampling control, character/instruct modes, extensions, and an OpenAI-compatible API</li>
+<li><a href="thclaws/">thClaws</a> — Rust agent harness whose workspace holds several agents side by side, each isolated in its own folder and supervised process</li>
+<li><a href="tiktoken/">tiktoken</a> — OpenAI's fast BPE tokenizer library for counting and encoding tokens for OpenAI models, essential for context-window budgeting and cost estimation</li>
+<li><a href="togethercomputer-redpajama-data/">RedPajama-Data</a> — Preparation pipeline and filter configurations for assembling open web-scale pretraining corpora, released alongside the RedPajama V1 and V2 datasets</li>
+<li><a href="toon/">toon</a> — A compact serialization of the JSON data model using CSV-style tabular rows, with a spec, TypeScript SDK, CLI, and benchmarks</li>
+<li><a href="torchtitan/">torchtitan</a> — PyTorch-native training platform with clean-room implementations of large-scale parallelism and extension points</li>
+<li><a href="tracely/">Tracely</a> — Trace-native CI/CD for AI agents that turns production failures into regression tests and release gates</li>
+<li><a href="transformerlab/">Transformer Lab</a> — An open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models across local hardware and GPU clusters</li>
+<li><a href="translategemma/">TranslateGemma</a> — Open translation model family built on Gemma 3 supporting 55 languages efficiently</li>
+<li><a href="trellis-2/">TRELLIS.2</a> — Microsoft's 4B image-to-3D generative model using a field-free sparse-voxel representation and physically based materials</li>
+<li><a href="trendradar/">TrendRadar</a> — A self-hosted trend and news aggregator with AI filtering, translation, push delivery to chat platforms, and an MCP server</li>
+<li><a href="trpc-agent-go/">trpc-agent-go</a> — Go-native agent framework with graph workflows, session memory, A2A, AG-UI, MCP and OpenTelemetry built in</li>
+<li><a href="txtai/">txtai</a> — All-in-one framework for semantic search, LLM orchestration, embeddings, and workflows</li>
+<li><a href="ui-tars-desktop/">UI-TARS Desktop</a> — ByteDance multimodal agent stack shipping an MCP-based CLI and a native GUI agent for desktop control</li>
+<li><a href="ultralytics/">Ultralytics YOLO</a> — The YOLO family framework — train, validate, and deploy real-time detection, segmentation, pose, and classification models with a three-line API</li>
+<li><a href="ultralytics-yolo/">Ultralytics YOLO</a> — Real-time vision framework: YOLO26 detection, segmentation, depth, pose, OBB and tracking behind one train/validate/export API — AGPL-3.0 or a paid licence</li>
+<li><a href="ultrarag/">UltraRAG</a> — Low-code MCP framework for building, evaluating, and deploying complex RAG pipelines</li>
+<li><a href="unilm/">UniLM</a> — Microsoft's large research repository of self-supervised pretrained models across languages, tasks, and modalities, including BEiT, LayoutLM, WavLM, and TrOCR</li>
+<li><a href="unstructured/">Unstructured</a> — Open-source document ETL for converting complex files into structured data for LLM pipelines</li>
+<li><a href="upsonic/">Upsonic</a> — Python framework for autonomous and traditional agents with workspace-confined file and shell access plus a layered OCR interface</li>
+<li><a href="vercel-ai-sdk/">Vercel AI SDK</a> — TypeScript toolkit for LLM apps: one provider-agnostic API for text, structured output, tool loops and agents, plus streaming UI hooks for React, Vue and Svelte</li>
+<li><a href="verl/">verl</a> — ByteDance-initiated RL post-training library implementing HybridFlow, with FSDP/Megatron backends and vLLM/SGLang rollouts for GRPO and PPO</li>
+<li><a href="vibe-trading/">Vibe-Trading</a> — Personal trading-agent platform with market and quant research, backtesting, options tools, broker connections, and shadow accounts</li>
+<li><a href="visual-autoregressive/">VAR (Visual Autoregressive)</a> — A NeurIPS 2024 best-paper image-generation model that reframes autoregression as next-scale prediction, outperforming diffusion on quality and speed at scale</li>
+<li><a href="vllm/">vLLM</a> — High-throughput inference and serving engine for LLMs with batching and OpenAI-compatible APIs</li>
+<li><a href="vllm-mlx/">vLLM-MLX</a> — MLX-backed OpenAI- and Anthropic-compatible local inference server for Apple Silicon with batching, vision, and MCP tool calling</li>
+<li><a href="vllm-omni/">vLLM-Omni</a> — Framework for efficient inference with omni-modality models across text, vision, audio, and generation pipelines</li>
+<li><a href="vllm-project-guidellm/">guidellm</a> — Benchmark driver that sweeps concurrency against a live endpoint and reports the first-token and inter-token latency a real user waits on</li>
+<li><a href="vlm-r1/">VLM-R1</a> — Open framework for training vision-language models with reinforcement learning (GRPO/R1-style) to improve visual reasoning and grounded understanding</li>
+<li><a href="vlm2vec/">VLM2Vec</a> — Multimodal embedding and training framework covering VLM2Vec, MMEB, and later multimodal embedding benchmarks</li>
+<li><a href="vortex/">Vortex</a> — Extensible columnar file format and compression framework in Rust, designed for fast random access and zero-copy reads of large analytical and ML datasets</li>
+<li><a href="vosk-api/">Vosk</a> — An offline speech-recognition API with small, portable Kaldi-based models and bindings for Python, Java, C#, Node, and mobile, supporting 20+ languages</li>
+<li><a href="voxcpm/">VoxCPM</a> — A tokenizer-free text-to-speech model that generates speech in a continuous acoustic space for multilingual synthesis, creative voice design</li>
+<li><a href="vulnclaw/">VulnClaw</a> — An autonomous penetration-testing CLI that runs recon, discovery, exploitation, and reporting from natural language with evidence-gated output</li>
+<li><a href="wav2letter/">wav2letter (Flashlight ASR)</a> — Facebook AI Research's C++ automatic-speech-recognition toolkit built on the Flashlight library, notable for fully convolutional acoustic models and fast</li>
+<li><a href="weaviate/">Weaviate</a> — Open-source vector database combining object storage, vector search, filtering, and hybrid retrieval</li>
+<li><a href="weknora/">WeKnora</a> — Tencent open-source LLM knowledge platform for enterprise document understanding, hybrid retrieval, agents, and a maintained wiki</li>
+<li><a href="wesight/">wesight</a> — Electron control console for local coding agents, with one-click setup, model routing, IM channels and per-task runtime metrics</li>
+<li><a href="whale/">Whale</a> — Go terminal coding agent for DeepSeek with a claimed 98% prompt cache hit rate and JavaScript multi-agent workflows</li>
+<li><a href="whisper/">Whisper</a> — OpenAI's open-source speech recognition model: robust multilingual transcription and translation trained on 680k hours of audio</li>
+<li><a href="whisper-cpp/">whisper.cpp</a> — A dependency-free C/C++ port of OpenAI's Whisper that runs speech-to-text on CPU and consumer hardware via the ggml/GGUF tensor library</li>
+<li><a href="whisperx/">WhisperX</a> — Whisper transcription with accurate word-level timestamps (forced phoneme alignment) and speaker diarization, at 70x-realtime batched throughput</li>
+<li><a href="x-anylabeling/">X-AnyLabeling</a> — An AI-assisted data-labeling tool that uses models like Segment Anything and detectors to auto-annotate images and video for computer-vision dataset creation</li>
+<li><a href="xerj/">XERJ</a> — AI-native search engine and MCP server in a single Rust binary with a facts model for querying local data</li>
+<li><a href="xtreme1/">xtreme1</a> — An open-source annotation platform for images, 3D LiDAR point clouds, sensor fusion, and LLM preference data with RLHF</li>
+<li><a href="xtuner/">XTuner</a> — Training engine and toolkit for efficient fine-tuning and large-scale MoE model training</li>
+<li><a href="yi/">Yi</a> — 01.AI open model family with bilingual and long-context variants from small to mid-large sizes</li>
+<li><a href="zenml-io-zenml/">zenml</a> — ML pipeline abstraction that keeps pipeline code portable across orchestrators through a stack of swappable integrations</li>
+<li><a href="zero-agent/">zero</a> — Go terminal coding agent supporting 25+ providers, scriptable exec mode, permission policies and durable local sessions</li>
+<li><a href="zerox/">Zerox OCR</a> — A document-extraction library that renders each page to an image and asks a vision LLM to return clean Markdown, handling complex layouts model-agnostically</li>
+<li><a href="zvec/">zvec</a> — Lightweight, in-process vector database from Alibaba for local RAG and agent memory</li>
+<li><a href="zword/">Zword</a> — Reverse-engineering engine and MCP server for AI agents that decompiles binaries into typed C with byte-level evidence</li>
+<li><a href="zylon-ai-private-gpt/">private-gpt</a> — Apache-2.0 self-hosted API layer bundling RAG, tools, agent skills, MCP, and text-to-SQL over any OpenAI-compatible server</li></ul></article></div>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omega · AI Arsenal</title>
+    <meta name="description" content="TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/future-agi-omega/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Omega · AI Arsenal">
+    <meta property="og:description" content="TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/future-agi-omega/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Omega · AI Arsenal">
+    <meta name="twitter:description" content="TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Omega · AI Arsenal","description":"TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/future-agi-omega/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Omega</h1><p class="ssg-lede">TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops</p><div class="ssg-body"><h2>Overview</h2>
+<p>Omega is a TypeScript runtime for building agents and agent teams that run beyond a single request-response cycle. The README describes a goal-oriented loop with persisted sessions, shared memory, and a proactive execution model; the project also ships a Python client (<code>omega-client</code>) and adapters for agents built in other frameworks. Its practical thesis is that long-running autonomy needs runtime support for state, recovery, and coordination, not only a graph or a prompt loop.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It targets the long-horizon end of the agent design space: work that spans hours or days, survives a process restart, and accumulates context across sessions.</li>
+<li>The TypeScript runtime plus Python client and framework adapters give teams a path to use it beside existing LangGraph-style agents instead of rewriting a whole stack.</li>
+<li>It is an open Apache-2.0 implementation with an explicit model of sessions, memory, teams, and serving, which makes the design inspectable rather than a hosted black box.</li>
+</ul>
+<h2>Architecture</h2>
+<p>Agents, tools, and teams are authored in TypeScript on Node 22.18 or newer. The runtime keeps session state and memory libraries separate from the model call, exposes agents through <code>omega serve</code>, and lets a Python process call a served agent through the dependency-free <code>omega-client</code>. The README documents adapters for running an existing Python framework agent, such as a LangGraph graph, inside the Omega harness, and a Docker Compose path for a local stack. Execution is organized around a persistent goal loop with stored progress rather than a stateless single invocation.</p>
+<h2>Ecosystem Position</h2>
+<p>Omega overlaps the long-running agent territory of LangGraph and CrewAI but makes a different bet: LangGraph emphasizes explicit graph and checkpoint control, CrewAI emphasizes role-based teams, while Omega emphasizes proactive session lifetime, persistent memory, and self-improvement as runtime features. It is complementary to model providers and tracing tools, and the Python client lets it sit beside a Python agent stack rather than demanding a full migration. Teams choosing between them should compare failure recovery, state inspection, and operational cost on their own workload.</p>
+<h2>Getting Started</h2>
+<p>Install with npm (or try it through npx) on Node 22.18+, or use the documented Docker Compose stack. Create an agent or team in TypeScript, give it a goal and tools, then run it locally with <code>omega</code>; use <code>omega serve</code> plus <code>omega-client</code> when Python code needs to call the agent. The repository links a 60-second quickstart, cookbook, and deployment docs.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Multi-day research or migration work</strong>: an agent keeps a goal, progress notes, and intermediate findings across restarts while separate workers handle sub-tasks.</li>
+<li><strong>Bridging an existing Python agent</strong>: run a LangGraph graph through the adapter and let Omega manage sessions, scheduling, and memory around it.</li>
+<li><strong>Prototyping proactive assistants</strong>: test agents that should continue working or check in without a new user prompt, with the session store visible for debugging.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Explicit runtime concepts for sessions, memory, and teams match the real failure points of long-running agents.</li>
+<li>TypeScript plus Python client lowers the integration barrier for mixed-language teams.</li>
+<li>Open Apache-2.0 codebase with architecture, cookbook, and deployment documentation.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The project is young and changes quickly; the README and docs describe moving APIs, so pin versions and budget for interface churn before building a platform on it.</li>
+<li>Long-running agents need step budgets, spend caps, and human approval gates; Omega provides runtime primitives, but those controls still require configuration and testing in your environment.</li>
+<li>A Node 22.18+ runtime and optional container stack add deployment complexity compared with a single-process Python script, and the project has not been exercised here on a real workload.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Omega sits in the agent-systems phase beside LangGraph, CrewAI, and other orchestration frameworks. Read it when the question is how an agent keeps running, remembers, and coordinates over time, not when you only need a single prompt workflow. The Python client and adapters make it a candidate for wrapping existing catalogued frameworks rather than replacing them wholesale.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/future-agi/omega" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://docs.futureagi.com/docs/omega/" rel="noopener noreferrer nofollow" target="_blank">Omega documentation</a></li>
+<li><a href="https://github.com/future-agi/omega#architecture" rel="noopener noreferrer nofollow" target="_blank">README and architecture notes</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

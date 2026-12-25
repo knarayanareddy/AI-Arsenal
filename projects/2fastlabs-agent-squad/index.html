@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>agent-squad · AI Arsenal</title>
+    <meta name="description" content="Multi-agent framework that routes requests across specialised agents with per-agent model selection" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/2fastlabs-agent-squad/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="agent-squad · AI Arsenal">
+    <meta property="og:description" content="Multi-agent framework that routes requests across specialised agents with per-agent model selection">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/2fastlabs-agent-squad/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="agent-squad · AI Arsenal">
+    <meta name="twitter:description" content="Multi-agent framework that routes requests across specialised agents with per-agent model selection">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"agent-squad · AI Arsenal","description":"Multi-agent framework that routes requests across specialised agents with per-agent model selection","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/2fastlabs-agent-squad/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>agent-squad</h1><p class="ssg-lede">Multi-agent framework that routes requests across specialised agents with per-agent model selection</p><div class="ssg-body"><h2>Overview</h2>
+<p>agent-squad is a small multi-agent framework whose central object is an orchestrator holding a list of agents, each with a name, a description, a handler, and its own model configuration. When a request arrives, the orchestrator either routes directly to an agent named in the request or asks the routing logic to classify it — using a classifier model, a keyword heuristic, or a custom function — and dispatches to the winning specialist. The agent handler is an ordinary async callable, so an agent can be a chatbot, a Bedrock-backed model call, a Lambda function, or anything else that takes a message and returns a response, and a multi-agent handler lets one agent delegate to several in parallel and merge their answers. The service layer is a FastAPI or AWS Lambda adapter with streaming and non-streaming chat endpoints, plus a multi-agent-team endpoint that composes several agents behind one route. TypeScript ports of the same patterns exist, and the repository ships runnable examples and an interactive demo mode, which is what makes it useful as a reference rather than only as a dependency.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision in an LLM service is which model handles which request. Sending everything to the strongest model is the obvious default and it is usually wrong: most traffic is a simple question, and the quality difference on that traffic is invisible while the cost and latency difference is not. A routing layer fixes that by making the mapping from request type to model an explicit, inspectable piece of code — you can see which specialist fired, change the routing rule, and give the hard path a bigger model. The framework's second contribution is showing the decomposition pattern in a codebase small enough to read: specialists as independent handlers, parallel dispatch, and answer merging are all visible in a couple of files.</p>
+<h2>Architecture</h2>
+<p>The design is a small class hierarchy. A multi-agent base holds routing, an agent list, and a conversation history, and exposes a route_request that takes an incoming message, picks a target agent either from an explicit hint or by running the classifier, then invokes that agent and returns its response alongside the chosen agent name. The classifier step is pluggable: a Bedrock model call with a short prompt listing agent names and descriptions, a keyword match, or a caller-supplied function, which is the extension point most teams replace. An agent is a plain object with a handler — typically a closure that formats the request, calls a model, and returns text — so adding a specialist means writing a function and a description, not subclassing a framework. A team agent composes several of these in parallel with asyncio.gather and merges their results, which is the decomposition case. The service layer wraps a configured orchestrator in a FastAPI app or a Lambda handler with streaming and non-streaming endpoints and conversation persistence, and the TypeScript port mirrors the same interfaces. Nothing persists state beyond a conversation history list, and there is no scheduler, queue, or retry layer, which keeps it readable and small.</p>
+<h2>Ecosystem Position</h2>
+<p>agent-squad competes with crewai, autogen, and LangGraph for multi-agent orchestration, and it is the smallest and most explicit of them: where LangGraph models the control flow as a graph you can checkpoint and stream, and crewai gives you role scaffolding and a task abstraction, this gives you a router and a list of handlers. Against the langgraph and openai-agents-sdk entries in content/projects/agent-systems it is the same problem with less machinery, which is the right choice for a reference implementation and the wrong one for a durable production workflow. It is complementary to the model-provider entries in content/projects/inference-engines — it calls them rather than replacing them — and to the tool-definition entries, where a handler typically wraps a tool. Compared with a plain LLM gateway such as litellm, a router that understands task semantics rather than just provider health is a different layer.</p>
+<h2>Getting Started</h2>
+<p>Define two specialists and route between them:</p>
+<pre><code class="language-bash">git clone https://github.com/2FastLabs/agent-squad &amp;&amp; cd agent-squad
+pip install -e ".[examples,anthropic]"
+</code></pre>
+<pre><code class="language-python">import asyncio
+from agentsquad import MultiAgentOrchestrator, ClaudeAgent
+
+orchestrator = MultiAgentOrchestrator()
+orchestrator.add_agent(ClaudeAgent(
+    name="health",
+    description="Answers questions about health and fitness",
+    model_id="us.anthropic.claude-sonnet-4-20250514-v1:0",
+    region="us-east-1",
+))
+orchestrator.add_agent(ClaudeAgent(
+    name="computer",
+    description="Answers questions about computers and related technology",
+    model_id="us.anthropic.claude-sonnet-4-20250514-v1:0",
+    region="us-east-1",
+))
+
+async def main():
+    response, agent_used = await orchestrator.route_request(
+        "I have a headache, what should I do?", user_id="u1", session_id="s1"
+    )
+    print(agent_used, response)
+
+asyncio.run(main())
+</code></pre>
+<p>Run the examples directory for a streaming FastAPI service and an interactive demo to see routing decisions in the terminal.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Cost control on a chat service where most requests are simple, routing them to a small model and escalating only when a specialist matches.</li>
+<li>A domain assistant split across specialists — support, billing, technical — where each handler wraps a different prompt, tool set, or model.</li>
+<li>Learning or prototyping decomposition: a small, readable codebase showing routing, parallel multi-agent dispatch, and result merging as explicit code.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Explicit, inspectable routing: you can log which agent fired for which request and change the rule in code rather than in a prompt.</li>
+<li>Per-agent model and provider configuration, so a cheap model and an expensive one coexist behind one endpoint.</li>
+<li>A team agent that dispatches in parallel and merges, which is the decomposition pattern most people need to see once.</li>
+<li>Small and readable, with a FastAPI and Lambda service layer and a TypeScript port, so the pattern transfers between stacks.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Every specialist hop is another model call, so a routed multi-agent request costs several times a single call in both latency and tokens, and a team agent multiplies that in parallel. Routing accuracy is the whole game and it is fragile: a classifier prompt that does not cleanly separate the domains sends requests to the wrong specialist, and there is no fallback, retry, or escalation path. State is minimal — a conversation history list, no persistence, no checkpointing, no durable queues — so anything long-running or resumable is out of scope. The framework is opinionated in AWS and Anthropic terms, with a TypeScript port rather than first-class parity, and it is a small project with a narrow feature set compared with LangChain or LangGraph. Multi-agent decomposition generally does not improve accuracy on tasks that are not genuinely separable, so the added cost often buys routing rather than reasoning.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the multi-agent entry in content/projects/frameworks, and the comparison worth making is with the agent frameworks in content/projects/agent-systems — LangGraph, the openai-agents-sdk, and autogen — which trade this framework's simplicity for durable state and explicit graph control flow. The specialists it routes to are ordinary handlers that call the model providers in content/projects/inference-engines, and the tools they wrap are the tool-definition entries. For observability, the langfuse and opik entries are where you would see the routing decisions and per-agent costs this makes. Versus a plain gateway such as litellm, this routes on task semantics while a gateway routes on provider health — two different layers that are often both present.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://2fastlabs.github.io/agent-squad/" rel="noopener noreferrer nofollow" target="_blank">agent-squad documentation site</a></li>
+<li><a href="https://github.com/2FastLabs/agent-squad" rel="noopener noreferrer nofollow" target="_blank">agent-squad GitHub repository</a></li>
+<li><a href="https://2fastlabs.github.io/agent-squad/" rel="noopener noreferrer nofollow" target="_blank">Multi-agent team examples</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (7,775 stars, last commit 2026-09-23, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

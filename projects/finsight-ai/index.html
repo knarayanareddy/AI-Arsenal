@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinSight-AI · AI Arsenal</title>
+    <meta name="description" content="A Spring Boot equity-research workspace with recoverable workflows, snapshot-bound reports, and hybrid pgvector retrieval" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/finsight-ai/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FinSight-AI · AI Arsenal">
+    <meta property="og:description" content="A Spring Boot equity-research workspace with recoverable workflows, snapshot-bound reports, and hybrid pgvector retrieval">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/finsight-ai/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="FinSight-AI · AI Arsenal">
+    <meta name="twitter:description" content="A Spring Boot equity-research workspace with recoverable workflows, snapshot-bound reports, and hybrid pgvector retrieval">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FinSight-AI · AI Arsenal","description":"A Spring Boot equity-research workspace with recoverable workflows, snapshot-bound reports, and hybrid pgvector retrieval","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/finsight-ai/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>FinSight-AI</h1><p class="ssg-lede">A Spring Boot equity-research workspace with recoverable workflows, snapshot-bound reports, and hybrid pgvector retrieval</p><div class="ssg-body"><h2>Overview</h2>
+<p>FinSight AI is a Java 17 Spring Boot 3.3.5 backend with a Python FastAPI sidecar, PostgreSQL with pgvector, Redis, and RabbitMQ. The interesting engineering is not the chat UI but the reliability layer, which the README tabulates against specific named classes: WorkflowOrchestrator gives long-running research explicit task states, retries, timeout takeover, and dead-letter handling; RedisBackedWorkflowLeaseService uses idempotency keys plus a Redis Lua single-flight lease with a fencing token so duplicate concurrent requests cannot amplify expensive work; StockAiAnalysisService binds each report to its inputs through dataSnapshotHash, contextHash, and reportVersion so a cached answer is invalidated when source state moves; HybridRetrievalGateway combines full-text and vector recall with reciprocal-rank fusion, reranking, and an evidence trace. Embedding, reranking, and generation run behind the sidecar with deterministic fallbacks so model infrastructure can change independently.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring problem in any LLM workflow that costs real money is duplicate and orphaned execution: a user retries, a timeout fires, two workers pick up the same job, and you pay twice or lose the result. Idempotency keys plus a single-flight lease with a fencing token is the standard distributed-systems answer, and this project applies it at the workflow layer instead of assuming a queue gives you exactly-once. The snapshot-binding problem is the second one: an LLM report is worthless if it silently describes last month's filings, so hashing the data snapshot and the assembled context makes staleness detectable rather than something a reader has to notice.</p>
+<h2>Architecture</h2>
+<p>Requests enter Spring Boot controllers and are dispatched as workflow stages through RabbitMQ, with state transitions persisted so a dead worker does not strand a job. Redis holds the Lua-scripted single-flight lease; the fencing token it issues invalidates any holder that lost the race, which is what stops a paused worker from writing after a new one took over. Retrieval runs against PostgreSQL with pgvector plus its full-text index, merged by reciprocal-rank fusion and reranked, returning an evidence trace the UI can render. The FastAPI sidecar isolates model infrastructure - embedding, reranking, generation - behind HTTP with deterministic fallbacks so a provider outage degrades rather than cascades. The frontend separates Company Research, AI Analysis, Evidence, Recent Events, and Watchlist into distinct workspaces instead of one dashboard.</p>
+<h2>Ecosystem Position</h2>
+<p>FinSight overlaps with Bloomberg-style terminals and research platforms like AlphaSense, but at the level of an inspectable engineering reference rather than a data license. Compared with LangChain or LlamaIndex RAG stacks, its distinguishing layer is the reliability substrate - leases, fencing tokens, snapshot hashes, dead-letter handling - which those libraries leave to you. It competes with hand-rolled Spring Boot plus LangChain4j implementations that solve the same idempotency problem in application code, and its design reads like a reference answer for the at-least-once-plus-side-effects problem documented across content/projects/frameworks. The pgvector retrieval is a familiar pattern from content/projects/data-and-retrieval, while its evaluation and regression testing sit in the same category as content/projects/benchmark-and-eval.</p>
+<h2>Getting Started</h2>
+<p>Clone the repository, start PostgreSQL with pgvector plus Redis and RabbitMQ, then run the Spring Boot backend and the FastAI sidecar. Both are documented in the repository docs.</p>
+<pre><code class="language-bash">git clone https://github.com/juanjuandog/FinSight-AI.git &amp;&amp; cd FinSight-AI
+docker compose up -d          # PostgreSQL (pgvector), Redis, RabbitMQ
+./mvnw -f backend/pom.xml spring-boot:run
+uvicorn ai-service.app.main:app --app-dir ai-service
+</code></pre>
+<p>See docs/architecture.md for the component map and docs/api.md for the HTTP surface.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Run a long research job: let a multi-stage workflow survive a mid-run failure and resume from the last completed stage rather than repaying the whole run.</li>
+<li>Invalidate stale reports: rely on dataSnapshotHash and reportVersion so a cached conclusion is regenerated when filings or metrics change underneath it.</li>
+<li>Verify an answer: trace every claim in an AI Analysis output back to the filing or metric span the retrieval step returned.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Idempotency keys plus a Redis Lua single-flight lease with fencing tokens, which is the correct answer to duplicate expensive execution rather than a hopeful lock.</li>
+<li>Reports bound to dataSnapshotHash, contextHash, and reportVersion, so staleness is a detectable state instead of a silent failure.</li>
+<li>Hybrid full-text plus vector retrieval with reciprocal-rank fusion, reranking, and an evidence trace rather than vector-only recall.</li>
+<li>Model infrastructure isolated behind a FastAPI sidecar with deterministic fallbacks, so a provider outage degrades instead of cascading.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Market coverage is narrow: the data sources, filings, and metrics target A-share listed companies, so this does not generalize to US or European equities without new ingestion work. Java and Python in one stack means two deployment pipelines and two failure surfaces to operate. Redis Lua single-flight is correct but adds latency on the hot path and depends on Redis availability, so Redis becomes part of the critical path for every expensive call. The project self-describes as a research aid and not investment advice, and no accuracy evidence for the generated analyses is published. GPL-adjacent concerns do not apply under MIT, but the Java stack is heavier to run than a Python-only equivalent.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This data-and-retrieval-phase entry is a vertical application whose retrieval and caching layers are the reusable part. Its workflow state machine follows patterns also visible in content/projects/frameworks, its pgvector and full-text hybrid retrieval sits squarely among the stores in this phase, and its regression-evaluation approach is the benchmark concern covered by content/projects/benchmark-and-eval. It calls model endpoints rather than hosting them, so content/projects/inference-engines is upstream of it, not downstream.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/juanjuandog/FinSight-AI" rel="noopener noreferrer nofollow" target="_blank">Repository</a></li>
+<li><a href="https://github.com/juanjuandog/FinSight-AI/blob/master/docs/architecture.md" rel="noopener noreferrer nofollow" target="_blank">Architecture documentation</a></li>
+<li><a href="https://github.com/juanjuandog/FinSight-AI/blob/master/docs/api.md" rel="noopener noreferrer nofollow" target="_blank">API documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

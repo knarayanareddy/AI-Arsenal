@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harbor-Index · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/harbor-index/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Harbor-Index · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/harbor-index/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Harbor-Index · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Harbor-Index · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/harbor-index/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Harbor-Index</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Harbor-Index is a small evaluation suite assembled from tasks across dozens of agent benchmarks. The builders filtered a much larger Harbor trial pool for tasks that are difficult for current agents but not broken, then audited instructions, environments, and verifiers.</p>
+<p>The result is a low-cost screening instrument in task count but not in token cost: each task can still take long, and leaderboard runs are expensive. It is designed for teams that already use Harbor or want one hard suite spanning software, science, security, math, and optimization work.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures an agent's ability to complete a compact set of hard tasks under a common harness and default execution settings, using each source task's verifier. It also captures the cost of reaching those outcomes.</p>
+<p>Does not measure broad capability coverage, user preference, or safe behaviour. Because tasks come from many sources, the suite is a portfolio score; it cannot diagnose a specific weakness without task-level inspection.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> Harbor-Index 1.0 had 82 tasks across 29 source benchmarks; revision 1.4 has 80 oracle-gated tasks.</li>
+<li><strong>Dataset URL:</strong> https://github.com/harbor-framework/harbor-index</li>
+<li><strong>Evaluation setup:</strong> run the pinned revision with Harbor and default timeouts/resources; submit at least five trials per task and publish readable trajectories for CI and maintainer review.</li>
+<li><strong>Version:</strong> 1.4; the paper covers 1.0.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>task resolution rate:</strong> share of tasks whose verifier passes, across the required trials.</li>
+<li><strong>cost and tokens:</strong> total spend and token volume for the run, reported with the score.</li>
+</ul>
+<h2>How to Run</h2>
+<p>Use Harbor and the pinned dataset revision referenced by the leaderboard code. Do not substitute a different task release or custom timeouts if the result is meant to be comparable.</p>
+<pre><code class="language-bash">git clone https://github.com/harbor-framework/harbor-index
+cd harbor-index
+# Follow the leaderboard submission instructions and use the pinned dataset revision.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Version drift is explicit: 1.0 and 1.4 do not have the same task list or leaderboard.</li>
+<li>A task can pass an automated audit and still be brittle; broken-task risk is the main reason Harbor-Index invests in oracle checks and human review.</li>
+<li>Task verifiers can be gamed if an agent discovers shortcuts; reward-hacking supervision is part of the build process, but public tasks remain exposed.</li>
+<li>The aggregate hides domain mix and difficulty distribution; report per-domain results when making a decision.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Compare only rows on the same Harbor-Index revision with the same Harbor version and default settings. Treat a single task as low signal; use confidence intervals across trials. A lower cost at similar resolution is meaningful, but do not compare cost across different provider pricing dates without noting the date.</p>
+<h2>Recommended Usage</h2>
+<p>Use Harbor-Index as a compact screening gate before a larger evaluation, or as a challenging suite for an internal agent harness. Inspect trajectories for audit failures. Pair it with Terminal-Bench for CLI depth and with a domain benchmark such as SWE-bench Pro for code work.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="../../projects/benchmarks-and-evals/terminal-bench.md" rel="noopener noreferrer nofollow" target="_blank">Terminal-Bench</a> — command-line agent tasks with versioned suites</li>
+<li><a href="./skillsbench.md" rel="noopener noreferrer nofollow" target="_blank">SkillsBench</a> — paired evaluation of agent Skills</li>
+<li><a href="../general-llm/hle.md" rel="noopener noreferrer nofollow" target="_blank">Humanity's Last Exam</a> — broad expert-level question benchmark</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Harbor-Index is a meta-benchmark for the catalog's agent evaluation section. It connects Harbor as infrastructure with the broader set of agent benchmarks and gives teams a concrete example of version-pinned suites and trajectory review.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://harbor-index.org/" rel="noopener noreferrer nofollow" target="_blank">Harbor-Index website</a></li>
+<li><a href="https://github.com/harbor-framework/harbor-index" rel="noopener noreferrer nofollow" target="_blank">Harbor-Index repository</a></li>
+<li><a href="https://hub.harborframework.com/datasets/harbor-index/harbor-index/latest?tab=leaderboard" rel="noopener noreferrer nofollow" target="_blank">Leaderboard (Harbor Hub)</a></li>
+<li><a href="https://arxiv.org/abs/2609.04298" rel="noopener noreferrer nofollow" target="_blank">Paper</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

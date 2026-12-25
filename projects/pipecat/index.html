@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pipecat · AI Arsenal</title>
+    <meta name="description" content="Frame-pipeline framework for building realtime voice agents and multimodal conversational applications" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/pipecat/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Pipecat · AI Arsenal">
+    <meta property="og:description" content="Frame-pipeline framework for building realtime voice agents and multimodal conversational applications">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/pipecat/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Pipecat · AI Arsenal">
+    <meta name="twitter:description" content="Frame-pipeline framework for building realtime voice agents and multimodal conversational applications">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pipecat · AI Arsenal","description":"Frame-pipeline framework for building realtime voice agents and multimodal conversational applications","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/pipecat/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Pipecat</h1><p class="ssg-lede">Frame-pipeline framework for building realtime voice agents and multimodal conversational applications</p><div class="ssg-body"><h2>Overview</h2>
+<p>Pipecat is a Python framework for realtime voice and multimodal conversational applications, released under the permissive BSD-2-Clause licence and maintained by Daily alongside its community. Its organising idea is that everything moving through a voice session — microphone audio, transcription partials, model tokens, synthesised speech, transport events — is a typed frame, and an application is a directed pipeline of processors that consume and emit those frames. That framing turns latency and interruption handling into pipeline concerns you can inspect and reorder, rather than behaviour locked inside a hosted endpoint. It has been developed since 2023-12-27 and reached roughly 15,200 stars by 2026-09-03.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Voice is the one modality in this catalogue with almost no framework coverage, and it is also the one where the engineering difficulty is least visible in a demo. Conversational turn-taking, barge-in interruption, and the end-to-end budget between a user finishing a sentence and hearing a reply are all pipeline properties. Pipecat makes those properties explicit and individually replaceable, which gives a reader something to reason about instead of a vendor's latency claim. Cataloguing it also records the alternative to the end-to-end realtime speech APIs: assemble the pipeline yourself and keep each stage swappable.</p>
+<h2>Architecture</h2>
+<p>A session is a graph of frame processors connected in sequence. A transport processor sits at the edge, ingesting and emitting media over WebRTC or another channel; downstream sit speech-to-text, language-model, and text-to-speech processors, each contributing frames of its own type. Because processors communicate through a common frame contract, replacing a transcription provider or a synthesiser means swapping one processor rather than rewriting the session. Interruption is handled inside the pipeline: an inbound audio frame indicating speech cancels pending synthesis and flushes queued output, which is what keeps barge-in feeling immediate. Backpressure and buffering between stages are explicit, so a slow model call degrades a session predictably rather than silently.</p>
+<h2>Ecosystem Position</h2>
+<p>Its direct counterpart is <a href="./livekit-agents.md" rel="noopener noreferrer nofollow" target="_blank">LiveKit Agents</a>, which also builds realtime voice on WebRTC but centres the design on a room-and-participant model tied to a specific SFU, whereas Pipecat centres on the processor pipeline and treats transport as one stage among others. It sits above speech models such as <a href="../foundation-models/whisper.md" rel="noopener noreferrer nofollow" target="_blank">Whisper</a> rather than replacing them, and it can drive a local model through <a href="../inference-engines/ollama.md" rel="noopener noreferrer nofollow" target="_blank">Ollama</a> when a hosted API is not acceptable. It is not an agent-orchestration framework: there is no planner or tool graph to compare against <a href="./langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a>.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install pipecat-ai
+</code></pre>
+<pre><code class="language-python">from pipecat.pipeline.pipeline import Pipeline
+from pipecat.transports.services.daily import DailyTransport
+
+pipeline = Pipeline([transport.input(), stt, llm, tts, transport.output()])
+await pipeline.run()
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Spoken assistants with barge-in</strong> — users interrupt mid-reply and the pipeline cancels synthesis rather than talking over them.</li>
+<li><strong>Provider-mixed voice stacks</strong> — one transcription vendor, another for synthesis, and a model of your choosing behind the same pipeline.</li>
+<li><strong>Multimodal conversation</strong> — adding video or image frames alongside audio without changing the session's control flow.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The frame abstraction makes each stage independently replaceable, which is the property most hosted voice APIs do not offer.</li>
+<li>Interruption and turn-taking are pipeline concerns you can inspect, rather than opaque server-side behaviour.</li>
+<li>BSD-2-Clause is among the most permissive licences in this catalogue, so commercial embedding carries little licence risk.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Owning the pipeline means owning its latency: buffering, jitter, and provider round-trip time are yours to tune per deployment.</li>
+<li>A session holds a persistent realtime connection per user, so capacity planning looks like a streaming service rather than a request/response API.</li>
+<li>Assembling several third-party speech and model providers multiplies the failure modes you must handle, compared with a single integrated endpoint.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Catalogued in the framework phase because it is a library you build an application on, not a service you deploy. For the alternative realtime design see <a href="./livekit-agents.md" rel="noopener noreferrer nofollow" target="_blank">LiveKit Agents</a>; for the speech models commonly wired into it, see <a href="../foundation-models/_index.md" rel="noopener noreferrer nofollow" target="_blank">Foundation Models</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/pipecat-ai/pipecat" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/pipecat-ai/pipecat#readme" rel="noopener noreferrer nofollow" target="_blank">README</a></li>
+</ul>
+<hr />
+<p><em>Recorded from the GitHub API on 2026-09-03 by @maintainer — enrichment_status: draft. 15,163 stars, 2,625 forks, BSD-2-Clause, Python, created 2023-12-27, last commit 2026-09-03.</em></p>
+</div></article></div>
+  </body>
+</html>

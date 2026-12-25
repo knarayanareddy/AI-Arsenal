@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SANA · AI Arsenal</title>
+    <meta name="description" content="NVlabs family of efficient generative models and training/inference engines for image, video, world modeling, and robotics" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/sana/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SANA · AI Arsenal">
+    <meta property="og:description" content="NVlabs family of efficient generative models and training/inference engines for image, video, world modeling, and robotics">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/sana/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SANA · AI Arsenal">
+    <meta name="twitter:description" content="NVlabs family of efficient generative models and training/inference engines for image, video, world modeling, and robotics">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SANA · AI Arsenal","description":"NVlabs family of efficient generative models and training/inference engines for image, video, world modeling, and robotics","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/sana/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SANA</h1><p class="ssg-lede">NVlabs family of efficient generative models and training/inference engines for image, video, world modeling, and robotics</p><div class="ssg-body"><h2>Overview</h2>
+<p>SANA is NVIDIA Labs' family of efficient generative models and full-stack training and inference engines for image, video, world modeling, and robotics. The repository spans SANA, SANA-1.5, SANA-Sprint, SANA-Video, SANA-Video 2.0 and 2.5, SANA-WM, SANA-Streaming, SANA-Robot, and Sol-RL. Its README highlights SANA-Video 2.5, a 16B text-to-video model with synchronized stereo audio at 768p and up to fifteen seconds, and Sol-RL for reinforcement-learning-based improvement.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is an active NVIDIA research family that covers image, video, audio-video, world-model, and robotics generation with code and weights.</li>
+<li>Efficiency is an explicit goal: SANA-Video 2.5 includes a four-step model and a claim of generating a five-second clip in 2.9 seconds on one GB200.</li>
+<li>Training and inference code are available alongside integrations with diffusers, ComfyUI, and SGLang, making it testable beyond a paper.</li>
+</ul>
+<h2>Architecture</h2>
+<p>The Sana repository groups efficient generative-model variants that use compact diffusion or flow-style backbones and optimized kernels for image and video generation. SANA-Video 2.5 adds a synchronized stereo audio path to a 16B text-to-video model, with multi-step and four-step inference variants. Sol-RL combines NVFP4 rollout with BF16 training for faster RL convergence. The code includes training pipelines, inference scripts, a model zoo, diffusers and ComfyUI integration, and ties to papers and project pages; each subproject has its own configuration and hardware requirements.</p>
+<h2>Ecosystem Position</h2>
+<p>SANA overlaps open image and video generation models such as Stable Diffusion derivatives, Open-Sora, and video generators, but it is a multi-generation research family with an explicit efficiency and training-infrastructure focus. Compared with a single image model, it spans video, audio-video, world modeling, and robotics; compared with a hosted generative API, it provides weights and training code. It is not an interactive creative studio or a production content service, and teams should compare output quality, latency, and licence on their target hardware.</p>
+<h2>Getting Started</h2>
+<p>Install the relevant subproject dependencies, then use the model-zoo and inference scripts or the diffusers, ComfyUI, or SGLang integration for the variant you need. The README shows a SANA-Video 2.5 release demo and links documentation, weights, and papers; start with a single image or a short video on a supported GPU before attempting a 16B video model or training run.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Efficient image generation</strong>: test Sana image models for low-step or higher-throughput generation on NVIDIA GPUs.</li>
+<li><strong>Video with audio generation</strong>: experiment with SANA-Video 2.5 text-to-video and synchronized stereo audio at short durations.</li>
+<li><strong>Generative model research</strong>: train, fine-tune, or RL-optimize models using the released pipelines and Sol-RL code.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The repository is organized as a model zoo with per-subproject docs and weights, so a team can inspect one variant without treating the whole family as a monolith.</li>
+<li>Efficiency work is visible in the code and papers, including four-step video variants and NVFP4 rollouts in Sol-RL, giving engineers concrete methods to compare rather than only headline demos.</li>
+<li>NVIDIA Labs backing and diffusers and ComfyUI hooks shorten the path from a checkpoint to an existing generation workflow, though each subproject still needs its own setup.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The family changes quickly across many subprojects; code, weights, and hardware requirements differ per variant, so pin a version and follow the specific README page.</li>
+<li>Video and audio-video models are large and require powerful NVIDIA GPUs; README speed claims (such as a five-second clip in 2.9 seconds) are self-reported on specific hardware and were not reproduced here.</li>
+<li>Research outputs can have quality, safety, and licensing issues for generated media; review model licences and implement content policies before using generated media in products.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>SANA belongs in the foundation-models phase as a generative image, video, and world-model family. Read it alongside other multimodal generation projects and with evaluation tooling for output quality and safety. It is a research and training reference, not a ready-made content platform.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/NVlabs/Sana" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://nvlabs.github.io/Sana/" rel="noopener noreferrer nofollow" target="_blank">SANA project and docs</a></li>
+<li><a href="https://nvlabs.github.io/Sana/Video25/" rel="noopener noreferrer nofollow" target="_blank">SANA-Video 2.5 release</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

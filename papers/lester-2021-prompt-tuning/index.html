@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Power of Scale for Parameter-Efficient Prompt Tuning · AI Arsenal</title>
+    <meta name="description" content="Showed you can adapt a frozen LLM to a task by learning only a small set of continuous 'soft prompt' vectors, and that this matches full fine-tuning as model scale grows — an early parameter-efficient" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/lester-2021-prompt-tuning/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The Power of Scale for Parameter-Efficient Prompt Tuning · AI Arsenal">
+    <meta property="og:description" content="Showed you can adapt a frozen LLM to a task by learning only a small set of continuous 'soft prompt' vectors, and that this matches full fine-tuning as model scale grows — an early parameter-efficient">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/lester-2021-prompt-tuning/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="The Power of Scale for Parameter-Efficient Prompt Tuning · AI Arsenal">
+    <meta name="twitter:description" content="Showed you can adapt a frozen LLM to a task by learning only a small set of continuous 'soft prompt' vectors, and that this matches full fine-tuning as model scale grows — an early parameter-efficient">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The Power of Scale for Parameter-Efficient Prompt Tuning · AI Arsenal","description":"Showed you can adapt a frozen LLM to a task by learning only a small set of continuous 'soft prompt' vectors, and that this matches full fine-tuning as model scale grows — an early parameter-efficient","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/lester-2021-prompt-tuning/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>The Power of Scale for Parameter-Efficient Prompt Tuning</h1><p class="ssg-lede">Showed you can adapt a frozen LLM to a task by learning only a small set of continuous 'soft prompt' vectors, and that this matches full fine-tuning as model scale grows — an early parameter-efficient</p><div class="ssg-body"><h2>Overview</h2>
+<p>Prompt tuning is a parameter-efficient adaptation method: keep the entire pretrained model frozen and learn only a small matrix of continuous "soft prompt" vectors that are prepended to the input embeddings. These soft prompts are not real tokens — they live in embedding space and are optimized by gradient descent for a specific task. The paper's headline finding is that this extremely lightweight approach, which trains a tiny fraction of parameters, <em>matches</em> full fine-tuning once the base model is large enough. It sits in the same family as <a href="../training-and-alignment/hu-2021-lora.md" rel="noopener noreferrer nofollow" target="_blank">LoRA</a> and adapters as an early, conceptually clean member of the parameter-efficient fine-tuning (PEFT) toolbox.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is foundational context for the PEFT methods practitioners use daily. Understanding soft prompts clarifies the general principle — adapt a frozen model by learning a small add-on — that LoRA, prefix tuning, and adapters all share.</li>
+<li>Its scale finding is strategically important: the benefit of parameter-efficient methods grows with model size, which is exactly the regime everyone now operates in.</li>
+<li><code>practical_applicability: medium</code> — LoRA has largely become the default PEFT method in practice, but prompt tuning is still used (especially for multi-task serving of one frozen backbone) and is essential for understanding the design space.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The method is deliberately minimal. Given a frozen pretrained model, you allocate <code>k</code> trainable embedding vectors (the soft prompt), concatenate them in front of the embedded input tokens, and train only those <code>k</code> vectors via backpropagation on the task loss; every model weight stays fixed. The number of trainable parameters is <code>k × embedding_dim</code>, typically a tiny fraction of the model. The paper's key empirical contribution is the scaling result: for small models, prompt tuning lags full fine-tuning noticeably, but as model size increases into the billions of parameters, the gap closes until prompt tuning is competitive with full fine-tuning. It also showed soft prompts are more robust to domain shift than fully fine-tuned models in some settings, and that a single frozen model can serve many tasks by swapping small prompts.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Prompt tuning matched full model fine-tuning on the SuperGLUE benchmark as model scale reached the billions of parameters (2021)</li>
+<li>Trained only a small soft-prompt matrix per task while freezing the full model, enabling one shared backbone to serve many tasks by swapping prompts</li>
+<li>Showed improved robustness to domain shift relative to full fine-tuning in transfer experiments</li>
+<li>These SuperGLUE comparisons are from 2021 with the T5 model family; the durable contribution is the method and the scale-dependence insight, not the specific scores.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors used frozen T5 models of increasing size, learning task-specific soft prompts of varying length via gradient descent on SuperGLUE tasks, and compared against full fine-tuning and prior prompt-design/"prompt engineering" baselines. Ablations covered prompt length, initialization strategy (random vs from vocabulary embeddings), and model scale, isolating when and why prompt tuning becomes competitive. The comparison across model sizes is what surfaces the central scaling result.</p>
+<h2>Practical Applicability</h2>
+<p>Prompt tuning is a real tool, though often not the first choice. It shines when you must serve many tasks from a single frozen backbone: store a small soft prompt per task and swap them at inference, avoiding separate fine-tuned copies. It is also attractive when you cannot or do not want to modify model weights at all. In most current fine-tuning workflows, however, <a href="../training-and-alignment/hu-2021-lora.md" rel="noopener noreferrer nofollow" target="_blank">LoRA</a> is preferred for its stronger quality at similar parameter budgets. Knowing prompt tuning helps you choose intelligently within the PEFT family rather than defaulting blindly.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>Underperforms full fine-tuning for smaller models; its competitiveness is scale-dependent, so it is not a universal drop-in.</li>
+<li>Soft prompts consume context length (they occupy input positions), which can matter for long-context tasks.</li>
+<li>Optimization can be finicky (sensitive to prompt length and initialization), and in practice LoRA often achieves better quality per trainable parameter.</li>
+<li>The soft prompts are not human-interpretable, unlike discrete prompt engineering.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Prompt tuning has been widely reproduced and sits alongside prefix tuning, P-tuning, and adapters in the PEFT literature; the Hugging Face PEFT library implements it. It is complementary to <a href="../training-and-alignment/hu-2021-lora.md" rel="noopener noreferrer nofollow" target="_blank">LoRA</a> (the now-dominant PEFT method) and to quantized fine-tuning like <a href="../training-and-alignment/dettmers-2023-qlora.md" rel="noopener noreferrer nofollow" target="_blank">QLoRA</a>.</p>
+<h2>Relation to the Arsenal</h2>
+<ul>
+<li>Foundational member of the parameter-efficient fine-tuning family that the catalog's fine-tuning tools and tips build on.</li>
+<li>Pairs with <a href="../training-and-alignment/hu-2021-lora.md" rel="noopener noreferrer nofollow" target="_blank">LoRA</a> and <a href="../training-and-alignment/dettmers-2023-qlora.md" rel="noopener noreferrer nofollow" target="_blank">QLoRA</a> to map the PEFT design space (soft prompts vs low-rank weight updates vs quantized adaptation).</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2104.08691" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract</a></li>
+<li><a href="https://arxiv.org/pdf/2104.08691" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+<li><a href="https://aclanthology.org/2021.emnlp-main.243/" rel="noopener noreferrer nofollow" target="_blank">ACL Anthology (EMNLP 2021)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

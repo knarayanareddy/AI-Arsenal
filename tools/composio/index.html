@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Composio · AI Arsenal</title>
+    <meta name="description" content="Hosted tool layer supplying agents with pre-authenticated OAuth sessions for more than a thousand apps" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/composio/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Composio · AI Arsenal">
+    <meta property="og:description" content="Hosted tool layer supplying agents with pre-authenticated OAuth sessions for more than a thousand apps">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/composio/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Composio · AI Arsenal">
+    <meta name="twitter:description" content="Hosted tool layer supplying agents with pre-authenticated OAuth sessions for more than a thousand apps">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Composio · AI Arsenal","description":"Hosted tool layer supplying agents with pre-authenticated OAuth sessions for more than a thousand apps","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/composio/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Composio</h1><p class="ssg-lede">Hosted tool layer supplying agents with pre-authenticated OAuth sessions for more than a thousand apps</p><div class="ssg-body"><h2>Overview</h2>
+<p>Composio is an integration service that hands an agent a working session against a third-party app. You create a session scoped to one of your users, ask it for its tools, and pass that tool list straight into your agent framework. Sessions ship meta tools by default: rather than pinning hundreds of schemas into your system prompt, the agent searches for a tool at runtime, triggers the auth flow if it is not connected, then executes it. The monorepo carries the TypeScript core, the Python SDK, a CLI for scripting tools from a shell, and provider adapters for OpenAI Agents, Claude Agent SDK, Vercel AI SDK and LangChain. There is also a sandbox and a trigger system for inbound events.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The recurring engineering decision is who owns OAuth for your end users. Doing it yourself means storing refresh tokens, handling token rotation, writing per-provider consent screens and dealing with each app's scope quirks — a cost that scales with the number of integrations, not the number of users. Composio moves that to a service where the session id is the only piece of state your application keeps. The second decision is context budget: exposing 1,000 tools as function schemas would swamp most models, so the meta-tool pattern trades a little latency for a tiny prompt.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Per-user session isolation is the primitive, so multi-tenant products do not have to invent a credential store.</li>
+<li>Runtime tool discovery via meta tools keeps context small even with 1000+ integrations available.</li>
+<li>Provider adapters for the major agent SDKs mean the framework is a swap rather than a rewrite.</li>
+<li>MIT-licensed SDK with a CLI, so integration work can be scripted and tested outside the app.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The SDK creates a session bound to a user_id, and session_id becomes the handle you persist and later pass to composio.use() to resume across turns. Tool discovery is two-stage: the session exposes meta tools that search the catalogue, and only the resolved tool is then executed against the upstream app with the stored credentials. Provider adapters translate that resolved tool into the calling framework's own function-calling shape, so an OpenAI Agents tool, a LangChain StructuredTool and a Composio session all present the same capability. The CLI exposes the same search/execute path for shell scripting, and the sandbox provides an isolated place to run tool code.</p>
+<h2>Getting Started</h2>
+<p>Create a session for a user, take its tools, and hand them to the framework:</p>
+<pre><code class="language-bash">pip install composio composio-openai-agents openai-agents
+</code></pre>
+<pre><code class="language-python">from composio import Composio
+from composio_openai_agents import OpenAIAgentsProvider
+
+composio = Composio(provider=OpenAIAgentsProvider())
+session = composio.create(user_id="user_123")
+tools = session.tools()
+</code></pre>
+<p>You need a COMPOSIO_API_KEY from the dashboard first; store session.session_id and reuse it with composio.use() for later turns.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Personal-assistant product: each user connects their own Gmail, Slack and Notion once, and the assistant can later read and act on their behalf without your app ever holding a refresh token.</li>
+<li>Support triage: the agent searches for a ticketing tool at runtime, authenticates the workspace connection, and files or updates tickets during the conversation.</li>
+<li>DevOps automation with many systems: one session exposes GitHub, Jira and PagerDuty, and the tool-search step keeps the prompt small enough that you do not have to prune schemas.</li>
+</ol>
+<h2>Strengths</h2>
+<p>Composio competes with the do-it-yourself approach that most agent products start with, writing one OAuth client per app, and it overlaps with MCP servers such as filesystem or GitHub servers in the same 'let the model call things' category, except Composio owns the credential lifecycle while an MCP server usually inherits whatever the host process already has. It complements rather than replaces the tool-defining work in CrewAI or LangGraph, both of which will happily consume a Composio tool list. Compared with n8n, which is a workflow canvas with a large integration catalogue, Composio is a headless SDK: no canvas, but direct per-user sessions and a tool-search step. Look at it next to LangChain's own partner integrations and the browser drivers in browser-use if your actions are UI-shaped rather than API-shaped.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>This is a hosted control plane in the request path: every tool call crosses Composio, which is a latency cost and a data-residency decision you have to make explicitly. The session model assumes interactive auth, so headless service accounts and unattended long-running jobs fit awkwardly. The catalogue is broad but shallow for edge cases — a tool existing in the list does not mean it covers the field you need — and each provider adapter is a compatibility surface that lags framework releases. The MIT license covers the SDK, not the hosted service pricing or its tier limits.</p>
+<h2>Integration Patterns</h2>
+<p>This sits in content/tools/orchestration, the same phase as agno and n8n, but at the credential layer rather than the runtime layer. It is the natural companion to the framework entries in content/projects/frameworks — LangChain, LlamaIndex, AutoGen — which define the agent that consumes these tools. Pair it with litellm if you are also standardising model access, and with browser-use in content/projects/agent-systems when the action has no API and you must drive a UI instead.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/ComposioHQ/composio" rel="noopener noreferrer nofollow" target="_blank">GitHub — ComposioHQ/composio</a></li>
+<li><a href="https://docs.composio.dev" rel="noopener noreferrer nofollow" target="_blank">Documentation — docs.composio.dev</a></li>
+<li><a href="https://docs.composio.dev" rel="noopener noreferrer nofollow" target="_blank">Quickstart and session concepts</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Hand-rolling OAuth against Gmail, Slack, GitHub and a thousand more apps is months of work; a per-user session object with discover/authenticate/execute meta tools collapses that into one SDK call</p>
+</div></article></div>
+  </body>
+</html>

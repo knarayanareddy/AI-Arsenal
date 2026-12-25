@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>docext · AI Arsenal</title>
+    <meta name="description" content="On-premises document toolkit using vision-language models for image-to-markdown conversion, key information extraction, and IDP benchmarking" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/docext/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="docext · AI Arsenal">
+    <meta property="og:description" content="On-premises document toolkit using vision-language models for image-to-markdown conversion, key information extraction, and IDP benchmarking">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/docext/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="docext · AI Arsenal">
+    <meta name="twitter:description" content="On-premises document toolkit using vision-language models for image-to-markdown conversion, key information extraction, and IDP benchmarking">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"docext · AI Arsenal","description":"On-premises document toolkit using vision-language models for image-to-markdown conversion, key information extraction, and IDP benchmarking","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/docext/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>docext</h1><p class="ssg-lede">On-premises document toolkit using vision-language models for image-to-markdown conversion, key information extraction, and IDP benchmarking</p><div class="ssg-body"><h2>Overview</h2>
+<p>docext is an on-premises document information extraction and benchmarking toolkit powered by vision-language models, providing three capabilities. PDF and image to markdown conversion turns documents into structured markdown with content recognition covering LaTeX equations, signatures, watermarks, tables and semantic tagging, including inline and block equation recognition and intelligent image description. Document information extraction is OCR-free structured extraction of fields and tables from document types such as invoices and passports, with confidence scoring. Third, an intelligent document processing leaderbench is a benchmarking platform that tracks and evaluates vision-language model performance across OCR, key information extraction, document classification, table extraction and other IDP tasks. The toolkit is on-premises rather than a hosted API, and it is accompanied by the release of Nanonets-OCR-s, a compact three-billion-parameter model trained specifically for efficient image-to-markdown conversion with semantic understanding of images, signatures and watermarks.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is whether a document pipeline is going to be OCR plus templates or a vision-language model. OCR gives you characters, and everything after that, layout reconstruction, table structure, equation notation, is your problem. A VLM sees the page the way a person does and emits markdown, so the downstream contract is structure rather than text with coordinates. The second decision is which model to use, and the leaderboard is the unusual part: rather than asking you to trust a vendor benchmark, the project gives you a place to compare candidates on the tasks you actually have.</p>
+<h2>Architecture</h2>
+<p>The toolkit sits on top of vision-language models rather than a classic OCR stack, which means the conversion step is a single model inference over a rendered page and the output is markdown with semantic structure. LaTeX equation handling is part of the model's competence rather than a separate formula recogniser, and signatures and watermarks are handled as recognised content and tagged rather than being noise to strip. Extraction is a separate capability layered on the same models: given a document type, fields and tables come back as structured data with a confidence score per value, which is what lets a pipeline route low-confidence documents to review instead of committing a bad extraction. The leaderboard is a benchmarking harness around the same models, scoring them on OCR, KIE, classification and table tasks so the choice is empirical. Nanonets-OCR-s is the compact model released for the conversion path, at three billion parameters, positioned for efficiency rather than maximum generality.</p>
+<h2>Ecosystem Position</h2>
+<p>docext overlaps with the document-processing entries in content/projects/data-and-retrieval, and the honest comparison is model cost against structural quality: the classic OCR engines here are faster and cheaper per page and often better on clean single-script text, while a VLM pipeline gets semantic structure without layout heuristics. It also overlaps with the layout-aware extraction tools in the same phase, which are stronger where a page is a complex fixed template and this one is stronger where the layout varies. It is not a retrieval system, so it feeds content/projects/data-and-retrieval downstream rather than competing with the vector stores there. The vision-language models it depends on are foundation models in content/projects/foundation-models, and it has a model-size cost relationship with the serving entries in content/projects/inference-engines that you have to size yourself.</p>
+<h2>Getting Started</h2>
+<p>Install the toolkit, and use the benchmark command to compare vision-language models on document tasks before choosing one:</p>
+<pre><code class="language-bash">pip install docext
+docext benchmark --task ocr
+</code></pre>
+<p>For conversion, point the toolkit at a PDF or image to produce markdown with equations, tables and semantic tags, and for extraction pass a document type definition to get fields with confidence scores. The README links the Nanonets-OCR-s release announcement and its model weights for the compact conversion path.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Documents to structured markdown: convert a technical PDF with equations, tables and figures into markdown that a retrieval pipeline can chunk without layout heuristics.</li>
+<li>Key information extraction with triage: pull fields and tables from invoices or passports, and route documents whose confidence scores are low to human review.</li>
+<li>Model selection for IDP: run the leaderboard across the tasks you have, OCR, KIE, classification or tables, and pick a vision-language model on your own numbers.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Markdown output that preserves equations, tables, signatures and watermarks as tagged content rather than flattened text.</li>
+<li>Confidence scoring on extracted fields, which is what makes a human-review triage step possible rather than optional.</li>
+<li>A built-in IDP leaderbench across OCR, KIE, classification and table extraction, so model choice is empirical.</li>
+<li>On-premises by design, with no page content leaving your infrastructure and a compact three-billion-parameter option for the conversion path.</li>
+</ul>
+<h2>Limitations</h2>
+<p>A vision-language model pass per page is far more expensive and slower than a classic OCR engine, which is the dominant cost in any high-volume ingestion pipeline, and that cost scales with resolution and page complexity. On-premises means you host and size the model yourself, so this trades a hosted API's simplicity for hardware and a serving stack of your own. Confidence scores are the model's self-assessment and are not calibrated against your data, so treating them as a review threshold requires validation on real documents first. The leaderboard measures the maintainer's chosen tasks and models, and a leaderboard result does not transfer to a corpus with layouts or languages it did not test. Accuracy against a well-tuned OCR engine on clean, single-script, single-layout text is the case where this tool is most likely to lose.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/data-and-retrieval as the VLM-based document conversion and extraction tool, and it is the direct comparison point for the classic OCR and layout-aware entries in the same phase. Its model dependency runs to content/projects/foundation-models, and the hardware and serving requirements meet content/projects/inference-engines. The markdown it produces is what the chunking and embedding steps in content/projects/data-and-retrieval consume, so read it together with a vector store entry when building an ingestion pipeline. If your documents are clean text scans rather than layout-rich or multilingual pages, the faster OCR entries are the better fit.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/NanoNets/docext" rel="noopener noreferrer nofollow" target="_blank">GitHub — NanoNets/docext</a></li>
+<li><a href="https://nanonets.com/document-parsing-and-extraction" rel="noopener noreferrer nofollow" target="_blank">Product and docs — nanonets.com</a></li>
+<li><a href="https://huggingface.co/nanonets/Nanonets-OCR-s" rel="noopener noreferrer nofollow" target="_blank">Nanonets-OCR-s model on Hugging Face</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

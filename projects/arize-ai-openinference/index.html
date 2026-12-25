@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>openinference · AI Arsenal</title>
+    <meta name="description" content="OpenTelemetry semantic conventions and instrumentors for generative-AI spans, so LLM calls carry standard attributes regardless of which SDK issued them" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/arize-ai-openinference/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="openinference · AI Arsenal">
+    <meta property="og:description" content="OpenTelemetry semantic conventions and instrumentors for generative-AI spans, so LLM calls carry standard attributes regardless of which SDK issued them">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/arize-ai-openinference/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="openinference · AI Arsenal">
+    <meta name="twitter:description" content="OpenTelemetry semantic conventions and instrumentors for generative-AI spans, so LLM calls carry standard attributes regardless of which SDK issued them">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"openinference · AI Arsenal","description":"OpenTelemetry semantic conventions and instrumentors for generative-AI spans, so LLM calls carry standard attributes regardless of which SDK issued them","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/arize-ai-openinference/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>openinference</h1><p class="ssg-lede">OpenTelemetry semantic conventions and instrumentors for generative-AI spans, so LLM calls carry standard attributes regardless of which SDK issued them</p><div class="ssg-body"><h2>Overview</h2>
+<p>openinference defines semantic conventions for generative-AI telemetry within OpenTelemetry, together with the instrumentors that populate them. The convention specifies span names, span kinds, and a fixed set of attributes for an LLM call: the model, the provider, the input and output messages as structured attributes, token counts broken into input and output, and identifiers such as a span and session id. It also defines conventions for retrieval, embedding, agent, and tool spans, so a RAG pipeline or an agent loop produces a consistent span tree rather than an opaque nest of custom attributes. Instrumentation is provided for major providers and frameworks, and traces export over standard OTLP to whatever collector or backend you run. Because it is a convention, the same trace is readable in a generic OpenTelemetry UI and in AI-aware backends that implement the convention.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it resolves is whether AI traces are portable. A vendor SDK emits spans with its own attribute names and its own span structure, so a dashboard tuned to one SDK misinterprets another's traces, and a framework migration silently loses the observability you built. Encoding the attributes as OpenTelemetry semantic conventions means the trace is a first-class OTLP span, so your existing collector, storage, and dashboards work unchanged and the AI-specific fields are available as ordinary attributes to filter on. The second benefit is comparability: once prompts, token counts, and model names are named the same way across providers, you can ask which model used fewer tokens for the same task across a fleet, which is exactly the question a vendor-specific format makes hard. The third is that a community convention is a stability target, and conventions are versioned in a way a proprietary format is not.</p>
+<h2>Architecture</h2>
+<p>The project has two parts. The semantic conventions module defines the attribute keys, their types, and their required or recommended status for each span type, following the OpenTelemetry conventions versioning model, so a trace records which convention version was applied. The instrumentors are thin wrappers around provider and framework clients: they intercept a model call, start a span of the appropriate kind, extract the prompt and messages, set the model and token attributes on completion, propagate the trace context into the underlying HTTP request, and end the span. Because propagation happens at the HTTP layer, the LLM call joins the same trace as the retrieval that produced its context, which is what makes a RAG pipeline legible as one trace rather than two disconnected ones. Instrumentation is configured with a tracer provider and an exporter, so it fits an existing OpenTelemetry setup, and auto-instrumentation is available for supported frameworks.</p>
+<h2>Ecosystem Position</h2>
+<p>openinference is a rather than an alternative to an AI-specific observability product: it defines the trace format that such products consume, so a vendor backend implements these conventions while a generic OpenTelemetry backend stores the same spans with the AI fields as ordinary attributes. It competes with each provider's own tracing SDK, and it wins on portability, since swapping a model provider does not invalidate your dashboards, while it loses on out-of-the-box analysis, alerting, and cost tooling. It overlaps with the OpenLLMetry and OpenLLMetry-style tracing projects and with native framework callbacks such as LangSmith or Langfuse, but it is the layer that keeps a trace readable after you leave those. It complements the observability entry in the same phase and is a prerequisite for the evaluation tooling, since a metric computed offline has no production counterpart without these spans.</p>
+<h2>Getting Started</h2>
+<p>Install the instrumentor for your stack and export to a collector:</p>
+<pre><code class="language-bash">pip install openinference-instrumentation-openai
+pip install opentelemetry-exporter-otlp
+</code></pre>
+<pre><code class="language-bash">export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+export OPENINFERENCE_TRACING_ENABLED=true
+python app.py     # LLM spans now flow to your collector
+</code></pre>
+<pre><code class="language-python"># manual instrumentation when auto-instrumentation does not reach your call site
+from openinference.instrumentation.openai import OpenAIInstrumentor
+
+OpenAIInstrumentor().instrument(tracer_provider=tracer_provider)
+</code></pre>
+<pre><code class="language-python"># retrieval and embedding conventions give a RAG pipeline one connected trace
+from openinference.instrumentation.langchain import LangchainInstrumentor
+from openinference.semconv.trace import SpanAttributes
+
+LangchainInstrumentor().instrument()
+# emitted spans carry llm.model_name, llm.token_count.prompt,
+# llm.token_count.completion, retrieval.query, and embedding.embedding_model_name
+</code></pre>
+<pre><code class="language-python"># query the attributes from any OTLP backend
+# span name llm, attribute llm.token_count.prompt &gt; 2000, grouped by llm.model_name
+</code></pre>
+<p>Verify propagation by checking that a retriever span and its LLM span share a trace id; if they do not, the instrumentor was not attached early enough.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Getting LLM calls into an existing OpenTelemetry stack so prompts, completions, and token counts are queryable with the rest of your traces.</li>
+<li>Comparing providers or frameworks, since the conventions name the model and token counts identically so a cost and latency query works across both.</li>
+<li>Tracing a RAG or agent pipeline as one connected trace, where retrieval, embedding, and generation spans share context instead of forming separate systems.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Semantic conventions rather than a proprietary format, so traces stay readable in a generic OpenTelemetry backend and survive a vendor change.</li>
+<li>Standard attributes for prompts, completions, model names, and token counts, which is what makes cross-provider comparison possible.</li>
+<li>Context propagation at the HTTP layer, so retrieval and generation spans join one trace and a RAG pipeline is legible end to end.</li>
+<li>Versioned conventions, so a trace records which specification version applied rather than silently changing meaning.</li>
+</ul>
+<h2>Limitations</h2>
+<p>It produces spans and nothing more: no dashboards, no evaluations, no anomaly detection, and no cost alerting, so an AI-aware backend remains necessary for the parts of observability teams actually look at. Instrumentation only works where it attaches, and auto-instrumentation misses a call made through an unpatched code path, which shows up as a silently missing span rather than an error. The value depends on a collector and a backend that implement the conventions, and an older or partial implementation will carry attributes nothing reads, so a upgrade path on the observability side is a prerequisite. Version skew between the instrumentor, the OpenTelemetry API, and the conventions is the most common break, and the attribute set is a moving target as the conventions evolve. Finally, prompts and completions land in spans by design, which is a data-governance decision about what may be sent to your tracing backend and should be made deliberately.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a benchmarks-and-evals phase entry in the observability subcategory, and it is the instrumentation layer beneath every production AI system rather than a tool you evaluate results with. The agents and agent frameworks in the agent-systems phase are the systems whose calls it traces, and the serving entries in the inference-engine phase appear as the model endpoints on those spans. Its cost and latency attributes are what the guidellm entry in the same phase measures offline, so the two cover the gap between a benchmark run and production reality. The RAG entries in data-and-retrieval appear as the retrieval and embedding spans that make a RAG trace readable.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Arize-ai/openinference" rel="noopener noreferrer nofollow" target="_blank">openinference GitHub repository</a></li>
+<li><a href="https://arize-ai.github.io/openinference/" rel="noopener noreferrer nofollow" target="_blank">openinference documentation</a></li>
+<li><a href="https://github.com/Arize-ai/openinference" rel="noopener noreferrer nofollow" target="_blank">OpenInference instrumentation packages, one per framework</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (1,238 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

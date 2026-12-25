@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>flashinfer · AI Arsenal</title>
+    <meta name="description" content="JIT-compiled CUDA kernels for attention, sampling, and quantization, dispatched to by high-throughput LLM serving engines" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/flashinfer-ai-flashinfer/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="flashinfer · AI Arsenal">
+    <meta property="og:description" content="JIT-compiled CUDA kernels for attention, sampling, and quantization, dispatched to by high-throughput LLM serving engines">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/flashinfer-ai-flashinfer/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="flashinfer · AI Arsenal">
+    <meta name="twitter:description" content="JIT-compiled CUDA kernels for attention, sampling, and quantization, dispatched to by high-throughput LLM serving engines">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"flashinfer · AI Arsenal","description":"JIT-compiled CUDA kernels for attention, sampling, and quantization, dispatched to by high-throughput LLM serving engines","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/flashinfer-ai-flashinfer/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>flashinfer</h1><p class="ssg-lede">JIT-compiled CUDA kernels for attention, sampling, and quantization, dispatched to by high-throughput LLM serving engines</p><div class="ssg-body"><h2>Overview</h2>
+<p>FlashInfer is a kernel library, not an engine. It provides prefill and decode attention for standard multi-head and grouped-query attention, multi-head latent attention for models such as the DeepSeek family, a radix tree attention variant that reuses shared prefixes across requests, and fused attention for prefill-with-decode. On the sampling side it implements top-k and top-p filtering, penalty application, rejection sampling for speculative decoding, and quantized sampling paths. It also covers KV-cache quantization to FP8, and its kernels are exposed through PyTorch operators as well as framework adapters so a serving engine can call them directly. The Python layer builds kernels from templated sources at runtime, which is why build times and toolchain requirements come up constantly in issue threads.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring engineering decision is whether to maintain your own attention and sampling kernels or depend on someone else's. Doing it yourself means tracking every new GPU architecture, every quantization format, and every speculative-decoding algorithm. FlashInfer isolates that work: an engine calls a stable Python API, and kernel optimization happens upstream in one place, with correctness and performance tested against a wide model matrix. For architectures that did not exist when most engines were written, such as MLA for DeepSeek-style models, the practical alternative is writing a backend yourself or shipping a fork, which is exactly the cost this library removes.</p>
+<h2>Architecture</h2>
+<p>Kernels are written as templated CUDA C++ instantiated at JIT time through a generated module registry, so a call such as batch_prefill or batch_decode_with_kv_cache dispatches to a specialized binary compiled for the current shape, dtype, and head layout rather than to a runtime branch. State is passed through a per-plan workspace: the plan object preallocates buffers for query, key, value, and output given shapes and a configured backend, and subsequent calls reuse it, which is what avoids per-step allocation overhead. Attention variants share a common plan and call interface so an engine can switch backends per model. A framework adapter layer maps the plans onto PyTorch tensors, and a separate module implements the radix tree and sampling algorithms on top of the primitives.</p>
+<h2>Ecosystem Position</h2>
+<p>FlashInfer overlaps with vLLM, SGLang, and TensorRT-LLM, all of which ship their own kernel sets, but it sits one layer lower: those engines either call it or reimplement what it does. It is a complement to a serving engine rather than a replacement, since it exposes operators and plans but no scheduler, no HTTP server, and no model loader. Compared to directly depending on PyTorch SDPA or FlashAttention, FlashInfer adds paged and radix-attention layouts, fused sampling, quantized caches, and MLA, which is what makes it usable under continuous batching where a monolithic attention call is impossible. It also overlaps with NVIDIA TransformerEngine, which owns the low-precision GEMM and normalization path, while FlashInfer concentrates on attention and sampling; the two are frequently used together in the same engine build.</p>
+<h2>Getting Started</h2>
+<p>Install the prebuilt wheel for your CUDA version, then warm the JIT cache:</p>
+<pre><code class="language-bash">pip install flashinfer-python
+</code></pre>
+<pre><code class="language-bash"># pre-build and cache kernels for the architecture you run on
+python -m flashinfer.compile
+# or set a cache directory shared across nodes
+# export FLASHINFER_CUBIN_DIR=/shared/flashinfer-cache
+</code></pre>
+<pre><code class="language-python">import torch, flashinfer
+
+plan = flashinfer.BatchDecodeWithPagedKVCacheWrapper(
+    torch.device("cuda:0"), kv_layout="NHD", use_cuda_graph=True
+)
+# plan.init(...) binds the allocated KV cache and page table, then:
+plan.run(q, k_cache, v_cache, output
+         )  # same call shape for vLLM/SGLang-style paged caches
+</code></pre>
+<p>Most users install it indirectly, since SGLang and newer vLLM builds can select it as the attention backend.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Continuous-batching decode where paged attention and fused sampling set the achievable tokens-per-second-per-GPU ceiling.</li>
+<li>Serving MLA architectures such as DeepSeek-style models, where the latent cache layout needs a dedicated kernel.</li>
+<li>Speculative decoding, where fused rejection sampling and top-k/top-p filtering remove the Python-side overhead per draft round.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Deep coverage of architectures the major engines need but rarely optimize well themselves, including MLA, radix attention, and quantized caches.</li>
+<li>JIT specialization per shape and dtype avoids the generic-branch penalty that limits generic attention libraries under real serving load.</li>
+<li>A single plan-and-call interface shared across attention variants, so switching backends does not ripple through engine code.</li>
+<li>Broadly adopted by SGLang and vLLM, so kernel work benefits every downstream engine rather than one codebase.</li>
+</ul>
+<h2>Limitations</h2>
+<p>CUDA-only and NVIDIA-only, with no AMD, Intel, or Apple path. JIT compilation at first use means a cold start measured in minutes, an nvcc or NVRTC dependency, and a per-node cache that must be shared or the cost repeats. GPU architecture support lags new silicon by months, so a brand-new datacenter part will fall back to slower kernels. Because the API sits close to CUDA types, upgrading the library can break engine integration, and the project moves fast enough that pinning a version and testing is a real operational chore.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an inference-engine phase entry and is read alongside the engines that consume it, namely vLLM and SGLang, rather than as a standalone serving solution. It connects downward to the framework and training phases, since TransformerEngine handles the FP8 GEMM path that shares the same low-precision goal. The eval entry guidellm in the benchmarks-and-evals phase is the right tool for measuring whether a kernel swap actually moved your latency percentiles.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/flashinfer-ai/flashinfer" rel="noopener noreferrer nofollow" target="_blank">FlashInfer GitHub repository</a></li>
+<li><a href="https://flashinfer.ai" rel="noopener noreferrer nofollow" target="_blank">FlashInfer documentation site</a></li>
+<li><a href="https://docs.sglang.ai" rel="noopener noreferrer nofollow" target="_blank">SGLang attention backend documentation</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (6,516 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

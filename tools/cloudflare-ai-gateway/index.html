@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloudflare AI Gateway · AI Arsenal</title>
+    <meta name="description" content="Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/cloudflare-ai-gateway/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Cloudflare AI Gateway · AI Arsenal">
+    <meta property="og:description" content="Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/cloudflare-ai-gateway/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Cloudflare AI Gateway · AI Arsenal">
+    <meta name="twitter:description" content="Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cloudflare AI Gateway · AI Arsenal","description":"Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/cloudflare-ai-gateway/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Cloudflare AI Gateway</h1><p class="ssg-lede">Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic</p><div class="ssg-body"><h2>Overview</h2>
+<p>Cloudflare AI Gateway is a managed proxy for model provider calls. It accepts requests through a Cloudflare endpoint, then adds analytics, caching, rate limits, request logs, data-loss-prevention scanning and optional guardrails. It is available on all Cloudflare plans and is configured in front of providers with a code change or SDK base URL.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Teams on Cloudflare often add telemetry and retry logic after an incident. AI Gateway turns several of those controls on at the network edge, which is useful when the application is already deployed to Workers but does not justify running a separate gateway fleet.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Request analytics and volume monitoring per gateway.</li>
+<li>Response caching and rate limiting for provider calls.</li>
+<li>Persistent request logs in Workers Logs or legacy logs.</li>
+<li>Data Loss Prevention scanning at no extra charge.</li>
+<li>Guardrails that evaluate prompts and responses with a Workers AI Llama Guard model; unified billing for supported providers.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A gateway is an account-level proxy endpoint in Cloudflare's network. Requests from Workers, SDKs or HTTP clients pass through that endpoint before reaching the model provider. Cloudflare applies caching and rate limits, stores request metadata and content in logs, and can run DLP or guardrail checks on the payload. Guardrail evaluation is a second model inference call on Workers AI, which is why its cost scales with prompt and response length.</p>
+<h2>Getting Started</h2>
+<p>Create an AI Gateway in the Cloudflare dashboard, connect the provider credentials and route your client through the gateway base URL or the Workers binding. Start with caching and rate limits, then enable logs or guardrails only for routes where you need them. Check the current logs pricing and retention before sending sensitive data.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Caching repeated model answers for a public chatbot at the edge while limiting origin provider spend.</li>
+<li>Adding a rate limit and request log to a Workers AI or third-party model call before launch.</li>
+<li>Scanning prompts for sensitive data or unsafe content before they reach an external provider.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Setup is small for teams already deployed on Cloudflare; there is no gateway server to patch.</li>
+<li>Caching, rate limits, analytics and logging share one dashboard and billing surface.</li>
+<li>DLP scanning is included on all plans, which lowers the barrier to basic data protection.</li>
+<li>Guardrails can reuse Workers AI without adding another vendor relationship.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>AI Gateway is a Cloudflare-managed service, so applications outside Cloudflare or teams with a self-hosting requirement cannot run it locally. Log storage differs between Workers Free and Paid and accounts moved to Workers Logs follow that product's retention and pricing. Guardrails depend on a specific Workers AI model and are billed as inference tokens, so cost grows with traffic. Caching can hide provider changes and needs key design for personalized or sensitive requests, and DLP or guardrail checks are only as complete as their configured profiles.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Route provider calls through the gateway base URL from Workers, then use Workers bindings for logging and caching knobs.</li>
+<li>Enable DLP and guardrails only on user-facing routes, leaving trusted batch jobs on a direct path.</li>
+<li>Export logs into Cloudflare analytics or Logpush for alerting on error rates and spend anomalies.</li>
+<li>Use caching for deterministic FAQ answers and bypass it for requests with user-specific context.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://developers.cloudflare.com/ai-gateway/" rel="noopener noreferrer nofollow" target="_blank">AI Gateway documentation</a></li>
+<li><a href="https://developers.cloudflare.com/ai-gateway/reference/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing and limits</a></li>
+<li><a href="https://developers.cloudflare.com/workers-ai/" rel="noopener noreferrer nofollow" target="_blank">Cloudflare Workers AI</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Cloudflare documents the core gateway features as free on all plans and lists guardrail and log limits explicitly. No independent performance or security audit was reviewed. Treat the guardrail model as an additional classifier in your defense stack, not a complete safety system.</p>
+</div></article></div>
+  </body>
+</html>

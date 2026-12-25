@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hive · AI Arsenal</title>
+    <meta name="description" content="Python agent harness where a Queen agent loop spawns worker clones coordinated through a shared ledger, with crash-safe park and resume" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/hive/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="hive · AI Arsenal">
+    <meta property="og:description" content="Python agent harness where a Queen agent loop spawns worker clones coordinated through a shared ledger, with crash-safe park and resume">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/hive/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="hive · AI Arsenal">
+    <meta name="twitter:description" content="Python agent harness where a Queen agent loop spawns worker clones coordinated through a shared ledger, with crash-safe park and resume">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"hive · AI Arsenal","description":"Python agent harness where a Queen agent loop spawns worker clones coordinated through a shared ledger, with crash-safe park and resume","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/hive/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>hive</h1><p class="ssg-lede">Python agent harness where a Queen agent loop spawns worker clones coordinated through a shared ledger, with crash-safe park and resume</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenHive's unit of work is a colony: a Queen agent, which is the persistent client-facing lead, plus however many worker agents a job needs. Its distinguishing architectural claim is one primitive — the Queen is an agent loop and every worker is a clone of it with the same tools and model but its own task, so there is nothing to wire. Coordination runs through a shared tracker ledger and a persistent task plan rather than a data buffer. Operational features include crash-safe park/resume, cost enforcement, out-of-band observability, Queen personas with CEO-style routing and scoped evolving memory, plus browser use and MCP with a documented tool count around 102. Model providers covered include OpenAI, Anthropic and Google Gemini.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The engineering decision is how much orchestration you want to specify. Most frameworks make you declare a graph; Hive asks you to state an outcome and lets the Queen grow the colony at runtime, which suits processes whose shape is not known up front. The tradeoff is that you give up explicit control over execution order and branching, and you inherit the ledger as the coordination substrate whether or not you would have chosen it.</p>
+<h2>Architecture</h2>
+<p>Every agent in the colony is the same loop. The Queen holds the client conversation, routes work, and spawns worker clones on demand; workers share the same tool set and model configuration as their parent but carry an independent task. Because there is no intermediate message bus, coordination happens by reading and writing a shared tracker ledger plus a persistent plan file, which is also what makes state crash-safe: park captures enough to resume the colony after a failure. Human oversight and out-of-band observability are attached to the loop rather than being a separate service, and MCP exposes the tool surface to external clients.</p>
+<h2>Ecosystem Position</h2>
+<p>Hive overlaps with LangGraph and CrewAI on multi-agent orchestration but deliberately sits at a different altitude: those are libraries you import and configure, this is a runtime you run. It competes with CrewAI's team model and AutoGen's conversable agents on the same problem, while occupying the operational layer that fewer projects cover (park/resume, cost enforcement, oversight). Compared with content/projects/agent-systems entries such as ECC, which shapes an existing harness, Hive owns the harness; compared with content/projects/frameworks it is a service rather than a dependency. The model layer sits in content/projects/inference-engines if you serve your own weights.</p>
+<h2>Getting Started</h2>
+<p>Zero-setup is the project's claim: clone the repo, install dependencies and point it at a provider key.</p>
+<pre><code class="language-bash">git clone https://github.com/aden-hive/hive.git
+cd hive
+pip install -e .
+# configure an OpenAI, Anthropic or Gemini key in the environment or .env
+</code></pre>
+<p>Then describe the outcome you want the colony to run; the README points at docs/architecture for the mechanism.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Long parallel job with unknown shape: give the Queen a business-process outcome and let it spawn workers as the work decomposes.</li>
+<li>Crash-resumable automation: run a process long enough that a restart would be costly, relying on park/resume rather than restarting from zero.</li>
+<li>Oversight-heavy workflows: keep cost caps and human checkpoints inside the runtime so you can leave the process running unattended.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One primitive instead of a graph means far less orchestration code to write and debug.</li>
+<li>Clone-based workers make parallelism a property of the design rather than something you wire per node.</li>
+<li>Crash-safe park/resume plus cost enforcement and oversight are in the runtime, not bolted on afterwards.</li>
+<li>Zero-setup model-agnostic start with OpenAI, Anthropic and Gemini supported out of the box.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The README is short and the architecture doc is where the substance lives, so adoption cost is higher than the marketing suggests. Alpha maturity with a very high open-issue count (over 1,300) on a repository created in January 2026 signals heavy activity and heavy breakage. By design there is no declarative graph, so if you need deterministic ordering or explicit conditional branching you must build it around the runtime. Colony growth is the Queen's judgement, which is a hard thing to bound when the goal is vague. Y Combinator backing means commercial incentives may shape the roadmap in ways the README does not describe.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the multi-agent runtime in content/projects/agent-systems, and the most ambitious orchestration model in the phase: single primitive plus colony growth, versus the tool-and-loop models most neighbouring entries use. Compare it with ECC, which installs process discipline into someone else's harness, and with the frameworks phase entries (LangGraph, CrewAI, AutoGen) that give you a library to build the same thing yourself. Its observability and cost surfaces also touch the evaluation and observability concerns that live in other phases, and the browser-use capability overlaps with browser-use and browser-harness entries in this same phase.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/aden-hive/hive" rel="noopener noreferrer nofollow" target="_blank">GitHub — aden-hive/hive</a></li>
+<li><a href="https://github.com/aden-hive/hive/tree/main/docs/architecture" rel="noopener noreferrer nofollow" target="_blank">Architecture overview — docs/architecture</a></li>
+<li><a href="https://www.ycombinator.com/companies/aden" rel="noopener noreferrer nofollow" target="_blank">Aden — the company behind Hive</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

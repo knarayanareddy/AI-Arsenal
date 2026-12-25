@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>browser · AI Arsenal</title>
+    <meta name="description" content="AGPL-3.0 headless browser written in Zig that speaks CDP for fast agent navigation without a full rendering engine" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/lightpanda-io-browser/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="browser · AI Arsenal">
+    <meta property="og:description" content="AGPL-3.0 headless browser written in Zig that speaks CDP for fast agent navigation without a full rendering engine">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/lightpanda-io-browser/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="browser · AI Arsenal">
+    <meta name="twitter:description" content="AGPL-3.0 headless browser written in Zig that speaks CDP for fast agent navigation without a full rendering engine">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"browser · AI Arsenal","description":"AGPL-3.0 headless browser written in Zig that speaks CDP for fast agent navigation without a full rendering engine","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/lightpanda-io-browser/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>browser</h1><p class="ssg-lede">AGPL-3.0 headless browser written in Zig that speaks CDP for fast agent navigation without a full rendering engine</p><div class="ssg-body"><h2>Overview</h2>
+<p>Lightpanda is a headless browser written in Zig with a design goal that is unusual and specific: navigate the web fast for automation and AI workloads by not implementing the full rendering path. It speaks the Chrome DevTools Protocol, which is the practical consequence - an existing driver written against CDP can talk to it, so the substitution is a launch target rather than a rewrite. The project positions itself against the default of launching a full browser per session, arguing that most agent workloads read the DOM and follow links rather than inspect a rendered frame, and that layout and paint are pure overhead in that case. It is licensed AGPL-3.0 and ships as a single binary with bindings and integrations for the common automation libraries.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision Lightpanda resolves is the navigation tax in agent loops. A coding or research agent that visits pages pays process startup, navigation, and resource loading on every URL, and a full browser does considerably more work than the task requires - it rasterizes, runs the compositor, and downloads images nobody looks at. Removing that path shortens each step, and since agent loops are serial and dominated by latency, the per-page saving compounds across a long run. The related benefit is resource shape: one small process with a small footprint per session makes concurrent fan-out feasible, where a full browser per worker would multiply memory. The trade-off is the mirror image, and it is not subtle: anything that depends on rendering is out of reach, and web-platform coverage is partial by design.</p>
+<h2>Architecture</h2>
+<p>The engine is a Zig codebase organized around fetching, parsing, and script execution rather than layout and paint. The network layer resolves and fetches resources, an HTML parser builds the DOM, the JavaScript engine executes page scripts, and the object model exposes the result to the client; the rendering, compositing, and graphics stages are what the project leaves out. The interface is the DevTools Protocol implemented over a WebSocket, with the standard domains a driver expects for navigation, evaluation, and DOM access, so a CDP-speaking client connects to it as it would to Chrome. Bindings and adapters exist for Playwright and Puppeteer so an existing automation script can select it as the browser, and a CLI is provided for quick checks. Because the DOM and script environment are present, client-side rendering frameworks still execute and produce a DOM - what is missing is a rasterized frame, so assertions on computed layout or on visual appearance are the boundary rather than a performance tuning question.</p>
+<h2>Ecosystem Position</h2>
+<p>Lightpanda competes with headless Chrome, which is what most CDP-based automation uses today, and compared to that it trades web-platform coverage for navigation speed and memory, so the comparison is fastest-against-most-complete rather than best-against-worse. It overlaps with the browser-automation agents in content/projects/agent-systems/, which drive a browser and could sit on top of it, and it complements the scraping library in this batch by supplying a fast DOM-level source a parser can consume without a stealth browser. It is an alternative to launching a full browser per agent worker, and it is rather than a rendering engine or a full browser replacement: compared with the general vision tooling in this batch, this is a text-and-DOM tool, not a pixel one. Where the deep-research tooling in this batch retrieves sources, this is the substrate that makes each retrieval cheap enough to do many of them.</p>
+<h2>Getting Started</h2>
+<p>Install the client and start the browser server, then point a CDP client at it:</p>
+<pre><code class="language-bash">lightpanda serve --host 127.0.0.1 --port 9222
+</code></pre>
+<p>Connect an existing CDP-speaking driver to ws://127.0.0.1:9222 to navigate and query the DOM, or use the provided Playwright and Puppeteer adapters to select it as the browser implementation.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Crawling or agent research where hundreds or thousands of pages must be read for their content and per-navigation overhead dominates wall-clock time.</li>
+<li>A test or extraction pipeline that asserts on DOM structure and text, where skipping layout and paint is pure savings and no screenshot is required.</li>
+<li>Running many concurrent agent workers on one machine, where a small per-session footprint is the difference between a fan-out that fits and one that does not.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Navigation latency and per-session memory far below a full browser, which is the whole point and shows up directly in agent wall-clock time.</li>
+<li>CDP compatibility, so adoption means changing a launch target rather than rewriting an automation codebase.</li>
+<li>Single binary with no browser installation, which also removes the browser-update treadmill from a deployment.</li>
+<li>Script execution and a real DOM, so client-side-rendered pages still yield the content an agent needs to read.</li>
+</ul>
+<h2>Limitations</h2>
+<p>No rendering means no screenshots, no canvas or WebGL, and no visual assertions - the moment a workflow needs to see a pixel, this is the wrong tool. Web-platform coverage is partial by design, so a page that depends on an unimplemented API, or on layout to produce its DOM, can behave differently from a real browser, and debugging that difference is on you. AGPL-3.0 is a genuine constraint for anything you embed or expose as a network service, since the copyleft obligation follows the network boundary. The project is young, so the ecosystem, the client bindings, and the bug reports are all thinner than for a mainstream browser, and edge cases in real-world sites - unusual encodings, redirects, service workers - are where partial implementations surface. Behavior can also differ subtly from Chrome in ways that matter for anti-bot detection, since the fingerprint surface is not the same.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The fast-navigation substrate for the browser-agent work in content/projects/agent-systems/, and a natural backend for the scraping library in this batch when a rendered page is needed. The deep-research tooling in this batch retrieves many sources, and this is what makes that affordable; the OCR and document entries in content/projects/data-and-retrieval/ are the counterpart for files rather than pages. Where the general vision tooling in this batch solves a pixels problem, this deliberately does not, and that division is the useful way to think about both. With an agent CLI from this batch, the practical shape is Lightpanda as a tool server and the agent as the decision layer.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/lightpanda-io/browser" rel="noopener noreferrer nofollow" target="_blank">GitHub — lightpanda-io/browser</a></li>
+<li><a href="https://lightpanda.io" rel="noopener noreferrer nofollow" target="_blank">Lightpanda site and benchmark claims</a></li>
+<li><a href="https://github.com/lightpanda-io" rel="noopener noreferrer nofollow" target="_blank">Client integrations and adapters</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (35,626 stars, last commit 2026-09-28, license AGPL-3.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

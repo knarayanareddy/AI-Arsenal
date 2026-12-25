@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tensorflow · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 tensor and autodiff framework with graph execution, distributed strategies, and the broadest export surface of any DL stack" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/tensorflow-tensorflow/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="tensorflow · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 tensor and autodiff framework with graph execution, distributed strategies, and the broadest export surface of any DL stack">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/tensorflow-tensorflow/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="tensorflow · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 tensor and autodiff framework with graph execution, distributed strategies, and the broadest export surface of any DL stack">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"tensorflow · AI Arsenal","description":"Apache-2.0 tensor and autodiff framework with graph execution, distributed strategies, and the broadest export surface of any DL stack","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/tensorflow-tensorflow/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>tensorflow</h1><p class="ssg-lede">Apache-2.0 tensor and autodiff framework with graph execution, distributed strategies, and the broadest export surface of any DL stack</p><div class="ssg-body"><h2>Overview</h2>
+<p>TensorFlow is a C++-backed tensor and autodiff framework fronted by Python, organized around tensors, ops, and a graph that the runtime compiles. Its distinguishing layer is the deployment surface: SavedModel serializes a signature-bearing function graph that TF Serving, TFLite, TensorFlow.js, TensorFlow Lite, and TensorRT consume, and the TFLite converter plus post-training quantization path lets a float model ship to ARM and WASM. Keras 3 is now decoupled from the core and can target TensorFlow, JAX, or PyTorch, so the framework still owns training, distribution, and export even when the authoring backend does not.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision TensorFlow keeps winning is portability of a trained artifact across a decade of runtimes. A research framework optimizes for publishing a model; TensorFlow optimizes for operating one for years across device classes, so it invests in stable format contracts, converter fidelity, and distributed training that survives hardware churn. It resolves the recurring question of how a team ships the same weights to a phone, a browser tab, and a datacenter without maintaining three implementations of the forward pass. The trade is a heavy install and a graph model that is slower to iterate in, which is why much of the current work is delegated to the JAX or PyTorch authoring layers.</p>
+<h2>Architecture</h2>
+<p>Python constructs an eager tensor and op graph, then <code>tf.function</code> traces a Python function into a <code>ConcreteFunction</code>; AutoGraph rewrites Python control flow into <code>tf.cond</code> and <code>tf.while_loop</code> so the trace is a real graph, and Grappler plus the XLA compiler then fuse and lower ops to kernel or cluster form. Gradient tapes record an op tape during the forward pass and replay it in reverse to build the backward graph. Distributed strategies wrap that: <code>MultiWorkerMirroredStrategy</code> and <code>ParameterServerStrategy</code> shard variables across devices and workers with collective or pull/push updates, while mixed precision uses <code>LossScaleOptimizer</code> to keep fp16 gradients numerically usable. At the edge, TFLite flattens the graph to a FlatBuffer, folds constants, selects <code>SELECT_TF_OPS</code> for a small op subset, and runs quantize/dequantize pairs around int8 kernels; the SavedModel format packages graph plus signature so serving systems do not need the Python class definitions.</p>
+<h2>Ecosystem Position</h2>
+<p>TensorFlow competes with PyTorch for the default deep-learning framework slot and with JAX for the array-programming and research slot; compared to PyTorch, TensorFlow's advantage is export breadth, while PyTorch wins the day-to-day research cadence. It is a source format for ONNX Runtime, TensorRT, and the TF Serving fleet rather than an alternative to them, and it overlaps with TensorFlow.js and TFLite as the same code base reaching different targets, which is how one graph reaches a GPU datacenter and an on-device accelerator without a rewrite. Keras 3 makes it a frontend for PyTorch and JAX too, so choosing TensorFlow for serving while training in another framework is a supported path rather than a contradiction. The JAX entry in this batch and the MLX entry cover the lighter-weight array-framework alternatives for Apple-silicon and research workloads.</p>
+<h2>Getting Started</h2>
+<p>Install the framework and check that a graph function compiles and exports a SavedModel you can serve:</p>
+<pre><code class="language-bash">python -m pip install tensorflow
+</code></pre>
+<pre><code class="language-python">import tensorflow as tf
+
+@tf.function(jit_compile=True)
+def add(a, b):
+    return a + b
+
+print(add(tf.constant([1.0]), tf.constant([2.0])))  # [3.]
+tf.saved_model.save(add, "add_sm", signatures=add.get_concrete_function())
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Train once in graph mode with <code>MultiWorkerMirroredStrategy</code> across TPU or multi-GPU workers, then export the same weights to TFLite for mobile and TFJS for the browser.</li>
+<li>Serve a signature-based SavedModel behind TF Serving or Vertex AI Prediction, with p99 latency measured on the same graph that ran in training.</li>
+<li>Post-training quantize a float model to int8 and validate accuracy loss before shipping to a memory-constrained ARM device.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Widest deployment matrix of any framework: SavedModel, TFLite, TFJS, TensorFlow Serving, and TensorRT all originate here.</li>
+<li>Mature distributed training strategies with first-class TPU support and strong checkpoint/resume semantics.</li>
+<li>XLA graph compilation and the Grappler optimizer set give real speedups on fixed-shape, static workloads.</li>
+<li>Apache-2.0 licensing with no commercial-use strings, plus a deep bench of first-party tooling (TFX, TF Model Garden, TensorFlow Model Analysis).</li>
+</ul>
+<h2>Limitations</h2>
+<p>The install is large and import time is slow, which punishes serverless and CLI tools that only need a single op. Eager-plus-<code>tf.function</code> gives you two execution modes with different semantics, and shape-polymorphic functions trigger a retrace that quietly costs latency under variable-length input. Custom ops require building a C++ extension, so the escape hatch is genuinely expensive. The community's center of gravity moved to PyTorch and JAX: new architectures often land there first, and the Keras 3 split means some tutorials on the site describe APIs that no longer match a fresh install.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The framework-phase reference point in content/projects/frameworks/, sitting beside the model-definition layer (huggingface-transformers) and the array-programming alternative (jax-ml-jax) in this same batch. Downstream consumers live in content/projects/inference-engines/ - TFLite and TensorRT paths are what make the export story real - and the training recipes in content/projects/training-and-alignment/ can target a TensorFlow backend through Keras 3. For tabular baselines that never need autodiff, the scikit-learn and xgboost entries are the pragmatic counterpart.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/tensorflow/tensorflow" rel="noopener noreferrer nofollow" target="_blank">GitHub — tensorflow/tensorflow</a></li>
+<li><a href="https://tensorflow.org/guide" rel="noopener noreferrer nofollow" target="_blank">TensorFlow guides and API docs</a></li>
+<li><a href="https://www.tensorflow.org/lite" rel="noopener noreferrer nofollow" target="_blank">TFLite and TensorFlow Lite deployment docs</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (200,583 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

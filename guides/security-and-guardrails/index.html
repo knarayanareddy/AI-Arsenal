@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security And Guardrails Tools · AI Arsenal</title>
+    <meta name="description" content="Curated tools for security and guardrails workflows in AI engineering" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/security-and-guardrails/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Security And Guardrails Tools · AI Arsenal">
+    <meta property="og:description" content="Curated tools for security and guardrails workflows in AI engineering">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/security-and-guardrails/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Security And Guardrails Tools · AI Arsenal">
+    <meta name="twitter:description" content="Curated tools for security and guardrails workflows in AI engineering">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Security And Guardrails Tools · AI Arsenal","description":"Curated tools for security and guardrails workflows in AI engineering","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/security-and-guardrails/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Security And Guardrails Tools</h1><p class="ssg-lede">Curated tools for security and guardrails workflows in AI engineering</p><div class="ssg-body"><h2>Overview</h2>
+<p>This guide compares tools for the <code>security-and-guardrails</code> job. Use it as a routing page, then open the linked canonical project or tool entry for full details.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Untrusted input reaches the model at several points, and each entry point needs a different mechanism: input filtering, output filtering, tool-argument validation and access control are not substitutes for one another. Grouping by this job keeps the false-positive cost visible, since a guardrail that blocks legitimate traffic is its own outage.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Input and output filtering are listed separately, because a jailbreak and a harmful completion need different mechanisms.</li>
+<li>Every entry states its false-positive cost, since blocking legitimate traffic is an outage of its own.</li>
+<li>None of these are presented as a substitute for access control at the API boundary.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The shortlist is derived from the guardrail and safety facets on each tool entry. The comparison axis is where the check happens relative to the model call, because input filtering, output filtering and tool-argument validation are three different layers rather than three vendors.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Pick one tool from the shortlist and validate it with a small proof of concept.
+</code></pre>
+<h2>Tool Shortlist</h2>
+<h3>Llama Guard — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Llama Guard is a candidate for <code>security-and-guardrails</code> workflows. Full details: <a href="../evaluation-and-observability/llamaguard.md" rel="noopener noreferrer nofollow" target="_blank">Llama Guard</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../evaluation-and-observability/llamaguard.md" rel="noopener noreferrer nofollow" target="_blank">Llama Guard</a>
+<strong>Alternatives:</strong> Guardrails AI, NeMo Guardrails, Rebuff</p>
+<h3>Guardrails AI — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Guardrails AI is a candidate for <code>security-and-guardrails</code> workflows. Full details: <a href="../evaluation-and-observability/guardrails-ai.md" rel="noopener noreferrer nofollow" target="_blank">Guardrails AI</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../evaluation-and-observability/guardrails-ai.md" rel="noopener noreferrer nofollow" target="_blank">Guardrails AI</a>
+<strong>Alternatives:</strong> Llama Guard, NeMo Guardrails, Rebuff</p>
+<h3>NeMo Guardrails — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> NeMo Guardrails is a candidate for <code>security-and-guardrails</code> workflows. Full details: <a href="../evaluation-and-observability/nemo-guardrails.md" rel="noopener noreferrer nofollow" target="_blank">NeMo Guardrails</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../evaluation-and-observability/nemo-guardrails.md" rel="noopener noreferrer nofollow" target="_blank">NeMo Guardrails</a>
+<strong>Alternatives:</strong> Llama Guard, Guardrails AI, Rebuff</p>
+<h3>Rebuff — 🔄</h3>
+<blockquote>
+<p><strong>TL;DR:</strong> Rebuff is a candidate for <code>security-and-guardrails</code> workflows. Full details: <a href="../evaluation-and-observability/rebuff.md" rel="noopener noreferrer nofollow" target="_blank">Rebuff</a>.</p>
+</blockquote>
+<p>| Field | Value |
+|---|---|
+| <strong>Cost</strong> | Check linked entry |
+| <strong>Open Source</strong> | Check linked entry |
+| <strong>Self-hostable</strong> | Check linked entry |
+| <strong>Stack</strong> | Check linked entry |</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Good fit when its operational model matches your stack</li>
+<li>Worth comparing against adjacent tools before adoption</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Pricing, hosting, and integration details change; verify before production</li>
+</ul>
+<p><strong>Get started:</strong> See <a href="../evaluation-and-observability/rebuff.md" rel="noopener noreferrer nofollow" target="_blank">Rebuff</a>
+<strong>Alternatives:</strong> Llama Guard, Guardrails AI, NeMo Guardrails</p>
+<p>This table is exhaustive for tools tagged with job = security-and-guardrails.</p>
+<p>| Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
+|---|---|---|---|---|---|---|---|
+| <a href="../data-ingestion/agent-browser-shield.md" rel="noopener noreferrer nofollow" target="_blank">Agent Browser Shield</a> | data ingestion | freemium | Yes | No | No | python | watching |
+| <a href="../evaluation-and-observability/agentic-security.md" rel="noopener noreferrer nofollow" target="_blank">Agentic Security</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../orchestration/agnt-hub.md" rel="noopener noreferrer nofollow" target="_blank">AGNT.Hub</a> | orchestration | paid | No | No | No | python | watching |
+| <a href="../evaluation-and-observability/ai-infra-guard.md" rel="noopener noreferrer nofollow" target="_blank">AI Infra Guard</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | use-with-caution |
+| <a href="../orchestration/arcade-ai.md" rel="noopener noreferrer nofollow" target="_blank">Arcade</a> | orchestration | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../evaluation-and-observability/astra-autonomous-pentest.md" rel="noopener noreferrer nofollow" target="_blank">Astra Autonomous Pentest</a> | evaluation and observability | paid | No | No | No | python | watching |
+| <a href="../serving-and-deployment/bedrock-agentcore-gateway.md" rel="noopener noreferrer nofollow" target="_blank">Amazon Bedrock AgentCore Gateway</a> | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
+| <a href="../dx-and-tooling/corsair.md" rel="noopener noreferrer nofollow" target="_blank">Corsair</a> | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
+| <a href="../serving-and-deployment/cubesandbox.md" rel="noopener noreferrer nofollow" target="_blank">CubeSandbox</a> | serving and deployment | open-source | Yes | Yes | Yes | rust | watching |
+| <a href="../evaluation-and-observability/enkrypt-ai.md" rel="noopener noreferrer nofollow" target="_blank">Enkrypt AI</a> | evaluation and observability | freemium | Yes | Yes | No | polyglot | solid-choice |
+| <a href="../evaluation-and-observability/fuzzyai.md" rel="noopener noreferrer nofollow" target="_blank">FuzzyAI</a> | evaluation and observability | open-source | Yes | Yes | Yes | polyglot | use-with-caution |
+| <a href="../evaluation-and-observability/garak.md" rel="noopener noreferrer nofollow" target="_blank">garak (NVIDIA)</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/giskard.md" rel="noopener noreferrer nofollow" target="_blank">Giskard</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/giskard-oss.md" rel="noopener noreferrer nofollow" target="_blank">Giskard OSS</a> | evaluation and observability | open-source | No | Yes | Yes | python | watching |
+| <a href="../evaluation-and-observability/guardrails-ai.md" rel="noopener noreferrer nofollow" target="_blank">Guardrails AI</a> | evaluation and observability | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/inspect-petri.md" rel="noopener noreferrer nofollow" target="_blank">Inspect Petri</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../evaluation-and-observability/lakera-guard.md" rel="noopener noreferrer nofollow" target="_blank">Check Point AI Agent Security (Lakera Guard)</a> | evaluation and observability | paid | No | No | No | polyglot | solid-choice |
+| <a href="../evaluation-and-observability/llamaguard.md" rel="noopener noreferrer nofollow" target="_blank">Llama Guard</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/llm-guard.md" rel="noopener noreferrer nofollow" target="_blank">LLM Guard</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | use-with-caution |
+| <a href="../serving-and-deployment/mcp-context-forge.md" rel="noopener noreferrer nofollow" target="_blank">MCP Context Forge</a> | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/nemo-guardrails.md" rel="noopener noreferrer nofollow" target="_blank">NeMo Guardrails</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/obot.md" rel="noopener noreferrer nofollow" target="_blank">Obot</a> | serving and deployment | freemium | Yes | Yes | Yes | go | solid-choice |
+| <a href="../evaluation-and-observability/openguardrails.md" rel="noopener noreferrer nofollow" target="_blank">OpenGuardrails</a> | evaluation and observability | freemium | Yes | Yes | Yes | polyglot | solid-choice |
+| <a href="../evaluation-and-observability/promptarmor.md" rel="noopener noreferrer nofollow" target="_blank">PromptArmor</a> | evaluation and observability | paid | No | No | No | polyglot | solid-choice |
+| <a href="../evaluation-and-observability/provael.md" rel="noopener noreferrer nofollow" target="_blank">Provael</a> | evaluation and observability | freemium | Yes | Yes | Yes | python | solid-choice |
+| <a href="../evaluation-and-observability/pyrit.md" rel="noopener noreferrer nofollow" target="_blank">PyRIT</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/rebuff.md" rel="noopener noreferrer nofollow" target="_blank">Rebuff</a> | evaluation and observability | open-source | Yes | Yes | Yes | python, typescript | use-with-caution |
+| <a href="../orchestration/scalekit.md" rel="noopener noreferrer nofollow" target="_blank">Scalekit AgentKit</a> | orchestration | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../evaluation-and-observability/skillspector.md" rel="noopener noreferrer nofollow" target="_blank">SkillSpector</a> | evaluation and observability | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../serving-and-deployment/toolhive.md" rel="noopener noreferrer nofollow" target="_blank">ToolHive</a> | serving and deployment | open-source | No | Yes | Yes | go | watching |
+| <a href="../serving-and-deployment/truefoundry-mcp-gateway.md" rel="noopener noreferrer nofollow" target="_blank">TrueFoundry MCP Gateway</a> | serving and deployment | freemium | Yes | Yes | No | polyglot | solid-choice |</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: you need to block specific prompt or output patterns and you need to know whether the mechanism is a classifier, a filter or a model.</li>
+<li><strong>Scenario</strong>: your guardrail has false positives on legitimate traffic and you need to understand the precision/recall trade you are making.</li>
+<li><strong>Scenario</strong>: you are deciding whether a hosted guardrail service is acceptable given your data sensitivity, or whether you must run it in-process.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Separates input from output filtering, because a jailbreak and a harmful completion are different problems needing different mechanisms.</li>
+<li>Includes the false-positive cost explicitly, since a guardrail that blocks legitimate traffic is an outage of its own.</li>
+<li>Notes that these are layers over access control rather than substitutes for it.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Guardrails are classifiers, so they have a false-positive rate you are choosing to accept; the question is what that rate costs you, not whether it is zero.</li>
+<li>Input and output filtering catch different things: a jailbreak in the prompt and a harmful completion need different mechanisms.</li>
+<li>None of these substitute for access control and rate limiting at the API boundary, which address a different threat entirely.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Link a guardrail here from any entry handling untrusted input, including scraping and agent tool-use entries where prompt injection is the live risk.</li>
+<li>When a security-and-observability entry describes redaction, cross-reference it so trace handling and input filtering stay consistent.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="../evaluation-and-observability/llamaguard.md" rel="noopener noreferrer nofollow" target="_blank">Llama Guard</a></li>
+<li><a href="../evaluation-and-observability/guardrails-ai.md" rel="noopener noreferrer nofollow" target="_blank">Guardrails AI</a></li>
+<li><a href="../evaluation-and-observability/nemo-guardrails.md" rel="noopener noreferrer nofollow" target="_blank">NeMo Guardrails</a></li>
+<li><a href="../evaluation-and-observability/rebuff.md" rel="noopener noreferrer nofollow" target="_blank">Rebuff</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>This page is maintained as a curated shortlist, not a popularity ranking.</p>
+<hr />
+<p><em>Last reviewed: 2026-06-13 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

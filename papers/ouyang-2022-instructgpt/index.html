@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Training Language Models to Follow Instructions with Human Feedback · AI Arsenal</title>
+    <meta name="description" content="Established the 3-stage RLHF recipe (SFT, reward modeling, PPO) that turned GPT-3 into an assistant -- know this pipeline shape, though most teams now reach for simpler DPO instead of implementing PPO" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/ouyang-2022-instructgpt/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Training Language Models to Follow Instructions with Human Feedback · AI Arsenal">
+    <meta property="og:description" content="Established the 3-stage RLHF recipe (SFT, reward modeling, PPO) that turned GPT-3 into an assistant -- know this pipeline shape, though most teams now reach for simpler DPO instead of implementing PPO">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/ouyang-2022-instructgpt/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Training Language Models to Follow Instructions with Human Feedback · AI Arsenal">
+    <meta name="twitter:description" content="Established the 3-stage RLHF recipe (SFT, reward modeling, PPO) that turned GPT-3 into an assistant -- know this pipeline shape, though most teams now reach for simpler DPO instead of implementing PPO">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Training Language Models to Follow Instructions with Human Feedback · AI Arsenal","description":"Established the 3-stage RLHF recipe (SFT, reward modeling, PPO) that turned GPT-3 into an assistant -- know this pipeline shape, though most teams now reach for simpler DPO instead of implementing PPO","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/ouyang-2022-instructgpt/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Training Language Models to Follow Instructions with Human Feedback</h1><p class="ssg-lede">Established the 3-stage RLHF recipe (SFT, reward modeling, PPO) that turned GPT-3 into an assistant -- know this pipeline shape, though most teams now reach for simpler DPO instead of implementing PPO</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper established the 3-stage RLHF recipe — supervised fine-tuning on demonstration data, training a reward model on human preference comparisons, then optimizing the policy against that reward model with PPO — that turned raw GPT-3 into InstructGPT, an assistant humans strongly preferred despite it being over 100x smaller. Note: the specific PPO-based RL stage this paper popularized has been directly challenged in practice — Direct Preference Optimization (<code>rafailov-2023-dpo</code>, this same phase folder) showed the same alignment outcome can be achieved with a much simpler, more stable classification-style loss that eliminates the need for a separate reward model and the instabilities of online RL, and DPO or a DPO-family method (KTO, ORPO) is now what most teams reach for instead of implementing this paper's PPO pipeline directly.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>This paper is why "pretrain, then align with human feedback" became the standard shape for producing a usable assistant model, and its 3-stage structure (SFT, reward modeling, RL) is still the conceptual framework most alignment discussions use even when the specific optimization algorithm (PPO) has been replaced.</li>
+<li><code>practical_applicability: medium</code> (not <code>high</code>) is an honest classification: while understanding this pipeline shape is valuable context, most engineers today do not implement PPO-based RLHF directly — they either use an already-aligned model, or reach for DPO (see <code>rafailov-2023-dpo</code>) which achieves the same result with dramatically less implementation complexity.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Prior work had explored using human feedback for language model fine-tuning, but this paper's specific contribution was demonstrating the full pipeline at meaningful scale and showing a striking result: human raters preferred outputs from a 1.3B-parameter InstructGPT model over the 175B-parameter base GPT-3 model, despite the aligned model being over 100 times smaller. In engineering terms: this established that alignment technique, not just parameter count, is what determines whether a model is actually useful and preferred by humans for real interaction — a lesson foundational to why every production-facing LLM today goes through an alignment stage rather than being deployed as a raw pretrained base model.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Human raters preferred InstructGPT 1.3B outputs over GPT-3 175B base-model outputs in the majority of comparisons (2022) — the paper's central and most-cited empirical claim, demonstrating alignment technique outweighs raw scale for usability</li>
+<li>InstructGPT showed improvements in truthfulness and reductions in toxic output generation relative to GPT-3, measured on the paper's own evaluation suite (2022) — these specific numbers are dated relative to current alignment/safety evaluation standards (see <code>evaluation-and-safety/</code> phase entries for current approaches) and should not be cited as current safety benchmarks</li>
+<li>The PPO-based RL stage provided measurable additional improvement over supervised fine-tuning alone on human preference ratings (2022) — this is the specific finding most directly reduced in practical importance by DPO's demonstration that a simpler method can match or exceed PPO-based RLHF's alignment quality without the RL stage's implementation complexity</li>
+</ul>
+<h2>Methodology</h2>
+<p>The paper's pipeline has three stages (paper Section 3): first, supervised fine-tuning (SFT) on a dataset of human-written demonstrations of desired model behavior; second, training a reward model by having human labelers rank multiple model outputs for the same prompt, then fitting a model to predict those preference rankings; third, using that reward model as the optimization signal for reinforcement learning via Proximal Policy Optimization (PPO), fine-tuning the SFT model to maximize predicted reward while a KL-divergence penalty prevents it from drifting too far from the SFT model's distribution (avoiding reward-hacking degenerate outputs). This three-stage structure — SFT, reward modeling, RL against the reward model — became the reference architecture nearly every subsequent alignment paper is described relative to, including papers (like DPO) whose specific contribution is showing you can skip the explicit reward-model-plus-RL machinery entirely.</p>
+<h2>Practical Applicability</h2>
+<p>If you are trying to understand why a raw pretrained language model behaves so differently from a deployed assistant product, this paper's 3-stage pipeline is the conceptual answer, and understanding it is a prerequisite for evaluating or discussing any current alignment technique, even ones (like DPO) that replace its specific RL mechanism. If you are actually implementing an alignment pipeline today, this paper is not the recipe to follow directly — reach for <code>rafailov-2023-dpo</code> instead, which achieves comparable or better results with a stable, single-stage classification loss instead of the reward-model-training-plus-PPO machinery this paper requires, avoiding PPO's well-documented instability and hyperparameter sensitivity.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The most consequential post-publication development is architectural rather than a failed replication: Direct Preference Optimization (Rafailov et al., 2023) showed the RLHF objective this paper optimizes with PPO can be solved directly with a simple classification loss on preference pairs, without training a separate reward model or running unstable online RL — DPO's paper explicitly frames PPO-based RLHF as "complex and often unstable," a direct critique of this paper's specific optimization approach (not its overall goal). The paper's own evaluation is also necessarily specific to OpenAI's proprietary GPT-3 base model and internal labeling process, meaning the specific quantitative preference-rate improvements are not independently reproducible with the exact same setup, though the qualitative finding (RLHF-aligned smaller models are preferred over larger unaligned ones) has been reproduced by essentially every subsequent aligned-model release. No known failed-replication challenge exists to the paper's central qualitative claim as of <code>last_reviewed: 2026-07-01</code> — the critique that has emerged targets its optimization method's complexity and stability, not whether alignment via human feedback works.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The qualitative finding that RLHF-style alignment produces strongly preferred outputs relative to an unaligned base model of the same or larger size has been reproduced by nearly every major LLM lab's alignment pipeline since (Anthropic's Claude via Constitutional AI, see <code>bai-2022-constitutional-ai</code>; Meta's Llama post-training, see <code>dubey-2024-llama3</code>), even where the specific optimization method differs from this paper's PPO approach. <code>rafailov-2023-dpo</code> is the most significant direct follow-up and critique, replacing this paper's reward-model-plus-PPO machinery with a simpler direct optimization approach while targeting the same underlying alignment objective.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper builds on <code>brown-2020-gpt3</code> (foundational/), applying RLHF-based alignment to that paper's base GPT-3 model. <code>rafailov-2023-dpo</code> (this phase folder) directly supersedes this paper's specific PPO-based optimization stage while preserving the same overall SFT-then-alignment pipeline shape — read them together to see both the original 3-stage recipe and its modern simplification. <code>bai-2022-constitutional-ai</code> (this phase folder) documents a different alignment approach (AI-feedback-driven rather than exclusively human-feedback-driven) worth reading as a contrasting design point. <code>dubey-2024-llama3</code> (foundational/) uses this paper's general alignment framing (via DPO specifically) in its own multi-stage post-training pipeline.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2203.02155" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2203.02155" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/openai/following-instructions-human-feedback" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+<li><a href="https://papers.nips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html" rel="noopener noreferrer nofollow" target="_blank">Venue Proceedings</a></li>
+<li><a href="https://paperswithcode.com/paper/training-language-models-to-follow" rel="noopener noreferrer nofollow" target="_blank">Papers With Code</a></li>
+<li><a href="https://decodethefuture.org/en/rlhf-explained/" rel="noopener noreferrer nofollow" target="_blank">Key Reproduction / Analysis</a> — 2026 explainer tracing why the field moved from this paper's PPO-based approach toward DPO and DPO-family alternatives as the default alignment technique</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

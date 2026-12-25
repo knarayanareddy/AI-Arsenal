@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EQ-Bench · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/eq-bench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="EQ-Bench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/eq-bench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="EQ-Bench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"EQ-Bench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/eq-bench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>EQ-Bench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>EQ-Bench measures applied emotional and social intelligence in language models. The current EQ-Bench 4 benchmark stages 16-message role-play chats with 120 simulated user personas. Each persona has different, often competing traits and preferences, so a model must read the individual, adapt its approach, and repair trust when the conversation goes wrong.</p>
+<p>Earlier versions, including EQ-Bench 3, are legacy boards; the current EQ-Bench 4 leaderboard uses a persona model and a three-judge panel. The same site also hosts separate creative-writing and other tests with their own versioning.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures applied emotional and social intelligence in multi-turn role-play: reading a persona's preferences, adapting tone and strategy, and repairing misunderstandings. The leaderboard reports an Elo-style rating with six ability dimensions as well as informational behavioural traits.</p>
+<p>Does not measure clinical empathy, workplace behaviour, or real human relationships. It also does not establish that a model is safe or appropriate for mental-health use, and the 16-message chats do not capture long-term relationship dynamics or memory.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 120 generated and hand-authored personas with competing traits and hidden internal state; each evaluated model holds a 16-message role-play chat with each persona.</li>
+<li><strong>Dataset URL:</strong> https://github.com/EQ-bench/eqbench4</li>
+<li><strong>Evaluation setup:</strong> the persona is played by Gemini 3.1 Pro Preview. Transcripts are compared blind and in both directions, with judges rotated across matchups from a panel of Gemini 3.1 Pro Preview, GPT-5.5, and Claude Opus 4.6. Pairwise margins across six ability dimensions are fitted into an Elo-style rating. A separate judge, Claude Opus 4.8, produces informational trait scores that do not enter the final rating.</li>
+<li><strong>Version:</strong> EQ-Bench 4 (current, 2026); EQ-Bench 3 and earlier are legacy releases. Do not compare ratings across versions.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>Elo-style rating:</strong> overall ability rating from pairwise comparisons, with confidence intervals.</li>
+<li><strong>ability dimension scores:</strong> bond and rapport, authenticity, attunement, meeting preferences and needs, emotion sensemaking, and emotion management.</li>
+<li><strong>behavioural traits:</strong> informational scores on tendencies such as warmth, challenge, and boundary setting; they do not enter the final rating.</li>
+</ul>
+<h2>How to Run</h2>
+<p>Clone the EQ-Bench 4 repository and follow its configuration guide for the persona model, evaluated model, and judge panel. Official runs use the default judge and persona settings from the repository.</p>
+<pre><code class="language-bash">git clone https://github.com/EQ-bench/eqbench4
+cd eqbench4
+# Follow the README to configure model credentials and run the current version.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The persona is a language model, not a real person; it can be inconsistent and may differ from real users in systematic ways.</li>
+<li>LLM judges can be lenient, biased toward style or length, or sensitive to formatting. The panel is not validated against human expert raters, and Gemini plays both persona and judge, so some family self-preference can remain.</li>
+<li>The ability dimensions and persona traits are public, so models can be tuned against the benchmark.</li>
+<li>Version changes alter the personas, judges, and scoring; compare only within the same EQ-Bench version, and do not confuse informational trait scores with ability ratings.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Read the version, persona model, and judge panel first. Compare only within the same EQ-Bench version and scoring method. Look at the ability breakdown rather than only the headline rating, and treat small differences as noise when confidence intervals overlap. Use trait scores as context, not as ability scores, and add human review for any user-facing emotional-support product.</p>
+<h2>Recommended Usage</h2>
+<p>Use EQ-Bench 4 for model comparison on role-play, tone, and social reasoning tasks. Pair it with LMArena for general preference and with safety evaluation for mental-health-related products. For creative writing, evaluate the relevant creative-writing board separately. Do not compare EQ-Bench 4 results with legacy EQ-Bench 3 scores.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="../evaluation-methods/lmarena.md" rel="noopener noreferrer nofollow" target="_blank">LMArena</a> — human preference arena</li>
+<li><a href="../evaluation-methods/mt-bench.md" rel="noopener noreferrer nofollow" target="_blank">MT-Bench</a> — multi-turn LLM judge benchmark</li>
+<li><a href="../evaluation-methods/alpacaeval.md" rel="noopener noreferrer nofollow" target="_blank">AlpacaEval 2.0</a> — automated preference benchmark</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>EQ-Bench is the emotional-intelligence benchmark in the catalog. It complements evaluation projects, LLM-judge tips, and guidance on subjective quality assessment.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://eqbench.com/" rel="noopener noreferrer nofollow" target="_blank">EQ-Bench 4 leaderboard</a></li>
+<li><a href="https://github.com/EQ-bench/eqbench4/blob/main/README.md" rel="noopener noreferrer nofollow" target="_blank">EQ-Bench 4 methodology</a></li>
+<li><a href="https://github.com/EQ-bench/eqbench4" rel="noopener noreferrer nofollow" target="_blank">EQ-Bench 4 repository</a></li>
+<li><a href="https://eqbench.com/eqbench3.html" rel="noopener noreferrer nofollow" target="_blank">EQ-Bench 3 legacy leaderboard</a></li>
+<li><a href="https://arxiv.org/abs/2312.06281" rel="noopener noreferrer nofollow" target="_blank">Paper (v1)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

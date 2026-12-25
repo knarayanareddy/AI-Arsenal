@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECC · AI Arsenal</title>
+    <meta name="description" content="MIT-licensed harness layer installing 68 agents, 286 skills, hooks, memory and AgentShield scanning into Claude Code, Codex and others" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/ecc/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ECC · AI Arsenal">
+    <meta property="og:description" content="MIT-licensed harness layer installing 68 agents, 286 skills, hooks, memory and AgentShield scanning into Claude Code, Codex and others">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/ecc/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ECC · AI Arsenal">
+    <meta name="twitter:description" content="MIT-licensed harness layer installing 68 agents, 286 skills, hooks, memory and AgentShield scanning into Claude Code, Codex and others">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ECC · AI Arsenal","description":"MIT-licensed harness layer installing 68 agents, 286 skills, hooks, memory and AgentShield scanning into Claude Code, Codex and others","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/ecc/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ECC</h1><p class="ssg-lede">MIT-licensed harness layer installing 68 agents, 286 skills, hooks, memory and AgentShield scanning into Claude Code, Codex and others</p><div class="ssg-body"><h2>Overview</h2>
+<p>ECC installs a full engineering workflow into an existing coding agent rather than replacing it. It provides 68 specialised agents (planning, review, build repair, security, architecture, domain work), 286 skills covering TDD, research, security, docs, frontend, data, ML and operations, 94 legacy command shims, plus hooks for enforcement and session summaries, rules that are always loaded by language, memory with continuous learning and instincts, and AgentShield for scanning agent configuration. Its stated loop is plan, test, implement, review, verify, remember, improve. Claude Code is the best-supported host via a native plugin; Codex has a native plugin path plus a deprecated sync script; Cursor, OpenCode, Gemini, Zed, GitHub Copilot, Antigravity and Qwen get capability-limited adapters. The repo is MIT forever, with a hosted GitHub App for private repos.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring problem is drift in how an agent works. Ask two sessions to fix a bug and you get one that tests first and one that patches then apologises, and neither leaves a durable trace of what worked. ECC's answer is to make the process a property of the harness: hooks enforce it, rules preload it, and repeated wins become skills. The cost is adoption risk and a large surface, plus the documentation's own warning about stacking installs.</p>
+<h2>Architecture</h2>
+<p>Distribution happens through harness-specific mechanisms: a Claude Code plugin identified as ecc@ecc from a GitHub marketplace, and an npm package named ecc-universal, with the three identifiers deliberately different because marketplace keys are canonical and constrained. Codex installs from a repo marketplace that carries the manifest, skills, MCP configuration, hook runtime and assets in one cache entry. Hooks provide enforcement and continuous learning; rules are loaded always-on per language pack; memory and instincts persist what works; and AgentShield is a scanner over prompts, hooks, MCP config, permissions and secrets. Legacy command shims exist so older slash-command muscle memory keeps working during the move to a skills-first surface.</p>
+<h2>Ecosystem Position</h2>
+<p>ECC overlaps with agent-framework entries such as CrewAI and AutoGen in intent but sits at a different altitude: it is configuration and prompts for an existing harness rather than a library you import. It competes with Anthropic's own example workflows and with community prompt packs, while the hosted GitHub App is a direct alternative to CodeRabbit and Greptile for private-repository review. Compared with the terminal coding agents in content/projects/agent-systems, it is complementary rather than rival: those own the loop, ECC shapes how the loop is run. Where content/projects/frameworks gives you a library, ECC gives you a policy layer with a host dependency.</p>
+<h2>Getting Started</h2>
+<p>For Claude Code the native plugin route is the supported path and the manual install is explicitly discouraged:</p>
+<pre><code class="language-bash"># inside Claude Code
+/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc
+</code></pre>
+<p>For Codex, add the repo marketplace and the plugin, then check the install:</p>
+<pre><code class="language-bash">codex plugin marketplace add affaan-m/ECC
+codex plugin add ecc@ecc
+node scripts/ecc.js doctor
+</code></pre>
+<p>Rule packs are copied separately because Claude Code plugins cannot distribute them.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Standardising agent behaviour: install the plan-test-implement-review loop once so every session in that harness behaves the same way.</li>
+<li>Multi-host teams: keep one skill library and run it in Claude Code and Codex against an explicit capability matrix rather than two divergent prompt sets.</li>
+<li>Auditing agent configuration: run AgentShield over prompts, hooks, MCP servers, permissions and agent files before letting an agent near a sensitive repo.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Very large curated surface (68 agents, 286 skills) that encodes engineering practice rather than one-off prompting tricks.</li>
+<li>Enforcement through hooks and always-loaded rules, so the process holds even when a session drifts.</li>
+<li>A documented capability matrix across seven harnesses, which is rarer and more honest than claiming universal parity.</li>
+<li>AgentShield treats agent configuration as a security surface, a category most harnesses ignore.</li>
+</ul>
+<h2>Limitations</h2>
+<p>This is a prompt-and-configuration distribution with roughly 300 assets, so the review burden scales with what you adopt and behaviour is harder to test than code. The README warns explicitly against stacking install methods and ships a reset path because duplicate skills, commands and hooks are a real failure mode. Adapter parity is explicitly uneven, so workflows may behave differently on Cursor or Gemini than on Claude Code. Roughly 233 open issues on a very high-traffic repository, single-maintainer shipping cadence, and an official warning about unofficial mirrors and supply-chain risk around a project this widely installed. Guided npm setup is not in the current npm release, so installation depends on harness-native commands.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the harness-policy layer in content/projects/agent-systems, sitting on top of the terminal agents in the same phase rather than beside them as a rival: it has no loop of its own, it installs into someone else's. The security-scanning component overlaps with guardrails you would otherwise assemble from content/projects/frameworks or a dedicated scanning tool, and the memory and continuous-learning parts sit alongside the agent-memory entries in content/projects/data-and-retrieval. For the loop itself, look at Codewhale, Whale or DeepSeek-Reasonix as the hosts you would install ECC into.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/affaan-m/ECC" rel="noopener noreferrer nofollow" target="_blank">GitHub — affaan-m/ECC</a></li>
+<li><a href="https://ecc.tools" rel="noopener noreferrer nofollow" target="_blank">Project site — ecc.tools</a></li>
+<li><a href="https://www.npmjs.com/package/ecc-universal" rel="noopener noreferrer nofollow" target="_blank">npm — ecc-universal</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

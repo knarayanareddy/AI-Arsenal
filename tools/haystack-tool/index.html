@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Haystack · AI Arsenal</title>
+    <meta name="description" content="Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with ex…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/haystack-tool/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Haystack · AI Arsenal">
+    <meta property="og:description" content="Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with ex…">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/haystack-tool/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Haystack · AI Arsenal">
+    <meta name="twitter:description" content="Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with ex…">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Haystack · AI Arsenal","description":"Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with ex…","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/haystack-tool/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Haystack</h1><p class="ssg-lede">Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with ex…</p><div class="ssg-body"><h2>Overview</h2>
+<p>The architecture decouples document processing, indexing, vector retrieval, prompt building, and text generation. A standard Haystack execution flow ingests raw data via <code>DocumentSplitter</code> and <code>DocumentEmbedder</code> components, indexes payloads into supported document stores (such as Qdrant, Milvus, OpenSearch, or Pgvector), and exposes them to specialized retrievers. During execution, query routing components, rankers (like Cohere or SentenceTransformers Cross-Encoders), and generator adapters (OpenAI, HuggingFace Local, Ollama, Anthropic) execute deterministically within the pipeline execution loop.</p>
+<p>Beyond basic RAG execution, Haystack natively supports tool-calling agents (<code>Agent</code> and <code>Tool</code> primitives), iterative reasoning loops, conditional branching via <code>BranchRouter</code>, and fallback mechanisms. Its design prioritizes observability and production readiness, allowing engineers to instrument pipelines with OpenTelemetry, serialize entire graph topologies to YAML/JSON, and run asynchronous execution tasks without state contamination.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Haystack stands out among orchestration frameworks due to its strict adherence to explicit data flow and strict interface definitions. Unlike frameworks that pass mutable, monolithic context objects through hidden state chains, Haystack forces developers to explicitly map output sockets of one component to input sockets of another using <code>pipeline.connect('src_component.output_slot', 'dst_component.input_slot')</code>. This eliminates unexpected side effects, simplifies debugging, and allows clean static analysis of graph topologies.</p>
+<p>Additionally, Haystack offers production-first vector database abstractions. Document stores in Haystack are not thin wrappers; they implement standardized, fully testable interfaces that handle schema migrations, metadata filtering, and native vector search protocols across diverse backends like ElasticSearch, Qdrant, Pinecone, and Pgvector without leaking provider-specific quirks into the core pipeline code.</p>
+<p>Its native support for serialization (exporting and importing full pipelines via YAML or JSON) allows teams to maintain pipeline configurations as infrastructure-as-code (IaC), decouple application configuration from code deployments, and facilitate robust model fallback routing (e.g., executing runbook failovers across model providers during upstream outages).</p>
+<h2>Key Features</h2>
+<p>Explicit Graph Orchestration: Construct deterministic processing graphs using <code>Pipeline()</code>. Connect components via <code>pipeline.connect('component_a.socket_name', 'component_b.socket_name')</code> with type validation performed prior to runtime execution.</p>
+<p>Flexible Agent Framework: Create dynamic reasoning loops with the <code>Agent</code> component and <code>Tool</code> wrappers. Supports native function calling, structured outputs, iterative tool execution, and dynamic routing based on model reflections.</p>
+<p>Multi-Store Document Abstraction: Out-of-the-box integration with Qdrant, Elasticsearch, OpenSearch, Pinecone, Chroma, Pgvector, and Weaviate via uniform <code>DocumentStore</code> and <code>Retriever</code> APIs.</p>
+<p>Advanced RAG Primitives: Dedicated components for document splitting (<code>DocumentSplitter</code>), hybrid search blending (<code>DocumentJoiner</code>), cross-encoder reranking (<code>SentenceTransformersDiversityRanker</code>), and prompt templating (<code>PromptBuilder</code>).</p>
+<p>Pipeline Serialization &amp; Telemetry: Full export and restoration of complex pipelines to/from JSON or YAML configurations. Built-in hooks for tracing execution topologies using OpenTelemetry and Datadog.</p>
+<p>Guardrail Integration: Native support for validating LLM outputs, structural validation using Pydantic, and pipeline branching via conditional routers to enforce strict safety and schema requirements.</p>
+<h2>Architecture / How It Works</h2>
+<p>Haystack is an open-source Python framework engineered by deepset for building modular, production-grade applications powered by Large Language Models (LLMs), semantic search, and Retrieval-Augmented Generation (RAG). Rebuilt ground-up in version 2.0, Haystack centers on explicit component-based orchestration. Instead of relying on implicit state or rigid abstractions, Haystack components are isolated Python classes with strongly typed inputs and outputs defined via Decorators (<code>@component</code>). These components connect into flexible Directed Acyclic Graphs (DAGs) through a central <code>Pipeline</code> class.</p>
+<h2>Getting Started</h2>
+<p>Haystack is developed at https://github.com/deepset-ai/haystack. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: work that hinges on explicit Graph Orchestration — Construct deterministic processing graphs using <code>Pipeline()</code>.</li>
+<li><strong>Scenario</strong>: work that hinges on flexible Agent Framework — Create dynamic reasoning loops with the <code>Agent</code> component and <code>Tool</code> wrappers.</li>
+<li><strong>Scenario</strong>: work that hinges on multi-Store Document Abstraction — Out-of-the-box integration with Qdrant, Elasticsearch, OpenSearch, Pinecone, Chroma, Pgvector, and Weaviate via uniform <code>DocumentStore</code> and <code>Retriever</code> APIs.</li>
+<li><strong>Scenario</strong>: work that hinges on advanced RAG Primitives — Dedicated components for document splitting (<code>DocumentSplitter</code>), hybrid search blending (<code>DocumentJoiner</code>), cross-encoder reranking (<code>SentenceTransformersDiversityRanker</code>), and prompt templating (<code>PromptBuilder</code>).</li>
+</ol>
+<h2>Strengths</h2>
+<p>On the recorded stack (python), the concrete case for adopting it is:</p>
+<p>Haystack (v2.x) offers an exceptionally explicit, Directed Acyclic Graph (DAG)-based pipeline architecture. By enforcing clear type contracts and explicit data flow between standalone components, it eliminates hidden state abstractions common in other orchestration frameworks, making it ideal for enterprise-grade RAG and agentic workflows.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Boilerplate Overhead: The explicit component-and-socket connection architecture requires writing significantly more setup code compared to rapid prototyping frameworks. Defining input/output mappings explicitly can feel overly verbose for quick experimental scripts.</p>
+<p>Migration Cost from Haystack 1.x: The architectural overhaul in Haystack 2.0 introduced non-backward-compatible breaking changes. Upgrading legacy 1.x codebases requires rewriting custom nodes and adapting pipelines to the new component API model.</p>
+<p>Ecosystem Integration Latency: While core provider integrations (OpenAI, Hugging Face, Cohere) are maintained at a high quality, newer third-party tool integrations or niche LLM provider APIs often require writing custom components rather than relying on community packages.</p>
+<h2>Integration Patterns</h2>
+<p>Haystack sits at the Orchestration layer of an AI stack, where its primary job is to orchestration. It exposes its native API/SDK surface for wiring into surrounding systems, and the implementation is primarily python.</p>
+<p>No vendor-specific ecosystem ties are recorded for Haystack yet — see this entry's tags for its general surface.</p>
+<p>Pair it with the alternatives and dependencies recorded on this entry when composing a full stack; Haystack's own best-fit and avoid-fit conditions are stated under Use Cases and Limitations above.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/deepset-ai/haystack" rel="noopener noreferrer nofollow" target="_blank">Haystack</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Haystack has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-10-29 and last reviewed 2026-10-29; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.</p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REEF · AI Arsenal</title>
+    <meta name="description" content="Continual-learning infrastructure that turns live agent trajectories into reinforcement-learning updates" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/reef/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="REEF · AI Arsenal">
+    <meta property="og:description" content="Continual-learning infrastructure that turns live agent trajectories into reinforcement-learning updates">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/reef/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="REEF · AI Arsenal">
+    <meta name="twitter:description" content="Continual-learning infrastructure that turns live agent trajectories into reinforcement-learning updates">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"REEF · AI Arsenal","description":"Continual-learning infrastructure that turns live agent trajectories into reinforcement-learning updates","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/reef/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>REEF</h1><p class="ssg-lede">Continual-learning infrastructure that turns live agent trajectories into reinforcement-learning updates</p><div class="ssg-body"><h2>Overview</h2>
+<p>REEF is infrastructure for the part of agent engineering that most frameworks stop short of: turning execution traces into model updates. Where a conventional agent stack captures logs for humans to read, REEF treats each rollout as training data, with the resulting state-action-reward sequences flowing into a replay buffer that feeds off-policy reinforcement learning.</p>
+<p>The design leans on reflection tokens — special decoding symbols such as retrieval triggers and self-critique markers — that let the model make intermediate quality decisions inside its own output. Those tokens become part of the action space, so a training algorithm can penalise a confident hallucination at the point where it is generated rather than only at the end of a trajectory.</p>
+<p>Rollout and training are separate tiers: vLLM-backed sampling produces trajectories while a Ray-orchestrated trainer consumes them, which keeps exploration from blocking on gradient updates.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal documents self-improving agents as a distinct category because the alternatives are well understood and both are unsatisfying: prompt iteration improves behaviour without changing the model, and offline fine-tuning needs a curated dataset that ages quickly. REEF represents the third path, where the system that runs the agent also produces its training corpus.</p>
+<p>Cataloguing it is also a caution. Closed-loop learning is where reward hacking and policy collapse live, and the infrastructure cost is real, so the entry is marked as research-grade rather than a drop-in upgrade.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Rollout capture from live environments into structured replay buffers usable by PPO, DPO and other off-policy methods.</li>
+<li>Native handling of reflection and critique tokens, including their role in retrieval triggering and generation checks.</li>
+<li>Distributed training across multi-node GPU clusters via Ray, decoupled from the sampling loop.</li>
+<li>vLLM integration for high-throughput candidate generation during exploration.</li>
+<li>Pluggable reward functions mixing environment signals, model self-critique and rule-based verification.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>An inference tier serves the current policy through vLLM and records every step: observation, chosen action, emitted tokens including reflection markers, and the resulting environment state. A reward function scores completed trajectories, using programmatic checks where the task allows and self-critique scores otherwise. Scored trajectories enter a replay buffer from which the trainer samples batches, computes policy-gradient updates and periodically publishes a new checkpoint back to the serving tier.</p>
+<p>Separating sampling from training is what makes the loop practical: the trainer can lag without stalling users, and the memory footprint of generation stays bounded. The coupling point is the buffer, which also defines the staleness of the policy used to generate data.</p>
+<h2>Getting Started</h2>
+<p>Expect to provision GPU nodes for both roles before running anything: a serving pool for vLLM and a training pool for the distributed job. Start from the repository's example environment, define one task with a deterministic reward, and run a short capture-only cycle to inspect the trajectory format before enabling weight updates. Enable training once the reward correlates with outcomes you would accept manually.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Coding agents whose reward is derived from test results, so rollouts on real repositories become a training signal without human labelling.</li>
+<li>Retrieval agents learning when to search: reflection tokens on retrieval decisions let the trainer penalise unnecessary or unhelpful lookups directly.</li>
+<li>Multi-step tool-use policies where success is checkable against an environment's final state rather than against the transcript.</li>
+<li>Research comparisons of reflection strategies, where the same rollout capture feeds several training variants.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Trajectory capture and training share one data model, so the corpus for improvement is produced by normal operation rather than by a separate curation project.</li>
+<li>Reflection tokens move quality judgements inside the decoding loop, giving the optimiser a finer-grained signal than end-of-episode success alone.</li>
+<li>The sampling/training split lets exploration continue while checkpoints are produced.</li>
+<li>Off-policy discipline with disciplined replay is the mechanism intended to limit catastrophic forgetting of earlier capabilities.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Requires standing GPU capacity for training alongside serving; the economics only work when you already run inference at scale.</li>
+<li>Reward misspecification is the dominant risk: an agent that learns to emit high-scoring critique markers without solving the task will look like progress in the metrics.</li>
+<li>The dependency surface is heavy — Ray, PyTorch distributed, vLLM, matching CUDA drivers — and version skew between them is a recurring operational cost.</li>
+<li>As a research framework in beta, interfaces and defaults are expected to change; production use implies owning a fork.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Run this behind your existing agent runtime rather than inside it: the serving tier becomes the policy endpoint, and your application keeps calling a normal completion API. Emit rewards from the systems of record — test harnesses, database constraints, verification services — so the signal is auditable. Keep checkpoints in the same registry you use for other models, and gate promotion on offline evaluation before the new policy takes live traffic.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Human-Agent-Society/reef" rel="noopener noreferrer nofollow" target="_blank">GitHub — Human-Agent-Society/reef</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>No independent reproduction of REEF's training loop is recorded for this entry; the description follows the project's own material, and the beta status means published results should be treated as the authors' rather than community-confirmed. The practical question to answer first is whether your task admits a reward you trust.</p>
+</div></article></div>
+  </body>
+</html>

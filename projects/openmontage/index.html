@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenMontage · AI Arsenal</title>
+    <meta name="description" content="AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/openmontage/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenMontage · AI Arsenal">
+    <meta property="og:description" content="AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/openmontage/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenMontage · AI Arsenal">
+    <meta name="twitter:description" content="AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenMontage · AI Arsenal","description":"AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/openmontage/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenMontage</h1><p class="ssg-lede">AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenMontage is an agent-driven video production system: you describe a video and a coding assistant (Claude Code, Cursor, Copilot, Windsurf, Codex) runs it. It ships twelve production pipelines, over a hundred tools and hundreds of skill and production-knowledge files, and its architecture is manifest-driven: pipeline definitions live in pipeline_defs/ as YAML manifests, each stage has a director skill under skills/pipelines/, and tools are discovered through a registry that can report its own support envelope and provider menu at runtime. Rendering is Remotion compositing driven by ffmpeg, with providers including FLUX, Google Veo, Kling, MiniMax, Recraft, ElevenLabs, Suno, Pexels and Pixabay. Before delivery the system runs a multi-point self-review, and every provider choice is scored across seven dimensions with an auditable decision log. Published examples cost between about $1.33 and $5 per film.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring failure in agentic video is that the deliverable is a pile of generated stills with a soundtrack, not a video. OpenMontage's design distinguishes the two paths explicitly: an image-based route and a real-footage route where the agent retrieves actual motion clips, builds a timeline and renders a finished piece, with quality gates that check the render rather than trusting the prompt. The tradeoff is that every one of those pipelines needs paid generation providers for best results, and AGPL-3.0 narrows where you can host the result.</p>
+<h2>Architecture</h2>
+<p>The agent selects a pipeline from pipeline_defs/, reads the YAML manifest, then executes stage director skills in order. Each stage calls tools discovered through the tool registry, whose support_envelope() and provider_menu() calls let an agent check what is actually available before it commits to a plan rather than guessing. Assets (generated or retrieved from stock archives) are assembled into a timeline and rendered by a Remotion composer invoked through ffmpeg. Verification is a pipeline stage in its own right: ffprobe validation, frame sampling, audio level analysis, delivery-promise verification and subtitle checks, with provider scoring logged. Adding a pipeline means adding a manifest, stage skills and any new tools.</p>
+<h2>Ecosystem Position</h2>
+<p>OpenMontage competes with the hosted AI video products (Runway, Pika, Synthesia) but with a different bargain: you bring API keys and get a composable, inspectable pipeline rather than a proprietary editor. It overlaps with Remotion-based projects that render programmatically, and it is an alternative to manual editing in Premiere or DaVinci for short-form content where generated assets plus captions will do. Compared with content/projects/agent-systems entries such as AionUi, which handles office documents, this is the creative-media equivalent with far heavier quality gates. It consumes the same ffmpeg-based media tooling that appears in content/projects/data-and-retrieval for document parsing, and the model-driven orchestration pattern is shared with content/projects/frameworks projects, though here it lives in skills and manifests.</p>
+<h2>Getting Started</h2>
+<p>Clone, run make setup, then open the directory in your coding assistant and describe the video:</p>
+<pre><code class="language-bash">git clone https://github.com/calesthio/OpenMontage.git
+cd OpenMontage
+make setup
+# then, inside Claude Code / Cursor / Codex:
+# "Make a 60-second animated explainer about how neural networks learn"
+</code></pre>
+<p>Add optional provider keys to .env; the make test-contracts suite runs without any API keys.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Explainer video from a brief: ask for a 60-second animated explainer and get script, generated visuals, narration, subtitles and a rendered file.</li>
+<li>Real-footage documentary montage: request a 75-second piece using only stock and open-archive footage with music and no narration, and get a retrieved and edited timeline rather than synthetic stills.</li>
+<li>Reference-driven adaptation: paste a YouTube Short or TikTok and receive 2-3 differentiated concepts with pacing and structure preserved, plus cost estimates before generation starts.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Quality gates are part of the pipeline: ffprobe validation, frame sampling, audio analysis, promise verification and subtitle checks run before delivery.</li>
+<li>Real-footage path that retrieves actual motion clips and edits them, rather than the common animate-stills approach.</li>
+<li>Manifest-driven extensibility: adding a pipeline is a YAML manifest, stage skills and tool discovery, not a code change.</li>
+<li>Cost is auditable, with published per-film figures and a decision log scoring provider choice across seven dimensions.</li>
+</ul>
+<h2>Limitations</h2>
+<p>AGPL-3.0 is a real constraint for anyone serving the result or building a product on top, and the project is explicit about it. Cost is metered by generation provider, so pipelines using video models will run into money quickly even though published examples land between roughly $1.33 and $5. The free paths still need API keys for images, voice and video for most pipelines, so there is no fully self-hosted production mode. Quality depends on agent decisions and third-party model availability, which makes reproducibility across runs difficult. With over 300 open issues and rapid iteration, expect pipeline behaviour to change between versions.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the creative-media production entry in content/projects/agent-systems, and the counterpart to the document-production work in AionUi within the same phase: both wrap an agent around a format-specific toolchain, but this one adds render verification because a bad video is obvious where a bad document may not be. Its ffmpeg and Remotion substrate connects to content/projects/data-and-retrieval, where media parsing and document conversion tooling sits, and its provider breadth overlaps with the model-access layer in content/projects/inference-engines and the foundation-models phase. If you want to build the pipeline yourself rather than adopt one, content/projects/frameworks is the layer above this.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/calesthio/OpenMontage" rel="noopener noreferrer nofollow" target="_blank">GitHub — calesthio/OpenMontage</a></li>
+<li><a href="https://www.openmontage.video" rel="noopener noreferrer nofollow" target="_blank">Project site — openmontage.video</a></li>
+<li><a href="https://github.com/calesthio/OpenMontage/blob/main/docs/PROVIDERS.md" rel="noopener noreferrer nofollow" target="_blank">Agent guide and provider setup</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

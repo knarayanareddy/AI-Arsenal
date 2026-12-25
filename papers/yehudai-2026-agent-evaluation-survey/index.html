@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Survey on Evaluation of LLM-based Agents · AI Arsenal</title>
+    <meta name="description" content="A comprehensive survey of LLM agent evaluation across core capabilities, application benchmarks, generalist agents, benchmark dimensions and developer frameworks; it tracks the shift to more realistic" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/yehudai-2026-agent-evaluation-survey/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Survey on Evaluation of LLM-based Agents · AI Arsenal">
+    <meta property="og:description" content="A comprehensive survey of LLM agent evaluation across core capabilities, application benchmarks, generalist agents, benchmark dimensions and developer frameworks; it tracks the shift to more realistic">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/yehudai-2026-agent-evaluation-survey/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Survey on Evaluation of LLM-based Agents · AI Arsenal">
+    <meta name="twitter:description" content="A comprehensive survey of LLM agent evaluation across core capabilities, application benchmarks, generalist agents, benchmark dimensions and developer frameworks; it tracks the shift to more realistic">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Survey on Evaluation of LLM-based Agents · AI Arsenal","description":"A comprehensive survey of LLM agent evaluation across core capabilities, application benchmarks, generalist agents, benchmark dimensions and developer frameworks; it tracks the shift to more realistic","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/yehudai-2026-agent-evaluation-survey/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Survey on Evaluation of LLM-based Agents</h1><p class="ssg-lede">A comprehensive survey of LLM agent evaluation across core capabilities, application benchmarks, generalist agents, benchmark dimensions and developer frameworks; it tracks the shift to more realistic</p><div class="ssg-body"><h2>Overview</h2>
+<p>A Survey on Evaluation of LLM-based Agents surveys methods for evaluating agents that plan, reason, use tools and interact with dynamic environments. It is organised across five perspectives: the core LLM capabilities needed for agentic workflows such as planning and tool use; application-specific benchmarks such as web and SWE agents; evaluation of generalist agents; analysis of agent benchmarks' core dimensions; and evaluation frameworks and tools for agent developers. The ACL Findings 2026 version summarises the field and the shift toward more realistic, challenging and continuously updated benchmarks.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Teams building agent evaluations need a map of benchmark families and their design dimensions; this survey groups them by capability and application rather than as a flat list.</li>
+<li>Its explicit list of gaps in cost-efficiency, safety, robustness and fine-grained scalable methods is useful when choosing what your evaluation programme is missing.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper provides a structured synthesis of agent evaluation across the five perspectives and distils current trends and open gaps. It highlights the move toward realistic, continuously updated evaluations and identifies critical under-served areas: assessing cost-efficiency, safety and robustness, and developing fine-grained, scalable evaluation methods. The survey also covers frameworks and tools that agent developers use to run evaluations.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The survey analyses agent evaluation from five perspectives: core capabilities, application-specific benchmarks, generalist agents, benchmark core dimensions and developer frameworks/tools.</li>
+<li>It reports a trend toward more realistic, challenging evaluations with continuously updated benchmarks.</li>
+<li>It identifies gaps in assessing cost-efficiency, safety and robustness, and in developing fine-grained scalable evaluation methods, as areas future research must address.</li>
+</ul>
+<h2>Methodology</h2>
+<p>This is a literature survey and taxonomy paper, not a new benchmark. It reviews benchmarks and evaluation methods across the five perspectives, analyses benchmark design dimensions, and discusses frameworks and tools for agent developers. The analysis draws conclusions about trends and gaps from the reviewed corpus.</p>
+<h2>Practical Applicability</h2>
+<p>If you are designing an agent evaluation suite, use this survey as a checklist: cover core capabilities, application tasks, benchmark dimensions such as environment realism and scoring, and cost/robustness/safety beyond accuracy. The reported trends favour continuously updated and realistic evaluations, so plan for refresh and contamination control rather than a one-time static test set.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>As a survey, it does not provide new empirical results, and its coverage reflects literature available at the time of writing; the arXiv version was first submitted in 2025 and updated for ACL Findings 2026. Application-specific coverage is strongest for web and software-engineering agents, while other domains may need supplemental sources. No code or dataset link was listed in the arXiv metadata checked on 2026-12-25, and no independent reproduction applies.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The paper is published in ACL Findings 2026 and the venue page was reachable on 2026-12-25. No reproduction applies to a survey; follow-up work appears in newer benchmarks and evaluation frameworks it covers.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This survey sits in the surveys phase and is a natural map for the evaluation-and-safety entries in this batch, including AgencyBench, Gaia2, SABER and NARA-Bench. It is also relevant to teams building evaluation harnesses and observability loops for agents.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2503.16416" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2503.16416" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+<li><a href="https://aclanthology.org/2026.findings-acl.1330/" rel="noopener noreferrer nofollow" target="_blank">Venue Proceedings</a></li>
+<li><a href="https://huggingface.co/papers/2503.16416" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MLC LLM · AI Arsenal</title>
+    <meta name="description" content="ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/mlc-llm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MLC LLM · AI Arsenal">
+    <meta property="og:description" content="ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/mlc-llm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MLC LLM · AI Arsenal">
+    <meta name="twitter:description" content="ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MLC LLM · AI Arsenal","description":"ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/mlc-llm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MLC LLM</h1><p class="ssg-lede">ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops</p><div class="ssg-body"><h2>Overview</h2>
+<p>MLC LLM is what you get if you treat language-model inference as a compilation problem rather than a kernel-writing problem. A model is described once, lowered through TVM into target-specific code, and deployed to whatever accelerator the device has — Metal on an iPhone, OpenCL on an Android Adreno GPU, WebGPU in a browser, Vulkan or ROCm or CUDA on a desktop.</p>
+<p>The runtime half is MLCEngine, which presents an OpenAI-compatible API over REST, Python, JavaScript, iOS and Android, all backed by the same compiled engine. The browser story is the one most people have met: WebLLM, the sibling project, runs models entirely in a tab with no server, and it is built on this stack.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most inference engines are organised around one hardware assumption and treat everything else as porting work. MLC inverts that: the compiler is the product, and hardware diversity is the point. That makes it the only catalogued engine that credibly covers a browser tab, a mid-range Android phone and a desktop GPU with the same model definition and the same API surface.</p>
+<p>The second reason is architectural education. Comparing MLC with <code>llama-cpp</code> is the clearest way to understand the trade between a hand-tuned kernel library and an ahead-of-time compiler: the compiler gets breadth and consistency, the hand-written library gets the last 20% of performance and much faster support for new model shapes. Anyone choosing an edge inference strategy benefits from seeing both.</p>
+<p>The cost is a build pipeline. That is a real price and it is paid per target platform.</p>
+<h2>Architecture</h2>
+<p>TVM does the heavy lifting. Model weights and a graph description are lowered to target code through TVM's tensor-expression compiler, with per-backend schedules supplying the GPU-specific details. The output is a compiled model library plus weight shards, packaged for the target platform — a <code>.wasm</code> and shards for the browser, a native library for iOS or Android.</p>
+<p>MLCEngine wraps that artifact with a common serving surface: chat completions, streaming, tool-call parsing and JSON-mode constraints, exposed identically across REST, Python, JavaScript and the mobile SDKs. That uniformity is the design achievement — application code does not branch on platform, only the packaging does.</p>
+<p>Quantisation happens at compile time as part of the same pipeline (group-wise int4 and int8 being the common settings), which is why the compiled artifact is small enough for a phone or a browser download but also why changing quantisation means recompiling rather than re-exporting.</p>
+<h2>Ecosystem Position</h2>
+<p>Against <code>llama-cpp</code> the trade is legible: GGUF plus hand-written kernels gives better single-machine performance, a much larger model catalogue and a one-file deployment; MLC gives reach into WebGPU, iOS and Android that llama.cpp cannot match without per-platform work. For a desktop or server deployment llama.cpp usually wins; for a phone or a browser MLC is the practical option.</p>
+<p>Against <code>vllm</code> the comparison is not close in either direction — they solve different problems. vLLM optimises for many concurrent requests on datacenter GPUs; MLC optimises for one model running on unusual hardware. Using MLC for server throughput is a category error, and so is using vLLM for an iOS app.</p>
+<p><code>ollama</code> sits at the opposite end of the ergonomics scale: a daemon that downloads and runs models, all hand-written kernels, zero compilation. <code>mllm</code> is the lighter-weight multimodal engine worth comparing if the target is on-device vision rather than text. <code>apache-tvm</code> is the compiler underneath and the place to look when a backend is missing.</p>
+<p>The unresolved strategic question for a reader is WebGPU's trajectory: if browser-side inference matures on top of standards rather than vendor lock-in, MLC's bet appreciates; if it stays a demo medium, the value concentrates on mobile.</p>
+<h2>Getting Started</h2>
+<p>Desktop, through the Python package, is the least painful path to a working model:</p>
+<pre><code class="language-bash">pip install mlc-llm-nightly mlc-ai-nightly-cpu
+mlc_llm serve HF://mlc-ai/Qwen3.5-4B-q4f16_1-MLC
+</code></pre>
+<p>The server is OpenAI-compatible, so the client is the same one you would point at any provider:</p>
+<pre><code class="language-bash">curl localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"Qwen3.5-4B-q4f16_1-MLC","messages":[{"role":"user","content":"Hello"}],"stream":true}'
+</code></pre>
+<p>For iOS, Android or the browser, start from the platform tutorials rather than improvising: each requires a compiled model artifact with a specific quantisation and a matching engine build, and the prebuilt wheels and model libraries exist precisely so that step is not manual. Verify the backend that actually loaded — a model compiled for WebGPU silently falls back to WASM and runs an order of magnitude slower.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>In-browser inference with no server</strong>: a WebGPU build puts a small model in a tab, which is the right architecture for privacy-sensitive tools where documents must never leave the device.</li>
+<li><strong>Mobile apps with an LLM inside</strong>: iOS and Android SDKs with the same chat-completions interface mean the app layer is written once and the engine ships per platform.</li>
+<li><strong>AMD, Intel or ARM GPU fleets</strong>: Vulkan and OpenCL support makes GPUs that CUDA-only engines ignore usable, which matters on laptops and in cost-constrained deployments.</li>
+<li><strong>Demos and prototypes for stakeholders</strong>: a phone or a browser tab running local inference is a more persuasive artifact than a slide about on-device AI.</li>
+<li><strong>Cross-platform consistency testing</strong>: running the same compiled model across targets reveals quantisation or kernel discrepancies that a single-platform test never surfaces.</li>
+<li><strong>Research on compilation-based inference</strong>: the stack is a working laboratory for schedule and quantisation experiments, with a paper trail behind the design.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Platform coverage is the widest in the catalog: browser WebGPU and WASM, iOS Metal, Android OpenCL, and desktop Vulkan/ROCm/CUDA/Metal.</li>
+<li>One model definition, one API surface, many platforms — application code does not branch by target.</li>
+<li>Compilation makes quantisation a first-class parameter rather than a post-hoc step, with group-wise int4 artifacts that fit on constrained devices.</li>
+<li>The OpenAI-compatible interface across REST, Python, JavaScript and mobile SDKs is unusually consistent for a cross-platform stack.</li>
+<li>Apache-2.0 with an academic lineage (CMU, OctoML) and published design work, so the reasoning is inspectable rather than folklore.</li>
+<li>WebLLM's public demos are ongoing proof that the browser path works at production scale.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Compilation lag on new architectures.</strong> A novel attention variant or MoE layout needs schedules before it runs at all, so the newest models arrive later than in hand-written engines.</li>
+<li><strong>The build pipeline is the barrier.</strong> Per-platform compiled artifacts, quantisation choices and engine versions must line up; the failure mode is a wrong-backend fallback that looks like a slow model.</li>
+<li><strong>Peak performance trails hand-tuned kernels.</strong> On a machine where llama.cpp has an optimised path, MLC is usually somewhat slower — the compiler buys breadth by giving up the last increment of speed.</li>
+<li><strong>Documentation assumes compiler literacy.</strong> TVM scheduling, target strings and quantisation configs are the vocabulary, and the docs are written for people who know them.</li>
+<li><strong>Model catalogue is curated, not open.</strong> Unlike the GGUF ecosystem, you generally run models someone has compiled for MLC or compile your own; choice is narrower.</li>
+<li><strong>Smaller community than the local-inference mainstream.</strong> 360 open issues and fewer Stack Overflow answers mean edge cases take longer to resolve.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Set it against <code>llama-cpp</code> (better desktop performance, GGUF breadth, single-file deployment), <code>vllm</code> (server throughput), <code>ollama</code> (developer ergonomics) and <code>mllm</code> (on-device multimodal). <code>apache-tvm</code> is the compiler it is built on; <code>webllm</code> is the browser distribution.</p>
+<p>For target hardware selection, see <code>google-ai-edge-mediapipe</code> and <code>onnx-onnx</code> in <a href="../inference-engines/_index.md" rel="noopener noreferrer nofollow" target="_blank">Inference Engines</a>; for models worth compiling, see <a href="../foundation-models/_index.md" rel="noopener noreferrer nofollow" target="_blank">Foundation Models</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/mlc-ai/mlc-llm" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://llm.mlc.ai/docs/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://llm.mlc.ai/docs/get_started/quick_start" rel="noopener noreferrer nofollow" target="_blank">Quick start</a></li>
+<li><a href="https://github.com/mlc-ai/web-llm" rel="noopener noreferrer nofollow" target="_blank">WebLLM</a></li>
+<li><a href="https://blog.mlc.ai/" rel="noopener noreferrer nofollow" target="_blank">MLC blog</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

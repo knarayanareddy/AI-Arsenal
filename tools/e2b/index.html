@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E2B · AI Arsenal</title>
+    <meta name="description" content="Firecracker-microVM sandboxes for running model-generated code, plus code-interpreter and desktop-control SDKs for agents" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/e2b/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="E2B · AI Arsenal">
+    <meta property="og:description" content="Firecracker-microVM sandboxes for running model-generated code, plus code-interpreter and desktop-control SDKs for agents">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/e2b/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="E2B · AI Arsenal">
+    <meta name="twitter:description" content="Firecracker-microVM sandboxes for running model-generated code, plus code-interpreter and desktop-control SDKs for agents">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"E2B · AI Arsenal","description":"Firecracker-microVM sandboxes for running model-generated code, plus code-interpreter and desktop-control SDKs for agents","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/e2b/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>E2B</h1><p class="ssg-lede">Firecracker-microVM sandboxes for running model-generated code, plus code-interpreter and desktop-control SDKs for agents</p><div class="ssg-body"><h2>Overview</h2>
+<p>E2B provides secure, isolated sandboxes in the cloud for running AI-generated code, described in the README as open-source infrastructure controlled through a JavaScript SDK and a Python SDK. The core surface is a Sandbox object whose commands.run method executes shell commands and returns stdout and stderr. Two additional SDKs build on that: a Code Interpreter package with runCode / run_code for direct code execution that returns a text result, and a Desktop package that launches applications such as google-chrome, takes screenshots and exposes mouse, keyboard, application and desktop streaming APIs. The self-described purpose is real-world tools for enterprise-grade agents, with Python and JavaScript SDKs published to PyPI and npm.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision this removes is how much trust an agent's generated code deserves. A model that writes a script, a build step, or an exploit attempt will eventually write one, and running it on the host or inside a container that shares the host kernel are both weak answers. E2B's answer is a microVM boundary per sandbox, with a short-lived lifecycle designed to be created, used and destroyed inside an agent loop. The commercial framing matters too: because sandboxes are metered, the cost of letting an agent experiment is a line item you can cap rather than a class of incident.</p>
+<h2>Key Features</h2>
+<ul>
+<li>MicroVM-level isolation rather than shared-kernel containers, which is the right boundary for code a language model wrote five seconds ago.</li>
+<li>One lifecycle abstraction in both Python and TypeScript, so a polyglot team does not maintain two different sandboxing models.</li>
+<li>Composable packages: the base command runner, the code interpreter and the desktop controller are separate installs, so you only pay for the surface you use.</li>
+<li>Metered per-sandbox runtime, which maps directly onto a budget line for agent experimentation.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The client libraries are thin: a Sandbox instance, a commands namespace that executes processes and streams output, and higher-level packages for code interpretation and desktop interaction. Control and data both travel over the network to a remote execution layer, so the sandbox is genuinely off-host and its lifecycle is managed by the platform rather than by a local runtime. The README shows the same shape in both languages, creating a sandbox, running a command, and reading result.stdout, which is the abstraction your agent code should target. MicroVM isolation is what makes the security claim meaningful compared with a plain container, and the destroy-on-end lifecycle is what keeps per-execution overhead bounded when you run thousands of agent steps.</p>
+<h2>Getting Started</h2>
+<p>Install the SDK for your language, export an API key from the E2B dashboard, then create a sandbox and run a command:</p>
+<pre><code class="language-bash">pip install e2b
+export E2B_API_KEY=e2b_***
+</code></pre>
+<pre><code class="language-python">from e2b import Sandbox
+
+with Sandbox.create() as sandbox:
+    result = sandbox.commands.run('echo "Hello from E2B!"')
+    print(result.stdout)
+</code></pre>
+<p>The TypeScript SDK is the same shape with <code>npm i e2b</code> and <code>await Sandbox.create()</code>. Add <code>@e2b/code-interpreter</code> for runCode and <code>@e2b/desktop</code> for screenshot and input control.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Agent code execution: let a model write and run Python, JavaScript or shell inside a disposable sandbox and feed the output back into the reasoning loop.</li>
+<li>Data and file analysis: hand a generated script a CSV or PDF inside the sandbox and retrieve the computed result without exposing a production filesystem.</li>
+<li>Visual computer use: launch a browser or application in the Desktop sandbox, screenshot the screen and drive mouse and keyboard input to complete a task that needs a GUI.</li>
+</ol>
+<h2>Strengths</h2>
+<p>E2B competes with the in-process execution tools that agent frameworks reach for, and it is a hosted-service alternative to the local container or microVM runtimes you would otherwise wire up yourself. It overlaps with Agent-Sea and Modal in the general shape of remote code execution for agents, and with the browser-driving entries in content/projects/agent-systems at the point where an agent needs to see a rendered page, though E2B's Desktop SDK is about a whole machine rather than a DOM. Compared with Docker on your own host, E2B trades control for isolation: you get a real VM boundary you do not have to patch, and you give up locality and predictable flat cost. It complements the coding agents in content/projects/dx-and-tooling, several of which assume a sandbox service is wired in behind them.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The quickstart requires an E2B account and API key, so the open-source client libraries alone are not a self-hosted story: the README documents signing up to the service to get a key before the first sandbox runs. Every command is a network round trip into a remote microVM, which adds latency to each agent step and makes the tool a poor fit for tight interactive loops. Being metered means a runaway agent loop is a cost incident, so you need concurrency and budget caps in your own code. The client libraries being Apache-2.0 does not make the sandboxing fabric open source, so the security boundary is a vendor claim that must be assessed rather than audited by you.</p>
+<h2>Integration Patterns</h2>
+<p>This belongs in content/projects/orchestration as the execution substrate that agent loops in content/projects/agent-systems assume exists, and it pairs with the coding agents in content/projects/dx-and-tooling that would otherwise shell out unsafely. Read it beside the browser-automation entries in content/projects/agent-systems when the question is whether an agent needs a DOM or a whole desktop, and against the sandbox entries in content/projects/serving-and-deployment for the isolation-versus-locality trade-off. Whatever inference stack sits behind your agent, the entries in content/projects/inference-engines are unchanged by this choice; E2B governs the code side of the loop only.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/e2b-dev/E2B" rel="noopener noreferrer nofollow" target="_blank">GitHub — e2b-dev/E2B</a></li>
+<li><a href="https://docs.e2b.dev" rel="noopener noreferrer nofollow" target="_blank">Documentation — docs.e2b.dev</a></li>
+<li><a href="https://e2b.dev/docs/code-interpreting" rel="noopener noreferrer nofollow" target="_blank">Code Interpreter SDK reference</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Lets an agent execute generated code in a real OS sandbox instead of your host, and meters the cost per sandbox runtime.</p>
+</div></article></div>
+  </body>
+</html>

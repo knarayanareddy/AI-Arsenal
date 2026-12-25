@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Berkeley Function Calling Leaderboard (BFCL) · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/bfcl/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Berkeley Function Calling Leaderboard (BFCL) · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/bfcl/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Berkeley Function Calling Leaderboard (BFCL) · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Berkeley Function Calling Leaderboard (BFCL) · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/bfcl/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Berkeley Function Calling Leaderboard (BFCL)</h1><div class="ssg-body"><h2>Overview</h2>
+<p>The Berkeley Function Calling Leaderboard, now BFCL V4, evaluates how well models call tools. It started as a function-selection and argument-matching benchmark and has expanded toward agentic evaluation, including multi-turn tool use and web-search scenarios.</p>
+<p>BFCL is useful at the boundary between model capability and agent framework: before debugging a LangGraph or Pydantic AI trace, it helps to know whether the model reliably emits valid tool calls given a schema.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures function selection, argument correctness, parallel and multiple calls, relevance detection, multi-turn tool use, and increasingly agentic tool environments. It reports AST, executable, and category-level accuracy.</p>
+<p>Does not measure full task completion in a complex application, long-horizon planning, or safe tool use. It also does not test how a model handles messy internal tools that differ from the benchmark's schema format.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> BFCL prompts, tool definitions, and category-specific evaluation sets.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard</li>
+<li><strong>Evaluation setup:</strong> provide the model with a request and available functions, then grade the call via AST matching, executable API checks, relevance detection, or multi-turn evaluation. Agentic categories run tool-use environments.</li>
+<li><strong>Version:</strong> BFCL V4; category composition has changed across versions.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>overall accuracy:</strong> aggregate of current BFCL categories.</li>
+<li><strong>AST accuracy:</strong> structure match against reference calls.</li>
+<li><strong>executable accuracy:</strong> result correctness in executable environments.</li>
+<li><strong>category accuracy:</strong> simple, multiple, parallel, parallel-multiple, relevance, multi-turn, agentic, and other splits.</li>
+</ul>
+<h2>How to Run</h2>
+<p>Use the Gorilla repository and the current BFCL evaluation scripts or leaderboard submission flow. Pin the version and report the tool-call parser and decoding settings.</p>
+<pre><code class="language-bash">git clone https://github.com/ShishirPatil/gorilla
+cd gorilla/berkeley-function-call-leaderboard
+# Follow the README for dataset download, inference, and scoring.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Aggregating heterogeneous categories can hide a critical failure such as poor parallel calling or false-positive relevance detection.</li>
+<li>Some categories depend on a particular prompt format or constrained decoding mode; compare like-for-like.</li>
+<li>Public schemas and questions can leak into training data, and newer model releases may benefit from version familiarity.</li>
+<li>Agentic categories are newer and closer to evolving harnesses than the older AST-matching splits.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Read the per-category table first. A model that is strong on single calls but weak on multi-turn or relevance detection will create tool-calling bugs in an agent loop. Check whether executable and AST scores diverge, because that often points to formatting versus semantic errors. Treat small overall differences as noise unless the category rows agree.</p>
+<h2>Recommended Usage</h2>
+<p>Use BFCL as a pre-flight check for tool-calling models and as a regression suite after changing a tool schema or prompt serializer. For customer-service conversation and stateful policy tasks, pair it with tau2-bench. For API-heavy execution, pair it with AppWorld.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./tau-bench.md" rel="noopener noreferrer nofollow" target="_blank">TAU-bench</a> — tool-agent-user customer-service tasks</li>
+<li><a href="./tau2-bench.md" rel="noopener noreferrer nofollow" target="_blank">tau2-bench</a> — dual-control tool-agent-user evaluation</li>
+<li><a href="./appworld.md" rel="noopener noreferrer nofollow" target="_blank">AppWorld</a> — interactive API and coding agent tasks</li>
+<li><a href="./gaia2.md" rel="noopener noreferrer nofollow" target="_blank">GAIA2</a> — dynamic multi-tool scenarios</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>BFCL is the function-calling reference for the catalog's orchestration and structured-output themes. It fits alongside structured-output tools, agent frameworks, and tips about schema validation, tool error handling, and retries.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://gorilla.cs.berkeley.edu/leaderboard.html" rel="noopener noreferrer nofollow" target="_blank">BFCL leaderboard</a></li>
+<li><a href="https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://github.com/ShishirPatil/gorilla" rel="noopener noreferrer nofollow" target="_blank">Gorilla repository</a></li>
+<li><a href="https://gorilla.cs.berkeley.edu/blogs/15_bfcl_v4_web_search.html" rel="noopener noreferrer nofollow" target="_blank">BFCL V4 announcement</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

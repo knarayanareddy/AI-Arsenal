@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Context7 · AI Arsenal</title>
+    <meta name="description" content="Up-to-date code documentation platform for LLMs and AI coding editors through retrieval and MCP access" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/context7/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Context7 · AI Arsenal">
+    <meta property="og:description" content="Up-to-date code documentation platform for LLMs and AI coding editors through retrieval and MCP access">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/context7/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Context7 · AI Arsenal">
+    <meta name="twitter:description" content="Up-to-date code documentation platform for LLMs and AI coding editors through retrieval and MCP access">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Context7 · AI Arsenal","description":"Up-to-date code documentation platform for LLMs and AI coding editors through retrieval and MCP access","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/context7/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Context7</h1><p class="ssg-lede">Up-to-date code documentation platform for LLMs and AI coding editors through retrieval and MCP access</p><div class="ssg-body"><h2>Overview</h2>
+<p>Context7 is a TypeScript documentation-retrieval platform for LLMs and AI coding editors. Its central promise is not general web search: it resolves a library or framework request and supplies model-readable documentation at the point where an agent is generating or modifying code. That makes documentation freshness and version selection the primary quality questions.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Coding agents often fail because a model knows a familiar API but not the installed version. Context7 is a concrete response to that failure mode. It belongs in the Arsenal as a retrieval component to evaluate, not as proof that retrieved documentation is complete or correct.</p>
+<h2>Architecture</h2>
+<p>The public workflow has two distinct steps: identify the requested library and retrieve documentation for the selected library context. The project exposes this capability through a hosted service and MCP-facing integrations, so the model or agent can call documentation retrieval as a tool. That separation matters operationally: a wrong library match, stale page, or overly broad result can be worse than no context. Teams should log the resolved library, version, retrieved documents, and downstream code changes.</p>
+<h2>Ecosystem Position</h2>
+<p>Context7 sits between documentation sources and the model or coding-agent runtime. It overlaps with repository indexing and documentation-RAG systems, but its narrow focus is useful when the problem is public library/API context rather than arbitrary enterprise retrieval. A self-hosted team may prefer an internal index when private code, retention, or deterministic corpus versioning is more important than convenience.</p>
+<h2>Getting Started</h2>
+<p>Connect the official integration to a disposable coding-agent workspace. Ask for a small set of known APIs across two library versions, inspect the returned documentation, and compare generated code with the pinned dependency. Measure hit rate, version correctness, citation or source visibility, latency, and behavior when the library is missing.</p>
+<h2>Key Use Cases</h2>
+<ul>
+<li>Supplying current public framework documentation to a coding agent before it writes code.</li>
+<li>Testing whether retrieval of API-specific context reduces version-mismatch and hallucinated-method failures.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Targets a specific and common coding-agent failure mode rather than attempting to index every kind of context.</li>
+<li>TypeScript implementation, MIT licensing, and MCP-facing access make it easy to test as a separable retrieval dependency.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Hosted corpus coverage, update timing, rate limits, and version disambiguation remain external dependencies.</li>
+<li>Documentation retrieval cannot verify that the installed package, local wrappers, or private extensions match the retrieved source.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Context7 is a framework/platform component for documentation retrieval. Pair it with repository-local search, dependency lockfiles, tests, and source citations; do not let it replace compilation or API-contract checks.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/upstash/context7" rel="noopener noreferrer nofollow" target="_blank">Official source</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

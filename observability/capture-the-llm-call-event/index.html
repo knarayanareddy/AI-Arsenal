@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capture a Structured Event for Every LLM Call, Not Just an Access Log Line · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/capture-the-llm-call-event/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Capture a Structured Event for Every LLM Call, Not Just an Access Log Line · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/capture-the-llm-call-event/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Capture a Structured Event for Every LLM Call, Not Just an Access Log Line · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Capture a Structured Event for Every LLM Call, Not Just an Access Log Line · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/capture-the-llm-call-event/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Capture a Structured Event for Every LLM Call, Not Just an Access Log Line</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Every downstream observability category in this catalog — tracing, evaluation, monitoring, cost, privacy, incident response — depends on one foundational fact: a structured event was actually captured for every model call, with the same field names every time. An access log line ("called OpenAI, 200 OK") tells you the call happened; it does not tell you what it cost, how long the provider actually took to generate versus how long your own retry logic waited, or which prompt version produced the result. This entry defines that foundational event.</p>
+<h2>What to Capture</h2>
+<ul>
+<li>The model and provider identity (<code>gen_ai.request.model</code>, <code>gen_ai.provider.name</code>) — not a hardcoded assumption, since routing logic can swap providers per request</li>
+<li>Actual token usage from the provider's response (<code>gen_ai.usage.input_tokens</code>, <code>gen_ai.usage.output_tokens</code>), never an estimate computed from your own tokenizer against the request payload</li>
+<li>Wall-clock latency from request start to response received (<code>latency_ms</code>), measured at the call boundary, not inferred from surrounding application logic</li>
+<li>A <code>status</code> field distinguishing success, provider error, timeout, and rate-limit — each needs a different response from monitoring and incident response</li>
+<li>A <code>prompt_version</code> identifier when prompts are versioned, so a quality regression can be attributed to a specific prompt change</li>
+<li>Full prompt/completion content, but only behind an explicit opt-in flag, and only after a redaction pass — never by default</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>This event follows the OpenTelemetry GenAI semantic conventions' <code>gen_ai.client.inference.operation.details</code> shape (stable naming as of the 2026 GenAI SIG conventions, still under active development at the time of writing — see When This Guidance Might Be Outdated), which stores metadata as span attributes and full content as an opt-in event payload rather than always-on span attributes, specifically because span attributes are always indexed and have no size limit, making them a poor fit for arbitrarily large, potentially sensitive prompt text.</p>
+<p>Example event payload with content capture disabled (the default, production-safe mode):</p>
+<pre><code class="language-json">{
+  "event_name": "gen_ai.client.inference.operation.details",
+  "timestamp": "2026-07-06T14:32:01.203Z",
+  "request_id": "req_8f3a1c2b",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "attributes": {
+    "gen_ai.request.model": "gpt-4o-mini",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.usage.input_tokens": 842,
+    "gen_ai.usage.output_tokens": 156,
+    "latency_ms": 1284,
+    "status": "success",
+    "gen_ai.response.finish_reasons": ["stop"],
+    "cache_hit": false,
+    "prompt_version": "support-triage-v3"
+  }
+}
+</code></pre>
+<p>Example with content capture explicitly enabled (opt-in only, and only where <code>data_sensitivity</code> for that deployment has been reviewed):</p>
+<pre><code class="language-json">{
+  "event_name": "gen_ai.client.inference.operation.details",
+  "timestamp": "2026-07-06T14:32:01.203Z",
+  "request_id": "req_8f3a1c2b",
+  "attributes": {
+    "gen_ai.request.model": "gpt-4o-mini",
+    "gen_ai.provider.name": "openai",
+    "gen_ai.usage.input_tokens": 842,
+    "gen_ai.usage.output_tokens": 156,
+    "latency_ms": 1284,
+    "status": "success",
+    "gen_ai.input.messages": [
+      { "role": "user", "parts": [{ "type": "text", "content": "[REDACTED: contains customer email]" }] }
+    ],
+    "gen_ai.output.messages": [
+      { "role": "assistant", "parts": [{ "type": "text", "content": "Your order shipped this morning." }] }
+    ]
+  }
+}
+</code></pre>
+<h2>Implementation</h2>
+<pre><code class="language-python">import time
+import os
+from opentelemetry import trace
+
+tracer = trace.get_tracer("llm-service", "1.0.0")
+
+CAPTURE_CONTENT = os.environ.get("OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT", "false").lower() == "true"
+
+
+def call_model(messages: list, model: str, prompt_version: str | None = None) -&gt; dict:
+    start = time.monotonic()
+    with tracer.start_as_current_span(f"chat {model}") as span:
+        span.set_attribute("gen_ai.request.model", model)
+        span.set_attribute("gen_ai.provider.name", "openai")
+        if prompt_version:
+            span.set_attribute("prompt_version", prompt_version)
+
+        try:
+            response = call_provider_api(messages, model)
+            status = "success"
+        except TimeoutError:
+            span.set_attribute("status", "timeout")
+            raise
+        except Exception as e:
+            span.record_exception(e)
+            span.set_attribute("status", "provider_error")
+            raise
+
+        latency_ms = (time.monotonic() - start) * 1000
+        span.set_attribute("gen_ai.usage.input_tokens", response.usage.prompt_tokens)
+        span.set_attribute("gen_ai.usage.output_tokens", response.usage.completion_tokens)
+        span.set_attribute("latency_ms", latency_ms)
+        span.set_attribute("status", status)
+
+        if CAPTURE_CONTENT:
+            # Redact before emitting -- never write raw content unredacted.
+            span.add_event("gen_ai.client.inference.operation.details", attributes={
+                "gen_ai.input.messages": redact(messages),
+                "gen_ai.output.messages": redact(response.choices[0].message.content),
+            })
+
+        return response
+</code></pre>
+<h2>Dashboards &amp; Alerts</h2>
+<ul>
+<li>Dashboard: per-(model, provider) request volume, p50/p95/p99 latency, and error rate over a rolling 24-hour window</li>
+<li>Dashboard: token usage (input vs output, separately) per model, to distinguish prompt-growth cost drivers from completion-length cost drivers</li>
+<li>Alert rule: p95 <code>latency_ms</code> for any (model, provider) pair exceeds its own 7-day rolling p95 by more than 50% for 3 consecutive 5-minute windows — a relative, self-baselining threshold rather than a fixed number, since acceptable latency varies by model</li>
+<li>Alert rule: <code>status != "success"</code> rate exceeds 5% of calls for any (model, provider) pair over a 10-minute window</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>Emitting the event only on success.</strong> Failed calls (timeouts, rate limits, malformed responses) become invisible in the trace store, making it impossible to compute an accurate error-rate SLO — the <code>try</code>/<code>except</code> branches in the Implementation snippet above exist specifically to prevent this.</li>
+<li><strong>Recording token counts computed from your own tokenizer against the request payload, instead of the provider's actual usage response.</strong> This silently drifts from real billing figures whenever your tokenizer estimate doesn't match the provider's, which happens more often than expected across model families.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p>Prompt and completion content (<code>gen_ai.input.messages</code>/<code>gen_ai.output.messages</code>) is <code>pii</code>-risk and is captured only when <code>OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT</code> is explicitly set — the default is off, matching the OpenTelemetry GenAI semantic conventions' own default posture. When enabled, content passes through redaction (secret-pattern stripping plus a PII detector where relevant) before being written to any store, per <a href="../../tips-and-tricks/debugging-and-observability/redact-secrets-before-tracing.md" rel="noopener noreferrer nofollow" target="_blank">Redact Secrets and Sensitive Data Before Writing to Traces</a>. Metadata-only fields (model, token counts, latency, status) carry no sensitive content and are retained for 90 days; any event carrying content is retained for only 14 days before deletion or reduction to metadata-only, per <a href="../../tips-and-tricks/debugging-and-observability/review-data-retention-for-prompts.md" rel="noopener noreferrer nofollow" target="_blank">Set an Explicit Data Retention Policy for Stored Prompts Before Launch</a>. Access to raw, content-carrying trace data is restricted to engineers actively debugging a specific incident, via the trace store's own access-control layer (e.g. Langfuse project-level roles) — not open to the full engineering org by default.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] Every model call path (including retries and fallback routing) emits this event, not just the "happy path"</li>
+<li>[ ] Failed calls (timeout, rate limit, provider error) emit the event with an accurate <code>status</code>, not a silently dropped call</li>
+<li>[ ] Token counts are read from the provider's response object, not computed independently</li>
+<li>[ ] <code>latency_ms</code> is measured at the call boundary, not inferred from surrounding code</li>
+<li>[ ] Content capture defaults to off and requires an explicit environment variable to enable</li>
+<li>[ ] When content capture is enabled, a redaction pass runs before the event is written to any persistent store</li>
+<li>[ ] <code>prompt_version</code> is populated whenever the calling code uses a versioned prompt</li>
+<li>[ ] The event's <code>request_id</code>/<code>trace_id</code> correlate correctly with the surrounding request's other spans (retrieval, tool calls)</li>
+<li>[ ] Retention automation actually deletes or rolls up content-carrying events after 14 days (verified by checking store contents, not just reading the policy document)</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>This is the foundational event every other observability category assumes exists. <a href="../tracing/trace-every-agent-and-rag-step.md" rel="noopener noreferrer nofollow" target="_blank">Trace Every Agent and RAG Step</a> assembles this event alongside retrieval and tool-call events into a full trace. <a href="../cost-usage/instrument-cost-per-feature.md" rel="noopener noreferrer nofollow" target="_blank">Instrument Cost Per Feature</a> aggregates this event's token fields into cost attribution. <a href="../privacy-governance/redact-and-govern-trace-data.md" rel="noopener noreferrer nofollow" target="_blank">Redact and Govern Trace Data</a> covers the redaction/retention mechanics referenced above in more depth. Complementary single-intervention tips: <a href="../../tips-and-tricks/debugging-and-observability/store-prompt-version-in-every-trace.md" rel="noopener noreferrer nofollow" target="_blank">Store Prompt Version in Every Trace</a> and <a href="../../tips-and-tricks/debugging-and-observability/redact-secrets-before-tracing.md" rel="noopener noreferrer nofollow" target="_blank">Redact Secrets and Sensitive Data Before Writing to Traces</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://opentelemetry.io/blog/2026/genai-observability/" rel="noopener noreferrer nofollow" target="_blank">OpenTelemetry GenAI Semantic Conventions blog post (2026)</a> — describes the <code>gen_ai.client.inference.operation.details</code> event shape and the content-capture-off-by-default posture this entry follows</li>
+<li><a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a></li>
+<li><a href="../../projects/benchmarks-and-evals/openllmetry.md" rel="noopener noreferrer nofollow" target="_blank">OpenLLMetry</a></li>
+<li><a href="../../projects/benchmarks-and-evals/phoenix.md" rel="noopener noreferrer nofollow" target="_blank">Phoenix</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

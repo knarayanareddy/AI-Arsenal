@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Survey on Large Language Model based Autonomous Agents · AI Arsenal</title>
+    <meta name="description" content="The reference taxonomy for LLM agents: a unified four-module framework — profile, memory, planning, action — that organizes agent construction, applications, and evaluation; the profiling/memory/plann" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/wang-2023-agents-survey/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A Survey on Large Language Model based Autonomous Agents · AI Arsenal">
+    <meta property="og:description" content="The reference taxonomy for LLM agents: a unified four-module framework — profile, memory, planning, action — that organizes agent construction, applications, and evaluation; the profiling/memory/plann">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/wang-2023-agents-survey/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="A Survey on Large Language Model based Autonomous Agents · AI Arsenal">
+    <meta name="twitter:description" content="The reference taxonomy for LLM agents: a unified four-module framework — profile, memory, planning, action — that organizes agent construction, applications, and evaluation; the profiling/memory/plann">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"A Survey on Large Language Model based Autonomous Agents · AI Arsenal","description":"The reference taxonomy for LLM agents: a unified four-module framework — profile, memory, planning, action — that organizes agent construction, applications, and evaluation; the profiling/memory/plann","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/wang-2023-agents-survey/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>A Survey on Large Language Model based Autonomous Agents</h1><p class="ssg-lede">The reference taxonomy for LLM agents: a unified four-module framework — profile, memory, planning, action — that organizes agent construction, applications, and evaluation; the profiling/memory/plann</p><div class="ssg-body"><h2>Overview</h2>
+<p>This survey (first released August 2023, maintained through subsequent revisions) unifies the exploding LLM-agent literature under a four-module architecture: a profiling module defining the agent's role and attributes; a memory module (short-term context, long-term stores, retrieval/reflection operations); a planning module (with and without feedback — task decomposition, self-reflection, external planners); and an action module (tool use, embodiment, output spaces). It then surveys capability acquisition (fine-tuning vs prompting), application domains, and both subjective and objective evaluation strategies.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Agent frameworks in this catalog describe themselves in exactly this survey's terms — memory modules, planning strategies, tool/action spaces — making it the fastest route to a structural understanding of how agent systems differ</li>
+<li>Its module decomposition is a practical design rubric: specifying an agent means making a deliberate choice in each of the four modules, and the survey enumerates the option space per module</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The four-module frame's value is that it is exhaustive at the right granularity: essentially every agent system — from ReAct scaffolds to generative-agent simulations to autonomous coding agents — decomposes cleanly into its cells, which turned an incoherent literature into a comparable design space. The survey also systematized planning taxonomies (single-path vs multi-path decomposition, feedback-driven refinement) and memory operations (reading, writing, reflection) that later work and framework documentation adopted directly.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Organized 100+ agent systems into the profile/memory/planning/action framework with construction-strategy comparison tables (survey Section 2, 2023)</li>
+<li>Mapped capability-acquisition methods (fine-tuning on agent trajectories vs prompt engineering vs mechanism engineering) across the systems surveyed (2023)</li>
+<li>Consolidated agent evaluation into subjective (human annotation, Turing-style) and objective (task success, benchmark suites) protocols, cataloging the then-available benchmarks (2023)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Systematic literature organization: agent systems published roughly 2021-2024 are decomposed module-by-module, with each module's design space enumerated (e.g. memory: unified vs hybrid structure; formats; reading/writing/reflection operations) and populated by exemplar systems; applications are grouped by domain (social science, natural science, engineering); evaluation approaches are classified and their limitations noted; a maintained companion repository tracks the field.</p>
+<h2>Practical Applicability</h2>
+<p>Its module rubric maps directly onto agent-framework configuration: choosing an agent framework means choosing what each module gives you — e.g. LangGraph exposes planning/state control, memory platforms provide the memory module, tool-calling APIs define the action space. Using the survey's decomposition when designing forces the questions that ad-hoc agent building skips: what persists across sessions (memory), how are plans revised on failure (planning with feedback), and what actions are actually available (action-space design).</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The field it surveys moved faster than any survey can: multi-agent orchestration, computer-use agents, and RL-trained agentic models postdate its frame, and its application/evaluation sections aged quickest as agent benchmarks professionalized (SWE-bench-class, terminal/computer-use suites). The four-module frame also under-weights what production experience later emphasized — context engineering, cost/latency budgets, and reliability engineering — treating agent design as architecture selection rather than operational discipline.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Continuously maintained (v4 with journal publication in Frontiers of Computer Science, 2024) with an actively updated companion repository; its vocabulary structures subsequent surveys (multi-agent, tool-learning, agentic-RL) and the conceptual sections of agent-framework documentation. It remains the default first citation for the agent-architecture literature.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Provides the organizing frame for this catalog's agent coverage: the systems in projects/agent-systems/ differ precisely along its four modules; <code>packer-2023-memgpt</code> and <code>ji-2026-mragent</code> (retrieval-and-memory/) elaborate its memory module; <code>yao-2022-react</code>, <code>shinn-2023-reflexion</code>, and <code>wang-2023-voyager</code> (agents-and-reasoning/) are canonical planning/action instances; and content/skills/applied/agent-design.md applies the same decomposition prescriptively.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2308.11432" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2308.11432" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/Paitesanshi/LLM-Agent-Survey" rel="noopener noreferrer nofollow" target="_blank">Code</a></li>
+<li><a href="https://link.springer.com/article/10.1007/s11704-024-40231-1" rel="noopener noreferrer nofollow" target="_blank">Venue</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

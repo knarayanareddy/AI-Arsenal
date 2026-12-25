@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regression Eval Harness · AI Arsenal</title>
+    <meta name="description" content="A golden-dataset eval harness with three deterministic scorers and baseline-diff regression detection, built so the model is injected and the suite runs offline" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-regression-eval-harness/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Regression Eval Harness · AI Arsenal">
+    <meta property="og:description" content="A golden-dataset eval harness with three deterministic scorers and baseline-diff regression detection, built so the model is injected and the suite runs offline">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-regression-eval-harness/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Regression Eval Harness · AI Arsenal">
+    <meta name="twitter:description" content="A golden-dataset eval harness with three deterministic scorers and baseline-diff regression detection, built so the model is injected and the suite runs offline">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Regression Eval Harness · AI Arsenal","description":"A golden-dataset eval harness with three deterministic scorers and baseline-diff regression detection, built so the model is injected and the suite runs offline","url":"https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-regression-eval-harness/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Regression Eval Harness</h1><p class="ssg-lede">A golden-dataset eval harness with three deterministic scorers and baseline-diff regression detection, built so the model is injected and the suite runs offline</p><div class="ssg-body"><h2>What You're Building</h2>
+<p>An evaluation harness that answers one question in CI: <em>did this change make the task worse?</em> It loads a golden dataset from JSONL, runs each case through a model, scores the output with one of three deterministic scorers, and diffs the result against a stored baseline to name exactly which cases regressed.</p>
+<p>The design decision that makes the whole thing testable is that <strong>the model is an injected callable</strong>, not an import. Production passes a real client; the test suite passes a stub. That single choice means the harness has real coverage instead of a test file that mocks so much it verifies nothing, and it means <code>pytest</code> runs in milliseconds with no API key and no network.</p>
+<p>This is the artefact that <a href="../../tips-and-tricks/evaluation/add-evals-before-refactors.md" rel="noopener noreferrer nofollow" target="_blank">Add Evals Before Refactors</a> tells you to build first.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>[ ] A task where "correct" is decidable — if you cannot write the expected answer down, you cannot score it deterministically and this is the wrong build</li>
+<li>[ ] 20–50 hand-written cases. Fewer than that and a single case swings the pass rate enough to hide a regression</li>
+<li>[ ] Python 3.10+ and <code>pytest</code></li>
+<li>[ ] Decided <em>in advance</em> what pass rate counts as a regression — see <a href="../../tips-and-tricks/evaluation/set-pass-fail-thresholds-before-running-evals.md" rel="noopener noreferrer nofollow" target="_blank">Set Pass/Fail Thresholds Before Running Evals</a></li>
+</ul>
+<h2>Architecture Overview</h2>
+<pre><code class="language-mermaid">flowchart TD
+    DS[golden.jsonl] --&gt; LOAD[load_cases: validate + reject duplicate ids]
+    LOAD --&gt; RUN[run: model is an injected callable]
+    MODEL[stub in tests / real client in prod] --&gt; RUN
+    RUN --&gt; SCORE{score_case by kind}
+    SCORE --&gt; EXACT[exact: whitespace-insensitive match]
+    SCORE --&gt; F1[token_f1: SQuAD-style overlap &gt;= 0.6]
+    SCORE --&gt; NUM[numeric: last number +/- tolerance]
+    EXACT --&gt; RES[Result per case]
+    F1 --&gt; RES
+    NUM --&gt; RES
+    RES --&gt; SUM[summarise: pass_rate + named failures]
+    RES --&gt; DIFF[compare_to_baseline: names regressions]
+    BASE[baseline.json] --&gt; DIFF
+    DIFF --&gt; CI[exit non-zero if regressions]
+</code></pre>
+<p>Three scorers cover most checkable tasks. A case that raises is recorded as a <strong>failure</strong>, not an abort — one rate-limited call must not silently skip the rest of the suite.</p>
+<h2>Implementation</h2>
+<h3>1. Install pinned dependencies</h3>
+<pre><code class="language-bash"># Python 3.11.2 verified; the harness uses only the standard library.
+pip install "pytest==9.1.1"
+</code></pre>
+<h3>2. The harness</h3>
+<pre><code class="language-python"># harness.py
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable, Iterable
+
+Model = Callable[[str], str]
+
+
+@dataclass(frozen=True)
+class Case:
+    id: str
+    prompt: str
+    expected: str
+    kind: str = "exact"          # exact | token_f1 | numeric
+    tolerance: float = 0.0
+    tags: tuple[str, ...] = ()
+
+
+@dataclass
+class Result:
+    case_id: str
+    passed: bool
+    score: float
+    detail: str
+
+
+_TOKEN = re.compile(r"[a-z0-9]+")
+
+
+def token_f1(prediction: str, expected: str) -&gt; float:
+    """Token-level F1, the standard SQuAD-style overlap metric."""
+    p = _TOKEN.findall(prediction.lower())
+    e = _TOKEN.findall(expected.lower())
+    if not p or not e:
+        return 1.0 if p == e else 0.0
+    common: dict[str, int] = {}
+    for tok in e:
+        common[tok] = common.get(tok, 0) + 1
+    overlap = 0
+    for tok in p:
+        if common.get(tok, 0) &gt; 0:
+            common[tok] -= 1
+            overlap += 1
+    if overlap == 0:
+        return 0.0
+    precision = overlap / len(p)
+    recall = overlap / len(e)
+    return 2 * precision * recall / (precision + recall)
+
+
+def _number(text: str) -&gt; float | None:
+    """Pull the last number out of a string; None if there isn't one."""
+    matches = re.findall(r"-?\d+(?:\.\d+)?", text.replace(",", ""))
+    return float(matches[-1]) if matches else None
+
+
+def score_case(case: Case, prediction: str) -&gt; tuple[bool, float, str]:
+    if case.kind == "exact":
+        ok = prediction.strip() == case.expected.strip()
+        return ok, 1.0 if ok else 0.0, (
+            "exact match" if ok else f"expected {case.expected!r}, got {prediction.strip()!r}"
+        )
+    if case.kind == "token_f1":
+        f1 = token_f1(prediction, case.expected)
+        return f1 &gt;= 0.6, round(f1, 4), f"token F1 {f1:.4f} (pass &gt;= 0.6)"
+    if case.kind == "numeric":
+        got, want = _number(prediction), _number(case.expected)
+        if want is None:
+            return False, 0.0, f"case {case.id}: expected value has no number"
+        if got is None:
+            return False, 0.0, f"no number in prediction {prediction!r}"
+        ok = abs(got - want) &lt;= case.tolerance
+        return ok, round(1.0 - min(abs(got - want) / max(abs(want), 1e-9), 1.0), 4), (
+            f"got {got}, want {want} +/-{case.tolerance}"
+        )
+    raise ValueError(f"case {case.id}: unknown kind {case.kind!r}")
+
+
+def load_cases(path: Path) -&gt; list[Case]:
+    cases: list[Case] = []
+    seen: set[str] = set()
+    for lineno, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip():
+            continue
+        raw = json.loads(line)
+        if raw["id"] in seen:
+            raise ValueError(f"{path}:{lineno}: duplicate case id {raw['id']!r}")
+        seen.add(raw["id"])
+        cases.append(Case(
+            id=raw["id"], prompt=raw["prompt"], expected=raw["expected"],
+            kind=raw.get("kind", "exact"), tolerance=float(raw.get("tolerance", 0.0)),
+            tags=tuple(raw.get("tags", [])),
+        ))
+    if not cases:
+        raise ValueError(f"{path}: golden dataset is empty")
+    return cases
+
+
+def run(cases: Iterable[Case], model: Model) -&gt; list[Result]:
+    results = []
+    for case in cases:
+        try:
+            prediction = model(case.prompt)
+        except Exception as exc:          # a crash is a failure, not an abort
+            results.append(Result(case.id, False, 0.0, f"model raised {type(exc).__name__}: {exc}"))
+            continue
+        passed, score, detail = score_case(case, prediction)
+        results.append(Result(case.id, passed, score, detail))
+    return results
+
+
+def compare_to_baseline(results: list[Result], baseline: dict[str, bool]) -&gt; list[str]:
+    """Names cases that passed before and fail now -- the regression set."""
+    return sorted(r.case_id for r in results if baseline.get(r.case_id) and not r.passed)
+
+
+def summarise(results: list[Result]) -&gt; dict:
+    return {
+        "total": len(results),
+        "passed": sum(1 for r in results if r.passed),
+        "pass_rate": round(sum(1 for r in results if r.passed) / len(results), 4) if results else 0.0,
+        "mean_score": round(sum(r.score for r in results) / len(results), 4) if results else 0.0,
+        "failures": [{"id": r.case_id, "detail": r.detail} for r in results if not r.passed],
+    }
+</code></pre>
+<h3>3. The golden dataset</h3>
+<pre><code class="language-jsonl">{"id": "capital-fr", "prompt": "Capital of France?", "expected": "Paris", "kind": "exact", "tags": ["geography"]}
+{"id": "capital-jp", "prompt": "Capital of Japan?", "expected": "Tokyo", "kind": "exact", "tags": ["geography"]}
+{"id": "sum", "prompt": "What is 17 + 25?", "expected": "42", "kind": "numeric", "tolerance": 0, "tags": ["arithmetic"]}
+{"id": "approx", "prompt": "Roughly how many days in a year?", "expected": "365", "kind": "numeric", "tolerance": 2, "tags": ["arithmetic"]}
+{"id": "describe", "prompt": "Describe water in five words.", "expected": "clear wet liquid essential for life", "kind": "token_f1", "tags": ["generation"]}
+</code></pre>
+<h3>4. The test suite</h3>
+<pre><code class="language-python"># test_harness.py
+import pathlib
+import pytest
+from harness import Case, compare_to_baseline, load_cases, run, score_case, summarise, token_f1
+
+GOLDEN = pathlib.Path("golden.jsonl")
+
+
+def test_token_f1_rewards_overlap_and_punishes_disjoint():
+    assert token_f1("clear wet liquid essential for life", "clear wet liquid essential for life") == 1.0
+    assert token_f1("fire dry solid", "clear wet liquid essential for life") == 0.0
+    assert 0.0 &lt; token_f1("clear wet liquid", "clear wet liquid essential for life") &lt; 1.0
+
+
+def test_numeric_honours_tolerance():
+    case = Case(id="a", prompt="p", expected="365", kind="numeric", tolerance=2)
+    assert score_case(case, "365 days")[0] is True
+    assert score_case(case, "366")[0] is True          # inside tolerance
+    assert score_case(case, "370")[0] is False         # outside
+
+
+def test_numeric_reports_a_prediction_with_no_number():
+    case = Case(id="a", prompt="p", expected="365", kind="numeric", tolerance=0)
+    ok, _, detail = score_case(case, "I am not sure")
+    assert ok is False and "no number" in detail
+
+
+def test_exact_is_whitespace_insensitive_but_not_case_insensitive():
+    case = Case(id="a", prompt="p", expected="Paris", kind="exact")
+    assert score_case(case, "  Paris \n")[0] is True
+    assert score_case(case, "paris")[0] is False
+
+
+def test_unknown_kind_raises_rather_than_silently_passing():
+    with pytest.raises(ValueError, match="unknown kind"):
+        score_case(Case(id="a", prompt="p", expected="x", kind="vibes"), "x")
+
+
+def test_load_cases_rejects_duplicate_ids_and_empty_files(tmp_path):
+    dup = tmp_path / "dup.jsonl"
+    dup.write_text('{"id":"a","prompt":"p","expected":"x"}\n{"id":"a","prompt":"q","expected":"y"}\n')
+    with pytest.raises(ValueError, match="duplicate case id"):
+        load_cases(dup)
+    empty = tmp_path / "e.jsonl"
+    empty.write_text("\n")
+    with pytest.raises(ValueError, match="empty"):
+        load_cases(empty)
+
+
+def test_a_model_that_raises_counts_as_failure_not_abort():
+    def bad(_prompt): raise RuntimeError("rate limited")
+    results = run([Case(id="a", prompt="p", expected="x")], bad)
+    assert len(results) == 1 and results[0].passed is False
+    assert "RuntimeError" in results[0].detail
+
+
+def test_stub_model_passes_the_golden_set_end_to_end():
+    answers = {"capital-fr": "Paris", "capital-jp": "Tokyo", "sum": "42",
+               "approx": "365", "describe": "clear wet liquid essential for life"}
+    cases = load_cases(GOLDEN)
+    summary = summarise(run(cases, lambda p: answers[[c for c in cases if c.prompt == p][0].id]))
+    assert summary["total"] == 5 and summary["passed"] == 5
+    assert summary["pass_rate"] == 1.0
+
+
+def test_a_regressed_case_is_detected_against_baseline():
+    cases = load_cases(GOLDEN)
+    baseline = {c.id: True for c in cases}          # everything used to pass
+    regressions = compare_to_baseline(run(cases, lambda p: "Paris" if "France" in p else "WRONG"), baseline)
+    assert "capital-fr" not in regressions
+    assert {"capital-jp", "sum", "approx", "describe"} &lt;= set(regressions)
+
+
+def test_summary_breaks_out_failures_with_reasons():
+    results = run([Case(id="a", prompt="p", expected="Paris", kind="exact")], lambda p: "Lyon")
+    s = summarise(results)
+    assert s["passed"] == 0 and s["pass_rate"] == 0.0
+    assert s["failures"][0]["id"] == "a" and "Lyon" in s["failures"][0]["detail"]
+</code></pre>
+<h3>5. Run it</h3>
+<pre><code class="language-bash">$ python -m pytest test_harness.py -q
+..........                                                               [100%]
+10 passed in 0.03s
+</code></pre>
+<h2>Verify It Worked</h2>
+<p>The suite above <strong>is</strong> the success criterion, and it was run: <code>10 passed in 0.03s</code> on Python 3.11.2 / pytest 9.1.1, with no network access and no API key.</p>
+<p>Three assertions carry the weight, so check them individually rather than trusting the green bar:</p>
+<pre><code class="language-python"># 1. the golden set runs end-to-end through the injected stub
+assert summarise(run(load_cases(GOLDEN), stub))["pass_rate"] == 1.0
+
+# 2. a deliberately broken model is caught by the baseline diff
+assert "capital-jp" in compare_to_baseline(run(load_cases(GOLDEN), broken), baseline)
+
+# 3. a crashing model is a recorded failure, not a skipped case
+assert run([case], crashing_model)[0].passed is False
+</code></pre>
+<p>If (2) comes back empty, the harness cannot detect regressions and is only measuring the current run — that is the failure mode worth checking first.</p>
+<h2>What Can Go Wrong</h2>
+<ul>
+<li><strong>The golden set silently rots into the dev set.</strong> Every case you add to chase a failing test is a case you have now tuned against. Keep a frozen holdout you never edit — see <a href="../../tips-and-tricks/evaluation/separate-a-frozen-holdout-from-your-dev-eval-set.md" rel="noopener noreferrer nofollow" target="_blank">Separate a Frozen Holdout From Your Dev Eval Set</a>.</li>
+<li><strong><code>token_f1 &gt;= 0.6</code> is a guess, not a measurement.</strong> The threshold was picked to be plausible, not calibrated. Plot the F1 distribution for answers you know are good and bad before trusting it, or you will pass outputs that a human would reject.</li>
+<li><strong>A small golden set makes the pass rate useless as a gate.</strong> With 5 cases, one flip moves the rate 20 points. Either grow the set or gate on named regressions from <code>compare_to_baseline</code> rather than on the aggregate rate.</li>
+<li><strong><code>exact</code> matching fails on defensible variation.</strong> <code>"Paris"</code> vs <code>"Paris, France"</code> is a false negative that will cost you an afternoon. Reach for <code>token_f1</code>, or normalise deliberately — but never by loosening every scorer at once.</li>
+<li><strong>Skipping the <code>try/except</code> in <code>run()</code> turns one rate-limited call into a suite-wide abort.</strong> A crash must be recorded as a failure for that case; otherwise the run reports 4 of 4 passed and nobody notices the fifth never ran.</li>
+<li><strong>A single run of a stochastic model proves nothing.</strong> If you swap the stub for a real model, deltas below the run-to-run noise are meaningless — see <a href="../../tips-and-tricks/evaluation/run-evals-multiple-times-before-trusting-deltas.md" rel="noopener noreferrer nofollow" target="_blank">Run Evals Multiple Times Before Trusting Deltas</a>.</li>
+</ul>
+<h2>Cost</h2>
+<p>Free as built. The harness is deterministic, the test suite runs against a stub model, and the only dependencies are the standard library plus <code>pytest</code>. Cost arrives only when you inject a real model: at that point it is one call per case per run, so a 50-case suite is 50 calls — cheap, but it is why <a href="../../tips-and-tricks/evaluation/run-a-fast-eval-per-commit-and-a-full-eval-nightly.md" rel="noopener noreferrer nofollow" target="_blank">Run a Fast Eval Per Commit and a Full Eval Nightly</a> splits the two.</p>
+<h2>Extensions</h2>
+<p>Add an LLM-as-judge scorer for open-ended cases the three deterministic scorers cannot handle. <strong>This section was not executed during authoring</strong> — no model API key was available in the sandbox — so validate the judge against human labels before trusting its scores, per <a href="../../tips-and-tricks/evaluation/validate-llm-judges-against-human-labels.md" rel="noopener noreferrer nofollow" target="_blank">Validate LLM Judges Against Human Labels</a>.</p>
+<pre><code class="language-python">def judge_case(case: Case, prediction: str, judge: Model) -&gt; tuple[bool, float, str]:
+    """LLM-as-judge scorer. Returns (passed, score, rationale).
+
+    The rationale is returned, not discarded: a score with no explanation
+    cannot be audited when the judge disagrees with a human.
+    """
+    verdict = judge(
+        f"Question: {case.prompt}\n"
+        f"Reference answer: {case.expected}\n"
+        f"Candidate answer: {prediction}\n"
+        "Reply with one word PASS or FAIL, then a one-sentence reason."
+    )
+    passed = verdict.strip().upper().startswith("PASS")
+    return passed, 1.0 if passed else 0.0, verdict.strip()
+</code></pre>
+<p>Log the rationale alongside the score — see <a href="../../tips-and-tricks/evaluation/log-judge-rationales-not-only-scores.md" rel="noopener noreferrer nofollow" target="_blank">Log Judge Rationales, Not Only Scores</a>. Then slice results by the <code>tags</code> field already on each <code>Case</code>; an aggregate pass rate hides a category that quietly collapsed, per <a href="../../tips-and-tricks/evaluation/slice-eval-metrics-by-input-segment.md" rel="noopener noreferrer nofollow" target="_blank">Slice Eval Metrics by Input Segment</a>.</p>
+<h2>Related Entries</h2>
+<ul>
+<li>Build: <a href="../rag-systems/intermediate-production-rag-api.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG API</a> — the kind of system you would point this harness at</li>
+<li>Project: <a href="../../projects/benchmarks-and-evals/deepeval.md" rel="noopener noreferrer nofollow" target="_blank">DeepEval</a> — a batteries-included alternative when you want metrics you did not write</li>
+<li>Project: <a href="../../projects/benchmarks-and-evals/opencompass.md" rel="noopener noreferrer nofollow" target="_blank">OpenCompass</a> — for broad public-corpus scoring rather than your own task</li>
+<li>Tool: <a href="../../tools/evaluation-and-observability/promptfoo.md" rel="noopener noreferrer nofollow" target="_blank">promptfoo</a> — config-driven evals if you would rather not own the harness</li>
+<li>Tip: <a href="../../tips-and-tricks/evaluation/pair-every-eval-score-with-a-baseline.md" rel="noopener noreferrer nofollow" target="_blank">Pair Every Eval Score With a Baseline</a></li>
+<li>Tip: <a href="../../tips-and-tricks/evaluation/version-your-eval-datasets.md" rel="noopener noreferrer nofollow" target="_blank">Version Your Eval Datasets</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-03 by @maintainer — deterministic path executed in the Arsenal sandbox (Python 3.11.2, pytest 9.1.1, 10/10 tests passing); LLM-judge extension not executed.</em></p>
+</div></article></div>
+  </body>
+</html>

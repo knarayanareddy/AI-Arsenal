@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cognee · AI Arsenal</title>
+    <meta name="description" content="Memory platform that turns documents, code and conversations into a self-hosted knowledge graph agents can query" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/cognee/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Cognee · AI Arsenal">
+    <meta property="og:description" content="Memory platform that turns documents, code and conversations into a self-hosted knowledge graph agents can query">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/cognee/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Cognee · AI Arsenal">
+    <meta name="twitter:description" content="Memory platform that turns documents, code and conversations into a self-hosted knowledge graph agents can query">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cognee · AI Arsenal","description":"Memory platform that turns documents, code and conversations into a self-hosted knowledge graph agents can query","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/cognee/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Cognee</h1><p class="ssg-lede">Memory platform that turns documents, code and conversations into a self-hosted knowledge graph agents can query</p><div class="ssg-body"><h2>Overview</h2>
+<p>Cognee turns documents, code and conversations into a knowledge graph that an agent can search and reuse as persistent long-term memory across sessions. The design emphasis is local operation: the README states it runs locally for free with no API key required, relying on free small models that run on the CPU. Ingestion is not limited to documents - a Company Brain mode is described for bringing documentation, conversations, tickets, code and agent work into shared memory so a team can connect a decision to the discussion and implementation behind it. There is a research paper behind the retrieval layer, Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning by Markovic and colleagues, and a plugin ecosystem plus community add-ons. The README is maintained in nine languages.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is memory cost and memory legibility. Most agent memory layers are a vector store plus a summariser, which is opaque - you cannot ask why a fact surfaced, and you pay per token to build it. A graph representation makes the relationships first-class and the pipeline reproducible on commodity hardware. The other half of the argument is organisational: if memory is a graph you can query and share, it stops being a per-agent cache and becomes infrastructure a team can point multiple agents at, which is what the Company Brain framing is selling.</p>
+<h2>Architecture</h2>
+<p>Ingestion is a two-stage transform: content is parsed into units, then those units are linked into a graph of entities and relationships that sits in a graph database while the text and vectors live alongside it for retrieval. Query time mixes the graph structure with semantic search, which is the subject of the cited paper - the work is on optimising how a graph is presented to an LLM for multi-hop reasoning, not just how it is stored. The embedding and generation steps default to small CPU-runnable models, which is the mechanism behind the no-API-key claim and also the source of the accuracy ceiling. A plugin layer lets extra sources and backends be added without changing the core pipeline.</p>
+<h2>Ecosystem Position</h2>
+<p>Cognee competes with the other agent-memory projects - mem0, letta, zep - and the differentiator is the graph representation plus the zero-cost local default, where those typically ship a hosted tier. It overlaps with graph-based retrieval approaches on the graph axis, and differs from a plain vector database such as qdrant or milvus in content/projects/data-and-retrieval by owning the ingest and memory semantics rather than just the storage. Compared with mempalace, which stores text verbatim and retrieves it semantically, Cognee builds structure and therefore can lose wording in exchange for relationships. It complements rather than replaces the framework entries in content/projects/frameworks, which need a memory interface to plug into, and it is an alternative to wiring a graph checkpointer plus a separate vector store yourself.</p>
+<h2>Getting Started</h2>
+<p>Install and point it at a directory of material to index:</p>
+<pre><code class="language-bash">pip install cognee
+cognee add &lt;path-to-your-docs-or-code&gt;
+cognee cognify
+cognee search "what did we decide about the schema change?"
+</code></pre>
+<p>The add, cognify, search sequence is the documented local flow, and it needs no API key because the default models run on CPU. The docs and demo link in the README cover the graph and the query layer in more depth.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Cross-session agent memory: give an agent a memory that survives restarts without a per-token embedding bill on every conversation turn.</li>
+<li>Company Brain: index docs, tickets and code together so a question about why a design decision was made returns the discussion and the implementation, not just the decision record.</li>
+<li>Dependency-aware questions: ask a multi-hop question about how components relate, where a graph traversal beats flat nearest-neighbour retrieval.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>No API key and CPU-only default models, so memory cost is compute you already own rather than a recurring inference bill.</li>
+<li>Graph representation makes retrieval relationships inspectable and supports multi-hop questions a flat vector store answers poorly.</li>
+<li>Ingests documents, code and conversations into one store, which is what makes a shared team memory possible.</li>
+<li>Apache-2.0 with a cited research paper for the graph-to-LLM interface, and plugins for extending sources and backends.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The zero-cost default is also the quality ceiling: CPU-sized small models will be weaker embedders and generators than the hosted frontier models most memory systems assume, and you will feel that on entity resolution and multi-hop answers. A knowledge graph built by extraction is only as good as the extractor, and errors compound as the graph grows, so re-indexing a changed corpus is a real cost. It is a self-hosted stack with a graph database dependency and a plugin surface you have to secure. The competitive claim is a README assertion - at 31k stars with a September 2026 commit the project is active, but no independent benchmark is cited for the memory quality.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a data-and-retrieval phase entry that is functionally an agent-memory component, so read it beside mempalace, mem0 and letta in the same folder and in content/projects/agent-systems for the difference between verbatim and structured memory. The graph and vector stores it uses are the entries in content/projects/data-and-retrieval such as milvus and qdrant, and the embedders it defaults to sit in content/projects/model-layer. Downstream, the frameworks in content/projects/frameworks need a memory interface, and the eval tooling in content/projects/benchmark-and-eval is where you would measure whether its recall beats a flat vector store on your own questions.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/topoteretes/cognee" rel="noopener noreferrer nofollow" target="_blank">GitHub - topoteretes/cognee</a></li>
+<li><a href="https://www.cognee.ai" rel="noopener noreferrer nofollow" target="_blank">Project site and docs</a></li>
+<li><a href="https://arxiv.org/abs/2505.24478" rel="noopener noreferrer nofollow" target="_blank">Research paper on arXiv 2505.24478</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

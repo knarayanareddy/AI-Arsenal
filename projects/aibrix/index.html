@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIBrix · AI Arsenal</title>
+    <meta name="description" content="Cloud-native control plane from the vLLM project for deploying, routing, autoscaling and serving LLM inference on Kubernetes" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/aibrix/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AIBrix · AI Arsenal">
+    <meta property="og:description" content="Cloud-native control plane from the vLLM project for deploying, routing, autoscaling and serving LLM inference on Kubernetes">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/aibrix/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AIBrix · AI Arsenal">
+    <meta name="twitter:description" content="Cloud-native control plane from the vLLM project for deploying, routing, autoscaling and serving LLM inference on Kubernetes">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AIBrix · AI Arsenal","description":"Cloud-native control plane from the vLLM project for deploying, routing, autoscaling and serving LLM inference on Kubernetes","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/aibrix/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AIBrix</h1><p class="ssg-lede">Cloud-native control plane from the vLLM project for deploying, routing, autoscaling and serving LLM inference on Kubernetes</p><div class="ssg-body"><h2>Overview</h2>
+<p>AIBrix is a set of infrastructure components for GenAI inference, published by the vLLM project organisation and built around vLLM as the serving engine. The documented feature set covers an LLM gateway and routing layer, high-density LoRA management for many lightweight adapters over a base model, distributed inference across nodes, an autoscaler tuned to inference behaviour rather than generic metrics, a unified runtime sidecar that standardises metrics and handles model download and management, heterogeneous-GPU placement for cost-driven serving, proactive GPU hardware failure detection, and a KV cache offloading framework supporting both straightforward offload and cross-engine reuse. There is also a benchmark tool for measuring inference performance and resource efficiency, a batch API and batch resource manager for neocloud-style offline work, and a semantic router for content-aware model selection. Installation follows the standard operator pattern: a dependency bundle then a core bundle, landing controllers in the aibrix-system namespace. vLLM-Omni is available for multimodal serving.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether generic Kubernetes primitives are good enough for inference. They are not, and the reasons are structural: an inference pod's bottleneck is KV cache capacity and queueing rather than CPU, replicas are expensive and slow to warm, and the useful deployment unit for many applications is an adapter rather than a copy of the weights. AIBrix exists to add the controllers, custom resources and metrics that make those facts first-class, and it does so inside the ecosystem it grew from rather than as a neutral layer. The cost is a second control plane to operate, and the tighter the coupling to vLLM the more capability you get and the less portable the result.</p>
+<h2>Architecture</h2>
+<p>The control plane is a Kubernetes operator built in Go, running a set of controllers the installation documentation enumerates: a pod autoscaler scaling replicas, a distributed inference controller that requires KubeRay for RayClusterFleet and RayClusterReplicaSet workloads and is skipped automatically when those CRDs are absent, a model adapter controller for LoRA management, a KV cache controller orchestrating distributed cache servers with consistent hashing, and a StormService controller handling multi-node orchestration including prefill-decode disaggregation and AFD. Workloads are described with custom resources - the quickstart applies a plain Deployment for a single vLLM server and a StormService for the disaggregated case, where separate prefill and decode roles are wired together through a KV transfer connector with an IPC_LOCK capability and NCCL configuration. The gateway side is an Envoy-based routing layer with plugins, and a metadata service reports inference state back to the autoscaler so scaling keys on inference signals rather than container metrics. An AI engine runtime sidecar standardises what each engine reports. The project also runs without KubeRay, using StormService for both single and multi-node workloads, which lowers the entry bar considerably.</p>
+<h2>Ecosystem Position</h2>
+<p>It sits on top of vLLM, which is catalogued separately in content/projects/inference-engines, and the relationship is complementary rather than competitive: vLLM is the server, AIBrix is the control plane that decides how many of them exist and where they live. It overlaps with KServe and Ray Serve, which also operate model serving on Kubernetes, but the specific claims here are inference-aware: routing keyed to request characteristics, scaling keyed to queue and cache pressure, and KV cache treated as a first-class distributed resource. Compared with the agent-router entry in content/tools/serving-and-deployment, both sit on Envoy, and the split is scope - that one is the enterprise control plane for all AI traffic including hosted providers and MCP, while this one is the serving control plane for one engine's replicas inside a cluster. The LoRA and multi-model management overlaps with a serving proxy's model registry, again at a different layer.</p>
+<h2>Getting Started</h2>
+<p>Install the dependency and core bundles into your cluster, then wait for the controllers to come up:</p>
+<pre><code class="language-bash">kubectl create -f https://github.com/vllm-project/aibrix/releases/download/v0.4.1/aibrix-dependency-v0.4.1.yaml
+kubectl create -f https://github.com/vllm-project/aibrix/releases/download/v0.4.1/aibrix-core-v0.4.1.yaml
+kubectl wait --timeout=2m -n aibrix-system deployment/aibrix-controller-manager --for=condition=Available
+</code></pre>
+<p>Apply a model Deployment and confirm the gateway routes to it; the quickstart also shows a StormService manifest for prefill-decode disaggregation. Pin the release version rather than using latest.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Fix autoscaling on an inference workload: replace CPU or request-rate HPA with scaling driven by queue depth and KV cache pressure so replicas track real load.</li>
+<li>Serve a catalogue of LoRA adapters from one base deployment: load adapters dynamically instead of paying a full replica for each tuned variant.</li>
+<li>Separate prefill from decode: deploy the StormService topology so compute-heavy prompt processing and memory-bound generation run on appropriately sized GPUs, and move KV state between them with a transfer connector.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Scaling keyed to inference signals through a metadata service, which is the specific gap generic HPA cannot close for LLM serving.</li>
+<li>KV cache treated as a distributed resource with offloading and cross-engine reuse, directly attacking the capacity limit that forces oversized GPUs.</li>
+<li>One-install deployment of several controllers, and the distributed inference controller disables itself cleanly when KubeRay is absent so you do not need Ray to start.</li>
+<li>Publishes Kubernetes-native CRDs and a benchmark tool, so capacity planning has a measurement tool in the same box.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Kubernetes is not optional, which rules out the substantial number of teams serving models from a handful of GPU hosts without a cluster, and even the local development mode is a cluster. The coupling to vLLM is real: Ray-based distributed inference, the runtime sidecar and much of the routing logic assume that engine, so running SGLang or TensorRT-LLM alongside it means uneven coverage. Feature maturity is uneven, with heterogeneous-GPU inference explicitly marked experimental and the release cadence roughly quarterly, so pinning a version and reading its notes matters. The metadata service and sidecar add components between you and the engine, each a thing that can be misconfigured, and the prefill-decode topology has real operational complexity - NCCL interface names, IPC locks and transfer-connector configuration are the kind of detail that consumes an afternoon. And the whole value proposition presumes the autoscaling problem is urgent; on a stable single-replica deployment it is engineering you do not need yet.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the Kubernetes serving entry in content/projects/inference-engines, layered on vLLM in the same folder rather than replacing it. Its gateway-side counterpart is the agent-router entry in content/tools/serving-and-deployment, which covers traffic policy across providers while this covers replica management inside a cluster. For anything above the serving layer, the frameworks in content/projects/frameworks and the agents in content/projects/agent-systems consume these endpoints. If you are still deciding on an engine rather than a control plane, the engine choices live in the same inference-engines folder and should be settled first.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/vllm-project/aibrix" rel="noopener noreferrer nofollow" target="_blank">GitHub — vllm-project/aibrix</a></li>
+<li><a href="https://aibrix.readthedocs.io/latest/" rel="noopener noreferrer nofollow" target="_blank">Official documentation</a></li>
+<li><a href="https://arxiv.org/abs/2504.03648" rel="noopener noreferrer nofollow" target="_blank">White paper on arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

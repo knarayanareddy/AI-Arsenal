@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MMMU-Pro · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mmmu-pro/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MMMU-Pro · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mmmu-pro/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MMMU-Pro · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MMMU-Pro · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mmmu-pro/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MMMU-Pro</h1><div class="ssg-body"><h2>Overview</h2>
+<p>MMMU-Pro is a harder version of MMMU built to resist shortcuts. The authors filtered questions that text-only models could answer, expanded the candidate options, and added a vision-only setting where the question itself is embedded in the image.</p>
+<p>The paper reported substantially lower performance than on MMMU, including models scoring in the high teens to twenties under the new settings. MMMU-Pro therefore measures multimodal reasoning more strictly than the original benchmark, although both remain multiple-choice and static.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures multimodal understanding, visual reading, and discipline-level reasoning under both standard and vision-only formats.</p>
+<p>Does not measure open-ended image description, visual grounding coordinates, or interactive visual agents. It also does not remove the influence of language priors, option design, or training-data exposure to the source questions.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> MMMU-Pro questions in a standard 10-option setting and a vision-only setting where the prompt is rendered into the image.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/MMMU/MMMU_Pro</li>
+<li><strong>Evaluation setup:</strong> evaluate each setting separately with the official prompt, extract the selected option, and compare with the ground truth. Report accuracy for both settings.</li>
+<li><strong>Version:</strong> ACL 2025 release.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>standard accuracy:</strong> score on the 10-option question setting.</li>
+<li><strong>vision-only accuracy:</strong> score when the question must be read from the image.</li>
+</ul>
+<h2>How to Run</h2>
+<p>Load MMMU-Pro from Hugging Face and use the MMMU evaluation harness or the MMMU-Pro leaderboard submission flow. Keep the two settings distinct in your logs.</p>
+<pre><code class="language-python">from datasets import load_dataset
+ds = load_dataset("MMMU/MMMU_Pro")
+# Evaluate the standard and vision-only configs separately with the official parser.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The standard setting still gives the question as text; models can use textual shortcuts, which is why vision-only exists.</li>
+<li>Vision-only inputs depend on image resolution, OCR quality, and how the question is rendered.</li>
+<li>Multiple-choice answers can be memorized from public MMMU-derived data.</li>
+<li>The benchmark covers fixed disciplines and question styles, not every real-world multimodal task.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Read standard and vision-only scores as a pair. A large gap suggests the model relies on text and struggles to read visual prompts. Compare only runs with the same setting, prompt, and answer parser. Treat small differences as noise unless the leaderboard adds confidence intervals or more settings.</p>
+<h2>Recommended Usage</h2>
+<p>Use MMMU-Pro as a robust multimodal reasoning check before choosing a vision-language model. Pair it with BLINK for perception, HallusionBench for visual illusion and language hallucination, and ScreenSpot-Pro for GUI grounding. For document tasks, add a document-specific benchmark.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="../multimodal/mmmu.md" rel="noopener noreferrer nofollow" target="_blank">MMMU</a> — original multi-discipline multimodal understanding benchmark</li>
+<li><a href="../multimodal/mmstar.md" rel="noopener noreferrer nofollow" target="_blank">MMStar</a> — multimodal evaluation suite</li>
+<li><a href="../multimodal/blink.md" rel="noopener noreferrer nofollow" target="_blank">BLINK</a> — visual perception tasks</li>
+<li><a href="../multimodal/mathvista.md" rel="noopener noreferrer nofollow" target="_blank">MathVista</a> — visual mathematical reasoning</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>MMMU-Pro is the robust multimodal reasoning benchmark in the catalog. It complements multimodal model projects, vision-language tips, and evaluation guidance on shortcut-resistant prompts.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://mmmu-benchmark.github.io/" rel="noopener noreferrer nofollow" target="_blank">MMMU-Pro homepage and leaderboard</a></li>
+<li><a href="https://huggingface.co/datasets/MMMU/MMMU_Pro" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://arxiv.org/abs/2409.02813" rel="noopener noreferrer nofollow" target="_blank">Paper</a></li>
+<li><a href="https://github.com/MMMU-Benchmark/MMMU" rel="noopener noreferrer nofollow" target="_blank">MMMU GitHub repository</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

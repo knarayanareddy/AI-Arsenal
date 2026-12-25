@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SWE-bench Multilingual · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/swe-bench-multilingual/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SWE-bench Multilingual · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/swe-bench-multilingual/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SWE-bench Multilingual · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SWE-bench Multilingual · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/swe-bench-multilingual/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SWE-bench Multilingual</h1><div class="ssg-body"><h2>Overview</h2>
+<p>SWE-bench Multilingual applies the SWE-bench issue-resolution setup to nine programming languages and 42 repositories. It contains 300 curated tasks pulled from real GitHub issues and pull requests, each graded by applying a patch and running tests.</p>
+<p>The benchmark answers a practical question for coding-agent teams: after tuning on Python repositories, does the agent still work in Go, Rust, Java, C++, JavaScript, TypeScript, PHP, or Ruby? It is most useful as a cross-language generalization check rather than a fine-grained language ranking.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures repository comprehension, multi-file edits, and test-passing patch generation in non-Python codebases. The per-language breakdown shows whether an agent's tooling and reasoning transfer across language ecosystems.</p>
+<p>Does not measure code review quality, long-horizon design, or language-specific performance at expert depth. It also does not standardize every language's build system, so environment fragility is part of the result.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 300 curated issue-resolution tasks from 42 repositories in nine languages.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual</li>
+<li><strong>Evaluation setup:</strong> run the agent on the issue with repository access, apply its patch, and execute the tests. Report overall and per-language resolved rates.</li>
+<li><strong>Version:</strong> current SWE-bench Multilingual split; use the leaderboard page for the exact protocol.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>resolved rate:</strong> overall share of tasks solved.</li>
+<li><strong>per-language resolved rate:</strong> C, C++, Go, Java, JavaScript, TypeScript, PHP, Ruby, and Rust.</li>
+</ul>
+<h2>How to Run</h2>
+<p>Use the SWE-bench repository harness with the multilingual dataset. Expect to install several language toolchains or use the provided container images.</p>
+<pre><code class="language-bash">git clone https://github.com/SWE-bench/SWE-bench
+cd SWE-bench
+# Load SWE-bench_Multilingual and follow the multilingual leaderboard instructions.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Small per-language subsets make rankings within a single language unstable.</li>
+<li>Some failures come from missing dependencies, compilers, or package managers rather than model reasoning; log environment errors separately.</li>
+<li>Public pull requests are the source material, so training contamination is possible.</li>
+<li>The 300-task total is small compared with SWE-bench, so confidence intervals are wider.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<p>Look at the language table before the overall number. A strong overall score driven by one or two languages may hide poor performance in the language you actually use. Compare agents on the same language subset and note the exact toolchain images. Treat small differences in a language slice as inconclusive.</p>
+<h2>Recommended Usage</h2>
+<p>Use SWE-bench Multilingual to decide whether a coding agent is ready for a polyglot repository. It complements SWE-bench Pro for difficulty and SWE-bench Multimodal for visual tasks. For repository-specific evaluation, build a small internal set in your own language and codebase.</p>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./swe-bench.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench</a> — original Python-focused repository issues</li>
+<li><a href="./swe-bench-pro.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench Pro</a> — harder repository-scale tasks</li>
+<li><a href="./swe-bench-multimodal.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench Multimodal</a> — visual JavaScript/TypeScript issues</li>
+<li><a href="./ds-1000.md" rel="noopener noreferrer nofollow" target="_blank">DS-1000</a> — data-science code generation</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>SWE-bench Multilingual is the cross-language coding-agent benchmark in the catalog. It complements language-agnostic coding agents, containerized test environments, and tips about pinning toolchains.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.swebench.com/multilingual.html" rel="noopener noreferrer nofollow" target="_blank">SWE-bench Multilingual leaderboard page</a></li>
+<li><a href="https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://github.com/SWE-bench/SWE-bench" rel="noopener noreferrer nofollow" target="_blank">SWE-bench repository</a></li>
+<li><a href="https://swebench.com/SWE-bench/guides/datasets" rel="noopener noreferrer nofollow" target="_blank">SWE-bench datasets guide</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

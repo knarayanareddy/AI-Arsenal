@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gini-agent · AI Arsenal</title>
+    <meta name="description" content="Bun-runtime personal agent whose gateway is the system of record, serving web, CLI, mobile, MCP and messaging clients over one API contract" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/gini-agent/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="gini-agent · AI Arsenal">
+    <meta property="og:description" content="Bun-runtime personal agent whose gateway is the system of record, serving web, CLI, mobile, MCP and messaging clients over one API contract">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/gini-agent/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="gini-agent · AI Arsenal">
+    <meta name="twitter:description" content="Bun-runtime personal agent whose gateway is the system of record, serving web, CLI, mobile, MCP and messaging clients over one API contract">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"gini-agent · AI Arsenal","description":"Bun-runtime personal agent whose gateway is the system of record, serving web, CLI, mobile, MCP and messaging clients over one API contract","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/gini-agent/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>gini-agent</h1><p class="ssg-lede">Bun-runtime personal agent whose gateway is the system of record, serving web, CLI, mobile, MCP and messaging clients over one API contract</p><div class="ssg-body"><h2>Overview</h2>
+<p>Gini's central design decision is that the runtime is the gateway: a single Bun process per instance owns state and performs work, and every client (a Next.js BFF for the browser UI, the CLI with a bearer token, the Expo mobile app, MCP surfaces and messaging bridges) talks to the same authenticated /api/* contract. That runtime holds conversations, runs, tasks, approvals, traces, audit events, jobs, memories and skills, with approval-gated file, terminal and code tools. Provider support spans Codex OAuth, OpenAI, Azure OpenAI, DeepSeek, OpenRouter, first-party Anthropic, Amazon Bedrock with SigV4 Converse, and any OpenAI-compatible local server, plus local embeddings, reranking and voice-message transcription by default. Its distinguishing UX is inline interactive controls: secure credential cards, choice prompts, sign-in handoff into the agent's own browser, and confirm-before-send.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring failure in personal agents is that a human-in-the-loop step gets stranded in prose: the model says please log in to your banking site and the session dies until you happen to be at that machine. Gini treats that as the primary product problem and solves it with typed controls rendered over one wire protocol to every client, plus a credential path that never touches the transcript. The cost is a real architecture commitment: a Bun runtime per instance with its own ports and disk layout, and a control protocol you inherit rather than design.</p>
+<h2>Architecture</h2>
+<p>One Bun process per instance runs the agent loop, tools, memory, jobs and state. The Next.js app is a BFF that holds no browser token; the CLI authenticates with a bearer token; the Expo app and MCP surfaces use the same /api/* contract. Instances are isolated: each has its own state, ports and logs under ~/.gini/instances//, and additional instances get hash-derived ports, with the default instance pinned to 7777. Memory uses local embeddings with reranking, and a separate shared cache under ~/.gini/models/ holds embedding, reranker and speech-to-text weights. Skill learning runs a two-tier reward with attribution, a daily review and a human gate before promotion.</p>
+<h2>Ecosystem Position</h2>
+<p>Gini competes with OpenClaw and gini-agent's own migration target in the personal-harness category, but is distinctive for making the gateway the record of truth and for its typed in-chat controls, which is closer to product design than most agent frameworks attempt. Compared with content/projects/frameworks entries such as LangGraph or CrewAI, it is an application with a runtime you cannot easily embed. It complements content/projects/agent-systems entries such as QwenPaw and CowAgent, which share the multi-channel personal-assistant shape, and it can import an existing openclaw install (plan then apply, with an archive of the original state written first).</p>
+<h2>Getting Started</h2>
+<p>One installer line; on macOS it also enables per-user LaunchAgents for the runtime and webapp, waits for the webapp, and opens the setup page:</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/Open-Curiosity/gini-agent/main/scripts/install.sh | bash
+gini status   # prints the actual web URL if the browser did not open
+</code></pre>
+<p>The web UI lands on http://127.0.0.1:7777 and the runtime on 7778. Use gini update to upgrade.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Remote approval of a blocked step: the agent surfaces a sign-in handoff or choice prompt on your phone and resumes when you answer, without you returning to the host machine.</li>
+<li>Credential provisioning without transcript leakage: the agent requests exactly the secret it is missing through a secure field that goes to the gateway and never into the model input or the audit trail.</li>
+<li>Multi-instance experimentation: run gini --instance sandbox run alongside your main instance to test a configuration without colliding on ports, state or logs.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One runtime behind every surface, so web, CLI, mobile, MCP and messaging all see the same conversations, approvals, memory and audit events.</li>
+<li>Secure credential cards keep secrets out of the transcript and the model context, which removes a common failure mode.</li>
+<li>Instances are properly isolated (state, ports, logs), so parallel agents do not collide.</li>
+<li>Local embeddings, reranking and voice transcription by default, avoiding two more hosted dependencies.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Messaging bridges are explicitly deprioritised, so if Telegram is where your team lives this is the wrong tool today. Autostart is macOS-only, and on macOS 26 (Tahoe) launchd sometimes refuses to respawn after a SIGKILL, requiring a manual kick. Projects with a mature Claude Code plugin, MCP client and gateway model will find this architecture opinionated rather than composable. Bun as the runtime is a dependency choice some teams will not accept, and the ecosystem is young: last commit in July 2026, with a roadmap rather than a stable contract. Provider support is broad but shallow, with per-provider setup guides rather than deep integration.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the gateway-as-runtime personal agent in content/projects/agent-systems, and the entry to read when the deciding factor is remote human-in-the-loop rather than raw capability. Its memory system sits alongside the agent-memory entries in content/projects/data-and-retrieval, and its approval model is the same problem ECC addresses with hooks and AgentShield in this phase, from a different angle. The local model path connects to content/projects/inference-engines if you run Ollama behind the OpenAI-compatible setting, and the multi-agent shape overlaps with the frameworks phase if you would rather code the runtime yourself.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Open-Curiosity/gini-agent" rel="noopener noreferrer nofollow" target="_blank">GitHub — Open-Curiosity/gini-agent</a></li>
+<li><a href="https://github.com/Open-Curiosity/gini-agent/tree/main/docs" rel="noopener noreferrer nofollow" target="_blank">Architecture overview and gateway docs</a></li>
+<li><a href="https://github.com/Open-Curiosity/gini-agent/blob/main/docs/migration-from-openclaw.md" rel="noopener noreferrer nofollow" target="_blank">Migrating from openclaw</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mistral Vibe · AI Arsenal</title>
+    <meta name="description" content="Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/mistral-vibe/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mistral Vibe · AI Arsenal">
+    <meta property="og:description" content="Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/mistral-vibe/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Mistral Vibe · AI Arsenal">
+    <meta name="twitter:description" content="Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mistral Vibe · AI Arsenal","description":"Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/mistral-vibe/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Mistral Vibe</h1><p class="ssg-lede">Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support</p><div class="ssg-body"><h2>Overview</h2>
+<p>Mistral Vibe is a command-line coding assistant powered by Mistral's models. It gives you a conversational interface to a codebase with a concrete toolset: read, write and patch files; recursive search with grep and ripgrep support; shell execution with managed sessions, polling and stdin helpers; a todo list for tracking progress; and an ask-user-question tool for interactive clarification. On top of that sit subagent delegation through a task tool, built-in agents, a project-aware context step that feeds the agent the working directory, git branch and recent commit history, and a voice mode. Configuration lives in a Vibe home directory and covers the API key, OpenTelemetry tracing, custom system prompts, custom agent configurations, tool management and MCP servers.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is agent plumbing you would otherwise write yourself. A coding loop needs file reads, a patch primitive that does not clobber the file, recursive search, a shell it can poll, and a way to ask the human a question mid-run — and each of those has sharp edges. Vibe ships all of them, including the parts that are easy to skip and expensive to reinvent, such as managed shell sessions and a trust-folder boundary. Subagent delegation matters for real work: a refactor across twenty files is a different execution shape from a one-file fix.</p>
+<h2>Architecture</h2>
+<p>The CLI is Python and wraps a conversational agent loop over a fixed tool registry — file read/write/patch, grep with ripgrep, shell execution with managed sessions and polling, todo tracking, ask-user-question, and task for delegation. Project context is assembled before the model call: the working directory, the current git branch and recent commit history are injected so the agent knows where it is. Subagents run the same loop in a child context, which is what makes parallel chunking possible. Configuration is file-based in a Vibe home directory, holding the API key, telemetry, system prompt overrides, per-agent configuration, the enabled tool set and registered MCP servers. Skills are the extension point for custom slash commands.</p>
+<h2>Ecosystem Position</h2>
+<p>Mistral Vibe competes directly with aider and with the coding agents such as OpenHands in the same terminal slot, and the differentiators are first-party model integration and the subagent delegation tool. It overlaps with gpt-engineer, the archived predecessor in this batch, but the loop has moved on: subagents, project-aware git context and a trust-folder boundary versus a single generate-and-execute pass over a prompt file. Compared with the browser-driving agents, stagehand and browser-use, this one never touches a GUI and instead works the file tree and shell. It complements the MCP server entries such as context7, which you register in its MCP configuration, and it is a client of the inference layer rather than a competitor to vLLM or SGLang.</p>
+<h2>Getting Started</h2>
+<p>The one-line installer is the documented recommendation on Linux and macOS, and uv is the alternative:</p>
+<pre><code class="language-bash">curl -LsSf https://mistral.ai/vibe/install.sh | bash
+</code></pre>
+<pre><code class="language-bash">uv tool install mistral-vibe
+</code></pre>
+<p>pip install mistral-vibe works as well. Then set your API key in the Vibe home configuration and run it in a project directory you have granted trust.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Repo-wide refactor: hand over a cross-cutting change and let the agent delegate file groups to subagents rather than grinding through them in one context.</li>
+<li>Test and CI repair: give it a failing suite, the shell tool, and the git context, and let it iterate on the actual failure output.</li>
+<li>Tool-augmented editing: register MCP servers so the agent can consult documentation or internal APIs while editing, with the trust folder keeping that scope bounded.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>First-party coupling between the coding agent and Mistral's own models, so the harness and the model ship together.</li>
+<li>Real subagent delegation with a task tool, which changes how large multi-file work actually executes.</li>
+<li>Trust-folder system gives an explicit, reviewable boundary on what the agent is allowed to touch.</li>
+<li>Managed shell sessions with polling and stdin helpers, which is the detail most hand-rolled agent loops get wrong.</li>
+</ul>
+<h2>Limitations</h2>
+<p>It is tied to a hosted Mistral service, so cost is per token and there is no documented path to point the loop at a local server in the excerpt. Windows works but is explicitly not the supported target, which limits it for teams on mixed platforms. The feature surface is broad — voice mode, built-in agents, custom slash commands, skills, MCP, telemetry — and each one is a thing to configure, secure and keep current. Being a young project with roughly 5k stars, tool behaviour and configuration schema can move between releases. Agent quality still depends on the underlying model, and no benchmark numbers are published in the README.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an agent-systems phase entry and the closest thing in the batch to a first-party vendor CLI. Compare it with the other terminal coding agents in that folder — OpenHands, aider in content/tools/developer-experience, gpt-engineer as the historical ancestor — and with the framework entries in content/projects/frameworks if you need to embed the loop rather than run it in a terminal. Its tools plug in over MCP, so the MCP servers in content/tools/developer-experience are the natural extension, and the model layer underneath is where a self-hosted stack would diverge.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/mistralai/mistral-vibe" rel="noopener noreferrer nofollow" target="_blank">GitHub — mistralai/mistral-vibe</a></li>
+<li><a href="https://docs.mistral.ai/" rel="noopener noreferrer nofollow" target="_blank">Mistral documentation hub</a></li>
+<li><a href="https://mistral.ai/" rel="noopener noreferrer nofollow" target="_blank">Mistral platform and model access</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

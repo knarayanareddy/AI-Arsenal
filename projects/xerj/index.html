@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XERJ · AI Arsenal</title>
+    <meta name="description" content="AI-native search engine and MCP server in a single Rust binary with a facts model for querying local data" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/xerj/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="XERJ · AI Arsenal">
+    <meta property="og:description" content="AI-native search engine and MCP server in a single Rust binary with a facts model for querying local data">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/xerj/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="XERJ · AI Arsenal">
+    <meta name="twitter:description" content="AI-native search engine and MCP server in a single Rust binary with a facts model for querying local data">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"XERJ · AI Arsenal","description":"AI-native search engine and MCP server in a single Rust binary with a facts model for querying local data","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/xerj/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>XERJ</h1><p class="ssg-lede">AI-native search engine and MCP server in a single Rust binary with a facts model for querying local data</p><div class="ssg-body"><h2>Overview</h2>
+<p>XERJ is an AI-native search engine distributed as one Rust binary. The README describes indexing a folder, searching it with full-text and structured queries, and serving agents through an MCP server; its current release model bundle, XERJ Query-1.5, turns a question into a small program over facts the user has written. The project emphasizes a self-contained search engine for AI rather than an external vector database plus scraper stack.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It packages local indexing, full-text and structured search, a facts API, and an MCP server in one binary.</li>
+<li>The facts-driven query model is a distinct retrieval design: instead of nearest-neighbor chunks, it composes a program over user-supplied facts.</li>
+<li>Signed release binaries and a single Rust artifact simplify deployment for agents that need search on their own machine.</li>
+</ul>
+<h2>Architecture</h2>
+<p>XERJ indexes a folder into searchable data, exposing full-text and structured query paths plus a <code>/_facts</code> API and a query model that maps a question to a program over those facts. An MCP server lets agents call the engine, and the release bundle contains the model and engine together. The README documents manual installation, signed binary verification, indexing and search commands, and query prompt behavior. The engine can be pointed at a variety of local folders, but the quality of answers depends on the indexed content and the facts the user has written or extracted.</p>
+<h2>Ecosystem Position</h2>
+<p>XERJ overlaps Code-Graph-RAG and OpenKB as local retrieval for agents, but it is a general search engine over folders rather than a code-specific graph or a document-to-wiki compiler. Compared with a vector database, it offers full-text, structured, and facts-program queries in one binary; compared with a hosted search API, it keeps data local. It is not a document parser for every format and does not replace a knowledge-management workflow.</p>
+<h2>Getting Started</h2>
+<p>Download a signed release binary or build from source, verify the binary, and run the documented index command against a folder. Search it, then connect an MCP client to expose the engine to an agent. The README covers the query model, facts API, and manual install; start with a small folder and compare full-text and facts-program results.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Local document search for agents</strong>: index a directory of notes and let an agent query it through MCP.</li>
+<li><strong>Facts-backed question answering</strong>: write structured facts and use the query model to compose a retrieval program for a question.</li>
+<li><strong>Research corpus exploration</strong>: search a project's docs and code without moving them into a hosted service.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Single Rust binary with local indexing, multiple query modes, and an MCP server.</li>
+<li>Facts-program query model offers a different retrieval shape from vector search.</li>
+<li>Signed releases and a self-contained deployment path.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The query model and search engine are young and fast-moving; query quality and facts-program correctness need verification on your own folder, and no index was built here.</li>
+<li>The release model bundle adds download size and model-specific behavior; results can vary with the model version and the facts you provide.</li>
+<li>Indexing and running an MCP server expand the local access surface; restrict which folders are indexed and review MCP exposure before connecting untrusted agents.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>XERJ belongs in the data-and-retrieval phase as a local search engine for agents beside Code-Graph-RAG and OpenKB. Read it when the problem is giving an agent queryable access to a local corpus without a vector database, not when choosing a hosted search API. It complements MCP and local-model entries.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/xerj-org/xerj" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/xerj-org/xerj/releases" rel="noopener noreferrer nofollow" target="_blank">XERJ releases</a></li>
+<li><a href="https://github.com/xerj-org/xerj#install-by-hand" rel="noopener noreferrer nofollow" target="_blank">README index and search guide</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

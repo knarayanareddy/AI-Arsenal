@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helicone · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 AI gateway plus observability: one base-URL change covers 100+ providers with routing, fallbacks, cost tracking and sessions" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/helicone/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Helicone · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 AI gateway plus observability: one base-URL change covers 100+ providers with routing, fallbacks, cost tracking and sessions">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/helicone/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Helicone · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 AI gateway plus observability: one base-URL change covers 100+ providers with routing, fallbacks, cost tracking and sessions">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Helicone · AI Arsenal","description":"Apache-2.0 AI gateway plus observability: one base-URL change covers 100+ providers with routing, fallbacks, cost tracking and sessions","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/helicone/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Helicone</h1><p class="ssg-lede">Apache-2.0 AI gateway plus observability: one base-URL change covers 100+ providers with routing, fallbacks, cost tracking and sessions</p><div class="ssg-body"><h2>Overview</h2>
+<p>Helicone is a Y Combinator-backed (W23), Apache-2.0 platform whose integration surface is a URL. You point your OpenAI-compatible client at <code>https://ai-gateway.helicone.ai</code> with a Helicone key, and the gateway does two jobs at once: it routes the request to one of 100+ providers (OpenAI, Anthropic, Gemini, Bedrock, Groq, Together, Fireworks, Ollama and the rest) with automatic fallbacks, and it records the request, the response, the token cost and the timing as a trace. Nothing in the application imports a Helicone library to get the observability; the async logging SDK exists for teams that cannot add a hop, but the gateway is the product the documentation leads with.</p>
+<p>That repositioning is the main thing to understand about the entry: it was catalogued as a proxy for logs and costs, and it now sells itself as an AI gateway whose observability is the differentiator. For a buyer the two readings differ — you are choosing an inference path, not only a dashboard.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The other observability entries in this phase ask you to instrument: LangSmith and Langfuse want SDK calls or framework callbacks around your model invocations before they can show you anything. Helicone's argument is that the cheapest possible integration is the one you already have — if your client speaks the OpenAI API, changing the base URL is a one-line diff that works for every provider, and it is also the line that buys you routing and fallbacks.</p>
+<p>That combination is worth cataloguing separately because it changes the failure mode: with an SDK you add code that can be wrong, with a gateway you add a hop that can be slow or unavailable. Teams should pick deliberately between those two risks rather than treating the tools as interchangeable.</p>
+<h2>Architecture</h2>
+<p>The self-hosted stack is five services, documented in the repository: a Next.js web front end, a Cloudflare Worker that proxies and logs requests, a "Jawn" Express service that collects logs, Supabase as the application database and auth layer, ClickHouse for the analytics queries, and MinIO for object storage of raw request payloads. The docker-compose file brings the set up together; a Helm chart is available for enterprise deployments, and a manual deployment is explicitly not recommended.</p>
+<p>On the hosted side the same components are operated for you, and the gateway adds provider abstraction on top: one key, model names resolved to whichever provider you have configured, with routing and fallback policies applied per request. Sessions group traces across a conversation or an agent run, which is what makes an agent's multi-step behaviour legible rather than a list of isolated calls.</p>
+<h2>Ecosystem Position</h2>
+<p>Against LangSmith and Langfuse the split is instrumentation model plus depth: both offer richer dataset and evaluation tooling, and both ask the application to emit spans. Against Portkey, which is also a gateway, Helicone bundles the observability in rather than leaving it to a separate tool — that is the seam where the two overlap most directly. Phoenix and Opik sit closer to open-source evaluation and experimentation.</p>
+<p>The practical arrangement in many stacks is Helicone or Portkey at the gateway, with Langfuse for evaluation and prompt versioning; picking Helicone's gateway means accepting that its evaluation features are adequate rather than best in class.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-typescript">import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://ai-gateway.helicone.ai",
+  apiKey: process.env.HELICONE_API_KEY,
+});
+
+const response = await client.chat.completions.create({
+  model: "gpt-4o-mini",            // or any model from helicone.ai/models
+  messages: [{ role: "user", content: "Hello!" }],
+});
+</code></pre>
+<p>Self-hosting is a compose file rather than a tutorial:</p>
+<pre><code class="language-bash">git clone https://github.com/Helicone/helicone.git
+cd docker
+cp .env.example .env
+./helicone-compose.sh helicone up
+</code></pre>
+<p>The free tier is 10,000 requests a month without a card, which is enough to see the traces for a small application before deciding whether the hop is acceptable.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Cost attribution across providers without code changes</strong>: one gateway that normalises pricing across OpenAI, Anthropic, Gemini and the open-weight hosts is how a team finds out which feature is burning the budget, and the answer comes from production traffic rather than from an estimate.</li>
+<li><strong>Provider fallbacks as a reliability measure</strong>: the same base-URL change lets a request fail over from a primary provider to a secondary one, so an outage does not become an outage in your product.</li>
+<li><strong>Agent and chatbot session debugging</strong>: grouping traces into sessions turns a multi-turn agent into a readable transcript with per-step latency and tokens, which is the first tool you reach for when an agent behaves differently in production than in a test.</li>
+<li><strong>Prompt iteration against production data</strong>: the playground and prompt versioning let a prompt be edited and redeployed through the gateway without a code release, which is useful precisely because the data that motivated the edit is in the same UI.</li>
+<li><strong>A self-hosted observability stack for regulated teams</strong>: with the compose stack and MinIO on your own infrastructure, request payloads never leave your network, at the cost of operating five services.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The integration cost is genuinely one line, and it is the same line for every provider — no per-SDK instrumentation, no callback wiring per framework, and no gap where a code path forgot to emit spans.</li>
+<li>Gateway and observability in one component means routing decisions and their consequences are recorded by the same system: you can see the fallback happen, not just that it did.</li>
+<li>Apache-2.0 with a working docker-compose stack and a documented five-service architecture, so self-hosting is a supported path rather than a build-it-yourself exercise with a paid Helm chart as the real answer.</li>
+<li>Cost tracking across providers is a first-class feature, including a documented method for how costs are computed, which matters because provider pricing pages and billing lines disagree often enough to need a reference.</li>
+<li>Cheap to trial: 10k requests a month free, no card, and a demo; the risk of evaluating it is an afternoon rather than a procurement.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The hop is the trade.</strong> Every request goes through Helicone's infrastructure on the hosted product, which adds a network leg to your critical path and puts a third party inside your data flow. The async logging SDK removes the hop but is a thinner product, and the two paths do not have identical features.</li>
+<li><strong>Evaluation is not the strong suit.</strong> Datasets, evaluators and experiment comparison are present but shallow compared with Langfuse or LangSmith; teams that want observability and rigorous evals usually end up running two tools.</li>
+<li><strong>Self-hosting is real work.</strong> Five services including ClickHouse and MinIO, a compose script as the supported path, and Helm gated behind an enterprise contact — the open-source licence is not the same as a turnkey self-hosted deployment.</li>
+<li><strong>A crowded category with fast-moving scope.</strong> 172 open issues at review time, a product that has shifted from "proxy for logs" to "AI gateway" within a year, and competitors (Portkey, Langfuse, Braintrust) converging on the same feature set. Interfaces and pricing are worth re-checking at each upgrade, not assumed stable.</li>
+<li><strong>Cost figures are only as good as the provider mapping.</strong> Helicone computes spend from its own table of provider prices; a provider price change, a cached-token discount or a batch tier that it does not model shows up as a wrong number in a dashboard people make decisions from.</li>
+<li><strong>Governance claims need the contract, not the README.</strong> SOC 2 and GDPR compliance are asserted on the hosted product, so for regulated work the audit report and the data-processing terms are the artifacts to review, and self-hosting is the alternative to negotiating them.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Read it beside <code>langfuse</code> and <code>langsmith-platform</code> (instrumentation-based observability with deeper evaluation), <code>phoenix</code> and <code>opik</code> (open-source evaluation and experimentation) and the gateway entries in the serving phase. The dividing question is where the hop goes: if adding a network leg to inference is acceptable, Helicone buys routing and observability for a one-line change; if it is not, an SDK-based tracer is the right shape and this entry is a comparison point rather than a candidate.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Helicone/helicone" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://docs.helicone.ai/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://docs.helicone.ai/gateway/overview" rel="noopener noreferrer nofollow" target="_blank">Gateway overview</a></li>
+<li><a href="https://docs.helicone.ai/getting-started/self-deploy-docker" rel="noopener noreferrer nofollow" target="_blank">Self-hosting with Docker</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

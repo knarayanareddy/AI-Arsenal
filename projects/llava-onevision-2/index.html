@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLaVA-OneVision-2 · AI Arsenal</title>
+    <meta name="description" content="Open 8B vision-language model releasing data, encoders, training code, checkpoints and logs for image, video and spatial tasks" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/llava-onevision-2/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LLaVA-OneVision-2 · AI Arsenal">
+    <meta property="og:description" content="Open 8B vision-language model releasing data, encoders, training code, checkpoints and logs for image, video and spatial tasks">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/llava-onevision-2/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LLaVA-OneVision-2 · AI Arsenal">
+    <meta name="twitter:description" content="Open 8B vision-language model releasing data, encoders, training code, checkpoints and logs for image, video and spatial tasks">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LLaVA-OneVision-2 · AI Arsenal","description":"Open 8B vision-language model releasing data, encoders, training code, checkpoints and logs for image, video and spatial tasks","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/llava-onevision-2/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LLaVA-OneVision-2</h1><p class="ssg-lede">Open 8B vision-language model releasing data, encoders, training code, checkpoints and logs for image, video and spatial tasks</p><div class="ssg-body"><h2>Overview</h2>
+<p>LLaVA-OneVision-2 is the next generation of the LLaVA-OneVision family from EvolvingLMMs-Lab, an 8B multimodal model that unifies single images, long-form video and spatial understanding under one architecture. Its distinguishing contribution is OneVision-Encoder and OneVision-Encoder-Lang, HEVC-style vision transformers that add a codec-stream input mode alongside plain images and uniform-frame video. In that mode the encoder selects only motion-rich and residual-rich patches and samples dense frames sparsely, which buys much longer temporal coverage for a fixed token budget than uniform frame sampling. The release is unusually complete: model weights on Hugging Face, the LLaVA-OneVision-2-Data and VideoCaption and Spatial datasets, a technical report at arXiv 2605.25979, a codec playground, documented vLLM and NVIDIA NeMo serving paths, and evaluation reproduction instructions. The wider family history includes OneVision-Encoder (arXiv 2602.08683) and an RL recipe for LLaVA-OneVision-1.5 released in December 2025.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Multimodal training has a reproducibility gap: model cards publish weights and headline benchmarks, and hide the data mixture, the frame-sampling policy and the training logs. For video specifically, the frame-sampling choice dominates both cost and quality, and it is almost never published. LLaVA-OneVision-2 closes part of that gap by shipping a codec-aligned encoder whose selection policy is described and code-released, plus the datasets and evaluation scripts needed to reproduce the numbers. The recurring engineering decision it removes is how to spend a fixed visual token budget over a long video: uniform frame sampling wastes tokens on static frames, and this encoder makes the motion-aware alternative a drop-in input mode rather than a research detour.</p>
+<h2>Architecture</h2>
+<p>The model is built around a vision transformer that accepts three input modes. Image mode tokenises a single image. Uniform-frame video mode samples frames at a fixed stride and patchifies them, which is the standard approach. Codec-stream mode is the new path: it consumes HEVC-style coded residuals, keeps patches whose content is motion- or residual-rich, and thins the remaining dense frames so temporal coverage extends far beyond what uniform sampling reaches at the same token cost. Encoder outputs are projected into the language model's embedding space by a connector, and the language backbone handles image, multi-frame video and text in one sequence, which is what lets a single model serve captioning, visual question answering, video reasoning and spatial tasks rather than specialising per task. The released OneVision-Encoder-Lang variant adds a language-aware variant of the same selection idea. Downstream, the repository documents both a vLLM model implementation and an NVIDIA NeMo Automodel coverage path, and the project hosts a Space for inspecting the encoder-codec behaviour interactively.</p>
+<h2>Ecosystem Position</h2>
+<p>It overlaps with other open multimodal model lines, including Qwen2.5-VL and Qwen3-VL, InternVL and the earlier LLaVA-OneVision-1.5 checkpoints, but differs in what it publishes: an encoder and its codec-stream input mode rather than only a checkpoint plus an instruction-tuning dataset. It competes with closed video-language systems such as GPT-4o video and Gemini for long-form video understanding while remaining a downloadable 8B model, and it is an alternative to assembling your own frame sampler around an open ViT. It complements the training-and-alignment tools in content/projects/training-and-alignment, which handle generic fine-tuning of VLMs, and the serving entries in content/projects/inference-engines, where vLLM and SGLang need an explicit model implementation before the weights are usable in production.</p>
+<h2>Getting Started</h2>
+<p>Clone the repository for the full training and data pipeline, or pull the released instruction checkpoint directly from the Hugging Face Hub. The README documents a 4B quick start on a single node as the cheapest first step.</p>
+<pre><code class="language-bash">git clone https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.git
+cd LLaVA-OneVision-2
+</code></pre>
+<pre><code class="language-python">from transformers import AutoProcessor, AutoModelForImageTextToText
+
+model_id = "lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct"
+proc = AutoProcessor.from_pretrained(model_id)
+model = AutoModelForImageTextToText.from_pretrained(
+    model_id, dtype="auto", device_map="auto"
+)
+</code></pre>
+<p>For serving, the project links a vLLM model-executor page and a NeMo Automodel coverage page; follow the one matching your runtime rather than assuming stock Transformers support for the codec mode.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Long-video understanding on a fixed token budget: feed hours of footage through the codec-stream mode and keep only motion- and residual-rich patches.</li>
+<li>Video captioning datasets: use the released LLaVA-OneVision-2-VideoCaption and Spatial datasets as a starting point or as a comparison target for your own mixture.</li>
+<li>Reproducing published multimodal benchmarks: the repository includes evaluation reproduction instructions, so published numbers can be re-derived rather than trusted.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Codec-stream input mode puts token budget where motion is, extending temporal coverage far beyond uniform frame sampling.</li>
+<li>Unusually complete release: weights, data, encoder, training code, technical report and evaluation reproduction are all public.</li>
+<li>One architecture spans image, long-video and spatial tasks, so a single model replaces three specialised checkpoints.</li>
+<li>Documented serving paths through vLLM and NVIDIA NeMo mean the weights are not locked to a bespoke runtime.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The scale is modest: 8B parameters leave a real quality gap against frontier proprietary vision-language models on broad perception and instruction following. Video input is expensive, and the token savings of the codec mode depend on content, so a mostly static clip gains little and a busy scene can still exceed the context budget. The project is young, with the 2.x release landing in April 2026 and a small but active community, so recipe details and checkpoints may change quickly. Serving requires a runtime with an explicit model implementation, which is extra work compared to dropping in a text-only model, and the documented vLLM path is newer and less battle-tested than stock vLLM paths. Datasets carry their own provenance and redistribution conditions, and the codec-mode encoder adds a preprocessing dependency that the plain image path does not need.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a model entry in content/projects/foundation-models, sitting next to other open foundation checkpoints rather than to serving engines. Its practical pairing is content/projects/inference-engines, where vLLM, SGLang or NeMo have to carry the architecture before you can serve it at scale, and content/projects/training-and-alignment, where the released data and recipes are inputs to a fine-tuning stack. For benchmark context, read the evaluation entries under content/projects/benchmarks-and-evals and the methodology layer in content/research/evaluation-and-safety, because a published multimodal number is only as meaningful as the harness that produced it.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2" rel="noopener noreferrer nofollow" target="_blank">Repository and quick start</a></li>
+<li><a href="https://arxiv.org/pdf/2605.25979" rel="noopener noreferrer nofollow" target="_blank">Technical report (arXiv 2605.25979)</a></li>
+<li><a href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct" rel="noopener noreferrer nofollow" target="_blank">Model weights on Hugging Face</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

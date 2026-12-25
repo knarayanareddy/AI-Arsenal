@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nanoGPT · AI Arsenal</title>
+    <meta name="description" content="Karpathy's frozen ~600-line GPT training repository — still the clearest complete implementation of a pretraining loop, superseded for new work by nanochat" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/nanogpt/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="nanoGPT · AI Arsenal">
+    <meta property="og:description" content="Karpathy's frozen ~600-line GPT training repository — still the clearest complete implementation of a pretraining loop, superseded for new work by nanochat">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/nanogpt/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="nanoGPT · AI Arsenal">
+    <meta name="twitter:description" content="Karpathy's frozen ~600-line GPT training repository — still the clearest complete implementation of a pretraining loop, superseded for new work by nanochat">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"nanoGPT · AI Arsenal","description":"Karpathy's frozen ~600-line GPT training repository — still the clearest complete implementation of a pretraining loop, superseded for new work by nanochat","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/nanogpt/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>nanoGPT</h1><p class="ssg-lede">Karpathy's frozen ~600-line GPT training repository — still the clearest complete implementation of a pretraining loop, superseded for new work by nanochat</p><div class="ssg-body"><h2>Overview</h2>
+<p>nanoGPT is two files. <code>model.py</code> defines a GPT with the GPT-2 architecture — token and learned position embeddings, pre-LayerNorm transformer blocks, causal self-attention — in roughly three hundred lines. <code>train.py</code> is the training loop: memory-mapped data shards, gradient accumulation, cosine learning-rate decay with warmup, mixed precision, and optional DDP across GPUs, in about the same length.</p>
+<p>Everything else in the repository is configuration. <code>config/train_shakespeare_char.py</code> trains a character-level model on a laptop; <code>config/train_gpt2.py</code> reproduces GPT-2 124M on OpenWebText, which the README budgets at about four days on eight A100s. The point of the file split is that there is no framework between you and the tensors.</p>
+<p>The repository has not changed since November 2025 and that is the design. It is a finished teaching artifact, not a maintained library.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The catalog has plenty of training stacks that scale. It has almost nothing that is <em>readable</em>, and readability is what you need when training behaviour surprises you.</p>
+<p>There is a specific kind of confusion that only nanoGPT resolves: you have a loss curve that diverges at step 4,000 in a production framework, and every candidate explanation is a config flag in a library you did not write. Reading 600 lines of loop — where the only things that happen are forward, backward, clip, step — rebuilds the mental model that lets you reason about the framework again. That is why thousands of engineers who would never train in nanoGPT still read it.</p>
+<p>It is also the substrate of a genuine research community. The nanoGPT speedrun treats "reach GPT-2 124M quality in the shortest wall-clock time" as a competitive benchmark, and the record-setting forks are where several now-standard training tricks were first demonstrated. The repo itself stays still while the ecosystem around it moves, which makes it a clean baseline.</p>
+<h2>Architecture</h2>
+<p>The model is GPT-2 verbatim: twelve layers at 124M, 768 hidden, twelve heads, context 1,024, GELU activations, learned absolute position embeddings. No rotary embeddings, no grouped-query attention, no SwiGLU, no RMSNorm — which is precisely why it is a poor fit for modern checkpoints and an excellent fit for understanding.</p>
+<p>The loop is conventional and explicit. Data is pre-tokenised into <code>uint16</code> shards on disk and memory-mapped, so no tokenisation happens during training and the dataloader is a few lines of slicing. The optimizer is AdamW with a parameter-group split (weight decay applied only to matrices), gradient clipping at 1.0, <code>bf16</code> or <code>fp16</code> autocast depending on the device, and DDP when more than one GPU is present. Checkpoints are plain <code>torch.save</code> calls with a resume path.</p>
+<p>There is no checkpoint conversion layer, no distributed sharding, no activation checkpointing, and no fault tolerance. Every one of those absences is a decision that keeps the file readable, and every one is a feature you will need the moment the model does not fit on one node.</p>
+<h2>Ecosystem Position</h2>
+<p><code>karpathy-nanochat</code> is the successor and the honest recommendation for new work: same author, same readability, but the pipeline runs pretrain → midtrain → SFT to produce a chat model rather than stopping at base-model pretraining. If your goal is "train something that answers questions", start there; if your goal is "understand what pretraining does", nanoGPT remains clearer because it does less.</p>
+<p>Against <code>litgpt</code> and <code>torchtune</code> the boundary is purpose. Those are libraries: checkpoint conversion for dozens of architectures, LoRA and QLoRA, FSDP, recipes for fine-tuning real models. nanoGPT is not competing with them and will fail immediately if you point it at a modern checkpoint.</p>
+<p><code>karpathy-micrograd</code> is the layer below — autograd from scratch, no transformer. Reading micrograd, then nanoGPT, then nanochat is the shortest path from "how does a gradient work" to "how is a chat model made".</p>
+<p>The community forks are worth naming as a comparison class of their own: modded-nanogpt variants trade readability for speed and hold the current speedrun records. They are better for measuring a training trick and worse for learning, and the fact that they diverge from the base repo is the clearest evidence of what the base repo is for.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">git clone https://github.com/karpathy/nanoGPT &amp;&amp; cd nanoGPT
+pip install torch numpy transformers datasets tiktoken wandb tqdm
+</code></pre>
+<pre><code class="language-bash"># character-level model on Shakespeare, laptop-scale, minutes
+python data/shakespeare_char/prepare.py
+python train.py config/train_shakespeare_char.py
+
+# GPT-2 124M on OpenWebText, needs GPUs
+python data/openwebtext/prepare.py --ngpu 8
+torchrun --standalone --nproc_per_node=8 train.py config/train_gpt2.py
+</code></pre>
+<p>Sample from a checkpoint with <code>python sample.py --out_dir=out-shakespeare-char</code>. The two things worth changing first are <code>compile=True</code> (a free ~1.5× on modern PyTorch) and <code>dtype</code>, which should be <code>bf16</code> on Ampere or newer and <code>fp16</code> on older cards — the config comments say so, and getting it wrong produces loss curves that look like bad hyperparameters.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Learning pretraining end to end</strong>: one afternoon with <code>train.py</code> answers questions that framework documentation answers poorly — where the learning-rate schedule applies, why warmup exists, what accumulation actually does to the effective batch.</li>
+<li><strong>Teaching</strong>: a workshop can run the Shakespeare character model on laptops in minutes and still show the same code path a GPT-2 reproduction uses.</li>
+<li><strong>Baseline for a training-efficiency experiment</strong>: the speedrun ecosystem made this the reference implementation, so a claimed optimisation has a comparable starting point.</li>
+<li><strong>Debugging intuition for a production stack</strong>: when a loss spike appears in a framework, a 600-line reference is where you rebuild the model of what the framework is doing.</li>
+<li><strong>Forking for architecture experiments</strong>: attention variants, normalization choices and optimizer tweaks are a handful of line edits rather than a plugin system.</li>
+<li><strong>A first DDP exercise</strong>: two GPUs and one flag is the gentlest introduction to distributed data-parallel training that exists in Python.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Roughly 600 lines total and no abstraction layer: the highest ratio of understanding to reading in the entire training ecosystem.</li>
+<li>Complete rather than illustrative — data preparation, training, evaluation and sampling all work, and the GPT-2 124M reproduction is a real result, not a toy.</li>
+<li>Every design decision is visible and commented, including the ones you would otherwise take on faith (parameter groups, gradient clipping, warmup, DDP averaging).</li>
+<li>The speedrun community gives it an unusual property for a teaching repo: a benchmark culture with public records and reproducible optimisations.</li>
+<li>MIT, dependency-light, runs on a laptop's CPU for the character-level path.</li>
+<li>Remarkably stable — the code you read today matches the code in every tutorial that references it.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>GPT-2 architecture only.</strong> No RoPE, GQA, SwiGLU or RMSNorm means no modern weights load; adapting it to a current model is a rewrite, not a config change.</li>
+<li><strong>Frozen since November 2025.</strong> No security or compatibility updates; a future PyTorch release that changes an API will break it and nobody upstream is watching.</li>
+<li><strong>Single-node DDP is the ceiling.</strong> No FSDP, no tensor or pipeline parallelism, no sharding — the moment the model exceeds one node's memory, this codebase is finished.</li>
+<li><strong>353 open issues and no maintainer triage.</strong> It is a teaching artifact, and issue reports are mostly questions that the README answered.</li>
+<li><strong>No checkpoint interop.</strong> Converting to or from Hugging Face format is manual work, which is exactly the undifferentiated effort <code>litgpt</code> exists to remove.</li>
+<li><strong>Not a fine-tuning tool.</strong> The instruction-tuning path, chat templates and preference optimisation all live elsewhere; do not try to make this a chat-model trainer.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Sequence it: <code>karpathy-micrograd</code> for autograd, nanoGPT for pretraining, <code>karpathy-nanochat</code> for the modern full recipe. For real workloads, <code>litgpt</code> and <code>torchtune</code> cover fine-tuning with checkpoint interop, and <code>megatron-lm</code>/<code>deepspeed</code> cover scale-out.</p>
+<p>For the data side of pretraining, the OpenWebText pipeline is the worked example; for evaluation of what you trained, see <a href="../benchmarks-and-evals/_index.md" rel="noopener noreferrer nofollow" target="_blank">Benchmarks and Evals</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/karpathy/nanoGPT" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/karpathy/nanoGPT#readme" rel="noopener noreferrer nofollow" target="_blank">README walkthrough</a></li>
+<li><a href="https://github.com/karpathy/nanochat" rel="noopener noreferrer nofollow" target="_blank">nanochat (successor)</a></li>
+<li><a href="https://github.com/KellerJordan/modded-nanogpt" rel="noopener noreferrer nofollow" target="_blank">modded-nanogpt speedrun</a></li>
+<li><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" rel="noopener noreferrer nofollow" target="_blank">Let's build GPT (video)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

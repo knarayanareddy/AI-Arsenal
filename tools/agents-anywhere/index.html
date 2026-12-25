@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agents-Anywhere · AI Arsenal</title>
+    <meta name="description" content="Cross-device workbench for driving and monitoring agents on remote machines over ACP" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/agents-anywhere/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agents-Anywhere · AI Arsenal">
+    <meta property="og:description" content="Cross-device workbench for driving and monitoring agents on remote machines over ACP">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/agents-anywhere/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agents-Anywhere · AI Arsenal">
+    <meta name="twitter:description" content="Cross-device workbench for driving and monitoring agents on remote machines over ACP">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agents-Anywhere · AI Arsenal","description":"Cross-device workbench for driving and monitoring agents on remote machines over ACP","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/agents-anywhere/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agents-Anywhere</h1><p class="ssg-lede">Cross-device workbench for driving and monitoring agents on remote machines over ACP</p><div class="ssg-body"><h2>Overview</h2>
+<p>Agents-Anywhere is an open-source workbench for running agent sessions on machines other than the one you are typing at. It separates where an agent executes from where you observe it: a small runtime sits on each target host, and a client surface subscribes to that runtime over the network to stream terminal output, file diffs and execution events.</p>
+<p>That separation is the whole point. Local-first coding agents assume the repository, the toolchain and the developer are on one machine; the moment the interesting machine is a build box, a GPU node or a colleague's workstation, the local-only model breaks and people fall back to SSH plus a terminal multiplexer. This project tries to make the remote case a first-class session.</p>
+<p>The transport layer is built around the Agent Client Protocol and a shell-plugin mechanism, with WebSocket and RPC carrying events between client and runtime.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal tracks where agent orchestration actually happens. Most entries assume one process and one filesystem; Agents-Anywhere is catalogued because remote execution is a distinct operational problem with its own failure modes — reconnection, partial output, and the fact that a network boundary sits between the model's intent and the machine that runs it.</p>
+<p>It is also an early implementation of Agent Client Protocol from the client side, which makes it useful as a reference for anyone designing against that protocol rather than as a finished tool.</p>
+<h2>Key Features</h2>
+<ul>
+<li>ACP-based client and server transport with structured event streaming instead of scraped terminal text.</li>
+<li>Device pairing and session bridging across hosts, with authentication on the connection.</li>
+<li>Concurrent session management so several agent tasks can be monitored from one surface.</li>
+<li>Terminal and editor integrations aimed at CLI coding agents, with diff rendering for changes applied on the remote host.</li>
+<li>A plugin shell (<code>dsh</code>) for custom runtime hooks, tool verification and sandbox options.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A runtime process on the target host owns the agent session and the working directory; clients connect over WebSocket and exchange ACP messages describing session lifecycle, output events and file changes. Because the protocol is structured rather than a byte stream, the client can reconstruct state after a reconnect instead of replaying a log, and multiple clients can attach to the same session.</p>
+<p>The plugin layer wraps command execution so hooks can inspect or reject invocations. That is also where the security posture lives: the runtime executes what the agent asks it to execute, so isolation depends on the sandbox the host provides — container, VM or dedicated user — rather than on the workbench itself.</p>
+<h2>Getting Started</h2>
+<p>Start the runtime on the machine that will execute work, pair the client with it, and create a session pointed at the repository you want the agent to operate on. Verify the pairing path and the reconnect behaviour first, on a host you are willing to lose; only then add model credentials and let an agent modify a working tree.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Driving a coding agent on a remote build machine while reviewing diffs from a laptop, without keeping an SSH session open.</li>
+<li>Running the same task on several heterogeneous hosts — an ARM edge box and an x86 server — and comparing outcomes from one window.</li>
+<li>Teaching and pairing scenarios where a second person watches an agent session live without gaining shell access.</li>
+<li>Prototyping ACP client behaviour against a real server implementation before committing to the protocol in a product.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Structured protocol traffic makes multi-client attachment and post-reconnect state reconstruction possible in a way terminal scraping never is.</li>
+<li>Execution stays on the host that owns the repository and toolchain, so the agent uses the real build environment rather than a copy.</li>
+<li>Plugin hooks give a place to intercept command execution, which is the minimum needed before letting an agent run unattended.</li>
+<li>Small TypeScript surface, so reading the transport end to end is feasible before trusting it with credentials.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Alpha status: message schemas and upstream dependencies change, and there is no compatibility promise across releases.</li>
+<li>Every action crosses a network hop, which adds latency to the tight feedback loop agents depend on and demands reconnection handling for flaky links.</li>
+<li>Security is delegated to the sandbox you configure. A misconfigured node equals remote command execution with whatever privileges the runtime holds.</li>
+<li>No hosted offering or support contract; operating it is your team's responsibility.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Place the runtime inside the isolation boundary you already trust — a container with the repository mounted, or a dedicated build user — and treat the client as a control surface only. Route model credentials to the runtime, never to the client, so a compromised laptop does not expose keys. For auditability, mirror command events into the log pipeline on the executing host; that is the record of what actually ran, independent of what the client displayed.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/anywhere-labs/Agents-Anywhere" rel="noopener noreferrer nofollow" target="_blank">GitHub — anywhere-labs/Agents-Anywhere</a></li>
+<li><a href="https://agentclientprotocol.com/" rel="noopener noreferrer nofollow" target="_blank">Agent Client Protocol specification</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Reception data for this entry is limited to repository activity; there is no independent deployment report or security review available, and the project is young enough that its user base is not yet visible in public discussion. Treat the security model as unproven until you have read the runtime code yourself.</p>
+</div></article></div>
+  </body>
+</html>

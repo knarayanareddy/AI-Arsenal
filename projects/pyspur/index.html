@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pyspur · AI Arsenal</title>
+    <meta name="description" content="A visual playground for agentic workflows with trace capture, evals, RAG tooling, and one-click deployment as an API" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/pyspur/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="pyspur · AI Arsenal">
+    <meta property="og:description" content="A visual playground for agentic workflows with trace capture, evals, RAG tooling, and one-click deployment as an API">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/pyspur/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="pyspur · AI Arsenal">
+    <meta name="twitter:description" content="A visual playground for agentic workflows with trace capture, evals, RAG tooling, and one-click deployment as an API">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"pyspur · AI Arsenal","description":"A visual playground for agentic workflows with trace capture, evals, RAG tooling, and one-click deployment as an API","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/pyspur/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>pyspur</h1><p class="ssg-lede">A visual playground for agentic workflows with trace capture, evals, RAG tooling, and one-click deployment as an API</p><div class="ssg-body"><h2>Overview</h2>
+<p>PySpur is a TypeScript platform with Python nodes. The workflow is four steps: define test cases, build the agent in Python code or through the UI, iterate against those cases, then deploy. The feature set covers the failure modes the README names as prompt hell, workflow blindspots, and terminal testing nightmare - human-in-the-loop workflows that pause for approval, loops with memory for iterative tool calling, file upload and URL ingestion, a JSON Schema editor for structured outputs, a RAG pipeline doing parse, chunk, embed, and upsert into a vector DB, multimodal handling for video, images, audio, text, and code, integrations including Slack, Firecrawl, Google Sheets, and GitHub, automatic trace capture from deployed agents, and evals against real-world datasets. New nodes are a single Python file, which is what keeps the escape hatch open. Vendor support is broad - over a hundred LLM providers, embedders, and vector databases.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring problem in agent development is that failures are distributed across steps, so you end up reading raw JSON in a terminal and reconstructing what happened. The test-case-first flow answers this directly: build the case you know is hard, then change one thing and see whether the trace still takes the branch you expect. Automatic traces remove the second half of the problem, because the thing you squint at in the terminal becomes a graph you can step through, and evals turn the qualitative version of that into something you can run in CI once a regression set exists.</p>
+<h2>Architecture</h2>
+<p>A Python worker executes nodes written as plain Python files, while the TypeScript app provides the graph editor, test-case runner, trace viewer, and eval harness. Each node returns structured output validated against a JSON Schema you define in the UI, so a malformed step fails at the node boundary rather than three nodes later. Traces are captured automatically from runs - including deployed agents, not only local ones - and stored with the project, which is what makes before-and-after comparison possible. State persistence defaults to SQLite via pyspur serve --sqlite, with a PostgreSQL URL recommended in .env for anything more stable, and deployment publishes the workflow as an API endpoint. Provider access is abstracted so the same workflow can be pointed at different models without a graph edit.</p>
+<h2>Ecosystem Position</h2>
+<p>PySpur competes with LangSmith, Langfuse, Braintrust, and Arize Phoenix for the tracing-and-iteration slot, but positions itself as a builder first rather than an observer of something you built elsewhere. Compared with LangSmith, which is deeply tied to LangChain and LlamaIndex runtimes, this lets you keep plain Python nodes with no framework import. It overlaps with n8n and Flowise as a visual flow editor, though those are integration-first and this is agent-first with code nodes. It complements content/projects/data-and-retrieval by shipping its own vector-DB ingestion rather than deferring to an external store, and it is a plausible authoring front end for the harnesses in content/projects/frameworks, since exported Python can be lifted into another runtime. Its eval and trace surfaces belong to the same category as content/projects/benchmark-and-eval, and provider breadth means model cost decisions still route through content/projects/inference-engines.</p>
+<h2>Getting Started</h2>
+<p>Install, initialize a project, and serve it locally against SQLite. Python 3.11 or newer is required.</p>
+<pre><code class="language-bash">pip install pyspur
+pyspur init my-project
+cd my-project
+pyspur serve --sqlite        # app at http://localhost:6080
+</code></pre>
+<p>Put a PostgreSQL URL in .env before you rely on it for more than a prototype, since SQLite is the convenience default.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Debug a failing step: open the trace for a run and read each node's actual input and output instead of parsing terminal JSON.</li>
+<li>Compare prompt versions: run the same test-case set against two graph configurations and diff where the branches diverge.</li>
+<li>Ship the workflow: deploy the graph as an API endpoint and keep automatic trace capture on the deployed agent.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Test-case-first iteration turns agent debugging into a repeatable before-and-after rather than terminal archaeology.</li>
+<li>Automatic traces cover deployed agents as well as local runs, so regressions introduced in production stay visible.</li>
+<li>Python nodes are plain files, so nothing is trapped in the visual editor and code can move to another runtime.</li>
+<li>JSON Schema validation at each node boundary localizes malformed output instead of letting it propagate.</li>
+</ul>
+<h2>Limitations</h2>
+<p>State lives in the platform's datastore by default, which is a real dependency for production workloads and means SQLite locally and PostgreSQL in production is the honest default rather than a preference. The convenient path runs through a hosted cloud service, so a hard requirement for full self-hosting means more of the feature set has to be verified as present on your own infrastructure. Broad vendor support - a hundred providers, embedders, and vector databases - means the abstraction layer is real and some integrations will be thinner than the headline count suggests. Traces and evals capture behavior, not correctness, so a passing eval suite can still encode the wrong expectation. The project is young and iterates quickly, which is a feature for an iteration tool and a liability for anything you depend on.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This framework-phase entry is an authoring and observability front end for the agent patterns in the sibling content/projects/frameworks phase rather than a runtime itself. Its bundled RAG ingestion overlaps content/projects/data-and-retrieval, its trace and eval surfaces are the same category as content/projects/benchmark-and-eval, and its provider abstraction makes content/projects/inference-engines the layer where model cost and quality actually get decided.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/PySpur-Dev/pyspur" rel="noopener noreferrer nofollow" target="_blank">Repository</a></li>
+<li><a href="https://docs.pyspur.dev/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

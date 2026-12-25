@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOSS-VL · AI Arsenal</title>
+    <meta name="description" content="Open-weight 11B model series for long-form and real-time video understanding built on a unified cross-attention architecture" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/moss-vl/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MOSS-VL · AI Arsenal">
+    <meta property="og:description" content="Open-weight 11B model series for long-form and real-time video understanding built on a unified cross-attention architecture">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/moss-vl/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MOSS-VL · AI Arsenal">
+    <meta name="twitter:description" content="Open-weight 11B model series for long-form and real-time video understanding built on a unified cross-attention architecture">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MOSS-VL · AI Arsenal","description":"Open-weight 11B model series for long-form and real-time video understanding built on a unified cross-attention architecture","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/moss-vl/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MOSS-VL</h1><p class="ssg-lede">Open-weight 11B model series for long-form and real-time video understanding built on a unified cross-attention architecture</p><div class="ssg-body"><h2>Overview</h2>
+<p>MOSS-VL is an open-weight model series for long-form and real-time video understanding from MOSS AI, OpenMOSS, and the Shanghai Innovation Institute. All three variants are 11B-parameter models built on a unified cross-attention architecture: MOSS-VL-Realtime answers over continuous video streams and can decide when to respond, MOSS-VL-Instruct targets offline long-video understanding and dialogue, and MOSS-VL-Base is a pretrained foundation for fine-tuning.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It offers an open-weight model family specifically for streaming and long-form video, a capability dominated by closed APIs.</li>
+<li>The Realtime variant runs perception and text generation in parallel on arriving frames and streams responses instead of waiting for the whole video.</li>
+<li>Three checkpoints cover interactive, offline, and fine-tuning use cases, and the repository includes inference and fine-tuning code.</li>
+</ul>
+<h2>Architecture</h2>
+<p>The series uses a unified cross-attention design that connects visual tokens from video to a language model while preserving temporal structure. The README lists an 11B parameter size and a 256K context for MOSS-VL-Realtime, which processes a continuous stream, supports multi-turn interaction, and autonomously decides when to speak while producing streaming answers with temporal grounding. Offline inference covers long-video question answering; a FlashAttention-3 backend and deployment notes for inference engines are provided, and the repository includes an SFT path with the vision encoder frozen by default. Weights are distributed through Hugging Face collections and ModelScope.</p>
+<h2>Ecosystem Position</h2>
+<p>MOSS-VL overlaps general video-language models and streaming assistants, but its differentiation is an open 11B family with an explicit Realtime checkpoint rather than only offline captioning or QA. Compared with a closed video assistant, it lets teams run and fine-tune weights locally; compared with a still-image VLM, it adds temporal streaming and cross-attention over video frames. It is not a video generation model, and teams should compare latency and grounding accuracy on their own streams rather than relying on vendor benchmarks.</p>
+<h2>Getting Started</h2>
+<p>Install the Python requirements from the repository, download a checkpoint from the linked Hugging Face collection or ModelScope, and run the real-time or offline inference scripts. For fine-tuning, follow the SFT instructions and keep the vision encoder frozen initially. Start with a short recorded clip to validate the environment before testing a live stream; the README links demo, paper, and deployment notes.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Streaming video assistant</strong>: answer questions about a live camera or screen feed while frames continue to arrive.</li>
+<li><strong>Long-video analysis</strong>: ask multi-turn questions over a long recorded video with temporal grounding.</li>
+<li><strong>Domain fine-tuning</strong>: adapt the Base or Instruct checkpoint to a specialized video corpus with SFT.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Open 11B weights with a dedicated real-time streaming variant and an explicit decision-to-speak behavior.</li>
+<li>Covers offline, interactive, and fine-tuning use cases in one model family.</li>
+<li>Organization-backed Apache-2.0 release with cross-attention architecture details and a FlashAttention-3 backend.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The 11B models require significant GPU memory and low-latency hardware for live streams; throughput and response latency depend heavily on infrastructure.</li>
+<li>The repository is a research release with a modest star count, and performance tables are reported by the authors rather than independently reproduced here; fine-tuning and deployment APIs can change.</li>
+<li>Real-time agents that decide when to speak need evaluation for false triggers and missed events, and video data may contain private content, so storage and access controls are required.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>MOSS-VL belongs in the foundation-models phase as an open video-understanding model family. Read it beside other multimodal model entries and with inference and serving tools when planning deployment. It is a candidate for study and local fine-tuning, not an out-of-the-box hosted product.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/OpenMOSS/MOSS-VL" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://OpenMOSS.github.io/MOSS-VL-Demo/" rel="noopener noreferrer nofollow" target="_blank">MOSS-VL demo</a></li>
+<li><a href="https://huggingface.co/collections/OpenMOSS-Team/moss-vl" rel="noopener noreferrer nofollow" target="_blank">Model weights on Hugging Face</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

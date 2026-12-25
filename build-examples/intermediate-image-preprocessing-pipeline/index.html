@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multimodal Image Preprocessing: Orientation, Buckets, Normalisation · AI Arsenal</title>
+    <meta name="description" content="Decode, de-rotate, flatten, aspect-bucket, pad and normalise images for a vision-language ingestion pipeline, deterministically and offline" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-image-preprocessing-pipeline/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Multimodal Image Preprocessing: Orientation, Buckets, Normalisation · AI Arsenal">
+    <meta property="og:description" content="Decode, de-rotate, flatten, aspect-bucket, pad and normalise images for a vision-language ingestion pipeline, deterministically and offline">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-image-preprocessing-pipeline/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Multimodal Image Preprocessing: Orientation, Buckets, Normalisation · AI Arsenal">
+    <meta name="twitter:description" content="Decode, de-rotate, flatten, aspect-bucket, pad and normalise images for a vision-language ingestion pipeline, deterministically and offline">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Multimodal Image Preprocessing: Orientation, Buckets, Normalisation · AI Arsenal","description":"Decode, de-rotate, flatten, aspect-bucket, pad and normalise images for a vision-language ingestion pipeline, deterministically and offline","url":"https://knarayanareddy.github.io/AI-Arsenal/build-examples/intermediate-image-preprocessing-pipeline/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Multimodal Image Preprocessing: Orientation, Buckets, Normalisation</h1><p class="ssg-lede">Decode, de-rotate, flatten, aspect-bucket, pad and normalise images for a vision-language ingestion pipeline, deterministically and offline</p><div class="ssg-body"><h1>Multimodal Image Preprocessing: Orientation, Buckets, Normalisation</h1>
+<h2>What You're Building</h2>
+<p>The image half of a vision-language ingestion pipeline, as six pure functions
+you can test without a model:</p>
+<ol>
+<li><strong>Decode</strong> — reject empty, corrupt, and absurdly large payloads instead of
+letting a half-decoded image reach the model.</li>
+<li><strong>De-rotate</strong> — apply the EXIF orientation tag once, then drop the tag so it
+cannot be applied a second time downstream.</li>
+<li><strong>Flatten</strong> — composite alpha onto white rather than discarding it, so a
+transparent-background screenshot is not silently black.</li>
+<li><strong>Aspect-bucket</strong> — pick the target resolution whose aspect ratio is closest
+in log space, so batching does not require one global size.</li>
+<li><strong>Pad</strong> — letterbox to the bucket instead of squashing, so circles stay
+circles and text stays legible.</li>
+<li><strong>Normalise</strong> — scale to <code>[0, 1]</code>, standardise per channel, transpose to CHW.</li>
+</ol>
+<p>Every stage is a deterministic transform on pixels. That is what makes it worth
+building carefully: a preprocessing bug here is invisible in a loss curve and
+shows up as unexplained accuracy loss.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>Python 3.11+ and <code>pip install pillow numpy pytest</code></li>
+<li>Images arriving as <code>bytes</code> (upload, object store, or base64-decoded)</li>
+<li>The mean/std your target VLM was trained with. The ImageNet defaults used
+here are placeholders — use your model's own values.</li>
+</ul>
+<p>You do <strong>not</strong> need a GPU, model weights, or any network access.</p>
+<h2>Architecture Overview</h2>
+<pre><code>bytes ──▶ open_image ──▶ fix_orientation ──▶ to_rgb ──▶ pick_bucket
+            │ reject                            │            │
+            ▼                                   │            ▼
+     PreprocessError                            └──▶ resize_keep_aspect (pad)
+                                                                 │
+                                                                 ▼
+                                                    normalise ──▶ CHW float32
+                                                                 │
+                                                    (tensor, provenance dict)
+</code></pre>
+<p>Three deliberate decisions:</p>
+<ul>
+<li><strong><code>img.load()</code> is called explicitly in <code>open_image</code>.</strong> Pillow decodes lazily,
+so a truncated JPEG otherwise fails deep inside the model call rather than at
+the boundary where you can log and skip it.</li>
+<li><strong>Padding, never squashing.</strong> A distorted aspect ratio changes stroke widths
+and character shapes, which measurably hurts OCR-heavy benchmarks.</li>
+<li><strong>Provenance is returned alongside the tensor.</strong> Every tensor carries the
+source size and the bucket that was chosen, so a bad result can be traced
+back to a specific input rather than re-derived by guesswork.</li>
+</ul>
+<h2>Implementation</h2>
+<p>Pin the dependencies. All three install from PyPI with no GPU toolchain and
+download no model artefacts:</p>
+<pre><code class="language-text"># requirements.txt -- versions the 18 tests below were run against
+pillow==12.3.0
+numpy==2.4.6
+pytest==9.1.1
+</code></pre>
+<pre><code class="language-python"># preprocess.py
+"""Image preprocessing for a vision-language ingestion pipeline.
+
+Deterministic: no model weights, no network. Every function is a pure
+transform on pixels, which makes the whole stage testable on synthetic images.
+"""
+
+from __future__ import annotations
+
+import io
+from dataclasses import dataclass
+
+import numpy as np
+from PIL import Image, ImageFile, ImageOps
+
+# Reject rather than silently render a half-decoded image as if it were fine.
+ImageFile.LOAD_TRUNCATED_IMAGES = False
+
+MAX_PIXELS = 4096 * 4096
+DEFAULT_MEAN = (0.485, 0.456, 0.406)
+DEFAULT_STD = (0.229, 0.224, 0.225)
+
+
+class PreprocessError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class AspectBucket:
+    width: int
+    height: int
+
+    @property
+    def ratio(self) -&gt; float:
+        return self.width / self.height
+
+
+DEFAULT_BUCKETS = (
+    AspectBucket(1024, 1024),
+    AspectBucket(1344, 768),
+    AspectBucket(768, 1344),
+    AspectBucket(1536, 640),
+    AspectBucket(640, 1536),
+)
+
+
+def open_image(data: bytes) -&gt; Image.Image:
+    """Decode bytes, rejecting corrupt or absurdly large inputs."""
+    if not data:
+        raise PreprocessError("empty image payload")
+    try:
+        img = Image.open(io.BytesIO(data))
+        img.load()  # force decode now, so truncation fails here
+    except Exception as exc:
+        raise PreprocessError(f"undecodable image: {exc}") from exc
+    w, h = img.size
+    if w == 0 or h == 0:
+        raise PreprocessError(f"degenerate dimensions {w}x{h}")
+    if w * h &gt; MAX_PIXELS:
+        raise PreprocessError(f"{w}x{h} exceeds {MAX_PIXELS} pixels")
+    return img
+
+
+def fix_orientation(img: Image.Image) -&gt; Image.Image:
+    """Apply the EXIF rotation tag, then drop it so it is never applied twice."""
+    transposed = ImageOps.exif_transpose(img)
+    if "exif" in transposed.info:
+        transposed.info.pop("exif")
+    return transposed
+
+
+def to_rgb(img: Image.Image) -&gt; Image.Image:
+    """Flatten to RGB, compositing alpha onto white instead of discarding it."""
+    if img.mode == "RGB":
+        return img
+    if img.mode in ("RGBA", "LA", "PA"):
+        rgba = img.convert("RGBA")
+        background = Image.new("RGB", rgba.size, (255, 255, 255))
+        background.paste(rgba, mask=rgba.split()[-1])
+        return background
+    return img.convert("RGB")
+
+
+def pick_bucket(width: int, height: int, buckets=DEFAULT_BUCKETS) -&gt; AspectBucket:
+    """Choose the bucket with the closest aspect ratio (log scale)."""
+    if not buckets:
+        raise PreprocessError("no buckets supplied")
+    if width &lt;= 0 or height &lt;= 0:
+        raise PreprocessError(f"invalid dimensions {width}x{height}")
+    ratio = width / height
+    return min(buckets, key=lambda b: abs(np.log(ratio) - np.log(b.ratio)))
+
+
+def resize_keep_aspect(img: Image.Image, target: AspectBucket) -&gt; Image.Image:
+    """Pad to the bucket instead of squashing, so circles stay circles."""
+    w, h = img.size
+    scale = min(target.width / w, target.height / h)
+    new_w, new_h = max(1, round(w * scale)), max(1, round(h * scale))
+    resized = img.resize((new_w, new_h), Image.LANCZOS)
+
+    canvas = Image.new("RGB", (target.width, target.height), (255, 255, 255))
+    canvas.paste(resized, ((target.width - new_w) // 2, (target.height - new_h) // 2))
+    return canvas
+
+
+def normalise(img: Image.Image, mean=DEFAULT_MEAN, std=DEFAULT_STD) -&gt; np.ndarray:
+    """Scale to [0,1], then standardise per channel to CHW float32."""
+    if len(mean) != 3 or len(std) != 3:
+        raise PreprocessError("mean and std must each have 3 channels")
+    if any(s &lt;= 0 for s in std):
+        raise PreprocessError("std must be strictly positive")
+
+    arr = np.asarray(img, dtype=np.float32) / 255.0
+    if arr.ndim != 3 or arr.shape[2] != 3:
+        raise PreprocessError(f"expected HWC RGB, got shape {arr.shape}")
+    arr = (arr - np.asarray(mean, dtype=np.float32)) / np.asarray(std, dtype=np.float32)
+    return np.transpose(arr, (2, 0, 1)).astype(np.float32)
+
+
+def preprocess(
+    data: bytes,
+    buckets=DEFAULT_BUCKETS,
+    mean=DEFAULT_MEAN,
+    std=DEFAULT_STD,
+) -&gt; tuple[np.ndarray, dict]:
+    """Full pipeline: decode, orient, flatten, bucket, pad, normalise."""
+    img = to_rgb(fix_orientation(open_image(data)))
+    bucket = pick_bucket(*img.size, buckets=buckets)
+    padded = resize_keep_aspect(img, bucket)
+    tensor = normalise(padded, mean=mean, std=std)
+    return tensor, {
+        "source_size": img.size,
+        "bucket": (bucket.width, bucket.height),
+        "tensor_shape": tensor.shape,
+    }
+</code></pre>
+<p>The tests build synthetic images in memory — including one carrying a real EXIF
+orientation tag — so nothing depends on fixture files on disk.</p>
+<pre><code class="language-python"># test_preprocess.py
+import io
+
+import numpy as np
+import pytest
+from PIL import Image
+
+from preprocess import (
+    AspectBucket,
+    DEFAULT_BUCKETS,
+    PreprocessError,
+    fix_orientation,
+    normalise,
+    open_image,
+    pick_bucket,
+    preprocess,
+    resize_keep_aspect,
+    to_rgb,
+)
+
+
+def png_bytes(img, **kw):
+    buf = io.BytesIO()
+    img.save(buf, format="PNG", **kw)
+    return buf.getvalue()
+
+
+def exif_rotated_png():
+    """A 100x40 image with an EXIF tag saying it must be rotated 90 degrees."""
+    img = Image.new("RGB", (100, 40), (255, 0, 0))
+    exif = img.getexif()
+    exif[274] = 6  # 274 = Orientation, 6 = rotate 90 CW
+    buf = io.BytesIO()
+    img.save(buf, format="PNG", exif=exif)
+    return buf.getvalue()
+
+
+def test_open_image_rejects_empty_payload():
+    with pytest.raises(PreprocessError, match="empty"):
+        open_image(b"")
+
+
+def test_open_image_rejects_garbage():
+    with pytest.raises(PreprocessError, match="undecodable"):
+        open_image(b"this is not an image at all")
+
+
+def test_open_image_accepts_a_real_png():
+    img = open_image(png_bytes(Image.new("RGB", (64, 32), (0, 255, 0))))
+    assert img.size == (64, 32)
+
+
+def test_exif_orientation_is_applied_and_the_tag_dropped():
+    data = exif_rotated_png()
+    img = fix_orientation(Image.open(io.BytesIO(data)))
+    # 100x40 rotated 90 degrees becomes 40x100
+    assert img.size == (40, 100)
+    assert "exif" not in img.info
+
+
+def test_alpha_is_composited_onto_white_not_discarded():
+    rgba = Image.new("RGBA", (8, 8), (0, 0, 0, 0))  # fully transparent black
+    flat = to_rgb(rgba)
+    assert flat.mode == "RGB"
+    # a transparent pixel composited onto white is white, not black
+    assert flat.getpixel((0, 0)) == (255, 255, 255)
+
+
+def test_opaque_alpha_keeps_its_colour():
+    rgba = Image.new("RGBA", (8, 8), (10, 20, 30, 255))
+    assert to_rgb(rgba).getpixel((0, 0)) == (10, 20, 30)
+
+
+def test_palette_and_greyscale_images_convert():
+    assert to_rgb(Image.new("L", (4, 4), 128)).mode == "RGB"
+    assert to_rgb(Image.new("P", (4, 4))).mode == "RGB"
+
+
+def test_pick_bucket_matches_aspect_not_size():
+    assert pick_bucket(2000, 1000) == pick_bucket(200, 100)
+    assert pick_bucket(1000, 2000).ratio &lt; 1.0
+    assert pick_bucket(2000, 1000).ratio &gt; 1.0
+    assert pick_bucket(1000, 1000).ratio == pytest.approx(1.0)
+
+
+def test_pick_bucket_rejects_bad_input():
+    with pytest.raises(PreprocessError, match="no buckets"):
+        pick_bucket(10, 10, buckets=())
+    with pytest.raises(PreprocessError, match="invalid dimensions"):
+        pick_bucket(0, 10)
+
+
+def test_resize_pads_instead_of_squashing():
+    img = Image.new("RGB", (200, 100), (255, 0, 0))
+    out = resize_keep_aspect(img, AspectBucket(1024, 1024))
+    assert out.size == (1024, 1024)
+    # corners are padding (white), the centre keeps the source colour
+    assert out.getpixel((0, 0)) == (255, 255, 255)
+    assert out.getpixel((512, 512)) == (255, 0, 0)
+
+
+def test_resize_never_enlarges_beyond_the_bucket():
+    out = resize_keep_aspect(Image.new("RGB", (4000, 3000)), AspectBucket(1024, 1024))
+    assert out.size == (1024, 1024)
+
+
+def test_normalise_shape_and_range():
+    arr = normalise(Image.new("RGB", (16, 8), (128, 128, 128)))
+    assert arr.shape == (3, 8, 16)  # CHW, not HWC
+    assert arr.dtype == np.float32
+    assert arr.min() &gt; -3.0 and arr.max() &lt; 3.0
+
+
+def test_normalise_rejects_bad_channels():
+    with pytest.raises(PreprocessError, match="3 channels"):
+        normalise(Image.new("RGB", (4, 4)), mean=(0.5, 0.5), std=(0.5, 0.5))
+
+
+def test_normalise_rejects_non_positive_std():
+    with pytest.raises(PreprocessError, match="strictly positive"):
+        normalise(Image.new("RGB", (4, 4)), std=(0.0, 0.2, 0.2))
+
+
+def test_full_pipeline_returns_tensor_and_provenance():
+    data = png_bytes(Image.new("RGB", (640, 480), (12, 34, 56)))
+    tensor, info = preprocess(data)
+    # the tensor must match the bucket that was actually selected
+    assert tensor.shape == (3, info["bucket"][1], info["bucket"][0])
+    assert info["source_size"] == (640, 480)
+    assert info["bucket"] in [(b.width, b.height) for b in DEFAULT_BUCKETS]
+
+
+def test_bucket_selection_is_aspect_driven_end_to_end():
+    # a 4:3 image lands in the wide bucket, not the square one
+    _, wide = preprocess(png_bytes(Image.new("RGB", (640, 480))))
+    assert wide["bucket"] == (1344, 768)
+    # a 3:4 image lands in the tall bucket
+    _, tall = preprocess(png_bytes(Image.new("RGB", (480, 640))))
+    assert tall["bucket"] == (768, 1344)
+    # a square image lands in the square bucket
+    _, square = preprocess(png_bytes(Image.new("RGB", (512, 512))))
+    assert square["bucket"] == (1024, 1024)
+
+
+def test_pipeline_is_deterministic_across_runs():
+    data = png_bytes(Image.new("RGB", (300, 500), (7, 8, 9)))
+    a, _ = preprocess(data)
+    b, _ = preprocess(data)
+    assert np.array_equal(a, b)
+
+
+def test_pipeline_propagates_decode_failures():
+    with pytest.raises(PreprocessError):
+        preprocess(b"definitely not an image")
+</code></pre>
+<h2>Verify It Worked</h2>
+<p>Run the suite:</p>
+<pre><code class="language-bash">python -m pytest test_preprocess.py -q
+</code></pre>
+<p>Expected:</p>
+<pre><code>..................                                                       [100%]
+18 passed in 0.63s
+</code></pre>
+<p>(The elapsed time is machine-dependent and not part of the assertion; the
+18 passing cases are.)</p>
+<p>Then check the pipeline end to end on one image. The provenance dict is the
+point — it tells you which bucket was chosen without re-deriving it:</p>
+<pre><code class="language-python">import io
+from PIL import Image
+from preprocess import preprocess, pick_bucket
+
+buf = io.BytesIO()
+Image.new("RGB", (640, 480), (12, 34, 56)).save(buf, format="PNG")
+tensor, info = preprocess(buf.getvalue())
+print(info)
+print(tensor.shape, tensor.dtype, "%.4f / %.4f" % (tensor.min(), tensor.max()))
+</code></pre>
+<p>Observed output:</p>
+<pre><code>{'source_size': (640, 480), 'bucket': (1344, 768), 'tensor_shape': (3, 768, 1344)}
+(3, 768, 1344) float32 -1.9124 / 2.6400
+</code></pre>
+<p>A 4:3 source lands in the wide bucket, not the square one, because bucket
+selection compares aspect ratios on a log scale. The same rule across a spread
+of shapes:</p>
+<p>| Source | Bucket chosen | Bucket ratio |
+| --- | --- | --- |
+| 640 × 480 | 1344 × 768 | 1.75 |
+| 480 × 640 | 768 × 1344 | 0.57 |
+| 512 × 512 | 1024 × 1024 | 1.00 |
+| 1920 × 600 | 1536 × 640 | 2.40 |
+| 600 × 1920 | 640 × 1536 | 0.42 |</p>
+<h2>What Can Go Wrong</h2>
+<ul>
+<li><strong>EXIF orientation applied twice.</strong> Phone photos carry a rotation tag; some
+viewers apply it on save, some do not. If your pipeline applies it and a
+downstream library applies it again, portrait shots arrive sideways. Drop the
+tag after transposing — the test asserts <code>"exif" not in img.info</code> for exactly
+this reason.</li>
+<li><strong>Alpha discarded instead of composited.</strong> <code>img.convert("RGB")</code> on an RGBA
+image throws the alpha channel away, turning transparent regions black. A
+UI screenshot with a transparent background becomes a black rectangle. Paste
+onto a white background using the alpha channel as the mask.</li>
+<li><strong>Lazy decode hides corrupt files.</strong> Pillow reads headers first and decodes
+pixels on demand, so a truncated JPEG opens fine and fails later — usually
+inside a batched inference call, taking the whole batch with it. Call
+<code>img.load()</code> at the boundary and raise a typed error.</li>
+<li><strong>Squashing destroys text legibility.</strong> Resizing straight to a square bucket
+changes stroke weight and character proportions. Padding costs some wasted
+pixels; distortion costs accuracy on OCR-heavy benchmarks such as ChartQA.</li>
+<li><strong>Wrong mean/std, or HWC where CHW was expected.</strong> Using ImageNet defaults on
+a model trained with its own statistics shifts every activation. The <code>shape</code>
+and <code>dtype</code> assertions catch the transposition bug; only your model's own
+constants catch the first one.</li>
+<li><strong>A pixel budget that is too generous.</strong> <code>MAX_PIXELS</code> exists because a single
+200-megapixel TIFF can exhaust memory before the model ever sees it. Reject
+at ingest rather than OOM at inference.</li>
+</ul>
+<h2>Cost</h2>
+<p>Free. The pipeline runs on CPU with no model weights, and the test suite
+generates its images in memory, so there are no fixtures to store either. Cost
+arrives downstream: the bucket you pick sets the token count a VLM charges for
+every image, so a larger bucket list trades preprocessing waste for inference
+spend on every subsequent request.</p>
+<h2>Extensions</h2>
+<ul>
+<li><strong>Tile high-resolution images.</strong> For document and diagram understanding,
+split into overlapping tiles plus one downscaled whole-image view, and feed
+the set as multiple image inputs. Overlap prevents a glyph being cut in half
+at a tile boundary.</li>
+<li><strong>Swap in your model's real constants.</strong> Replace <code>DEFAULT_MEAN</code>/<code>DEFAULT_STD</code>
+and the bucket list with the values your VLM documents. Nothing else changes.</li>
+<li><strong>Add a content-hash cache.</strong> Preprocessing is a pure function of the input
+bytes, so hash them and skip repeat work — valuable when the same image is
+re-queried across turns of a conversation.</li>
+<li><strong>Emit a rejection report.</strong> Bucket rejections by reason (undecodable, too
+large, degenerate) so you can tell a bad upload path from a bad source feed.</li>
+<li><strong>Benchmark the bucket choice.</strong> Run a multimodal benchmark at each bucket
+size and plot accuracy against token cost before committing to a default.</li>
+</ul>
+<h2>Related Entries</h2>
+<ul>
+<li><a href="../fine-tuning-workflows/intermediate-sft-dataset-prep.md" rel="noopener noreferrer nofollow" target="_blank">Fine-tuning dataset prep</a> — the same discipline applied to conversation data: validate loudly, and keep preprocessing deterministic.</li>
+<li><a href="../data-pipelines/intermediate-document-qa-pipeline.md" rel="noopener noreferrer nofollow" target="_blank">Document Q&amp;A data pipeline</a> — page images as a document-processing source.</li>
+<li><a href="../evaluation-pipelines/intermediate-regression-eval-harness.md" rel="noopener noreferrer nofollow" target="_blank">Regression eval harness</a> — how to detect a preprocessing regression before it reaches production.</li>
+<li><a href="../../projects/foundation-models/qwen3-vl.md" rel="noopener noreferrer nofollow" target="_blank">Qwen3-VL</a> — a VLM whose image input this pipeline would feed.</li>
+<li><a href="../../projects/foundation-models/clip.md" rel="noopener noreferrer nofollow" target="_blank">CLIP</a> — where the ImageNet mean/std placeholders above originate.</li>
+<li><a href="../../benchmarks/multimodal/mmbench.md" rel="noopener noreferrer nofollow" target="_blank">MMBench</a> — general multimodal capability; sensitive to orientation and resize bugs.</li>
+<li><a href="../../benchmarks/multimodal/mmmu.md" rel="noopener noreferrer nofollow" target="_blank">MMMU</a> — reasoning over diagrams, where padding versus squashing shows up.</li>
+<li><a href="../../tips-and-tricks/inference-and-serving/pin-dependencies-for-inference-images.md" rel="noopener noreferrer nofollow" target="_blank">Pin dependencies for inference images</a> — why the pinned Pillow and numpy versions above matter.</li>
+<li><a href="../../tips-and-tricks/fine-tuning/match-training-and-inference-prompt-formats.md" rel="noopener noreferrer nofollow" target="_blank">Match training and inference prompt formats</a> — the same drift risk applies to image transforms.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

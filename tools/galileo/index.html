@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galileo · AI Arsenal</title>
+    <meta name="description" content="Commercial LLM evaluation and observability platform with research-backed, label-free metrics for hallucination, factuality, and guardrails" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/galileo/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Galileo · AI Arsenal">
+    <meta property="og:description" content="Commercial LLM evaluation and observability platform with research-backed, label-free metrics for hallucination, factuality, and guardrails">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/galileo/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Galileo · AI Arsenal">
+    <meta name="twitter:description" content="Commercial LLM evaluation and observability platform with research-backed, label-free metrics for hallucination, factuality, and guardrails">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Galileo · AI Arsenal","description":"Commercial LLM evaluation and observability platform with research-backed, label-free metrics for hallucination, factuality, and guardrails","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/galileo/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Galileo</h1><p class="ssg-lede">Commercial LLM evaluation and observability platform with research-backed, label-free metrics for hallucination, factuality, and guardrails</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> the evaluation, monitoring entry for Galileo. Commercial LLM evaluation and observability platform with research-backed, label-free metrics for hallucination, factuality, and guardrails — the deciding factor is operational cost and what you have to run, not the feature list.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Galileo is a platform for evaluating and monitoring LLM applications. Its distinguishing feature is a set of research-backed metrics — for example hallucination/factuality and guardrail scores — that can be computed without hand-labeled ground truth, so teams can quantify output quality and safety at scale during development and in production.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The hardest part of LLM evaluation is scoring open-ended outputs without labels for every case. Galileo earns an evaluation-and-observability entry because its label-free metrics target exactly that, combined with runtime guardrails and monitoring for enterprise governance — a different emphasis than tracing-first tools or open eval libraries, which is where it's worth reaching for.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Research-backed, label-free metrics (e.g. hallucination/factuality, context adherence, guardrail scores)</li>
+<li>Offline evaluation over datasets and online monitoring of production outputs</li>
+<li>Runtime guardrails to detect/flag unsafe or low-quality responses</li>
+<li>Enterprise governance features (access, auditability) around the eval/observability data</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>You send prompts/outputs (and optional context) to Galileo via its SDK; the platform computes its metrics — many using model-based scorers that don't require reference answers — and surfaces them in dashboards for both offline test runs and live traffic. Guardrail metrics can be evaluated at runtime so risky outputs are flagged, tying evaluation and monitoring to the same metric definitions.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-python">pip install galileo
+# from galileo import galileo_context
+# Configure your API key, then log prompts/outputs (and context) for scoring.
+# Metrics like factuality/guardrails compute without ground-truth labels.
+# See docs (Resources) for the current SDK, metrics catalog, and guardrails setup.
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Integrating Galileo</strong>: the evaluation, monitoring call is a dependency with its own failure modes, not a library call — settle timeout, retry and what happens when it is unavailable before the first request goes through.</li>
+<li><strong>Knowing when it has failed you</strong>: the failure mode to test for is degraded rather than absent, since Galileo is most likely to be slow or rate-limited in production rather than simply gone.</li>
+<li><strong>Choosing between candidates</strong>: Galileo's comparison set is <code>langsmith</code>, <code>langwatch</code>, <code>humanloop</code>; the axis that separates them is what you operate, so answer that before reading the feature lists.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Beyond the marketing, Galileo's own notes are the useful part: you send prompts/outputs (and optional context) to Galileo via its SDK; the platform computes its metrics — many using model-based scorers that don't require reference answers — and surfaces them in dashboards for both offline test runs and live traffic. Guardrail metrics can be evaluated at runtime so risky outputs are flagged, tying evaluation and monitoring to the same metric definitions.</li>
+<li>Galileo's honest comparison set is <code>langsmith</code>, <code>langwatch</code>, <code>humanloop</code>, <code>trulens</code>; what separates them is rarely capability, it is what you must operate.</li>
+<li>Galileo is a service call, so its failure surface is timeouts, quotas and key expiry rather than anything you can patch.</li>
+<li>What this entry cannot give you is measured behaviour: measure Galileo's latency and its error rate under a degraded upstream before it carries production traffic.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>There is no self-hosted path to Galileo, so quota and rate-limit changes are the vendor's to make and yours to absorb.</li>
+<li>Documentation for Galileo describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.</li>
+<li>Where Galileo overlaps <code>langsmith</code>, <code>langwatch</code>, <code>humanloop</code>, choosing on feature lists alone is the mistake; the deciding axis is operational.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Instrument your app with the Galileo SDK to score outputs offline and monitor them online with shared metrics</li>
+<li>Compare with <a href="./langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a> (tracing-first), open <a href="./langwatch.md" rel="noopener noreferrer nofollow" target="_blank">LangWatch</a>, and library-style <a href="./trulens.md" rel="noopener noreferrer nofollow" target="_blank">TruLens</a>; Galileo's edge is label-free metrics + guardrails at enterprise scale</li>
+<li>Pair guardrail metrics with input/output filters (LLM Guard, NeMo Guardrails) for a layered safety approach</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://galileo.ai/" rel="noopener noreferrer nofollow" target="_blank">Website</a></li>
+<li><a href="https://docs.galileo.ai/what-is-galileo" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Galileo is a well-known commercial entrant in LLM evaluation/observability, frequently cited for its label-free hallucination/quality metrics; as a closed platform, its signal comes from enterprise adoption and its published metric research rather than repo stars.</p>
+</div></article></div>
+  </body>
+</html>

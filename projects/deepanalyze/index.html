@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepAnalyze · AI Arsenal</title>
+    <meta name="description" content="Agentic LLM research system that runs the full data-science pipeline and writes analyst-grade reports" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/deepanalyze/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeepAnalyze · AI Arsenal">
+    <meta property="og:description" content="Agentic LLM research system that runs the full data-science pipeline and writes analyst-grade reports">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/deepanalyze/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DeepAnalyze · AI Arsenal">
+    <meta name="twitter:description" content="Agentic LLM research system that runs the full data-science pipeline and writes analyst-grade reports">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DeepAnalyze · AI Arsenal","description":"Agentic LLM research system that runs the full data-science pipeline and writes analyst-grade reports","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/deepanalyze/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DeepAnalyze</h1><p class="ssg-lede">Agentic LLM research system that runs the full data-science pipeline and writes analyst-grade reports</p><div class="ssg-body"><h2>Overview</h2>
+<p>DeepAnalyze is an agentic LLM trained for autonomous data science. Given a question it can move through the entire pipeline: prepare the data, run the analysis, fit a model, produce a visualisation, and write up a report. It is designed for open-ended research over heterogeneous sources — relational databases, CSV and Excel on the structured side, JSON, XML and YAML in the middle, TXT and Markdown on the unstructured side — and it produces analyst-grade reports rather than chat replies. The repository publishes the model, the training data and the code together, from a group at Renmin University of China and Tsinghua, and is distributed under MIT.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is how much of an analysis can be delegated to a model without handing it the keys to your warehouse. Traditional notebook work is linear and manual, so every new question restarts the loop; an agentic formulation lets the model plan the steps and choose tools. The trade is reproducibility: because the model selects its own sequence of operations, two runs on the same question can differ, which is fine for exploration and wrong for anything that has to be defended. The team is explicit that it is a research artefact, which is the honest framing.</p>
+<h2>Architecture</h2>
+<p>The system is a language model specialised on data-science trajectories rather than a library of analysis functions with an LLM bolted on. During the run it plans across the pipeline stages, issuing data-loading, analysis, modelling and plotting operations against the connected sources, then composing the findings into a report. Breadth of source support is architectural: structured connectors for databases and spreadsheets sit beside parsers for semi-structured documents and a text path for Markdown and TXT. Because the model, the training data and the code are released together, the same trajectories can be inspected or re-run rather than treated as a black box.</p>
+<h2>Ecosystem Position</h2>
+<p>DeepAnalyze overlaps with the notebook-and-copilot tools in the same territory, but the axis of difference is who picks the next step: Jupyter with an assistant still runs cells the analyst selected, while DeepAnalyze plans the sequence itself. It competes with the general data-agent frameworks — CrewAI and AutoGen configured with pandas and plotting tools — which can do the same job with more control and more assembly. Compared with Kaggle-style solution code, it is less reproducible but far faster to a first draft. It complements rather than replaces the orchestration entries in content/tools/orchestration such as dspy, because that is where you would tune the prompts and evaluation around it.</p>
+<h2>Getting Started</h2>
+<p>The repository is a research release rather than a packaged CLI, so the honest first step is to pull the code and the released model and read the pipeline definition:</p>
+<pre><code class="language-bash">git clone https://github.com/ruc-datalab/DeepAnalyze.git
+cd DeepAnalyze
+pip install -r requirements.txt
+</code></pre>
+<p>The README also links a live demo and a project page, which is the faster way to see the report format before you commit hardware to it.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Exploratory analysis on a fresh dataset: point it at a CSV and a question, and get a written narrative with charts rather than an empty notebook.</li>
+<li>Cross-source research: combine a Postgres schema, an Excel export and a set of Markdown notes in one investigation and let the agent reconcile them.</li>
+<li>Reproducible-teaching aid: study the released trajectories to see how a data-science plan is decomposed, which is useful when building your own agent harness.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>MIT license with the model, training data and code released together, which is rare for an agentic research system and makes the trajectories inspectable.</li>
+<li>Genuine breadth of input types in one system, from relational databases and spreadsheets through to semi-structured and plain-text documents.</li>
+<li>Produces a report artefact, so the output is shareable rather than a chat transcript you have to convert yourself.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Non-determinism is inherent: the model chooses its own analysis sequence, so a number in the report is not guaranteed to reappear on a second run and there is no seed-level determinism knob. The MIT licence covers the code, not the compute or the model weights' fitness for a production decision, and hardware requirements for a 9B-class model are not spelled out in the excerpt. This is university research output at roughly 4.6k stars, so issue handling, release cadence and API stability should not be assumed. It has no service contract, no auth, and no multi-user story — it is something you run, not something you deploy.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an agent-systems phase entry that is really a model-plus-harness hybrid, sitting closer to content/projects/model-layer work than to a general agent framework. Read it beside the other data-and-retrieval entries such as duckdb and polars for the execution substrate it drives, and against the framework entries in content/projects/frameworks such as CrewAI if you are building the same capability with explicit control. Its natural upstream is the ingestion layer — docling, trafilatura — for the unstructured sources it claims to read.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/ruc-datalab/DeepAnalyze" rel="noopener noreferrer nofollow" target="_blank">GitHub — ruc-datalab/DeepAnalyze</a></li>
+<li><a href="https://ruc-deepanalyze.github.io" rel="noopener noreferrer nofollow" target="_blank">Project page — ruc-deepanalyze.github.io</a></li>
+<li><a href="https://github.com/ruc-datalab/DeepAnalyze" rel="noopener noreferrer nofollow" target="_blank">Tooling and model download links in the README</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

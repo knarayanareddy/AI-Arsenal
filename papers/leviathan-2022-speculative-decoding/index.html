@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fast Inference from Transformers via Speculative Decoding · AI Arsenal</title>
+    <meta name="description" content="Showed a small draft model's guesses can be verified in parallel by the full model with zero change to the output distribution, meaning production inference engines should implement speculative decodi" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/leviathan-2022-speculative-decoding/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fast Inference from Transformers via Speculative Decoding · AI Arsenal">
+    <meta property="og:description" content="Showed a small draft model's guesses can be verified in parallel by the full model with zero change to the output distribution, meaning production inference engines should implement speculative decodi">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/leviathan-2022-speculative-decoding/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Fast Inference from Transformers via Speculative Decoding · AI Arsenal">
+    <meta name="twitter:description" content="Showed a small draft model's guesses can be verified in parallel by the full model with zero change to the output distribution, meaning production inference engines should implement speculative decodi">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Fast Inference from Transformers via Speculative Decoding · AI Arsenal","description":"Showed a small draft model's guesses can be verified in parallel by the full model with zero change to the output distribution, meaning production inference engines should implement speculative decodi","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/leviathan-2022-speculative-decoding/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Fast Inference from Transformers via Speculative Decoding</h1><p class="ssg-lede">Showed a small draft model's guesses can be verified in parallel by the full model with zero change to the output distribution, meaning production inference engines should implement speculative decodi</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper showed that a small, fast "approximation" (draft) model can propose several candidate tokens ahead, which the larger target model then verifies in a single parallel forward pass, accepting correct guesses and only falling back to standard autoregressive generation on mismatches — producing 2-3x speedups in generation latency while provably preserving the target model's exact output distribution, not an approximation of it. This remains current, standard practice: speculative decoding is implemented directly in every major inference engine in this catalog (vLLM, SGLang, TGI, llama.cpp), making this one of the most production-validated techniques covered anywhere in this vertical.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Speculative decoding is a default latency-reduction technique in production LLM serving, and understanding the draft-then-verify mechanism this paper establishes is directly relevant whenever you're configuring or debugging inference performance in any of this catalog's inference-engine tools and projects.</li>
+<li><code>practical_applicability: high</code> is non-inflated here: this technique is implemented and actively used across all four major inference engines cataloged in this vertical, not a theoretical curiosity — it is closer to "already built into the tools you're using" than "a technique you'd implement yourself," but understanding why it works is what lets you reason about when it helps and when it doesn't (see Limitations).</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Standard autoregressive generation produces exactly one token per forward pass through the full model, making generation latency proportional to output length regardless of how much spare compute capacity the hardware has per step. This paper's contribution is a mathematically exact method for using a smaller, faster draft model to propose multiple tokens speculatively, then verifying all of them in a single parallel forward pass of the full target model — using a rejection-sampling-based acceptance rule specifically constructed so that the final output distribution is provably identical to what standard autoregressive sampling from the target model alone would have produced (paper Section 2). In engineering terms: this means speculative decoding is a "free" speedup with no approximation or quality tradeoff when correctly implemented — the only cost is running the small draft model, which is far cheaper than the large target model, and if the draft model's guesses are wrong, you fall back to normal per-token generation with no correctness penalty.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Reported approximately 2-3x speedups on a T5-XXL model using a much smaller approximation model within the same architecture family (2022) — the paper's own headline efficiency measurement</li>
+<li>Speedup is empirically dependent on how well the small draft model's predictions align with the larger target model's — the paper's own analysis shows the technique's benefit scales with "speculation accuracy," a property that varies by task and model pairing rather than being a fixed constant (2022)</li>
+<li>A concurrent, independently developed paper (Chen et al., 2023, DeepMind, "Accelerating Large Language Model Decoding with Speculative Sampling") demonstrated a very similar approach with 2-2.5x speedups on a 70B-parameter Chinchilla model — the two papers' authors later acknowledged each other's work as an independent, simultaneous discovery of essentially the same core idea, a notable case of convergent innovation on solving inference latency</li>
+</ul>
+<h2>Methodology</h2>
+<p>At each decoding step, the draft model autoregressively generates a short sequence of <code>gamma</code> candidate tokens (a tunable parameter). The target model then processes the original context plus all <code>gamma</code> candidate tokens in a single forward pass, computing what its own probability distribution would have been at each of those positions. A rejection-sampling rule compares the draft model's proposal probabilities against the target model's actual probabilities: candidate tokens are accepted sequentially until the first point of disagreement, at which point the target model's own distribution (corrected for the rejection) is used to sample the next token directly, and everything after that point is discarded and re-attempted in the next round (paper Section 2, algorithm box). Because this acceptance/rejection procedure is constructed so that accepted tokens are distributed exactly as they would be under standard autoregressive sampling from the target model, the final output is provably identical in distribution to standard generation — not an approximation, which is the paper's key mathematical contribution beyond the general "draft small, verify large" idea itself (which several papers explored in various forms around the same time).</p>
+<h2>Practical Applicability</h2>
+<p>If you are serving an LLM in production and generation latency matters, this paper's technique is why every major inference engine in this catalog supports speculative decoding as a configuration option — enabling it (with an appropriately chosen, well-aligned draft model) is one of the most reliable "free" latency wins available, since it changes nothing about the model's output distribution. If you are choosing a draft model for your target model, this paper's own analysis of "speculation accuracy" is the reason draft-model choice matters: a draft model that rarely agrees with the target model's predictions will provide little to no speedup, since most of its candidate tokens get rejected and regenerated normally — this is the practical tuning knob engineers actually need to reason about, not the underlying algorithm itself (which is already implemented for you).</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The technique's speedup is fundamentally bounded by how well-aligned the draft and target models are — the paper's own framing already acknowledges this is task- and pairing-dependent, and subsequent production experience has borne this out: a poorly chosen draft model provides negligible or even negative speedup once its own inference cost is accounted for, so draft-model selection is a real engineering decision with no universally correct default. The technique adds system complexity: production serving systems must maintain and route through both a draft and a target model, which the original paper's academic framing does not have to address but which later production-focused follow-up work (e.g. speculative decoding integration papers for vLLM-style serving systems) explicitly grapples with, including memory and compute pressure from running two models simultaneously. No known failed-replication challenge to the paper's core theoretical guarantee (distribution-preserving acceptance) exists, since that guarantee is a mathematical proof, not an empirical claim subject to replication failure — the open questions in the field are about deployment engineering (draft model selection, batching interactions, tree-based multi-candidate extensions like Medusa) rather than about whether the original claim holds.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Speculative decoding as described in this paper (and the concurrent, independently-developed Chen et al. 2023 DeepMind paper) has been reproduced and integrated into every major production LLM inference engine: vLLM, SGLang, Hugging Face's Text Generation Inference, and llama.cpp all implement it directly, constituting an extensive, ongoing, real-world validation far beyond the original paper's own T5-XXL benchmark. Significant follow-up work extends the core idea with tree-based multi-candidate verification (Medusa, using multiple decoding heads instead of a separate draft model) and production-serving-specific optimizations (batched speculative decoding integrated into serving systems like vLLM, addressing interactions between speculation and request batching that the original single-request academic setting did not need to consider).</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper builds on <code>vaswani-2017-attention</code> (foundational/) — both the draft and target models are Transformer-based, and the parallel verification step relies on the same parallelizable computation that architecture enables. It is directly implemented in four inference-engine entries in this catalog: <code>vllm</code>, <code>sglang</code>, <code>text-generation-inference</code>, and <code>llama-cpp</code> (all in <code>content/projects/inference-engines/</code>), reflected in <code>implemented_in</code> above — this is one of the most concretely, verifiably "implemented in the catalog" research entries in this entire vertical, since the technique's production adoption is directly checkable in each of those tools' own documentation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2211.17192" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2211.17192" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://proceedings.mlr.press/v202/leviathan23a.html" rel="noopener noreferrer nofollow" target="_blank">Venue Proceedings</a></li>
+<li><a href="https://paperswithcode.com/paper/fast-inference-from-transformers-via" rel="noopener noreferrer nofollow" target="_blank">Papers With Code</a></li>
+<li><a href="https://sifal.social/posts/Speculative-Decoding-Making-Language-Models-Generate-Faster-Without-Losing-Their-Minds/" rel="noopener noreferrer nofollow" target="_blank">Key Reproduction / Analysis</a> — analysis covering both this paper and the concurrent, independently-developed Chen et al. (2023) DeepMind paper, and the production inference engines (vLLM, TensorRT-LLM) that have since integrated the technique</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AdalFlow · AI Arsenal</title>
+    <meta name="description" content="PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/adalflow/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AdalFlow · AI Arsenal">
+    <meta property="og:description" content="PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/adalflow/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AdalFlow · AI Arsenal">
+    <meta name="twitter:description" content="PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AdalFlow · AI Arsenal","description":"PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/adalflow/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AdalFlow</h1><p class="ssg-lede">PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted</p><div class="ssg-body"><h2>Overview</h2>
+<p>AdalFlow positions itself as a PyTorch-shaped library for LM workflows spanning chatbots, RAG and agents. The distinctive idea is that a prompt is a parameter: prompts live as template objects inside components, the whole pipeline is a graph of differentiable operators, and a Trainer plus optimiser can compute a gradient with respect to the prompt text and update it. The README backs this with two named research lines, LLM-AutoDiff and Learn-to-Reason Few-shot In Context Learning, and states that tracing and human-in-the-loop are built in rather than delegated to a third-party service. Retrieval is a first-class component with BM25 and vector stores in the same shape as the model clients, and the project ships the AdaL CLI coding agent as a downstream consumer of the library.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision is how a prompt becomes something you can optimise rather than something you rewrite by hand. Teams that have moved past prompt-guessing usually hit the same wall: the pipeline chains retrieval, reranking and generation, and improving one stage changes the inputs the next stage sees, so end-to-end search over prompt text is the only way to get a real signal. AdalFlow's cost is that you accept its component model. The library is under active but uneven development - the last commit recorded in the metadata trails the newest entries in this batch by months - so you are adopting a research-adjacent codebase rather than a settled one.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Prompts are first-class parameters, so optimisation searches the thing you actually edit rather than a proxy for it.</li>
+<li>Retrieval, reranking and generation share one component shape, which keeps a RAG pipeline readable end to end.</li>
+<li>Human-in-the-loop and tracing ship in the open-source package, so a self-hosted deployment needs no separate observability vendor.</li>
+<li>MIT licensed with published research behind the optimiser design, and a Colab quickstart that runs without local setup.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Components subclass torch.nn.Module, so a pipeline is a forward pass: Generator wraps a model client, Retriever wraps BM25 or a vector index, and SequentialPipeline composes them. The Trainer runs with grad enabled while evaluation runs with autograd disabled, which is what lets a single pipeline object serve both inference and optimisation. Prompt text is a parameter object that a proxy gradient propagates back through, and the optimisers convert that gradient into new prompt candidates before the next training step. Serving sits on top of the same objects rather than beside them, which is why the component that trains is the one exposed over HTTP; tracing hooks into that call path, and the human-in-the-loop gate is a call you place in the chain rather than a separate service.</p>
+<h2>Getting Started</h2>
+<p>The package is on PyPI and the README links a Colab quickstart that needs no local setup beyond that:</p>
+<pre><code class="language-bash">pip install adalflow
+</code></pre>
+<p>Clone the repository and work through the quickstart notebook, or open the linked Colab, which the README points at as the fastest first run.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Prompt optimisation against a labelled set: run the Trainer over a RAG pipeline so the prompt text is updated from measured accuracy rather than rewritten by intuition.</li>
+<li>Provider migration without a rewrite: point the same retrieval-and-generation pipeline at a different model endpoint through configuration and re-run the evaluation harness.</li>
+<li>Approval-gated agent runs: place a human-in-the-loop gate in the component chain so a destructive step waits for a decision, with the same call path captured by tracing.</li>
+</ol>
+<h2>Strengths</h2>
+<p>It competes with DSPy in the auto-optimisation niche, where both try to replace hand-written prompts with search, and with LangChain and LlamaIndex in the component-abstraction niche, where both promise a retriever and a model client behind one interface. What separates it is that those two treat prompts as opaque strings while AdalFlow treats them as parameters with gradients. Compared with content/projects/frameworks entries such as langgraph or crewai, which orchestrate agents, AdalFlow optimises a pipeline and hands the loop to you, so it is an alternative to rather than a replacement for an agent runtime. It complements the serving entries in content/projects/inference-engines by calling whatever endpoint you configure, including a local ollama or llama-cpp server.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The clearest cost is coupling to a specific component model. SequentialPipeline, Generator and Retriever are not interchangeable with the primitives in LangChain or LlamaIndex, so adopting AdalFlow means owning that abstraction rather than interop with it. Prompt optimisation is only as good as the labelled set you can assemble, and the optimiser makes many model calls per candidate, which turns a cheap pipeline into a metered one during a search. Activity is uneven, and a research-driven library at that cadence needs more tolerance for API churn than a settled one. The README's accuracy claims for the auto-differentiation work are the authors' own results, so treat them as reported rather than reproduced.</p>
+<h2>Integration Patterns</h2>
+<p>This is the optimisation-oriented tool in content/tools/dx-and-tooling, distinct from the coding agents in the same phase because it ships a trainer rather than a terminal loop. Its retrieval components connect to the data-and-retrieval phase, where the vector and keyword indexers it wraps are catalogued separately, and it is an alternative to the framework entries in content/projects/frameworks when the question is prompt quality rather than agent topology.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/SylphAI-Inc/AdalFlow" rel="noopener noreferrer nofollow" target="_blank">GitHub — SylphAI-Inc/AdalFlow</a></li>
+<li><a href="https://adalflow.sylph.ai/" rel="noopener noreferrer nofollow" target="_blank">Official docs — adalflow.sylph.ai</a></li>
+<li><a href="https://pypi.org/project/adalflow/" rel="noopener noreferrer nofollow" target="_blank">PyPI package page and version history</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Puts a Trainer, gradient-based prompt optimisers, tracing and a human-in-the-loop gate around your pipeline with no extra service required.</p>
+</div></article></div>
+  </body>
+</html>

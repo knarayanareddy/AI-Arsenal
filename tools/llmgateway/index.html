@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Gateway · AI Arsenal</title>
+    <meta name="description" content="Route, manage, and analyze your LLM requests across multiple providers with a unified API interface" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/llmgateway/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LLM Gateway · AI Arsenal">
+    <meta property="og:description" content="Route, manage, and analyze your LLM requests across multiple providers with a unified API interface">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/llmgateway/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LLM Gateway · AI Arsenal">
+    <meta name="twitter:description" content="Route, manage, and analyze your LLM requests across multiple providers with a unified API interface">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LLM Gateway · AI Arsenal","description":"Route, manage, and analyze your LLM requests across multiple providers with a unified API interface","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/llmgateway/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LLM Gateway</h1><p class="ssg-lede">Route, manage, and analyze your LLM requests across multiple providers with a unified API interface</p><div class="ssg-body"><h2>Overview</h2>
+<p>Architecturally, the gateway acts as a centralized ingress controller for generative AI traffic. It handles connection pooling, request validation, payload normalization, and API key decryption at the boundary layer. Requests are dynamically routed to target model backends based on configurable policies, token quotas, and availability metrics, minimizing application-level orchestration complexity.</p>
+<p>Beyond basic proxying, LLM Gateway incorporates operational primitives critical for production AI systems. It maintains stateful tracking of token consumption, enforces sliding-window rate limits, records latency metrics per upstream target, and provides standard hooks for request/response payload inspection to support guardrails and compliance auditing.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>LLM Gateway provides a lightweight, pure TypeScript alternative to heavy Python-based proxy gateways. For teams operating predominantly within Node.js, Next.js, or TypeScript microservice environments, it eliminates the operational overhead of managing Python virtual environments or inter-process communication wrappers while keeping the proxy codebase easily extensible.</p>
+<p>The gateway decouples vendor-specific routing from business logic. By exposing OpenAI-compatible endpoints, existing applications utilizing standard OpenAI client libraries can switch upstream targets—such as redirecting traffic from GPT-4o to Anthropic Claude 3.5 Sonnet or a self-hosted vLLM cluster—via configuration changes without requiring code modifications or redeployments.</p>
+<p>Integrated observability and key management prevent API credential leakage and reduce blast radius. Upstream provider keys remain sealed inside the proxy deployment; downstream services authenticate using scoped gateway tokens that enforce tenant-level rate limits, token budgets, and granular permission boundaries.</p>
+<h2>Key Features</h2>
+<p>Unified API Abstraction: Normalizes OpenAI, Anthropic, and generic OpenAI-compatible APIs into a singular, predictable interface for both standard synchronous JSON completions and Server-Sent Events (SSE) streaming.</p>
+<p>Dynamic Routing and Provider Failover: Configurable health-check monitoring and fallback policies that automatically re-route requests to secondary endpoints upon encountering upstream 5xx errors, timeouts, or 429 rate-limit responses.</p>
+<p>Token Budgeting and Rate Limiting: Redis-backed sliding-window rate limiters that enforce per-tenant, per-model request counts and cumulative token usage thresholds to prevent runaway infrastructure spending.</p>
+<p>Telemetry and Request Logging: Structured logging of incoming prompts, completion tokens, round-trip latency, and upstream costs to PostgreSQL or log aggregators for real-time cost attribution and debugging.</p>
+<p>API Key Management and Isolation: Encrypted storage of multi-provider credentials, mapping incoming downstream gateway bearer tokens to authorized upstream API keys.</p>
+<h2>Architecture / How It Works</h2>
+<p>LLM Gateway by theopenco is a open-source reverse proxy and management layer designed to unify interactions across diverse Large Language Model (LLM) providers such as OpenAI, Anthropic, and open-source inference backends. Built in TypeScript, it translates disparate upstream REST and streaming SSE payloads into a standardized request-response contract, shielding downstream application microservices from provider-specific SDK revisions and protocol drift.</p>
+<h2>Getting Started</h2>
+<p>LLM Gateway is developed at https://github.com/theopenco/llmgateway. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving &amp; Deployment tooling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: work that hinges on unified API Abstraction — Normalizes OpenAI, Anthropic, and generic OpenAI-compatible APIs into a singular, predictable interface for both standard synchronous JSON completions and Server-Sent Events (SSE) streaming.</li>
+<li><strong>Scenario</strong>: work that hinges on dynamic Routing and Provider Failover — Configurable health-check monitoring and fallback policies that automatically re-route requests to secondary endpoints upon encountering upstream 5xx errors, timeouts, or 429 rate-limit responses.</li>
+<li><strong>Scenario</strong>: work that hinges on token Budgeting and Rate Limiting — Redis-backed sliding-window rate limiters that enforce per-tenant, per-model request counts and cumulative token usage thresholds to prevent runaway infrastructure spending.</li>
+<li><strong>Scenario</strong>: work that hinges on telemetry and Request Logging — Structured logging of incoming prompts, completion tokens, round-trip latency, and upstream costs to PostgreSQL or log aggregators for real-time cost attribution and debugging.</li>
+</ol>
+<h2>Strengths</h2>
+<p>On the recorded stack (typescript), the concrete case for adopting it is:</p>
+<p>Provides a clean TypeScript-native abstraction layer for normalizing multi-provider LLM calls, handling rate limits, API key rotation, and telemetry overhead without cloud vendor lock-in.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Runtime Overhead: As a Node.js/TypeScript network proxy, request serialization, JSON parsing, and stateful Redis synchronization introduce a non-zero latency penalty per request compared to bare C++ or Rust network proxies.</p>
+<p>License Ambiguity: The repository contains a NOASSERTION license classification, requiring legal validation before embedding or redistributing the software within commercial enterprise infrastructure.</p>
+<p>Evolving Upstream Standard Support: As provider features rapidly diverge (such as complex structured outputs, parallel tool calls, and prompt caching flags), the abstraction layer may lag behind bleeding-edge native provider SDK capabilities.</p>
+<h2>Integration Patterns</h2>
+<p>LLM Gateway sits at the Serving &amp; Deployment layer of an AI stack, where its primary job is to production-serving. It exposes its native API/SDK surface for wiring into surrounding systems, and the implementation is primarily typescript.</p>
+<p>Ecosystem ties recorded on this entry: openai, anthropic.</p>
+<p>Pair it with the alternatives and dependencies recorded on this entry when composing a full stack; LLM Gateway's own best-fit and avoid-fit conditions are stated under Use Cases and Limitations above.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/theopenco/llmgateway" rel="noopener noreferrer nofollow" target="_blank">LLM Gateway</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>LLM Gateway has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-22 and last reviewed 2026-11-22; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.</p>
+</div></article></div>
+  </body>
+</html>

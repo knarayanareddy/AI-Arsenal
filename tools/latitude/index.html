@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latitude · AI Arsenal</title>
+    <meta name="description" content="Agent observability workspace that finds behavior signals in sessions and turns them into evals" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/latitude/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Latitude · AI Arsenal">
+    <meta property="og:description" content="Agent observability workspace that finds behavior signals in sessions and turns them into evals">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/latitude/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Latitude · AI Arsenal">
+    <meta name="twitter:description" content="Agent observability workspace that finds behavior signals in sessions and turns them into evals">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Latitude · AI Arsenal","description":"Agent observability workspace that finds behavior signals in sessions and turns them into evals","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/latitude/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Latitude</h1><p class="ssg-lede">Agent observability workspace that finds behavior signals in sessions and turns them into evals</p><div class="ssg-body"><h2>Overview</h2>
+<p>Latitude is an observability and evaluation workspace for AI agents. It analyzes completed conversations to discover behavior patterns, lets teams define custom signals and turns issues into versioned evals and regression tests. Coding agents can be dispatched with trace context or connected to the workspace through an MCP server.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Dashboards show metrics you defined in advance, while many agent failures appear only when someone reads sessions. Latitude focuses on extracting behavioral signals from real sessions and turning them into reusable tests, which closes the loop from production observation to evaluation.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Session analysis that extracts topics, events and behavior patterns.</li>
+<li>Custom signals for failure modes, policies and quality checks.</li>
+<li>Versioned evals and regression tests built from issues.</li>
+<li>Agent dispatch to Claude Code or Cursor with trace context and deep links.</li>
+<li>Search with semantic, exact-text and metadata filters plus MCP access.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Instrumented agents send traces through OpenTelemetry-compatible telemetry or SDK integrations. Latitude stores sessions and indexes them for search and semantic analysis. Signal definitions run over matching sessions and cluster failures into issues; each issue can be promoted into an eval dataset. Agent dispatch packages the issue, sample traces and a link for a coding agent to work on, while the MCP server exposes workspace operations to supported editors.</p>
+<h2>Getting Started</h2>
+<p>Create a Latitude workspace and project, then instrument one agent using the documented telemetry setup or the OpenTelemetry endpoint. Send a few test sessions, define a simple signal and confirm that matching sessions surface. Once one signal is useful, connect a coding agent through MCP or dispatch a test issue and inspect the eval it produces.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Reviewing support-agent sessions for repeated policy breaks and converting them into eval cases.</li>
+<li>Searching production traces for a customer phrase and inspecting the tool calls around it.</li>
+<li>Having a coding agent investigate a flagged session with the relevant traces attached.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Signal discovery and eval creation are tightly connected instead of living in separate tools.</li>
+<li>Agent dispatch and MCP support fit teams already using coding agents for maintenance.</li>
+<li>Free Starter tier with 20K credits and unlimited seats lets a small team test the workflow.</li>
+<li>Open-source repository gives teams a path to inspect the implementation.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Pricing is credit-based, and a heavy trace or analysis workload can consume the monthly allowance quickly; extra credits are sold separately. The platform is younger than established APM and tracing vendors, so evaluate its retention, export and support commitments carefully. The open-source repository is LGPL-3.0, which may require legal review before embedding or modifying the code. Latitude is centered on conversation and agent-quality signals rather than general infrastructure monitoring, and it does not replace model-provider logging or safety filters.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Send production traces with feature and prompt-version metadata so signals can be sliced by release.</li>
+<li>Define one high-value signal first, such as an off-policy action or incomplete resolution, and review output before adding more.</li>
+<li>Promote confirmed failures into datasets used by CI evaluation runs.</li>
+<li>Connect Latitude MCP to a coding agent so fixes start from the exact trace instead of a vague bug report.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://latitude.so/pricing" rel="noopener noreferrer nofollow" target="_blank">Latitude pricing</a></li>
+<li><a href="https://docs.latitude.so" rel="noopener noreferrer nofollow" target="_blank">Latitude documentation</a></li>
+<li><a href="https://github.com/latitude-dev/latitude-llm" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Latitude publishes a free starter tier, paid credit plans and an LGPL-3.0 repository. This review uses official pages and the repository license only. No independent benchmark or production deployment was verified.</p>
+</div></article></div>
+  </body>
+</html>

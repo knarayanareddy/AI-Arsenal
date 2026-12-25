@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLaMA: Open and Efficient Foundation Language Models · AI Arsenal</title>
+    <meta name="description" content="Trained 7B–65B models on public data only, overtraining far past Chinchilla-optimal to optimize inference cost rather than training cost — LLaMA-13B beat GPT-3-175B, and the weights' release ignited t" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/touvron-2023-llama/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LLaMA: Open and Efficient Foundation Language Models · AI Arsenal">
+    <meta property="og:description" content="Trained 7B–65B models on public data only, overtraining far past Chinchilla-optimal to optimize inference cost rather than training cost — LLaMA-13B beat GPT-3-175B, and the weights' release ignited t">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/touvron-2023-llama/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LLaMA: Open and Efficient Foundation Language Models · AI Arsenal">
+    <meta name="twitter:description" content="Trained 7B–65B models on public data only, overtraining far past Chinchilla-optimal to optimize inference cost rather than training cost — LLaMA-13B beat GPT-3-175B, and the weights' release ignited t">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LLaMA: Open and Efficient Foundation Language Models · AI Arsenal","description":"Trained 7B–65B models on public data only, overtraining far past Chinchilla-optimal to optimize inference cost rather than training cost — LLaMA-13B beat GPT-3-175B, and the weights' release ignited t","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/touvron-2023-llama/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LLaMA: Open and Efficient Foundation Language Models</h1><p class="ssg-lede">Trained 7B–65B models on public data only, overtraining far past Chinchilla-optimal to optimize inference cost rather than training cost — LLaMA-13B beat GPT-3-175B, and the weights' release ignited t</p><div class="ssg-body"><h2>Overview</h2>
+<p>Chinchilla told the field how to allocate a <em>training</em> budget optimally; LLaMA pointed out that's the wrong objective if you'll serve the model billions of times. Meta trained 7B–65B models on 1–1.4T tokens of exclusively public data — several times past training-optimal — because a smaller model trained longer is cheaper at inference forever. LLaMA-13B outperforming GPT-3-175B validated the bet, and the weights (leaked, then embraced) seeded fine-tunes, llama.cpp, and effectively the entire self-hosted LLM ecosystem.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>The overtrain-for-inference logic is now the default economics of every model trained for deployment — reading LLaMA against <code>hoffmann-2022-chinchilla</code> is the cleanest way to internalize the training-cost/serving-cost distinction</li>
+<li>Its architecture bundle (RoPE positional encoding, SwiGLU activations, RMSNorm pre-normalization) became the open-model reference design, and its public-data-only recipe is why reproducible open training pipelines exist at all</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>A deliberately conservative architecture assembled from proven components, trained on a documented mixture of CommonCrawl, C4, GitHub, Wikipedia, books, arXiv, and StackExchange — no proprietary data — at token counts (1T–1.4T) chosen by inference-aware rather than training-optimal reasoning. The contribution is the demonstrated trade: at 7–65B scale, quality competitive with much larger closed models, in a form factor individuals can run.</p>
+<h2>Key Results</h2>
+<ul>
+<li>LLaMA-13B outperforms GPT-3-175B on most zero/few-shot benchmarks at ~13× fewer parameters; LLaMA-65B is competitive with Chinchilla-70B and PaLM-540B (2023)</li>
+<li>Loss still improving at 1.4T tokens at all scales — direct evidence that Chinchilla-optimal stopping leaves deployable quality on the table (2023)</li>
+<li>Full training-data transparency enabled independent replication (RedPajama reproduced the corpus; OpenLLaMA the models) (2023)</li>
+</ul>
+<h2>Methodology</h2>
+<p>Decoder-only transformers (RoPE, SwiGLU, RMSNorm, no biases) trained with AdamW on a documented public-data mixture; evaluation across 20+ zero/few-shot benchmarks against GPT-3, Gopher, Chinchilla, and PaLM; efficiency accounting in GPU-hours and inference cost framing the token-budget choice.</p>
+<h2>Practical Applicability</h2>
+<p>The paper's reasoning is directly reusable whenever you choose or train a model for production: amortize training against lifetime inference, which favors smaller-heavily-trained models — the logic behind every subsequent "small but overtrained" release (Llama-2/3, Mistral, Qwen, Gemma). Its architecture choices are what llama.cpp, vLLM kernels, and most fine-tuning tooling are optimized around, so understanding them is background for practically all self-hosted work.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The original release was research-license, non-commercial — openness arrived fully only with Llama-2 — and "public data" did not mean uncontroversial data (books3 litigation followed). Base models only, no instruction tuning (Alpaca et al. filled the gap within weeks), 2K context, English-dominant, and no MQA/GQA (13B–65B use plain multi-head attention, making them KV-cache-heavy by modern standards). All addressed in successors.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Among the most-reproduced training recipes ever: RedPajama rebuilt the dataset, OpenLLaMA retrained the models, and the fine-tune explosion (Alpaca, Vicuna) plus llama.cpp/GGUF quantization built the self-hosting stack on its weights. Succeeded by <code>touvron-2023-llama2</code> (commercial license, GQA, RLHF chat variants) and Llama-3, with the overtraining philosophy pushed further each generation.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The inference-aware correction to <code>hoffmann-2022-chinchilla</code> and predecessor of <code>touvron-2023-llama2</code> (foundational/); its architecture bundle links to <code>su-2021-rope</code> (architectures/), and its ecosystem effect underlies most entries in projects/llms/ and the self-hosting guidance in tools/serving-and-deployment/.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2302.13971" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2302.13971" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/meta-llama/llama" rel="noopener noreferrer nofollow" target="_blank">Code</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

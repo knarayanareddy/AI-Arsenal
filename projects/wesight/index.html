@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>wesight · AI Arsenal</title>
+    <meta name="description" content="Electron control console for local coding agents, with one-click setup, model routing, IM channels and per-task runtime metrics" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/wesight/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="wesight · AI Arsenal">
+    <meta property="og:description" content="Electron control console for local coding agents, with one-click setup, model routing, IM channels and per-task runtime metrics">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/wesight/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="wesight · AI Arsenal">
+    <meta name="twitter:description" content="Electron control console for local coding agents, with one-click setup, model routing, IM channels and per-task runtime metrics">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"wesight · AI Arsenal","description":"Electron control console for local coding agents, with one-click setup, model routing, IM channels and per-task runtime metrics","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/wesight/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>wesight</h1><p class="ssg-lede">Electron control console for local coding agents, with one-click setup, model routing, IM channels and per-task runtime metrics</p><div class="ssg-body"><h2>Overview</h2>
+<p>WeSight is an Electron and React desktop application that acts as a control console for the coding agents already on your machine. It installs or detects Claude Code, Codex, Kimi Code, OpenClaw, Hermes Agent, OpenCode, Qwen Code, DeepSeek-TUI and its own built-in runtime, then exposes a Cowork chat surface with tool panels, slash commands, file diffs and permission prompts. Beyond chat it adds engine and model configuration per agent, IM channel delivery (Feishu and others) with per-engine settings, a runtime dashboard tracking engine, model, token usage, TTFT, TPS, tool latency, steps, status and duration, a unified file workspace, SkillHub skills, scheduled tasks, memory, and a desktop companion. Releases are signed and notarized on macOS.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring problem is that a coding agent's operating parameters live in half a dozen places: install in one, model routing in another, permissions in a config file, cost nowhere at all. WeSight's contribution is the aggregation layer with measurement: the same dashboard that shows you which engine ran a task also shows what it cost and how long each tool call took, which is the data you need to decide whether the agent is worth keeping. The cost is that it is another Electron process in your stack and it supervises rather than replaces the agents.</p>
+<h2>Architecture</h2>
+<p>The Electron main process manages installed agent binaries and spawns them as child processes, streaming their output into the renderer. The Cowork chat surface renders tool calls and diffs and mediates permission prompts before an action executes. Engine configuration maps each detected agent to a provider and model, and IM channels are bridged per engine so a task can be dispatched and results delivered to Feishu. The runtime dashboard is fed by per-run telemetry (engine, model, tokens, TTFT, TPS, tool latency, step count, status, duration) emitted by those processes. A file workspace, skill system from SkillHub, scheduler and memory layer sit alongside the chat surface.</p>
+<h2>Ecosystem Position</h2>
+<p>WeSight overlaps with AionUi, which is also an Electron supervisor for CLI coding agents, and with WeSight's own list of hosts. Where AionUi's emphasis is document assistants plus a broad adapter surface, WeSight's is metrics and model routing, so the two are genuine alternatives rather than duplicates. Compared with content/projects/frameworks entries such as LangGraph, it is a desktop product rather than a library, and compared with the terminal coding agents in content/projects/agent-systems it wraps rather than competes: it gains value precisely when you run more than one. Model routing overlaps with the gateway entries in other phases, and local model serving connects to content/projects/inference-engines if you point an engine at Ollama.</p>
+<h2>Getting Started</h2>
+<p>Download the signed macOS (Apple Silicon or Intel) or Windows x64 build from Releases and launch it:</p>
+<pre><code class="language-bash"># after installing the .dmg or running the Windows installer
+wesight
+# then: install or reuse Claude Code, Codex, OpenCode, Hermes Agent, etc. from the Agent Engines panel
+</code></pre>
+<p>Configure a provider and model per engine, then use the Cowork chat surface or connect an IM channel.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>One console for many agents: install, configure and switch between Claude Code, Codex, OpenCode and Hermes Agent without touching their own configs.</li>
+<li>Cost and latency attribution: read token usage, TTFT, TPS and tool latency per task and decide which engine to use for which kind of work.</li>
+<li>Channel-delivered agent work: send a task from Feishu with per-engine routing and get results back in the channel.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Metric depth that most wrappers skip: TTFT, TPS, tool latency, steps and duration per task, not just token counts.</li>
+<li>Installs or detects nine agents including Hermes, OpenClaw and DeepSeek-TUI, so it fits an existing heterogeneous setup.</li>
+<li>Unified file workspace with diffs and permission prompts in the chat surface rather than only in a terminal.</li>
+<li>Signed and notarized macOS builds plus a Windows installer, which is unusual for a young Electron project.</li>
+</ul>
+<h2>Limitations</h2>
+<p>macOS and Windows only in the public releases, so there is no Linux path. Being an Electron supervisor means another process and another memory footprint between you and the agent, and it sees every prompt and every token your agents handle. Roughly 11 open issues on a 900-star project with frequent commits suggests active but thinly staffed development, and a roadmap is published rather than a stability record. SkillHub and scheduled tasks add dependency surfaces whose supply chain you have to consider. Built-in agent runtime coverage is a nice-to-have but not the strength here; the strength is supervision of agents you install yourself.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the metrics-and-routing desktop console in content/projects/agent-systems, and the closest sibling to AionUi in the same phase: both are Electron supervisors for CLI agents, and the difference is that WeSight invests in telemetry and per-engine model routing while AionUi invests in document assistants and adapter breadth. It also sits alongside WeSight's own host list (Hermes, OpenClaw, Codex, Claude Code), so it is complementary to those agents rather than a rival. The observability angle overlaps with the telemetry and tracing tooling in other phases, which is where you would go for production-grade metrics beyond a desktop dashboard; for model serving underneath it, content/projects/inference-engines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/freestylefly/wesight" rel="noopener noreferrer nofollow" target="_blank">GitHub — freestylefly/wesight</a></li>
+<li><a href="https://wesight.ai/" rel="noopener noreferrer nofollow" target="_blank">Project site — wesight.ai</a></li>
+<li><a href="https://github.com/freestylefly/wesight/releases/latest" rel="noopener noreferrer nofollow" target="_blank">Releases — latest build</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

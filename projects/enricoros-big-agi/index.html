@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>big-AGI · AI Arsenal</title>
+    <meta name="description" content="Browser-and-server AI workbench bundling multi-provider chat, personas, image generation, voice, and sandboxed code execution behind one local interface" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/enricoros-big-agi/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="big-AGI · AI Arsenal">
+    <meta property="og:description" content="Browser-and-server AI workbench bundling multi-provider chat, personas, image generation, voice, and sandboxed code execution behind one local interface">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/enricoros-big-agi/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="big-AGI · AI Arsenal">
+    <meta name="twitter:description" content="Browser-and-server AI workbench bundling multi-provider chat, personas, image generation, voice, and sandboxed code execution behind one local interface">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"big-AGI · AI Arsenal","description":"Browser-and-server AI workbench bundling multi-provider chat, personas, image generation, voice, and sandboxed code execution behind one local interface","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/enricoros-big-agi/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>big-AGI</h1><p class="ssg-lede">Browser-and-server AI workbench bundling multi-provider chat, personas, image generation, voice, and sandboxed code execution behind one local interface</p><div class="ssg-body"><h2>Overview</h2>
+<p>big-AGI is a TypeScript web application that can be run as a static site, a Node server, or Docker container, giving a single graphical interface over many commercial model providers. It supports multiple personas per conversation so you can hold divergent threads on one task, and its Beam feature renders responses from several models concurrently in aligned columns for direct comparison. On top of chat it adds text-to-image generation, text-to-speech and speech input, PDF import, code highlighting with a sandboxed execution path, and a preset system for saving and sharing prompt configurations. Provider keys are stored locally and can be supplied through an environment proxy for shared deployments.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision this tool resolves is provider fragmentation during model selection. Comparing vendors normally means four browser tabs, four copies of the prompt, and a mental model of which answer came from where. big-AGI makes the comparison the primary interaction, so prompt engineering and model routing decisions happen in one screen with aligned output. It also removes the aggregator problem: a hosted multi-model chat product sees every prompt and every key, whereas a self-hosted build keeps credentials and conversation history on infrastructure you already trust and pay for.</p>
+<h2>Architecture</h2>
+<p>The client is a Vite and React application in TypeScript that talks to each provider through its own adapter module, normalizing streaming, tool calls, and multimodal parts behind a common internal message shape. A React context store holds the conversation, provider configuration, personas, and presets, and a Node Express layer serves the built assets and can inject provider keys from server-side environment variables so the browser never sees them. Code execution runs in a sandboxed iframe or worker rather than on the host, and document import goes through a PDF parsing step in the browser. Deployment is a single container with a configurable base URL, and optional server-side proxying keeps CORS and key handling out of the client bundle.</p>
+<h2>Ecosystem Position</h2>
+<p>big-AGI overlaps with Open WebUI and LibreChat, the other self-hostable chat front ends, and it competes with them on breadth of modalities rather than on model-serving capability, since none of the three runs weights itself. Compared to Open WebUI it is lighter and more focused on multi-model comparison, while LibreChat leans harder into a configurable agent and RAG feature set. It is a rather than an alternative to the inference-engine entries: a local model served by Ollama or llama.cpp can be pointed at from the same interface, which is the usual pairing. It complements the observability phase poorly, since there is no tracing layer, so a production deployment needs one bolted on separately.</p>
+<h2>Getting Started</h2>
+<p>Run it locally with Node, or use the published container image:</p>
+<pre><code class="language-bash">git clone https://github.com/enricoros/big-AGI.git &amp;&amp; cd big-AGI
+npm install
+npm run dev            # dev server with hot reload on http://localhost:5173
+</code></pre>
+<pre><code class="language-bash"># production build and container run with server-side provider keys
+npm run build
+docker run -p 3000:3000 -e OPENAI_API_KEY=sk-... ghcr.io/enricoros/big-agi:latest
+</code></pre>
+<p>Provider keys can also be entered in the app's settings panel, which stores them in local browser storage.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Model selection work, where Beam mode shows the same prompt answered by several vendors side by side before you commit to one.</li>
+<li>Multi-modal prototyping, pairing text-to-image, voice input, and document import in one workspace instead of three separate tools.</li>
+<li>A self-hosted internal chat front end for a small team that wants provider keys on their own infrastructure without building a UI.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Genuine parallel multi-model comparison, which is unusual outside hosted products and directly speeds up vendor selection.</li>
+<li>MIT licensing and a simple container deployment, so self-hosting has no per-seat cost or vendor lock-in.</li>
+<li>Broad modality coverage in one client, including image generation, speech, PDF import, and sandboxed code execution.</li>
+<li>Server-side key injection, so a shared deployment can proxy provider calls without exposing credentials to the browser.</li>
+</ul>
+<h2>Limitations</h2>
+<p>This is a single-maintainer-led product moving quickly, so expect breaking interface changes, limited enterprise controls, and no SSO, RBAC, audit log, or data-retention policy out of the box. It holds no evaluation or tracing layer, so prompt-level debugging in production is manual. Provider support is uneven, since the newest endpoints and reasoning-token fields land for some vendors before others, and cost controls are limited to whatever the underlying APIs enforce. Local model support means pointing at an OpenAI-compatible server, which forces you to run the serving stack yourself rather than a true all-in-one.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs to the agent-systems phase as a deployable end-user surface, sitting next to platform-style agent entries rather than to libraries you import. Its local-model story points back at the inference-engine phase, where Ollama, llama.cpp, and vLLM provide the OpenAI-compatible endpoints it talks to. For programmatic agent construction the framework entries in agent-systems and frameworks are the relevant comparison, and the observability phase supplies the tracing it lacks.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/enricoros/big-AGI" rel="noopener noreferrer nofollow" target="_blank">big-AGI GitHub repository</a></li>
+<li><a href="https://big-agi.com" rel="noopener noreferrer nofollow" target="_blank">big-AGI site and hosted demo</a></li>
+<li><a href="https://github.com/enricoros/big-AGI/pkgs/container/big-agi" rel="noopener noreferrer nofollow" target="_blank">big-AGI Docker image on GitHub Packages</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (7,133 stars, last commit 2026-09-28, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

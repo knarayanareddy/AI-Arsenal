@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Understanding and Harnessing Latent Knowledge in Large Foundation Models · AI Arsenal</title>
+    <meta name="description" content="Reviews latent knowledge in foundation models: what it is, how probes and interventions test access versus use, and why improved performance does not prove a model learned or used the intended informa" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/shen-2026-latent-knowledge/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Understanding and Harnessing Latent Knowledge in Large Foundation Models · AI Arsenal">
+    <meta property="og:description" content="Reviews latent knowledge in foundation models: what it is, how probes and interventions test access versus use, and why improved performance does not prove a model learned or used the intended informa">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/shen-2026-latent-knowledge/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Understanding and Harnessing Latent Knowledge in Large Foundation Models · AI Arsenal">
+    <meta name="twitter:description" content="Reviews latent knowledge in foundation models: what it is, how probes and interventions test access versus use, and why improved performance does not prove a model learned or used the intended informa">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Understanding and Harnessing Latent Knowledge in Large Foundation Models · AI Arsenal","description":"Reviews latent knowledge in foundation models: what it is, how probes and interventions test access versus use, and why improved performance does not prove a model learned or used the intended informa","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/shen-2026-latent-knowledge/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Understanding and Harnessing Latent Knowledge in Large Foundation Models</h1><p class="ssg-lede">Reviews latent knowledge in foundation models: what it is, how probes and interventions test access versus use, and why improved performance does not prove a model learned or used the intended informa</p><div class="ssg-body"><h2>Overview</h2>
+<p>Large foundation models acquire knowledge that they do not always express or use reliably: rephrasing a question can disrupt factual recall, and a model can answer a visual question correctly without using the image. Understanding and Harnessing Latent Knowledge defines latent knowledge as learned information and regularities whose expression or use is limited under specified task and access conditions, then surveys how to study its formation, accessibility and reuse.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It supplies vocabulary and evidence standards for a question that arises in prompting, evaluation and distillation: when does a model merely answer from a cue versus actually use the information you think it used?</li>
+<li>The distinction between elicitation, new learning and donor-model clues is directly useful when interpreting fine-tuning, probing or distillation results.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper traces latent knowledge's formation and organisation, relates it to parametric, implicit and dark knowledge, and compares studies by content, internal carrier, method and supporting evidence. It argues that behavioural comparisons show when answers change but not why; probes can recover information absent from an answer, while targeted interventions on components and computation paths test whether the model uses that information to reach a decision. It also lays out how to assess reuse through performance on new inputs, dependence on a donor at inference and retention of original capabilities.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The review's central finding is methodological: an answer change alone cannot attribute a performance gain to knowledge access, because a prompt may cue prior knowledge, a supervised readout may learn part of the task, and a donor model may supply an item-specific clue.</li>
+<li>It distinguishes behavioural, probing and intervention evidence and describes what each can and cannot establish about accessibility, stability and use.</li>
+<li>For applications such as scientific discovery, world models and agents, it lists open questions about validating perceptual and action knowledge that is hard to verbalise, separating elicitation from new learning, and tracing changes across architectures and updates.</li>
+</ul>
+<h2>Methodology</h2>
+<p>This is a conceptual review and framework paper rather than a single experiment. It compares prior studies by what knowledge content they examine, which internal carrier or mechanism they attribute it to, what method they use (behavioural tests, probes, interventions, distillation) and what evidence supports each claim. It also reviews measures of accessibility and stability, assesses the reliability of internal signals, and weighs reported gains against computational costs. The review compares studies by dataset or task, model architecture, probing or intervention method and supporting evidence.</p>
+<h2>Practical Applicability</h2>
+<p>If you evaluate whether a model 'knows' something, this paper suggests pairing answer-level tests with at least one probe or intervention and checking whether a performance gain survives on new inputs without the donor. For agent or distillation work, separate evidence that a model was cued to use prior knowledge from evidence that it learned a reusable regularity.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>As a review, the paper does not add a new benchmark or a reproducible experimental protocol, and its conclusions depend on the evidence quality of the studies it surveys. The abstract does not specify literature coverage dates or inclusion criteria. No code or dataset link appeared in the arXiv metadata checked on 2026-12-25, and no independent reproduction applies to a survey of this kind.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No reproduction or follow-up work was identified as of 2026-12-25. The arXiv record lists no code repository; the paper's value is its analytical framework and open-questions list, which can be used to design future studies.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This foundational entry connects to evaluation-and-safety and training-and-alignment work on probing, distillation and model behaviour. It is a useful conceptual reference beside empirical papers on on-policy distillation and post-training, where attributing gains to knowledge versus supervision is a recurring problem.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.17246" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.17246" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+<li><a href="https://huggingface.co/papers/2612.17246" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

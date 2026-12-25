@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>harness-anything · AI Arsenal</title>
+    <meta name="description" content="Windows-only Python toolset driving WPS, Microsoft Office, Zotero, Illustrator and Photoshop through 47 CLI commands over COM automation" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/harness-anything/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="harness-anything · AI Arsenal">
+    <meta property="og:description" content="Windows-only Python toolset driving WPS, Microsoft Office, Zotero, Illustrator and Photoshop through 47 CLI commands over COM automation">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/harness-anything/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="harness-anything · AI Arsenal">
+    <meta name="twitter:description" content="Windows-only Python toolset driving WPS, Microsoft Office, Zotero, Illustrator and Photoshop through 47 CLI commands over COM automation">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"harness-anything · AI Arsenal","description":"Windows-only Python toolset driving WPS, Microsoft Office, Zotero, Illustrator and Photoshop through 47 CLI commands over COM automation","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/harness-anything/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>harness-anything</h1><p class="ssg-lede">Windows-only Python toolset driving WPS, Microsoft Office, Zotero, Illustrator and Photoshop through 47 CLI commands over COM automation</p><div class="ssg-body"><h2>Overview</h2>
+<p>Harness Anything is a collection of command-line harnesses for Windows desktop applications. The cli-anything-wps harness exposes 47 commands across Word, Excel, and PowerPoint through COM automation, covering paragraphs, headings, lists, tables, images, find-and-replace, and font styling. Each harness is a thin Python layer: it opens a COM object for the target app, issues the corresponding call, and returns structured output, so an agent can drive a spreadsheet or a presentation through a tool call instead of a GUI. The harnesses are plain prompts and Python modules rather than a service, which is why they need no API key, no model server, and no Windows VM to talk to beyond the machine the app is installed on.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The gap is that desktop office suites have no API an agent can rely on, so automating them means driving the same COM interfaces that VBA macros use. Harness Anything accepts that constraint and builds a command vocabulary on top of it, which is genuinely the only workable path on Windows. The cost is that the abstraction is only as good as COM's: application state leaks, modal dialogs block, and there is no cross-platform story, so anything you build here is Windows-only by construction.</p>
+<h2>Architecture</h2>
+<p>Each harness follows the same chain: CLI command to Click CLI to a Core module to a COM Bridge that talks to the application object (Illustrator.Application, Photoshop.Application, or a WPS/Office ProgID), and then the application's own engine does the work. Microsoft Office is reached by switching the ProgID to PowerPoint.Application, Word.Application or Excel.Application, so the VBA-compatible surface is deliberate. The PPT generators route JSON data through thirteen element types (text, image, table, cards_2x3, cards_1x4_info, tagline_bar, timeline_horiz and others) with layout rules such as body text at least 22pt and at least two chart-or-table elements per slide. Each sample project ships a template background image, a JSON data file and a Python engine.</p>
+<h2>Ecosystem Position</h2>
+<p>This competes with no Python library, because there is no library: it competes with hand-written VBA and with UI-automation frameworks such as AutoIt and Power Automate Desktop for the same Windows job. Compared with content/projects/data-and-retrieval entries such as docling and marker, which parse office files to structured output without opening an application, harness-anything wins on editing fidelity and loses everywhere on speed, headlessness and portability. It complements content/projects/agent-systems by giving a general coding agent a reliable command surface for desktop applications, and the Zotero part overlaps with the citation and literature tooling you would otherwise assemble separately.</p>
+<h2>Getting Started</h2>
+<p>Windows 10/11 with Python 3.10+, pywin32, click, and the target application installed. Install each harness separately:</p>
+<pre><code class="language-bash">pip install git+https://github.com/yb2460/cli-anything-wps.git
+# then, from the harness directory for the design tools:
+cd photoshop-harness/agent-harness &amp;&amp; pip install -e .
+</code></pre>
+<p>Then create and populate a document, for example <code>cli-anything-wps document new --type impress --name "demo"</code> followed by <code>cli-anything-wps export render output.pptx -p pptx</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Deck generation from data: drive a themed PPT build by editing the JSON payload and re-running the Python engine, which regenerates a real editable .pptx and PDF.</li>
+<li>Literature workflow automation: run the Zotero pipeline skills to search a library, draft an IMRAD manuscript, verify citations and produce journal-format figures.</li>
+<li>Design file scripting: create a logo in Illustrator or a banner in Photoshop through command-line calls and export to SVG, PNG, WebP or PDF.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Reaches applications that expose no usable public API, using the same COM surface that VBA macros rely on, so fidelity is high.</li>
+<li>Command vocabulary is broad where it counts: 47 office commands and 27 academic skills with named, discoverable subcommands.</li>
+<li>Output stays native and editable (PPTX, DOCX, XLSX, PSD, AI) instead of a rendered approximation.</li>
+<li>JSON-driven element routing makes a deck a data change rather than a code change.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Windows and pywin32 only, with no path to macOS or Linux, which makes this unusable in a container or a CI runner on Linux. COM automation is inherently stateful and modal: a dialog left open in WPS blocks the CLI, and recovery is manual. Adobe requirements are explicit (Illustrator or Photoshop 2023+), so those harnesses fail on subscriptions that do not include desktop installs. This is presented as a toolset and sample projects rather than a versioned, tested library, with a single open issue on the repository, which makes breakage hard to distinguish from misuse. Concurrent automation of the same application instance is unsafe.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the desktop-automation outlier in content/projects/agent-systems, and the only entry here with a hard Windows dependency. It fills the same gap as open-codex-computer-use and browser-harness, which drive general UIs through accessibility trees or CDP, but does it through the application's own scripting surface, which is more precise and far less portable. For reading office files instead of editing them, the data-and-retrieval phase holds docling, marker and the other parsers that need no installed application. The model calling these commands would come from any agent in this phase.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/yb2460/harness-anything" rel="noopener noreferrer nofollow" target="_blank">GitHub — yb2460/harness-anything</a></li>
+<li><a href="https://github.com/yb2460/cli-anything-wps" rel="noopener noreferrer nofollow" target="_blank">WPS harness — yb2460/cli-anything-wps</a></li>
+<li><a href="https://github.com/yb2460/harness-anything#readme" rel="noopener noreferrer nofollow" target="_blank">Project documentation index in repo</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

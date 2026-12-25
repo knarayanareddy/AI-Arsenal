@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations · AI Arsenal</title>
+    <meta name="description" content="Searches cloud instance, serving framework, precision, tensor parallelism and engine settings together using a roofline surrogate corrected by small measured batches; it finds configurations within ab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/kumaraswamy-2026-mars-serving-search/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations · AI Arsenal">
+    <meta property="og:description" content="Searches cloud instance, serving framework, precision, tensor parallelism and engine settings together using a roofline surrogate corrected by small measured batches; it finds configurations within ab">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/kumaraswamy-2026-mars-serving-search/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations · AI Arsenal">
+    <meta name="twitter:description" content="Searches cloud instance, serving framework, precision, tensor parallelism and engine settings together using a roofline surrogate corrected by small measured batches; it finds configurations within ab">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations · AI Arsenal","description":"Searches cloud instance, serving framework, precision, tensor parallelism and engine settings together using a roofline surrogate corrected by small measured batches; it finds configurations within ab","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/kumaraswamy-2026-mars-serving-search/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations</h1><p class="ssg-lede">Searches cloud instance, serving framework, precision, tensor parallelism and engine settings together using a roofline surrogate corrected by small measured batches; it finds configurations within ab</p><div class="ssg-body"><h2>Overview</h2>
+<p>Deploying an LLM cheaply requires choosing a cloud instance, a serving framework, numerical precision, tensor-parallel degree and many engine settings. Surrogate-Guided Measured Search observes that the first four choices can change cost by up to 4x, while tuning engine settings on a fixed stack usually changes cost by only a few percent. It presents MARS (Model Acceleration and Recommendation Service), which searches those choices together rather than optimizing one engine on a pre-selected stack. The arXiv record notes acceptance to the 5th Deployable AI Workshop (DAI) at AAAI 2027.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It makes the stack-selection problem explicit: teams often tune engine flags while leaving a larger instance or precision choice unexamined.</li>
+<li>MARS combines an offline roofline model with a small number of real measurements, a pattern that is useful for any expensive configuration search on cloud GPUs.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>MARS ranks candidate configurations with a roofline model built from published hardware specifications, benchmarks a small batch on the target hardware each round and corrects the model using those measurements. The search space spans 12,480-66,200 candidate configurations per model and precision setting after removing infeasible combinations. Because it searches instance, framework, precision, tensor parallelism and engine settings jointly, it can find savings that fixed-stack tuners miss.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across five LLMs, up to four NVIDIA GPU families and two serving frameworks per model, MARS measured fewer than 0.3% of the candidates and found configurations within about 3% of the cheapest configuration measured by any method.</li>
+<li>Against a written tuning protocol executed by an agent, MARS tied the protocol in five of ten settings and cost 7-55% less in the other five; four of those gains came from selecting a different instance or tensor-parallel degree.</li>
+<li>On eight production workloads at Amazon, MARS recommendations reduced serving cost by a median of 20%.</li>
+</ul>
+<h2>Methodology</h2>
+<p>MARS builds a roofline model from published hardware specifications to rank every candidate configuration. Each round, it benchmarks a small batch on the target hardware and updates the surrogate with measured results. The evaluation covers five LLMs, up to four NVIDIA GPU families, two serving frameworks per model and a comparison against a written tuning protocol executed by an agent; production results come from eight Amazon workloads.</p>
+<h2>Practical Applicability</h2>
+<p>If you are choosing a serving configuration for a model, search instance type, framework, precision and tensor parallelism together before tuning engine knobs. A small measured batch can correct a cheap analytical model enough to narrow tens of thousands of candidates; keep the final decision on your own latency and cost SLOs, because the paper's cost metric may not capture your availability or latency requirements.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports cost reductions but not the latency SLOs under which configurations were compared, and the Amazon production result comes from the authors' own environment. MARS relies on hardware specifications and a benchmark harness, so it needs repeated calibration when instance types or frameworks change. The arXiv record lists a code link at github.com/amzn/MARS, but that URL returned HTTP 404 on 2026-12-25; no independent reproduction was identified.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-25. The code link listed on the arXiv record returned HTTP 404 when checked on that date, so availability should be confirmed before planning a replication.</p>
+<h2>Relation to the Arsenal</h2>
+<p>MARS sits in inference-and-efficiency and serving-cost work. It complements serving systems such as TokenRouter and deployment-validation pipelines, because it focuses on choosing the hardware and software stack rather than the routing algorithm inside it.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.40066" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.40066" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

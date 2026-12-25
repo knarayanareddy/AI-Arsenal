@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rtk · AI Arsenal</title>
+    <meta name="description" content="Rust CLI shim that rewrites shell command output into condensed form before a coding agent reads it" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/rtk/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="rtk · AI Arsenal">
+    <meta property="og:description" content="Rust CLI shim that rewrites shell command output into condensed form before a coding agent reads it">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/rtk/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="rtk · AI Arsenal">
+    <meta name="twitter:description" content="Rust CLI shim that rewrites shell command output into condensed form before a coding agent reads it">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"rtk · AI Arsenal","description":"Rust CLI shim that rewrites shell command output into condensed form before a coding agent reads it","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/rtk/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>rtk</h1><p class="ssg-lede">Rust CLI shim that rewrites shell command output into condensed form before a coding agent reads it</p><div class="ssg-body"><h2>Overview</h2>
+<p>rtk is a command-line proxy, distributed as a single Rust binary with no runtime dependencies, that sits between a coding agent and the shell. When the agent runs a supported command, rtk intercepts the output and rewrites it into a more compact representation before the agent ever sees it. The command table is long and specific: ls and tree become a tree with per-directory file counts instead of one line per entry; cat and read return file signatures and structure rather than whole bodies; grep and rg truncate long lines and group matches by file; git status renders in a compact grouped stat form and git diff drops headers and surrounding context; git log is reduced to hash, author and subject; and test and lint runners, including cargo test, npm test, pytest, go test, ruff check and sqlfluff lint, report only failures with passing cases collapsed to a count. The README claims support for more than a hundred commands with under ten milliseconds of added overhead, and the project is available via Homebrew and GitHub releases.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Coding agents interact with a codebase almost entirely through shell commands, and the raw output of those commands is formatted for human eyes rather than for a model. A passing test suite prints thousands of tokens describing success, a directory listing prints one line per file, and a git log prints a wall of decoration. None of that helps the model decide its next action, yet all of it is billed every turn and re-sent in every later turn of the trajectory. rtk removes the formatting tax at the one interface every agent already uses, with no configuration, no code change and no dependency to manage. The recurring decision it resolves is whether to hand-tune prompts to cope with noisy tool output, or make the output small enough that the coping disappears.</p>
+<h2>Key Features</h2>
+<ul>
+<li>A single static Rust binary with no runtime dependencies, so there is nothing to install, version-manage or conflict with.</li>
+<li>Under ten milliseconds of overhead per command, invisible next to model latency, so the saving is not paid for in responsiveness.</li>
+<li>Per-command parsers rather than generic truncation, so a diff still looks like a diff and a test report still names the failing test.</li>
+<li>Installs as a path shim, so adoption needs no change to the agent, the model, or the project's configuration files.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The binary is a shim placed ahead of the real tools on the agent's path, so an agent invoking ls or git is transparently routed through rtk, which runs the underlying command, parses the output according to that command's known shape, and emits a condensed rendering. Parsers are per-command rather than generic: tree walkers build hierarchical counts for listing commands, match groups are aggregated per file for grep-style tools, diffs are stripped of headers and reduced to changed hunks, and test and lint runners parse structured output such as the NDJSON emitted by go test to separate failures from successes before printing only the failures. The design is intentionally stateless and local, with no model call anywhere in the path, which is what keeps the overhead at milliseconds rather than seconds. Because the transformation is lossy, the correct workflow is to use the compressed view for orientation and re-run the original command when the full detail actually matters.</p>
+<h2>Getting Started</h2>
+<p>Install the binary with Homebrew or from a GitHub release, make sure it precedes the real commands on the agent's path, and let it intercept. There is no configuration step and no daemon to babysit.</p>
+<pre><code class="language-bash">brew install rtk
+</code></pre>
+<pre><code class="language-bash"># or from a release artifact
+chmod +x rtk &amp;&amp; sudo mv rtk /usr/local/bin/
+rtk --version
+</code></pre>
+<p>Once it is on the path, a coding agent invoking <code>git diff</code>, <code>ls</code> or <code>pytest</code> receives the condensed form automatically; running <code>rtk &lt;command&gt;</code> by hand is the quickest way to see what your agent will now see. Architecture notes live in docs/contributing/ARCHITECTURE.md and troubleshooting guidance on the project site.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Cutting agent input tokens in long sessions where shell output is the dominant contributor to request size.</li>
+<li>Failure-first triage: rely on the condensed test and lint output so a 3,000-line green test run becomes a single line while failures keep their detail.</li>
+<li>Low-friction onboarding: drop a dependency-free binary onto a work machine and change nothing in the agent's configuration.</li>
+</ol>
+<h2>Strengths</h2>
+<p>Its closest functional neighbour is Headroom, which compresses the same class of content at the context layer rather than at the shell: rtk is narrower, faster and dependency-free, while Headroom also handles RAG chunks, files and conversation history and offers an MCP server. It overlaps with harness features that summarise or truncate tool results, such as context compaction built into some coding agents, and differs in being model-agnostic and independent of the harness. It is an alternative to instructing a model to ignore verbose output, which is unreliable, and it complements rather than replaces the agent frameworks in content/projects/agent-systems, since those own the loop while rtk cleans one channel of it. The clear non-overlap is with the shell tooling itself: rtk does not make git faster or better, it makes what git prints cheaper for a model to read.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Compression is lossy by construction: aggregated counts, truncated lines and collapsed passing tests cannot be recovered from the condensed view, so any investigation needing the full raw output has to bypass the shim. Coverage is bounded to a curated list of more than a hundred commands, and an unsupported command passes through unchanged, so the benefit is uneven across a real workload. Rewriting the shell stream also changes what gets logged, printed and captured by screen-recording or audit tooling, which in a regulated or debugging context is a behavioural change rather than a transparent optimisation. The savings claim is explicitly about bash output as a fraction of input tokens, not about the bill, since prompts, history, output tokens and provider pricing all contribute independently, and a project with unusually small command output will see little. The project is young, created in January 2026, with an open-issue count in the thousands, so behaviour and command coverage will keep changing.</p>
+<h2>Integration Patterns</h2>
+<p>This is a dx-and-tooling entry and the nearest thing in the catalogue to a zero-infrastructure intervention on agent cost; its sibling phase contains Headroom, which does the same job for a wider class of content at a different layer. It operates below the agent harnesses in content/projects/agent-systems and below the shell experience that content/tools/dx-and-tooling otherwise covers, which is why it needs no configuration and no code change. It is orthogonal to the serving entries in content/projects/inference-engines and to the model catalogue in content/projects/foundation-models, since it changes neither what runs nor how fast. Where content/tools/evaluation-and-observability measures what an agent did, rtk quietly reduces what it had to read in the first place.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/rtk-ai/rtk" rel="noopener noreferrer nofollow" target="_blank">Repository and command coverage table</a></li>
+<li><a href="https://www.rtk-ai.app" rel="noopener noreferrer nofollow" target="_blank">Project site and troubleshooting guide</a></li>
+<li><a href="https://github.com/rtk-ai/rtk/blob/develop/docs/contributing/ARCHITECTURE.md" rel="noopener noreferrer nofollow" target="_blank">Architecture notes</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Attacks agent token cost at the busiest interface, the shell, with a dependency-free binary and sub-10ms overhead.</p>
+</div></article></div>
+  </body>
+</html>

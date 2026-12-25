@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple ReAct Agent · AI Arsenal</title>
+    <meta name="description" content="A minimal tool-using agent with LangChain's create_agent, a step budget, and traceable tool calls" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/build-examples/starter-simple-react-agent/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Simple ReAct Agent · AI Arsenal">
+    <meta property="og:description" content="A minimal tool-using agent with LangChain's create_agent, a step budget, and traceable tool calls">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/build-examples/starter-simple-react-agent/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Simple ReAct Agent · AI Arsenal">
+    <meta name="twitter:description" content="A minimal tool-using agent with LangChain's create_agent, a step budget, and traceable tool calls">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Simple ReAct Agent · AI Arsenal","description":"A minimal tool-using agent with LangChain's create_agent, a step budget, and traceable tool calls","url":"https://knarayanareddy.github.io/AI-Arsenal/build-examples/starter-simple-react-agent/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Simple ReAct Agent</h1><p class="ssg-lede">A minimal tool-using agent with LangChain's create_agent, a step budget, and traceable tool calls</p><div class="ssg-body"><h2>What You're Building</h2>
+<p>An agent that reasons about a task, calls one or two safe tools, and returns a final answer with a bounded, traceable number of steps -- exposed as a small CLI. This deliberately does not use <code>langgraph.prebuilt.create_react_agent</code>: as of LangGraph 1.0, that function is deprecated in favor of <code>langchain.agents.create_agent</code>, which is what this build uses and what LangChain's own deprecation warning at import time points you to (confirmed directly against the installed <code>langgraph==1.2.7</code> / <code>langchain==1.3.11</code> pair -- see What Can Go Wrong).</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>[ ] Python 3.11+</li>
+<li>[ ] One read-only tool defined before you touch anything that writes, deletes, or spends money</li>
+<li>[ ] <code>OPENAI_API_KEY</code> set, or a local model client (see <a href="../production-deployment/starter-local-llm-chat.md" rel="noopener noreferrer nofollow" target="_blank">Local LLM Chat</a>)</li>
+<li>[ ] A decision on max step count before you run this against a real model (this build hardcodes <code>recursion_limit=10</code>)</li>
+</ul>
+<h2>Architecture Overview</h2>
+<pre><code class="language-mermaid">flowchart TD
+    U[User task] --&gt; AGENT[create_agent ReAct loop]
+    AGENT --&gt; DECIDE{Model decides: tool call or final answer?}
+    DECIDE --&gt;|tool call| TOOL[search_docs / word_count]
+    TOOL --&gt; AGENT
+    DECIDE --&gt;|final answer| OUT[Final AIMessage]
+    AGENT --&gt;|recursion_limit exceeded| STOP[GraphRecursionError]
+    OUT --&gt; U
+</code></pre>
+<h2>Implementation</h2>
+<h3>1. Install pinned dependencies</h3>
+<pre><code class="language-bash">python3 -m venv .venv
+source .venv/bin/activate
+pip install "langchain==1.3.11" "langgraph==1.2.7" "langchain-openai==1.0.5"
+</code></pre>
+<h3>2. Define tools</h3>
+<pre><code class="language-python"># tools.py
+from langchain_core.tools import tool
+
+_KB = {
+    "vacation": "Employees accrue 15 days of paid vacation per year.",
+    "remote": "Remote work is allowed up to 3 days per week without prior approval.",
+}
+
+
+@tool
+def search_docs(query: str) -&gt; str:
+    """Search the company policy knowledge base for a query and return the best match."""
+    for key, val in _KB.items():
+        if key in query.lower():
+            return val
+    return "No matching policy found."
+
+
+@tool
+def word_count(text: str) -&gt; int:
+    """Count the number of words in a string."""
+    return len(text.split())
+</code></pre>
+<h3>3. Build the agent with a step budget</h3>
+<pre><code class="language-python"># agent.py
+import os
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
+from tools import search_docs, word_count
+
+model = ChatOpenAI(model="gpt-4o-mini", api_key=os.environ["OPENAI_API_KEY"])
+
+agent = create_agent(model, tools=[search_docs, word_count])
+
+
+def run(task: str, max_steps: int = 10):
+    result = agent.invoke(
+        {"messages": [{"role": "user", "content": task}]},
+        config={"recursion_limit": max_steps},
+    )
+    for m in result["messages"]:
+        role = type(m).__name__
+        tool_calls = getattr(m, "tool_calls", None)
+        print(f"[{role}] {m.content!r}" + (f" tool_calls={tool_calls}" if tool_calls else ""))
+    return result["messages"][-1].content
+
+
+if __name__ == "__main__":
+    print(run("How many vacation days do employees get?"))
+</code></pre>
+<h3>4. Run it</h3>
+<pre><code class="language-bash">python agent.py
+</code></pre>
+<h2>Verify It Worked</h2>
+<p>A working run prints the full message trace (HumanMessage, then one or more AIMessage/ToolMessage pairs, ending in a final AIMessage with no tool calls), and the final printed line is a plain-language answer grounded in <code>search_docs</code>'s output. This trace pattern was confirmed directly in a sandboxed test using a scripted fake model in place of a real LLM:</p>
+<pre><code>[HumanMessage] "How many letters in 'arsenal'?"
+[AIMessage] '' tool_calls=[{'name': 'get_word_length', 'args': {'word': 'arsenal'}, ...}]
+[ToolMessage] '7'
+[AIMessage] "The word 'arsenal' has 7 letters."
+</code></pre>
+<p>If the trace never reaches a final <code>AIMessage</code> with empty <code>tool_calls</code> and instead raises, that's the step-budget working as intended (see What Can Go Wrong) — not a bug in the agent.</p>
+<h2>What Can Go Wrong</h2>
+<ul>
+<li><strong><code>from langgraph.prebuilt import create_react_agent</code> still works but is deprecated</strong> as of LangGraph 1.0/LangChain 1.x and prints <code>LangGraphDeprecatedSinceV10</code> at call time; it will be removed in LangGraph 2.0. Use <code>from langchain.agents import create_agent</code> instead (confirmed directly: the old import path raised <code>NotImplementedError</code> inside <code>bind_tools</code> when combined with a fake/custom chat model in this sandbox, while the new path worked cleanly).</li>
+<li><strong>Infinite tool-calling loops raise <code>GraphRecursionError</code>, not a silent hang.</strong> Confirmed directly: a model that always re-calls the same tool with <code>recursion_limit=6</code> raises <code>GraphRecursionError: Recursion limit of 6 reached without hitting a stop condition</code> after exactly 6 steps. This is the mechanism <a href="../../tips-and-tricks/agents-and-orchestration/add-a-max-step-budget-to-every-agent.md" rel="noopener noreferrer nofollow" target="_blank">Add a Max Step Budget to Every Agent</a> is describing — treat this exception as an expected, catchable failure mode in production code, not an unhandled crash.</li>
+<li><strong>Tool docstrings are part of the prompt the model sees</strong>, not just documentation for humans — a vague docstring (<code>"""Search stuff."""</code>) measurably degrades the model's tool-selection accuracy. Write docstrings as if the model is a new engineer reading only that one line.</li>
+<li><strong>Giving the agent a write/delete/spend tool before the read-only loop is proven</strong> is the most common way this pattern turns into an incident. Start with <code>search_docs</code>-style read-only tools; only add mutating tools after you trust the step-budget and validation behavior.</li>
+<li><strong><code>OPENAI_API_KEY</code> missing raises <code>KeyError</code> at <code>ChatOpenAI(...)</code> construction time</strong>, before the agent ever runs — this is deliberate (fail fast) but can look like an unrelated import error if you don't read the traceback.</li>
+</ul>
+<h2>Cost</h2>
+<p>With <code>gpt-4o-mini</code> and a 1-2 tool-call trace, a single run costs roughly $0.001-0.01 depending on how much conversation history accumulates. Swapping <code>ChatOpenAI</code> for a local Ollama-backed chat model (see <a href="../production-deployment/starter-local-llm-chat.md" rel="noopener noreferrer nofollow" target="_blank">Local LLM Chat</a>) makes this free to run repeatedly during development.</p>
+<h2>Extensions</h2>
+<p>Add a second, different tool and observe how the model chooses between them (this is the natural next step and exactly what <a href="../agent-systems/intermediate-multi-tool-agent.md" rel="noopener noreferrer nofollow" target="_blank">Multi-Tool Agent</a> builds on). Add tracing (Langfuse or LangSmith) once you have more than one tool, so you can see tool-selection decisions, not just final answers — see <a href="../../tips-and-tricks/debugging-and-observability/trace-tool-inputs-and-outputs.md" rel="noopener noreferrer nofollow" target="_blank">Trace Tool Call Arguments and Return Values</a>.</p>
+<h2>Related Entries</h2>
+<ul>
+<li>Framework: <a href="../../projects/frameworks/langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a></li>
+<li>Decision tree: <a href="../../architectures/model-selection/choose-agent-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choose Agent Framework</a></li>
+<li>Tip: <a href="../../tips-and-tricks/agents-and-orchestration/validate-tool-arguments-before-execution.md" rel="noopener noreferrer nofollow" target="_blank">Validate Tool Arguments Before Execution</a></li>
+<li>Tip: <a href="../../tips-and-tricks/agents-and-orchestration/add-a-max-step-budget-to-every-agent.md" rel="noopener noreferrer nofollow" target="_blank">Add a Max Step Budget to Every Agent</a></li>
+<li>Extends into: <a href="../agent-systems/intermediate-multi-tool-agent.md" rel="noopener noreferrer nofollow" target="_blank">Multi-Tool Agent</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

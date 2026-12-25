@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>opencode · AI Arsenal</title>
+    <meta name="description" content="MIT-licensed terminal coding agent in TypeScript that edits files, runs shell commands, and exposes a client/server session protocol" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/anomalyco-opencode/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="opencode · AI Arsenal">
+    <meta property="og:description" content="MIT-licensed terminal coding agent in TypeScript that edits files, runs shell commands, and exposes a client/server session protocol">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/anomalyco-opencode/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="opencode · AI Arsenal">
+    <meta name="twitter:description" content="MIT-licensed terminal coding agent in TypeScript that edits files, runs shell commands, and exposes a client/server session protocol">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"opencode · AI Arsenal","description":"MIT-licensed terminal coding agent in TypeScript that edits files, runs shell commands, and exposes a client/server session protocol","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/anomalyco-opencode/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>opencode</h1><p class="ssg-lede">MIT-licensed terminal coding agent in TypeScript that edits files, runs shell commands, and exposes a client/server session protocol</p><div class="ssg-body"><h2>Overview</h2>
+<p>opencode is a terminal-resident coding agent whose core is a TypeScript/Bun client-server pair: a client renders the session while a server owns the tool loop, and the same agent core can be driven from a TUI, a desktop app, or an IDE panel. The tool surface is deliberately small and repo-shaped - read and write files, search, list a directory, and run a shell command - and file edits go through an LSP layer so a change respects the language server's view of the file rather than a blind overwrite. Because the backend is a client-server protocol, sessions serialize as data and the model provider is a configuration choice, so the same install can talk to an Anthropic-compatible, OpenAI-compatible, or local OpenAI-style endpoint.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision opencode resolves is where an agent's authority lives. Most coding assistants want you to approve a diff in an IDE; a terminal agent instead needs a sandbox policy, a permission model, and a transcript of every command it ran. opencode makes those three things first-class in one place: commands execute in your real shell with your real credentials and your real environment variables, the session is a portable record, and model selection is a config edit. That combination is what makes it fit CI-adjacent workflows, remote shells, and bring-your-own-endpoint deployments, and it is the reason engineers pick it over a hosted assistant that keeps the loop inside someone else's sandbox.</p>
+<h2>Architecture</h2>
+<p>The agent loop is a typed tool-call cycle: the model emits a tool invocation, the server validates it against the registered tool schemas, executes it, and appends the result as a new message in the session. An LSP client tracks open documents so edits are written against a known-good buffer state and diagnostics can be pulled back into the conversation as evidence that a change compiled. The server exposes an HTTP/WebSocket session API so multiple clients can attach to the same run, and permission-gated execution is expressed as tool-level policy rather than as a prompt instruction, which keeps enforcement outside the model's discretion. Sessions persist as structured messages, so resuming or handing a session to a teammate does not mean re-describing the work.</p>
+<h2>Ecosystem Position</h2>
+<p>opencode competes with Aider, Claude Code, Goose, and Cline in the terminal coding-agent niche, and compared to those tools it sits at the permissive end of the permission spectrum rather than the locked-down end. It consumes Model Context Protocol servers the same way Goose does, so an MCP tool written for one is available in the other, and it overlaps with the Aider convention of presenting changes as reviewable diffs. It is an alternative to hand-rolling a shell-driven edit loop in Python, and it is not a general agent framework: for multi-step browser or data work, the broader orchestration frameworks in content/projects/agent-systems/ fit better.</p>
+<h2>Getting Started</h2>
+<p>Install the package and point it at a provider, then start a session in the repo you want it to work on:</p>
+<pre><code class="language-bash">npm install -g opencode-ai
+export ANTHROPIC_API_KEY=sk-...
+cd ~/src/my-service
+opencode
+</code></pre>
+<p>The <code>opencode</code> TUI opens an interactive session; <code>opencode serve</code> runs the same agent core as a local server for editor or automation clients.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Take over a failing test suite: point the agent at a red CI job and have it run the test locally, read the trace, and land a minimal fix.</li>
+<li>Migrate a codebase mechanically, such as moving from one HTTP client to another across 200 call sites, with a diff review per file.</li>
+<li>Run an unattended loop against a self-hosted model endpoint on an internal GPU box, so inference cost is a cluster you control rather than a per-seat subscription.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Bring-your-own-model: any Anthropic-style or OpenAI-style endpoint, including a local server, so the same harness works offline or air-gapped.</li>
+<li>Session log is structured data, which makes an agent run reviewable, shareable, and resumable rather than a scrollback you have to screenshot.</li>
+<li>LSP-aware editing, so changes respect the language server's buffer rather than replacing files wholesale.</li>
+<li>MIT license and a small TypeScript codebase, which makes forking the agent loop a realistic option instead of a legal exercise.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Commands run unsandboxed with the permissions of your interactive shell, so an agent with write and execute access is a genuine blast radius on a developer laptop; the trust boundary is you. There is no hosted execution tier, so there is no per-tenant isolation, no cold-started container per session, and no managed cost ceiling. Binary distribution and shell completion differ across platforms, and Windows support is the least-exercised path. The model-quality ceiling is whatever you attach: with a weak local model the edit loop will thrash, and the harness does nothing to make a 3B model's repository reasoning reliable.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The agent-system phase counterpart to the language work in content/projects/foundation-models/ and the fine-tuning recipes in content/projects/training-and-alignment/. For the same job with a stricter permission model, the Rust-based goose entry in this folder is the closer comparison; for browser-driven work, pair it with the Lightpanda or browser-use entries. Because the harness is provider-agnostic, the serving engines listed under content/projects/inference-engines/ are the natural backing models.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/anomalyco/opencode" rel="noopener noreferrer nofollow" target="_blank">GitHub — anomalyco/opencode</a></li>
+<li><a href="https://opencode.ai" rel="noopener noreferrer nofollow" target="_blank">Project site and install instructions</a></li>
+<li><a href="https://github.com/modelcontextprotocol/servers" rel="noopener noreferrer nofollow" target="_blank">MCP servers directory</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (210,538 stars, last commit 2026-09-28, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

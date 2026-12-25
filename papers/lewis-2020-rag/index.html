@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks · AI Arsenal</title>
+    <meta name="description" content="Coined 'RAG': a jointly-trained retriever plus generator beats closed-book generation on knowledge-intensive tasks -- ground generation in retrieved documents, though production RAG today uses a simpl" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/lewis-2020-rag/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks · AI Arsenal">
+    <meta property="og:description" content="Coined 'RAG': a jointly-trained retriever plus generator beats closed-book generation on knowledge-intensive tasks -- ground generation in retrieved documents, though production RAG today uses a simpl">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/lewis-2020-rag/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks · AI Arsenal">
+    <meta name="twitter:description" content="Coined 'RAG': a jointly-trained retriever plus generator beats closed-book generation on knowledge-intensive tasks -- ground generation in retrieved documents, though production RAG today uses a simpl">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks · AI Arsenal","description":"Coined 'RAG': a jointly-trained retriever plus generator beats closed-book generation on knowledge-intensive tasks -- ground generation in retrieved documents, though production RAG today uses a simpl","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/lewis-2020-rag/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</h1><p class="ssg-lede">Coined 'RAG': a jointly-trained retriever plus generator beats closed-book generation on knowledge-intensive tasks -- ground generation in retrieved documents, though production RAG today uses a simpl</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper coined the term "retrieval-augmented generation" and established the general framing nearly every RAG paper and system since has built on: combine a pretrained language model's parametric memory with a non-parametric, updatable retrieval index so the system can incorporate knowledge without retraining. Note: the specific architecture this paper proposes — a jointly fine-tuned dense retriever (DPR) and generator (BART), trained end-to-end so gradients flow into the retriever — is largely superseded in practice; most production RAG systems today use a much simpler retrieve-then-generate pipeline with an off-the-shelf, independently-trained embedding model and no joint fine-tuning at all, because it's dramatically simpler to build and maintain while still capturing most of the practical benefit for typical use cases.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Nearly every other entry in this catalog's <code>retrieval-and-memory/</code> phase (HyDE, RAPTOR, GraphRAG) and every RAG-related tool and project (vector databases, document-processing pipelines, retrieval frameworks) implicitly builds on the vocabulary and problem framing this paper established — you cannot discuss "RAG" without tracing back to this paper's definition of the term, even when the specific technique used bears little resemblance to the original architecture.</li>
+<li><code>practical_applicability: theoretical</code> for the <em>specific jointly-trained architecture</em> is an honest classification, not a demotion: the field moved to simpler, decoupled retrieve-then-generate pipelines almost immediately after this paper, and understanding why (operational simplicity, easier debugging, ability to swap retrievers or generators independently) is itself a useful engineering lesson that this paper's Limitations section does not anticipate.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Prior knowledge-intensive NLP work either baked all knowledge into a large parametric model's weights (making updates require retraining) or used non-differentiable retrieval steps that couldn't be optimized end-to-end with the generator. This paper's contribution was RAG-Sequence and RAG-Token, two model variants that combine a pretrained seq2seq generator (BART) with a dense retriever (DPR) over a Wikipedia vector index, fine-tuned jointly so that retrieval quality and generation quality improve together, while the retrieval index itself remains swappable and updatable without retraining the generator. In engineering terms: this paper's core proposal was to make the retrieved-document set part of the differentiable computation graph (marginalizing over retrieved documents as a latent variable) rather than a fixed preprocessing step — a level of architectural coupling between retriever and generator that essentially no production RAG system replicates today, because it is far simpler and nearly as effective to keep them decoupled.</p>
+<h2>Key Results</h2>
+<ul>
+<li>RAG models with 626M trainable parameters (BART-large plus a DPR query encoder) substantially outperformed T5-large (770M parameters), which scored 28.9 Exact Match on Natural Questions (2020) — the paper's headline efficiency claim, showing retrieval augmentation beat a larger closed-book model with fewer trainable parameters</li>
+<li>Ablation studies in the paper showed that allowing gradients to propagate into the retriever (rather than freezing it) produced the largest improvements specifically on question-answering tasks (2020) — this is the result most directly superseded in practice, since most current production systems use a frozen, independently-trained retriever</li>
+<li>These Natural-Questions-era exact-match numbers are not comparable to how RAG systems are evaluated today (see <code>ragas-rag-evaluation</code> and the <code>llm-as-a-judge</code>/<code>ragas-paper</code> entries in <code>evaluation-and-safety/</code> for current RAG evaluation approaches) and should not be cited as a benchmark for current retrieval quality.</li>
+</ul>
+<h2>Methodology</h2>
+<p>RAG treats the retrieved document as a latent variable: given an input query, a dense retriever (Dense Passage Retrieval, itself a separate contribution by Karpukhin et al.) returns the top-k most relevant passages from a fixed Wikipedia index using approximate nearest-neighbor search over dense embeddings; the generator (BART) then produces output conditioned on the input plus each retrieved passage, and the two model variants differ in how they marginalize over retrieved passages — RAG-Sequence uses the same retrieved set for generating the whole output sequence, while RAG-Token can attend to a different retrieved passage for each generated token (paper Section 2). Critically, both the query encoder and the generator are fine-tuned jointly on the downstream task, with gradients flowing back into the query encoder (though the document encoder and the index itself are kept frozen for computational tractability) — this joint fine-tuning of the query-side retriever is the specific design choice most production systems have since abandoned in favor of using strong, general-purpose, independently-trained embedding models with no downstream-task-specific fine-tuning at all.</p>
+<pre><code class="language-mermaid">flowchart LR
+    Q[Input Query] --&gt; R[Dense Retriever: Query Encoder]
+    R --&gt; I[(Wikipedia Dense Vector Index)]
+    I --&gt; D[Top-k Retrieved Passages]
+    Q --&gt; G[Generator: BART]
+    D --&gt; G
+    G --&gt; O[Generated Output]
+    O -.-&gt;|gradients flow back| R
+</code></pre>
+<h2>Practical Applicability</h2>
+<p>If you are building any system that needs to ground LLM outputs in external, updatable knowledge rather than relying purely on the model's parametric memory, this paper is why "retrieve relevant documents, then generate conditioned on them" is the standard pattern — but you should implement the simpler, decoupled retrieve-then-generate architecture that the field converged on (an independently-trained embedding model plus a separately-trained or off-the-shelf generator), not this paper's jointly-fine-tuned architecture, since the operational complexity of joint training is rarely justified by the marginal quality gain for most production use cases. If you are choosing among this catalog's other <code>retrieval-and-memory/</code> entries (HyDE for zero-shot retrieval without labeled data, RAPTOR for hierarchical summarization, GraphRAG for global summarization queries), this paper's framing of "parametric plus non-parametric memory" is the shared vocabulary all of them use to describe what problem they're solving, even though none of them use this paper's specific joint-training approach.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The paper's own evaluation was limited to Wikipedia-grounded, English-language, knowledge-intensive QA and generation tasks — it made no claim about, and did not anticipate, the broad range of enterprise/document-grounded RAG use cases (internal company documents, code, multi-modal content) that now dominate practical RAG deployment. The specific joint-training approach has a real operational cost the paper does not address: fine-tuning the retriever end-to-end with the generator means the retriever's behavior is coupled to one specific generator and downstream task, making it harder to swap either component independently — which is precisely why nearly all production systems since have decoupled these components, using strong general-purpose embedding models (not task-specific-fine-tuned ones) paired with any generator. The compute and infrastructure cost of maintaining a dense vector index over a large corpus, with approximate nearest-neighbor search at query time, is understated in the original paper relative to how significant vector-database infrastructure (covered extensively in this catalog's <code>data-and-retrieval</code> project entries: Milvus, Weaviate, pgvector, Pinecone, Qdrant) has become as a dedicated engineering discipline. No known failed-replication challenges to the paper's core empirical results have been identified as of <code>last_reviewed: 2026-07-01</code>; the critique that has emerged is architectural (the joint-training approach doesn't scale operationally), not a challenge to whether the reported numbers are accurate.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The core retrieve-then-generate pattern has been reproduced and re-validated so extensively, in so many derivative and simplified forms, that it is now the default architecture for an entire category of production systems, even though very few of those systems reproduce this paper's specific joint-training approach exactly. Within this catalog: HyDE (Gao et al., 2022, <code>retrieval-and-memory/</code>) directly extends this paper's retrieval framing to a zero-shot setting without labeled relevance data; RAPTOR (Sarthi et al., 2024) and GraphRAG (Edge et al., 2024) both build on the same retrieve-then-generate framing for different retrieval shapes (hierarchical and graph-based, respectively). The RAGAS paper (Es et al., 2023, <code>evaluation-and-safety/</code>) and its corresponding <code>ragas-rag-evaluation</code> project entry establish the current standard for evaluating RAG pipeline quality, addressing a gap this original paper did not need to solve at its scale.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper builds on <code>vaswani-2017-attention</code> (foundational/) for its Transformer-based generator component (BART), and it is the field-defining reference point for every entry in <code>retrieval-and-memory/</code> (HyDE, RAPTOR, GraphRAG) even though none of them share its specific jointly-trained architecture. The <code>ragas-rag-evaluation</code> project entry in <code>content/projects/benchmarks-and-evals/</code> documents an evaluation framework for the broader class of retrieve-then-generate systems this paper named, which is why <code>implemented_in</code> lists it here — not because RAGAS implements this paper's specific architecture, but because it evaluates the general RAG pattern this paper defined. This entry is placed in <code>foundational/</code> rather than <code>retrieval-and-memory/</code> specifically because it coined the field's vocabulary, not because its specific technique remains current practice — see the non-obvious placement rationale documented in <code>.migration/research-audit-report.md</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2005.11401" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2005.11401" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/huggingface/transformers" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+<li><a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf" rel="noopener noreferrer nofollow" target="_blank">Venue Proceedings</a></li>
+<li><a href="https://paperswithcode.com/paper/retrieval-augmented-generation-for" rel="noopener noreferrer nofollow" target="_blank">Papers With Code</a></li>
+<li><a href="https://liner.com/review/retrievalaugmented-generation-for-knowledgeintensive-nlp-tasks" rel="noopener noreferrer nofollow" target="_blank">Key Reproduction / Analysis</a> — independent review noting the paper's ~7,500 citations and summarizing why joint retriever fine-tuning was the standout ablation result, the specific design choice least preserved in later production systems</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aider · AI Arsenal</title>
+    <meta name="description" content="Terminal pair-programming tool that maps your codebase, edits files in place and auto-commits each change so you can diff and undo with git" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/aider/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Aider · AI Arsenal">
+    <meta property="og:description" content="Terminal pair-programming tool that maps your codebase, edits files in place and auto-commits each change so you can diff and undo with git">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/aider/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Aider · AI Arsenal">
+    <meta name="twitter:description" content="Terminal pair-programming tool that maps your codebase, edits files in place and auto-commits each change so you can diff and undo with git">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Aider · AI Arsenal","description":"Terminal pair-programming tool that maps your codebase, edits files in place and auto-commits each change so you can diff and undo with git","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/aider/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Aider</h1><p class="ssg-lede">Terminal pair-programming tool that maps your codebase, edits files in place and auto-commits each change so you can diff and undo with git</p><div class="ssg-body"><h2>Overview</h2>
+<p>Aider is a command-line pair programmer. Its distinguishing design choices are three: it builds a repository map of the whole codebase so the model knows what exists before editing; it makes edits directly to your files in your working tree rather than producing a patch for you to apply; and it commits every change with a generated message, so git remains the undo mechanism. Model support is broad - the README calls out Claude 3.7 Sonnet, DeepSeek R1 and Chat V3, OpenAI o1, o3-mini and GPT-4o as the best-performing options while noting it can connect to almost any LLM including local ones. Beyond editing it runs linters and test suites after each change and can fix what they report, accepts images and web pages as context, works from your editor by watching for comments you add, supports voice input, and offers a copy-paste mode that works with a model's web chat interface when you have no API key. The install path uses a separate aider-install bootstrap package that places the binary where pip alone would not.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The recurring decision is what happens when an AI writes the wrong thing. Tools that generate whole files leave you reviewing a diff you did not shape; tools that produce a patch leave you applying it. Aider's answer is to work in your tree and commit continuously, which means every step is independently revertible and the git history reads as a record of the session. That is also the tradeoff: because the model edits real files, a bad run leaves you untangling commits, and because the model works best with strong hosted models, the cheap path is materially worse output. The repository map is what keeps context costs sane on a large codebase, at the price of an indexing pass before the first edit.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Git integration is the design centre rather than a feature, so AI changes are reviewable and reversible with tools your team already trusts.</li>
+<li>The repository map makes work on large projects viable without dumping the tree into context on every turn.</li>
+<li>Automatic lint and test runs after each change let the model fix what the checks report rather than leaving verification to you.</li>
+<li>Works with hosted frontier models and local ones through the same interface, plus a no-key copy-paste path into a model's web chat.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The CLI drives an interactive session in your repository. On start it builds a repository map by ranking the symbols and definitions across the tree and packing the highest-value ones into the prompt, which is the mechanism behind working on projects too large to read in full. Edits are applied to your working tree and committed immediately with a generated message, so the loop is model proposes, tool writes, git records. After each change aider can run the linter and test suite and hand failures back to the model for a fix, which closes the verification loop without leaving the terminal. Context can be extended with images and pasted web pages. Editor integration works by watching files for comments you add, so requesting a change is a matter of annotating code rather than switching to a chat. The copy-paste mode keeps the model in its own web interface and shuttles context and edits through the browser, which is the fallback when API access is unavailable. Install goes through a distinct aider-install package to place the executable on PATH.</p>
+<h2>Getting Started</h2>
+<p>Install via the bootstrap package, which places the aider executable on your PATH, then point it at a model with a key:</p>
+<pre><code class="language-bash">python -m pip install aider-install
+aider-install
+cd /to/your/project
+aider --model sonnet --api-key anthropic=
+</code></pre>
+<p>DeepSeek and OpenAI work the same way with --model deepseek or --model o3-mini and the matching provider key.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Refactor with a safety net: ask for a change across a module, then review it as a series of small commits and revert the ones you disagree with instead of restoring one overwritten file.</li>
+<li>Learn an unfamiliar codebase: let the map and iterative Q&amp;A build your understanding while the model proposes small, revertible edits as you read along.</li>
+<li>Work without an API key: use copy-paste mode to drive a model's web chat, getting aider's context selection and diff handling without a programmatic key.</li>
+</ol>
+<h2>Strengths</h2>
+<p>It competes with Cursor and Windsurf for the same job, and the decisive difference is where the work happens: those are editors with an agent inside, this is a terminal tool that leaves your editor alone and uses git as the integration point. It overlaps with the other coding agents in content/tools/dx-and-tooling - several of which build their own repository indexing and commit discipline - but aider is the one that treats the git history as the primary user interface, which makes it the most familiar to a team that already reviews diffs. Compared with content/projects/frameworks entries such as langgraph or crewai, this is an interactive loop rather than an orchestration library. Compared with agent skills packages, aider is the runtime those skills would be written against, and with the agent-reach tooling it composes for a session that can also read the web.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The cost model is the first constraint: quality tracks the model, and the README is explicit about which models it works best with, so a cheap or local model produces materially worse edits rather than merely slower ones. Because edits land in your tree and are committed, a mistaken run leaves a commit history to unpick, and the more autonomous the model the larger that pile gets. It is interactive by design - there is no delegation mode, no scheduled run and no multi-step task planner - so anything requiring overnight execution means reaching for a different tool. The repository map costs a token budget on every session, which hurts on a tree with large generated or vendored code, and it ranks symbols rather than understanding semantics, so on a codebase where the important context is in prose or configuration it can be misled. It also carries real token cost on a large repo even before you start editing.</p>
+<h2>Integration Patterns</h2>
+<p>This is the terminal coding agent in content/tools/dx-and-tooling, and it is the entry to compare against the editor-embedded assistants when the question is where AI code review happens. Its model layer connects to content/projects/inference-engines when you point it at a local server, and the workflow packs in the same phase such as addyosmani-agent-skills set expectations for how a terminal agent should be driven. The agent frameworks in content/projects/frameworks are the alternative when you want a harness to delegate to rather than a loop to converse with.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Aider-AI/aider" rel="noopener noreferrer nofollow" target="_blank">GitHub — Aider-AI/aider</a></li>
+<li><a href="https://aider.chat/docs/usage.html" rel="noopener noreferrer nofollow" target="_blank">Documentation — aider.chat</a></li>
+<li><a href="https://aider.chat/docs/repomap.html" rel="noopener noreferrer nofollow" target="_blank">How the repository map works</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Makes git the safety net for AI edits, so every change is a reviewable commit and nothing depends on the model getting a whole-file rewrite right.</p>
+</div></article></div>
+  </body>
+</html>

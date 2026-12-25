@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LiveKit Agents · AI Arsenal</title>
+    <meta name="description" content="Framework for realtime voice and video AI agents that join a LiveKit room as participants" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/livekit-agents/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LiveKit Agents · AI Arsenal">
+    <meta property="og:description" content="Framework for realtime voice and video AI agents that join a LiveKit room as participants">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/livekit-agents/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LiveKit Agents · AI Arsenal">
+    <meta name="twitter:description" content="Framework for realtime voice and video AI agents that join a LiveKit room as participants">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LiveKit Agents · AI Arsenal","description":"Framework for realtime voice and video AI agents that join a LiveKit room as participants","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/livekit-agents/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LiveKit Agents</h1><p class="ssg-lede">Framework for realtime voice and video AI agents that join a LiveKit room as participants</p><div class="ssg-body"><h2>Overview</h2>
+<p>LiveKit Agents is a Python framework, licensed Apache-2.0, for building realtime voice and video agents on top of LiveKit's WebRTC infrastructure. Its defining abstraction is the participant: an agent joins a room exactly as a human client would, subscribing to audio and video tracks and publishing its own. That choice means the agent inherits the transport, synchronisation, and scaling behaviour of an established media platform instead of managing socket lifecycles itself, and it makes multi-party sessions — several people plus an agent in one room — a natural case rather than an extension. The project has been developed since 2023-10-19 and reached roughly 14,000 stars by 2026-09-03.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The catalogue covers conversational agents that exchange text and, in a few cases, audio, but it does not otherwise cover the case where an agent is a peer in a live media session. That case has different engineering constraints: track subscription, clock synchronisation between participants, and the need to publish audio at a rate a human listener perceives as continuous. Documenting LiveKit Agents records one coherent answer to those constraints, and it gives a concrete point of comparison for the pipeline-centred alternative, since the two projects solve the same product problem with genuinely different structural bets.</p>
+<h2>Architecture</h2>
+<p>The runtime connects an agent worker to a LiveKit room over WebRTC. Incoming audio tracks are decoded and routed to a speech-to-text stage, the resulting text drives a model call, and the model's output is synthesised and published back into the room as an audio track. Video and screen-share tracks can be subscribed to and fed to a multimodal model. Turn detection and interruption are handled in the worker, cancelling in-flight synthesis when a human starts speaking. Because every participant uses the same protocol, the agent scales and fails the way any other client does, and LiveKit's selective forwarding unit handles fan-out to multiple listeners rather than the application doing it.</p>
+<h2>Ecosystem Position</h2>
+<p>The clearest comparison is <a href="./pipecat.md" rel="noopener noreferrer nofollow" target="_blank">Pipecat</a>: both build realtime voice agents over WebRTC, but Pipecat treats transport as one replaceable stage in a processor pipeline while LiveKit Agents treats the room as the unit of composition and couples to LiveKit's infrastructure. That coupling is a feature when you are already on LiveKit or need video, and a constraint when you want to change media providers later. It sits above speech models such as <a href="../foundation-models/whisper.md" rel="noopener noreferrer nofollow" target="_blank">Whisper</a>, and it pairs with orchestration frameworks rather than replacing them — an agent worker can host a <a href="./langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> graph as its reasoning step. It is not an observability layer, so session traces still belong in something like <a href="../benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a>.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install livekit-agents
+python -m livekit.agents create my-agent
+cd my-agent &amp;&amp; pip install -r requirements.txt
+python main.py dev          # connects a worker to your LiveKit project
+</code></pre>
+<p>Room credentials come from a LiveKit project, self-hosted or managed.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Voice agents in an existing LiveKit deployment</strong> — reusing the media infrastructure already running for human calls.</li>
+<li><strong>Video-aware assistants</strong> — subscribing to camera or screen-share tracks and reasoning over them alongside speech.</li>
+<li><strong>Multi-party sessions</strong> — several humans and one or more agents sharing a room with consistent transport semantics.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Treating the agent as a participant means fan-out, synchronisation, and reconnection are handled by the media layer rather than reimplemented per application.</li>
+<li>First-class video support covers multimodal sessions that audio-only frameworks cannot reach.</li>
+<li>Apache-2.0 licensing with a self-hostable server keeps both licence and infrastructure decisions open.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The design is coupled to LiveKit; moving to a different media provider means rewriting the transport boundary rather than swapping a component.</li>
+<li>Running a worker means operating a long-lived connection pool with capacity planning, which is more surface than a stateless API integration.</li>
+<li>Self-hosting the SFU to avoid the managed service shifts substantial operational burden onto the team.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Catalogued in the framework phase because it is a library you build a worker on, though deploying that worker makes it look like a service. For the pipeline-centred alternative see <a href="./pipecat.md" rel="noopener noreferrer nofollow" target="_blank">Pipecat</a>; for other build-on-top frameworks, see <a href="./_index.md" rel="noopener noreferrer nofollow" target="_blank">Frameworks</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/livekit/agents" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/livekit/agents#readme" rel="noopener noreferrer nofollow" target="_blank">README</a></li>
+</ul>
+<hr />
+<p><em>GitHub API check by @maintainer on 2026-09-03 — enrichment_status: draft. 13,979 stars, 3,681 forks, Apache-2.0, Python, created 2023-10-19, last commit 2026-09-03.</em></p>
+</div></article></div>
+  </body>
+</html>

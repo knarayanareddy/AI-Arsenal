@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redis · AI Arsenal</title>
+    <meta name="description" content="In-memory data structure server with multiple eviction policies, TTL expiry, and document and vector query engines on top of key-value storage" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/redis-memory/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Redis · AI Arsenal">
+    <meta property="og:description" content="In-memory data structure server with multiple eviction policies, TTL expiry, and document and vector query engines on top of key-value storage">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/redis-memory/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Redis · AI Arsenal">
+    <meta name="twitter:description" content="In-memory data structure server with multiple eviction policies, TTL expiry, and document and vector query engines on top of key-value storage">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Redis · AI Arsenal","description":"In-memory data structure server with multiple eviction policies, TTL expiry, and document and vector query engines on top of key-value storage","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/redis-memory/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Redis</h1><p class="ssg-lede">In-memory data structure server with multiple eviction policies, TTL expiry, and document and vector query engines on top of key-value storage</p><div class="ssg-body"><h2>Overview</h2>
+<p>Redis is described as a data structure server, cache, document query engine and vector query engine for real-time data-driven applications. Its use cases in the README include caching with multiple eviction policies, key expiration and hash-field expiration, plus the broader list of real-time and data-structure workloads. The README doubles as a quick-start guide and a build-from-source resource, covering dependencies, build flags, the 32-bit build issue, allocator choice, monotonic clock handling, verbose builds and running with TLS. Client access is documented through client libraries, redis-cli and the Redis Insight GUI, and a cloud-hosted option is referenced for teams that do not want to run it themselves. The data model is the differentiator: not just strings, but the range of Redis data types with in-process operations rather than a query language.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision it resolves is how many stores a latency-sensitive service needs. A typical application ends up with a cache, a session store, a queue, a rate limiter and increasingly a vector index, and each is a separate process, a separate failure mode and a separate connection pool. Redis collapses that because the operations are in-process over data structures rather than disk reads, so session lookups, queue pops and vector searches all happen at memory speed in one system. The expiry story is what makes it usable for agent memory specifically: you can set a TTL on a whole key or on a field inside a hash, so short-lived context and long-lived memory can live in the same structure.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Memory-speed reads and writes with in-process operations over rich data types, so no query planner sits between your code and the data.</li>
+<li>Multiple eviction policies plus key and hash-field expiration, which is what makes it usable as both cache and memory store.</li>
+<li>Document and vector query engines in the same server, removing a separate vector database for modest workloads.</li>
+<li>Exceptionally mature, with a documented build-from-source path, TLS support, GUI tooling and a hosted option.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Redis keeps its dataset in memory and applies a configurable eviction policy when the configured memory limit is reached, which is why the README's build section covers the allocator: memory behaviour is the core of the design rather than an afterthought. Data types, not just keys, are the unit of work, so operations like list pops, hash field updates, sorted-set range queries and set algebra execute inside the server without a query planner. Persistence and replication are layered on top of the in-memory image rather than replacing it, so durability is a deliberate trade rather than the default. The vector and document query engines run as part of the same server, which is what lets a similarity search share memory and protocol with a key-value read. Client access is through language client libraries, redis-cli for interactive work, and Redis Insight for a GUI, and TLS is a supported run mode covered in the build docs.</p>
+<h2>Getting Started</h2>
+<p>Build or install Redis, start a server, and exercise the common paths with redis-cli:</p>
+<pre><code class="language-bash"># Debian/Ubuntu quick path, or build from source per the README
+git clone https://github.com/redis/redis.git &amp;&amp; cd redis
+make -j
+src/redis-server --daemonize yes
+
+redis-cli SET agent:session:42 "context" EX 3600
+redis-cli HSET agent:memory:42 fact "user prefers pithy notes"
+redis-cli INFO memory
+</code></pre>
+<p>Set <code>maxmemory</code> and an eviction policy deliberately, since the default is unlimited and the README's build notes cover the allocator settings that determine real memory behaviour. Redis Insight is documented for a GUI view of the data.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Agent session and memory store: keep conversation history and long-term facts in hashes and lists with per-field TTLs so short-lived and durable state coexist.</li>
+<li>Caching layer for model calls: cache prompts, embeddings or completions keyed by content hash and let eviction handle the memory ceiling.</li>
+<li>Queue and rate limiting: use lists or streams for work distribution and atomic counters for per-tenant limits in the same process as your reads.</li>
+</ol>
+<h2>Strengths</h2>
+<p>Redis overlaps heavily with Memcached as a cache and with Valkey, the community fork, as a drop-in alternative in exactly the same category, so the choice there is governance rather than capability. It competes with the vector database entries in content/projects/data-and-retrieval for small-to-medium vector search workloads, and the honest boundary is scale: an in-memory vector index wins on latency and operational simplicity while a purpose-built vector database wins on corpus size, filtering expressiveness and persistence. Compared with a document store it overlaps on JSON-shaped data, and compared with the message brokers in content/projects/orchestration it covers queues but not the durable workflow semantics a scheduler provides. It complements rather than replaces the orchestration entries, which use it happily as a backend for state and task queues.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Memory is a hard ceiling rather than a scaling curve: once the dataset outgrows the box, eviction starts dropping data and the failure mode is cache misses or lost memory, so anything you cannot afford to lose needs persistence or a second store. The README positions this as a real-time data structure server, which means heavy analytical scans and large aggregations are the wrong workload even when the box has room. Its transaction model is per-command atomicity across keys rather than multi-record ACID, so a workflow needing rollback needs an external coordinator such as the orchestration entries. The build path itself is a maintenance surface, since allocator and clock flags documented in the README affect memory behaviour and differ across platforms.</p>
+<h2>Integration Patterns</h2>
+<p>This is the default fast-state store for content/projects/orchestration and the substrate most agent frameworks assume for session state. It is the natural companion to the vector database entries in content/projects/data-and-retrieval, with the crossover point being corpus size and filtering complexity, and the model-serving entries in content/projects/inference-engines will often use it for caching. Compare against Valkey or Memcached when the deciding question is governance or pure cache semantics, and read it alongside the streaming and agent-runtime entries in content/projects/agent-systems that would keep per-session state here. If your workload is scheduled batch ETL rather than low-latency state, the data-ingestion entries are the honest starting point.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/redis/redis" rel="noopener noreferrer nofollow" target="_blank">GitHub — redis/redis</a></li>
+<li><a href="https://redis.io/docs/" rel="noopener noreferrer nofollow" target="_blank">Documentation — redis.io/docs</a></li>
+<li><a href="https://redis.io/insight/" rel="noopener noreferrer nofollow" target="_blank">Redis Insight GUI</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Gives an agent or service one low-latency store for session state, caches, queues and vector search, without running four separate datastores.</p>
+</div></article></div>
+  </body>
+</html>

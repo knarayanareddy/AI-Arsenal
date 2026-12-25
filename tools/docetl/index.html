@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocETL · AI Arsenal</title>
+    <meta name="description" content="Declarative map-reduce framework where each pipeline step is a natural-language operation with a typed output schema" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/docetl/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DocETL · AI Arsenal">
+    <meta property="og:description" content="Declarative map-reduce framework where each pipeline step is a natural-language operation with a typed output schema">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/docetl/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DocETL · AI Arsenal">
+    <meta name="twitter:description" content="Declarative map-reduce framework where each pipeline step is a natural-language operation with a typed output schema">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DocETL · AI Arsenal","description":"Declarative map-reduce framework where each pipeline step is a natural-language operation with a typed output schema","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/docetl/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DocETL</h1><p class="ssg-lede">Declarative map-reduce framework where each pipeline step is a natural-language operation with a typed output schema</p><div class="ssg-body"><h2>Overview</h2>
+<p>DocETL processes large collections of structured and unstructured data by letting you write each operation in natural language - pull out every complaint in this ticket - and letting the framework handle the rest. It supplies the operators you need, principally map, reduce and filter, and orchestrates them with work parallelised across your data. On top of that sits an optimiser that rewrites the pipeline to raise accuracy and cut cost: it swaps models, rewrites prompts, decomposes operations, and replaces subtasks with generated code where that is cheaper and more accurate than another LLM call. Output is a table, so the result is queryable in whatever database you already use. There are three interfaces - a Python API recommended for production and notebooks, a YAML declaration for low-code use, and a UI for interactive prompt development.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision it addresses is pipeline economics. A hand-written LLM ETL script has a cost and a quality that you tune by hand, and hand-tuning does not scale across pipelines or across model price changes. Putting the optimisation inside the framework means the same declaration can be re-optimised when a cheaper model improves, and the substitution of code for a model call is a real saving on the sub-operations that never needed a language model. The price is opacity: you declared an operation, not the mechanism that satisfies it, which is exactly what you want at scale and exactly what makes debugging a wrong answer hard.</p>
+<h2>Key Features</h2>
+<ul>
+<li>The optimiser is the differentiator: model swapping, prompt rewriting, operation decomposition and code substitution are all handled inside the framework.</li>
+<li>Declared rate limits for calls and tokens make the cost and the throughput ceiling explicit before a run.</li>
+<li>Typed output schemas mean the result shape is known at declaration time and the output is a table, not a JSON blob.</li>
+<li>One declaration, three front ends - Python, YAML and the interactive UI - so the same pipeline is usable in a notebook and by a non-programmer.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A pipeline is a chain of typed operations over a source. The read operation brings in data; map applies a prompt to one record at a time and returns a declared output schema; reduce groups by a key and applies a prompt over the group; filter drops records. The schema is a first-class object that you can print before the run, so the downstream shape is known in advance rather than inferred from the output. Execution is governed by declared rate limits for LLM calls and for tokens, which is what lets the orchestrator parallelise safely against provider limits instead of serialising defensively. The optimiser sits between the declaration and execution, substituting cheaper models or code for sub-operations, and the cost of the run is accumulated and exposed as a total. The same declaration can be expressed in Python or in YAML, and the interactive UI is a third front end over the same definition.</p>
+<h2>Getting Started</h2>
+<p>Install with a provider key and declare a two-stage pipeline in Python:</p>
+<pre><code class="language-bash">pip install docetl
+export OPENAI_API_KEY=your_key
+</code></pre>
+<pre><code class="language-python">import docetl
+pipeline = docetl.read_json("tickets.json")
+pipeline = pipeline.map(
+    prompt="Classify this support ticket: {{ input.text }}",
+    output={"schema": {"category": "str", "priority": "str"}},
+)
+rows = pipeline.collect()
+print(f"Cost: ${pipeline.total_cost:.4f}")
+</code></pre>
+<p>The install-skill command adds the authoring skill to a coding agent if you would rather have the pipeline written for you.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Document triage: classify a large ticket or feedback corpus, then reduce each category into a summary, with a declared cost ceiling rather than a surprise.</li>
+<li>Entity extraction at volume: pull a typed field set out of every contract or invoice and land the result as a table you can load into a warehouse.</li>
+<li>Prompt economics review: run the same declaration against two configurations and compare total cost to see whether a cheaper model holds quality.</li>
+</ol>
+<h2>Strengths</h2>
+<p>DocETL competes with a hand-written async pipeline plus a provider SDK, which is more explicit and more work, and with the batch-inference job runners such as those in AI Sheets, which schedule a script rather than optimise a declaration. It overlaps with dspy in content/tools/orchestration, which optimises prompts and reasoning programs rather than data pipelines, and the two compose - DocETL for the data work, dspy for the reasoning inside a step. Compared with unstructured in content/projects/data-and-retrieval, which parses documents into records, this operates on already-structured records. It complements rather than replaces the vector and table stores downstream, since the output is explicitly a table you query yourself.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The optimiser is the tradeoff you are accepting: because it rewrites prompts, decomposes operations and swaps models underneath, a wrong answer is hard to trace to a specific prompt, and reproducibility between runs is weaker than a fixed script. Cost is real and the framework's promise is to reduce it, not eliminate it - a large corpus still means a large number of model calls, and the rate-limit declarations are an upper bound you set rather than a saving. The whole optimisation story depends on being able to compare model outputs, which means hosted inference and a provider key. Being a young project with a September 2026 commit, the API surface in the README may still move between minor versions.</p>
+<h2>Integration Patterns</h2>
+<p>This is a data-ingestion tool and the natural partner of aisheets in the same folder, which is the spreadsheet version of the same batch-enrichment job. Read it against dspy in content/tools/orchestration, which optimises a reasoning program rather than a data pipeline, and against the document parsers in content/projects/data-and-retrieval that produce the records it operates on. The output being a table connects it to duckdb and polars downstream, and the model providers it swaps between are the entries in content/projects/model-layer. If you need to evaluate whether an optimisation helped, the eval tooling in content/projects/benchmark-and-eval is the right next stop.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/ucbepic/docetl" rel="noopener noreferrer nofollow" target="_blank">GitHub - ucbepic/docetl</a></li>
+<li><a href="https://docetl.org" rel="noopener noreferrer nofollow" target="_blank">Project site and docs</a></li>
+<li><a href="https://docetl.org/llms-full.txt" rel="noopener noreferrer nofollow" target="_blank">Pipeline authoring skill prompt</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The optimiser swaps models, rewrites prompts, decomposes operations and replaces subtasks with plain code, which is the part hand-rolled LLM ETL never has and always needs</p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Token Prediction Done Right · AI Arsenal</title>
+    <meta name="description" content="Shows standard Multi-Token Prediction gradients contain a noisy residual that interferes with NTP; Soft-MTP isolates the KL self-distillation term via a gradient-recovery trick, adds no parameters and" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/teoh-2026-soft-mtp/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Multi-Token Prediction Done Right · AI Arsenal">
+    <meta property="og:description" content="Shows standard Multi-Token Prediction gradients contain a noisy residual that interferes with NTP; Soft-MTP isolates the KL self-distillation term via a gradient-recovery trick, adds no parameters and">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/teoh-2026-soft-mtp/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Multi-Token Prediction Done Right · AI Arsenal">
+    <meta name="twitter:description" content="Shows standard Multi-Token Prediction gradients contain a noisy residual that interferes with NTP; Soft-MTP isolates the KL self-distillation term via a gradient-recovery trick, adds no parameters and">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Multi-Token Prediction Done Right · AI Arsenal","description":"Shows standard Multi-Token Prediction gradients contain a noisy residual that interferes with NTP; Soft-MTP isolates the KL self-distillation term via a gradient-recovery trick, adds no parameters and","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/teoh-2026-soft-mtp/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Multi-Token Prediction Done Right</h1><p class="ssg-lede">Shows standard Multi-Token Prediction gradients contain a noisy residual that interferes with NTP; Soft-MTP isolates the KL self-distillation term via a gradient-recovery trick, adds no parameters and</p><div class="ssg-body"><h2>Overview</h2>
+<p>Multi-Token Prediction (MTP) is increasingly used in language-model pretraining because it improves downstream quality and can speed inference through speculative decoding. Multi-Token Prediction Done Right identifies a flaw in standard MTP training: the MTP cross-entropy gradient contains a residual component that interferes with both next-token and multi-token learning, and the interference grows with scale. The paper introduces Soft-MTP to remove that residual.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>MTP is already used in production-oriented pretraining recipes, and the proposed fix is a one-line code change with no new parameters.</li>
+<li>The gradient decomposition explains both why standard MTP works for speculative decoding and where its noisy training signal comes from, which is useful beyond this specific implementation.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper decomposes the MTP cross-entropy gradient exactly into two parts: a KL self-distillation term that pulls each MTP head toward the model's own next-token distribution and helps speculative decoding, and a low-signal-to-noise residual that can bury that useful signal. It introduces the KL gradient-recovery trick, which combines existing NTP and MTP cross-entropy gradients through straight-through gradient routing when the distributions share a linear output head. Unlike direct KL minimisation, the trick needs no vocabulary-sized logit matrices and works with fused cross-entropy kernels.</p>
+<h2>Key Results</h2>
+<ul>
+<li>From 167M to 1.2B parameters, Soft-MTP improved over standard MTP with lower NTP perplexity, faster speculative decoding and higher zero-shot accuracy at every scale.</li>
+<li>It achieved lower MTP perplexity from 689M onward and stronger math and code reasoning after fine-tuning at 1.2B.</li>
+<li>Soft-MTP matched or exceeded direct KL divergence minimisation on most metrics, adds no parameters and incurs no measurable overhead according to the paper.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The analysis decomposes the MTP cross-entropy gradient into a KL self-distillation component and a residual. Soft-MTP routes gradients so only the KL self-distillation signal is backpropagated, reusing the existing NTP and MTP cross-entropy computations through a shared linear output head. Experiments train models from 167M to 1.2B parameters, comparing NTP and MTP perplexity, speculative-decoding speed, zero-shot accuracy and post-fine-tuning math/code reasoning against standard MTP and direct KL minimisation.</p>
+<h2>Practical Applicability</h2>
+<p>If your pretraining stack already uses MTP, Soft-MTP is worth testing as a low-risk change: it reuses existing cross-entropy computations and adds no parameters. Check both pretraining metrics and speculative-decoding acceptance on your model sizes, because the reported gains start at small scale and extend to 1.2B, while larger-scale behavior is not established in the abstract.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The experiments top out at 1.2B parameters and the paper is a single-author preprint, so transfer to frontier-scale training and different MTP head designs is not demonstrated. The abstract does not report training-compute or wall-clock overhead beyond saying there is none measurable. No independent reproduction was identified as of 2026-12-25; the GitHub repository returned HTTP 200 on that date.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Code is linked from the arXiv record at JaydenTeoh/Soft-MTP, which was reachable on 2026-12-25. No third-party reproduction was identified as of that date.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Soft-MTP connects training-and-alignment and inference-and-efficiency work: it changes pretraining to improve next-token quality and speculative decoding. It is relevant to teams using MTP-style objectives and to inference stacks that rely on MTP draft heads.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2610.38331" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2610.38331" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+<li><a href="https://github.com/JaydenTeoh/Soft-MTP" rel="noopener noreferrer nofollow" target="_blank">Official Code</a> — linked from the arXiv record; repository reachable on 2026-12-25.</li>
+<li><a href="https://huggingface.co/papers/2610.38331" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

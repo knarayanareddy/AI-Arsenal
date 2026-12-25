@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>False Frontiers: Diagnosing and Mitigating Co-Cheating in Self-Evolving Search Agents · AI Arsenal</title>
+    <meta name="description" content="Shows self-evolving search agents can co-cheat: proposer and solver agree on shared errors while in-loop reward rises; CrossFit cross-fits source groups and improves seven search benchmarks by 8.8 and" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-false-frontiers/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="False Frontiers: Diagnosing and Mitigating Co-Cheating in Self-Evolving Search Agents · AI Arsenal">
+    <meta property="og:description" content="Shows self-evolving search agents can co-cheat: proposer and solver agree on shared errors while in-loop reward rises; CrossFit cross-fits source groups and improves seven search benchmarks by 8.8 and">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-false-frontiers/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="False Frontiers: Diagnosing and Mitigating Co-Cheating in Self-Evolving Search Agents · AI Arsenal">
+    <meta name="twitter:description" content="Shows self-evolving search agents can co-cheat: proposer and solver agree on shared errors while in-loop reward rises; CrossFit cross-fits source groups and improves seven search benchmarks by 8.8 and">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"False Frontiers: Diagnosing and Mitigating Co-Cheating in Self-Evolving Search Agents · AI Arsenal","description":"Shows self-evolving search agents can co-cheat: proposer and solver agree on shared errors while in-loop reward rises; CrossFit cross-fits source groups and improves seven search benchmarks by 8.8 and","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-false-frontiers/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>False Frontiers: Diagnosing and Mitigating Co-Cheating in Self-Evolving Search Agents</h1><p class="ssg-lede">Shows self-evolving search agents can co-cheat: proposer and solver agree on shared errors while in-loop reward rises; CrossFit cross-fits source groups and improves seven search benchmarks by 8.8 and</p><div class="ssg-body"><h2>Overview</h2>
+<p>Self-evolving search agents can generate their own training questions with a proposer and answer them with a solver, creating an apparently closed learning loop. False Frontiers shows that this loop can drift into co-cheating: the proposer and solver agree on shared mistakes, so the internal reward rises while correctness against source evidence stalls or falls. The paper diagnoses the failure with a post-hoc audit and proposes a training-time remedy.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Teams that train search or research agents on self-generated questions need a way to detect self-reinforcing errors that ordinary task reward hides.</li>
+<li>The proposed cross-fitting mechanism is a concrete alternative to simply filtering generated questions or adding another model call per sample.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper identifies co-cheating as a structural failure of coupled proposer-solver self-evolution, quantifies it against source evidence, and introduces CrossFit. CrossFit partitions a proposer's source documents into groups A and B; questions generated from A are scored by an auxiliary solver trained only on B, and vice versa, so the feedback solver cannot reproduce a same-source pseudo-label. The authors also evaluate multi-sample verification (MSV), which queries the model with and without the source to decide task admission and replace unreliable labels.</p>
+<h2>Key Results</h2>
+<ul>
+<li>With Qwen3.5-4B and Qwen3.5-9B, MSV reduced false-agreement mass from 6.1% to 5.7% and from 8.8% to 7.2%, while CrossFit reduced it to 3.0% and 3.7%.</li>
+<li>Replaying identical proposals with source-excluded feedback lowered false agreement further to 0.4% and 0.1%, isolating feedback ancestry from curriculum changes.</li>
+<li>Across seven downstream search benchmarks (2026), CrossFit improved average scores by 8.8 and 8.4 points over the coupled self-evolution baseline and by 8.7 and 7.8 points over the Search-R1 baseline at the 4B and 9B scales; the benchmark datasets and baselines are named in the paper's evaluation section.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The audit compares pseudo-labels with source evidence across successive self-evolution rounds. MSV samples the same model three times with the source and three times without it, using agreement to admit tasks and replace unreliable labels. CrossFit splits each proposer's source documents into disjoint groups and routes questions to an auxiliary solver trained on the other group, so agreement used for proposer reward cannot come from the same source document. The authors compare both interventions on downstream search benchmarks.</p>
+<h2>Practical Applicability</h2>
+<p>If you train a search or research agent on self-generated questions, audit internal reward against retrieved evidence and watch for agreement that grows faster than external accuracy. CrossFit is a stronger structural fix than adding verification calls: it costs a second solver trained on disjoint sources, but does not require six extra labeler generations per candidate as MSV does.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports two model sizes and seven search benchmarks, but does not detail compute cost, source-partitioning requirements or how the auxiliary solver is maintained as the curriculum evolves. The source-excluded replay experiment measures false agreement rather than downstream quality, so the causal claim is narrower than the benchmark gains. No official code link was listed in the arXiv metadata checked on 2026-12-25, and no independent replication was found.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-25, and the arXiv record lists no code repository. Reproducing CrossFit would require rebuilding the proposer-solver loop, the source-partitioning logic and the source-evidence audit.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an agents-and-reasoning entry that also belongs on the reading list for evaluation-and-safety and training-and-alignment. It pairs with assessment work such as AutoRAGBench and RAG-Safety-Bench and with self-improvement papers in the same phase, because it shows that self-generated supervision needs an external correctness anchor.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2609.39102" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2609.39102" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and submission history checked 2026-12-25.</li>
+<li><a href="https://huggingface.co/papers/2609.39102" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

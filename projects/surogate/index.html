@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surogate Engine · AI Arsenal</title>
+    <meta name="description" content="Native C++/CUDA toolkit that combines LLM fine-tuning and serving with GGUF, FP4, BF16, and FP8 support" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/surogate/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Surogate Engine · AI Arsenal">
+    <meta property="og:description" content="Native C++/CUDA toolkit that combines LLM fine-tuning and serving with GGUF, FP4, BF16, and FP8 support">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/surogate/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Surogate Engine · AI Arsenal">
+    <meta name="twitter:description" content="Native C++/CUDA toolkit that combines LLM fine-tuning and serving with GGUF, FP4, BF16, and FP8 support">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Surogate Engine · AI Arsenal","description":"Native C++/CUDA toolkit that combines LLM fine-tuning and serving with GGUF, FP4, BF16, and FP8 support","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/surogate/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Surogate Engine</h1><p class="ssg-lede">Native C++/CUDA toolkit that combines LLM fine-tuning and serving with GGUF, FP4, BF16, and FP8 support</p><div class="ssg-body"><h2>Overview</h2>
+<p>Surogate Engine is a native C++/CUDA LLM training and serving toolkit from Invergent AI. The README describes two engines under one workflow: a training engine that handles pretraining, LoRA/QLoRA fine-tuning, GRPO or DPO optimization, and distillation, and a serving engine that exposes familiar HTTP APIs. It supports GGUF, NVFP4, BF16, and FP8, and publishes training and serving throughput comparisons against Unsloth and llama.cpp.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It covers the fine-tune-to-serve path in one native stack instead of requiring separate training and inference tools and a conversion step.</li>
+<li>The combination of multiple training methods and multiple numeric formats makes it an interesting option for NVIDIA GPU experimentation.</li>
+<li>A single codebase in C++/CUDA is easier to inspect for kernel and memory behavior than a stack of Python wrappers.</li>
+</ul>
+<h2>Architecture</h2>
+<p>Surogate contains a training engine and a serving engine written in C++/CUDA. The training side supports pretraining, LoRA and QLoRA, GRPO, DPO, and teacher distillation, and exports models for serving; the serving side runs HTTP APIs and handles text generation under concurrent requests. The README lists supported formats (GGUF, NVFP4, BF16, FP8), a model and GPU compatibility table, and links its benchmark methodology. Installation is available through a prebuilt wheel or Docker image, and models can be served directly or fine-tuned and then served in the same workflow.</p>
+<h2>Ecosystem Position</h2>
+<p>Surogate overlaps llama.cpp and vLLM on serving, and Unsloth on fine-tuning, but it combines both sides in a native C++/CUDA toolkit rather than a Python-centric training library or a multi-backend serving engine. Compared with a single-purpose trainer, it carries a model straight to HTTP serving; compared with mature runtimes, its hardware and model coverage is narrower. It is not a managed cloud service, and teams should compare training throughput, serving throughput, and model support on their hardware rather than relying only on README tables.</p>
+<h2>Getting Started</h2>
+<p>Install a prebuilt wheel or run the Docker image with GPU access, then follow the README quick-start to serve a supported model or train an adapter. Start with a small LoRA experiment on one GPU, serve the result through the HTTP API, and compare throughput and quality against your current training and serving stack. The docs link benchmarks, models, and examples.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Adapter iteration on one GPU</strong>: run a LoRA or QLoRA experiment and serve the adapter immediately to inspect behavior before committing to a larger training run.</li>
+<li><strong>Numeric-format evaluation</strong>: compare BF16, FP8, NVFP4, and GGUF behavior and throughput on the same model and prompt set.</li>
+<li><strong>Throughput benchmarking</strong>: reproduce the README training and serving comparisons against Unsloth and llama.cpp on your own NVIDIA GPU and workload.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Unified training and serving toolkit in one native codebase.</li>
+<li>Multiple training methods and numeric formats, with prebuilt wheel and Docker install paths.</li>
+<li>Organization-backed Apache-2.0 project with published benchmark links.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The project is young with under a thousand stars; model coverage, API stability, and production hardening are far below mature training and serving stacks.</li>
+<li>NVIDIA CUDA hardware is required, and building or tuning native kernels can be sensitive to GPU architecture, driver versions, and numeric formats.</li>
+<li>README throughput claims are self-reported on selected hardware and models; independent reproduction is needed, and no training or serving run was performed here.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Surogate belongs in the inference-engine phase as a combined training and serving toolkit. Read it beside llama.cpp for local serving and Unsloth or other fine-tuning frameworks for training, when you want one native stack for both. It is a study-and-reference entry for NVIDIA GPU efficiency experiments, not a default production platform.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/invergent-ai/surogate" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/invergent-ai/surogate/tree/main/docs/reference" rel="noopener noreferrer nofollow" target="_blank">Surogate benchmarks</a></li>
+<li><a href="https://surogate.ai" rel="noopener noreferrer nofollow" target="_blank">Surogate website</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

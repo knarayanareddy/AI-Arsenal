@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tools by Stack — Python · AI Arsenal</title>
+    <meta name="description" content="Tools in the Arsenal filtered by Stack facet Python, with an auto-generated routing table that keeps this page current" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/stack-python/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Tools by Stack — Python · AI Arsenal">
+    <meta property="og:description" content="Tools in the Arsenal filtered by Stack facet Python, with an auto-generated routing table that keeps this page current">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/stack-python/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Tools by Stack — Python · AI Arsenal">
+    <meta name="twitter:description" content="Tools in the Arsenal filtered by Stack facet Python, with an auto-generated routing table that keeps this page current">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tools by Stack — Python · AI Arsenal","description":"Tools in the Arsenal filtered by Stack facet Python, with an auto-generated routing table that keeps this page current","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/stack-python/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Tools by Stack — Python</h1><p class="ssg-lede">Tools in the Arsenal filtered by Stack facet Python, with an auto-generated routing table that keeps this page current</p><div class="ssg-body"><h2>Overview</h2>
+<p>The shortlist for a Python codebase, filtered to options that install into an existing Python environment. The defining constraint is the dependency tree rather than capability: two packages that are individually good can conflict transitively, and you find out at install time.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The language of your codebase eliminates most candidates before any feature comparison happens, and what survives has to survive the dependency tree as well. Grouping by stack makes that first elimination visible, and keeps the compiled-extension versus pure-Python distinction from being discovered at deploy time.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Every entry is installable in an existing Python environment, with the install channel named.</li>
+<li>Dependency-tree risk is stated per entry, since it is the failure mode that surfaces at deploy time.</li>
+<li>Pure-Python and compiled-extension options are distinguished, because they upgrade differently.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Each entry records its install channel and whether it ships compiled extensions, because those two facts determine deployment and upgrade behaviour in a Python service. The page is generated from the stack frontmatter facet, so a tool that changes its supported Python versions is reflected once, in its own entry.</p>
+<h2>Getting Started</h2>
+<p>Pick a tool from the table below and validate it with a small proof of concept before adoption.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: you are picking tooling for a Python service and need the shortlist filtered to packages you can actually depend on.</li>
+<li><strong>Scenario</strong>: you are choosing between a library and a hosted API and want the deployment difference stated for a Python codebase specifically.</li>
+<li><strong>Scenario</strong>: you are consolidating several Python tools and need to know which ones share a dependency tree you can maintain.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Filters to options installable in an existing Python environment, which is the constraint that actually eliminates candidates.</li>
+<li>Surfaces the dependency-tree risk, since two individually good packages can conflict transitively.</li>
+<li>Distinguishes pure-Python from compiled-extension options, which have different deployment and upgrade behaviour.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Python's package ecosystem means the dependency tree is the real risk: two tools that are fine alone can conflict transitively, and the conflict surfaces at install time rather than at design time.</li>
+<li>GIL-bound CPU work in a Python service constrains concurrency architecture, which makes some frameworks a better fit than others for the same job.</li>
+<li>A library that is pure Python and one that ships compiled extensions have very different deployment and upgrade characteristics.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Link a stack-specific tool here from a build example in that language so the example's dependencies stay traceable.</li>
+<li>When a package drops a Python version, update this page and the affected entries together.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li>Linked tool entries in the table below carry the authoritative detail</li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>This page is a maintained routing surface; the tool table below is auto-refreshed and is not a popularity ranking.</p>
+<p>| Tool | Phase | Jobs | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| <a href="../model-layer/accelerate.md" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Accelerate</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../dx-and-tooling/adalflow.md" rel="noopener noreferrer nofollow" target="_blank">AdalFlow</a> | dx and tooling | prototyping, prompt-management | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../orchestration/adk-python.md" rel="noopener noreferrer nofollow" target="_blank">Google ADK (Agent Development Kit)</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/agent-browser-shield.md" rel="noopener noreferrer nofollow" target="_blank">Agent Browser Shield</a> | data ingestion | security-and-guardrails, web-scraping | freemium | Yes | No | No | python | watching |
+| <a href="../data-ingestion/agent-reach.md" rel="noopener noreferrer nofollow" target="_blank">Agent Reach</a> | data ingestion | web-scraping | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../evaluation-and-observability/agentic-security.md" rel="noopener noreferrer nofollow" target="_blank">Agentic Security</a> | evaluation and observability | security-and-guardrails, evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../orchestration/agenticseek-tool.md" rel="noopener noreferrer nofollow" target="_blank">agenticSeek</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../evaluation-and-observability/agentops.md" rel="noopener noreferrer nofollow" target="_blank">AgentOps</a> | evaluation and observability | tracing, monitoring, evaluation | freemium | Yes | No | Yes | python | watching |
+| <a href="../orchestration/agno.md" rel="noopener noreferrer nofollow" target="_blank">Agno</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../orchestration/agnt-hub.md" rel="noopener noreferrer nofollow" target="_blank">AGNT.Hub</a> | orchestration | orchestration, security-and-guardrails | paid | No | No | No | python | watching |
+| <a href="../dx-and-tooling/ai-engineering-from-scratch.md" rel="noopener noreferrer nofollow" target="_blank">AI Engineering From Scratch</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, rust, typescript | recommended |
+| <a href="../evaluation-and-observability/ai-infra-guard.md" rel="noopener noreferrer nofollow" target="_blank">AI Infra Guard</a> | evaluation and observability | security-and-guardrails, evaluation | open-source | Yes | Yes | Yes | python | use-with-caution |
+| <a href="../dx-and-tooling/aider.md" rel="noopener noreferrer nofollow" target="_blank">Aider</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/airbyte.md" rel="noopener noreferrer nofollow" target="_blank">Airbyte</a> | data ingestion | data-labeling, web-scraping | open-source | Yes | Yes | Yes | java, python | solid-choice |
+| <a href="../orchestration/airflow.md" rel="noopener noreferrer nofollow" target="_blank">Apache Airflow</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/any-agent.md" rel="noopener noreferrer nofollow" target="_blank">any-agent</a> | orchestration | orchestration, evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../orchestration/any-llm.md" rel="noopener noreferrer nofollow" target="_blank">any-llm</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../serving-and-deployment/anyscale.md" rel="noopener noreferrer nofollow" target="_blank">Anyscale</a> | serving and deployment | deployment, production-serving | usage-based | Yes | No | No | python | solid-choice |
+| <a href="../orchestration/arcade-ai.md" rel="noopener noreferrer nofollow" target="_blank">Arcade</a> | orchestration | orchestration, security-and-guardrails | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../data-ingestion/argilla.md" rel="noopener noreferrer nofollow" target="_blank">Argilla</a> | data ingestion | data-labeling, evaluation | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/astra-autonomous-pentest.md" rel="noopener noreferrer nofollow" target="_blank">Astra Autonomous Pentest</a> | evaluation and observability | security-and-guardrails, evaluation | paid | No | No | No | python | watching |
+| <a href="../orchestration/autogpt-tool.md" rel="noopener noreferrer nofollow" target="_blank">AutoGPT</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../dx-and-tooling/awesome-ai-apps.md" rel="noopener noreferrer nofollow" target="_blank">awesome-ai-apps</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/awesome-llm-agents.md" rel="noopener noreferrer nofollow" target="_blank">awesome-llm-agents</a> | orchestration | prototyping | open-source | Yes | No | Yes | python | solid-choice |
+| <a href="../orchestration/awesome-prompts.md" rel="noopener noreferrer nofollow" target="_blank">awesome-prompts</a> | orchestration | prototyping | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/axolotl.md" rel="noopener noreferrer nofollow" target="_blank">Axolotl</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../dx-and-tooling/baml.md" rel="noopener noreferrer nofollow" target="_blank">BAML</a> | dx and tooling | structured-output | open-source | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../serving-and-deployment/baseten.md" rel="noopener noreferrer nofollow" target="_blank">Baseten</a> | serving and deployment | production-serving, deployment | usage-based | Yes | No | No | python | recommended |
+| <a href="../orchestration/beeai-framework.md" rel="noopener noreferrer nofollow" target="_blank">BeeAI Framework</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../serving-and-deployment/bentoml.md" rel="noopener noreferrer nofollow" target="_blank">BentoML</a> | serving and deployment | deployment, production-serving | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/cerebras-inference.md" rel="noopener noreferrer nofollow" target="_blank">Cerebras Inference</a> | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | watching |
+| <a href="../dx-and-tooling/chainlit.md" rel="noopener noreferrer nofollow" target="_blank">Chainlit</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, typescript | use-with-caution |
+| <a href="../model-layer/clearml.md" rel="noopener noreferrer nofollow" target="_blank">ClearML</a> | model layer | model-registry, orchestration | freemium | Yes | Yes | Yes | python | solid-choice |
+| <a href="../orchestration/cloudskill.md" rel="noopener noreferrer nofollow" target="_blank">Cloudskill</a> | orchestration | orchestration, prompt-management | paid | No | No | No | python | watching |
+| <a href="../evaluation-and-observability/code-arena.md" rel="noopener noreferrer nofollow" target="_blank">Code Arena</a> | evaluation and observability | evaluation | freemium | Yes | No | No | python | watching |
+| <a href="../serving-and-deployment/cog.md" rel="noopener noreferrer nofollow" target="_blank">Cog (Replicate)</a> | serving and deployment | deployment | open-source | Yes | Yes | Yes | python, go | solid-choice |
+| <a href="../model-layer/cohere.md" rel="noopener noreferrer nofollow" target="_blank">Cohere</a> | model layer | production-serving | usage-based | Yes | Yes | No | python, polyglot | solid-choice |
+| <a href="../orchestration/composio.md" rel="noopener noreferrer nofollow" target="_blank">Composio</a> | orchestration | orchestration | freemium | Yes | No | Yes | python, typescript | watching |
+| <a href="../evaluation-and-observability/conan.md" rel="noopener noreferrer nofollow" target="_blank">Conan</a> | evaluation and observability | monitoring, tracing | paid | No | No | No | python | watching |
+| <a href="../data-ingestion/crawl4ai-tool.md" rel="noopener noreferrer nofollow" target="_blank">Crawl4AI</a> | data ingestion | web-scraping | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/csghub.md" rel="noopener noreferrer nofollow" target="_blank">CSGHub</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | typescript, go, python | recommended |
+| <a href="../orchestration/dagster.md" rel="noopener noreferrer nofollow" target="_blank">Dagster</a> | orchestration | orchestration | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/db-gpt.md" rel="noopener noreferrer nofollow" target="_blank">DB-GPT</a> | orchestration | orchestration, structured-output, vector-search | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/deepchecks.md" rel="noopener noreferrer nofollow" target="_blank">Deepchecks</a> | evaluation and observability | evaluation, monitoring | freemium | Yes | Yes | Yes | python | solid-choice |
+| <a href="../model-layer/deepspeed.md" rel="noopener noreferrer nofollow" target="_blank">DeepSpeed</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python, cpp | recommended |
+| <a href="../data-ingestion/dlt.md" rel="noopener noreferrer nofollow" target="_blank">dlt</a> | data ingestion | data-labeling | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/docetl.md" rel="noopener noreferrer nofollow" target="_blank">DocETL</a> | data ingestion | orchestration | usage-based | Yes | Yes | Yes | python | watching |
+| <a href="../orchestration/docsgpt.md" rel="noopener noreferrer nofollow" target="_blank">DocsGPT</a> | orchestration | orchestration, vector-search | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| <a href="../model-layer/dvc.md" rel="noopener noreferrer nofollow" target="_blank">DVC</a> | model layer | model-registry | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/e2b.md" rel="noopener noreferrer nofollow" target="_blank">E2B</a> | orchestration | orchestration | usage-based | Yes | Yes | Yes | typescript, python, go | recommended |
+| <a href="../orchestration/empromptu-ai.md" rel="noopener noreferrer nofollow" target="_blank">Empromptu AI</a> | orchestration | orchestration, deployment | freemium | Yes | No | No | python | watching |
+| <a href="../evaluation-and-observability/evalscope.md" rel="noopener noreferrer nofollow" target="_blank">EvalScope</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/evidently.md" rel="noopener noreferrer nofollow" target="_blank">Evidently</a> | evaluation and observability | evaluation, monitoring | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/exa.md" rel="noopener noreferrer nofollow" target="_blank">Exa</a> | data ingestion | web-scraping | usage-based | Yes | No | No | python | recommended |
+| <a href="../data-ingestion/faiss.md" rel="noopener noreferrer nofollow" target="_blank">FAISS</a> | data ingestion | vector-search | open-source | Yes | Yes | Yes | cpp, python | best-in-class |
+| <a href="../serving-and-deployment/fastapi.md" rel="noopener noreferrer nofollow" target="_blank">FastAPI</a> | serving and deployment | prototyping, production-serving | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/fastembed.md" rel="noopener noreferrer nofollow" target="_blank">FastEmbed</a> | model layer | vector-search | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/fireworks-ai.md" rel="noopener noreferrer nofollow" target="_blank">Fireworks AI</a> | serving and deployment | production-serving | usage-based | No | No | No | python, typescript | solid-choice |
+| <a href="../evaluation-and-observability/galileo.md" rel="noopener noreferrer nofollow" target="_blank">Galileo</a> | evaluation and observability | evaluation, monitoring | freemium | Yes | No | No | python | solid-choice |
+| <a href="../evaluation-and-observability/garak.md" rel="noopener noreferrer nofollow" target="_blank">garak (NVIDIA)</a> | evaluation and observability | security-and-guardrails, evaluation | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/genai-agents.md" rel="noopener noreferrer nofollow" target="_blank">GenAI Agents Repository</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/genkit-tool.md" rel="noopener noreferrer nofollow" target="_blank">Firebase Genkit</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript, go, python | recommended |
+| <a href="../evaluation-and-observability/giskard.md" rel="noopener noreferrer nofollow" target="_blank">Giskard</a> | evaluation and observability | evaluation, security-and-guardrails | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/giskard-oss.md" rel="noopener noreferrer nofollow" target="_blank">Giskard OSS</a> | evaluation and observability | evaluation, security-and-guardrails, monitoring | open-source | No | Yes | Yes | python | watching |
+| <a href="../dx-and-tooling/github-copilot.md" rel="noopener noreferrer nofollow" target="_blank">GitHub Copilot</a> | dx and tooling | prototyping | freemium | Yes | No | No | typescript, python, polyglot | solid-choice |
+| <a href="../data-ingestion/gitingest.md" rel="noopener noreferrer nofollow" target="_blank">Gitingest</a> | data ingestion | web-scraping, prototyping | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../dx-and-tooling/google-pomelli-2-0.md" rel="noopener noreferrer nofollow" target="_blank">Google Pomelli 2.0</a> | dx and tooling | structured-output | freemium | Yes | No | No | python | watching |
+| <a href="../dx-and-tooling/gptme.md" rel="noopener noreferrer nofollow" target="_blank">gptme</a> | dx and tooling | prototyping, orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/gpustack.md" rel="noopener noreferrer nofollow" target="_blank">GPUStack</a> | serving and deployment | deployment | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../dx-and-tooling/gradio.md" rel="noopener noreferrer nofollow" target="_blank">Gradio</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../dx-and-tooling/graphify.md" rel="noopener noreferrer nofollow" target="_blank">Graphify</a> | dx and tooling | memory-management | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../data-ingestion/great-expectations.md" rel="noopener noreferrer nofollow" target="_blank">Great Expectations (GX Core)</a> | data ingestion | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/groq.md" rel="noopener noreferrer nofollow" target="_blank">Groq</a> | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | recommended |
+| <a href="../evaluation-and-observability/guardrails-ai.md" rel="noopener noreferrer nofollow" target="_blank">Guardrails AI</a> | evaluation and observability | security-and-guardrails, structured-output | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/guidance.md" rel="noopener noreferrer nofollow" target="_blank">Guidance</a> | model layer | structured-output | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/gym.md" rel="noopener noreferrer nofollow" target="_blank">NVIDIA NeMo Gym</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/harness-sdk.md" rel="noopener noreferrer nofollow" target="_blank">Harness SDK</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../orchestration/hatchet.md" rel="noopener noreferrer nofollow" target="_blank">Hatchet</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | go, python, typescript | solid-choice |
+| <a href="../orchestration/haystack-tool.md" rel="noopener noreferrer nofollow" target="_blank">Haystack</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | best-in-class |
+| <a href="../dx-and-tooling/headroom.md" rel="noopener noreferrer nofollow" target="_blank">headroom</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/hf-inference-endpoints.md" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Inference Endpoints</a> | serving and deployment | deployment, production-serving | usage-based | Yes | No | No | python, typescript | recommended |
+| <a href="../dx-and-tooling/honen.md" rel="noopener noreferrer nofollow" target="_blank">Honen</a> | dx and tooling | structured-output | freemium | Yes | No | No | python | watching |
+| <a href="../model-layer/hugging-face-hub.md" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Hub</a> | model layer | model-registry | freemium | Yes | No | No | python | best-in-class |
+| <a href="../evaluation-and-observability/humanloop.md" rel="noopener noreferrer nofollow" target="_blank">Humanloop</a> | evaluation and observability | prompt-management, evaluation | paid | No | No | No | python, typescript | solid-choice |
+| <a href="../model-layer/ideogram.md" rel="noopener noreferrer nofollow" target="_blank">Ideogram</a> | model layer | production-serving | freemium | Yes | No | No | python | watching |
+| <a href="../model-layer/ideogram-ai.md" rel="noopener noreferrer nofollow" target="_blank">Ideogram AI</a> | model layer | production-serving | freemium | Yes | No | No | python | watching |
+| <a href="../serving-and-deployment/inference.md" rel="noopener noreferrer nofollow" target="_blank">Xinference</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/inference-optimisation-skill.md" rel="noopener noreferrer nofollow" target="_blank">inference-optimisation-skill</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/inngest.md" rel="noopener noreferrer nofollow" target="_blank">Inngest</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | No | typescript, python, go | solid-choice |
+| <a href="../evaluation-and-observability/inspect-ai.md" rel="noopener noreferrer nofollow" target="_blank">Inspect (UK AI Safety Institute)</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/inspect-petri.md" rel="noopener noreferrer nofollow" target="_blank">Inspect Petri</a> | evaluation and observability | evaluation, security-and-guardrails | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../dx-and-tooling/instructor.md" rel="noopener noreferrer nofollow" target="_blank">Instructor</a> | dx and tooling | structured-output | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
+| <a href="../evaluation-and-observability/judgeval.md" rel="noopener noreferrer nofollow" target="_blank">Judgment</a> | evaluation and observability | evaluation, tracing, monitoring | freemium | Yes | No | No | python, typescript | solid-choice |
+| <a href="../model-layer/kimi-k2-5.md" rel="noopener noreferrer nofollow" target="_blank">Kimi K2.5</a> | model layer | production-serving, orchestration | freemium | Yes | No | No | python | watching |
+| <a href="../dx-and-tooling/kirocrew.md" rel="noopener noreferrer nofollow" target="_blank">KiroCrew</a> | dx and tooling | orchestration, prototyping | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../serving-and-deployment/kserve.md" rel="noopener noreferrer nofollow" target="_blank">KServe</a> | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | go, python | solid-choice |
+| <a href="../data-ingestion/label-studio.md" rel="noopener noreferrer nofollow" target="_blank">Label Studio</a> | data ingestion | data-labeling | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/laminar.md" rel="noopener noreferrer nofollow" target="_blank">Laminar</a> | evaluation and observability | tracing, monitoring, evaluation | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
+| <a href="../orchestration/langchain-tool.md" rel="noopener noreferrer nofollow" target="_blank">LangChain</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
+| <a href="../orchestration/langflow.md" rel="noopener noreferrer nofollow" target="_blank">Langflow</a> | orchestration | orchestration, prototyping | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| <a href="../dx-and-tooling/langfuse-prompts.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse Prompts</a> | dx and tooling | prompt-management | freemium | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../orchestration/langgraph-tool.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | best-in-class |
+| <a href="../orchestration/langroid.md" rel="noopener noreferrer nofollow" target="_blank">Langroid</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a> | evaluation and observability | evaluation, tracing, monitoring | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../dx-and-tooling/langsmith-hub.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith Hub</a> | dx and tooling | prompt-management | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../evaluation-and-observability/langwatch.md" rel="noopener noreferrer nofollow" target="_blank">LangWatch</a> | evaluation and observability | evaluation, tracing | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| <a href="../orchestration/letta.md" rel="noopener noreferrer nofollow" target="_blank">Letta</a> | orchestration | memory-management | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/liger-kernel.md" rel="noopener noreferrer nofollow" target="_blank">Liger Kernel</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/litellm.md" rel="noopener noreferrer nofollow" target="_blank">LiteLLM</a> | serving and deployment | production-serving, prompt-management | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/llama-index.md" rel="noopener noreferrer nofollow" target="_blank">LlamaIndex</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
+| <a href="../model-layer/llamafactory.md" rel="noopener noreferrer nofollow" target="_blank">LLaMA-Factory</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/llamaguard.md" rel="noopener noreferrer nofollow" target="_blank">Llama Guard</a> | evaluation and observability | security-and-guardrails | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/llm-d-tool.md" rel="noopener noreferrer nofollow" target="_blank">llm-d</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, go | recommended |
+| <a href="../evaluation-and-observability/llm-guard.md" rel="noopener noreferrer nofollow" target="_blank">LLM Guard</a> | evaluation and observability | security-and-guardrails | open-source | Yes | Yes | Yes | python | use-with-caution |
+| <a href="../evaluation-and-observability/lm-evaluation-harness.md" rel="noopener noreferrer nofollow" target="_blank">LM Evaluation Harness (EleutherAI)</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | best-in-class |
+| <a href="../model-layer/lm-format-enforcer.md" rel="noopener noreferrer nofollow" target="_blank">LM Format Enforcer</a> | model layer | structured-output | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../serving-and-deployment/lmcache.md" rel="noopener noreferrer nofollow" target="_blank">LMCache</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
+| <a href="../serving-and-deployment/lorax.md" rel="noopener noreferrer nofollow" target="_blank">LoRAX</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, rust | use-with-caution |
+| <a href="../orchestration/manus.md" rel="noopener noreferrer nofollow" target="_blank">Manus</a> | orchestration | prototyping, orchestration | paid | No | No | No | python | watching |
+| <a href="../dx-and-tooling/marimo.md" rel="noopener noreferrer nofollow" target="_blank">marimo</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/markitdown.md" rel="noopener noreferrer nofollow" target="_blank">MarkItDown</a> | data ingestion | web-scraping, data-labeling | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../data-ingestion/marqo.md" rel="noopener noreferrer nofollow" target="_blank">Marqo</a> | data ingestion | vector-search | freemium | Yes | Yes | Yes | python | solid-choice |
+| <a href="../serving-and-deployment/mcp-context-forge.md" rel="noopener noreferrer nofollow" target="_blank">MCP Context Forge</a> | serving and deployment | production-serving, orchestration, monitoring, security-and-guardrails | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/megatron-lm.md" rel="noopener noreferrer nofollow" target="_blank">Megatron-LM</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../orchestration/mem0.md" rel="noopener noreferrer nofollow" target="_blank">Mem0</a> | orchestration | memory-management | freemium | Yes | Yes | Yes | python, typescript | recommended |
+| <a href="../orchestration/memoriq.md" rel="noopener noreferrer nofollow" target="_blank">Memoriq</a> | orchestration | memory-management | freemium | Yes | No | No | python | watching |
+| <a href="../dx-and-tooling/mesop.md" rel="noopener noreferrer nofollow" target="_blank">Mesop</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | deprecated |
+| <a href="../orchestration/metaflow-tool.md" rel="noopener noreferrer nofollow" target="_blank">Metaflow</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | best-in-class |
+| <a href="../data-ingestion/mineru.md" rel="noopener noreferrer nofollow" target="_blank">MinerU</a> | data ingestion | data-labeling | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/mirascope.md" rel="noopener noreferrer nofollow" target="_blank">Mirascope</a> | orchestration | orchestration, structured-output | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../dx-and-tooling/ml-engineering.md" rel="noopener noreferrer nofollow" target="_blank">ml-engineering</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | best-in-class |
+| <a href="../model-layer/mlflow.md" rel="noopener noreferrer nofollow" target="_blank">MLflow</a> | model layer | model-registry | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/mlx-lm.md" rel="noopener noreferrer nofollow" target="_blank">MLX-LM</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/modal.md" rel="noopener noreferrer nofollow" target="_blank">Modal</a> | serving and deployment | deployment, production-serving | usage-based | No | No | No | python | recommended |
+| <a href="../evaluation-and-observability/monako-glass.md" rel="noopener noreferrer nofollow" target="_blank">Monako Glass</a> | evaluation and observability | monitoring, evaluation | paid | No | No | No | python | watching |
+| <a href="../serving-and-deployment/mooncake.md" rel="noopener noreferrer nofollow" target="_blank">Mooncake</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | cpp, python | recommended |
+| <a href="../evaluation-and-observability/nemo-guardrails.md" rel="noopener noreferrer nofollow" target="_blank">NeMo Guardrails</a> | evaluation and observability | security-and-guardrails | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/nomic-atlas.md" rel="noopener noreferrer nofollow" target="_blank">Nomic Atlas</a> | data ingestion | data-labeling | usage-based | Yes | No | No | python | solid-choice |
+| <a href="../serving-and-deployment/nvidia-nim.md" rel="noopener noreferrer nofollow" target="_blank">NVIDIA NIM</a> | serving and deployment | production-serving, deployment | paid | Yes | Yes | No | python, cpp | solid-choice |
+| <a href="../data-ingestion/olmocr.md" rel="noopener noreferrer nofollow" target="_blank">olmOCR</a> | data ingestion | data-labeling | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/omnigent-tool.md" rel="noopener noreferrer nofollow" target="_blank">Omnigent</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/open-swe.md" rel="noopener noreferrer nofollow" target="_blank">Open-SWE</a> | orchestration | orchestration, evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../dx-and-tooling/open-webui.md" rel="noopener noreferrer nofollow" target="_blank">Open WebUI</a> | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
+| <a href="../orchestration/openai-agents-python.md" rel="noopener noreferrer nofollow" target="_blank">openai-agents-python</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/openai-evals.md" rel="noopener noreferrer nofollow" target="_blank">OpenAI Evals</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../evaluation-and-observability/openjudge.md" rel="noopener noreferrer nofollow" target="_blank">OpenJudge</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../serving-and-deployment/openllm.md" rel="noopener noreferrer nofollow" target="_blank">OpenLLM</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../model-layer/openpipe-art.md" rel="noopener noreferrer nofollow" target="_blank">OpenPipe ART</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/openrouter.md" rel="noopener noreferrer nofollow" target="_blank">OpenRouter</a> | model layer | production-serving, prototyping | usage-based | Yes | No | No | typescript, python, polyglot | recommended |
+| <a href="../dx-and-tooling/openui.md" rel="noopener noreferrer nofollow" target="_blank">OpenUI</a> | dx and tooling | prototyping, structured-output | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| <a href="../serving-and-deployment/optillm.md" rel="noopener noreferrer nofollow" target="_blank">optillm</a> | serving and deployment | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../orchestration/orchestraml.md" rel="noopener noreferrer nofollow" target="_blank">OrchestraML</a> | orchestration | orchestration, fine-tuning | freemium | Yes | No | No | python | watching |
+| <a href="../model-layer/oumi-tool.md" rel="noopener noreferrer nofollow" target="_blank">Oumi</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/outlines.md" rel="noopener noreferrer nofollow" target="_blank">Outlines</a> | model layer | structured-output | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/pageindex-tool.md" rel="noopener noreferrer nofollow" target="_blank">PageIndex</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/peft.md" rel="noopener noreferrer nofollow" target="_blank">PEFT</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/pinecone.md" rel="noopener noreferrer nofollow" target="_blank">Pinecone</a> | data ingestion | vector-search | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../data-ingestion/playwright.md" rel="noopener noreferrer nofollow" target="_blank">Playwright</a> | data ingestion | web-scraping | open-source | Yes | Yes | Yes | typescript, python | recommended |
+| <a href="../serving-and-deployment/portkey.md" rel="noopener noreferrer nofollow" target="_blank">Portkey</a> | serving and deployment | prompt-management, monitoring | freemium | Yes | No | No | python, typescript | recommended |
+| <a href="../orchestration/praisonai-tool.md" rel="noopener noreferrer nofollow" target="_blank">PraisonAI</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/prefect.md" rel="noopener noreferrer nofollow" target="_blank">Prefect</a> | orchestration | orchestration | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/prime-intellect.md" rel="noopener noreferrer nofollow" target="_blank">Prime Intellect</a> | model layer | fine-tuning, deployment, evaluation | usage-based | No | No | No | python | solid-choice |
+| <a href="../data-ingestion/prodigy.md" rel="noopener noreferrer nofollow" target="_blank">Prodigy</a> | data ingestion | data-labeling | paid | No | Yes | No | python | recommended |
+| <a href="../orchestration/promptflow.md" rel="noopener noreferrer nofollow" target="_blank">Prompt flow (Microsoft)</a> | orchestration | orchestration, evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../dx-and-tooling/promptlayer.md" rel="noopener noreferrer nofollow" target="_blank">PromptLayer</a> | dx and tooling | prompt-management | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../dx-and-tooling/prompty.md" rel="noopener noreferrer nofollow" target="_blank">Prompty</a> | dx and tooling | prompt-management, evaluation, prototyping | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
+| <a href="../evaluation-and-observability/provael.md" rel="noopener noreferrer nofollow" target="_blank">Provael</a> | evaluation and observability | security-and-guardrails, evaluation | freemium | Yes | Yes | Yes | python | solid-choice |
+| <a href="../orchestration/pydantic-ai-tool.md" rel="noopener noreferrer nofollow" target="_blank">Pydantic AI</a> | orchestration | structured-output, orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/pyrit.md" rel="noopener noreferrer nofollow" target="_blank">PyRIT</a> | evaluation and observability | security-and-guardrails, evaluation | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/pytorch-lightning.md" rel="noopener noreferrer nofollow" target="_blank">PyTorch Lightning</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../model-layer/qwen-3.md" rel="noopener noreferrer nofollow" target="_blank">Qwen 3</a> | model layer | production-serving | freemium | Yes | No | No | python | watching |
+| <a href="../evaluation-and-observability/ragas.md" rel="noopener noreferrer nofollow" target="_blank">Ragas</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/ragatouille.md" rel="noopener noreferrer nofollow" target="_blank">RAGatouille</a> | data ingestion | vector-search | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../serving-and-deployment/ramalama.md" rel="noopener noreferrer nofollow" target="_blank">RamaLama</a> | serving and deployment | production-serving, deployment, prototyping | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../serving-and-deployment/ray.md" rel="noopener noreferrer nofollow" target="_blank">Ray</a> | serving and deployment | production-serving, orchestration, fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../serving-and-deployment/ray-serve.md" rel="noopener noreferrer nofollow" target="_blank">Ray Serve</a> | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/rebuff.md" rel="noopener noreferrer nofollow" target="_blank">Rebuff</a> | evaluation and observability | security-and-guardrails | open-source | Yes | Yes | Yes | python, typescript | use-with-caution |
+| <a href="../dx-and-tooling/recursi.md" rel="noopener noreferrer nofollow" target="_blank">Recursi</a> | dx and tooling | production-serving | freemium | Yes | No | No | python | watching |
+| <a href="../data-ingestion/reducto.md" rel="noopener noreferrer nofollow" target="_blank">Reducto</a> | data ingestion | structured-output | usage-based | Yes | No | No | python | solid-choice |
+| <a href="../orchestration/reef.md" rel="noopener noreferrer nofollow" target="_blank">REEF</a> | orchestration | fine-tuning, orchestration | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../serving-and-deployment/replicate.md" rel="noopener noreferrer nofollow" target="_blank">Replicate</a> | serving and deployment | deployment, production-serving | usage-based | No | No | No | python, typescript | solid-choice |
+| <a href="../serving-and-deployment/rtp-llm.md" rel="noopener noreferrer nofollow" target="_blank">rtp-llm</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
+| <a href="../serving-and-deployment/runpod.md" rel="noopener noreferrer nofollow" target="_blank">RunPod</a> | serving and deployment | production-serving, deployment, fine-tuning | usage-based | No | No | No | python, polyglot | solid-choice |
+| <a href="../orchestration/scalekit.md" rel="noopener noreferrer nofollow" target="_blank">Scalekit AgentKit</a> | orchestration | orchestration, security-and-guardrails | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| <a href="../data-ingestion/scrapegraphai.md" rel="noopener noreferrer nofollow" target="_blank">ScrapeGraphAI</a> | data ingestion | web-scraping | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/seaticket.md" rel="noopener noreferrer nofollow" target="_blank">SeaTicket</a> | orchestration | orchestration | freemium | Yes | No | No | python | watching |
+| <a href="../serving-and-deployment/semantic-router-tool.md" rel="noopener noreferrer nofollow" target="_blank">semantic-router</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | go, python | recommended |
+| <a href="../model-layer/sentence-transformers.md" rel="noopener noreferrer nofollow" target="_blank">Sentence Transformers</a> | model layer | fine-tuning, vector-search | open-source | Yes | Yes | Yes | python | best-in-class |
+| <a href="../orchestration/serviette.md" rel="noopener noreferrer nofollow" target="_blank">serviette</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python, rust | recommended |
+| <a href="../serving-and-deployment/sglang-tool.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
+| <a href="../dx-and-tooling/shellmate.md" rel="noopener noreferrer nofollow" target="_blank">ShellMate</a> | dx and tooling | production-serving | freemium | Yes | No | No | python | watching |
+| <a href="../serving-and-deployment/sie-tool.md" rel="noopener noreferrer nofollow" target="_blank">Superlinked Inference Engine (SIE)</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/skillspector.md" rel="noopener noreferrer nofollow" target="_blank">SkillSpector</a> | evaluation and observability | security-and-guardrails | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../serving-and-deployment/skypilot.md" rel="noopener noreferrer nofollow" target="_blank">SkyPilot</a> | serving and deployment | deployment, fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/spotlight-by-backplanes.md" rel="noopener noreferrer nofollow" target="_blank">Spotlight by Backplanes</a> | evaluation and observability | tracing, monitoring | freemium | Yes | No | No | python | watching |
+| <a href="../orchestration/strands-agents.md" rel="noopener noreferrer nofollow" target="_blank">Strands Agents SDK</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | watching |
+| <a href="../dx-and-tooling/streamlit.md" rel="noopener noreferrer nofollow" target="_blank">Streamlit</a> | dx and tooling | prototyping | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/taste-lab.md" rel="noopener noreferrer nofollow" target="_blank">Taste Lab</a> | data ingestion | web-scraping | freemium | Yes | No | No | python | watching |
+| <a href="../data-ingestion/tavily.md" rel="noopener noreferrer nofollow" target="_blank">Tavily</a> | data ingestion | web-scraping | freemium | Yes | No | No | python | recommended |
+| <a href="../model-layer/tinker.md" rel="noopener noreferrer nofollow" target="_blank">Tinker</a> | model layer | fine-tuning | usage-based | Yes | No | No | python | solid-choice |
+| <a href="../model-layer/together-ai.md" rel="noopener noreferrer nofollow" target="_blank">Together AI</a> | model layer | production-serving, fine-tuning | usage-based | Yes | No | No | python, polyglot | recommended |
+| <a href="../model-layer/torchtune.md" rel="noopener noreferrer nofollow" target="_blank">torchtune</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | deprecated |
+| <a href="../data-ingestion/trafilatura.md" rel="noopener noreferrer nofollow" target="_blank">Trafilatura</a> | data ingestion | web-scraping | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/trigger-dev.md" rel="noopener noreferrer nofollow" target="_blank">Trigger.dev</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | typescript, python | solid-choice |
+| <a href="../serving-and-deployment/triton-inference-server.md" rel="noopener noreferrer nofollow" target="_blank">NVIDIA Triton Inference Server</a> | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
+| <a href="../model-layer/trl.md" rel="noopener noreferrer nofollow" target="_blank">TRL</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | best-in-class |
+| <a href="../serving-and-deployment/trnrt.md" rel="noopener noreferrer nofollow" target="_blank">trnrt</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | watching |
+| <a href="../evaluation-and-observability/trulens.md" rel="noopener noreferrer nofollow" target="_blank">TruLens</a> | evaluation and observability | evaluation, tracing | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../data-ingestion/turbovec.md" rel="noopener noreferrer nofollow" target="_blank">turbovec</a> | data ingestion | vector-search | open-source | Yes | Yes | Yes | rust, python | solid-choice |
+| <a href="../orchestration/txtai-tool.md" rel="noopener noreferrer nofollow" target="_blank">txtai</a> | orchestration | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../evaluation-and-observability/ultraeval-audio.md" rel="noopener noreferrer nofollow" target="_blank">UltraEval-Audio</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../model-layer/unsloth.md" rel="noopener noreferrer nofollow" target="_blank">Unsloth</a> | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| <a href="../evaluation-and-observability/uptrain.md" rel="noopener noreferrer nofollow" target="_blank">UpTrain</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | use-with-caution |
+| <a href="../evaluation-and-observability/uqlm.md" rel="noopener noreferrer nofollow" target="_blank">UQLM</a> | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
+| <a href="../dx-and-tooling/vaani.md" rel="noopener noreferrer nofollow" target="_blank">Vaani</a> | dx and tooling | structured-output | freemium | Yes | No | No | python | watching |
+| <a href="../dx-and-tooling/vellum.md" rel="noopener noreferrer nofollow" target="_blank">Vellum</a> | dx and tooling | prompt-management, evaluation | freemium | Yes | No | No | python | solid-choice |
+| <a href="../serving-and-deployment/vllm-ascend.md" rel="noopener noreferrer nofollow" target="_blank">vLLM Ascend Plugin</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
+| <a href="../serving-and-deployment/vllm-tool.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
+| <a href="../model-layer/voyage-ai.md" rel="noopener noreferrer nofollow" target="_blank">Voyage AI</a> | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | recommended |
+| <a href="../evaluation-and-observability/wandb-weave.md" rel="noopener noreferrer nofollow" target="_blank">Weights &amp; Biases Weave</a> | evaluation and observability | tracing, evaluation | freemium | Yes | No | No | python | solid-choice |
+| <a href="../model-layer/weights-biases.md" rel="noopener noreferrer nofollow" target="_blank">Weights &amp; Biases</a> | model layer | model-registry, evaluation | freemium | Yes | No | No | python | recommended |
+| <a href="../orchestration/windmill.md" rel="noopener noreferrer nofollow" target="_blank">Windmill</a> | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | python, typescript, go | solid-choice |
+| <a href="../orchestration/zenml.md" rel="noopener noreferrer nofollow" target="_blank">ZenML</a> | orchestration | orchestration | freemium | Yes | Yes | Yes | python | recommended |
+| <a href="../orchestration/zep.md" rel="noopener noreferrer nofollow" target="_blank">Zep</a> | orchestration | memory-management | usage-based | Yes | Yes | Yes | python, typescript | recommended |</p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocsGPT · AI Arsenal</title>
+    <meta name="description" content="Self-hostable RAG platform with ingestion workers, an agent builder and a ready-made chat UI" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/docsgpt/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DocsGPT · AI Arsenal">
+    <meta property="og:description" content="Self-hostable RAG platform with ingestion workers, an agent builder and a ready-made chat UI">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/docsgpt/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DocsGPT · AI Arsenal">
+    <meta name="twitter:description" content="Self-hostable RAG platform with ingestion workers, an agent builder and a ready-made chat UI">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DocsGPT · AI Arsenal","description":"Self-hostable RAG platform with ingestion workers, an agent builder and a ready-made chat UI","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/docsgpt/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DocsGPT</h1><p class="ssg-lede">Self-hostable RAG platform with ingestion workers, an agent builder and a ready-made chat UI</p><div class="ssg-body"><h2>Overview</h2>
+<p>DocsGPT is a self-hostable retrieval platform rather than a retrieval library. The repository ships the whole path: parsers and chunkers for PDFs, Word files, Markdown and crawled documentation; an asynchronous ingestion pipeline; vector store adapters; a chat front end; and an agent builder on top.</p>
+<p>The architectural commitment is componentisation at the infrastructure level, not the code level. Vector store, model provider and embedding backend are configuration choices, so a team can begin on OpenAI plus a local Chroma index and move to a self-hosted model and a distributed vector database without rewriting application code.</p>
+<p>Celery and Redis carry ingestion, which matters more than it sounds: parsing a large PDF library is slow and bursty, and doing it in the request path degrades chat latency for everyone else.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal catalogues the gap between "framework" and "product": most RAG projects die in the plumbing — file parsing edge cases, re-indexing, a UI nobody planned for, an API for other teams. DocsGPT exists on the other side of that work and is honest about which defaults it chose.</p>
+<p>It is also a useful baseline for retrieval comparison. When an entry claims a custom hybrid search or reranker is necessary, the starting point it improves on is usually something like this.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Ingestion for PDF, Word, Markdown and crawled documentation sites, queued and processed asynchronously.</li>
+<li>Vector store adapters spanning local Chroma through Pinecone, Elasticsearch and Qdrant.</li>
+<li>An agent builder for instructions, tools and API connectors, with multi-step execution over the indexed corpus.</li>
+<li>Provider coverage across hosted APIs and local runtimes such as Ollama and llama.cpp.</li>
+<li>A REST API over upload, indexing, chat and agent execution, so other systems can drive it without the UI.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A document upload writes metadata to MongoDB and enqueues a parsing job. Celery workers extract text, split it into chunks, compute embeddings through the configured provider and write vectors to the chosen store; the chat service then embeds the query, retrieves the top passages, assembles a prompt with conversation history and calls the model. The React client talks to the same backend API that external integrations use, so the UI is not a privileged path.</p>
+<p>Because ingestion is a queue, indexing throughput scales by adding workers, and the API stays responsive while a large import runs. The cost is more moving parts: a broker, a worker fleet and a metadata store alongside the vector index.</p>
+<h2>Getting Started</h2>
+<p>Run the provided Docker Compose stack, upload a small, well-structured corpus — a documentation site works better than a scanned PDF set — and inspect the retrieved passages for a handful of representative questions before tuning anything. Only then choose a production vector store and connect a self-hosted model, because retrieval quality problems are easier to diagnose before embedding and generation change underneath.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>A public documentation assistant that indexes a product's docs site and answers questions with links back to source pages.</li>
+<li>An internal policy and handbook search where the corpus is PDF-heavy and must stay on company infrastructure.</li>
+<li>Customer-facing support deflection, using the REST API to embed the assistant in an existing help centre.</li>
+<li>A pilot that compares hosted and local models over the same indexed corpus before committing to inference spend.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The ingestion pipeline is the unglamorous majority of RAG work, and it arrives already written, including crawl-based sources.</li>
+<li>Swapping vector store or model is configuration, which keeps a proof of concept from becoming a rewrite.</li>
+<li>Asynchronous processing isolates indexing load from query latency.</li>
+<li>The REST surface is the same one the UI uses, so integrating with other systems needs no reverse engineering.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Retrieval customisation is constrained: non-standard chunking, hierarchical graphs or a bespoke reranker mean working around the platform rather than with it.</li>
+<li>The default footprint is five services, which is heavy for a single-team corpus and adds operational surface.</li>
+<li>Local model quality and latency depend entirely on the hardware you attach; the platform does not manage cold starts or autoscaling for inference.</li>
+<li>Defaults favour breadth over precision, so answer grounding should be evaluated on your own corpus rather than assumed.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Treat DocsGPT as a service: index from your content pipeline through the API, and embed the widget or call the chat endpoint from the applications that need answers. Keep the agent's tools narrow — a search endpoint and a record lookup rather than broad database access — because the agent executes them without a human in the loop. For observability, log retrieved chunk identifiers with each answer; that single field turns an unsupported response into a diagnosable retrieval failure.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/arc53/DocsGPT" rel="noopener noreferrer nofollow" target="_blank">GitHub — arc53/DocsGPT</a></li>
+<li><a href="https://docs.docsgpt.cloud/" rel="noopener noreferrer nofollow" target="_blank">DocsGPT documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Reception here is inferred from repository activity and the platform's visible adoption rather than from an independent evaluation; no retrieval benchmark on a published corpus is recorded for this entry. The number that matters is answer grounding on your own documents, which is cheap to measure before committing to the stack.</p>
+</div></article></div>
+  </body>
+</html>

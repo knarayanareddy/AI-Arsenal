@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inngest · AI Arsenal</title>
+    <meta name="description" content="Event-driven durable workflow platform and SDKs for background jobs, AI agents and scheduled tasks" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/inngest/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Inngest · AI Arsenal">
+    <meta property="og:description" content="Event-driven durable workflow platform and SDKs for background jobs, AI agents and scheduled tasks">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/inngest/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Inngest · AI Arsenal">
+    <meta name="twitter:description" content="Event-driven durable workflow platform and SDKs for background jobs, AI agents and scheduled tasks">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Inngest · AI Arsenal","description":"Event-driven durable workflow platform and SDKs for background jobs, AI agents and scheduled tasks","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/inngest/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Inngest</h1><p class="ssg-lede">Event-driven durable workflow platform and SDKs for background jobs, AI agents and scheduled tasks</p><div class="ssg-body"><h2>Overview</h2>
+<p>Inngest is an event-driven workflow platform with SDKs for TypeScript, Python, Go and other languages. Functions are divided into durable steps that can sleep, wait for events and retry, so long-running agents and background jobs do not depend on a request staying alive. It runs as a hosted cloud service, a local development server or a self-hosted deployment.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Agent workflows often wait on humans, webhooks or long tool calls. Inngest models those waits as events and durable steps, letting logic remain ordinary functions while the platform tracks progress and retries failed steps.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Durable functions composed of memoized steps with automatic retries.</li>
+<li>Event triggers, cron schedules and wait-for-event patterns.</li>
+<li>Realtime connections for streaming progress to clients.</li>
+<li>AgentKit helpers and SDKs across TypeScript, Python, Go and Kotlin.</li>
+<li>Cloud sandboxes/compute and a local dev server for iteration.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Application functions register with the Inngest SDK and declare triggers. When an event arrives, the platform invokes the function and executes each step in sequence. Completed step results are persisted so a retry resumes after the last successful step rather than repeating prior work. <code>step.sleep</code>, <code>step.waitForEvent</code> and fan-out patterns suspend execution without consuming a worker. The cloud service provides the event bus and runner; self-hosting runs the server and its dependencies yourself.</p>
+<h2>Getting Started</h2>
+<p>Install the SDK in your app, define a function with an event trigger and start the local dev server with <code>npx inngest-cli dev</code>. Send a test event from the dashboard or your code, inspect the run timeline and add a second durable step. For production, connect the app to Inngest Cloud or a self-hosted instance and configure signing keys.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>An onboarding agent that waits for a user to complete a step, then resumes and calls tools.</li>
+<li>Scheduled digest or cleanup functions with retries and per-step logging.</li>
+<li>Event-driven enrichment pipelines that fan out to several background jobs and join results.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Step memoization makes retries safe and easy to reason about in ordinary code.</li>
+<li>Event and wait primitives fit human-in-the-loop agents better than a simple queue.</li>
+<li>Strong TypeScript and Python SDKs and local development experience.</li>
+<li>Free cloud allowance and sandbox compute let teams test realistic workflows.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>The server is source-available under SSPL rather than an OSI license, so companies with strict open-source policies should check that before adopting the self-hosted path. The hosted control plane adds vendor dependency for features such as dashboards, event search and billing. Event-driven flow requires thinking in events, idempotency keys and step boundaries, which is more work than writing a linear script. Cloud pricing has multiple dimensions, including executions, steps, scores and sandbox compute, so high-volume AI workloads need cost modeling. It does not provide model tracing, prompt management or agent planning by itself.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Trigger an agent function from a webhook and let durable steps call models and tools.</li>
+<li>Use <code>step.waitForEvent</code> for human approvals instead of polling a database.</li>
+<li>Emit progress to a frontend through Inngest realtime channels while long steps run.</li>
+<li>Pair with an observability platform by attaching trace metadata to each step output.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.inngest.com/docs" rel="noopener noreferrer nofollow" target="_blank">Inngest documentation</a></li>
+<li><a href="https://www.inngest.com/pricing" rel="noopener noreferrer nofollow" target="_blank">Inngest pricing</a></li>
+<li><a href="https://github.com/inngest/inngest" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Inngest documents an open-source SDK and a source-available server under SSPL. Pricing and free limits were read from the official page on 2026-12-25. No independent benchmark was run; validate step semantics and self-host support against your reliability requirements.</p>
+</div></article></div>
+  </body>
+</html>

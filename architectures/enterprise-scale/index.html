@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enterprise-Scale AI Stack vs Production RAG Stack: When Governance Overhead Is Justified · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/enterprise-scale/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Enterprise-Scale AI Stack vs Production RAG Stack: When Governance Overhead Is Justified · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/enterprise-scale/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Enterprise-Scale AI Stack vs Production RAG Stack: When Governance Overhead Is Justified · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Enterprise-Scale AI Stack vs Production RAG Stack: When Governance Overhead Is Justified · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/enterprise-scale/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Enterprise-Scale AI Stack vs Production RAG Stack: When Governance Overhead Is Justified</h1><div class="ssg-body"><h2>Overview</h2>
+<p>This reference stack is an opinionated baseline for governed, regulated, or multi-team AI systems — not a universally better stack than a simpler production setup, but a deliberately heavier one whose cost is only justified by real governance requirements. It prioritizes identity, auditability, observability, evaluation, and cloud alignment over minimal setup, which is the correct tradeoff specifically for the organizations described in When to Use, and the wrong one for everyone else.</p>
+<h2>The Decision</h2>
+<p>This is fundamentally a progressive decision: most organizations should start with a simpler production stack and adopt this stack's governance layers specifically once a triggering requirement appears (regulatory audit need, a second team needing shared model access, a compliance review). Adopting the full enterprise stack speculatively, before those requirements exist, means paying its cost and complexity floor for value that isn't being used yet.</p>
+<h2>Decision Framework</h2>
+<p>| Layer | Tool | Why This Choice |
+|---|---|---|
+| Cloud Platform | AWS Bedrock / Azure AI Studio / Vertex AI | Use existing enterprise cloud controls |
+| Gateway | LiteLLM / Portkey-style gateway | Central model routing, budgets, policy, and audit |
+| Orchestration | Microsoft Agent Framework / LangGraph | Production agent/workflow control |
+| Data/RAG | Qdrant / Weaviate / managed vector DB | Governed retrieval with metadata and tenancy |
+| Observability | OpenTelemetry + Phoenix/OpenLIT/Langfuse | Trace and evaluate across services |
+| Security | Llama Guard / NeMo Guardrails | Layered input/output and action guardrails |
+| Workflow Ops | Dagster / Airflow | Scheduled ingestion, eval, and data pipelines |</p>
+<pre><code class="language-mermaid">flowchart TD
+    USER[Enterprise user] --&gt; ID[Identity / policy]
+    ID --&gt; APP[AI application]
+    APP --&gt; GATEWAY[Model gateway]
+    GATEWAY --&gt; MODEL[Bedrock / Azure / Vertex / self-hosted]
+    APP --&gt; RAG[Governed RAG service]
+    RAG --&gt; VDB[Managed or self-hosted vector DB]
+    APP --&gt; GUARD[Guardrails]
+    APP --&gt; OTel[OpenTelemetry collector]
+    OTel --&gt; OBS[Phoenix / OpenLIT / Langfuse]
+    PIPE[Dagster / Airflow ingestion] --&gt; RAG
+    OBS --&gt; EVAL[Eval gates / dashboards]
+</code></pre>
+<p>Getting started: choose the enterprise cloud platform first, then enforce policy through the gateway and observability layers before adding autonomous agent capability — do not start with autonomous agents before identity, logging, and eval gates exist.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>The enterprise-scale stack</strong> separates policy, model access, data access, and observability into distinct, independently governable layers — this is the source of both its value (auditability, centralized control) and its cost (each layer is real infrastructure to operate). At small-startup scale, expect $1,000-$10,000/month; at real scale, $10,000+, dominated by cloud services, gateway, observability retention, and managed databases, plus the platform/support team needed to operate it. <strong>The production RAG stack</strong> (see <a href="./production-rag.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG Stack</a>) provides most of the same component categories (RAG framework, vector DB, evaluation, observability) without the centralized governance layer, at a materially lower cost floor — the right choice whenever the enterprise stack's specific governance requirements (audit, multi-team budget/policy, regulatory compliance) aren't yet present.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Adopting full enterprise governance for a single-team, non-regulated application.</strong> This pays the cost/complexity floor for value nobody is using.</li>
+<li><strong>Starting autonomous agents before identity, logging, and eval gates exist.</strong> This undermines the entire governance rationale for choosing this stack.</li>
+<li><strong>Skipping the gateway layer and calling a cloud provider's model API directly</strong>, reintroducing the vendor lock-in this stack's gateway layer exists specifically to avoid.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>Confidence is <code>established</code> for the overall governance-layering pattern itself (identity → gateway → guardrails → observability is a stable enterprise architecture pattern), but the specific tool recommendations at each layer should be re-checked periodically as the gateway and guardrails tool categories are less mature than the pattern itself.</p>
+<h2>Related Decisions</h2>
+<p>Directly related to <a href="./production-rag.md" rel="noopener noreferrer nofollow" target="_blank">Production RAG Stack</a> as the lighter-weight alternative, and to <a href="../serving-patterns/choose-deployment-target.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Deployment Target</a> and <a href="../evaluation-strategy/choose-observability-tool.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Observability Tool</a>, both of which this stack's layers depend on.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="../../tools/serving-and-deployment/aws-bedrock.md" rel="noopener noreferrer nofollow" target="_blank">AWS Bedrock</a></li>
+<li><a href="../../tools/serving-and-deployment/azure-ai-studio.md" rel="noopener noreferrer nofollow" target="_blank">Azure AI Studio</a></li>
+<li><a href="../../tools/serving-and-deployment/google-vertex-ai.md" rel="noopener noreferrer nofollow" target="_blank">Google Vertex AI</a></li>
+<li><a href="../../projects/frameworks/microsoft-agent-framework.md" rel="noopener noreferrer nofollow" target="_blank">Microsoft Agent Framework</a></li>
+<li><a href="../../projects/frameworks/langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a></li>
+<li><a href="../../projects/data-and-retrieval/qdrant.md" rel="noopener noreferrer nofollow" target="_blank">Qdrant</a></li>
+<li><a href="../../projects/benchmarks-and-evals/openlit.md" rel="noopener noreferrer nofollow" target="_blank">OpenLIT</a></li>
+<li><a href="../../tools/evaluation-and-observability/nemo-guardrails.md" rel="noopener noreferrer nofollow" target="_blank">NeMo Guardrails</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-06 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

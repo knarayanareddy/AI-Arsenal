@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opik · AI Arsenal</title>
+    <meta name="description" content="Open-source Comet platform for LLM tracing, evaluation, prompt optimization, and dashboards" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/opik/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Opik · AI Arsenal">
+    <meta property="og:description" content="Open-source Comet platform for LLM tracing, evaluation, prompt optimization, and dashboards">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/opik/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Opik · AI Arsenal">
+    <meta name="twitter:description" content="Open-source Comet platform for LLM tracing, evaluation, prompt optimization, and dashboards">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Opik · AI Arsenal","description":"Open-source Comet platform for LLM tracing, evaluation, prompt optimization, and dashboards","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/opik/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Opik</h1><p class="ssg-lede">Open-source Comet platform for LLM tracing, evaluation, prompt optimization, and dashboards</p><div class="ssg-body"><h2>Overview</h2>
+<p>An open-source LLM evaluation and observability platform from Comet, extending Comet's established machine learning experiment-tracking product into tracing and evaluation for LLM and agent applications.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Opik appears in this catalog as a reference point for the benchmark-and-eval phase; the useful question is whether the number it produces would change a decision you are actually facing. The sections below state what it claims to do and what adopting it would commit you to.</p>
+<h2>Architecture</h2>
+<p>Provides tracing instrumentation for LLM application calls, an evaluation framework with both heuristic and LLM-graded metrics, and a dashboard shared conceptually with Comet's broader ML experiment-tracking platform, available as both open-source self-hosted and managed cloud offerings.</p>
+<p>The engineering question with Opik is not whether it works but what it commits you to unlike <code>langfuse</code>, <code>langsmith-platform</code>; in the benchmark-and-eval phase; under a open-source cost model; with <code>opik</code>, <code>name</code>, <code>version</code>: hardware or spend, a version to track, and a failure mode to handle. Those three are usually absent from the documentation and present in production.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: built by Comet, leveraging their existing ML platform infrastructure and experience. Downstream: none of particular note. Competing: Langfuse, LangSmith, Braintrust. Complementary: shares an ecosystem with Comet's classic ML experiment tracking for teams already using that product.</p>
+<p>Compared with unlike <code>langfuse</code>, <code>langsmith-platform</code>; in the benchmark-and-eval phase; under a open-source cost model; with <code>opik</code>, <code>name</code>, <code>version</code>, Opik overlaps on what it does and diverges on how it is run. A feature comparison between the two will understate the difference; a deployment and cost comparison will not, and that is the comparison that should decide it.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># See the project's official documentation (Resources below) for the
+# canonical install/deployment command for this specific project.
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Running Opik on your own workload</strong>: the published score conditions on someone else's tasks, harness and prompt, so reproduce it on a slice of your data before treating it as a decision input.</li>
+<li><strong>What to measure first</strong>: <code>already</code>, <code>using</code>, <code>comet</code>, <code>classic</code> decide whether Opik works for you; measure them on your own data because the published numbers are conditioned on someone else's setup.</li>
+<li><strong>Choosing between candidates</strong>: compare Opik against <code>langfuse</code>, <code>langsmith-platform</code>, <code>phoenix</code> on the same task with the same data, and record which you would abandon first — that decision, not the feature list, is what this entry should inform.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Apache-2.0 across the whole product, not an open core with the useful half licensed — rare among observability platforms and the reason it is usable in a procurement-constrained environment.</li>
+<li>The evaluation library is the differentiator: heuristic metrics and LLM-graded ones (hallucination, moderation, answer relevance, G-Eval-style rubrics) ship as code, so an experiment is a function call rather than a build.</li>
+<li>Prompt optimisation is included, which most competitors stop short of — a candidate prompt can be improved against a dataset automatically, then scored on the same set.</li>
+<li>Guardrails alongside tracing mean a policy decision can reference the traces that motivated it, and the rule runs in the same stack rather than in a second vendor.</li>
+<li>Comet's experiment-tracking heritage shows in the comparison views: experiments, datasets and prompt versions are first-class objects with dashboards, not an afterthought bolted onto traces.</li>
+<li>Apache-2.0 with 22,902 stars and a push the day before review; both the self-hosted and cloud paths are actively developed.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li><strong>The self-hosted stack is heavier than a single container.</strong> A columnar store, a relational database and a queue all have to run, and the operational burden lands on whoever adopted it for the evaluation features.</li>
+<li><strong>Evaluation rigour is still yours.</strong> The metrics are provided; the dataset design, the judge model choice and the calibration that makes a score trustworthy are not, and an uncalibrated judge produces confident nonsense at scale.</li>
+<li><strong>Product surface moves quickly.</strong> Guardrails, optimisation and agent features arrived in rapid succession, so documentation, SDKs and server versions drift and a tutorial written a quarter ago may not run.</li>
+<li><strong>174 open issues is good for the size, but support is community-first.</strong> A blocker in a specific integration is a GitHub thread, and Comet's commercial priorities set the roadmap.</li>
+<li><strong>Framework coverage is broad, not exhaustive.</strong> The popular integrations are first-class; an unusual stack needs manual instrumentation, and a half-instrumented agent trace misleads more than it explains.</li>
+<li><strong>Cost at volume is the same trap as every observability platform.</strong> Tracing every call on a busy service produces storage and ingestion costs that nobody budgeted, and sampling changes what you can debug after the fact.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Read it against <code>langfuse</code> (the most adopted self-hostable option, with a ClickHouse-backed analytics path), <code>phoenix</code> (Arize, OTel-native with a strong notebook workflow) and <code>langsmith-platform</code> (managed, deepest if you are already on LangChain). The axis that separates them is what you need after tracing: Opik's advantage is the bundled evaluation and optimisation tooling under a permissive licence; Langfuse's is operational maturity and adoption; Phoenix's is standards-first tracing with evaluation inside a notebook.</p>
+<p>For the tracing contract itself, see the OTel discussion in <code>openlit</code> and <code>openllmetry</code>. For what to evaluate with, see <a href="../benchmarks-and-evals/_index.md" rel="noopener noreferrer nofollow" target="_blank">Benchmarks and Evals</a> and the dataset tools in <code>label-studio</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/comet-ml/opik" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://www.comet.com/docs/opik/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

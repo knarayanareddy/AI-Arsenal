@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+  <title>Catalogue Status · AI Arsenal</title>
+  <meta name="description" content="Data freshness, link health, enrichment queue, package release signals and quality gates for the AI Arsenal catalogue.">
+  <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/status/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Catalogue Status · AI Arsenal">
+  <meta property="og:description" content="Data freshness, link health, enrichment queue, package release signals and quality gates for the AI Arsenal catalogue.">
+  <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/status/">
+  <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+  <style>
+    :root { --page:#ffffff; --surface:#ffffff; --field:#f4f5f7; --line:rgba(0,0,0,.08);
+      --ink:#111827; --ink-2:#4b5563; --ink-3:#71717a; --accent:#0369a1; --accent-solid:#00bbff; }
+    .dark { --page:#08080a; --surface:#0e0f14; --field:#15161d; --line:rgba(255,255,255,.1);
+      --ink:#e5e7eb; --ink-2:#9ca3af; --ink-3:#8b98ae; --accent:#38bdf8; }
+    @media (prefers-color-scheme: dark) {
+      html:not(.light) { --page:#08080a; --surface:#0e0f14; --field:#15161d; --line:rgba(255,255,255,.1);
+        --ink:#e5e7eb; --ink-2:#9ca3af; --ink-3:#8b98ae; --accent:#38bdf8; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--page); color:var(--ink);
+      font-family:'Funnel Sans',Inter,system-ui,sans-serif; font-size:15px; line-height:1.65; }
+    .ap-header { border-bottom:1px solid var(--line); padding:.8rem 1.25rem;
+      display:flex; align-items:center; gap:.75rem; background:var(--surface); }
+    .ap-home { font-weight:700; font-family:'Funnel Display','Funnel Sans',sans-serif;
+      color:var(--ink); text-decoration:none; letter-spacing:-.01em; }
+    .ap-home:hover { color:var(--accent); }
+    .ap-header .ap-tag { font-size:12px; font-family:'JetBrains Mono',ui-monospace,monospace;
+      color:var(--ink-3); }
+    main { max-width:56rem; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    .ap-crumb { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12px;
+      text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3); margin:0 0 .4rem; }
+    h1 { font-family:'Funnel Display','Funnel Sans',sans-serif; font-size:1.9rem;
+      font-weight:700; line-height:1.2; margin:0 0 .6rem; }
+    .ap-lede { color:var(--ink-2); margin:0 0 .6rem; max-width:44rem; }
+    .ap-self-note { font-size:13px; color:var(--ink-3); margin:0 0 1.5rem; }
+    .ap-self-note a { color:var(--accent); }
+    table { border-collapse:collapse; width:100%; font-size:14px; background:var(--surface);
+      border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    th, td { border-bottom:1px solid var(--line); padding:.55rem .75rem; text-align:left; }
+    th { background:var(--field); font-size:12px; text-transform:uppercase;
+      letter-spacing:.05em; color:var(--ink-2); font-family:'JetBrains Mono',ui-monospace,monospace; }
+    tr.ap-self td { background:color-mix(in srgb, var(--accent-solid) 8%, transparent); }
+    td a, .ap-card a { color:var(--accent); text-decoration:none; font-weight:600; }
+    td a:hover, .ap-card a:hover { text-decoration:underline; }
+    .ap-badge { font-size:11px; font-family:'JetBrains Mono',ui-monospace,monospace;
+      background:var(--field); color:var(--ink-2); border:1px solid var(--line);
+      border-radius:99px; padding:.1rem .45rem; font-weight:600; margin-left:.35rem; }
+    .ap-cards { display:grid; gap:1rem; margin-top:2rem; }
+    .ap-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem 1.15rem; }
+    .ap-card h2 { font-size:1rem; margin:0 0 .35rem; font-family:'Funnel Sans',sans-serif; }
+    .ap-card p { margin:0; color:var(--ink-2); font-size:14px; }
+    footer { max-width:56rem; margin:0 auto; padding:0 1.25rem 2.5rem; color:var(--ink-3);
+      font-size:12px; font-family:'JetBrains Mono',ui-monospace,monospace; }
+    footer a { color:var(--ink-3); }
+    table { display:block; overflow-x:auto; }
+
+    .ap-gates { font-size: 14px; color: var(--ink-2); padding-left: 1.2rem; }
+    .ap-gates li { margin: .35rem 0; }
+</style>
+</head>
+<body>
+  <header class="ap-header">
+    <a class="ap-home" href="./">AI Arsenal</a>
+    <span class="ap-tag">/status/</span>
+  </header>
+  <main>
+
+    <p class="ap-crumb">Status</p>
+    <h1>Catalogue Status</h1>
+    <p class="ap-lede">Every number on this page is baked from the generated data layer at build time —
+      the same files the site, llms.txt, skill.md and mcp.json read. Build <code>1640499</code>.</p>
+
+    <section class="ap-ring">
+      <h2>Data freshness</h2>
+      <table class="ap-mini">
+        <tbody>
+          <tr><th>Data generated at</th><td>2026-12-25T21:20:31.375Z</td></tr>
+          <tr><th>Total entries</th><td>1652</td></tr>
+          <tr><th>Editorial baseline (suppressed findings)</th><td>—</td></tr>
+        </tbody>
+      </table>
+      <table class="ap-mini">
+        <tbody>
+            <tr><td>projects</td><td>571</td></tr>
+            <tr><td>tools</td><td>358</td></tr>
+            <tr><td>papers</td><td>194</td></tr>
+            <tr><td>tips</td><td>237</td></tr>
+            <tr><td>people</td><td>25</td></tr>
+            <tr><td>digests</td><td>2</td></tr>
+            <tr><td>guides</td><td>60</td></tr>
+            <tr><td>build examples</td><td>11</td></tr>
+            <tr><td>architectures</td><td>29</td></tr>
+            <tr><td>observability</td><td>16</td></tr>
+            <tr><td>community</td><td>33</td></tr>
+            <tr><td>benchmarks</td><td>112</td></tr>
+            <tr><td>trending</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ap-ring">
+      <h2>Link health</h2>
+      <table class="ap-mini">
+        <tbody>
+          <tr><th>Last link check</th><td>2026-10-24T21:50:44.586Z</td></tr>
+          <tr><th>Broken links</th><td>0</td></tr>
+          <tr><th>Soft warnings (transient / rate-limited)</th><td>145</td></tr>
+        </tbody>
+      </table>
+      <p class="ap-ring-note">CI re-checks new and modified URLs on every PR with retries; only confirmed
+        404/410 responses fail the build.</p>
+    </section>
+
+    <section class="ap-ring">
+      <h2>Enrichment queue</h2>
+      <table class="ap-mini">
+        <tbody>
+          <tr><th>Report generated at</th><td>2026-12-25T21:20:45.348Z</td></tr>
+          <tr><th>Entries in queue (stale or missing fields)</th><td>1005</td></tr>
+          <tr><th>Entries done</th><td>647</td></tr>
+          <tr><th>Stale threshold</th><td>180 days</td></tr>
+        </tbody>
+      </table>
+      <p class="ap-ring-note">Refreshed by <code>pnpm run report:enrichment</code>; the monthly workflow
+        opens/updates the tracking issue.</p>
+    </section>
+
+    <section class="ap-ring">
+      <h2>Package release signals</h2>
+      <table class="ap-mini">
+        <tbody>
+          <tr><th>Entries with a discovered npm/PyPI package</th><td>303</td></tr>
+          <tr><th>Packages released in the last 90 days</th><td>191</td></tr>
+          <tr><th>Report generated at</th><td>2026-12-13T15:58:25.908Z</td></tr>
+        </tbody>
+      </table>
+      <p class="ap-ring-note">Package versions and release dates come from registry.npmjs.org and pypi.org;
+        download counts are not published by either registry.</p>
+    </section>
+
+    <section class="ap-ring">
+      <h2>Quality gates</h2>
+      <p class="ap-ring-note">Run locally with <code>pnpm run ci</code>. Every PR runs these as separate
+        jobs so one failure never masks another:</p>
+      <ul class="ap-gates">
+        <li>Schema, taxonomy, structure, path, reference, internal-link and editorial validators (8 gates, reported independently)</li>
+        <li>Duplicate IDs, published-count sync, tool facet and by-job consistency, migration enforcers</li>
+        <li>Unit tests, generated data contract, new/modified link check with retries</li>
+        <li>Accessibility: axe WCAG A/AA over a real Chromium (static pages) and jsdom (build output)</li>
+      </ul>
+      <p class="ap-ring-note">Surfaces: <a href="./llms.txt">llms.txt</a> ·
+        <a href="./mcp.json">mcp.json</a> · <a href="./skill.md">skill.md</a> ·
+        <a href="./sitemap.xml">sitemap</a> · <a href="./radar/">radar</a> ·
+        <a href="./stack/">stack builder</a></p>
+    </section>
+  </main>
+  <footer>
+    Generated from catalogue frontmatter · <a href="./">AI Arsenal</a> ·
+    <a href="./status/">status</a> · <a href="./radar/">radar</a> · <a href="./stack/">stack builder</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>medusa · AI Arsenal</title>
+    <meta name="description" content="A single-binary security scanner with over forty thousand patterns targeting AI apps, agents, MCP servers, and leaked credentials" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/medusa/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="medusa · AI Arsenal">
+    <meta property="og:description" content="A single-binary security scanner with over forty thousand patterns targeting AI apps, agents, MCP servers, and leaked credentials">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/medusa/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="medusa · AI Arsenal">
+    <meta name="twitter:description" content="A single-binary security scanner with over forty thousand patterns targeting AI apps, agents, MCP servers, and leaked credentials">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"medusa · AI Arsenal","description":"A single-binary security scanner with over forty thousand patterns targeting AI apps, agents, MCP servers, and leaked credentials","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/medusa/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>medusa</h1><p class="ssg-lede">A single-binary security scanner with over forty thousand patterns targeting AI apps, agents, MCP servers, and leaked credentials</p><div class="ssg-body"><h2>Overview</h2>
+<p>Medusa markets 40,000+ detection patterns with zero external tool installation - the scanner works immediately after pip install, unlike wrappers that shell out to Semgrep or Bandit. Its distinctive surface is AI supply chain: medusa scan --git URL inspects any repository for repo-poisoning attacks across more than 28 editor config file types covering Cursor, Cline, Copilot, Claude Code, Gemini, and Kiro. v2026.7 adds Claude Code compromise detection, which vets .claude hooks, permissions, and skills before you clone, plus an always-on AI attack-signature scanner and native Rust and PHP rules. medusa secrets scan is a separate capability covering 21 issuer types - Anthropic, OpenAI, PyPI, GitHub PATs, AWS, GCP, Stripe, Slack - across Claude, Cursor, Copilot, Zed, and Gemini chat histories as well as bash, zsh, psql, mysql, and python REPL history, with an interactive y/n/s/a/q purge that makes a byte-identical backup before redacting in a JSONL-safe way. It runs locally with no telemetry and exports JSON, HTML, Markdown, or SARIF.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether to add another SAST dependency to CI or extend what you already have. Traditional scanners have a blind spot that matters more each quarter: they were written before .claude directories, Cursor rules, and MCP manifests existed, so an attacker who controls a repository can ship agent instructions that execute with your permissions and no rule fires. Medusa's premise is that this class of attack needs its own rules, and that a compromise-prevention check on a repo about to be cloned is a distinct and cheaper gate than post-clone auditing. The history-scanning feature addresses the other leak path, where a credential typed into a chat or a REPL persists on disk long after the session.</p>
+<h2>Architecture</h2>
+<p>Detection is pattern-driven and entirely in-process: the 40,000-plus patterns ship inside the package, which is what removes the install-dependency problem other scanners have. Execution is parallel across cores for a claimed 10x to 40x speedup over sequential scanning, and a content-hash-keyed cache lets a rescan skip unchanged files without producing false negatives in CI, which is the failure mode that makes cached scanners untrustworthy. Rule packs are organized by concern - AI attack signatures, native Rust and PHP security, and CVE detections covering Log4Shell, Spring4Shell, XZ Utils, LangChain RCE, MCP remote code execution, and React2Shell - and external linters are auto-detected if present for extra coverage without being required. Secrets scanning is a separate subsystem with its own issuer classifiers and a backup-before-redact guarantee.</p>
+<h2>Ecosystem Position</h2>
+<p>Medusa competes with Semgrep, Bandit, Snyk, and Trivy, and its differentiator is the AI-application rule set plus the no-dependency packaging rather than any claim of better traditional coverage. Compared with Semgrep's community rules and paid tier, Medusa gives you everything in the open build, at the cost of AGPL-3.0 and a smaller third-party ecosystem. Compared with a pure secret scanner such as Gitleaks or TruffleHog, it also reads chat and REPL history, which those tools do not. It is not a runtime defense - it complements rather than replaces the MCP gateway-style controls in content/projects/data-and-retrieval - and it overlaps with agent-security tooling in content/projects/benchmark-and-eval without providing model benchmarks. Findings feed triage workflows rather than being acted on automatically.</p>
+<h2>Getting Started</h2>
+<p>Install the package and scan; no external linters or toolchain setup is required. Python 3.10+ and Windows, macOS, or Linux are supported.</p>
+<pre><code class="language-bash">pip install medusa-security
+medusa scan --git https://github.com/owner/repo
+medusa secrets scan
+medusa scan . --format sarif &gt; findings.sarif
+</code></pre>
+<p>Configure project settings in .medusa.yml and wire the SARIF output into your existing code-scanning workflow.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Vet a repository before cloning: run scan --git on an unfamiliar repo to catch weaponized Cursor rules, .claude hooks, and poisoned MCP configs.</li>
+<li>Sweep CI for leaked credentials: run secrets scan across chat histories and shell plus REPL history to find keys that are already exposed on disk.</li>
+<li>Add an AI-app SAST gate: run the scanner against an MCP server or agent codebase where traditional rules find nothing.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Zero setup - patterns ship in the package, so one pip install replaces a wrapper plus external linter stack.</li>
+<li>The only common tool class that inspects .claude hooks, Cursor rules, and MCP manifests as attack surface.</li>
+<li>Secrets scanning covers chat and REPL histories across 21 issuer types, a path Gitleaks-class tools miss.</li>
+<li>Backup-before-redact purge is byte-identical and JSONL-safe, so an accidental purge is recoverable.</li>
+</ul>
+<h2>Limitations</h2>
+<p>AGPL-3.0 is the real constraint for CI adoption: it is fine to run internally and awkward the moment anyone wants to wrap it in a service. The 40,000-plus figure counts patterns rather than distinct vulnerability classes, so breadth is not the same as depth, and precision per rule is unpublished. Coverage depth is uneven across languages even with native Rust and PHP rules added. It detects but does not fix, and a repo-poisoning finding requires you to actually read the malicious config. Parallel speedups are measured on the authors' hardware with no published baseline, and the AI attack-signature scanner is new enough that its false-positive rate is unknown.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This benchmark-and-eval-phase entry verifies artifacts rather than models, which places it alongside the security tooling in the benchmark phase and beside the other code-scanning entries there. Its findings gate what an agent in content/projects/frameworks is allowed to load, and its secrets coverage is the defensive counterpart to the credential-handling connectors in content/projects/data-and-retrieval. It hosts no model, so content/projects/inference-engines is not involved.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Pantheon-Security/medusa" rel="noopener noreferrer nofollow" target="_blank">Repository</a></li>
+<li><a href="https://pypi.org/project/medusa-security/" rel="noopener noreferrer nofollow" target="_blank">PyPI package</a></li>
+<li><a href="https://pantheonsecurity.io" rel="noopener noreferrer nofollow" target="_blank">Project site</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

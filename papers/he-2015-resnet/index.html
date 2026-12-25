@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deep Residual Learning for Image Recognition · AI Arsenal</title>
+    <meta name="description" content="Introduced residual connections (skip connections) that let networks learn residual functions relative to the identity, making very deep networks trainable and unblocking the depth scaling that later " />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/he-2015-resnet/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Deep Residual Learning for Image Recognition · AI Arsenal">
+    <meta property="og:description" content="Introduced residual connections (skip connections) that let networks learn residual functions relative to the identity, making very deep networks trainable and unblocking the depth scaling that later ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/he-2015-resnet/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Deep Residual Learning for Image Recognition · AI Arsenal">
+    <meta name="twitter:description" content="Introduced residual connections (skip connections) that let networks learn residual functions relative to the identity, making very deep networks trainable and unblocking the depth scaling that later ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Deep Residual Learning for Image Recognition · AI Arsenal","description":"Introduced residual connections (skip connections) that let networks learn residual functions relative to the identity, making very deep networks trainable and unblocking the depth scaling that later ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/he-2015-resnet/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Deep Residual Learning for Image Recognition</h1><p class="ssg-lede">Introduced residual connections (skip connections) that let networks learn residual functions relative to the identity, making very deep networks trainable and unblocking the depth scaling that later </p><div class="ssg-body"><h2>Overview</h2>
+<p>ResNet introduced the residual connection: instead of asking a stack of layers to learn a target mapping <code>H(x)</code> directly, you have it learn the residual <code>F(x) = H(x) - x</code> and add the input back via a shortcut, so the block computes <code>F(x) + x</code>. This small change is one of the most consequential architectural primitives in modern deep learning — the same skip-connection idea is inside every Transformer block in this catalog (each attention and MLP sub-layer is wrapped in a residual add). <code>result_status: foundational</code> here means "still the reference point," not "superseded": residual connections are load-bearing in current LLMs, not a historical curiosity.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Every model in the catalog's model-layer is a deep residual network under the hood. Understanding why deep Transformers train stably — why you can stack dozens of blocks without the network degrading — requires this paper's core insight, not the Transformer paper alone.</li>
+<li>It grounds a recurring practical intuition: normalization placement (pre-norm vs post-norm) and residual scaling, which matter when you fine-tune or modify architectures, are direct descendants of the residual-learning framing introduced here.</li>
+<li><code>practical_applicability: theoretical</code> is not a demotion — you never implement ResNet from scratch for LLM work, but the mechanism explains gradient flow behavior you will hit when training or adapting deep models.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper identified and solved the <em>degradation problem</em>: adding more layers to a plain deep network made both training and test error worse, which is not what overfitting predicts — it meant deeper plain networks were harder to <em>optimize</em>, not just to generalize. The fix was to change what each block is asked to learn. If the optimal transformation for a block is close to the identity (common in very deep nets), a plain block must laboriously learn to approximate identity through nonlinearities, whereas a residual block only has to drive <code>F(x)</code> toward zero, which is far easier for gradient descent. Concretely, a residual block computes <code>y = F(x, {W_i}) + x</code>, where the <code>+ x</code> shortcut carries the input forward unchanged and provides an uninterrupted path for gradients during backpropagation. This is why extremely deep networks became trainable at all.</p>
+<p>What he-2015-resnet contributes is a method change rather than a scale change in the foundational phase; with <code>he-2015-resnet</code>, <code>title</code>, <code>deep</code>, so the evidence that matters is the ablation: which component carries the gain, and whether the comparison baseline was held fixed.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Trained networks up to 152 layers on ImageNet — roughly 8× deeper than the previous VGG networks — while remaining easier to optimize than shallower plain counterparts</li>
+<li>Won the ILSVRC 2015 classification task; the residual ensemble reported a 3.57% top-5 error on the ImageNet test set (2015)</li>
+<li>Demonstrated the degradation problem empirically: plain 34-layer networks had higher training error than plain 18-layer ones, while residual versions reversed this — the deeper residual net trained better</li>
+<li>These are 2015 computer-vision benchmark numbers; they are historical context, not a claim about anything in the current LLM stack. The lasting significance is the residual primitive (see Core Contribution), not the leaderboard result.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors built plain convolutional baselines and their residual counterparts (identical layer counts, with shortcut connections added) and compared optimization behavior on CIFAR-10 and ImageNet across depths. Shortcuts were parameter-free identity mappings where input and output dimensions matched, with projection shortcuts used to match dimensions when they changed. Bottleneck blocks (1×1 → 3×3 → 1×1 convolutions) were introduced to keep very deep variants computationally feasible. The comparison design isolates the effect of the residual connection itself, since everything else about the plain and residual networks was held constant.</p>
+<p>The methodology is the part to read for transferability: the dataset, the baseline, the evaluation protocol and the compute budget behind the reported number in the foundational phase; with <code>he-2015-resnet</code>, <code>title</code>, <code>deep</code>. A method strong on one benchmark and untested on another tells you about the benchmark, so check which of those four are documented and which are assumed.</p>
+<h2>Practical Applicability</h2>
+<p>You will essentially never implement ResNet directly in LLM engineering. Its applicability is conceptual but high-leverage: residual connections are the reason deep Transformers train, and knowing this explains behaviors you will encounter — why removing or misplacing a residual/normalization breaks training, why very deep stacks stay stable, and why architecture tweaks (pre-norm, residual scaling like in some large-model recipes) are framed as changes to the residual path. Treat this paper as vocabulary for reasoning about deep-network trainability, not as a component you ship.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>The paper is about convolutional vision networks; the specific architecture (conv bottlenecks, ImageNet-scale image classification) is not what you use for language modeling — only the residual primitive transfers.</li>
+<li>It does not fully explain <em>why</em> residual learning works; subsequent work (loss-landscape analyses, identity-mapping variants) refined the theory and showed the original post-activation placement was suboptimal.</li>
+<li>Residual connections alone do not solve all depth problems — normalization and initialization choices interact with them, which later architectures had to work out.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>ResNet is one of the most reproduced results in deep learning; residual blocks ship in every major framework. Direct follow-ups include Identity Mappings in Deep Residual Networks (pre-activation ResNets), Wide ResNets, DenseNet, and — most relevant to this catalog — the residual-wrapped sub-layers of the Transformer (<a href="../foundational/vaswani-2017-attention.md" rel="noopener noreferrer nofollow" target="_blank">Attention Is All You Need</a>), where residual connections around attention and feed-forward blocks are what make deep stacks trainable.</p>
+<h2>Relation to the Arsenal</h2>
+<ul>
+<li>Underpins the model-layer of the catalog: every foundation model here (Llama, Qwen, Gemma, DeepSeek) relies on residual connections inside its Transformer blocks.</li>
+<li>Pairs with <a href="../foundational/vaswani-2017-attention.md" rel="noopener noreferrer nofollow" target="_blank">Attention Is All You Need</a> as the two architectural primitives — attention and residual connections — that jointly make today's deep LLMs both expressive and trainable.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1512.03385" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract</a></li>
+<li><a href="https://arxiv.org/pdf/1512.03385" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+<li><a href="https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html" rel="noopener noreferrer nofollow" target="_blank">CVPR 2016 paper page</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

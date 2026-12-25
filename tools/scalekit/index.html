@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scalekit AgentKit · AI Arsenal</title>
+    <meta name="description" content="Hosted OAuth and tool-calling layer that lets agents act on per-user SaaS accounts through SDKs or MCP" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/scalekit/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Scalekit AgentKit · AI Arsenal">
+    <meta property="og:description" content="Hosted OAuth and tool-calling layer that lets agents act on per-user SaaS accounts through SDKs or MCP">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/scalekit/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Scalekit AgentKit · AI Arsenal">
+    <meta name="twitter:description" content="Hosted OAuth and tool-calling layer that lets agents act on per-user SaaS accounts through SDKs or MCP">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Scalekit AgentKit · AI Arsenal","description":"Hosted OAuth and tool-calling layer that lets agents act on per-user SaaS accounts through SDKs or MCP","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/scalekit/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Scalekit AgentKit</h1><p class="ssg-lede">Hosted OAuth and tool-calling layer that lets agents act on per-user SaaS accounts through SDKs or MCP</p><div class="ssg-body"><h2>Overview</h2>
+<p>Scalekit AgentKit is an authentication and action layer for AI agents. For each end user it runs a hosted OAuth consent flow, stores and refreshes the resulting tokens, and makes tool calls on the user's behalf through Python or Node.js SDKs, a REST API or a virtual MCP server. It is aimed at products where an agent must act inside a customer's own SaaS accounts.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>User-scoped OAuth is where many agent prototypes stop being demos: tokens expire, consent differs per user and tool calls need to be attributed correctly. AgentKit packages that connector plumbing so the agent team can focus on planning and responses.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Hosted OAuth pages per connector and per user identifier.</li>
+<li>Encrypted token storage and refresh without exposing credentials to the agent.</li>
+<li>Python and Node.js SDKs, REST API and a virtual MCP server endpoint.</li>
+<li>Catalog of prebuilt connectors and tools across common SaaS apps.</li>
+<li>Trigger events and webhook-style flows for reacting to external changes.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The application requests an authorization link for a connector and user identifier. After the user consents, Scalekit holds the access and refresh tokens and associates them with that identity. When the agent calls a tool, the SDK or MCP endpoint sends the user context to Scalekit, which executes the provider request with a valid token and returns the result. Your agent keeps its own planning loop; Scalekit owns the connector auth and call path.</p>
+<h2>Getting Started</h2>
+<p>Create a Scalekit environment, choose a connector and call the SDK method that returns an authorization link for a user. Handle the callback, then invoke tools with that identifier. For MCP clients, configure the virtual MCP server endpoint. The docs publish a quickstart for Python, Node.js and cURL; read the current pricing rules on usage limits before testing with production accounts.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>A support agent that reads a customer's tickets from their own project tool after per-user OAuth consent.</li>
+<li>An internal assistant that acts on each employee's calendar or email without sharing a single service account.</li>
+<li>An MCP-compatible client that needs user-scoped access to SaaS apps through one connector layer.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Removes the need to build per-provider OAuth flows, token refresh jobs and consent storage for every app.</li>
+<li>Keeps the agent framework independent through SDK, REST and MCP entry points.</li>
+<li>Per-user identity makes tool calls auditable to a real account rather than a shared bot.</li>
+<li>Straightforward upgrade path from a free prototype to volume and enterprise plans.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Scalekit is an auth and action layer, not an agent framework or planner. Its core hosted service is proprietary, and self-hosting is reserved for Enterprise, so teams with strict data-residency needs must negotiate that tier. Free-plan usage automatically converts to a $99/month Growth plan when either tool calls or trigger events pass 10,000, which can surprise an unpriced experiment. Connector coverage is broad but not universal, and custom apps still need their own OAuth configuration.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Attach the tool-call layer to OpenAI Agents SDK, LangChain or a custom loop while keeping agent state in your own system.</li>
+<li>Expose the virtual MCP endpoint to Claude or another MCP client when you do not want to embed SDK code.</li>
+<li>Map identifiers to your own user IDs and log both the user and connector action for support and audit.</li>
+<li>Set spending alerts and free-tier usage alarms before opening a prototype to more than a few users.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://docs.scalekit.com" rel="noopener noreferrer nofollow" target="_blank">Scalekit AgentKit documentation</a></li>
+<li><a href="https://scalekit.com/pricing" rel="noopener noreferrer nofollow" target="_blank">Scalekit pricing</a></li>
+<li><a href="https://www.scalekit.com" rel="noopener noreferrer nofollow" target="_blank">Scalekit home</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The product is documented as an agent auth and tool-calling platform with hosted and virtual MCP options. Pricing details come from the official pricing page on 2026-12-25. No independent security audit or production case study was verified for this entry.</p>
+</div></article></div>
+  </body>
+</html>

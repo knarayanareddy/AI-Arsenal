@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coze Loop · AI Arsenal</title>
+    <meta name="description" content="Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/coze-loop/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Coze Loop · AI Arsenal">
+    <meta property="og:description" content="Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/coze-loop/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Coze Loop · AI Arsenal">
+    <meta name="twitter:description" content="Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Coze Loop · AI Arsenal","description":"Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/coze-loop/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Coze Loop</h1><p class="ssg-lede">Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization</p><div class="ssg-body"><h2>Overview</h2>
+<p>Coze Loop is a developer-oriented platform for developing and operating AI agents, released as an open-source edition of ByteDance's Coze Loop product. The README describes full lifecycle management from development and debugging to evaluation and monitoring, with prompt engineering, agent evaluation, tracing, and optimization features. It is deployed with Docker Compose or a Kubernetes Helm chart and has a Go backend badge showing Go 1.24 or later.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It packages prompt development, evaluation, monitoring, and debugging in one self-hosted platform rather than as disconnected scripts.</li>
+<li>An organization-backed open-source edition gives teams a way to evaluate the platform's core modules without a commercial contract.</li>
+<li>Docker Compose and Helm deployment paths fit both local evaluation and Kubernetes operations.</li>
+</ul>
+<h2>Architecture</h2>
+<p>Coze Loop runs a Go backend service with a web frontend and supporting databases and services; the README provides a Docker Compose deployment and a Helm chart for Kubernetes. Core modules cover prompt engineering, agent debugging, evaluation experiments, tracing/monitoring, and optimization workflows, with model configuration through a YAML file for deployments. The open-source edition shares the technology framework of the commercial product but exposes core foundational modules; some commercial features may be excluded.</p>
+<h2>Ecosystem Position</h2>
+<p>Coze Loop overlaps Future AGI and Tracely on evaluation and observability platforms, but it comes from a large consumer-facing agent platform lineage and includes prompt development and operations workflows alongside evals. Compared with an eval library, it is a full platform with deployment infrastructure; compared with the commercial Coze Loop, the open-source edition is a subset. It is not a model server or an agent framework, and teams should compare feature boundaries and operational overhead with focused tools.</p>
+<h2>Getting Started</h2>
+<p>Deploy with the README's Docker Compose instructions or install the Helm chart, configure model access in the provided configuration file, and create a project. Start with a prompt or test case, run an evaluation, and inspect tracing/monitoring views. The README links developer guides and community channels; verify that the features you need are present in the open-source edition before migrating workflows.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Prompt development and regression testing</strong>: version prompts, compare outputs, and run evaluations in one workspace.</li>
+<li><strong>Agent debugging and monitoring</strong>: trace agent runs and inspect failures alongside evaluation results.</li>
+<li><strong>Self-hosted lifecycle platform</strong>: run a Go-backed evaluation and prompt workspace inside a team's own Kubernetes or Docker environment.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Broad lifecycle coverage from prompt development to evaluation and monitoring.</li>
+<li>Organization-backed Apache-2.0 core with Docker Compose and Kubernetes Helm deployment paths.</li>
+<li>Go backend and clear separation of open-source and commercial editions.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The last recorded commit is 2026-11-10, so active maintenance should be checked; the repository is also smaller than the largest evaluation platforms.</li>
+<li>The platform requires multiple services and databases, plus model configuration; self-hosting adds operational and upgrade work.</li>
+<li>The open-source edition is a subset with some enterprise features excluded, and README capability claims were not tested here; verify model provider support and evaluation quality on your workloads.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Coze Loop belongs in the benchmark-and-eval phase as a self-hosted agent evaluation and operations platform beside Future AGI and Tracely. Read it when the requirement is an integrated prompt, eval, and monitoring workspace, not when choosing a standalone eval library or a tracing SDK.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/coze-dev/coze-loop" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://www.coze.cn/loop" rel="noopener noreferrer nofollow" target="_blank">Coze Loop product site</a></li>
+<li><a href="https://github.com/coze-dev/coze-loop#quick-start" rel="noopener noreferrer nofollow" target="_blank">Deployment and developer guides</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

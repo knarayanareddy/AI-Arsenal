@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Code Review · AI Arsenal</title>
+    <meta name="description" content="Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/open-code-review/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Open Code Review · AI Arsenal">
+    <meta property="og:description" content="Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/open-code-review/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Open Code Review · AI Arsenal">
+    <meta name="twitter:description" content="Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Open Code Review · AI Arsenal","description":"Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/open-code-review/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Open Code Review</h1><p class="ssg-lede">Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments</p><div class="ssg-body"><h2>Overview</h2>
+<p>Open Code Review is an AI-powered code review CLI that began as Alibaba Group's internal official code review assistant, ran for two years across tens of thousands of developers and identified millions of code defects before being incubated into open source. Architecturally it is a hybrid: deterministic analysis pipelines combined with an LLM agent, rather than a pure prompt-over-diff design. The agent reads Git diffs, sends changed files to a configurable LLM with tool-use capability, and emits structured review comments with line-level precision. Crucially it can read full file contents, search the codebase, and inspect other changed files for context, so a finding is grounded in the surrounding code rather than only the modified lines. Beyond diff review, an ocr scan mode reviews whole files, and the built-in multi-language ruleset covers null pointer exceptions, thread safety, XSS and SQL injection, with OpenAI and Anthropic compatible endpoints.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it removes is whether code review automation should be a fuzzy LLM pass or a repeatable gate. A pure LLM reviewer produces plausible prose at unstable rates, while a pure static analyser misses intent and design problems; the hybrid runs deterministic rules for the defect classes that have stable signatures and spends model budget on the judgement calls, which is why a two-year internal deployment could claim millions of identified defects. The context tools matter as much as the model: reading the full file and searching the codebase is what turns a comment on a diff line into a comment about the function. The remaining cost is yours: token spend on every review, which is why the deterministic pass exists.</p>
+<h2>Architecture</h2>
+<p>The CLI reads a Git diff, selects changed files, and routes them through a hybrid pipeline: deterministic rule sets evaluate language-specific defect patterns, while a tool-using LLM agent reasons over the same change. The agent's tools let it pull full file contents, search the codebase and read sibling files from the same change set, which is the mechanism that supplies context beyond the diff. Findings are returned as structured comments anchored to specific lines rather than as a summary, so a review can be posted to a forge or consumed by a pipeline without re-parsing prose. Configuration is a model endpoint rather than a locally hosted model, with both OpenAI and Anthropic compatible interfaces. An ocr scan subcommand runs the same review over entire files rather than a change, which is a heavier mode meant for deliberate sweeps rather than per-commit runs.</p>
+<h2>Ecosystem Position</h2>
+<p>Open Code Review competes with the AI review assistants that ride inside pull-request apps and with the LLM coding agents in content/projects/dx-and-tooling that also read diffs, but its position is the deterministic-plus-agent hybrid and the Alibaba production pedigree rather than a chat surface. It overlaps with the security scanners in content/projects/evaluation-and-observability such as the SAST-style tools, though its XSS and SQL injection rules are a convenience rather than a replacement for a dedicated security product. Compared with a hosted review app, this is a CLI you own: you choose the model endpoint, the rules and the routing into your forge. It complements the coding agents in the same phase, since a review tool that can read the codebase fits naturally as one stage in a merge pipeline.</p>
+<h2>Getting Started</h2>
+<p>Install the CLI, point it at a model endpoint, and run it against a diff or a file set:</p>
+<pre><code class="language-bash"># install from source
+git clone https://github.com/alibaba/open-code-review.git &amp;&amp; cd open-code-review
+go build -o ocr ./cmd/ocr
+
+# review the current branch diff against main
+export OPENAI_API_KEY=sk-...   # or an Anthropic-compatible endpoint
+./ocr review --base main
+</code></pre>
+<p>A full-file pass uses the scan subcommand (<code>./ocr scan &lt;path&gt;</code>), and the repository README documents the rule configuration and endpoint options. Since the binary is Go, a release build or <code>go install</code> avoids the clone entirely.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Pull-request gate: run the review on every merge request and post line-anchored comments back to your forge, rejecting on the deterministic rule classes.</li>
+<li>Language defect sweep: use the built-in rules for null pointer exceptions, thread safety, XSS and SQL injection on a codebase whose language-specific bugs are known and recurring.</li>
+<li>Whole-file review of unfamiliar code: point <code>ocr scan</code> at a module you inherited and get grounded findings with file-level context rather than a diff-only view.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Hybrid deterministic-plus-agent design, which is a more defensible gate than a pure LLM pass for the defect classes that have stable signatures.</li>
+<li>Two years of internal use at Alibaba with tens of thousands of developers and millions of identified defects behind the claim, which is unusual production evidence for this category.</li>
+<li>Tool-using agent reads full files and searches the codebase, so findings carry context a diff-only reviewer cannot have.</li>
+<li>Apache-2.0 licensed with OpenAI and Anthropic compatible endpoints, so it fits either provider without a fork.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Every review costs tokens against a configured endpoint, so a large repository on every commit is an API bill you have to size, and the model quality you get is the model quality you pay for. The deterministic rules are language-specific and inevitably incomplete, so the ruleset covers common classes rather than your domain's real bug patterns, which remain the agent's problem. The primary mode is diff review; <code>ocr scan</code> over whole files is useful but expensive and better suited to occasional sweeps than to per-commit use. Review quality is unmeasurable without your own acceptance data, and the README's defect counts come from an internal deployment whose defect definitions and reviewer workflow are not published, so the number cannot be compared to another tool's.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This belongs in content/projects/agent-systems as the code-review-shaped agent and pairs with the coding agents in content/projects/dx-and-tooling that produce the diffs it reads. Its model endpoint is served by whatever you configure from content/projects/inference-engines, and if you route reviews through a gateway the agent-system entries in the same phase can front it. For the security-specific classes, compare against the detection tooling in content/projects/evaluation-and-observability. Where the framework entries in content/projects/framework would have you build a review agent yourself, this is the case where the built-in pipeline and rules are the reason to adopt it.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/alibaba/open-code-review" rel="noopener noreferrer nofollow" target="_blank">GitHub — alibaba/open-code-review</a></li>
+<li><a href="https://open-codereview.ai" rel="noopener noreferrer nofollow" target="_blank">Project site — open-codereview.ai</a></li>
+<li><a href="https://github.com/alibaba/open-code-review#readme" rel="noopener noreferrer nofollow" target="_blank">README and CLI reference</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

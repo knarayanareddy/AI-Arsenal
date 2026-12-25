@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepSeek Harness · AI Arsenal</title>
+    <meta name="description" content="DeepSeek's open agent harness (dsh): every component — model adapter, tool registry, agent loop — is a replaceable plugin on the Cordis framework" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/deepseek-harness/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeepSeek Harness · AI Arsenal">
+    <meta property="og:description" content="DeepSeek's open agent harness (dsh): every component — model adapter, tool registry, agent loop — is a replaceable plugin on the Cordis framework">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/deepseek-harness/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DeepSeek Harness · AI Arsenal">
+    <meta name="twitter:description" content="DeepSeek's open agent harness (dsh): every component — model adapter, tool registry, agent loop — is a replaceable plugin on the Cordis framework">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DeepSeek Harness · AI Arsenal","description":"DeepSeek's open agent harness (dsh): every component — model adapter, tool registry, agent loop — is a replaceable plugin on the Cordis framework","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/deepseek-harness/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DeepSeek Harness</h1><p class="ssg-lede">DeepSeek's open agent harness (dsh): every component — model adapter, tool registry, agent loop — is a replaceable plugin on the Cordis framework</p><div class="ssg-body"><h2>Overview</h2>
+<p>DeepSeek Harness (<code>dsh</code>) is an open-source agent harness from DeepSeek AI, written in TypeScript under MIT. Its organising idea is that nothing in the product is privileged: the model adapter, the tool registry, the session log and the agent loop itself are Cordis plugins that contribute services and typed events to a shared context, and each can be replaced from configuration. A running <code>dsh</code> is a plugin tree composed at boot from ordered layers, so "customising the agent" and "patching the boot configuration" are the same operation.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most coding agents here ask you to accept their loop, their tool set and their permission model, and to extend them at the edges. <code>dsh</code> is the entry that makes the loop itself addressable: a team that needs a different tool-routing policy, a different session log or a non-DeepSeek model adapter can mount a replacement rather than fork. That matters for the specific decision of whether to adopt an agent runtime you can audit and modify, or a product you can only configure — and it is the first harness from a frontier lab that takes the modular position explicitly.</p>
+<h2>Architecture</h2>
+<p>Cordis supplies the plugin substrate: plugins register services, listen to typed events, and produce reversible effects that unwind when the plugin unloads. On top of it, <code>dsh</code> composes a <em>profile</em> — <code>web</code>, <code>headless</code>, <code>sdk</code>, <code>sdk-minimal</code> or <code>acp</code> — from ordered <em>bundles</em>, then applies the profile's <code>cordis.patch.yml</code>, a home-level patch and any <code>--patch</code> overlay. <code>dsh-base</code> carries the shared layer for the web, headless, SDK and ACP profiles: model adapters, tools, persistence, sandbox and approval policy, settings, credentials and telemetry. Because a patch addresses a configuration row by id and replaces its whole config, the boot tree printed by <code>dsh --profile web --dump-config</code> is the actual inventory of what you are running.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream, it is built on Cordis, the plugin framework described in the accompanying paper on spatiotemporal composability. Downstream, it defines a plugin distribution format — repositories opt in with the <code>dsh-plugin</code> topic — and ships a TypeScript and a Python SDK plus an ACP server for editor clients. It competes with the vendor harnesses around it: <code>claude-code</code>, <code>openai-codex-cli</code> and <code>gemini-cli</code> each pair a lab's model with a fixed agent product, while <code>opencode</code> is the closest architectural relative among open tools, with a client/server split but a monolith rather than a plugin tree. <code>dsh</code> is complementary to a serving stack rather than a replacement for one: the model still arrives through a provider or a local runtime adapter.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Run the prebuilt web UI (Node.js required); serves http://127.0.0.1:3080
+npx @deepseek-ai/dsh web --no-open
+</code></pre>
+<pre><code class="language-bash"># From a checkout, when you intend to modify or mount plugins
+git clone https://github.com/deepseek-ai/deepseek-harness.git
+cd deepseek-harness &amp;&amp; pnpm install &amp;&amp; pnpm run build
+pnpm dsh web
+</code></pre>
+<p>Read <code>SAFETY.md</code> before the first run: the base bundle installs a sandbox and an approval policy, and the harness can execute commands on your machine.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>A team-specific agent runtime</strong>: mount your own tool registry and approval policy over <code>dsh-base</code>, keep the shipped model adapters, and ship the profile to laptops as one command instead of maintaining a fork of a coding agent.</li>
+<li><strong>One agent definition, four execution surfaces</strong>: the same profile can be driven as a browser UI for interactive work, as <code>headless</code> for a CI job, through the SDK's JSON-RPC server for an application, or as an ACP endpoint inside an editor.</li>
+<li><strong>Evaluating plugin architectures against monoliths</strong>: if you are deciding how to structure an internal agent platform, <code>dsh</code> is a working example of the trade-off — replaceable parts, at the cost of an indirection layer between you and the loop.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The plugin boundary is real rather than nominal: the agent loop, session log and tool registry are mounted modules, so replacement is configuration rather than a patch to a core file.</li>
+<li>Profiles let one repository serve interactive, headless, SDK and editor use cases from shared bundles, which removes the usual drift between a demo build and a production build.</li>
+<li>Layered patches (<code>--patch</code>, home patch, profile patch) give a reviewable customisation trail: you can see the exact rows a deployment changed with <code>--dump-config</code>.</li>
+<li>Vendor backing shows in the operational surface: a published architecture document, a Cordis primer and tutorial, TypeScript and Python SDKs, an ACP server and a desktop application in the same tree.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Developer preview, stated in the README as a warning: compatibility-breaking changes are expected, so anything built on the plugin API should be pinned to a commit rather than a version range.</li>
+<li>The Cordis model is the barrier to entry. Understanding profiles, bundles, patch precedence and effect unwinding is prerequisite knowledge, and the ecosystem of people who have it is small.</li>
+<li>Extensibility is not the same as fitness: the shipped tools and permission defaults are tuned for general software work, and a constrained tool budget still has to be configured deliberately.</li>
+<li>Community and third-party plugins are early — the <code>dsh-plugin</code> topic is the discovery mechanism, not a registry with review or versioning — so supply-chain review is on you.</li>
+<li>The repository is ten weeks old at the time of writing, with no long-running release history to judge stability against.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>The harness layer above the model entries: pair it with a DeepSeek-family model from the foundation-model section or any provider you mount an adapter for, and compare it against <code>opencode</code> and <code>goose</code> when the question is which open agent runtime to standardise on. The serving side stays where it is — <code>dsh</code> is a client of a model endpoint, not an inference stack.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/deepseek-ai/deepseek-harness" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://deepseek-harness.github.io/deepseek-harness/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md" rel="noopener noreferrer nofollow" target="_blank">Architecture guide</a></li>
+<li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md" rel="noopener noreferrer nofollow" target="_blank">Safety notice</a></li>
+<li><a href="https://github.com/cordiverse/cordis" rel="noopener noreferrer nofollow" target="_blank">Cordis framework</a></li>
+<li><a href="https://arxiv.org/abs/2608.25512" rel="noopener noreferrer nofollow" target="_blank">Paper: A Programming Paradigm for Spatiotemporal Composability</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

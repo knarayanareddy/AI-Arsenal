@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>textgen · AI Arsenal</title>
+    <meta name="description" content="AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/oobabooga-textgen/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="textgen · AI Arsenal">
+    <meta property="og:description" content="AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/oobabooga-textgen/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="textgen · AI Arsenal">
+    <meta name="twitter:description" content="AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"textgen · AI Arsenal","description":"AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/oobabooga-textgen/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>textgen</h1><p class="ssg-lede">AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs</p><div class="ssg-body"><h2>Overview</h2>
+<p>text-generation-webui is a local interface for running and evaluating self-hosted language models. It loads models in multiple backends - llama.cpp with GGUF, ExLlamaV2, AutoAWQ, AutoGPTQ, Transformers, ExLlama, and others - and lets you switch between them from the UI, which is the feature that makes it a comparison bench rather than just a chat app. It supports text and vision-language models, tool calling, and exposes an OpenAI-compatible API so other clients can use the same local backend, alongside its own API extensions for embeddings and reranking. It runs as a desktop application with an embedded server or as a browser-served local server, and the model files live on disk as GGUF or safetensors that you supply.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision text-generation-webui resolves is honest local evaluation. When you quantize a model, the question is whether the degradation is acceptable for your prompt distribution, and the honest answer requires running the same prompts across builds with controlled sampling. Doing that in a notebook means reloading the backend, rewriting the prompt plumbing, and losing the ability to flip to vision or tools without new code. Here the backend switch is a dropdown, so a quantization comparison takes minutes and a tool-calling test is a checkbox. The second recurring decision is the local API surface: many tools assume a local model is reachable, and shipping an OpenAI-compatible endpoint from the same process means the desktop UI and any script see identical behavior.</p>
+<h2>Architecture</h2>
+<p>The application is a Python server plus a web front end, packaged as a desktop app through an embedded runtime. The model registry maps an extension - GGUF, AWQ, GPTQ, safetensors - to its backend implementation, and each backend exposes a common interface for load, generate with streaming, and unload, so the UI can hot-swap. Prompt assembly handles chat template rendering, with templates for the supported model families and a fallback for unknown ones, and sampling controls expose temperature, top-p, top-k, repetition penalty, and a per-model preset saved server-side. Vision-language models take an image with the prompt and a processor supplied by the model, and tool calling routes a function call through a matching-library layer that parses the emitted JSON and dispatches to a registered function. The server exposes an OpenAI-compatible chat completions route plus its own endpoints for embeddings, reranking, and model listing, and supports optional authentication for LAN exposure. Launchers exist for desktop, Docker, and direct Python invocation, and settings are stored in a YAML file so a benchmark environment is reproducible.</p>
+<h2>Ecosystem Position</h2>
+<p>text-generation-webui overlaps with Ollama and LM Studio for the local-model chat slot, and compared with Ollama it gives far more direct control over backend and quantization choice while requiring more setup; compared with LM Studio it is scriptable and free while being less polished as a desktop app. It competes with the coding agents in this batch for the same local-model-on-your-machine workflow, but with a chat surface rather than an edit-and-run loop. It is an alternative to writing a llama.cpp or transformers loading script for every evaluation, and it is rather than a production server: the text-generation serving entries in content/projects/inference-engines/ exist precisely because this process is not built for concurrent throughput. It complements the GGUF quantization ecosystem by giving you the surface to judge the result, and it sits alongside the model-definition layer in content/projects/frameworks/ that the Transformers backend loads through.</p>
+<h2>Getting Started</h2>
+<p>Install the dependencies and launch the local server, which prints the URL for the web interface:</p>
+<pre><code class="language-bash">python3 -m pip install -r requirements.txt
+python server.py --listen --port 5000 --n-gpu-layers 99
+</code></pre>
+<p>Open the printed URL, choose a model file from the models directory, and select a backend in the interface. Use the Desktop launcher for a packaged build rather than running the server directly.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Compare quantizations of one model - a Q4_K_M against a Q5_K_M against a full-precision build - with identical prompts and sampling, which is the only defensible way to pick a local build.</li>
+<li>Serve a workstation-local OpenAI-compatible endpoint that desktop clients, scripts, and the same UI all share without each one loading its own copy of the weights.</li>
+<li>Smoke-test a vision-language or tool-calling checkpoint interactively before committing to a serving stack or an agent integration.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Backend switcher across llama.cpp, ExLlamaV2, AWQ, GPTQ, and Transformers, which is what makes single-box comparison of builds practical.</li>
+<li>Text plus vision-language plus tool calling in one interface, so multimodal and function-calling tests need no separate client.</li>
+<li>OpenAI-compatible endpoints for chat, embeddings, and reranking, so other tools can reuse the local model without a shim.</li>
+<li>Free and open source with model files left on disk, so nothing leaves the machine and you control the build.</li>
+</ul>
+<h2>Limitations</h2>
+<p>AGPL-3.0 is a real constraint for anything you modify and expose over a network, which is a different and stronger obligation than GPL for server use. Throughput and concurrency are not the design target: a single local process with per-request generation is fine for interactive use and poor for serving many clients, and multi-user features such as auth, quotas, and routing are thin. Backend parity is uneven, so features like tool calling or vision work on some backends and not others, and you can lose a capability simply by switching backends. The Python server adds startup and reload latency compared with a bare llama.cpp binary, and memory configuration is manual and easy to get wrong on a machine with one GPU and other workloads. And because a large share of users are hobbyists, the most-reported issues tend to be packaging and version drift rather than model-level problems.</p>
+<h2>Relation to the Arsenal</h2>
+<p>The local-evaluation and chat surface for the checkpoints in content/projects/foundation-models/ and the serving engines in content/projects/inference-engines/, which is where you move once a local build is chosen and throughput matters. It overlaps with the desktop and server entries in this same batch that address the same trade-off, and it is a practical front end for the quantizations produced by the training and alignment entries in content/projects/training-and-alignment/. The agent entries in content/projects/agent-systems/ typically call the OpenAI-compatible endpoint it exposes rather than hosting the model themselves. Treat it as a bench and a local desktop client, and size the deployment separately.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/oobabooga/text-generation-webui" rel="noopener noreferrer nofollow" target="_blank">GitHub — oobabooga/text-generation-webui</a></li>
+<li><a href="https://github.com/oobabooga/text-generation-webui/wiki" rel="noopener noreferrer nofollow" target="_blank">Project wiki with backend and extension guides</a></li>
+<li><a href="https://github.com/oobabooga/text-generation-webui/releases" rel="noopener noreferrer nofollow" target="_blank">Releases and one-click installers</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (47,720 stars, last commit 2026-08-17, license AGPL-3.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

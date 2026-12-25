@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AGC-Bench: Measuring Artificial General Creativity · AI Arsenal</title>
+    <meta name="description" content="An 78-dataset creativity benchmark paired with AGC-Judge, an open-weight judge calibrated to remove leniency bias." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/beaty-2026-agc-bench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AGC-Bench: Measuring Artificial General Creativity · AI Arsenal">
+    <meta property="og:description" content="An 78-dataset creativity benchmark paired with AGC-Judge, an open-weight judge calibrated to remove leniency bias.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/beaty-2026-agc-bench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AGC-Bench: Measuring Artificial General Creativity · AI Arsenal">
+    <meta name="twitter:description" content="An 78-dataset creativity benchmark paired with AGC-Judge, an open-weight judge calibrated to remove leniency bias.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AGC-Bench: Measuring Artificial General Creativity · AI Arsenal","description":"An 78-dataset creativity benchmark paired with AGC-Judge, an open-weight judge calibrated to remove leniency bias.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/beaty-2026-agc-bench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AGC-Bench: Measuring Artificial General Creativity</h1><p class="ssg-lede">An 78-dataset creativity benchmark paired with AGC-Judge, an open-weight judge calibrated to remove leniency bias.</p><div class="ssg-body"><h2>Overview</h2>
+<p>AGC-Bench measures artificial general creativity across 78 datasets spanning brainstorming, problem solving, STEM, narrative, figurative language and humour. Its construction came from a systematic review of the AI-creativity literature: 3,101 papers were screened and 497 benchmarks identified before selection. Two methodological pieces matter more than the dataset itself. The first is an agentic harness that converts idiosyncratic third-party benchmark codebases into HELM-standardised benchmark form, which is what makes heterogeneous creative tasks comparable at all. The second is judge calibration: the authors apply Judge Response Theory, a psychometric treatment of judge leniency and severity, to correct LLM-as-judge ratings, and then fine-tune Qwen3-30B on the bias-corrected ratings of three frontier LLMs to produce AGC-Judge, an open-weight judge reported to score new creativity benchmarks it was not trained on. Three findings are reported: a single creativity factor c recovered by factor analysis across 83 LLMs explains 81.5% of variance and is related to but separable from general knowledge and reasoning; instructing a model to be creative improves scores far more than enabling reasoning; and on a human-matched subset the strongest human still leads the strongest LLM.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Creativity research has argued for decades about whether the construct is domain-specific and whether it is separable from general intelligence, and both arguments became testable the moment LLMs arrived. The obstacle was measurement, not theory. Creative benchmarks are individually idiosyncratic, and the obvious shortcut, an LLM judge, carries a well-known leniency and severity bias that silently reorders the leaderboard. AGC-Bench attacks both problems: an agentic harness standardises the tasks, and Judge Response Theory plus AGC-Judge removes the judge bias that would otherwise make the numbers meaningless. The recurring decision it resolves is whether a creative model's score is a property of the model or an artefact of how generously the judge graded it.</p>
+<h2>Core Contribution</h2>
+<ul>
+<li>Judge bias is corrected psychometrically rather than ignored, which is the difference between a usable creative ranking and a self-fulfilling one.</li>
+<li>A systematic literature review underwrites the dataset selection, so coverage is argued rather than assembled by convenience.</li>
+<li>An agentic harness standardises 78 heterogeneous codebases into one comparable form, which no single prior benchmark did.</li>
+<li>Factor analysis across 83 models turns a scoreboard into a construct-validity claim about what creativity measures in LLMs.</li>
+</ul>
+<h2>Key Results</h2>
+<ol>
+<li>Model selection for ideation work: rank candidates on a creativity factor rather than on a general reasoning leaderboard.</li>
+<li>Judge calibration: borrow the Judge Response Theory correction and the open-weight AGC-Judge for any pipeline where LLM-as-judge rankings drive a decision.</li>
+<li>Construct validity research: test whether the single creativity factor c holds up on your own model set, as the paper's factor analysis invites.</li>
+</ol>
+<h2>Methodology</h2>
+<p>The pipeline has four layers. A systematic literature review produced a candidate pool of 497 benchmarks from 3,101 screened papers, from which 78 datasets spanning six creative domains form the first release. An agentic harness then inspects each upstream codebase and rewrites it into HELM-standardised form, which is what allows prompts, scoring and adapters to be held constant across tasks that were never designed to be compared. Judging runs through a psychometric calibration step: Judge Response Theory models judge leniency and severity so raw ratings can be de-biased, and those corrected ratings from three frontier LLMs become supervised training data for AGC-Judge, a fine-tune of Qwen3-30B intended to generalise to benchmarks outside its training set. On top of the scores, factor analysis across 83 LLMs tests dimensionality, yielding a single creativity factor c and a measurement of how much variance it explains.</p>
+<h2>Practical Applicability</h2>
+<p>There is no pip package; the release is a benchmark, a leaderboard, a judge checkpoint and human data. Start from the arXiv record and follow the project links for the harness and the AGC-Judge weights.</p>
+<pre><code class="language-bash">curl -L -o agc-bench.pdf https://arxiv.org/pdf/2607.01152
+</code></pre>
+<pre><code class="language-python"># AGC-Judge is a fine-tune of Qwen3-30B: load it and score generations
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+judge = AutoModelForCausalLM.from_pretrained("&lt;AGC-Judge checkpoint&gt;", device_map="auto")
+tok = AutoTokenizer.from_pretrained("&lt;AGC-Judge checkpoint&gt;")
+score = judge.generate(**tok(prompt, return_tensors="pt").to(judge.device))
+</code></pre>
+<p>Plan for the fact that 78 datasets means 78 upstream codebases to standardise, so a first run is an integration exercise before it is an evaluation.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>This is an unreviewed preprint read from its abstract: the arXiv metadata was verified through the API and the substantive claims come from the abstract, with no independent reproduction of the scores, the factor structure or the judge. A 30B-parameter judge is a real operational cost, and a judge that inherits bias from three frontier models it was fine-tuned on may simply relocate the bias rather than remove it. Coverage stops at 78 datasets and six domains, so conclusions about figurative language or humour rest on a narrow slice of each, and the human comparison covers only a matched subset. The single-factor result explaining 81.5% of variance is a strong claim that would benefit from replication on a disjoint model population, and the reported ordering of writing above scientific ideation is exactly the kind of finding that a judge calibration choice can produce.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The catalog records no third-party reproduction of AGC-Bench: Measuring Artificial General Creativity (arXiv:2607.01152). The reported numbers are author-reported: they have not been rerun on an independent implementation, so treat the effect sizes as a claim awaiting confirmation rather than an established result. A replication would need the same task set, the same scoring script, and a model family comparable to the one the authors evaluated.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This sits in content/research/evaluation-and-safety with the other measurement papers in this batch, and it is the creativity instrument where most of the others are domain or capability instruments. It depends on the open-weight models catalogued in content/projects/foundation-models, since Qwen3-30B is both the base for the judge and one of the 83 scored systems. The judge-calibration idea is directly usable from the harness tooling in content/projects/benchmarks-and-evals, and the HELM-standardised format connects it to the general benchmark practice discussed under content/research/sota-benchmarks. It touches no infrastructure in content/projects/inference-engines beyond the ordinary cost of hosting a 30B judge.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.01152" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract page</a></li>
+<li><a href="https://arxiv.org/pdf/2607.01152" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

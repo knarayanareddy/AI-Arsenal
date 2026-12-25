@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Context Windows · AI Arsenal</title>
+    <meta name="description" content="Guide to context window limits, effective context, and budgeting strategies for production prompts" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/context-windows/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Context Windows · AI Arsenal">
+    <meta property="og:description" content="Guide to context window limits, effective context, and budgeting strategies for production prompts">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/context-windows/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Context Windows · AI Arsenal">
+    <meta name="twitter:description" content="Guide to context window limits, effective context, and budgeting strategies for production prompts">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Context Windows · AI Arsenal","description":"Guide to context window limits, effective context, and budgeting strategies for production prompts","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/context-windows/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Context Windows</h1><p class="ssg-lede">Guide to context window limits, effective context, and budgeting strategies for production prompts</p><div class="ssg-body"><h2>Overview</h2>
+<p>The context window is the maximum number of tokens a model can process in one request — prompt plus output combined. The advertised limit and the <em>effective</em> limit (where quality holds up) are different numbers, and engineering around that gap is a core production skill.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>"Just put everything in context" is the most common failure pattern in LLM application design. Understanding effective context turns context management from an afterthought into an explicit budget.</p>
+<h2>Key Features</h2>
+<h3>Core Concepts</h3>
+<ul>
+<li>The window covers input AND output; unreserved output tokens cause silent truncation of answers.</li>
+<li>Effective recall degrades before the advertised limit — long-context benchmarks routinely show mid-context facts being missed.</li>
+<li>Position matters: information at the start and end of the prompt is recalled more reliably than the middle.</li>
+<li>Longer contexts cost more and slow prefill; a bigger window is a capacity, not a recommendation.</li>
+<li>Conversation history grows without bound unless actively managed.</li>
+</ul>
+<h3>Practical Workflow</h3>
+<ol>
+<li>Set an explicit token budget per prompt section (system, examples, retrieved context, history, output).</li>
+<li>Reserve output tokens first, then allocate the remainder.</li>
+<li>Prefer retrieval of the few most relevant chunks over stuffing whole documents.</li>
+<li>Summarize or drop stale conversation history instead of letting it accumulate.</li>
+<li>Test recall with facts planted at the start, middle, and end of your typical prompt length.</li>
+</ol>
+<h2>Architecture / How It Works</h2>
+<p>Attention operates over every token in the window, so capacity limits come from memory (KV cache) and training length. Models extended past their trained length via positional-encoding tricks often show degraded quality in the extended range — which is why effective context should be measured, not assumed.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-text">Example budget for a 128k-window RAG app:
+system + instructions   2k
+few-shot examples       2k
+retrieved context      12k   (top-k chunks, ranked)
+conversation history    6k   (summarized beyond that)
+reserved output         4k
+headroom               rest  (deliberately unused)
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: Deciding between longer context and better retrieval for a document QA feature</li>
+<li><strong>Scenario</strong>: Debugging answers that ignore facts present in the prompt</li>
+<li><strong>Scenario</strong>: Designing history management for a long-running assistant</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Turns vague "prompt too long" problems into explicit, testable budgets</li>
+<li>Prevents the most common silent failures: output truncation and mid-context misses</li>
+<li>Directly connects to cost and latency planning</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Effective-context behavior is model-specific and changes across versions; re-measure on upgrades</li>
+<li>Budgets do not fix bad retrieval — irrelevant context wastes budget no matter how well allocated</li>
+<li>Some tasks (whole-codebase reasoning) genuinely need long context; budget, do not just shrink</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Enforce budgets with <a href="../../tips-and-tricks/prompting/use-context-budgets-per-section.md" rel="noopener noreferrer nofollow" target="_blank">context budgets per section</a>.</li>
+<li>Manage history with <a href="../../tips-and-tricks/prompting/summarize-repeated-conversation-blocks.md" rel="noopener noreferrer nofollow" target="_blank">summarize repeated conversation blocks</a>.</li>
+<li>Detect failures with <a href="../../tips-and-tricks/evaluation/detect-context-truncation-in-tests.md" rel="noopener noreferrer nofollow" target="_blank">detect context truncation in tests</a>.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="./attention.md" rel="noopener noreferrer nofollow" target="_blank">Attention</a></li>
+<li><a href="./tokenization.md" rel="noopener noreferrer nofollow" target="_blank">Tokenization</a></li>
+<li><a href="../../tips-and-tricks/prompting/reserve-output-tokens-before-adding-context.md" rel="noopener noreferrer nofollow" target="_blank">Reserve output tokens before adding context</a></li>
+<li><a href="../../tips-and-tricks/cost-and-performance/drop-unused-conversation-history.md" rel="noopener noreferrer nofollow" target="_blank">Drop unused conversation history</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.</p>
+<hr />
+<p><em>Last reviewed: 2026-07-07 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

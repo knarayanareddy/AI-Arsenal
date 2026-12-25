@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alert on Tool-Call Error and Retry Rate Per Tool, Because an Agent That Retries Around a Broken Tool Looks Healthy While Cost and Latency Climb · AI Arsenal</title>
+    <meta name="description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/observability/alert-on-tool-call-error-and-retry-rate/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Alert on Tool-Call Error and Retry Rate Per Tool, Because an Agent That Retries Around a Broken Tool Looks Healthy While Cost and Latency Climb · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/observability/alert-on-tool-call-error-and-retry-rate/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Alert on Tool-Call Error and Retry Rate Per Tool, Because an Agent That Retries Around a Broken Tool Looks Healthy While Cost and Latency Climb · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Alert on Tool-Call Error and Retry Rate Per Tool, Because an Agent That Retries Around a Broken Tool Looks Healthy While Cost and Latency Climb · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/observability/alert-on-tool-call-error-and-retry-rate/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Alert on Tool-Call Error and Retry Rate Per Tool, Because an Agent That Retries Around a Broken Tool Looks Healthy While Cost and Latency Climb</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Agentic systems are unusually good at hiding broken dependencies. When a tool call fails, a well-built agent retries, tries a fallback, or reasons its way to a different path — so the top-line "did the agent complete the task" metric stays green while, underneath, the agent is making three to five physical calls per intended action, burning latency budget and tokens on every retry. The failure surfaces weeks later as "the agent got slow and expensive," with no obvious cause. This entry defines per-tool outcome instrumentation and the alerts that catch a degrading tool while it is still one tool, not a system-wide latency and cost regression.</p>
+<h2>What to Capture</h2>
+<ul>
+<li><code>tool_name</code> and <code>outcome</code> (<code>success</code> / <code>error</code> / <code>timeout</code>) on every invocation — the per-tool denominator is what makes an error <em>rate</em> computable instead of a meaningless absolute count</li>
+<li><code>attempt_number</code> with <strong>each physical retry emitted as its own event</strong> — collapsing retries into one logical event is exactly what hides retry amplification</li>
+<li><code>latency_ms</code> per attempt, since timeouts (the most expensive failure mode) consume the entire latency budget before failing</li>
+<li><code>error_class</code> / <code>error_code</code> where available, to distinguish transient (rate-limit, 503) from permanent (bad-request, auth) failures — they demand different responses</li>
+<li><code>was_final_attempt</code> and <code>fell_back_to</code>, so a silent switch to a degraded fallback path is traceable to a quality impact later</li>
+<li><code>agent_run_id</code> correlation, so a retry storm can be tied to the specific agent run that caused it</li>
+</ul>
+<h2>Instrumentation Contract</h2>
+<p>Example <code>tool_invocation_outcome</code> events for a call that failed once then succeeded:</p>
+<pre><code class="language-json">{
+  "event_name": "tool_invocation_outcome",
+  "timestamp": "2026-07-08T16:03:10.000Z",
+  "request_id": "req_c19a",
+  "agent_run_id": "run_77f2",
+  "tool_name": "web_search",
+  "outcome": "timeout",
+  "attempt_number": 1,
+  "latency_ms": 10000,
+  "error_class": "transient",
+  "was_final_attempt": false
+}
+</code></pre>
+<pre><code class="language-json">{
+  "event_name": "tool_invocation_outcome",
+  "tool_name": "web_search",
+  "outcome": "success",
+  "attempt_number": 2,
+  "latency_ms": 820,
+  "was_final_attempt": true
+}
+</code></pre>
+<p>Rate and amplification math:</p>
+<pre><code class="language-text">error_rate(tool)            = (errors + timeouts) / total_attempts(tool)
+retry_amplification(tool)   = total_attempts(tool) / distinct_logical_calls(tool)
+# healthy: amplification ~1.0; a broken-but-retried tool pushes it toward 2-5
+</code></pre>
+<h2>Implementation</h2>
+<pre><code class="language-python">from dataclasses import dataclass
+
+
+@dataclass
+class ToolOutcome:
+    request_id: str
+    agent_run_id: str
+    tool_name: str
+    outcome: str        # "success" | "error" | "timeout"
+    attempt_number: int
+    latency_ms: float
+    error_class: str | None = None
+    was_final_attempt: bool = False
+    fell_back_to: str | None = None
+
+
+def invoke_tool_with_observability(tool, args, max_attempts=3):
+    for attempt in range(1, max_attempts + 1):
+        start = now_ms()
+        try:
+            result = tool.call(args, timeout_s=10)
+            emit(ToolOutcome(request_id_var.get(), run_id_var.get(), tool.name,
+                             "success", attempt, now_ms() - start,
+                             was_final_attempt=True))
+            return result
+        except TimeoutError:
+            emit(ToolOutcome(request_id_var.get(), run_id_var.get(), tool.name,
+                             "timeout", attempt, now_ms() - start,
+                             error_class="transient",
+                             was_final_attempt=(attempt == max_attempts)))
+        except Exception as e:
+            emit(ToolOutcome(request_id_var.get(), run_id_var.get(), tool.name,
+                             "error", attempt, now_ms() - start,
+                             error_class=classify(e),
+                             was_final_attempt=(attempt == max_attempts)))
+    raise ToolExhaustedError(tool.name)
+</code></pre>
+<h2>Dashboards &amp; Alerts</h2>
+<ul>
+<li>Dashboard: per-tool error rate and retry rate over time, isolating a single degrading dependency</li>
+<li>Dashboard: retry-amplification factor per tool (total attempts / distinct logical calls)</li>
+<li>Dashboard: per-tool p95 latency, with timeout rate overlaid</li>
+<li>Alert rule: any tool's error rate exceeds ~5% over a rolling 15 minutes while overall agent success stays flat</li>
+<li>Alert rule: retry-amplification for any tool exceeds ~2.0 over a rolling hour</li>
+<li>Alert rule: timeout rate for any tool spikes above its baseline</li>
+</ul>
+<h2>Common Failure Modes</h2>
+<ul>
+<li><strong>Measuring only end-to-end agent success.</strong> A tool the agent retries around is invisible until users notice slowness or cost spikes — the agent "succeeded," just expensively.</li>
+<li><strong>Collapsing retries into one event.</strong> Retry amplification disappears; each physical attempt must carry its own <code>attempt_number</code>.</li>
+<li><strong>Alerting on absolute counts, not per-tool rates.</strong> A high-traffic tool's normal errors drown out a low-traffic tool failing 100% of the time.</li>
+<li><strong>Not recording fallbacks.</strong> A silent switch to a degraded fallback path leaves the quality impact untraceable.</li>
+</ul>
+<h2>Privacy &amp; Governance</h2>
+<p>This outcome event deliberately carries <strong>no</strong> tool arguments or results — only <code>tool_name</code>, the outcome enum, <code>attempt_number</code>, and timing — because arguments and results are the sensitive part (credentials passed as parameters, PII in search queries, private data in results). Full, redacted argument/result capture belongs on the span defined by <a href="../tracing/trace-every-agent-and-rag-step.md" rel="noopener noreferrer nofollow" target="_blank">Trace Every Retrieval, Tool Call, and Agent Transition</a>, governed by <a href="../privacy-governance/redact-and-govern-trace-data.md" rel="noopener noreferrer nofollow" target="_blank">Redact and Govern Trace Data</a>. Keeping the metric event content-free lets it be retained and queried broadly (30 days per-invocation, 13 months of rollups) without inheriting the sensitivity of the trace payload. Access is limited to on-call engineers, service owners, and reliability reviewers; raw tool arguments/results remain restricted to the separately governed redacted trace store.</p>
+<h2>Validation Checklist</h2>
+<ul>
+<li>[ ] Every tool attempt emits an outcome event, including each retry as a separate event with an incrementing <code>attempt_number</code></li>
+<li>[ ] Error rate is computed per tool (rate, not absolute count), with an exact per-tool denominator</li>
+<li>[ ] Timeouts are a distinct outcome from errors, since their latency cost differs</li>
+<li>[ ] <code>fell_back_to</code> is populated whenever a fallback path is taken</li>
+<li>[ ] The outcome event contains no tool arguments or results (verified by inspecting stored events for content leakage)</li>
+<li>[ ] The per-tool error-rate alert fires in a fault-injection test where one tool is forced to fail, even while overall agent success stays green</li>
+<li>[ ] The retry-amplification alert has been dry-run and does not fire on normal single-attempt traffic</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Consumes the tool-span structure produced by <a href="../tracing/trace-every-agent-and-rag-step.md" rel="noopener noreferrer nofollow" target="_blank">Trace Every Retrieval, Tool Call, and Agent Transition</a> and turns it into alertable per-tool reliability metrics, complementing the quality/cost focus of <a href="../monitoring-alerting/alert-on-quality-and-cost-regressions.md" rel="noopener noreferrer nofollow" target="_blank">Alert on Quality and Cost Regressions</a>. A firing tool-error alert is a primary entry point into the <a href="../incident-response/runbook-for-agent-and-rag-incidents.md" rel="noopener noreferrer nofollow" target="_blank">Runbook for Agent and RAG Incidents</a>. Operationalizes the tips <a href="../../tips-and-tricks/agents-and-orchestration/cap-agent-tool-retries.md" rel="noopener noreferrer nofollow" target="_blank">Cap Agent Tool Retries</a>, <a href="../../tips-and-tricks/agents-and-orchestration/define-fallbacks-for-tool-failures.md" rel="noopener noreferrer nofollow" target="_blank">Define Fallbacks for Tool Failures</a>, and <a href="../../tips-and-tricks/agents-and-orchestration/detect-repeated-tool-calls.md" rel="noopener noreferrer nofollow" target="_blank">Detect Repeated Tool Calls</a>.</p>
+<h2>Resources</h2>
+<p>Evidence for <code>verification_status: production-verified</code>: per-tool error and retry monitoring, retry-amplification tracking, and rate-based (not count-based) alerting are standard reliability practices for agentic systems, directly observable via the tool-span data captured by the platforms referenced below.</p>
+<ul>
+<li><a href="../../tools/evaluation-and-observability/langsmith.md" rel="noopener noreferrer nofollow" target="_blank">LangSmith</a></li>
+<li><a href="../../projects/benchmarks-and-evals/langfuse.md" rel="noopener noreferrer nofollow" target="_blank">Langfuse</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-07-08 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

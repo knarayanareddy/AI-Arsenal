@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>optillm · AI Arsenal</title>
+    <meta name="description" content="OpenAI-compatible proxy that applies search, sampling and multi-agent strategies behind a model name" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/optillm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="optillm · AI Arsenal">
+    <meta property="og:description" content="OpenAI-compatible proxy that applies search, sampling and multi-agent strategies behind a model name">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/optillm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="optillm · AI Arsenal">
+    <meta name="twitter:description" content="OpenAI-compatible proxy that applies search, sampling and multi-agent strategies behind a model name">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"optillm · AI Arsenal","description":"OpenAI-compatible proxy that applies search, sampling and multi-agent strategies behind a model name","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/optillm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>optillm</h1><p class="ssg-lede">OpenAI-compatible proxy that applies search, sampling and multi-agent strategies behind a model name</p><div class="ssg-body"><h2>Overview</h2>
+<p>optillm is a Python proxy that speaks the OpenAI chat-completions protocol and applies a reasoning strategy before answering. The strategy is selected by the model name in the request — <code>optillm/moa</code> for a mixture-of-agents pass, <code>optillm/mcts</code> for tree search, <code>optillm/bon</code> for best-of-N sampling — so a client that already calls an OpenAI endpoint can switch techniques by editing a string.</p>
+<p>Underneath, each technique is a control loop that issues several upstream calls: sampling candidates, branching a search, generating with one model and synthesising with another, or reflecting on an answer before returning it. The proxy aggregates the results and repackages them as one ordinary response.</p>
+<p>That indirection is the whole contribution. The techniques exist in papers and in framework-specific code; here they are a routing concern, evaluated against real traffic without forking an application.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Inference-time compute is the cheapest lever most teams have not measured. Before fine-tuning or paying for a larger model, a best-of-N or search pass on a hard subset of requests may move accuracy more than either.</p>
+<p>The Arsenal includes optillm because it turns that hypothesis into an A/B test: same client, same prompt, different model string. It also documents the honest cost — multi-call strategies multiply tokens, and the multiplier is invisible in the request payload.</p>
+<h2>Key Features</h2>
+<ul>
+<li>A drop-in <code>/v1/chat/completions</code> and <code>/v1/completions</code> surface, compatible with existing OpenAI SDK clients.</li>
+<li>Search-style strategies including Monte Carlo tree search and beam-style exploration over reasoning paths.</li>
+<li>Mixture-of-agents layering, where several models propose and a synthesiser merges the candidates.</li>
+<li>Self-reflection passes that critique and revise an answer before it is returned.</li>
+<li>Per-request strategy selection through the model name, plus configuration for candidate counts and search depth.</li>
+<li>Routing to any upstream that exposes an OpenAI-compatible endpoint, including vLLM and local servers.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A request arrives with a model string that encodes both the target model and the strategy. The proxy parses it, picks the corresponding control module, and executes that module's call plan against the upstream provider — sequentially for reflection loops, in parallel for candidate sampling. Results are scored or merged, and one completion is returned in the standard response envelope, with streaming reconstructed where the strategy permits it.</p>
+<p>Because the strategy lives at the proxy, its token consumption does too: a five-candidate pass looks like one request from the client and five from the provider, which is why per-key metering belongs at the gateway in front of this proxy rather than at the client.</p>
+<h2>Getting Started</h2>
+<p>Point the proxy at one provider, run a fixed evaluation set through plain completion and through two strategies, and compare accuracy against tokens consumed. Without that ratio the default configuration will be whichever technique sounds most sophisticated, which is rarely the one that fits the budget.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Benchmarking best-of-N against a single call on a task with a verifiable answer, such as arithmetic or schema-constrained extraction.</li>
+<li>A quality tier that routes hard requests — long legal or financial questions — to a search strategy while routine requests use one call.</li>
+<li>Mixing models where one is strong at drafting and another at critique, without writing orchestration code in the application.</li>
+<li>Research on inference-time scaling using production-shaped traffic rather than benchmark fixtures.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Strategy selection becomes configuration, which makes experiments cheap to run and trivial to revert.</li>
+<li>Works with any OpenAI-compatible upstream, including local servers, so technique evaluation need not cost hosted tokens.</li>
+<li>Keeps multi-call orchestration out of application codebases and in one auditable place.</li>
+<li>Parallel candidate sampling uses concurrency rather than serial calls, so wall-clock latency grows less than token cost.</li>
+<li>The standard response envelope means existing clients, logging and evaluation harnesses keep working.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Token cost multiplies per request: a mixture-of-agents pass can cost several times a single completion, and the client cannot see it.</li>
+<li>Latency follows the slowest branch; search strategies are unsuitable for interactive use.</li>
+<li>Branching search holds intermediate state, so a high-throughput proxy instance needs memory headroom.</li>
+<li>Answer quality gains depend on the task; for simple extraction the extra calls add cost and no accuracy.</li>
+<li>A beta proxy on the request path must be monitored and scaled like production code.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Put the proxy behind your existing gateway so budgets and rate limits apply to the real upstream call count, and tag responses with the strategy used so evaluation can attribute quality to configuration. Cap concurrency per instance, because a strategy that fans out five calls multiplies the load your provider quota sees. Reserve expensive strategies for routed subsets, and keep a plain path available for latency-sensitive callers.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/algorithmicsuperintelligence/optillm" rel="noopener noreferrer nofollow" target="_blank">GitHub — algorithmicsuperintelligence/optillm</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Interest comes from the inference-scaling literature and repository activity; published accuracy figures belong to the underlying papers, not to this proxy's implementation. The comparison worth running is accuracy per thousand tokens on your own evaluation set.</p>
+</div></article></div>
+  </body>
+</html>

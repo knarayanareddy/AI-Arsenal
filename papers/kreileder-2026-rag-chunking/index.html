@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts · AI Arsenal</title>
+    <meta name="description" content="A negative result: cluster-based semantic chunking did not beat fixed-size or recursive chunking on long academic theses." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/kreileder-2026-rag-chunking/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts · AI Arsenal">
+    <meta property="og:description" content="A negative result: cluster-based semantic chunking did not beat fixed-size or recursive chunking on long academic theses.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/kreileder-2026-rag-chunking/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts · AI Arsenal">
+    <meta name="twitter:description" content="A negative result: cluster-based semantic chunking did not beat fixed-size or recursive chunking on long academic theses.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts · AI Arsenal","description":"A negative result: cluster-based semantic chunking did not beat fixed-size or recursive chunking on long academic theses.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/kreileder-2026-rag-chunking/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts</h1><p class="ssg-lede">A negative result: cluster-based semantic chunking did not beat fixed-size or recursive chunking on long academic theses.</p><div class="ssg-body"><h2>Overview</h2>
+<p>The study asks a narrow question that many RAG teams ask badly: does cluster-based semantic chunking, which groups passages by embedding similarity before setting boundaries, improve retrieval and answer quality over fixed-size and recursive chunking? The authors evaluate on long, structured academic theses and score with the RAGAs framework. Two results matter. First, under the tested configuration the cluster-based approach did not outperform the simpler strategies, so the added machinery of embedding-based clustering bought nothing here. Second, and more usefully for anyone building a pipeline, RAGAs-based faithfulness showed limited reliability in this setup, meaning the acceptance metric itself was not dependable. The authors also observed substantial variation between performance on fixed questions and on document-specific questions, attributing it likely to document formatting and preprocessing. The practical upshot is a caution on both sides of the pipeline: chunking sophistication is not automatically quality, and the metric you are steering by may not measure what you think.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Semantic chunking has become a default recommendation in RAG practice, often sold with the argument that it preserves semantic boundaries and therefore improves retrieval. That argument is plausible and widely repeated, which is exactly why a controlled comparison is worth having. The engineering question is concrete: you are about to build an embedding-clustering stage, a second index over clusters, and the tuning that goes with it, and you want to know whether that pipeline is justified. This paper tests it against the two splitters you would use otherwise on long structured documents and reports no advantage, which converts an assumption into a decision you can make cheaply. The secondary finding about metric reliability matters just as much, because a comparison you cannot trust is a comparison you will re-run six months from now.</p>
+<h2>Core Contribution</h2>
+<ul>
+<li>Tests a widely held assumption against two simpler baselines rather than against a strawman, which is the comparison most teams skip.</li>
+<li>Reports a null result honestly instead of framing a marginal difference as an improvement.</li>
+<li>Separates a chunking conclusion from a metric conclusion, so a pipeline owner learns two separate things.</li>
+<li>Identifies question type and document preprocessing as confounds, which points at where to look next.</li>
+</ul>
+<h2>Key Results</h2>
+<ol>
+<li>Chunking procurement: decide between recursive splitting and an embedding-clustering pipeline before building the latter.</li>
+<li>Metric selection: stop treating RAGAs faithfulness as a hard acceptance gate on long structured documents without validating it first.</li>
+<li>Debugging retrieval quality: when fixed questions and document-specific questions diverge, suspect formatting and preprocessing before blaming the splitter.</li>
+</ol>
+<h2>Methodology</h2>
+<p>The experimental design is deliberately plain: a single corpus type, long structured academic theses, three chunking strategies compared head to head, and one scoring framework, RAGAs, applied to the resulting retrieval and answer quality. The chunking strategies are fixed-size splitting, recursive character- or text-based splitting, and cluster-based semantic splitting, where passages are grouped by embedding similarity and group boundaries become chunk boundaries. The question types are split into fixed and document-specific, which is what surfaces the second finding: performance varied substantially between the two, and the authors attribute that gap to document formatting and preprocessing rather than to chunking choice. Because the report is an abstract-level read, the specific embedding model, cluster algorithm, chunk sizes, retriever, generator model and RAGAs configuration are not known from the summary, and the paper's own framing is that the conclusion holds under the tested configuration rather than universally.</p>
+<h2>Practical Applicability</h2>
+<p>The artefact is a short paper, not a package, so read it and reproduce the comparison rather than installing anything. If you want to run the same comparison against your own corpus, RAGAs is the scoring library named in the study.</p>
+<pre><code class="language-bash">curl -L -o rag-chunking.pdf https://arxiv.org/pdf/2607.01852
+</code></pre>
+<pre><code class="language-bash">pip install ragas datasets
+</code></pre>
+<pre><code class="language-python"># the three-way comparison the paper runs, on your own corpus
+from ragas import evaluate
+
+for splitter in [fixed_size, recursive, semantic_clustering]:
+    corpus = load_and_split(split_chunk_size(splitter))
+    result = evaluate(dataset=build_qa_set(corpus))
+    print(splitter, result)
+</code></pre>
+<p>Keep chunk size, retriever and generator fixed across the three arms. The paper's own second finding suggests you should also vary the question type, since fixed and document-specific questions behaved differently.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>This is a preprint verified through arXiv metadata only, and the substance here comes from the abstract: the corpus size, the specific embedding model, cluster algorithm, retriever, generator and RAGAs settings are all unknown from the summary, so the comparison cannot be reconstructed from what is written. The conclusion is explicitly scoped to the tested configuration, and a single long-structured-document domain is a narrow base from which to generalise about chat logs, tickets or mixed web corpora. The result is a non-finding under one configuration, which is weak evidence against semantic chunking in general and no evidence at all about richer alternatives such as hierarchical or late-interaction retrieval. The unreliability of RAGAS faithfulness is itself reported without a reliability analysis in the abstract, and the stated link to formatting and preprocessing is speculative.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The catalog records no third-party reproduction of Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts (arXiv:2607.01852). The reported numbers are author-reported: they have not been rerun on an independent implementation, so treat the effect sizes as a claim awaiting confirmation rather than an established result. A replication would need the same task set, the same scoring script, and a model family comparable to the one the authors evaluated.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is a retrieval-and-memory research entry whose value is methodological caution, and it reads as a corrective to the chunking-heavy pipelines catalogued in content/projects/data-and-retrieval and the framework defaults in content/projects/frameworks. Its evaluation claim lands directly on the RAG-evaluation tooling in content/projects/benchmarks-and-evals, so if you use those harnesses this entry tells you when their faithfulness score will mislead you. The document parsers in content/projects/data-and-retrieval, including docling and marker, are implicated by the formatting finding, which makes this a cross-cutting read between the ingestion and evaluation layers rather than a retrieval-algorithm paper. It is the smallest and most directly applicable paper in this batch.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.01852" rel="noopener noreferrer nofollow" target="_blank">arXiv abstract page</a></li>
+<li><a href="https://arxiv.org/pdf/2607.01852" rel="noopener noreferrer nofollow" target="_blank">PDF</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tvm · AI Arsenal</title>
+    <meta name="description" content="Compiler stack that lowers deep-learning graphs through tensor IR to code for CPUs, GPUs, and accelerators" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/apache-tvm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="tvm · AI Arsenal">
+    <meta property="og:description" content="Compiler stack that lowers deep-learning graphs through tensor IR to code for CPUs, GPUs, and accelerators">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/apache-tvm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="tvm · AI Arsenal">
+    <meta name="twitter:description" content="Compiler stack that lowers deep-learning graphs through tensor IR to code for CPUs, GPUs, and accelerators">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"tvm · AI Arsenal","description":"Compiler stack that lowers deep-learning graphs through tensor IR to code for CPUs, GPUs, and accelerators","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/apache-tvm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>tvm</h1><p class="ssg-lede">Compiler stack that lowers deep-learning graphs through tensor IR to code for CPUs, GPUs, and accelerators</p><div class="ssg-body"><h2>Overview</h2>
+<p>TVM is an end-to-end compiler for deep-learning systems. A frontend (Relax, or the older Relay graph representation) ingests a model graph and applies operator-fusion passes; a target describes the hardware with an ISA, vector lanes, thread blocks, and memory hierarchy; and the compiler lowers the graph through a sequence of dialects. Relax is the newer graph-level IR, TensorIR the loop-nest-level IR, and Object and bytecode the executable form. The central abstraction is a schedule: a set of primitive transformations — split, tile, fuse, vectorize, reordering, and parallelisation — applied to an axis of a loop nest, which the auto-scheduler or a template library searches over per operator. On-device deployment uses TVM Runtime, a lightweight standalone C ABI executor with a graph executor, memory planner, and graph types, and it is what carries compiled artefacts into production. End-to-end flows such as LLM, SDXL, and Llama provide higher-level pipelines on top of the compiler core.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether performance work should be hand-written device code or a compiler search. Hand tuning works until you have more than one target: a kernel optimised for an A100 is wrong on a CPU, and every new device is a rewrite. TVM's answer is to make the search a first-class, portable program — you describe the target's hardware constraints once, and the schedule space is explored automatically or chosen from a tuned template, with the same source graph producing specialised code per target. That is why the design matters beyond this repo: splitting a computation into a high-level graph and a low-level schedule, with search in between, is the reference later serving stacks and hardware vendors copy.</p>
+<h2>Architecture</h2>
+<p>The pipeline is layered by abstraction level. A frontend parses a model into a graph IR where the whole model is a single function, so cross-operator fusion and graph-level rewrites such as constant folding and layout transformation are legal. The graph is partitioned into primitive functions, one per group of fused operators. Each primitive function is lowered to a tensor-level loop nest in TensorIR, which introduces explicit iteration ranges, buffers, and access patterns. A schedule then restructures that loop nest: axes are tiled into outer and inner parts, inner axes vectorised, neighbouring iterations fused, and loops annotated as parallel or vectorized, with layout assignment governing memory access patterns. Template libraries supply hand-derived schedules for known operators while auto-scheduling trains an agent over a cost model to find one. Code generation emits target-specific source — LLVM for CPU, CUDA for NVIDIA, and backends for others — compiled into a shared library and packaged with an executable graph. TVM Runtime loads that library, owns memory planning, and executes the graph with an executor supporting graph tuning, which lets a deployment adjust kernel selection per input shape without recompiling.</p>
+<h2>Ecosystem Position</h2>
+<p>TVM sits alongside XLA as the two general-purpose deep-learning compilers, and the distinction is instructive: XLA fuses within a graph for targets it knows well, while TVM exposes the schedule and the search explicitly, which is what makes it applicable to a new accelerator. It overlaps with IREE, a compiler and runtime spun out of the same project and now the main path for on-device deployment, and with Halide, which pioneered the compute and schedule split. Against a serving engine such as vllm, sglang, or tensorrt-llm it is a different layer entirely: those fuse for performance using hand-tuned and heuristic pipelines, whereas TVM is the general machinery that could generate such kernels. Compared to writing a custom kernel with a vendor API it is an alternative that trades implementation effort for compiler complexity, and it complements tensorrt rather than replacing it, since TensorRT fuses a frozen graph for one GPU family.</p>
+<h2>Getting Started</h2>
+<p>Compile a small elementwise-plus-relu network for the LLVM CPU target and save the built module:</p>
+<pre><code class="language-bash">git clone --recursive https://github.com/apache/tvm &amp;&amp; cd tvm
+mkdir -p build &amp;&amp; cp cmake/config.cmake build/
+cd build &amp;&amp; cmake .. &amp;&amp; make -j
+</code></pre>
+<pre><code class="language-python">import tvm
+from tvm import te
+
+n = 1024
+A = te.placeholder((n,), name="A")
+k = te.reduce_axis((0, n), name="k")
+B = te.compute((n,), lambda i: te.sum(A[k] * A[k], axis=k), name="B")
+s = te.create_schedule(B.op)
+s[B].parallel(te.fuse(s[B].fuse, s[B].axis[0]))
+s[B].vectorize(s[B].axis[0])
+
+mod = tvm.build(s, [A, B], target="llvm", name="sqnorm")
+import numpy as np
+mod(np.ones(n, dtype="float32"), np.empty(n, dtype="float32"))
+</code></pre>
+<p>The schedule lines are the tuning surface — that is the whole point of the design.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Adding kernel generation for a custom accelerator by implementing a Target, a schedule space, and codegen, instead of maintaining per-model device code.</li>
+<li>Cutting inference latency on a fixed deployment target through automated schedule search over tiling, fusion, and layout.</li>
+<li>Shipping a compiled model to a device through TVM Runtime, where the artefact is a graph plus a library rather than a framework process.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Portable across targets: one graph and one search infrastructure produce specialised code for CPU, GPU, and custom hardware.</li>
+<li>Schedule search is automatable, so latency tuning stops being a bespoke per-target engineering project.</li>
+<li>The graph and schedule split is the clearest published statement of how modern kernel compilers reason about performance.</li>
+<li>TVM Runtime is a small standalone C ABI, so deployed artefacts carry no framework dependency.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The learning curve is real: schedules, loop nests, memory layouts, and lowering bugs are a compiler skill set, not a Python one, and debugging a miscompiled kernel is much harder than debugging a model. Build and compile times are long, and the autotuning step multiplies that, so iteration is slower than editing eager code. TVM releases are irregular and the API shifts between major versions, so pinning and upgrading are genuine work, and some model coverage in the higher-level flows trails the PyTorch path. It is also the wrong tool for the majority of teams: if vllm or TensorRT already meets your latency target, adopting a compiler is a large investment for a gain you may not need. Performance gains from auto-scheduling are workload-specific and can be negligible on operators that are already well-optimised upstream.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the compiler-layer entry in content/projects/inference-engines and the read to do before onnxruntime, openvino, and nvidia-tensorrt, since those are runtime-level implementations of the same problem for a narrower target. The ggml entry in the same folder takes the opposite hand-written-C route to the same latency goal, which makes it a useful contrast in design philosophy. Against vllm and sglang this is the substrate rather than a competitor, and against the framework entries in content/projects/frameworks it is the export path where a model stops being a graph and becomes code for one specific machine.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://tvm.apache.org/docs/" rel="noopener noreferrer nofollow" target="_blank">Apache TVM documentation</a></li>
+<li><a href="https://github.com/apache/tvm" rel="noopener noreferrer nofollow" target="_blank">Apache TVM GitHub repository</a></li>
+<li><a href="https://tvm.apache.org/docs/arch/" rel="noopener noreferrer nofollow" target="_blank">Relax and TensorIR dialect guides</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (13,781 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

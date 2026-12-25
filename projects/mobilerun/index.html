@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MobileRun · AI Arsenal</title>
+    <meta name="description" content="Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/mobilerun/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MobileRun · AI Arsenal">
+    <meta property="og:description" content="Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/mobilerun/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MobileRun · AI Arsenal">
+    <meta name="twitter:description" content="Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MobileRun · AI Arsenal","description":"Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/mobilerun/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MobileRun</h1><p class="ssg-lede">Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals</p><div class="ssg-body"><h2>Overview</h2>
+<p>MobileRun is an open-source framework for giving an AI agent control of an Android or iOS phone. It offers a Python API, an MCP server for chat clients, local device connections, and cloud phones, with features such as recordings, macros, credential masking, and agent task execution. The README frames the target workloads as mobile app testing, sign-ups, and data collection where a plain-language goal replaces hand-written device scripts.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Mobile apps are a blind spot for most desktop and browser agents; MobileRun extends the computer-use pattern to phones.</li>
+<li>It offers several integration levels: scripted Python taps, an MCP server, and prebuilt agent runners, so teams can start small.</li>
+<li>Credential masking and recordings are useful operational features for auditing what an agent did on a device.</li>
+</ul>
+<h2>Architecture</h2>
+<p>The Python package connects to a local phone through a device bridge or to a cloud-phone service, exposes UI state to a model or scripted policy, and executes touch, text, and navigation actions. The MCP server wraps those controls as tools for chat clients, while an optional agents package adds higher-level <code>mobilerun agent run</code> loops. Recordings and macros capture action sequences for replay, and credential masking filters sensitive text before it reaches a model. Platform support and bridge requirements differ between Android and iOS, so the device setup is part of the deployment.</p>
+<h2>Ecosystem Position</h2>
+<p>MobileRun overlaps Agent S, Agent Browser, and Agent Desktop on computer use, but it is the mobile-specific option instead of a browser or desktop tool. Compared with generic GUI agents, it knows about phone device bridges, app lifecycle, and mobile input events. It is not a mobile test framework replacement such as Appium; it is a model-driven layer that can sit beside deterministic tests and should be paired with them for regression coverage.</p>
+<h2>Getting Started</h2>
+<p>Install the core package with <code>pip install mobilerun</code>; add <code>pip install mobilerun-agents</code> for the agent runner. Connect a local phone or configure a cloud-phone provider, then try an MCP client or run <code>mobilerun agent run "goal"</code>. The docs link device setup, recordings, macros, and agent-task examples; begin with a test device and a reversible task.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Mobile app smoke testing</strong>: ask an agent to walk a signup or checkout path on a test device and inspect the recording when it fails.</li>
+<li><strong>Data collection from apps</strong>: navigate a list-based app with a model-guided loop where no API exists.</li>
+<li><strong>Chat-driven phone control</strong>: expose an MCP server so a desktop assistant can tap through a phone app on request.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Covers both local devices and cloud phones with a Python SDK and MCP interface.</li>
+<li>Recordings, macros, and credential masking support auditability and safer prompts.</li>
+<li>MIT-licensed, actively developed, with dedicated documentation for device setup.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Model-driven phone control is non-deterministic and can misfire on slow networks, pop-ups, or app updates; pin test devices and keep deterministic checks around it.</li>
+<li>The iOS and Android bridges require different host and device setup, and cloud-phone features depend on a provider account and network latency.</li>
+<li>The project is young and its agent add-on is still evolving; do not assume a stable API or full parity across app frameworks, and review permission grants on any device with real accounts.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>MobileRun belongs in the agent-systems phase with other computer-use frameworks. Compare it with Agent S and Agent Desktop for desktop and web coverage, and with browser-use for web-only loops. It is the right catalog entry when the target surface is an Android or iOS app rather than a browser or a native desktop window.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/droidrun/mobilerun" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://docs.mobilerun.ai" rel="noopener noreferrer nofollow" target="_blank">MobileRun documentation</a></li>
+<li><a href="https://github.com/droidrun/mobilerun#mcp-server-for-android-and-ios" rel="noopener noreferrer nofollow" target="_blank">MCP and device setup notes</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

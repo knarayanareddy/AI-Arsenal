@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · AI Arsenal</title>
+    <meta name="description" content="Showed strong LLM judges agree with human judgments over 80% of the time, matching human-human agreement -- use LLM-as-judge for scalable open-ended evaluation, but mitigate its documented position, v" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/zheng-2023-llm-as-a-judge/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · AI Arsenal">
+    <meta property="og:description" content="Showed strong LLM judges agree with human judgments over 80% of the time, matching human-human agreement -- use LLM-as-judge for scalable open-ended evaluation, but mitigate its documented position, v">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/zheng-2023-llm-as-a-judge/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · AI Arsenal">
+    <meta name="twitter:description" content="Showed strong LLM judges agree with human judgments over 80% of the time, matching human-human agreement -- use LLM-as-judge for scalable open-ended evaluation, but mitigate its documented position, v">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · AI Arsenal","description":"Showed strong LLM judges agree with human judgments over 80% of the time, matching human-human agreement -- use LLM-as-judge for scalable open-ended evaluation, but mitigate its documented position, v","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/zheng-2023-llm-as-a-judge/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</h1><p class="ssg-lede">Showed strong LLM judges agree with human judgments over 80% of the time, matching human-human agreement -- use LLM-as-judge for scalable open-ended evaluation, but mitigate its documented position, v</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper showed that strong LLM judges (the paper's own experiments used GPT-4) agree with human preference judgments over 80% of the time — the same level of agreement humans have with each other — establishing LLM-as-judge as a scalable, validated substitute for expensive human evaluation of open-ended chat model outputs. This remains current, dominant practice: LLM-as-judge is the default open-ended evaluation technique across the field, directly underlying evaluation tools cataloged elsewhere in this vertical (opik, deepeval, ragas), though the paper's own documented biases (position, verbosity, self-enhancement) remain real, unresolved caveats that must be actively mitigated, not just acknowledged.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>LLM-as-judge is the dominant technique for evaluating open-ended LLM outputs at scale — human evaluation doesn't scale to the volume of comparisons needed for iterative development, and this paper is the primary evidence justifying LLM judges as a valid substitute, not just a convenient shortcut.</li>
+<li><code>practical_applicability: high</code> is direct and non-inflated: nearly every production LLM evaluation pipeline in this catalog's tooling uses some form of LLM-as-judge, making this one of the most operationally central papers in the entire evaluation-and-safety phase.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Prior to this paper, evaluating open-ended chat model quality required either expensive, slow human evaluation or narrow, automatic metrics (like BLEU or ROUGE) that correlate poorly with actual human preference for conversational quality. This paper's contribution is a rigorous validation of using a strong LLM itself as a judge — presenting it with model outputs and asking it to score or compare them — by directly measuring how often the LLM judge's verdict agrees with human judges' verdicts on the same comparisons, finding over 80% agreement, matching typical human-human inter-rater agreement. In engineering terms: this paper is the reason "just have GPT-4 (or an equivalent strong model) score the outputs" became a defensible, validated evaluation methodology rather than an ad hoc shortcut, while also being explicit and specific about the technique's documented failure modes so practitioners know what to guard against.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Strong LLM judges (GPT-4 in the paper's experiments) achieved over 80% agreement with both controlled and crowdsourced human preference judgments (2023) — the paper's central validating claim, and the number most frequently cited to justify LLM-as-judge as a methodology</li>
+<li>This 80%+ agreement rate is reported by the paper as comparable to the level of agreement between different human judges on the same task (2023) — the specific comparison that elevates this from "LLM judges are somewhat useful" to "LLM judges are approximately as reliable as adding another human judge"</li>
+<li>The paper released MT-Bench (a curated multi-turn question set) and Chatbot Arena (a crowdsourced, anonymous head-to-head comparison platform) alongside 3K expert votes and 30K human-preference conversations as public resources (2023) — Chatbot Arena in particular has since become an ongoing, continuously updated public benchmark rather than a one-time paper artifact, constituting continuous, live, large-scale validation of the broader LLM-evaluation ecosystem this paper helped establish</li>
+</ul>
+<h2>Methodology</h2>
+<p>The paper evaluates LLM-as-judge in two complementary ways (paper Section 3): first, using MT-Bench, a curated set of challenging, multi-turn open-ended questions designed to differentiate models on reasoning, writing, and instruction-following ability, with a strong LLM (GPT-4) scoring or comparing model responses, checked against separately collected human preference judgments on the same responses; second, using Chatbot Arena, a live, crowdsourced platform where real users engage in blind, randomized head-to-head comparisons between two anonymous chatbots and vote on which response they prefer, providing a much larger and more naturalistic dataset of human preferences to validate LLM-judge agreement against. The paper explicitly identifies and analyzes specific bias categories the LLM-as-judge technique exhibits: position bias (favoring whichever response is presented first or second, independent of quality), verbosity bias (favoring longer responses even when they aren't better), and self-enhancement bias (a model favoring its own outputs over other models' outputs when used to judge a comparison including its own generations) — and proposes specific mitigations for each, including randomizing response order to cancel out position bias and using multiple judge models to reduce self-enhancement effects.</p>
+<h2>Practical Applicability</h2>
+<p>If you need to evaluate open-ended LLM output quality at any meaningful scale — comparing prompt variants, model versions, or fine-tuning checkpoints — LLM-as-judge is the validated, scalable default technique this paper established, and it's directly implemented in this catalog's evaluation tooling (<code>opik</code>, <code>deepeval</code>, and the RAG-specific evaluation approach in <code>ragas-paper</code>/<code>ragas-rag-evaluation</code>) rather than something you need to build from scratch. You must actively apply this paper's own documented bias mitigations rather than assuming a naive "ask GPT-4 to score this" implementation is unbiased: randomize response order to control for position bias, be skeptical of length-correlated quality judgments (verbosity bias), and avoid or specifically account for a model judging its own outputs (self-enhancement bias) — these are not edge cases, they are the paper's own headline caveats, and ignoring them is a common and avoidable evaluation mistake.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The paper is unusually transparent about its own technique's limitations, naming and analyzing position bias, verbosity bias, self-enhancement bias, and limited reasoning ability directly in its own text rather than leaving these to be discovered by later critics — but the paper's own proposed mitigations (position randomization, using multiple judges) reduce rather than eliminate these biases, meaning practitioners must remain vigilant even when following the paper's own recommendations. Subsequent research beyond this paper's own scope has continued to document and analyze these same bias categories in more depth (e.g. work specifically on self-preference bias finding LLM evaluators can recognize and favor their own generations even under conditions designed to obscure authorship) — this is confirmation and extension of the original paper's own documented concerns, not a challenge to its core validating claim (LLM judges achieve high agreement with humans on average). No credible failed-replication challenge to the paper's central 80%+ agreement claim has been identified as of <code>last_reviewed: 2026-07-01</code> — the ongoing research direction is refining bias mitigation, not disputing whether the core technique works.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Chatbot Arena, released alongside this paper, has become an ongoing, continuously operated, large-scale public benchmark rather than a static one-time research artifact — constituting continuous, live validation of the broader human-preference-measurement ecosystem this paper helped establish, at a scale far beyond what a traditional academic reproduction study could achieve. MT-Bench and its associated evaluation code are integrated into the FastChat codebase and widely used as a standard evaluation harness in subsequent model releases and research. Follow-up bias-focused research (including dedicated work on self-preference bias in LLM evaluators) has extended and confirmed this paper's own documented bias concerns in more depth, representing refinement of the original findings rather than a challenge to them.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper does not build on another entry in this catalog's research vertical (it introduces LLM-as-judge largely as a standalone evaluation methodology contribution), but it is the direct methodological foundation for <code>es-2023-ragas</code> (this phase folder), which applies related evaluation principles specifically to RAG pipeline quality, and for this catalog's evaluation tooling more broadly (<code>opik</code>, <code>deepeval</code>, <code>ragas-rag-evaluation</code> project entries all build on LLM-as-judge-style evaluation in some form). Read this entry first before <code>es-2023-ragas</code>, since RAGAS's reference-free metrics build on the general validity of using an LLM to judge quality that this paper establishes.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2306.05685" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2306.05685" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/lm-sys/FastChat" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+<li><a href="https://papers.nips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html" rel="noopener noreferrer nofollow" target="_blank">Venue Proceedings</a></li>
+<li><a href="https://paperswithcode.com/paper/judging-llm-as-a-judge-with-mt-bench-and" rel="noopener noreferrer nofollow" target="_blank">Papers With Code</a></li>
+<li><a href="https://lmarena.ai/" rel="noopener noreferrer nofollow" target="_blank">Key Reproduction / Analysis</a> — Chatbot Arena's live, continuously operated successor platform, an ongoing large-scale real-world validation of the human-preference-measurement approach this paper established</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

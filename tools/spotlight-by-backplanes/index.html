@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotlight by Backplanes · AI Arsenal</title>
+    <meta name="description" content="Understand, improve, and track AI agent sessions with observability tooling" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/spotlight-by-backplanes/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Spotlight by Backplanes · AI Arsenal">
+    <meta property="og:description" content="Understand, improve, and track AI agent sessions with observability tooling">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/spotlight-by-backplanes/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Spotlight by Backplanes · AI Arsenal">
+    <meta name="twitter:description" content="Understand, improve, and track AI agent sessions with observability tooling">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Spotlight by Backplanes · AI Arsenal","description":"Understand, improve, and track AI agent sessions with observability tooling","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/spotlight-by-backplanes/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Spotlight by Backplanes</h1><p class="ssg-lede">Understand, improve, and track AI agent sessions with observability tooling</p><div class="ssg-body"><h2>Overview</h2>
+<p>A closed-source observability tool for understanding and tracking AI agent sessions in production, focused on session-level visibility rather than individual request logs.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The case for Spotlight by Backplanes rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Session-level (not just request-level) agent visibility</li>
+<li>Aimed at production debugging of multi-step agent runs</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Instrumented agent sessions report step-by-step activity to Spotlight's backend, which reconstructs and visualizes the full session for debugging.</p>
+<p>The flow is request to span to aggregate: spans are written asynchronously, so a dashboard can lag the request that produced it, and any sampling or batching setting changes what the aggregate score represents. Data crosses a boundary you do not control on the tracing, monitoring path; under a freemium cost model; with <code>spotlight-by-backplanes</code>, <code>name</code>, <code>spotlight</code>, which makes the failure modes specific: timeouts, exhausted quotas and expired credentials. Decide what your system does in each case before the first request, because a dependency that is slow and one that is absent need different handling.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Open the project page and follow the documented onboarding.
+# https://github.com/search?q=backplanes.ai
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Where it sits</strong>: on the tracing, monitoring leg, which means the decisions that matter are timeout, retry and degraded-mode behaviour, plus an interface boundary so Spotlight by Backplanes can be swapped without touching callers.</li>
+<li><strong>Knowing when it has failed you</strong>: the failure mode to test for is degraded rather than absent, since Spotlight by Backplanes is most likely to be slow or rate-limited in production rather than simply gone.</li>
+<li><strong>Deciding at all</strong>: nothing is catalogued against Spotlight by Backplanes here, so the honest first step is confirming the tracing, monitoring job needs a dedicated tool rather than the simpler approach you already have.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The implementation detail worth reading before adopting Spotlight by Backplanes is specific — instrumented agent sessions report step-by-step activity to Spotlight's backend, which reconstructs and visualizes the full session for debugging — and that is where a capability claim either survives contact with your data or does not.</li>
+<li>No direct sibling is catalogued for Spotlight by Backplanes in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.</li>
+<li>Spotlight by Backplanes is a service call, so its failure surface is timeouts, quotas and key expiry rather than anything you can patch.</li>
+<li>Marked beta, so Spotlight by Backplanes's interface may still move; pin the version you build against rather than tracking latest.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>There is no self-hosted path to Spotlight by Backplanes, so quota and rate-limit changes are the vendor's to make and yours to absorb.</li>
+<li>Documentation for Spotlight by Backplanes describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.</li>
+<li>Spotlight by Backplanes is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: adopt Spotlight by Backplanes as a Python dependency or sidecar service against the <code>tracing, monitoring</code> job.  For evaluation or tracing, emit spans and scores from your own service so a bad generation is traceable back to the prompt, the model and the parameters that produced it, rather than only visible as an aggregate score.</li>
+<li><em>Alternatives</em>: no direct sibling is catalogued in this phase yet, which makes this entry the reference point for the job. Treat that as a gap to check rather than as evidence of uniqueness: the honest comparison is against whatever your team already runs for this job.</li>
+<li><em>Deployment and cost</em>: Confirm which tier you are on before committing: free-tier limits change, and a self-hosted option usually exists if the hosted quota becomes the constraint.</li>
+<li><em>Before production</em>: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/search?q=backplanes.ai" rel="noopener noreferrer nofollow" target="_blank">Spotlight by Backplanes</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Featured in <a href="https://toolradar.com/featured/techpresso" rel="noopener noreferrer nofollow" target="_blank">Techpresso</a>.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API.</em></p>
+</div></article></div>
+  </body>
+</html>

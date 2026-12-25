@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pyannote-audio · AI Arsenal</title>
+    <meta name="description" content="Neural building blocks for speaker diarization: activity detection, change detection, and speaker embeddings" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/pyannote-pyannote-audio/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="pyannote-audio · AI Arsenal">
+    <meta property="og:description" content="Neural building blocks for speaker diarization: activity detection, change detection, and speaker embeddings">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/pyannote-pyannote-audio/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="pyannote-audio · AI Arsenal">
+    <meta name="twitter:description" content="Neural building blocks for speaker diarization: activity detection, change detection, and speaker embeddings">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"pyannote-audio · AI Arsenal","description":"Neural building blocks for speaker diarization: activity detection, change detection, and speaker embeddings","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/pyannote-pyannote-audio/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>pyannote-audio</h1><p class="ssg-lede">Neural building blocks for speaker diarization: activity detection, change detection, and speaker embeddings</p><div class="ssg-body"><h2>Overview</h2>
+<p>pyannote.audio provides pretrained and trainable components rather than only an end-to-end system. The segmentation model produces frame-level, class-wise activity scores for a set of classes, typically speech versus non-speech and optionally overlapped speech, and the pipeline applies powerset post-processing to convert those local scores into temporally consistent speaker-change segments. Speaker embedding models such as ECAPA-TDANN or ResNet-based variants map a variable-length speech turn to a fixed-dimensional vector trained with angular prototypical or cosine losses. Diarization is then the glue: a speaker-change detector segments the audio, embeddings are computed for each turn, agglomerative clustering with a cosine distance threshold groups the turns, and the labels are written back as segments. The library also provides voice-activity detection, overlap detection, and verification models, plus train recipes built on PyTorch Lightning with a documented dependency set, and it works with the Hugging Face Hub for model and pipeline downloads. Version 4 and the 3.1 line introduced the two-stage separation of segmentation and embeddings, which is the design most downstream tools adopted.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring decision is whether transcription alone is enough for your data. For single-speaker audio it is; for anything conversational it is not, because a transcript with no speaker attribution cannot support per-person analytics, evaluation, training data curation, or anything downstream that needs to know who said what. pyannote.audio resolves this at the component level rather than the product level: segmentation, embedding, and clustering are separate models you can train, tune, and swap, which is exactly the granularity a research team needs when clustering hyperparameters are the thing you are studying. That modularity is also why its designs show up in other diarization stacks — the segmentation-embedding-clustering triad is close to a community standard.</p>
+<h2>Architecture</h2>
+<p>The classic pipeline has three stages. First, segmentation: a model — typically a permutation-invariant LSTM or a more recent backbone with a powerset output layer — consumes log-mel spectrogram frames and emits a posterior over a powerset of speaker-change and speech activity classes; a decoding step maps those frame-level powerset posteriors back to speaker-change timestamps, which is what produces the boundaries. Second, embeddings: each detected speech turn is extracted with a small padding margin, passed through an ECAPA-TDANN-style network using squeeze-excitation and multi-layer aggregation to produce an L2-normalised fixed-length vector. Third, clustering: the vectors are agglomeratively clustered with a cosine distance matrix and a threshold, where the threshold is the main knob trading over-segmentation against merging distinct speakers, and agglomerative clustering is chosen because it is deterministic and needs no cluster count. A modern variant of the same design replaces the fixed threshold with end-to-end neural clustering or powerset-based multi-speaker segmentation, which handles overlapping speech more directly. Training is a Lightning module with a weighted cross-entropy loss over the powerset classes, and the preprocessing is standard log-mel filtering with VAD-based voice filtering and optional overlap merging at the turn level.</p>
+<h2>Ecosystem Position</h2>
+<p>pyannote.audio is the reference implementation that most commercial and open diarization stacks borrow from, and it competes with 3D-Speaker, WeSpeaker, and NVIDIA NeMo's diarization collection for the embedding and segmentation pieces. It overlaps with NeMo Speech on diarization specifically, where NeMo is the more production-integrated option and pyannote the more modular research one. Compared with an energy-plus-clustering baseline it is dramatically more accurate on real conversations and dramatically more expensive, and compared with its own end-to-end variant it is easier to debug because the stages are separable. It is not a transcription tool: faster-whisper and whisperx handle the words, and the two compose with this providing the who. Against speaker-verification systems it is a different problem — clustering within a recording rather than matching to an enrolled identity.</p>
+<h2>Getting Started</h2>
+<p>Load the Hub pipeline and diarize a file:</p>
+<pre><code class="language-bash">pip install pyannote.audio
+</code></pre>
+<pre><code class="language-python">import torch
+from pyannote.audio import Pipeline
+
+pipeline = Pipeline.from_pretrained(
+    "pyannote/speaker-diarization-3.1",
+    use_auth_token="&lt;HF token&gt;",
+)
+pipeline.to(torch.device("cuda"))
+
+for turn, _, speaker in pipeline("meeting.wav"):
+    print(f"{turn.start:.1f}s - {turn.end:.1f}s  {speaker}")
+</code></pre>
+<p>For a transcript, pass Whisper word timestamps to the library's diarize and assign_word_speakers utilities so you get who said what rather than only speaker intervals.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Attributing a meeting or call transcript to speakers so analytics, evaluation, or training-data curation has per-person data.</li>
+<li>Segmenting long multi-speaker recordings into speaker turns before fine-tuning a speech model or building a speaker-labelled corpus.</li>
+<li>Studying diarization itself: swapping the clustering threshold, the embedding model, or the overlap handling, with each stage separately trainable.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Modular by design: segmentation, embedding, and clustering are separate models you can train, tune, and replace independently.</li>
+<li>Pretrained Hugging Face pipelines give strong diarization accuracy without training, including overlapped-speech handling.</li>
+<li>ECAPA-style embedding models are the community default for turn-level speaker representation and are widely reused.</li>
+<li>The segmentation-embedding-clustering design is now close to the reference architecture for the whole field.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Most models require accepting a gated licence and authenticating with a Hugging Face token, so this is not a zero-friction install, and the terms need checking for commercial use. The clustering step is fundamentally a heuristic threshold on a distance matrix: it fails on similar voices, short turns, or heavy overlap, and there is no principled way to set that threshold for a new domain. It is also a real-time-factor problem — diarization is far slower than real time on CPU, so processing hours of audio is a GPU job. Version churn around the 3.x to 4.x transition changed the API meaningfully, so older tutorials and code often do not run. And despite being the reference, it is a research codebase: expect to read source rather than docs when something does not behave.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is the diarization entry in content/projects/frameworks, and it pairs directly with the speech entries in content/projects/training-and-alignment: NeMo Speech offers a more integrated diarization path if you are already in that stack, while faster-whisper and whisperx supply the words this supplies the who for. The silero-vad entry in content/projects/inference-engines is the cheap voice-activity gate used to trim audio before either runs, which is a very common pipeline. Its segmentation output is also the input a speaker-attributed corpus needs, so the training entries downstream consume this. Where the domain is not speech, none of this applies and you want the vision or text models instead.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://pyannote.audio" rel="noopener noreferrer nofollow" target="_blank">pyannote.audio documentation</a></li>
+<li><a href="https://github.com/pyannote/pyannote-audio" rel="noopener noreferrer nofollow" target="_blank">pyannote.audio GitHub repository</a></li>
+<li><a href="https://huggingface.co/pyannote/speaker-diarization-3.1" rel="noopener noreferrer nofollow" target="_blank">pyannote diarization models on Hugging Face</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (10,598 stars, last commit 2026-09-24, license MIT, verified via GitHub API on 2026-09-28)</em></p>
+</div></article></div>
+  </body>
+</html>

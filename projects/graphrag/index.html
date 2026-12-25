@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GraphRAG · AI Arsenal</title>
+    <meta name="description" content="Microsoft's knowledge-graph RAG — LLM-extracted entity graphs with hierarchical community summaries that answer global questions vector RAG can't" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/graphrag/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="GraphRAG · AI Arsenal">
+    <meta property="og:description" content="Microsoft's knowledge-graph RAG — LLM-extracted entity graphs with hierarchical community summaries that answer global questions vector RAG can't">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/graphrag/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="GraphRAG · AI Arsenal">
+    <meta name="twitter:description" content="Microsoft's knowledge-graph RAG — LLM-extracted entity graphs with hierarchical community summaries that answer global questions vector RAG can't">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GraphRAG · AI Arsenal","description":"Microsoft's knowledge-graph RAG — LLM-extracted entity graphs with hierarchical community summaries that answer global questions vector RAG can't","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/graphrag/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>GraphRAG</h1><p class="ssg-lede">Microsoft's knowledge-graph RAG — LLM-extracted entity graphs with hierarchical community summaries that answer global questions vector RAG can't</p><div class="ssg-body"><h2>Overview</h2>
+<p>GraphRAG replaces "embed chunks, retrieve top-k" with an LLM-built knowledge graph: an indexing pipeline extracts entities and relationships from the corpus, clusters the graph into hierarchical communities (Leiden), and pre-summarizes each community. Queries then run in two modes — local (entity-neighborhood retrieval) and global (map-reduce over community summaries) — the latter answering whole-corpus questions that no top-k chunk set can represent.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Vector RAG's best-known structural failure is the global question — "summarize the key tensions across these 10,000 documents" has no answer in any 5 chunks. GraphRAG is the pattern-defining, Microsoft-backed, paper-grounded response to that failure, and the entry every team evaluating graph-augmented retrieval starts from. It's here as both a usable pipeline and the reference architecture for the graph-RAG design space.</p>
+<h2>Architecture</h2>
+<p>Batch indexing pipeline: text units → LLM entity/relation extraction → graph assembly → Leiden community detection → per-community LLM summarization at multiple hierarchy levels, all persisted as parquet tables. Query side: local search combines entity neighborhoods with associated text units; global search map-reduces over community summaries at a chosen level; DRIFT search blends both. Every stage is prompt-configurable.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: an LLM provider (indexing is LLM-call-heavy) and optional vector store for entity embeddings. Competing/adjacent: LightRAG and nano-graphrag (cheaper reimplementations), Neo4j-centric GraphRAG stacks, and plain hybrid retrieval when questions are local. Complementary: standard vector RAG — production deployments typically route global questions to GraphRAG and factoid questions to vector search.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install graphrag
+graphrag init --root ./myproject
+graphrag index --root ./myproject
+graphrag query --root ./myproject --method global "What are the top themes?"
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: sensemaking over a large entity-rich corpus (investigative documents, research literature, incident reports) where the questions are thematic and relational, not factoid</li>
+<li><strong>Scenario</strong>: studying the graph-RAG design space — the pipeline is the cleanest full reference implementation of extraction → communities → hierarchical summarization</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Solves the global-question failure mode of vector RAG by mechanism (community summaries), not by longer context — validated in the accompanying paper's evaluations</li>
+<li>Microsoft-backed with a real paper, active maintenance, and a fully inspectable pipeline (parquet artifacts at every stage)</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Indexing cost is the adoption killer: every text unit passes through LLM extraction and summarization — often 10–100× the cost of embedding the same corpus</li>
+<li>Fast-changing corpora fit poorly (incremental update support is limited); and for local/factoid queries it adds cost without quality gain over tuned vector retrieval</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>The advanced-RAG counterpoint to the chunking/embedding decision guides in <a href="../../architectures/data-strategy/_index.md" rel="noopener noreferrer nofollow" target="_blank">architectures/data-strategy</a>; pairs conceptually with <code>liu-2023-lost-in-the-middle</code> (research) on why stuffing more chunks doesn't answer global questions.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/microsoft/graphrag" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://microsoft.github.io/graphrag/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://arxiv.org/abs/2404.16130" rel="noopener noreferrer nofollow" target="_blank">Paper</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

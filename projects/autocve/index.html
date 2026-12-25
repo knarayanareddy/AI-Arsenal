@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoCVE · AI Arsenal</title>
+    <meta name="description" content="A multi-agent platform that audits source code for reportable vulnerabilities and produces CVE-ready findings with reproduction steps" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/autocve/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AutoCVE · AI Arsenal">
+    <meta property="og:description" content="A multi-agent platform that audits source code for reportable vulnerabilities and produces CVE-ready findings with reproduction steps">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/autocve/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AutoCVE · AI Arsenal">
+    <meta name="twitter:description" content="A multi-agent platform that audits source code for reportable vulnerabilities and produces CVE-ready findings with reproduction steps">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AutoCVE · AI Arsenal","description":"A multi-agent platform that audits source code for reportable vulnerabilities and produces CVE-ready findings with reproduction steps","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/autocve/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AutoCVE</h1><p class="ssg-lede">A multi-agent platform that audits source code for reportable vulnerabilities and produces CVE-ready findings with reproduction steps</p><div class="ssg-body"><h2>Overview</h2>
+<p>AutoCVE automates the path from selecting a target project to importing its repository, creating an audit task, running agents to find vulnerabilities, and generating a CVE application report that a human copies and submits. The Orchestrator dispatches five roles: Recon for information collection, Scan for tool-driven scanning, Triage for false-positive filtering, Finding for deep source-level analysis aimed at high-value and zero-day issues, and Verification for dynamic proof, merging into a finalize step. Three audit modes change which agents run - enhanced scan is Scan to Triage, intelligent audit runs Finding alone, and comprehensive audit combines both paths. The Finding Agent is the CVE-specific core, using a ReAct loop, dedicated tools, nudge-based course correction, and a structured FinalizeFinding termination that produces something meeting disclosure bar.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The recurring problem in vulnerability research is that tool output is mostly noise: a static scanner flags hundreds of candidates and a researcher has to triage them by hand before any real bug emerges. Splitting the pipeline so Triage filters before Finding spends model budget turns a token-expensive deep search into something you can actually run across many projects. Standardizing termination on a structured finding object also makes results machine-readable, which is what allows deduplication across audits and the claim of tens of CVEs already produced from a limited project set.</p>
+<h2>Architecture</h2>
+<p>The stack is FastAPI on the backend with a React frontend, Python 3.11 or newer, and PostgreSQL 15, deployed via Docker Compose with the frontend on port 3000, the API on 8000 with Swagger at /docs, and Adminer on 8080. The Orchestrator holds a directed graph: Recon fans out to both Scan and Finding, Scan flows to Triage, Triage and Finding both converge on Verification, and Verification merges into finalize. Audit sessions persist the full execution path - activity log, agent tree, tool invocations, stage progress, preliminary report, and the session itself - which is what makes interactive follow-up queries about a result possible. Findings are submitted through tools, deduplicated, and stored as structured records; per-agent Skills are configurable to extend capability boundaries.</p>
+<h2>Ecosystem Position</h2>
+<p>AutoCVE overlaps with Semgrep, CodeQL, and Snyk as static analysis, adding an agent layer that explains and filters their output rather than replacing their rule engines. It competes with commercial vulnerability-research platforms that sell curated zero-day pipelines, and compared with a plain coding agent pointed at a repository, the difference is the orchestrator graph and the structured finding contract. Unlike AutoPentest-style fuzzing harnesses that drive binaries blindly, this works from source reading plus targeted tool calls. Its LangGraph-shaped agent graph resembles the orchestration patterns in content/projects/frameworks, its dependency and advisory metadata lookups overlap with the vulnerability-intelligence feeds in content/projects/data-and-retrieval, and its model calls sit above whatever backend content/projects/inference-engines serves.</p>
+<h2>Getting Started</h2>
+<p>The README documents a one-line deployment that fetches a pinned compose file, plus a source path for local development. Python 3.11+ and Docker are required.</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/larlarua/AutoCVE/v1.0.5/docker-compose.prod.yml | docker compose -f - up -d
+# or from source
+git clone https://github.com/larlarua/AutoCVE.git &amp;&amp; cd AutoCVE &amp;&amp; docker compose up -d --build
+</code></pre>
+<p>Open http://localhost:3000, configure a model, import a project, then create an audit task and watch the agent tree execute.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Run a CVE research cycle: pick an open-source project, run comprehensive audit, and receive deduplicated findings that already include evidence and reproduction steps.</li>
+<li>Cut triage labor: run enhanced scan so the Scan and Triage agents filter a scanner's candidates before a human reads anything.</li>
+<li>Investigate interactively: after an audit, ask follow-up questions in the session context to expand the attack chain, add evidence, or improve reproduction steps.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Five-agent orchestrator with explicit fan-out and fan-in, so expensive deep analysis only runs on findings that survived filtering.</li>
+<li>Three selectable audit modes let you trade breadth against depth per project instead of running one fixed pipeline.</li>
+<li>Structured FinalizeFinding termination produces schema-shaped output, which is what makes deduplication and report generation possible at all.</li>
+<li>Full execution trace - agent tree, tool calls, stage progress - is persisted per session for post-hoc review.</li>
+</ul>
+<h2>Limitations</h2>
+<p>AGPL-3.0 is the binding constraint for any team that wants to expose this over a network; the copyleft reaches modifications, not just internal use. Model cost scales with the number of projects because Finding-agent sessions are long, and there is no cost ceiling documented. Claimed CVE counts are the maintainer's own and carry no independent verification, so treat the badge as marketing rather than a benchmark. The pipeline also assumes it can run analysis tooling against imported code, which makes untrusted-repository use a genuine risk. Output quality is bounded by whatever model you configure, and false-negative rates for subtle logic bugs are unknown.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This benchmark-and-eval-phase entry audits software rather than models, but it sits in the same verification family as the catalog's evaluation tooling. The agent graph borrows orchestration patterns from content/projects/frameworks, the vulnerability metadata it filters resembles the CVE and advisory feeds catalogued in content/projects/data-and-retrieval, and its severity calls depend on model quality served through content/projects/inference-engines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/larlarua/AutoCVE" rel="noopener noreferrer nofollow" target="_blank">Repository</a></li>
+<li><a href="https://github.com/larlarua/AutoCVE/blob/main/docs/ARCHITECTURE_DESIGN.md" rel="noopener noreferrer nofollow" target="_blank">Architecture design document</a></li>
+<li><a href="https://github.com/larlarua/AutoCVE/blob/main/docs/USER_GUIDE.md" rel="noopener noreferrer nofollow" target="_blank">User guide</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

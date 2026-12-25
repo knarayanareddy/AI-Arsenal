@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI-TARS Desktop · AI Arsenal</title>
+    <meta name="description" content="ByteDance multimodal agent stack shipping an MCP-based CLI and a native GUI agent for desktop control" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/ui-tars-desktop/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="UI-TARS Desktop · AI Arsenal">
+    <meta property="og:description" content="ByteDance multimodal agent stack shipping an MCP-based CLI and a native GUI agent for desktop control">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/ui-tars-desktop/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="UI-TARS Desktop · AI Arsenal">
+    <meta name="twitter:description" content="ByteDance multimodal agent stack shipping an MCP-based CLI and a native GUI agent for desktop control">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"UI-TARS Desktop · AI Arsenal","description":"ByteDance multimodal agent stack shipping an MCP-based CLI and a native GUI agent for desktop control","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/ui-tars-desktop/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>UI-TARS Desktop</h1><p class="ssg-lede">ByteDance multimodal agent stack shipping an MCP-based CLI and a native GUI agent for desktop control</p><div class="ssg-body"><h2>Overview</h2>
+<p>TARS is a multimodal agent stack that ships two projects. Agent TARS is the general stack: a CLI and a Web UI that bring GUI agent capability and vision into a terminal, a computer, a browser or a product, with both headful Web UI and headless server execution. UI-TARS Desktop is the native desktop application, driven by the UI-TARS model and the Seed-1.5-VL/1.6 series, shipping local and remote computer operators plus a browser operator. The architecture detail worth knowing is the hybrid browser agent, which can control a browser using visual grounding, the DOM, or a hybrid strategy, and the protocol-driven Event Stream that drives both context engineering and the agent UI. The kernel is built on MCP, and MCP servers can be mounted to connect real tools.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>The decision it addresses is where visual grounding belongs in your stack. Most agent tooling either works purely in a browser via the DOM or is a desktop robot; for anything that has no API - a native settings panel, a proprietary client, a CAD tool - you need a model that can look at a screenshot and decide where to click. Putting that behind an Event Stream protocol means the same grounded decisions can feed a CLI, a web UI, or a product, and MCP means the tools around it are the ones your agent ecosystem already has. The trade is cost and control: a screenshot per step is more tokens and more latency than a DOM query, and the desktop path requires an unusual permission grant.</p>
+<h2>Architecture</h2>
+<p>The kernel is MCP, so tool servers mount into the agent rather than being coded into it, and the Event Stream is the protocol that carries tool results, shell output and multi-file structured display to both the context assembler and the UI - the v0.3.0 CLI notes name the Event Stream Viewer for tracing data flow. Model invocation is provider-configured on the command line, with the README showing Volcengine Doubao vision-thinking models and Anthropic Claude as examples. UI-TARS Desktop wraps the same grounding model in a desktop application with local or remote computer operators and a browser operator, so a remote machine can be driven without the desktop binary being co-located. The v0.3.0 release also added AIO agent Sandbox support as an isolated all-in-one tool execution environment.</p>
+<h2>Ecosystem Position</h2>
+<p>Agent TARS competes with the browser-driving agents in the same set - stagehand and browser-use - but is broader in surface, since it covers the terminal, the desktop and the browser rather than the browser alone. It overlaps with Midscene.js, which the README cross-links as the browser-side counterpart, and differs in that Midscene is a web-automation SDK while this is an agent stack with a kernel. Compared with Open-AutoGLM, which is scoped to phone screens over ADB, TARS targets desktop and browser. It complements rather than replaces the vision models in content/projects/model-layer, and the MCP tooling in content/tools/developer-experience is what you mount for capabilities beyond the screen.</p>
+<h2>Getting Started</h2>
+<p>The CLI installs with npx or globally, and Node 22 or newer is required for the global path:</p>
+<pre><code class="language-bash">npx @agent-tars/cli@latest
+</code></pre>
+<pre><code class="language-bash">npm install @agent-tars/cli@latest -g
+agent-tars --provider anthropic --model claude-3-7-sonnet-latest --apiKey your-api-key
+</code></pre>
+<p>The desktop application is a separate download with its own quick-start, and the model weights are on Hugging Face and ModelScope.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li>Native desktop automation: configure an application that has no API and let the model read the screen, then issue precise mouse and keyboard control.</li>
+<li>Hybrid browser work: choose DOM-based control for stable pages and visual grounding for canvas or image-heavy ones, mixing the two per step.</li>
+<li>Remote operation: drive a machine you are not sitting at through the remote computer or browser operator, with no configuration required per the v0.2.0 notes.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Covers terminal, desktop and browser in one stack, with a native desktop application rather than browser-only scope.</li>
+<li>Hybrid browser control lets you take the cheaper, more precise DOM path where it exists and fall back to vision where it does not.</li>
+<li>MCP kernel means real tools mount in rather than being reimplemented per surface.</li>
+<li>Apache-2.0, with UI-TARS model weights published on Hugging Face and ModelScope for self-hosting the grounding model.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Release discipline is the weak point: the timeline runs through Agent TARS Beta and CLI v0.3.0 with dated announcements, which means pre-1.0 semantics and a tool surface that can move. A screenshot-per-step loop is materially more expensive in tokens and latency than a DOM-driven automation, and the grounding accuracy is a property of whichever model you configure. The desktop operator needs broad mouse and keyboard permissions on the machine it drives, which is a real security decision for a production workstation. The two products in the repository are versioned independently, so pinning the CLI does not pin the desktop app.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This is an agent-systems phase entry and the multimodal counterpart to stagehand, which does browser work without a vision model. Compare it against the phone-scoped Open-AutoGLM in the same folder, and against the frameworks in content/projects/frameworks if you are assembling a stack rather than adopting a stack. The vision models it depends on live in content/projects/model-layer, the MCP servers it mounts come from content/tools/developer-experience, and the inference path it calls is any provider endpoint such as those served by vLLM in content/projects/inference-engines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/bytedance/UI-TARS-desktop" rel="noopener noreferrer nofollow" target="_blank">GitHub - bytedance/UI-TARS-desktop</a></li>
+<li><a href="https://agent-tars.com" rel="noopener noreferrer nofollow" target="_blank">Agent TARS docs and site</a></li>
+<li><a href="https://arxiv.org/abs/2501.12326" rel="noopener noreferrer nofollow" target="_blank">UI-TARS paper - arXiv 2501.12326</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

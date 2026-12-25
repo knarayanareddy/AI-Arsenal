@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freefall · AI Arsenal</title>
+    <meta name="description" content="Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/freefall/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Freefall · AI Arsenal">
+    <meta property="og:description" content="Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/freefall/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Freefall · AI Arsenal">
+    <meta name="twitter:description" content="Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Freefall · AI Arsenal","description":"Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/freefall/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Freefall</h1><p class="ssg-lede">Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model</p><div class="ssg-body"><h2>Overview</h2>
+<p>Freefall is a local voice-and-screen agent for macOS, with Windows and Linux described as previews. It streams the display and microphone input, starts taking actions while the user is still speaking, and splits fast judgments from slower planning so a small decision model can keep latency down while a frontier model plans. It can call OpenAI, Anthropic, Google Gemini, OpenRouter, or a locally hosted model and exposes an MCP entry point for other agents.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is a concrete open-source implementation of real-time multimodal computer use, combining audio, screen capture, and input actions in one loop.</li>
+<li>The two-model split is an explicit latency design choice: a fast local or cheap model decides quick actions while a larger model handles planning.</li>
+<li>Running against local models plus a local-first voice path gives teams a way to test sensitive desktop workflows without sending everything to a hosted API.</li>
+</ul>
+<h2>Architecture</h2>
+<p>A Python runtime captures screen frames and voice audio, feeds them to a model router, and dispatches mouse or keyboard actions through an operating-system input layer. The README separates a fast decision path from the planning model and documents local speech-model installation through a whisper.cpp build; an MCP mode lets another agent ask Freefall to act on the desktop. Because the agent controls a live desktop session, the operating-system permission grants for screen recording, accessibility, and input monitoring are part of the runtime boundary.</p>
+<h2>Ecosystem Position</h2>
+<p>Freefall overlaps computer-use agents such as Agent S and desktop-control CLIs such as Agent Desktop, but its distinguishing axis is bidirectional voice plus screen streaming rather than a scripted click loop. It is not an alternative to browser-only agents such as Agent Browser; those return accessibility trees to a text loop, whereas Freefall accepts spoken intent and watches pixels. Compared with hosted voice assistants, it lets users choose a local model and keep more of the processing on the machine.</p>
+<h2>Getting Started</h2>
+<p>Install from the release page or clone the repository and install the Python package with the voice extra, then download a speech model from the app settings or CLI. Grant macOS screen and microphone permissions, choose a provider or local model, and start in text mode before enabling live voice. The README documents official download locations and warns about look-alike domains.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Hands-free desktop work</strong>: speak a request while looking at the screen and let the agent click or type through the visible interface with quick confirmation.</li>
+<li><strong>Local-model evaluation</strong>: point the agent at a local model for sensitive desktop material and compare task success against a hosted provider.</li>
+<li><strong>Agent-to-desktop bridge</strong>: call Freefall through MCP when another agent needs a voice or screen operator on a macOS host.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Real-time voice and screen input are first-class, with a documented fast-decision model split.</li>
+<li>Provider flexibility includes local models and multiple hosted vendors.</li>
+<li>Open MIT implementation with a macOS app, CLI, MCP mode, and benchmark-style latency notes in the README.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The project is macOS-first; Windows and Linux are previews, and the README notes the security surface of downloading an app that controls the desktop.</li>
+<li>Voice and screen agents are hard to evaluate reproducibly: microphone quality, display state, and permission prompts vary by machine, so the README's latency and success claims need local verification.</li>
+<li>A desktop agent with input and screen permissions can read private data and trigger irreversible actions; use approval gates and a dedicated test account, and do not treat the fast decision model as a security control.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Freefall belongs in the agent-systems phase beside other computer-use agents and browser-automation CLIs. It is the voice-first counterpart to Agent Browser and Agent Desktop and a peer to Agent S; pick it when spoken interaction and screen streaming matter more than deterministic accessibility-tree automation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/walidboulanouar/freefall" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://freefall.run" rel="noopener noreferrer nofollow" target="_blank">Freefall website</a></li>
+<li><a href="https://github.com/walidboulanouar/freefall/releases" rel="noopener noreferrer nofollow" target="_blank">Release downloads</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

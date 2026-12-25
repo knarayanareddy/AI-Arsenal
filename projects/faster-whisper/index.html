@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>faster-whisper · AI Arsenal</title>
+    <meta name="description" content="Whisper reimplemented on CTranslate2 — up to 4x faster transcription than openai/whisper at equal accuracy, with int8 quantization for CPU and modest GPUs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta property="og:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Encyclopedia of AI Engineering" />
+    <meta name="twitter:description" content="A schema-first, machine-readable encyclopedia for practical AI engineering tools, projects, research papers, and architecture decision trees." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-gb77F9cJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoT9-Xh.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/faster-whisper/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="faster-whisper · AI Arsenal">
+    <meta property="og:description" content="Whisper reimplemented on CTranslate2 — up to 4x faster transcription than openai/whisper at equal accuracy, with int8 quantization for CPU and modest GPUs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/faster-whisper/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="faster-whisper · AI Arsenal">
+    <meta name="twitter:description" content="Whisper reimplemented on CTranslate2 — up to 4x faster transcription than openai/whisper at equal accuracy, with int8 quantization for CPU and modest GPUs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"faster-whisper · AI Arsenal","description":"Whisper reimplemented on CTranslate2 — up to 4x faster transcription than openai/whisper at equal accuracy, with int8 quantization for CPU and modest GPUs","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/faster-whisper/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>faster-whisper</h1><p class="ssg-lede">Whisper reimplemented on CTranslate2 — up to 4x faster transcription than openai/whisper at equal accuracy, with int8 quantization for CPU and modest GPUs</p><div class="ssg-body"><h2>Overview</h2>
+<p>faster-whisper runs OpenAI's Whisper models on CTranslate2, a C++ inference engine for transformers with fused kernels, layer caching, and weight quantization. Same checkpoints, same outputs — around 4× the speed of the reference implementation at float16, with int8 modes that make large-v3 practical on CPUs and small GPUs. It is the engine most of the speech ecosystem quietly runs on.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Whisper made open speech recognition good; faster-whisper made it economical. When transcription cost or latency is the constraint, swapping the reference implementation for faster-whisper is the highest-leverage single change available — a drop-in with no accuracy trade. Its role as the substrate for downstream speech tooling (WhisperX and most self-hosted STT servers) makes it infrastructure, not merely an optimization.</p>
+<h2>Architecture</h2>
+<p>Whisper weights converted to CTranslate2 format; inference through CTranslate2's optimized encoder-decoder runtime (fused attention kernels, KV caching, dynamic batching) with float16/int8_float16/int8 compute types; Python API mirroring common Whisper usage plus a BatchedInferencePipeline for throughput workloads; built-in Silero VAD filtering to skip non-speech.</p>
+<h2>Ecosystem Position</h2>
+<p>Upstream: Whisper model family (including distil-whisper and large-v3-turbo conversions), CTranslate2. Downstream: <code>whisperx</code> (alignment/diarization layer), speech-to-text server projects, and countless embedded transcription features. It competes with whisper.cpp (C/C++, edge-focused) and hosted STT APIs on the buy side.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-python">from faster_whisper import WhisperModel
+
+model = WhisperModel("large-v3", device="cuda", compute_type="float16")
+segments, info = model.transcribe("audio.mp3", vad_filter=True)
+for s in segments:
+    print(f"[{s.start:.2f} -&gt; {s.end:.2f}] {s.text}")
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Scenario</strong>: production transcription pipelines (meetings, podcasts, call centers) where GPU cost per audio-hour is the metric — 4x throughput is a 4x cost cut</li>
+<li><strong>Scenario</strong>: local/on-prem transcription on modest hardware — int8 large-v3 on CPU or an 8GB GPU, keeping audio data on-device</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>~4x faster than openai/whisper at equal accuracy, with quantization options that reference Whisper lacks — verified repeatedly by the project's benchmarks and community measurements</li>
+<li>Boring in the best way: MIT, SYSTRAN-maintained, API-stable, and battle-tested as the base layer of the open speech stack</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Inherits Whisper's architectural limits: 30-second windowing, hallucination on silence/noise (mitigated but not solved by VAD), and no native diarization or precise word timing</li>
+<li>Slower release cadence (last push 2025-11) — fine for a mature runtime, but new Whisper-family variants can take time to land</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>The inference-engine layer of the open speech stack — <code>whisperx</code> builds directly on it for alignment and diarization; contrast with hosted STT covered in voice-audio tooling. The quantization trade-offs discussed in <a href="../../tips-and-tricks/_index.md" rel="noopener noreferrer nofollow" target="_blank">tips-and-tricks</a> apply directly to its compute-type choices.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/SYSTRAN/faster-whisper" rel="noopener noreferrer nofollow" target="_blank">GitHub</a></li>
+<li><a href="https://github.com/OpenNMT/CTranslate2" rel="noopener noreferrer nofollow" target="_blank">CTranslate2</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>
