@@ -27,16 +27,16 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
+- [Arcade](./arcade-ai.md)
+- [Hatchet](./hatchet.md)
+- [Inngest](./inngest.md)
+- [Pipedream Connect](./pipedream-connect.md)
+- [Scalekit AgentKit](./scalekit.md)
+- [Trigger.dev](./trigger-dev.md)
+- [Windmill](./windmill.md)
+- [Zapier MCP](./zapier-mcp.md)
 - [Orkas](./orkas.md)
 - [ante](./ante.md)
-- [AnythingLLM](./anything-llm-tool.md)
-- [LlamaIndex](./llama-index.md)
-- [serviette](./serviette.md)
-- [awesome-llm-agents](./awesome-llm-agents.md)
-- [any-llm](./any-llm.md)
-- [Nod](./nod.md)
-- [ZenML](./zenml.md)
-- [agenticSeek](./agenticseek-tool.md)
 
 ### Most Popular
 
@@ -56,6 +56,7 @@ _No star-tracked entries yet._
 - [any-agent](./any-agent.md) — Mozilla AI's thin adapter layer that runs one agent interface across six different agent frameworks
 - [any-llm](./any-llm.md) — Communicate with an LLM provider using a single interface
 - [AnythingLLM](./anything-llm-tool.md) — Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience
+- [Arcade](./arcade-ai.md) — Actions runtime that handles user OAuth and policy checks so AI agents can call thousands of app tools safely
 - [Atomic Agent](./atomic-agent-tool.md) — Local-first, TypeScript-based AI agent framework designed to execute browser automation, CLI tasks, and tool calls locally using llama.cpp and open-weight mode…
 - [AutoGPT](./autogpt-tool.md) — An open-source platform and framework for building, benchmarking, and executing autonomous AI agents capable of long-horizon task decomposition and tool usage
 - [awesome-llm-agents](./awesome-llm-agents.md) — A curated reference directory of Autonomous LLM Agent frameworks, multi-agent systems, memory architectures, and tooling
@@ -74,7 +75,9 @@ _No star-tracked entries yet._
 - [GenAI Agents Repository](./genai-agents.md) — Comprehensive reference repository featuring over 50 educational Jupyter Notebooks and executable implementations of multi-agent architectures, RAG pipelines,…
 - [Firebase Genkit](./genkit-tool.md) — Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - [Harness SDK](./harness-sdk.md) — Dual-language SDK for stateful agent harnesses with MCP tooling and multi-cloud model failover
+- [Hatchet](./hatchet.md) — Open-source task queue and workflow engine for long-running background jobs and AI workflows
 - [Haystack](./haystack-tool.md) — Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with ex…
+- [Inngest](./inngest.md) — Event-driven durable workflow platform and SDKs for background jobs, AI agents and scheduled tasks
 - [Koog](./koog.md) — JetBrains Koog is a Kotlin Multiplatform framework designed for building predictable, fault-tolerant, and cross-platform AI agents across backend servers, mobi…
 - [LangChain](./langchain-tool.md) — Framework for building context-aware, reasoning applications with unified provider abstractions and composable graph execution
 - [Langflow](./langflow.md) — Python visual builder for agent and RAG workflows that also serves them as REST endpoints and MCP servers
@@ -99,6 +102,7 @@ _No star-tracked entries yet._
 - [OrchestraML](./orchestraml.md) — Automate end-to-end ML workflows from data prep to deployment using AI agents
 - [Orkas](./orkas.md) — MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations
 - [PageIndex](./pageindex-tool.md) — A document indexing framework that replaces vector embedding similarity searches with hierarchical, tree-structured reasoning indices for LLM-driven document r…
+- [Pipedream Connect](./pipedream-connect.md) — Embedded integration layer that manages user OAuth and lets AI products call thousands of app APIs
 - [PraisonAI](./praisonai-tool.md) — Open-source, privacy-first Python AI agent framework designed for local, air-gapped, and multi-agent enterprise deployments
 - [Prefect](./prefect.md) — Python workflow framework where @flow and @task decorators add scheduling, caching and retries to plain scripts
 - [Prompt flow (Microsoft)](./promptflow.md) — Microsoft's LLM app development suite — build flows as executable DAGs with a visual trace UI, batch-evaluate them, and deploy the same flow to Azure ML
@@ -107,11 +111,15 @@ _No star-tracked entries yet._
 - [REEF](./reef.md) — Continual-learning infrastructure that turns live agent trajectories into reinforcement-learning updates
 - [rowboat](./rowboat.md) — AI coworker platform and multi-agent framework featuring persistent memory, tool orchestration, and human-in-the-loop collaboration workflows
 - [RubyLLM](./ruby-llm.md) — Idiomatic Ruby client for multi-provider chat, tool calling, structured output and embeddings
+- [Scalekit AgentKit](./scalekit.md) — Hosted OAuth and tool-calling layer that lets agents act on per-user SaaS accounts through SDKs or MCP
 - [SeaTicket](./seaticket.md) — Unify and resolve customer-support issues with autonomous AI agents
 - [serviette](./serviette.md) — A no-code RAG engine built on Pathway that keeps vector indices in sync with streaming documents across 8 vector databases
 - [Strands Agents SDK](./strands-agents.md) — Model-driven agent SDK in Python and TypeScript that runs in your process with lifecycle limits, hooks, memory and tracing built in
 - [Temporal](./temporal.md) — Durable execution server that replays workflow history so long-running processes survive crashes
+- [Trigger.dev](./trigger-dev.md) — Durable background task runtime for long-running AI agents and workflows with queues, retries and tracing
 - [txtai](./txtai-tool.md) — All-in-one embeddings database, vector search engine, and LLM orchestration framework built on top of Hugging Face Transformers and native vector backends
 - [VoltAgent](./voltagent.md) — AI Agent Engineering Platform built on an open-source TypeScript framework providing multi-agent orchestration, LLM observability, Model Context Protocol (MCP)…
+- [Windmill](./windmill.md) — Open-source workflow and agent platform that turns scripts into APIs, flows and scheduled jobs
+- [Zapier MCP](./zapier-mcp.md) — Connects AI agents to 10,000+ apps through Zapier with managed OAuth and task-based billing
 - [ZenML](./zenml.md) — ZenML is an open-source, extensible MLOps framework that decouples machine learning workflow code from underlying execution infrastructure, data stores, and tr…
 - [Zep](./zep.md) — Zep Cloud's examples and integration packages for temporal knowledge-graph agent memory, with the OSS engine in Graphiti

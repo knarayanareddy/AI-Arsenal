@@ -6,14 +6,14 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [cost usage](./cost-usage/) | 2 entries | 2026-12-14 |
-| [dashboards](./dashboards/) | 0 entries | 2026-12-14 |
-| [evaluation quality](./evaluation-quality/) | 3 entries | 2026-12-14 |
-| [incident response](./incident-response/) | 2 entries | 2026-12-14 |
-| [instrumentation](./instrumentation/) | 3 entries | 2026-12-14 |
-| [monitoring alerting](./monitoring-alerting/) | 3 entries | 2026-12-14 |
-| [privacy governance](./privacy-governance/) | 1 entries | 2026-12-14 |
-| [tracing](./tracing/) | 2 entries | 2026-12-14 |
+| [cost usage](./cost-usage/) | 2 entries | 2026-12-25 |
+| [dashboards](./dashboards/) | 0 entries | 2026-12-25 |
+| [evaluation quality](./evaluation-quality/) | 3 entries | 2026-12-25 |
+| [incident response](./incident-response/) | 2 entries | 2026-12-25 |
+| [instrumentation](./instrumentation/) | 3 entries | 2026-12-25 |
+| [monitoring alerting](./monitoring-alerting/) | 3 entries | 2026-12-25 |
+| [privacy governance](./privacy-governance/) | 1 entries | 2026-12-25 |
+| [tracing](./tracing/) | 2 entries | 2026-12-25 |
 
 ## Recently Added
 

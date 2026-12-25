@@ -132,10 +132,13 @@ This table is exhaustive for tools tagged with job = data-labeling.
 |---|---|---|---|---|---|---|---|
 | [Airbyte](../data-ingestion/airbyte.md) | data ingestion | open-source | Yes | Yes | Yes | java, python | solid-choice |
 | [Hugging Face AI Sheets](../data-ingestion/aisheets.md) | data ingestion | open-source | Yes | Yes | Yes | typescript | watching |
+| [Apify](../data-ingestion/apify.md) | data ingestion | freemium | Yes | No | No | polyglot | solid-choice |
 | [Argilla](../data-ingestion/argilla.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [dlt](../data-ingestion/dlt.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| [Extend](../data-ingestion/extend-ai.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Label Studio](../data-ingestion/label-studio.md) | data ingestion | freemium | Yes | Yes | Yes | python | recommended |
 | [MarkItDown](../data-ingestion/markitdown.md) | data ingestion | open-source | Yes | Yes | Yes | python | solid-choice |
+| [MCP Console](../data-ingestion/mcp-console.md) | data ingestion | open-source | Yes | Yes | Yes | rust | watching |
 | [MinerU](../data-ingestion/mineru.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [Nomic Atlas](../data-ingestion/nomic-atlas.md) | data ingestion | usage-based | Yes | No | No | python | solid-choice |
 | [olmOCR](../data-ingestion/olmocr.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |

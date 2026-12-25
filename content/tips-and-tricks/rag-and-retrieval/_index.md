@@ -28,16 +28,16 @@ Choosing between naive RAG and agentic RAG, or designing a new retrieval archite
 
 ### Recently Added
 
+- [Chunk by Document Structure So Clauses Keep Their Exceptions](./chunk-by-document-structure-so-clauses-keep-their-exceptions.md)
+- [Chunk Code by Symbol Boundaries and Keep the Repository Path](./chunk-code-by-symbol-boundaries-and-repo-path.md)
+- [Drop Stale Chunks and Re-Embed Changed Sources](./drop-stale-chunks-and-re-embed-changed-sources.md)
+- [Report Citation Precision and Coverage in RAG Evals](./include-citation-precision-and-coverage-in-rag-evals.md)
+- [Keep Table Headers and Row Context Inside Every Table Chunk](./keep-table-headers-and-row-context-in-chunks.md)
+- [Store ACL and Tenant Metadata on Every Chunk](./store-acl-and-tenant-metadata-on-every-chunk.md)
+- [Test RAG Filters and Unanswerable Queries as Part of Eval](./test-rag-filters-and-unanswerable-queries-as-part-of-eval.md)
+- [Version the Embedding Model With Every Index](./version-the-embedding-model-with-every-index.md)
 - [Cache Embeddings Keyed by a Content Hash](./cache-embeddings-keyed-by-content-hash.md)
 - [Deduplicate Near-Duplicate Chunks Before Indexing](./deduplicate-near-duplicate-chunks-before-indexing.md)
-- [Drop Low-Similarity Chunks With a Score Threshold](./drop-low-similarity-chunks-with-a-score-threshold.md)
-- [Instruct the Model to Answer Only From Retrieved Context, With a No-Answer Escape Hatch](./instruct-the-model-to-answer-only-from-retrieved-context.md)
-- [Match the Vector Distance Metric to Your Embedding Model](./match-the-distance-metric-to-your-embedding-model.md)
-- [Prepend the Document Title and Section Heading to Each Chunk](./prepend-document-title-and-section-to-each-chunk.md)
-- [Add Hybrid Search for Exact-Match Terms](./add-hybrid-search-for-exact-terms.md)
-- [Add a Reranker Only After First-Stage Recall Is Acceptable](./add-reranking-after-recall-is-acceptable.md)
-- [Classify Multi-Hop Questions Before Relying on Single-Pass Retrieval](./detect-multi-hop-questions-explicitly.md)
-- [Keep Instructions Outside Retrieved Context](./keep-instructions-outside-retrieved-context.md)
 
 ### Most Popular
 
@@ -49,22 +49,30 @@ _No star-tracked entries yet._
 - [Add a Reranker Only After First-Stage Recall Is Acceptable](./add-reranking-after-recall-is-acceptable.md) — 
 - [Cache Embeddings Keyed by a Content Hash](./cache-embeddings-keyed-by-content-hash.md) — 
 - [Choose Chunk Size by Expected Answer Span Length, Not a Default](./choose-chunk-size-by-answer-span-length.md) — 
+- [Chunk by Document Structure So Clauses Keep Their Exceptions](./chunk-by-document-structure-so-clauses-keep-their-exceptions.md) — 
+- [Chunk Code by Symbol Boundaries and Keep the Repository Path](./chunk-code-by-symbol-boundaries-and-repo-path.md) — 
 - [Deduplicate Near-Duplicate Chunks Before Indexing](./deduplicate-near-duplicate-chunks-before-indexing.md) — 
 - [Classify Multi-Hop Questions Before Relying on Single-Pass Retrieval](./detect-multi-hop-questions-explicitly.md) — 
 - [Drop Low-Similarity Chunks With a Score Threshold](./drop-low-similarity-chunks-with-a-score-threshold.md) — 
+- [Drop Stale Chunks and Re-Embed Changed Sources](./drop-stale-chunks-and-re-embed-changed-sources.md) — 
 - [Compare Embedding Models Before Changing Your Chunking Strategy](./evaluate-embedding-models-before-rechunking.md) — 
+- [Report Citation Precision and Coverage in RAG Evals](./include-citation-precision-and-coverage-in-rag-evals.md) — 
 - [Instruct the Model to Answer Only From Retrieved Context, With a No-Answer Escape Hatch](./instruct-the-model-to-answer-only-from-retrieved-context.md) — 
 - [Keep Instructions Outside Retrieved Context](./keep-instructions-outside-retrieved-context.md) — 
 - [Store Source Page and Section Metadata With Every Chunk](./keep-source-page-and-section-metadata.md) — 
+- [Keep Table Headers and Row Context Inside Every Table Chunk](./keep-table-headers-and-row-context-in-chunks.md) — 
 - [Match the Vector Distance Metric to Your Embedding Model](./match-the-distance-metric-to-your-embedding-model.md) — 
 - [Measure Retrieval Recall Before Blaming Answer Quality](./measure-retrieval-recall-before-answer-quality.md) — 
 - [Add a Reranker Before Changing Your Chunking Strategy](./prefer-reranking-before-rechunking.md) — 
 - [Prepend the Document Title and Section Heading to Each Chunk](./prepend-document-title-and-section-to-each-chunk.md) — 
 - [Tune Chunk Overlap Only After Chunk Size Is Set](./rag-chunk-overlap-tuning.md) — 
 - [Start With Zero Chunk Overlap, Then Add It Where Needed](./start-with-zero-chunk-overlap.md) — 
+- [Store ACL and Tenant Metadata on Every Chunk](./store-acl-and-tenant-metadata-on-every-chunk.md) — 
 - [Store Parser and Chunker Version With Every Chunk](./store-parser-version-with-every-chunk.md) — 
+- [Test RAG Filters and Unanswerable Queries as Part of Eval](./test-rag-filters-and-unanswerable-queries-as-part-of-eval.md) — 
 - [Treat Retrieved Text as Untrusted Input](./treat-retrieved-text-as-untrusted.md) — 
 - [Apply Metadata Filters Before Similarity Search](./use-metadata-filters-before-similarity-search.md) — 
 - [Use Parent-Child Chunking to Balance Precision and Context](./use-parent-child-chunking-for-long-documents.md) — 
 - [Rewrite Vague Queries Before Embedding Them](./use-query-rewriting-for-vague-questions.md) — 
 - [Return Sentence Windows for Dense Manuals and Policy Docs](./use-sentence-windows-for-dense-manuals.md) — 
+- [Version the Embedding Model With Every Index](./version-the-embedding-model-with-every-index.md) — 

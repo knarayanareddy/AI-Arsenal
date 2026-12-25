@@ -27,16 +27,16 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
-- [dbhub](./dbhub.md)
-- [zerostack](./zerostack.md)
-- [awesome-ai-apps](./awesome-ai-apps.md)
-- [ml-engineering](./ml-engineering.md)
-- [CopilotKit](./copilotkit-tool.md)
-- [Graphify](./graphify.md)
-- [Awesome-AITools](./awesome-aitools.md)
-- [OpenUI](./openui.md)
-- [gptme](./gptme.md)
-- [awesome-opensource-ai](./awesome-opensource-ai.md)
+- [Amp](./amp.md)
+- [Crush](./crush.md)
+- [Factory](./factory.md)
+- [Kiro](./kiro.md)
+- [mcp-use](./mcp-use.md)
+- [Qoder](./qoder.md)
+- [Qwen Code](./qwen-code.md)
+- [Trae](./trae.md)
+- [Warp](./warp.md)
+- [Zed](./zed.md)
 
 ### Most Popular
 
@@ -48,6 +48,7 @@ _No star-tracked entries yet._
 - [Agent Skills (Addy Osmani)](./addyosmani-agent-skills.md) — Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents
 - [AI Engineering From Scratch](./ai-engineering-from-scratch.md) — Dependency-light implementations of transformers, agent loops, RAG and MCP servers written to be read and run
 - [Aider](./aider.md) — Terminal pair-programming tool that maps your codebase, edits files in place and auto-commits each change so you can diff and undo with git
+- [Amp](./amp.md) — Agentic coding tool with terminal, editor, mobile apps and remote Orbs for long-running tasks
 - [awesome-ai-apps](./awesome-ai-apps.md) — A curated collection of practical AI applications showcasing Retrieval-Augmented Generation (RAG), multi-agent systems, workflow automation, and Model Context…
 - [Awesome-AITools](./awesome-aitools.md) — Curated bilingual index of AI applications, agent skills and developer utilities across major model ecosystems
 - [awesome-opensource-ai](./awesome-opensource-ai.md) — Opinionated index of genuinely open-source AI models, serving engines, RAG frameworks and MLOps tooling
@@ -63,9 +64,11 @@ _No star-tracked entries yet._
 - [Continue](./continue-dev.md) — Open-source IDE extension (VS Code/JetBrains) for building custom AI coding assistants with any model
 - [CopilotKit](./copilotkit-tool.md) — The open-source frontend stack for building AI copilot interfaces, generative UI elements, and agentic workflows using React hooks, components, and backend pro…
 - [Corsair](./corsair.md) — Integration gateway handling user OAuth, token refresh and schema normalisation for agent tools
+- [Crush](./crush.md) — Charm terminal coding agent with configurable model providers, ACP editor support and background jobs
 - [Cursor](./cursor.md) — AI-native code editor (VS Code fork) with agent mode, codebase-aware chat, and predictive multi-line edits
 - [dbhub](./dbhub.md) — Token conscious database MCP server for Postgres, MySQL, SQL Server, Oracle, MariaDB, and SQLite
 - [Dropstone 3](./dropstone-3.md) — Collaborative AI workspace for teams to build, describe, and ship software together
+- [Factory](./factory.md) — Agent-native software development platform with Droid CLI, SDK, app and parallel Workstreams
 - [Gemini CLI](./gemini-cli.md) — Google's open-source terminal AI agent that brings Gemini models to the command line with a generous free tier
 - [GitHub Copilot](./github-copilot.md) — GitHub's AI pair programmer: completions, chat, and an autonomous coding agent woven through GitHub and major IDEs
 - [Google Pomelli 2.0](./google-pomelli-2-0.md) — Explore and interact with large datasets through a visual, intuitive interface
@@ -77,11 +80,13 @@ _No star-tracked entries yet._
 - [Honen](./honen.md) — Transform any content into interactive AI-generated courses
 - [Instructor](./instructor.md) — A library for extracting typed structured outputs from language models
 - [Jan](./jan.md) — Open-source, offline-first ChatGPT alternative desktop app powered by llama.cpp
+- [Kiro](./kiro.md) — Spec-driven agentic IDE with free credit tier, shared team credit pools and add-on credits
 - [KiroCrew](./kirocrew.md) — Agent workspace that keeps files, shell history and learned helper scripts across sessions
 - [Langfuse Prompts](./langfuse-prompts.md) — Prompt management and versioning workflows inside the Langfuse observability platform
 - [LangSmith Hub](./langsmith-hub.md) — LangSmith prompt and dataset workflows for LangChain and LangGraph applications
 - [LM Studio](./lm-studio.md) — Desktop app for discovering, downloading, and running local LLMs with chat UI and an OpenAI-compatible local server
 - [marimo](./marimo.md) — Reactive Python notebook stored as pure Python, reproducible by construction, deployable as scripts and apps
+- [mcp-use](./mcp-use.md) — TypeScript framework for building, testing and shipping MCP servers, clients and agent connectors
 - [Mesop](./mesop.md) — Python UI framework from Google for internal apps and AI demos — archived on 30 September 2026, so it is a design reference rather than a dependency
 - [ml-engineering](./ml-engineering.md) — An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…
 - [Open WebUI](./open-webui.md) — Self-hosted, extensible chat UI for local and API LLMs with RAG, tools, and multi-user management built in
@@ -90,7 +95,9 @@ _No star-tracked entries yet._
 - [Orca](./orca.md) — Desktop "agent development environment" for running fleets of coding agents (Codex, Claude Code, OpenCode, Pi) in parallel, each in its own git worktree
 - [PromptLayer](./promptlayer.md) — Closed-source platform pairing production tracing with a prompt registry — versions, release labels and review, plus Tables for datasets and evals
 - [Prompty](./prompty.md) — Microsoft prompt asset format and SDKs for managing, debugging, and evaluating LLM prompts
+- [Qoder](./qoder.md) — Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier
 - [Qursor](./qursor.md) — AI-powered UI context for faster front-end development with agents
+- [Qwen Code](./qwen-code.md) — Open-source terminal, IDE and desktop coding agent with memory, skills, subagents and local-model support
 - [Recursi](./recursi.md) — Self-improving system for intuitive and efficient AI-assisted coding
 - [Repomix](./repomix.md) — CLI that packs an entire repository into a single AI-friendly file for feeding codebases to LLMs
 - [rtk](./rtk.md) — Rust CLI shim that rewrites shell command output into condensed form before a coding agent reads it
@@ -99,7 +106,10 @@ _No star-tracked entries yet._
 - [Superpowers](./superpowers.md) — Composable agent-skills framework encoding a full software development methodology (spec, plan, TDD, subagent-driven implementation) for coding agents
 - [Tabby](./tabby-ml.md) — Self-hosted, open-source AI coding assistant: an on-prem alternative to GitHub Copilot with completions and chat
 - [TencentDB Agent Memory](./tencentdb-agent-memory.md) — Fully local long-term memory for AI agents combining symbolic short-term compression with a layered (persona/scene) long-term store
+- [Trae](./trae.md) — AI IDE from ByteDance with agent mode, cloud tasks and dollar-usage quotas per plan
 - [Vaani](./vaani.md) — Fast, private macOS dictation with AI formatting and editing
 - [Vellum](./vellum.md) — Commercial platform to build LLM apps — prompt/workflow authoring, evaluation, versioning, and deployment via a visual builder plus SDK
+- [Warp](./warp.md) — Agentic terminal and software-factory platform with cloud sandboxes and usage-based agent hours
 - [Windsurf](./windsurf.md) — Agentic AI code editor built around Cascade, a context-aware agent that keeps working across your whole repo
+- [Zed](./zed.md) — High-performance code editor with collaboration and Agent Client Protocol support for external coding agents
 - [zerostack](./zerostack.md) — Lightweight coding agent written in Rust, optimized for memory footprint, rapid execution, and low-overhead local tool use
