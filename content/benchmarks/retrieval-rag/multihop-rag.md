@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [crag, frames, bright, loft]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the yixuantt/MultiHop-RAG repository, Hugging Face dataset and leaderboard, and arXiv:2401.15391 on 2026-12-25. No hands-on run; 2,556 queries and 2-to-4-document evidence come from the paper and repository."
 tags: [evaluation, retrieval, rag, benchmark]
 ---

@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [math-500, gpqa-diamond, frontiermath, arc-agi-2]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against matharena.ai, the eth-sri/matharena repository, the 2026 platform paper, and arXiv:2505.23281 on 2026-12-25. No hands-on run; competition coverage comes from the leaderboard and repository config list."
 tags: [evaluation, reasoning, benchmark]
 ---

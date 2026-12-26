@@ -1,40 +1,63 @@
 ---
-id: "kiro"
-name: "Kiro"
-type: "tool"
-job: ["prototyping"]
-description: "Spec-driven agentic IDE with free credit tier, shared team credit pools and add-on credits"
-url: "https://kiro.dev"
-cost_model: "freemium"
-pricing_detail: "Free tier 50 credits/mo; Pro $20/mo; Pro+ $40/mo; Pro Max $100/mo; Power $200/mo; seats add 500 credits/mo to a shared pool; add-on credits $0.04 each."
-tags: ["code-gen","planning","cloud"]
-maturity: "production"
-stack: ["polyglot"]
+id: kiro
+name: Kiro
+type: tool
+job:
+  - prototyping
+description: Spec-driven agentic IDE with free credit tier, shared team credit pools and add-on credits
+url: https://kiro.dev
+cost_model: freemium
+pricing_detail: Free tier 50 credits/mo; Pro $20/mo; Pro+ $40/mo; Pro Max $100/mo; Power $200/mo; seats add 500 credits/mo to a shared pool; add-on credits $0.04 each.
+tags:
+  - code-gen
+  - planning
+  - cloud
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Perpetual free tier with 50 credits/month and access to open-weight models plus Claude Sonnet 4.5 and Claude Haiku 4.5 with limits."
+free_tier_limits: Perpetual free tier with 50 credits/month and access to open-weight models plus Claude Sonnet 4.5 and Claude Haiku 4.5 with limits.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://kiro.dev/docs"
+docs_url: https://kiro.dev/docs
 github_url: null
-alternatives: ["cursor","claude-code","windsurf","github-copilot"]
-integrates_with: ["aws-bedrock"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - cursor
+  - claude-code
+  - windsurf
+  - github-copilot
+integrates_with:
+  - aws-bedrock
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good fit for teams that want spec-driven agent workflows and pooled team credits; credit consumption and proprietary hosting require budgeting."
-status: "active"
-phase: "dx-and-tooling"
-audience: ["prototype","production"]
-best_when: ["You want an agentic IDE built around spec-driven development and a free tier for trying it with 50 monthly credits.","Your team needs shared credit pools across seats, admin usage limits and add-on credits for occasional heavy use."]
-avoid_when: ["You need an open-source or self-hosted coding agent, because Kiro is a proprietary hosted IDE product.","Your usage exceeds the free credit allowance and you cannot absorb variable credit costs, since paid plans and add-on credits are required for sustained agent work."]
+verdict: solid-choice
+verdict_rationale: Good fit for teams that want spec-driven agent workflows and pooled team credits; credit consumption and proprietary hosting require budgeting.
+status: active
+phase: dx-and-tooling
+audience:
+  - prototype
+  - production
+best_when:
+  - You want an agentic IDE built around spec-driven development and a free tier for trying it with 50 monthly credits.
+  - Your team needs shared credit pools across seats, admin usage limits and add-on credits for occasional heavy use.
+avoid_when:
+  - You need an open-source or self-hosted coding agent, because Kiro is a proprietary hosted IDE product.
+  - Your usage exceeds the free credit allowance and you cannot absorb variable credit costs, since paid plans and add-on credits are required for sustained agent work.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: kiro.dev/pricing (free 50 credits/month, model access, Pro $20, Pro+ $40, Pro Max $100, Power $200, first Pro upgrade trial, seat pools adding 500 credits/month, add-on credits $0.04, admin dashboards and alerts) and kiro.dev/docs. No hands-on IDE test."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against kiro.dev/pricing/docs and HN launch discussion https://news.ycombinator.com/item?id=44560662 (2025-07-14). Free 50 credits/month; Pro $20, Pro+ $40, Pro Max $100, Power $200; seat pools add 500 credits/month; add-on credits $0.04. No hands-on IDE test.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=44560662
+    date: '2025-07-14'
+    description: HN discussion of Kiro agentic IDE launch (1,063 points, 462 comments)
 ---
 
 ## Overview
@@ -94,4 +117,6 @@ Kiro is proprietary and hosted, with no self-hosted deployment for the agent ser
 
 ## Buzz & Reception
 
-Kiro publishes credit tiers, team pool rules and model access in its pricing page and docs. This review used official materials only; no hands-on IDE evaluation was performed.
+
+Kiro's launch discussion on Hacker News drew 1,063 points and 462 comments on 2025-07-14, making it one of the most-discussed agentic IDE launches. Kiro's pricing and docs remain the official source for credits and plans; no hands-on IDE test was added.
+

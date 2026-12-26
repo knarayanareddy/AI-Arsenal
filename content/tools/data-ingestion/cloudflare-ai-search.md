@@ -1,38 +1,56 @@
 ---
-id: "cloudflare-ai-search"
-name: "Cloudflare AI Search"
-type: "tool"
-job: ["vector-search","web-scraping"]
-description: "Managed search and retrieval service that ingests websites and D1 data for AI agents and apps"
-url: "https://developers.cloudflare.com/ai-search/"
-cost_model: "freemium"
-pricing_detail: "Included monthly: 5M ingestion tokens, 10 GB-month storage, 1,000 semantic and 1,000 full-text queries; overage $0.75/M tokens, $2/GB-month, $0.75/1k semantic, $0.10/1k full-text."
-tags: ["rag","retrieval","edge"]
-maturity: "production"
-stack: ["typescript"]
+id: cloudflare-ai-search
+name: Cloudflare AI Search
+type: tool
+job:
+  - vector-search
+  - web-scraping
+description: Managed search and retrieval service that ingests websites and D1 data for AI agents and apps
+url: https://developers.cloudflare.com/ai-search/
+cost_model: freemium
+pricing_detail: 'Included monthly: 5M ingestion tokens, 10 GB-month storage, 1,000 semantic and 1,000 full-text queries; overage $0.75/M tokens, $2/GB-month, $0.75/1k semantic, $0.10/1k full-text.'
+tags:
+  - rag
+  - retrieval
+  - edge
+maturity: production
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Workers Free includes 100 AI Search instances and a 500-pages-per-day crawl limit; every account gets 5M ingestion tokens, 10 GB-month storage and 1,000 each of semantic and full-text queries monthly."
+free_tier_limits: Workers Free includes 100 AI Search instances and a 500-pages-per-day crawl limit; every account gets 5M ingestion tokens, 10 GB-month storage and 1,000 each of semantic and full-text queries monthly.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://developers.cloudflare.com/ai-search/"
+docs_url: https://developers.cloudflare.com/ai-search/
 github_url: null
-alternatives: ["meilisearch","elasticsearch","pinecone","qdrant"]
-integrates_with: ["cloudflare-workers-ai","cloudflare-ai-gateway"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - meilisearch
+  - elasticsearch
+  - pinecone
+  - qdrant
+integrates_with:
+  - cloudflare-workers-ai
+  - cloudflare-ai-gateway
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Convenient managed retrieval when content and apps already live on Cloudflare; page limits, billing and provider coupling make it a focused edge tool."
-status: "active"
-phase: "data-ingestion"
-audience: ["production","prototype"]
-best_when: ["You need to crawl a documentation site or index D1 data and expose semantic, full-text or hybrid search to a Workers-based assistant.","Your team wants managed ingestion, storage and query billing without running a vector database or search cluster."]
-avoid_when: ["Your retrieval needs require a self-hosted vector database, custom ranking pipelines or data sources beyond the supported connectors, because AI Search is a Cloudflare-managed product.","You expect a large free crawl allowance, since Workers Free limits crawling to 500 pages per day and instances have their own limits."]
+verdict: solid-choice
+verdict_rationale: Convenient managed retrieval when content and apps already live on Cloudflare; page limits, billing and provider coupling make it a focused edge tool.
+status: active
+phase: data-ingestion
+audience:
+  - production
+  - prototype
+best_when:
+  - You need to crawl a documentation site or index D1 data and expose semantic, full-text or hybrid search to a Workers-based assistant.
+  - Your team wants managed ingestion, storage and query billing without running a vector database or search cluster.
+avoid_when:
+  - Your retrieval needs require a self-hosted vector database, custom ranking pipelines or data sources beyond the supported connectors, because AI Search is a Cloudflare-managed product.
+  - You expect a large free crawl allowance, since Workers Free limits crawling to 500 pages per day and instances have their own limits.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: developers.cloudflare.com/ai-search platform limits and pricing (billing began 2026-12-01; included 5M ingestion tokens, 10 GB-month storage, 1k semantic and 1k full-text queries; overage rates; instance and crawl limits). No hands-on indexing test."
+enrichment_status: reviewed
+enrichment_notes: Verified against developers.cloudflare.com/ai-search limits/pricing and independent hands-on tests by Flavio Copes (https://flaviocopes.com/cloudflare-search-for-agents, 2026-11-27). Billing began 2026-12-01; included 5M ingestion tokens, 10 GB-month storage, 1k semantic and 1k full-text queries. No indexing test here.
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +111,6 @@ Teams give up control of the indexing lifecycle: Cloudflare schedules crawls, ch
 
 ## Buzz & Reception
 
-Cloudflare documents AI Search limits, included usage and per-unit pricing. This review relies on those pages; no crawl or query benchmark was run. Confirm current billing and crawler limits for your Workers plan before indexing a large site.
+
+Flavio Copes ran live GET and QUERY tests against Cloudflare Search for Agents on 2026-11-27 and documented the Free-plan limits and quirks. Cloudflare's limits and pricing pages remain the official source for billing; this entry adds the third-party test and no hands-on indexing test was run here.
+

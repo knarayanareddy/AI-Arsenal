@@ -1,24 +1,36 @@
 ---
-id: "test-rag-filters-and-unanswerable-queries-as-part-of-eval"
-title: "Test RAG Filters and Unanswerable Queries as Part of Eval"
-category: "rag-tuning"
-tags: ["rag", "retrieval", "evaluation"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: test-rag-filters-and-unanswerable-queries-as-part-of-eval
+title: Test RAG Filters and Unanswerable Queries as Part of Eval
+category: rag-tuning
+tags:
+  - rag
+  - retrieval
+  - evaluation
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: rag-and-retrieval
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["rag-evals", "enterprise-search"]
-gotchas: ["Similarity scores are system-specific signals, not calibrated probabilities; set thresholds against labeled queries", "An empty result can be the correct answer, so do not treat every empty result as a retrieval failure", "A negative test passes if the system returns nothing, even when retrieval is broken for valid queries; keep positive cases beside it"]
-source_url: "https://www.ctxwire.com/articles/evaluate-rag-retrieval"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - rag-evals
+  - enterprise-search
+gotchas:
+  - Similarity scores are system-specific signals, not calibrated probabilities; set thresholds against labeled queries
+  - An empty result can be the correct answer, so do not treat every empty result as a retrieval failure
+  - A negative test passes if the system returns nothing, even when retrieval is broken for valid queries; keep positive cases beside it
+source_url: https://www.ctxwire.com/articles/evaluate-rag-retrieval/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +61,4 @@ List negative categories that match your domain: missing entity, out-of-date pol
 ## Verification
 
 Run the negative and filter cases and confirm no unauthorized content appears and each empty result is controlled. Report abstention rate on unanswerable questions and false-empty rate on answerable ones. Review failures to separate retrieval gaps from threshold errors.
-Source: https://www.ctxwire.com/articles/evaluate-rag-retrieval
+Source: https://www.ctxwire.com/articles/evaluate-rag-retrieval/

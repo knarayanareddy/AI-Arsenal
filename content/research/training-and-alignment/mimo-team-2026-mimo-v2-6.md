@@ -1,38 +1,42 @@
 ---
-id: "mimo-team-2026-mimo-v2-6"
-title: "MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement"
+id: mimo-team-2026-mimo-v2-6
+title: 'MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement'
 phase: training-and-alignment
 venue: technical-report
 year: 2026
 authors:
-  - "Core Team"
-  - "Qiao, Z."
-  - "Hua, Z."
-  - "Ou, Z."
-  - "et al."
-arxiv_id: "2610.11959"
-arxiv_url: "https://arxiv.org/abs/2610.11959"
-pdf_url: "https://arxiv.org/pdf/2610.11959"
+  - Core Team
+  - Qiao, Z.
+  - Hua, Z.
+  - Ou, Z.
+  - et al.
+arxiv_id: '2610.11959'
+arxiv_url: https://arxiv.org/abs/2610.11959
+pdf_url: https://arxiv.org/pdf/2610.11959
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Omni-modal model report on scaling RL compute with 1,568 samples and 2.7-3.7B tokens per asynchronous step at up to 1M context, diverse agent environments and groupwise agentic grading; router freezing and multi-layer defenses keep training stable."
-key_contribution: "Describes the MiMo-V2.6 reinforcement-learning stack across batch and throughput scaling, environment diversity and grader compute, plus mixed-task agentic RL infrastructure and stability mechanisms; the authors state they open-source training dynamics, RL environments and the RL framework."
+tldr: Omni-modal model report on scaling RL compute with 1,568 samples and 2.7-3.7B tokens per asynchronous step at up to 1M context, diverse agent environments and groupwise agentic grading; router freezing and multi-layer defenses keep training stable.
+key_contribution: Describes the MiMo-V2.6 reinforcement-learning stack across batch and throughput scaling, environment diversity and grader compute, plus mixed-task agentic RL infrastructure and stability mechanisms; the authors state they open-source training dynamics, RL environments and the RL framework.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "training"
-  - "multimodal"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - training
+  - multimodal
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

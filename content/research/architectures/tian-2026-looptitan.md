@@ -1,38 +1,42 @@
 ---
-id: "tian-2026-looptitan"
-title: "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?"
+id: tian-2026-looptitan
+title: 'LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?'
 phase: architectures
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Tian, Z."
-  - "Lu, Y."
-  - "Wu, X."
-  - "Zou, N."
-  - "et al."
-arxiv_id: "2611.34821"
-arxiv_url: "https://arxiv.org/abs/2611.34821"
-pdf_url: "https://arxiv.org/pdf/2611.34821"
-code_url: "https://github.com/datamllab/LoopTitan"
+  - Tian, Z.
+  - Lu, Y.
+  - Wu, X.
+  - Zou, N.
+  - et al.
+arxiv_id: '2611.34821'
+arxiv_url: https://arxiv.org/abs/2611.34821
+pdf_url: https://arxiv.org/pdf/2611.34821
+code_url: https://github.com/datamllab/LoopTitan
 venue_url: null
 practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Controlled experiments find parameter revisit in looped MoE buys almost nothing: removing revisit preserved all gains, which came from network shape, residual scale (a lower learning rate on revisited layers) and added compute."
-key_contribution: "Decomposes looped-Mixture-of-Experts gains with matched non-revisit controls and proposes LoopTitan-Base, a standard MoE baseline built under Muon that matches the strongest looped recipe without revisit or residual scale."
+tldr: 'Controlled experiments find parameter revisit in looped MoE buys almost nothing: removing revisit preserved all gains, which came from network shape, residual scale (a lower learning rate on revisited layers) and added compute.'
+key_contribution: Decomposes looped-Mixture-of-Experts gains with matched non-revisit controls and proposes LoopTitan-Base, a standard MoE baseline built under Muon that matches the strongest looped recipe without revisit or residual scale.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "transformers"
-  - "training"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - transformers
+  - training
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

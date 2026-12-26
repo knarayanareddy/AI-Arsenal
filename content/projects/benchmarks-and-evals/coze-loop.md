@@ -1,48 +1,60 @@
 ---
 id: coze-loop
-name: "Coze Loop"
+name: Coze Loop
 version_tracked: null
 artifact_type: platform
 category: evaluation
 subcategory: evaluation
-description: "Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization"
-github_url: "https://github.com/coze-dev/coze-loop"
-license: "Apache-2.0"
-primary_language: "Go"
-org_or_maintainer: "ByteDance / coze-dev"
-tags: [evaluation, observability, tracing, agents, monitoring]
+description: Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization
+github_url: https://github.com/coze-dev/coze-loop
+license: Apache-2.0
+primary_language: Go
+org_or_maintainer: ByteDance / coze-dev
+tags:
+  - evaluation
+  - observability
+  - tracing
+  - agents
+  - monitoring
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 5833
 trending_score: 0
-last_commit: "2026-11-10"
+last_commit: '2026-11-10'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: benchmark-and-eval
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Open-source edition of Coze's AI agent development and operations platform covering prompts, evaluation, tracing, and monitoring"
+  - Open-source edition of Coze's AI agent development and operations platform covering prompts, evaluation, tracing, and monitoring
 best_for:
-  - "You want a self-hosted platform for the whole agent development loop: prompt engineering, debugging, evaluation, and production monitoring"
-  - "You need Docker Compose or Kubernetes Helm deployment for a Go-based evaluation and observability stack"
-  - "You are evaluating an open-source subset of a commercial agent platform and want to compare feature coverage"
+  - 'You want a self-hosted platform for the whole agent development loop: prompt engineering, debugging, evaluation, and production monitoring'
+  - You need Docker Compose or Kubernetes Helm deployment for a Go-based evaluation and observability stack
+  - You are evaluating an open-source subset of a commercial agent platform and want to compare feature coverage
 avoid_if:
-  - "You need only an evaluation library; Coze Loop is a platform with backend services and deployment infrastructure"
-  - "You require features that exist only in the commercial version; the open-source edition provides core modules, not the full commercial product"
-  - "You need recent active maintenance; the last recorded commit is 2026-11-10, so verify current activity and release cadence"
+  - You need only an evaluation library; Coze Loop is a platform with backend services and deployment infrastructure
+  - You require features that exist only in the commercial version; the open-source edition provides core modules, not the full commercial product
+  - You need recent active maintenance; the last recorded commit is 2026-11-10, so verify current activity and release cadence
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [future-agi, tracely]
+alternatives:
+  - future-agi
+  - tracely
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (5,833), licence (Apache-2.0) and last commit (2026-11-10) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Lifecycle features, Go version, Docker Compose, Helm, and open-source edition claims come from the README; no deployment was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (5,833), licence (Apache-2.0) and last commit (2026-11-10) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Lifecycle features, Go version, Docker Compose, Helm, and open-source edition claims come from the README; no deployment was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

@@ -1,48 +1,59 @@
 ---
 id: sculta
-name: "Sculta"
+name: Sculta
 version_tracked: null
 artifact_type: tool
 category: multimodal
 subcategory: tools
-description: "Compact pure-Rust headless 3D modeling engine with a CLI, WASM build, and MCP server for AI agents"
-github_url: "https://github.com/wrong-nebula/sculta"
-license: "GPL-3.0"
-primary_language: "Rust"
-org_or_maintainer: "wrong-nebula"
-tags: [agents, multimodal, tool-use, mcp, local]
+description: Compact pure-Rust headless 3D modeling engine with a CLI, WASM build, and MCP server for AI agents
+github_url: https://github.com/wrong-nebula/sculta
+license: GPL-3.0
+primary_language: Rust
+org_or_maintainer: wrong-nebula
+tags:
+  - agents
+  - multimodal
+  - tool-use
+  - mcp
+  - local
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 38269
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: framework
-domain: [vision, general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - vision
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Headless 3D modeling and CSG engine with declarative pipe language and MCP access for agent-authored geometry"
+  - Headless 3D modeling and CSG engine with declarative pipe language and MCP access for agent-authored geometry
 best_for:
-  - "You want an agent to create or edit 3D meshes and produce GLB, STL, CAD, or preview images without a full Blender install"
-  - "You need a compact Rust binary or WASM package that can run in a sandbox or edge environment with a declarative modeling language"
-  - "You are building MCP tools for 3D design and want semantic edge/face selectors, manifold CSG, and transactional snapshots"
+  - You want an agent to create or edit 3D meshes and produce GLB, STL, CAD, or preview images without a full Blender install
+  - You need a compact Rust binary or WASM package that can run in a sandbox or edge environment with a declarative modeling language
+  - You are building MCP tools for 3D design and want semantic edge/face selectors, manifold CSG, and transactional snapshots
 avoid_if:
-  - "You need a full 3D creation suite with animation, rigging, sculpting, and a large plugin ecosystem; Sculta is a focused headless modeling engine"
-  - "Your organization cannot use GPL-3.0 software in its pipeline"
-  - "You need complex source-file compatibility with Blender scenes; Sculta has its own scripting model and conversion paths"
+  - You need a full 3D creation suite with animation, rigging, sculpting, and a large plugin ecosystem; Sculta is a focused headless modeling engine
+  - Your organization cannot use GPL-3.0 software in its pipeline
+  - You need complex source-file compatibility with Blender scenes; Sculta has its own scripting model and conversion paths
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (38,269), licence (GPL-3.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Engine, MCP, format, and Blender-comparison claims come from the README; no model was generated."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (38,269), licence (GPL-3.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Engine, MCP, format, and Blender-comparison claims come from the README; no model was generated. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

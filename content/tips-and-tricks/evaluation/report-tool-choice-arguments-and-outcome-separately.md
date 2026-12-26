@@ -1,24 +1,37 @@
 ---
-id: "report-tool-choice-arguments-and-outcome-separately"
-title: "Report Tool Choice, Arguments, and Outcome as Separate Named Scores"
-category: "debugging-llm-apps"
-tags: ["evaluation", "agents", "tool-use", "llm"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: report-tool-choice-arguments-and-outcome-separately
+title: Report Tool Choice, Arguments, and Outcome as Separate Named Scores
+category: debugging-llm-apps
+tags:
+  - evaluation
+  - agents
+  - tool-use
+  - llm
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: evaluation
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-evals", "tool-use"]
-gotchas: ["Exact tool-name matching rejects valid alternative paths, so allow any-order or required-tool sets when several paths work", "A correct tool call with an allowed but semantically wrong argument looks normal in logs, such as looking up the wrong customer ID", "An outcome check must read final state; a polished reply can claim a change that never happened"]
-source_url: "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-evals
+  - tool-use
+gotchas:
+  - Exact tool-name matching rejects valid alternative paths, so allow any-order or required-tool sets when several paths work
+  - A correct tool call with an allowed but semantically wrong argument looks normal in logs, such as looking up the wrong customer ID
+  - An outcome check must read final state; a polished reply can claim a change that never happened
+source_url: https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ For tool choice, check that required tools appear in the trace; allow any order 
 ## Verification
 
 Inject three failure variants: wrong tool name, correct tool with wrong ID, and right calls with a false success claim. Confirm each lowers the matching named score and not the others. Review ten real passes to check for hidden wrong-argument runs.
-Source: https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites
+Source: https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/

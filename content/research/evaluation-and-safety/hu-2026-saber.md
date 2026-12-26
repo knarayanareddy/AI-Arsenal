@@ -1,39 +1,43 @@
 ---
-id: "hu-2026-saber"
-title: "SABER: Benchmarking Operational Safety of LLM Coding Agents in Stateful Project Workspaces"
+id: hu-2026-saber
+title: 'SABER: Benchmarking Operational Safety of LLM Coding Agents in Stateful Project Workspaces'
 phase: evaluation-and-safety
 venue: emnlp
 year: 2026
 authors:
-  - "Hu, Q."
-  - "Tang, Y."
-  - "Wang, Q."
-  - "Zhao, L."
-  - "et al."
-arxiv_id: "2606.01317"
-arxiv_url: "https://arxiv.org/abs/2606.01317"
-pdf_url: "https://arxiv.org/pdf/2606.01317"
-code_url: "https://github.com/sssr-lab/saber"
-venue_url: "https://aclanthology.org/2026.emnlp-main.211/"
+  - Hu, Q.
+  - Tang, Y.
+  - Wang, Q.
+  - Zhao, L.
+  - et al.
+arxiv_id: '2606.01317'
+arxiv_url: https://arxiv.org/abs/2606.01317
+pdf_url: https://arxiv.org/pdf/2606.01317
+code_url: https://github.com/sssr-lab/saber
+venue_url: https://aclanthology.org/2026.emnlp-main.211/
 practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Evaluates LLM coding-agent safety from the final state of a stateful project workspace across 716 executable tasks in Docker sandboxes; the best model still had more than a 54% harmful safety-violation rate."
-key_contribution: "Shifts coding-agent safety evaluation from prompt refusal to environment-aware operational safety: SABER places models in realistic agent projects, grades the final workspace state after action sequences and categorises violations by cause."
+tldr: Evaluates LLM coding-agent safety from the final state of a stateful project workspace across 716 executable tasks in Docker sandboxes; the best model still had more than a 54% harmful safety-violation rate.
+key_contribution: 'Shifts coding-agent safety evaluation from prompt refusal to environment-aware operational safety: SABER places models in realistic agent projects, grades the final workspace state after action sequences and categorises violations by cause.'
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "security"
-  - "evaluation"
-  - "benchmark"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - security
+  - evaluation
+  - benchmark
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

@@ -1,40 +1,65 @@
 ---
-id: "crush"
-name: "Crush"
-type: "tool"
-job: ["prototyping"]
-description: "Charm terminal coding agent with configurable model providers, ACP editor support and background jobs"
-url: "https://charm.land/crush"
-cost_model: "freemium"
-pricing_detail: "Free to use under FSL-1.1-MIT (source-available, converts to MIT); bring your own provider key or pay for Charm Hyper model usage."
-tags: ["code-gen","local","tool-use"]
-maturity: "production"
-stack: ["go"]
+id: crush
+name: Crush
+type: tool
+job:
+  - prototyping
+description: Charm terminal coding agent with configurable model providers, ACP editor support and background jobs
+url: https://charm.land/crush
+cost_model: freemium
+pricing_detail: Free to use under FSL-1.1-MIT (source-available, converts to MIT); bring your own provider key or pay for Charm Hyper model usage.
+tags:
+  - code-gen
+  - local
+  - tool-use
+maturity: production
+stack:
+  - go
 free_tier: true
-free_tier_limits: "CLI is free under FSL-1.1-MIT; model inference is billed by the provider you configure, such as Charm Hyper or another API key."
+free_tier_limits: CLI is free under FSL-1.1-MIT; model inference is billed by the provider you configure, such as Charm Hyper or another API key.
 self_hostable: true
 open_source: false
-source_url: "https://github.com/charmbracelet/crush"
-docs_url: "https://github.com/charmbracelet/crush"
-github_url: "https://github.com/charmbracelet/crush"
-alternatives: ["aider","claude-code","openai-codex-cli","gemini-cli"]
-integrates_with: ["zed","litellm","openrouter"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/charmbracelet/crush
+docs_url: https://github.com/charmbracelet/crush
+github_url: https://github.com/charmbracelet/crush
+alternatives:
+  - aider
+  - claude-code
+  - openai-codex-cli
+  - gemini-cli
+integrates_with:
+  - zed
+  - litellm
+  - openrouter
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good terminal-native coding agent for people who want model choice and editor integration; its FSL license is source-available rather than OSI open source."
-status: "active"
-phase: "dx-and-tooling"
-audience: ["prototype","production"]
-best_when: ["You want a terminal-first coding agent where any supported model provider can be selected with your own key.","You switch between a TUI and editors such as Zed or JetBrains and want the same agent through Agent Client Protocol."]
-avoid_when: ["An OSI-approved license is mandatory, because Crush uses the Functional Source License 1.1 with an MIT future license rather than an open-source license today.","You need a hosted cloud agent with remote sandboxes and team orchestration, since Crush is a local TUI and ACP agent that uses providers you configure."]
+verdict: solid-choice
+verdict_rationale: Good terminal-native coding agent for people who want model choice and editor integration; its FSL license is source-available rather than OSI open source.
+status: active
+phase: dx-and-tooling
+audience:
+  - prototype
+  - production
+best_when:
+  - You want a terminal-first coding agent where any supported model provider can be selected with your own key.
+  - You switch between a TUI and editors such as Zed or JetBrains and want the same agent through Agent Client Protocol.
+avoid_when:
+  - An OSI-approved license is mandatory, because Crush uses the Functional Source License 1.1 with an MIT future license rather than an open-source license today.
+  - You need a hosted cloud agent with remote sandboxes and team orchestration, since Crush is a local TUI and ACP agent that uses providers you configure.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: charm.land/crush and github.com/charmbracelet/crush README (terminal agent, provider selection, Charm Hyper official provider, ACP editor support with Zed/JetBrains, background jobs, context/cost display, Catwalk model list) and LICENSE.md (FSL-1.1-MIT)."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against charm.land/crush, README/LICENSE (FSL-1.1-MIT) and HN Show HN discussion https://news.ycombinator.com/item?id=44736176 (2025-07-30). GitHub live check 2026-12-25: 29,866 stars, last commit 2026-12-25. Terminal agent; ACP support; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=44736176
+    date: '2025-07-30'
+    description: HN discussion of Crush terminal coding agent (367 points, 235 comments)
 ---
 
 ## Overview
@@ -93,4 +118,6 @@ Crush is licensed under FSL-1.1-MIT, which is source-available with a future MIT
 
 ## Buzz & Reception
 
-Charm documents Crush, its provider model and ACP integration on the project site and repository. This review did not run the agent or benchmark it; verify license terms and provider compatibility before team-wide adoption.
+
+Crush's launch thread on Hacker News drew 367 points and 235 comments on 2025-07-30, giving the terminal coding agent substantial third-party discussion. The official site, README and license remain the source for features and FSL terms; no hands-on run was added.
+

@@ -1,48 +1,60 @@
 ---
 id: microsoft-mcp-gateway
-name: "Microsoft MCP Gateway"
+name: Microsoft MCP Gateway
 version_tracked: null
 artifact_type: platform
 category: tooling
 subcategory: platforms
-description: "Kubernetes-oriented MCP reverse proxy and control plane for stateless request routing, authorization, and server lifecycle management"
-github_url: "https://github.com/microsoft/mcp-gateway"
-license: "MIT"
-primary_language: "Other"
-org_or_maintainer: "Microsoft"
-tags: [mcp, agents, kubernetes, security, routing]
+description: Kubernetes-oriented MCP reverse proxy and control plane for stateless request routing, authorization, and server lifecycle management
+github_url: https://github.com/microsoft/mcp-gateway
+license: MIT
+primary_language: Other
+org_or_maintainer: Microsoft
+tags:
+  - mcp
+  - agents
+  - kubernetes
+  - security
+  - routing
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 948
 trending_score: 0
-last_commit: "2026-12-22"
+last_commit: '2026-12-22'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: framework
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "Kubernetes control and data plane for managing MCP server instances and routing each request to a ready server"
+  - Kubernetes control and data plane for managing MCP server instances and routing each request to a ready server
 best_for:
-  - "You run MCP servers on Kubernetes and need a control plane to deploy, update, delete, and route requests across replicas"
-  - "You want stateless request routing with authentication and authorization in front of MCP servers"
-  - "You are building a shared MCP platform for multiple agents and need per-request dispatch and server lifecycle APIs"
+  - You run MCP servers on Kubernetes and need a control plane to deploy, update, delete, and route requests across replicas
+  - You want stateless request routing with authentication and authorization in front of MCP servers
+  - You are building a shared MCP platform for multiple agents and need per-request dispatch and server lifecycle APIs
 avoid_if:
-  - "You have legacy MCP clients; this version requires MCP 2026-07-28 clients and does not provide legacy initialization or protocol downgrade"
-  - "You want a lightweight local stdio proxy for a single server; Docker MCP Gateway or a simple bridge is much smaller"
-  - "You cannot run Docker Desktop, Kubernetes, or .NET 8 build tooling for local development"
+  - You have legacy MCP clients; this version requires MCP 2026-07-28 clients and does not provide legacy initialization or protocol downgrade
+  - You want a lightweight local stdio proxy for a single server; Docker MCP Gateway or a simple bridge is much smaller
+  - You cannot run Docker Desktop, Kubernetes, or .NET 8 build tooling for local development
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [docker-mcp-gateway, agentgateway]
+alternatives:
+  - docker-mcp-gateway
+  - agentgateway
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (948), licence (MIT) and last commit (2026-12-22) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Control/data plane, Kubernetes, .NET, and protocol claims come from the README; no deployment was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (948), licence (MIT) and last commit (2026-12-22) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Control/data plane, Kubernetes, .NET, and protocol claims come from the README; no deployment was run. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

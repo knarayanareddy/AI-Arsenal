@@ -6,13 +6,13 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [agent systems](./agent-systems/) | 113 entries | 2026-12-25 |
-| [benchmarks and evals](./benchmarks-and-evals/) | 38 entries | 2026-12-25 |
-| [data and retrieval](./data-and-retrieval/) | 102 entries | 2026-12-25 |
-| [foundation models](./foundation-models/) | 85 entries | 2026-12-25 |
-| [frameworks](./frameworks/) | 131 entries | 2026-12-25 |
-| [inference engines](./inference-engines/) | 69 entries | 2026-12-25 |
-| [training and alignment](./training-and-alignment/) | 33 entries | 2026-12-25 |
+| [agent systems](./agent-systems/) | 113 entries | 2026-12-26 |
+| [benchmarks and evals](./benchmarks-and-evals/) | 38 entries | 2026-12-26 |
+| [data and retrieval](./data-and-retrieval/) | 102 entries | 2026-12-26 |
+| [foundation models](./foundation-models/) | 85 entries | 2026-12-26 |
+| [frameworks](./frameworks/) | 131 entries | 2026-12-26 |
+| [inference engines](./inference-engines/) | 69 entries | 2026-12-26 |
+| [training and alignment](./training-and-alignment/) | 33 entries | 2026-12-26 |
 
 ## Recently Added
 

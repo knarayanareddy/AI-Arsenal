@@ -1,48 +1,60 @@
 ---
 id: sana
-name: "SANA"
+name: SANA
 version_tracked: null
 artifact_type: model
 category: multimodal
 subcategory: open-source-models
-description: "NVlabs family of efficient generative models and training/inference engines for image, video, world modeling, and robotics"
-github_url: "https://github.com/NVlabs/Sana"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "NVIDIA Labs"
-tags: [multimodal, vision, inference, training, efficiency]
+description: NVlabs family of efficient generative models and training/inference engines for image, video, world modeling, and robotics
+github_url: https://github.com/NVlabs/Sana
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: NVIDIA Labs
+tags:
+  - multimodal
+  - vision
+  - inference
+  - training
+  - efficiency
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 10089
 trending_score: 0
-last_commit: "2026-12-24"
+last_commit: '2026-12-24'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: foundation-model
-domain: [vision, multimodal]
-relation_to_stack: [study-and-reference, build-on-top]
-health_signals: [actively-maintained, org-backed, research-origin]
+domain:
+  - vision
+  - multimodal
+relation_to_stack:
+  - study-and-reference
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - research-origin
 ecosystem_role:
-  - "NVIDIA Labs generative model family with efficient image, video, audio-video, world-model, and robotics training and inference code"
+  - NVIDIA Labs generative model family with efficient image, video, audio-video, world-model, and robotics training and inference code
 best_for:
-  - "You want an open generative model family spanning image, video, synchronized audio-video, world modeling, and robotics experiments"
-  - "You need efficient diffusion or flow-model training and inference code that integrates with diffusers, ComfyUI, and SGLang"
-  - "You are benchmarking efficient generation or RL fine-tuning of generative models on NVIDIA GPUs"
+  - You want an open generative model family spanning image, video, synchronized audio-video, world modeling, and robotics experiments
+  - You need efficient diffusion or flow-model training and inference code that integrates with diffusers, ComfyUI, and SGLang
+  - You are benchmarking efficient generation or RL fine-tuning of generative models on NVIDIA GPUs
 avoid_if:
-  - "You need one stable production image API; Sana is a research model family with multiple generations and subprojects"
-  - "Your hardware cannot run a billion-parameter video or image diffusion model"
-  - "You need a general-purpose language model; Sana targets generative visual and multimodal world models"
+  - You need one stable production image API; Sana is a research model family with multiple generations and subprojects
+  - Your hardware cannot run a billion-parameter video or image diffusion model
+  - You need a general-purpose language model; Sana targets generative visual and multimodal world models
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (10,089), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Model family, SANA-Video 2.5 size/audio/dimensions, Sol-RL, and integration claims come from the README; no model was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (10,089), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Model family, SANA-Video 2.5 size/audio/dimensions, Sol-RL, and integration claims come from the README; no model was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

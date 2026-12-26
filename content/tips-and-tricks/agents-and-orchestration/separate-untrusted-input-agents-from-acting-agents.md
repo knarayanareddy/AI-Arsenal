@@ -1,24 +1,38 @@
 ---
-id: "separate-untrusted-input-agents-from-acting-agents"
-title: "Separate Untrusted-Input Agents From Acting Agents"
-category: "security-best-practices"
-tags: ["agents", "security", "mcp", "tool-use"]
-difficulty: "advanced"
-impact: "high"
-time_to_implement: "1 day"
+id: separate-untrusted-input-agents-from-acting-agents
+title: Separate Untrusted-Input Agents From Acting Agents
+category: security-best-practices
+tags:
+  - agents
+  - security
+  - mcp
+  - tool-use
+difficulty: advanced
+impact: high
+time_to_implement: 1 day
 phase: agents-and-orchestration
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-architecture", "mcp-servers", "multi-agent-systems"]
-gotchas: ["A free-text summary from the reading agent can still carry an injected instruction unless the handoff is a strict structured schema", "Shared service credentials let the acting agent reach the same data even if its prompt says not to", "Splitting roles adds latency and a new failure point when the handoff schema rejects valid content"]
-source_url: "https://www.agilesoftlabs.com/blog/2026/12/mcp-server-security-12-controls-before"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-architecture
+  - mcp-servers
+  - multi-agent-systems
+gotchas:
+  - A free-text summary from the reading agent can still carry an injected instruction unless the handoff is a strict structured schema
+  - Shared service credentials let the acting agent reach the same data even if its prompt says not to
+  - Splitting roles adds latency and a new failure point when the handoff schema rejects valid content
+source_url: https://www.agilesoftlabs.com/blog/2026/12/mcp-server-security-12-controls-before
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [osworld, mind2web, workarena, blink]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the ScreenSpot-Pro leaderboard, the likaixin/ScreenSpot-Pro Hugging Face dataset, the GitHub repository, and the ACM MM 2025 paper on 2026-12-25. No hands-on run; 23 applications, 5 industries, and 3 operating systems come from the paper abstract."
 tags: [evaluation, multimodal, vision, tool-use, benchmark]
 ---

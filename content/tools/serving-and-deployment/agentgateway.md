@@ -1,38 +1,57 @@
 ---
-id: "agentgateway"
-name: "agentgateway"
-type: "tool"
-job: ["production-serving","deployment"]
-description: "Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway"
-url: "https://agentgateway.dev"
-cost_model: "freemium"
-pricing_detail: "Apache-2.0 core is free to self-host; an Enterprise edition is offered under a commercial agreement."
-tags: ["routing","mcp","agents","kubernetes"]
-maturity: "production"
-stack: ["rust"]
+id: agentgateway
+name: agentgateway
+type: tool
+job:
+  - production-serving
+  - deployment
+description: Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
+url: https://agentgateway.dev
+cost_model: freemium
+pricing_detail: Apache-2.0 core is free to self-host; an Enterprise edition is offered under a commercial agreement.
+tags:
+  - routing
+  - mcp
+  - agents
+  - kubernetes
+maturity: production
+stack:
+  - rust
 free_tier: true
-free_tier_limits: "Standalone and Kubernetes editions are free under Apache-2.0; enterprise features and support are licensed separately."
+free_tier_limits: Standalone and Kubernetes editions are free under Apache-2.0; enterprise features and support are licensed separately.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/agentgateway/agentgateway"
-docs_url: "https://agentgateway.dev/docs/"
-github_url: "https://github.com/agentgateway/agentgateway"
-alternatives: ["mcp-context-forge","toolhive","ai-gateway"]
-integrates_with: ["litellm","mcp-context-forge","toolhive"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/agentgateway/agentgateway
+docs_url: https://agentgateway.dev/docs/
+github_url: https://github.com/agentgateway/agentgateway
+alternatives:
+  - mcp-context-forge
+  - toolhive
+  - ai-gateway
+integrates_with:
+  - litellm
+  - mcp-context-forge
+  - toolhive
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "recommended"
-verdict_rationale: "Strong default for one self-hosted data plane over LLM, MCP and A2A traffic, if the team can operate a gateway."
-status: "active"
-phase: "serving-and-deployment"
-audience: ["production","prototype"]
-best_when: ["You need one governed endpoint in front of model providers, MCP servers and agent-to-agent services instead of wiring each client separately.","Your platform team already runs Kubernetes and wants Gateway API resources, JWT or API-key auth and per-tool policies on agent traffic."]
-avoid_when: ["You want a vendor-managed SaaS gateway with no proxy or Kubernetes operations, because agentgateway is self-hosted software you run and upgrade.","You only call one model API from one app, where the proxy adds configuration and a network hop without enough routing or policy benefit."]
+verdict: recommended
+verdict_rationale: Strong default for one self-hosted data plane over LLM, MCP and A2A traffic, if the team can operate a gateway.
+status: active
+phase: serving-and-deployment
+audience:
+  - production
+  - prototype
+best_when:
+  - You need one governed endpoint in front of model providers, MCP servers and agent-to-agent services instead of wiring each client separately.
+  - Your platform team already runs Kubernetes and wants Gateway API resources, JWT or API-key auth and per-tool policies on agent traffic.
+avoid_when:
+  - You want a vendor-managed SaaS gateway with no proxy or Kubernetes operations, because agentgateway is self-hosted software you run and upgrade.
+  - You only call one model API from one app, where the proxy adds configuration and a network hop without enough routing or policy benefit.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: agentgateway.dev docs (standalone and Kubernetes modes, MCP/A2A/LLM routing, auth and policy features) and Apache-2.0 LICENSE in the GitHub repository. No hands-on benchmark."
+enrichment_status: reviewed
+enrichment_notes: 'Verified against agentgateway.dev docs and independent Pondhouse tutorial/test (https://www.pondhouse-data.com/blog/agentgateway-mcp-llm-gateway-tutorial, 2026-12-08). GitHub live check 2026-12-25: 7,049 stars, last commit 2026-12-24, Apache-2.0. Standalone/Kubernetes; MCP/A2A/LLM routing; 0.29ms median overhead in test. No hands-on benchmark here.'
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +112,6 @@ You operate the proxy, its upgrades and its configuration. There is no managed s
 
 ## Buzz & Reception
 
-This review uses the official documentation and repository only. The project is Apache-2.0 licensed and offers both standalone and Kubernetes deployment paths. No independent throughput or reliability test was run, so treat performance claims as vendor material until measured on your traffic.
+
+Pondhouse tested agentgateway v1.8.1 locally on 2026-12-08, measuring 0.29 ms median overhead with JWT checks, role rules and Prometheus metrics active. agentgateway's docs and repository remain the official source; no hands-on benchmark was run for this entry.
+

@@ -6,14 +6,14 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [agents and orchestration](./agents-and-orchestration/) | 38 entries | 2026-12-25 |
-| [cost and performance](./cost-and-performance/) | 24 entries | 2026-12-25 |
-| [debugging and observability](./debugging-and-observability/) | 30 entries | 2026-12-25 |
-| [evaluation](./evaluation/) | 31 entries | 2026-12-25 |
-| [fine tuning](./fine-tuning/) | 22 entries | 2026-12-25 |
-| [inference and serving](./inference-and-serving/) | 33 entries | 2026-12-25 |
-| [prompting](./prompting/) | 28 entries | 2026-12-25 |
-| [rag and retrieval](./rag-and-retrieval/) | 31 entries | 2026-12-25 |
+| [agents and orchestration](./agents-and-orchestration/) | 38 entries | 2026-12-26 |
+| [cost and performance](./cost-and-performance/) | 24 entries | 2026-12-26 |
+| [debugging and observability](./debugging-and-observability/) | 30 entries | 2026-12-26 |
+| [evaluation](./evaluation/) | 31 entries | 2026-12-26 |
+| [fine tuning](./fine-tuning/) | 22 entries | 2026-12-26 |
+| [inference and serving](./inference-and-serving/) | 33 entries | 2026-12-26 |
+| [prompting](./prompting/) | 28 entries | 2026-12-26 |
+| [rag and retrieval](./rag-and-retrieval/) | 31 entries | 2026-12-26 |
 
 ## Recently Added
 

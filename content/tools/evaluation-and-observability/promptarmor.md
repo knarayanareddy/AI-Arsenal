@@ -1,15 +1,20 @@
 ---
-id: "promptarmor"
-name: "PromptArmor"
-type: "tool"
-job: ["security-and-guardrails","evaluation","monitoring"]
-description: "AI security platform for assessing and monitoring prompt injection, data exfiltration and vendor AI risk"
-url: "https://promptarmor.com"
-cost_model: "paid"
-pricing_detail: "Free trial covers up to 5 AI applications; Enterprise pricing is custom (no public list price)."
-tags: ["security"]
-maturity: "production"
-stack: ["polyglot"]
+id: promptarmor
+name: PromptArmor
+type: tool
+job:
+  - security-and-guardrails
+  - evaluation
+  - monitoring
+description: AI security platform for assessing and monitoring prompt injection, data exfiltration and vendor AI risk
+url: https://promptarmor.com
+cost_model: paid
+pricing_detail: Free trial covers up to 5 AI applications; Enterprise pricing is custom (no public list price).
+tags:
+  - security
+maturity: production
+stack:
+  - polyglot
 free_tier: false
 free_tier_limits: null
 self_hostable: false
@@ -17,22 +22,33 @@ open_source: false
 source_url: null
 docs_url: null
 github_url: null
-alternatives: ["llm-guard","rebuff","guardrails-ai","pyrit"]
-integrates_with: ["llm-guard","garak"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - llm-guard
+  - rebuff
+  - guardrails-ai
+  - pyrit
+integrates_with:
+  - llm-guard
+  - garak
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Useful for AI asset risk assessment and continuous monitoring; enterprise-only pricing and a focus on assessment make it a compliance-led purchase."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["production"]
-best_when: ["Security teams need to assess third-party and internal AI applications, agents, models, skills and connectors against prompt-injection and data-exfiltration risks.","You want continuous monitoring of AI scope, permissions and data-access changes mapped to frameworks such as OWASP LLM Top 10 and NIST AI RMF."]
-avoid_when: ["You need an inline runtime firewall with published per-token pricing and a self-hosted gateway, because PromptArmor is positioned around assessment and monitoring with enterprise pricing.","You only need open-source LLM guardrail code inside your own application, where libraries such as LLM Guard are a more direct fit."]
+verdict: solid-choice
+verdict_rationale: Useful for AI asset risk assessment and continuous monitoring; enterprise-only pricing and a focus on assessment make it a compliance-led purchase.
+status: active
+phase: evaluation-and-observability
+audience:
+  - production
+best_when:
+  - Security teams need to assess third-party and internal AI applications, agents, models, skills and connectors against prompt-injection and data-exfiltration risks.
+  - You want continuous monitoring of AI scope, permissions and data-access changes mapped to frameworks such as OWASP LLM Top 10 and NIST AI RMF.
+avoid_when:
+  - You need an inline runtime firewall with published per-token pricing and a self-hosted gateway, because PromptArmor is positioned around assessment and monitoring with enterprise pricing.
+  - You only need open-source LLM guardrail code inside your own application, where libraries such as LLM Guard are a more direct fit.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: promptarmor.com and promptarmor.com/pricing (free trial for 5 applications, 26 risk vectors, indirect prompt injection and data-exfiltration analysis, OWASP/NIST/MITRE mappings, one month continuous monitoring). Docs URL returned 401; no login used."
+enrichment_status: reviewed
+enrichment_notes: Verified against promptarmor.com/pricing and independent Artificial Lawyer interview (https://www.artificiallawyer.com/2025/04/07/promptarmor-to-protect-lawyers-from-genai-vendor-security-risks, 2025-04-07). Free trial for 5 applications; 26 risk vectors; indirect prompt injection and data-exfiltration analysis; OWASP/NIST/MITRE mappings. No hands-on test.
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +109,6 @@ Pricing is enterprise-only with no public list price, and the five-application t
 
 ## Buzz & Reception
 
-PromptArmor publishes a five-application trial and framework mappings on its site. This review used public pages only; no hands-on assessment was run. Confirm scope, deployment model and pricing directly with the vendor.
+
+Artificial Lawyer interviewed PromptArmor on 2025-04-07 about its vendor-risk scans covering 26 risk vectors, including indirect prompt injection, for legal and other sectors. PromptArmor's site and pricing page remain the official source; no hands-on test was run for this entry.
+

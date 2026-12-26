@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [video-mme, longvideobench, mvbench, mmmu-pro]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against videommmu.github.io, the VideoMMMU Hugging Face dataset, the EvolvingLMMs-Lab repository, and arXiv:2501.13826 on 2026-12-25. No hands-on run; counts and stages come from the project page and paper."
 tags: [evaluation, multimodal, benchmark]
 ---

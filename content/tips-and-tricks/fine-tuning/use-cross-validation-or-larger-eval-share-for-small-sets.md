@@ -1,24 +1,37 @@
 ---
-id: "use-cross-validation-or-larger-eval-share-for-small-sets"
-title: "Use Cross-Validation or a Larger Eval Share for Small Fine-Tuning Sets"
-category: "debugging-llm-apps"
-tags: ["fine-tuning", "training", "data", "evaluation"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "3 hours"
+id: use-cross-validation-or-larger-eval-share-for-small-sets
+title: Use Cross-Validation or a Larger Eval Share for Small Fine-Tuning Sets
+category: debugging-llm-apps
+tags:
+  - fine-tuning
+  - training
+  - data
+  - evaluation
+difficulty: intermediate
+impact: medium
+time_to_implement: 3 hours
 phase: fine-tuning
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["fine-tuning-datasets", "small-data"]
-gotchas: ["Cross-validation multiplies training cost, so use grouped folds and a small model or short schedule for early comparisons", "Folds must preserve the group split; random folds reintroduce leakage", "The final test set must remain untouched during model selection even when it is small"]
-source_url: "https://ctxwire.com/articles/prepare-llm-fine-tuning-dataset"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - fine-tuning-datasets
+  - small-data
+gotchas:
+  - Cross-validation multiplies training cost, so use grouped folds and a small model or short schedule for early comparisons
+  - Folds must preserve the group split; random folds reintroduce leakage
+  - The final test set must remain untouched during model selection even when it is small
+source_url: https://ctxwire.com/articles/prepare-llm-fine-tuning-dataset/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ Group examples by source document, customer, or conversation before creating fol
 ## Verification
 
 Compare per-fold metrics and their spread. Confirm each fold has zero group-key overlap with its validation set. Check that the final test set was not used during hyperparameter selection.
-Source: https://ctxwire.com/articles/prepare-llm-fine-tuning-dataset
+Source: https://ctxwire.com/articles/prepare-llm-fine-tuning-dataset/

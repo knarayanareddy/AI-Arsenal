@@ -1,38 +1,58 @@
 ---
-id: "vercel-ai-gateway"
-name: "Vercel AI Gateway"
-type: "tool"
-job: ["production-serving","deployment","orchestration"]
-description: "Vercel-managed gateway that gives apps and coding agents one API for many models with routing and observability"
-url: "https://vercel.com/ai-gateway"
-cost_model: "usage-based"
-pricing_detail: "Available on all Vercel plans; model usage is billed through Vercel or your provider keys, and Token Pass is a monthly subscription for featured open-weight models."
-tags: ["routing","llm","agents"]
-maturity: "production"
-stack: ["typescript"]
+id: vercel-ai-gateway
+name: Vercel AI Gateway
+type: tool
+job:
+  - production-serving
+  - deployment
+  - orchestration
+description: Vercel-managed gateway that gives apps and coding agents one API for many models with routing and observability
+url: https://vercel.com/ai-gateway
+cost_model: usage-based
+pricing_detail: Available on all Vercel plans; model usage is billed through Vercel or your provider keys, and Token Pass is a monthly subscription for featured open-weight models.
+tags:
+  - routing
+  - llm
+  - agents
+maturity: production
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Available on all Vercel plans, including Hobby; model usage is billed on top of the plan. Token Pass adds a monthly subscription for featured open-weight models."
+free_tier_limits: Available on all Vercel plans, including Hobby; model usage is billed on top of the plan. Token Pass adds a monthly subscription for featured open-weight models.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://vercel.com/docs/ai-gateway"
+docs_url: https://vercel.com/docs/ai-gateway
 github_url: null
-alternatives: ["openrouter","portkey","litellm","llmgateway"]
-integrates_with: ["vercel","openrouter","openai-agents-python"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - openrouter
+  - portkey
+  - litellm
+  - llmgateway
+integrates_with:
+  - vercel
+  - openrouter
+  - openai-agents-python
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Convenient when your app or coding agents already use Vercel; model pricing and provider terms still need tracking outside the dashboard."
-status: "active"
-phase: "serving-and-deployment"
-audience: ["production","prototype"]
-best_when: ["You build on Vercel or the AI SDK and want one API key, model routing and fallback across text, image, video, speech and embedding models.","You want to point coding agents such as Claude Code or Codex at a gateway to switch models or use Token Pass open-weight models."]
-avoid_when: ["You need an on-premises or multi-cloud gateway, because Vercel AI Gateway is a hosted service and cannot be self-hosted.","You need fully predictable per-token bills independent of Vercel plan rules, since provider pricing and plan usage remain separate line items."]
+verdict: solid-choice
+verdict_rationale: Convenient when your app or coding agents already use Vercel; model pricing and provider terms still need tracking outside the dashboard.
+status: active
+phase: serving-and-deployment
+audience:
+  - production
+  - prototype
+best_when:
+  - You build on Vercel or the AI SDK and want one API key, model routing and fallback across text, image, video, speech and embedding models.
+  - You want to point coding agents such as Claude Code or Codex at a gateway to switch models or use Token Pass open-weight models.
+avoid_when:
+  - You need an on-premises or multi-cloud gateway, because Vercel AI Gateway is a hosted service and cannot be self-hosted.
+  - You need fully predictable per-token bills independent of Vercel plan rules, since provider pricing and plan usage remain separate line items.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: vercel.com/ai-gateway and Vercel AI Gateway docs (available on all plans, AI_GATEWAY_API_KEY, model routing and fallback, AI SDK and coding-agent entry points, Token Pass, modalities). No hands-on call test."
+enrichment_status: reviewed
+enrichment_notes: Verified against vercel.com/ai-gateway/docs and independent Zack Proser hands-on review (https://zackproser.com/blog/vercel-ai-gateway-review, 2026-08-02). Available on all plans; AI_GATEWAY_API_KEY; model routing/fallback; AI SDK/coding-agent entry points; 480 models; $5 monthly credits. No hands-on call test.
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +113,6 @@ The service is hosted only and tied to Vercel accounts and terms, so it is not s
 
 ## Buzz & Reception
 
-Vercel documents AI Gateway as available on all plans and integrates it with the AI SDK and coding-agent workflows. This review used official pages only. No independent latency or cost comparison was run; validate provider prices and routing behavior for your own usage.
+
+Zack Proser used Vercel AI Gateway for two weeks in mid-2026 with Claude Code and measured cost and latency while switching models through its public table. Vercel's docs and pricing remain the official source; no hands-on call test was run for this entry.
+

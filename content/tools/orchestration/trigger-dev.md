@@ -1,40 +1,64 @@
 ---
-id: "trigger-dev"
-name: "Trigger.dev"
-type: "tool"
-job: ["orchestration","deployment"]
-description: "Durable background task runtime for long-running AI agents and workflows with queues, retries and tracing"
-url: "https://trigger.dev"
-cost_model: "freemium"
-pricing_detail: "Free $0/mo with $5 monthly credits, 20 concurrent runs and 5 members; Hobby $10/mo; Pro $50/mo; compute and run invocations billed after credits."
-tags: ["agents","orchestration","stateful"]
-maturity: "production"
-stack: ["typescript","python"]
+id: trigger-dev
+name: Trigger.dev
+type: tool
+job:
+  - orchestration
+  - deployment
+description: Durable background task runtime for long-running AI agents and workflows with queues, retries and tracing
+url: https://trigger.dev
+cost_model: freemium
+pricing_detail: Free $0/mo with $5 monthly credits, 20 concurrent runs and 5 members; Hobby $10/mo; Pro $50/mo; compute and run invocations billed after credits.
+tags:
+  - agents
+  - orchestration
+  - stateful
+maturity: production
+stack:
+  - typescript
+  - python
 free_tier: true
-free_tier_limits: "Free plan: $0/mo, $5/month free credits, 20 concurrent runs, 5 team members, 10 schedules and 1-day log retention."
+free_tier_limits: 'Free plan: $0/mo, $5/month free credits, 20 concurrent runs, 5 team members, 10 schedules and 1-day log retention.'
 self_hostable: true
 open_source: true
-source_url: "https://github.com/triggerdotdev/trigger.dev"
-docs_url: "https://trigger.dev/docs"
-github_url: "https://github.com/triggerdotdev/trigger.dev"
-alternatives: ["temporal","prefect","dagster","hatchet"]
-integrates_with: ["claude-code","openai-agents-python","vercel"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/triggerdotdev/trigger.dev
+docs_url: https://trigger.dev/docs
+github_url: https://github.com/triggerdotdev/trigger.dev
+alternatives:
+  - temporal
+  - prefect
+  - dagster
+  - hatchet
+integrates_with:
+  - claude-code
+  - openai-agents-python
+  - vercel
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Strong option for TypeScript teams running long agent tasks that must survive restarts; self-hosting and pricing need a closer look at scale."
-status: "active"
-phase: "orchestration"
-audience: ["production","prototype"]
-best_when: ["An agent task can run for minutes or hours and must survive deploys, crashes and restarts without losing progress.","You want background runs, queues, schedules, webhooks and agent/LLM tracing in one hosted or self-hosted runtime."]
-avoid_when: ["You need a synchronous in-process agent loop inside a web request, because Trigger's task queue and deployment model add latency and infrastructure for short calls.","A managed cloud is not allowed and your team cannot operate the self-hosted stack, since the hosted service is the default path."]
+verdict: solid-choice
+verdict_rationale: Strong option for TypeScript teams running long agent tasks that must survive restarts; self-hosting and pricing need a closer look at scale.
+status: active
+phase: orchestration
+audience:
+  - production
+  - prototype
+best_when:
+  - An agent task can run for minutes or hours and must survive deploys, crashes and restarts without losing progress.
+  - You want background runs, queues, schedules, webhooks and agent/LLM tracing in one hosted or self-hosted runtime.
+avoid_when:
+  - You need a synchronous in-process agent loop inside a web request, because Trigger's task queue and deployment model add latency and infrastructure for short calls.
+  - A managed cloud is not allowed and your team cannot operate the self-hosted stack, since the hosted service is the default path.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: trigger.dev/pricing (Free $5 credits, 20 concurrent runs, 5 members; Hobby $10; Pro $50; run invocation $0.25/10k plus compute; self-host FAQ) and GitHub repository triggerdotdev/trigger.dev. No hands-on run test."
+enrichment_status: reviewed
+enrichment_notes: 'Verified against trigger.dev/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=45250720 (2025-09-15). GitHub live check 2026-12-25: 17,014 stars, last commit 2026-12-16, Apache-2.0. Free $5 credits/20 concurrent runs; Hobby $10; Pro $50; run invocation $0.25/10k plus compute. No hands-on run test.'
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=45250720
+    date: '2025-09-15'
+    description: 'Launch HN: Trigger.dev open-source AI app workflow platform (162 points, 65 comments)'
 ---
 
 ## Overview
@@ -93,4 +117,6 @@ Trigger.dev is a workflow runtime, not an agent framework; planning, prompts and
 
 ## Buzz & Reception
 
-Trigger.dev publishes self-hosting instructions and documents runs lasting more than six months for long-running agents. Pricing and limits were read from the official pricing page on 2026-12-25. No independent performance or reliability test was run.
+
+Trigger.dev's Launch HN thread drew 162 points and 65 comments on 2025-09-15 about its open-source workflow platform for AI apps. Trigger.dev's pricing and docs remain the official source; no hands-on run test was added.
+

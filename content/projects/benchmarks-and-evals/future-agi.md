@@ -1,48 +1,62 @@
 ---
 id: future-agi
-name: "Future AGI"
+name: Future AGI
 version_tracked: null
 artifact_type: platform
 category: evaluation
 subcategory: evaluation
-description: "Open-source platform for tracing, evaluating, simulating, and improving AI agents with datasets, gateway, and guardrails"
-github_url: "https://github.com/future-agi/future-agi"
-license: "Apache-2.0"
-primary_language: "TypeScript"
-org_or_maintainer: "Future AGI"
-tags: [evaluation, observability, tracing, agents, guardrails]
+description: Open-source platform for tracing, evaluating, simulating, and improving AI agents with datasets, gateway, and guardrails
+github_url: https://github.com/future-agi/future-agi
+license: Apache-2.0
+primary_language: TypeScript
+org_or_maintainer: Future AGI
+tags:
+  - evaluation
+  - observability
+  - tracing
+  - agents
+  - guardrails
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 5763
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: benchmark-and-eval
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Self-hostable evaluation and observability platform that connects tracing, datasets, simulated users, gateway guardrails, and prompt improvement"
+  - Self-hostable evaluation and observability platform that connects tracing, datasets, simulated users, gateway guardrails, and prompt improvement
 best_for:
-  - "You want OpenTelemetry-based tracing plus LLM evals and datasets in one self-hostable platform for agent applications"
-  - "You need to simulate realistic users and scenarios against an agent before shipping a change"
-  - "You want gateway guardrails, experiments, annotations, and CI evals sharing the same trace store"
+  - You want OpenTelemetry-based tracing plus LLM evals and datasets in one self-hostable platform for agent applications
+  - You need to simulate realistic users and scenarios against an agent before shipping a change
+  - You want gateway guardrails, experiments, annotations, and CI evals sharing the same trace store
 avoid_if:
-  - "You need only basic request logging; a lightweight tracing library or gateway is much smaller than a full platform"
-  - "You cannot self-host a multi-service platform or must avoid a vendor cloud option"
-  - "You need a narrow, stable open-source library; this is a broad product with a hosted tier and moving feature set"
+  - You need only basic request logging; a lightweight tracing library or gateway is much smaller than a full platform
+  - You cannot self-host a multi-service platform or must avoid a vendor cloud option
+  - You need a narrow, stable open-source library; this is a broad product with a hosted tier and moving feature set
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (5,763), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Tracing, evals, simulations, datasets, gateway, guardrails, and self-host claims come from the README; no platform deployment was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent Future AGI review (https://andrew.ooo/posts/future-agi-review-open-source-llm-eval-observability, 2026-09-07) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

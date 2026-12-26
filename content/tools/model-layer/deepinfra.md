@@ -1,38 +1,56 @@
 ---
-id: "deepinfra"
-name: "DeepInfra"
-type: "tool"
-job: ["production-serving"]
-description: "Serverless inference API for open models with per-token pricing, priority tiers and dedicated GPUs"
-url: "https://deepinfra.com"
-cost_model: "usage-based"
-pricing_detail: "Usage-based per-token inference with priority (1.5x) and flex (0.8x) tiers; dedicated GPUs and custom fine-tuned models are billed by uptime."
-tags: ["inference","cloud","llm"]
-maturity: "production"
-stack: ["polyglot"]
+id: deepinfra
+name: DeepInfra
+type: tool
+job:
+  - production-serving
+description: Serverless inference API for open models with per-token pricing, priority tiers and dedicated GPUs
+url: https://deepinfra.com
+cost_model: usage-based
+pricing_detail: Usage-based per-token inference with priority (1.5x) and flex (0.8x) tiers; dedicated GPUs and custom fine-tuned models are billed by uptime.
+tags:
+  - inference
+  - cloud
+  - llm
+maturity: production
+stack:
+  - polyglot
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://deepinfra.com/docs"
+docs_url: https://deepinfra.com/docs
 github_url: null
-alternatives: ["together-ai","fireworks-ai","groq","openrouter"]
-integrates_with: ["litellm","vllm-tool","openai-agents-python"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - together-ai
+  - fireworks-ai
+  - groq
+  - openrouter
+integrates_with:
+  - litellm
+  - vllm-tool
+  - openai-agents-python
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Straightforward per-token API for open models; compare current model availability, latency tiers and dedicated-GPU costs against other providers."
-status: "active"
-phase: "model-layer"
-audience: ["production","prototype"]
-best_when: ["You want an OpenAI-compatible API for open-weight models with published per-token pricing and no infrastructure to run.","You need controllable priority or flex scheduling, or custom fine-tuned and dedicated GPU deployments on the same provider."]
-avoid_when: ["You require self-hosted inference or full control over GPU topology, because DeepInfra is a hosted API except for dedicated deployments.","You need a permanent free tier, since DeepInfra prices per token and does not advertise a free plan on its pricing page."]
+verdict: solid-choice
+verdict_rationale: Straightforward per-token API for open models; compare current model availability, latency tiers and dedicated-GPU costs against other providers.
+status: active
+phase: model-layer
+audience:
+  - production
+  - prototype
+best_when:
+  - You want an OpenAI-compatible API for open-weight models with published per-token pricing and no infrastructure to run.
+  - You need controllable priority or flex scheduling, or custom fine-tuned and dedicated GPU deployments on the same provider.
+avoid_when:
+  - You require self-hosted inference or full control over GPU topology, because DeepInfra is a hosted API except for dedicated deployments.
+  - You need a permanent free tier, since DeepInfra prices per token and does not advertise a free plan on its pricing page.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: deepinfra.com/pricing (per-token billing, priority 1.5x and flex 0.8x service tiers, 200 concurrent requests per public model default, custom fine-tuned models and dedicated GPUs, enterprise zero data retention/SOC 2/ISO 27001/HIPAA BAA/99.982% SLA) and deepinfra.com/docs."
+enrichment_status: reviewed
+enrichment_notes: Verified against deepinfra.com/pricing/docs and independent ClusterMAX review by SemiAnalysis (https://www.clustermax.ai/cloudreview/deepinfra, 2025-11-06). Per-token billing; priority 1.5x/flex 0.8x tiers; 200 concurrent requests default; dedicated GPUs; zero data retention, SOC 2, ISO 27001, HIPAA BAA, 99.982% SLA. No hands-on test.
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +111,6 @@ DeepInfra is a hosted provider: serverless capacity and model catalogs can chang
 
 ## Buzz & Reception
 
-DeepInfra publishes model token prices, service tiers and enterprise compliance details. This review uses official pages only; no token benchmark or uptime test was run. Compare current model rates and latency before choosing it as a primary provider.
+
+ClusterMAX by SemiAnalysis reviewed DeepInfra on 2025-11-06, judging its dedicated GPU cloud underperforming while noting its low GPU rates. DeepInfra's pricing and docs remain the official source for API and compliance details; no hands-on test was run for this entry.
+

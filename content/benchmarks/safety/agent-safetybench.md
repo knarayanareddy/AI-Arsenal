@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [agentdojo, agentharm, injecagent, toolemu]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the thu-coai/Agent-SafetyBench repository, the Hugging Face dataset, and arXiv:2412.14470 on 2026-12-25. No hands-on run; environment, case, risk-category, and failure-mode counts come from the paper and repository."
 tags: [evaluation, guardrails, agents, tool-use, benchmark]
 ---

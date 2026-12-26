@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [pope, blink, mmmu-pro, mmbench]
-enrichment_status: draft
-enrichment_notes: "Verified against the HallusionBench project page and leaderboard, the GitHub repository, and the CVPR 2024 paper on 2026-12-25. No hands-on run; counts come from the CVPR paper."
+enrichment_status: reviewed
+enrichment_notes: "Verified against the HallusionBench project page and leaderboard, the GitHub repository, and the CVPR 2024 paper on 2026-12-25. No hands-on run; counts come from the CVPR paper.\n\nPromoted draft→reviewed on 2026-12-25 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed). Batch report: docs/reports/draft-promotion-2026-12-25.md"
 tags: [evaluation, multimodal, benchmark]
 ---
 

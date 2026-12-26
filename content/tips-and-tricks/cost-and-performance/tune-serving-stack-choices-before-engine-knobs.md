@@ -1,24 +1,36 @@
 ---
-id: "tune-serving-stack-choices-before-engine-knobs"
-title: "Tune Serving Stack Choices Before Engine Knobs"
-category: "cost-reduction"
-tags: ["inference", "efficiency", "llm"]
-difficulty: "advanced"
-impact: "high"
-time_to_implement: "1 day"
+id: tune-serving-stack-choices-before-engine-knobs
+title: Tune Serving Stack Choices Before Engine Knobs
+category: cost-reduction
+tags:
+  - inference
+  - efficiency
+  - llm
+difficulty: advanced
+impact: high
+time_to_implement: 1 day
 phase: cost-and-performance
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["llm-serving", "capacity-planning"]
-gotchas: ["All results are hardware-specific and model-specific; rerun the comparison on the instance family and precision you actually serve", "Published engine tuners tie the best stack search on a fixed stack, so the gain here comes from changing the stack choices", "A roofline estimate can rank a configuration highly while a real deployment fails on memory or a framework limitation"]
-source_url: "https://arxiv.org/abs/2612.40066"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - llm-serving
+  - capacity-planning
+gotchas:
+  - All results are hardware-specific and model-specific; rerun the comparison on the instance family and precision you actually serve
+  - Published engine tuners tie the best stack search on a fixed stack, so the gain here comes from changing the stack choices
+  - A roofline estimate can rank a configuration highly while a real deployment fails on memory or a framework limitation
+source_url: https://arxiv.org/abs/2612.40066
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

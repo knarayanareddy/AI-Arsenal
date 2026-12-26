@@ -1,38 +1,57 @@
 ---
-id: "datadog-llm-observability"
-name: "Datadog LLM Observability"
-type: "tool"
-job: ["tracing","monitoring","evaluation"]
-description: "Datadog module for tracing, monitoring and evaluating LLM and agent calls beside infrastructure telemetry"
-url: "https://www.datadoghq.com/product/llm-observability/"
-cost_model: "usage-based"
-pricing_detail: "Paid Datadog add-on billed by usage; no public flat list price is stated in the docs, and a free trial is offered."
-tags: ["observability","llm","monitoring"]
-maturity: "production"
-stack: ["polyglot"]
+id: datadog-llm-observability
+name: Datadog LLM Observability
+type: tool
+job:
+  - tracing
+  - monitoring
+  - evaluation
+description: Datadog module for tracing, monitoring and evaluating LLM and agent calls beside infrastructure telemetry
+url: https://www.datadoghq.com/product/llm-observability/
+cost_model: usage-based
+pricing_detail: Paid Datadog add-on billed by usage; no public flat list price is stated in the docs, and a free trial is offered.
+tags:
+  - observability
+  - llm
+  - monitoring
+maturity: production
+stack:
+  - polyglot
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.datadoghq.com/llm_observability/"
+docs_url: https://docs.datadoghq.com/llm_observability/
 github_url: null
-alternatives: ["langsmith","langwatch","agentops","arize-ax"]
-integrates_with: ["openai-agents-python","langchain-tool","litellm"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - langsmith
+  - langwatch
+  - agentops
+  - arize-ax
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+  - litellm
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Compelling when Datadog is already the observability system of record; cost and Datadog coupling make it a poor fit for lightweight stacks."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["production"]
-best_when: ["Your services already send APM traces, logs and infrastructure metrics to Datadog and you want model and agent traces beside them.","You need centralized alerting and retention across application and LLM telemetry under one procurement and governance process."]
-avoid_when: ["You want an open-source or self-hosted tracing stack, because LLM Observability is a hosted Datadog module.","Your budget cannot absorb usage-based observability pricing or you only need a lightweight trace viewer for a small prototype."]
+verdict: solid-choice
+verdict_rationale: Compelling when Datadog is already the observability system of record; cost and Datadog coupling make it a poor fit for lightweight stacks.
+status: active
+phase: evaluation-and-observability
+audience:
+  - production
+best_when:
+  - Your services already send APM traces, logs and infrastructure metrics to Datadog and you want model and agent traces beside them.
+  - You need centralized alerting and retention across application and LLM telemetry under one procurement and governance process.
+avoid_when:
+  - You want an open-source or self-hosted tracing stack, because LLM Observability is a hosted Datadog module.
+  - Your budget cannot absorb usage-based observability pricing or you only need a lightweight trace viewer for a small prototype.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: Datadog LLM Observability product page and docs.datadoghq.com/llm_observability (tracing, evaluation, monitoring, annotation queues, APM/log correlation), plus Datadog pricing page for paid add-on/trial framing."
+enrichment_status: reviewed
+enrichment_notes: Verified against Datadog docs and independent Eval Teardown review (https://evalteardown.com/posts/scoring-datadog-llm-observability-against-an-eval-rubric-it-was-never-designed-t, 2026-11-28). Tracing, evaluation, monitoring, annotation queues, APM/log correlation; strong traces/judges but agent correctness still needs auditing. No hands-on test.
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +112,6 @@ The module is a paid add-on with usage-based pricing that is not fully published
 
 ## Buzz & Reception
 
-Datadog documents LLM Observability as a product within its observability platform. Pricing is usage-based and not fully public in the docs, so this review records only the paid add-on and free-trial framing. No independent benchmark was run.
+
+Eval Teardown's 2026 review found Datadog's tracing and judges strong while arguing that agent correctness still needs auditing beyond the product's built-in evaluations. Datadog's docs and pricing page remain the official source; no hands-on test was run for this entry.
+

@@ -4,8 +4,8 @@
   "title": "AI Arsenal Research Entry",
   "type": "object",
   "additionalProperties": false,
-  "x-schema-version": "1.0.0",
-  "x-migration-note": "Research-vertical reorganisation: COMPLETE as of 2026-07-01 (25/25 entries migrated, confirmed via `pnpm run migration:research:progress` reporting 100%). This schema now applies to every research entry -- content/research/papers/ (the pre-migration flat location) has been removed entirely, and schemas/paper.schema.json is retired; scripts/validate-schema.js's dispatch logic (dispatch-by-`phase`-presence) is now a no-op since every entry carries `phase`, but is left in place rather than removed since it is harmless and documents the migration history. All previously-optional fields are now required, matching this schema's `x-required-after-migration` list from the migration period. CI now runs `migration:research:enforce` (exit 1 if any entry regresses below 100%) instead of `migration:research:progress`, in the same atomic commit as this required-fields flip, per the schema promotion sequencing rule established for the tools and projects verticals.",
+  "x-schema-version": "1.1.0",
+  "x-migration-note": "Research-vertical reorganisation: COMPLETE as of 2026-07-01 (25/25 entries migrated, confirmed via `pnpm run migration:research:progress` reporting 100%). This schema now applies to every research entry -- content/research/papers/ (the pre-migration flat location) has been removed entirely, and schemas/paper.schema.json is retired; scripts/validate-schema.js's dispatch logic (dispatch-by-`phase`-presence) is now a no-op since every entry carries `phase`, but is left in place rather than removed since it is harmless and documents the migration history. All previously-optional fields are now required, matching this schema's `x-required-after-migration` list from the migration period. CI now runs `migration:research:enforce` (exit 1 if any entry regresses below 100%) instead of `migration:research:progress`, in the same atomic commit as this required-fields flip, per the schema promotion sequencing rule established for the tools and projects verticals. Schema 1.1.0 adds optional enrichment_notes and buzz_sources so research/tips entries can carry the same review record as projects/tools.",
   "required": [
     "id",
     "title",
@@ -203,6 +203,20 @@
         "verified"
       ]
     },
+    "enrichment_notes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 400
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "buzz_sources": {
+      "$ref": "#/$defs/buzzSources"
+    },
     "quality_grade": {
       "type": "string",
       "enum": [
@@ -268,6 +282,46 @@
         "minLength": 1
       },
       "uniqueItems": true
+    },
+    "buzzSources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "url",
+          "date",
+          "description"
+        ],
+        "properties": {
+          "source": {
+            "enum": [
+              "x-twitter",
+              "youtube",
+              "hackernews",
+              "reddit",
+              "arxiv",
+              "github-trending",
+              "newsletter",
+              "conference",
+              "podcast"
+            ]
+          },
+          "url": {
+            "$ref": "#/$defs/url"
+          },
+          "date": {
+            "$ref": "#/$defs/date"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        }
+      },
+      "default": []
     }
   }
 }

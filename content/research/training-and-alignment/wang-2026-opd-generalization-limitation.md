@@ -1,38 +1,42 @@
 ---
-id: "wang-2026-opd-generalization-limitation"
-title: "On the Generalization Limitation of On-Policy Distillation for Post-RL Consolidation"
+id: wang-2026-opd-generalization-limitation
+title: On the Generalization Limitation of On-Policy Distillation for Post-RL Consolidation
 phase: training-and-alignment
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Wang, Y."
-  - "Zhou, Y."
-  - "Zhu, S."
-  - "Luo, H."
-  - "et al."
-arxiv_id: "2611.05609"
-arxiv_url: "https://arxiv.org/abs/2611.05609"
-pdf_url: "https://arxiv.org/pdf/2611.05609"
+  - Wang, Y.
+  - Zhou, Y.
+  - Zhu, S.
+  - Luo, H.
+  - et al.
+arxiv_id: '2611.05609'
+arxiv_url: https://arxiv.org/abs/2611.05609
+pdf_url: https://arxiv.org/pdf/2611.05609
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Finds multi-teacher on-policy distillation can reach 96-103% of teacher in-distribution scores while scoring 2.45-16.25% below the base model out of distribution; complementary data and teacher capability reduce the gap."
-key_contribution: "Shows that near-perfect in-distribution distillation can mask incomplete capability consolidation, quantifies OOD forgetting across extrapolative and compositional settings, and proposes geometry-based patching plus base-preserving replay."
+tldr: Finds multi-teacher on-policy distillation can reach 96-103% of teacher in-distribution scores while scoring 2.45-16.25% below the base model out of distribution; complementary data and teacher capability reduce the gap.
+key_contribution: Shows that near-perfect in-distribution distillation can mask incomplete capability consolidation, quantifies OOD forgetting across extrapolative and compositional settings, and proposes geometry-based patching plus base-preserving replay.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "training"
-  - "distillation"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - training
+  - distillation
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

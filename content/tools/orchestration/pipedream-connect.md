@@ -1,38 +1,56 @@
 ---
-id: "pipedream-connect"
-name: "Pipedream Connect"
-type: "tool"
-job: ["orchestration","deployment"]
-description: "Embedded integration layer that manages user OAuth and lets AI products call thousands of app APIs"
-url: "https://pipedream.com/connect"
-cost_model: "freemium"
-pricing_detail: "Connect is free in development mode; production requires the Startup plan ($99/mo billed annually, $150/mo billed monthly) or a higher Pipedream plan."
-tags: ["tool-use","security","agents","orchestration"]
-maturity: "production"
-stack: ["polyglot"]
+id: pipedream-connect
+name: Pipedream Connect
+type: tool
+job:
+  - orchestration
+  - deployment
+description: Embedded integration layer that manages user OAuth and lets AI products call thousands of app APIs
+url: https://pipedream.com/connect
+cost_model: freemium
+pricing_detail: Connect is free in development mode; production requires the Startup plan ($99/mo billed annually, $150/mo billed monthly) or a higher Pipedream plan.
+tags:
+  - tool-use
+  - security
+  - agents
+  - orchestration
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Development mode is free; shipping Connect integrations to production requires the Startup plan from $99/mo billed annually."
+free_tier_limits: Development mode is free; shipping Connect integrations to production requires the Startup plan from $99/mo billed annually.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://pipedream.com/docs/connect"
+docs_url: https://pipedream.com/docs/connect
 github_url: null
-alternatives: ["composio","arcade-ai","scalekit"]
-integrates_with: ["openai-agents-python","langchain-tool"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - composio
+  - arcade-ai
+  - scalekit
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Practical embedded integration layer for products that need user OAuth and app actions; production pricing and connector coverage should be checked first."
-status: "active"
-phase: "orchestration"
-audience: ["production","prototype"]
-best_when: ["You are embedding agent or automation features into a SaaS product and need customers to connect their own apps through managed OAuth flows.","You want to call a large catalog of third-party APIs from backend code without building and maintaining each connector and token refresh job."]
-avoid_when: ["You can accept only self-hosted infrastructure, because Pipedream Connect is a hosted integration platform with no documented self-hosted deployment.","Your integration needs are limited to one internal API, where a direct SDK and your own OAuth client are simpler than adding a connector platform."]
+verdict: solid-choice
+verdict_rationale: Practical embedded integration layer for products that need user OAuth and app actions; production pricing and connector coverage should be checked first.
+status: active
+phase: orchestration
+audience:
+  - production
+  - prototype
+best_when:
+  - You are embedding agent or automation features into a SaaS product and need customers to connect their own apps through managed OAuth flows.
+  - You want to call a large catalog of third-party APIs from backend code without building and maintaining each connector and token refresh job.
+avoid_when:
+  - You can accept only self-hosted infrastructure, because Pipedream Connect is a hosted integration platform with no documented self-hosted deployment.
+  - Your integration needs are limited to one internal API, where a direct SDK and your own OAuth client are simpler than adding a connector platform.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: pipedream.com/docs/connect (Connect API, managed auth, credentials encrypted at rest, no payload storage for Connect, development free then production pricing), pipedream.com/connect and pipedream.com/pricing (Startup $99/mo billed annually, $150/mo billed monthly; 100 users included). No hands-on OAuth flow."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: pipedream.com/docs/connect (Connect API, managed auth, credentials encrypted at rest, no payload storage for Connect, development free then production pricing), pipedream.com/connect and pipedream.com/pricing (Startup $99/mo billed annually, $150/mo billed monthly; 100 users included). No hands-on OAuth flow.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

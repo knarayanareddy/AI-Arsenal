@@ -1,48 +1,60 @@
 ---
 id: tracely
-name: "Tracely"
+name: Tracely
 version_tracked: null
 artifact_type: platform
 category: evaluation
 subcategory: evaluation
-description: "Trace-native CI/CD for AI agents that turns production failures into regression tests and release gates"
-github_url: "https://github.com/Jwuthri/Tracely-ai"
-license: "MIT"
-primary_language: "Python"
-org_or_maintainer: "Jwuthri"
-tags: [evaluation, observability, tracing, agents, guardrails]
+description: Trace-native CI/CD for AI agents that turns production failures into regression tests and release gates
+github_url: https://github.com/Jwuthri/Tracely-ai
+license: MIT
+primary_language: Python
+org_or_maintainer: Jwuthri
+tags:
+  - evaluation
+  - observability
+  - tracing
+  - agents
+  - guardrails
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 1116
 trending_score: 0
-last_commit: "2026-12-19"
-docs_url: "https://doc.tracely-ai.com"
+last_commit: '2026-12-19'
+docs_url: https://doc.tracely-ai.com
 demo_url: null
 paper_url: null
 paper_id: null
 phase: benchmark-and-eval
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Agent observability and evaluation system that grades traces, clusters failures, freezes bad runs into replayable tests, and blocks pull requests"
+  - Agent observability and evaluation system that grades traces, clusters failures, freezes bad runs into replayable tests, and blocks pull requests
 best_for:
-  - "You want production agent failures to become hermetic replayable regression cases that run in CI without hand-authoring a dataset"
-  - "You need trace-level grading, failure clustering, and alerts in one self-hostable stack"
-  - "You want a pull-request release gate that blocks a change which would reintroduce a captured failure"
+  - You want production agent failures to become hermetic replayable regression cases that run in CI without hand-authoring a dataset
+  - You need trace-level grading, failure clustering, and alerts in one self-hostable stack
+  - You want a pull-request release gate that blocks a change which would reintroduce a captured failure
 avoid_if:
-  - "You need a lightweight SDK only; Tracely's value depends on running its API, worker, UI, and databases"
-  - "Your traces lack enough context or replayable tool state to freeze a failure into a deterministic case"
-  - "You need a mature enterprise platform with a long support history; this is an early project"
+  - You need a lightweight SDK only; Tracely's value depends on running its API, worker, UI, and databases
+  - Your traces lack enough context or replayable tool state to freeze a failure into a deterministic case
+  - You need a mature enterprise platform with a long support history; this is an early project
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [future-agi, orcareplay]
+alternatives:
+  - future-agi
+  - orcareplay
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (1,116), licence (MIT) and last commit (2026-12-19) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Trace grading, failure clustering, replayable tests, CI gate, stack, and SDK claims come from the README; no stack was deployed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (1,116), licence (MIT) and last commit (2026-12-19) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Trace grading, failure clustering, replayable tests, CI gate, stack, and SDK claims come from the README; no stack was deployed. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

@@ -6,14 +6,14 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [data strategy](./data-strategy/) | 5 entries | 2026-12-25 |
-| [diagrams](./diagrams/) | 0 entries | 2026-12-25 |
-| [evaluation strategy](./evaluation-strategy/) | 3 entries | 2026-12-25 |
-| [model selection](./model-selection/) | 3 entries | 2026-12-25 |
-| [patterns](./patterns/) | 0 entries | 2026-12-25 |
-| [reference stacks](./reference-stacks/) | 6 entries | 2026-12-25 |
-| [serving patterns](./serving-patterns/) | 6 entries | 2026-12-25 |
-| [system design](./system-design/) | 6 entries | 2026-12-25 |
+| [data strategy](./data-strategy/) | 5 entries | 2026-12-26 |
+| [diagrams](./diagrams/) | 0 entries | 2026-12-26 |
+| [evaluation strategy](./evaluation-strategy/) | 3 entries | 2026-12-26 |
+| [model selection](./model-selection/) | 3 entries | 2026-12-26 |
+| [patterns](./patterns/) | 0 entries | 2026-12-26 |
+| [reference stacks](./reference-stacks/) | 6 entries | 2026-12-26 |
+| [serving patterns](./serving-patterns/) | 6 entries | 2026-12-26 |
+| [system design](./system-design/) | 6 entries | 2026-12-26 |
 
 ## Recently Added
 

@@ -1,24 +1,36 @@
 ---
-id: "separate-capability-evals-from-regression-evals"
-title: "Separate Capability Evals From Regression Evals"
-category: "debugging-llm-apps"
-tags: ["evaluation", "agents", "llm"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "3 hours"
+id: separate-capability-evals-from-regression-evals
+title: Separate Capability Evals From Regression Evals
+category: debugging-llm-apps
+tags:
+  - evaluation
+  - agents
+  - llm
+difficulty: intermediate
+impact: high
+time_to_implement: 3 hours
 phase: evaluation
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-evals", "ci"]
-gotchas: ["A capability task becomes a regression task once it passes reliably, so move it between suites instead of duplicating it", "A mixed suite average can rise while a previously working behavior breaks", "Capability tasks that never pass may need a better scaffold or a smaller step; do not keep them only to pad the suite"]
-source_url: "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-evals
+  - ci
+gotchas:
+  - A capability task becomes a regression task once it passes reliably, so move it between suites instead of duplicating it
+  - A mixed suite average can rise while a previously working behavior breaks
+  - Capability tasks that never pass may need a better scaffold or a smaller step; do not keep them only to pad the suite
+source_url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +61,4 @@ Tag each eval case as capability or regression. Regression cases come from solve
 ## Verification
 
 Run both suites before and after a known regression and confirm the regression suite fails while the capability suite reports separately. Check that the regression pass rate stays near 100% on unchanged behavior.
-Source: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+Source: https://www.anthropic.com/research/demystifying-evals-for-ai-agents

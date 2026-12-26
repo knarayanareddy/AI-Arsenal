@@ -6,13 +6,13 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [agents](./agents/) | 17 entries | 2026-12-25 |
-| [code](./code/) | 14 entries | 2026-12-25 |
-| [evaluation methods](./evaluation-methods/) | 14 entries | 2026-12-25 |
-| [general llm](./general-llm/) | 19 entries | 2026-12-25 |
-| [multimodal](./multimodal/) | 17 entries | 2026-12-25 |
-| [retrieval rag](./retrieval-rag/) | 15 entries | 2026-12-25 |
-| [safety](./safety/) | 16 entries | 2026-12-25 |
+| [agents](./agents/) | 17 entries | 2026-12-26 |
+| [code](./code/) | 14 entries | 2026-12-26 |
+| [evaluation methods](./evaluation-methods/) | 14 entries | 2026-12-26 |
+| [general llm](./general-llm/) | 19 entries | 2026-12-26 |
+| [multimodal](./multimodal/) | 17 entries | 2026-12-26 |
+| [retrieval rag](./retrieval-rag/) | 15 entries | 2026-12-26 |
+| [safety](./safety/) | 16 entries | 2026-12-26 |
 
 ## Recently Added
 

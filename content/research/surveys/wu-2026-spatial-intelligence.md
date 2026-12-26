@@ -1,39 +1,43 @@
 ---
-id: "wu-2026-spatial-intelligence"
-title: "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges"
+id: wu-2026-spatial-intelligence
+title: 'Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges'
 phase: surveys
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Wu, S."
-  - "Zhao, Y."
-  - "Ju, T."
-  - "Xu, J."
-  - "et al."
-arxiv_id: "2612.31362"
-arxiv_url: "https://arxiv.org/abs/2612.31362"
-pdf_url: "https://arxiv.org/pdf/2612.31362"
+  - Wu, S.
+  - Zhao, Y.
+  - Ju, T.
+  - Xu, J.
+  - et al.
+arxiv_id: '2612.31362'
+arxiv_url: https://arxiv.org/abs/2612.31362
+pdf_url: https://arxiv.org/pdf/2612.31362
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "A 662-page handbook on spatial intelligence for agents: spatially aware representations across 2D, 3D, 4D, language and audio, the perception-reasoning-generation pipeline, applications and open deployment gaps."
-key_contribution: "Organises spatial intelligence into five parts covering foundations, spatially aware representation and cross-modal alignment, perception-to-generation pipelines, applications and future challenges, and connects computer vision, NLP, 3D/4D modelling and robotics in one reference."
+tldr: 'A 662-page handbook on spatial intelligence for agents: spatially aware representations across 2D, 3D, 4D, language and audio, the perception-reasoning-generation pipeline, applications and open deployment gaps.'
+key_contribution: Organises spatial intelligence into five parts covering foundations, spatially aware representation and cross-modal alignment, perception-to-generation pipelines, applications and future challenges, and connects computer vision, NLP, 3D/4D modelling and robotics in one reference.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "multimodal"
-  - "vision"
-  - "agents"
-  - "research"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - multimodal
+  - vision
+  - agents
+  - research
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

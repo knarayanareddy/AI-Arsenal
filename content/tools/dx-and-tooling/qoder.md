@@ -1,38 +1,57 @@
 ---
-id: "qoder"
-name: "Qoder"
-type: "tool"
-job: ["prototyping"]
-description: "Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier"
-url: "https://qoder.com"
-cost_model: "freemium"
-pricing_detail: "Free with 2-week Pro trial (300 credits); Lite $10/mo (1,000 credits); Pro $20/mo (2,000); Pro+ $60/mo (6,000); Ultra $200/mo (20,000); Teams $40/seat/mo (3,000 credits)."
-tags: ["code-gen","cloud"]
-maturity: "production"
-stack: ["polyglot"]
+id: qoder
+name: Qoder
+type: tool
+job:
+  - prototyping
+description: Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier
+url: https://qoder.com
+cost_model: freemium
+pricing_detail: Free with 2-week Pro trial (300 credits); Lite $10/mo (1,000 credits); Pro $20/mo (2,000); Pro+ $60/mo (6,000); Ultra $200/mo (20,000); Teams $40/seat/mo (3,000 credits).
+tags:
+  - code-gen
+  - cloud
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Free plan has limited completions and user messages, basic models and BYOK, plus a one-time two-week Pro trial with 300 credits."
+free_tier_limits: Free plan has limited completions and user messages, basic models and BYOK, plus a one-time two-week Pro trial with 300 credits.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.qoder.com"
+docs_url: https://docs.qoder.com
 github_url: null
-alternatives: ["cursor","windsurf","claude-code","trae"]
-integrates_with: ["github-copilot","claude-code"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - cursor
+  - windsurf
+  - claude-code
+  - trae
+integrates_with:
+  - github-copilot
+  - claude-code
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Clear credit tiers and free BYOK make it worth testing; credit expiry and model access differences between plans require usage monitoring."
-status: "active"
-phase: "dx-and-tooling"
-audience: ["prototype","production"]
-best_when: ["You want a credit-based agentic coding platform with a free BYOK tier and a two-week Pro trial to compare model quality.","You need repo wiki and cloud-agent features with predictable monthly credit quotas from $10 to $200."]
-avoid_when: ["You want generous pay-as-you-go with rollover credits, because plan credits expire at the end of each billing period and do not roll over.","You require an open-source or self-hosted AI coding platform, since Qoder is a proprietary hosted product."]
+verdict: solid-choice
+verdict_rationale: Clear credit tiers and free BYOK make it worth testing; credit expiry and model access differences between plans require usage monitoring.
+status: active
+phase: dx-and-tooling
+audience:
+  - prototype
+  - production
+best_when:
+  - You want a credit-based agentic coding platform with a free BYOK tier and a two-week Pro trial to compare model quality.
+  - You need repo wiki and cloud-agent features with predictable monthly credit quotas from $10 to $200.
+avoid_when:
+  - You want generous pay-as-you-go with rollover credits, because plan credits expire at the end of each billing period and do not roll over.
+  - You require an open-source or self-hosted AI coding platform, since Qoder is a proprietary hosted product.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.qoder.com/account/pricing (Free with 2-week Pro trial and 300 credits; Lite $10/1,000 credits; Pro $20/2,000; Pro+ $60/6,000; Ultra $200/20,000; Teams $40/seat/3,000; credits expire; BYOK free), qoder.com/blog/qoder-lite (cloud agents, Repo Wiki, feature parity) and qoder.com. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against docs.qoder.com pricing and independent hands-on Second Talent review (https://www.secondtalent.com/resources/qoder-ai-review, 2026-12-09). Free trial 300 credits; Lite $10/1,000; Pro $20/2,000; Ultra $200/20,000; credits expire; BYOK free. No hands-on test here.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +112,6 @@ Plan credits expire at the end of each billing period and do not roll over, so u
 
 ## Buzz & Reception
 
-Qoder documents plan prices, credit allotments and expiry rules. This review used official documentation and the product blog only; no coding task benchmark was run. Monitor credit burn during the trial.
+
+Second Talent ran seven hands-on coding tests on Qoder on 2026-12-09, reporting that its Agent mode passed six outright and handled most of the seventh. Qoder's pricing and docs remain the official source; no hands-on test was run for this entry.
+

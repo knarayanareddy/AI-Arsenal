@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [rewardbench, judgebench, llm-as-a-judge, lmarena]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the THU-KEG/RM-Bench repository and leaderboard repository, the Hugging Face dataset, and arXiv:2410.16184 on 2026-12-25. No hands-on run; about-1.33k prompts and the domain/style setup come from the repository and dataset card."
 tags: [evaluation, rlhf, benchmark]
 ---

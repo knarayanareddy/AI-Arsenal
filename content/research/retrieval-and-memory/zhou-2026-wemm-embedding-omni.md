@@ -1,38 +1,42 @@
 ---
-id: "zhou-2026-wemm-embedding-omni"
-title: "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales"
+id: zhou-2026-wemm-embedding-omni
+title: 'WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales'
 phase: retrieval-and-memory
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Zhou, J."
-  - "Mei, K."
-  - "Li, L."
-  - "Wang, T."
-  - "et al."
-arxiv_id: "2612.15097"
-arxiv_url: "https://arxiv.org/abs/2612.15097"
-pdf_url: "https://arxiv.org/pdf/2612.15097"
+  - Zhou, J.
+  - Mei, K.
+  - Li, L.
+  - Wang, T.
+  - et al.
+arxiv_id: '2612.15097'
+arxiv_url: https://arxiv.org/abs/2612.15097
+pdf_url: https://arxiv.org/pdf/2612.15097
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Omnimodal embedding family from 0.9B to 35B-A3B covering text, images, documents, audio and video; the 35B-A3B model reaches 65.4 on MMEB-v3 and the family leads audio and audio-visual video benchmarks."
-key_contribution: "Trains a single bi-encoder family across interleaved text, image, document, audio and audio-visual video inputs through omnimodal alignment, multi-teacher distillation and joint closed-set decision training, with flexible output dimensions."
+tldr: Omnimodal embedding family from 0.9B to 35B-A3B covering text, images, documents, audio and video; the 35B-A3B model reaches 65.4 on MMEB-v3 and the family leads audio and audio-visual video benchmarks.
+key_contribution: Trains a single bi-encoder family across interleaved text, image, document, audio and audio-visual video inputs through omnimodal alignment, multi-teacher distillation and joint closed-set decision training, with flexible output dimensions.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "embeddings"
-  - "multimodal"
-  - "retrieval"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - embeddings
+  - multimodal
+  - retrieval
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

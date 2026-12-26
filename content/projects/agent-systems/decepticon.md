@@ -1,48 +1,61 @@
 ---
 id: decepticon
-name: "Decepticon"
+name: Decepticon
 version_tracked: null
 artifact_type: framework
 category: agents
 subcategory: autonomous
-description: "Open-source autonomous red-team agent with a CLI, Docker Compose stack, Python SDK, and optional attack-chain knowledge graph"
-github_url: "https://github.com/BitterSecurity/Decepticon"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "BitterSecurity"
-tags: [agents, security, tool-use, planning, graphs]
+description: Open-source autonomous red-team agent with a CLI, Docker Compose stack, Python SDK, and optional attack-chain knowledge graph
+github_url: https://github.com/BitterSecurity/Decepticon
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: BitterSecurity
+tags:
+  - agents
+  - security
+  - tool-use
+  - planning
+  - graphs
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 23892
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [safety-and-alignment, reasoning]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - safety-and-alignment
+  - reasoning
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Autonomous red-team agent distributed as a CLI, Compose stack, and Python SDK with optional Neo4j attack-chain memory"
+  - Autonomous red-team agent distributed as a CLI, Compose stack, and Python SDK with optional Neo4j attack-chain memory
 best_for:
-  - "You need an interactive autonomous red-team CLI for an authorized engagement and want to install the core stack quickly"
-  - "You want to embed red-team agents as a Python library or invoke them from Claude Code and Codex workflows"
-  - "You need optional knowledge-graph attack-chain tracking through the Neo4j extra rather than a stateless scanner run"
+  - You need an interactive autonomous red-team CLI for an authorized engagement and want to install the core stack quickly
+  - You want to embed red-team agents as a Python library or invoke them from Claude Code and Codex workflows
+  - You need optional knowledge-graph attack-chain tracking through the Neo4j extra rather than a stateless scanner run
 avoid_if:
-  - "You do not have written authorization and a scoped target list for the engagement"
-  - "You need the unreleased desktop or mobile app, or a Rust runtime that is still a source preview"
-  - "You want a deterministic scanner with no model-driven planning; Decepticon is an autonomous agent with LLM variability"
+  - You do not have written authorization and a scoped target list for the engagement
+  - You need the unreleased desktop or mobile app, or a Rust runtime that is still a source preview
+  - You want a deterministic scanner with no model-driven planning; Decepticon is an autonomous agent with LLM variability
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [artex]
+alternatives:
+  - artex
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (23,892), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. CLI, SDK, Compose, roadmap, and graph claims come from the README; no security test was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (23,892), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. CLI, SDK, Compose, roadmap, and graph claims come from the README; no security test was run. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

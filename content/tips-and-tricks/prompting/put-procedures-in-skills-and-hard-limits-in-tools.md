@@ -1,24 +1,37 @@
 ---
-id: "put-procedures-in-skills-and-hard-limits-in-tools"
-title: "Put Procedures in Skills and Hard Limits in Tools"
-category: "agent-reliability"
-tags: ["agents", "orchestration", "tool-use", "llm"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: put-procedures-in-skills-and-hard-limits-in-tools
+title: Put Procedures in Skills and Hard Limits in Tools
+category: agent-reliability
+tags:
+  - agents
+  - orchestration
+  - tool-use
+  - llm
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: prompting
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-architecture", "agent-skills"]
-gotchas: ["A tool denial with a vague error gives the agent no way to recover; return a structured error with the next safe step", "Moving a rule into a tool requires the tool to be the only path to that action, or the agent can use another tool to bypass it", "Skills still need testing and versioning; moving prose out of the prompt does not make it correct"]
-source_url: "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-architecture
+  - agent-skills
+gotchas:
+  - A tool denial with a vague error gives the agent no way to recover; return a structured error with the next safe step
+  - Moving a rule into a tool requires the tool to be the only path to that action, or the agent can use another tool to bypass it
+  - Skills still need testing and versioning; moving prose out of the prompt does not make it correct
+source_url: https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

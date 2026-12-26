@@ -1,48 +1,63 @@
 ---
 id: openkb
-name: "OpenKB"
+name: OpenKB
 version_tracked: null
 artifact_type: tool
 category: rag
 subcategory: document-processing
-description: "CLI knowledge-base compiler that turns raw documents into an interlinked LLM-maintained wiki using vectorless PageIndex retrieval"
-github_url: "https://github.com/VectifyAI/OpenKB"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "VectifyAI"
-tags: [rag, retrieval, llm, local, reasoning]
+description: CLI knowledge-base compiler that turns raw documents into an interlinked LLM-maintained wiki using vectorless PageIndex retrieval
+github_url: https://github.com/VectifyAI/OpenKB
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: VectifyAI
+tags:
+  - rag
+  - retrieval
+  - llm
+  - local
+  - reasoning
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 5097
 trending_score: 0
-last_commit: "2026-07-22"
+last_commit: '2026-07-22'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Document-to-wiki compiler whose LLM-generated summaries, concept pages, and cross-references grow a reusable knowledge base"
+  - Document-to-wiki compiler whose LLM-generated summaries, concept pages, and cross-references grow a reusable knowledge base
 best_for:
-  - "You want to compile long documents into a structured wiki with summaries, entity pages, and cross-references instead of running a traditional vector RAG stack"
-  - "You prefer PageIndex's vectorless, reasoning-based retrieval for long documents and want a CLI-first workflow"
-  - "You are building a durable knowledge base where understanding compounds over time across repeated questions"
+  - You want to compile long documents into a structured wiki with summaries, entity pages, and cross-references instead of running a traditional vector RAG stack
+  - You prefer PageIndex's vectorless, reasoning-based retrieval for long documents and want a CLI-first workflow
+  - You are building a durable knowledge base where understanding compounds over time across repeated questions
 avoid_if:
-  - "You need low-latency high-QPS retrieval over constantly changing corpora; compiling and updating wiki pages with models is slower than a vector index"
-  - "You cannot send documents to an LLM provider or cannot review generated pages for factual errors"
-  - "You need an actively maintained API with recent commits; the last recorded commit here is 2026-07-22, so verify the project is still moving"
+  - You need low-latency high-QPS retrieval over constantly changing corpora; compiling and updating wiki pages with models is slower than a vector index
+  - You cannot send documents to an LLM provider or cannot review generated pages for factual errors
+  - You need an actively maintained API with recent commits; the last recorded commit here is 2026-07-22, so verify the project is still moving
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [openviking, weknora]
+alternatives:
+  - openviking
+  - weknora
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (5,097), licence (Apache-2.0) and last commit (2026-07-22) were read from the GitHub repository page and commits Atom feed on 2026-12-25. PageIndex, wiki, entity-page, and CLI claims come from the README; no knowledge base was built."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent hands-on OpenKB review (https://blog.zakaria.lu/openkb-knowledge-that-compiles, 2026-08-30) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

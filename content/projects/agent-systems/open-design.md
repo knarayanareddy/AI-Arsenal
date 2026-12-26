@@ -1,48 +1,63 @@
 ---
 id: open-design
-name: "Open Design"
+name: Open Design
 version_tracked: null
 artifact_type: platform
 category: agents
 subcategory: multi-agent
-description: "Local-first collaborative AI design workspace where agents produce prototypes, decks, images, motion graphics, and video"
-github_url: "https://github.com/nexu-io/open-design"
-license: "Apache-2.0"
-primary_language: "TypeScript"
-org_or_maintainer: "nexu-io"
-tags: [agents, multimodal, tool-use, local, orchestration]
+description: Local-first collaborative AI design workspace where agents produce prototypes, decks, images, motion graphics, and video
+github_url: https://github.com/nexu-io/open-design
+license: Apache-2.0
+primary_language: TypeScript
+org_or_maintainer: nexu-io
+tags:
+  - agents
+  - multimodal
+  - tool-use
+  - local
+  - orchestration
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 113526
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [multimodal, general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - multimodal
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Collaborative agent workspace that combines prototyping, decks, images, motion graphics, and video in one local-first studio"
+  - Collaborative agent workspace that combines prototyping, decks, images, motion graphics, and video in one local-first studio
 best_for:
-  - "You want agents to build web or mobile prototypes, dashboards, decks, images, and short videos inside one collaborative design workspace"
-  - "You need a local-first desktop or web studio that can call multiple image and video models through configurable API keys"
-  - "You are comparing multi-agent design workflows and want an open TypeScript codebase with a product tour and cloud escape hatch"
+  - You want agents to build web or mobile prototypes, dashboards, decks, images, and short videos inside one collaborative design workspace
+  - You need a local-first desktop or web studio that can call multiple image and video models through configurable API keys
+  - You are comparing multi-agent design workflows and want an open TypeScript codebase with a product tour and cloud escape hatch
 avoid_if:
-  - "You only need a single-purpose image generator or slide tool; this workspace bundles many modalities and therefore has a larger setup and surface"
-  - "You cannot configure model API keys or run a Node 24 and pnpm stack, or you require a fully managed cloud product with no local install"
-  - "You need deterministic, brand-locked design output; model-generated visual assets and layouts still require human review"
+  - You only need a single-purpose image generator or slide tool; this workspace bundles many modalities and therefore has a larger setup and surface
+  - You cannot configure model API keys or run a Node 24 and pnpm stack, or you require a fully managed cloud product with no local install
+  - You need deterministic, brand-locked design output; model-generated visual assets and layouts still require human review
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (113,526), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Studio features, model integrations, and install claims come from the README; no design project was generated."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=47985750 (2026-05-02; 232 points, 92 comments) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

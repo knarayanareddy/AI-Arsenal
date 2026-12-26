@@ -1,24 +1,37 @@
 ---
-id: "write-llm-judge-rubrics-as-boolean-checks"
-title: "Write LLM-Judge Rubrics as Boolean Pass/Fail Checks"
-category: "debugging-llm-apps"
-tags: ["evaluation", "llm", "agents", "reasoning"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "3 hours"
+id: write-llm-judge-rubrics-as-boolean-checks
+title: Write LLM-Judge Rubrics as Boolean Pass/Fail Checks
+category: debugging-llm-apps
+tags:
+  - evaluation
+  - llm
+  - agents
+  - reasoning
+difficulty: intermediate
+impact: high
+time_to_implement: 3 hours
 phase: evaluation
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["llm-judges", "agent-evals"]
-gotchas: ["A boolean rubric can still be gamed if the judge cannot see the tool trace or final state behind the claim", "Combining two conditions into one question hides which half failed, so split compound checks", "Judge agreement with humans depends on the rubric wording and model; validate before trusting the score"]
-source_url: "https://developers.googleblog.com/en/evaluating-ai-agents-moving-past-the-vibe-check"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - llm-judges
+  - agent-evals
+gotchas:
+  - A boolean rubric can still be gamed if the judge cannot see the tool trace or final state behind the claim
+  - Combining two conditions into one question hides which half failed, so split compound checks
+  - Judge agreement with humans depends on the rubric wording and model; validate before trusting the score
+source_url: https://developers.googleblog.com/en/evaluating-ai-agents-moving-past-the-vibe-check
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

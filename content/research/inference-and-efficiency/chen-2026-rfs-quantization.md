@@ -1,39 +1,43 @@
 ---
-id: "chen-2026-rfs-quantization"
-title: "Quantization Everywhere with Rotated Fourier Surrogate"
+id: chen-2026-rfs-quantization
+title: Quantization Everywhere with Rotated Fourier Surrogate
 phase: inference-and-efficiency
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Chen, T."
-  - "Chen, S."
-  - "Qu, X."
-  - "Zhao, D."
-  - "et al."
-arxiv_id: "2612.00568"
-arxiv_url: "https://arxiv.org/abs/2612.00568"
-pdf_url: "https://arxiv.org/pdf/2612.00568"
+  - Chen, T.
+  - Chen, S.
+  - Qu, X.
+  - Zhao, D.
+  - et al.
+arxiv_id: '2612.00568'
+arxiv_url: https://arxiv.org/abs/2612.00568
+pdf_url: https://arxiv.org/pdf/2612.00568
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Replaces the straight-through estimator's identity gradient with a Rotated Fourier Surrogate that reflects quantization's structure; across integer/float, weight/activation and QAT/distillation/PTQ settings it improves on strong quantization baselines."
-key_contribution: "Introduces a unified, plug-and-play gradient estimator for quantization with theoretical guarantees for well-conditioned gradients and an optimized kernel with negligible overhead, rather than discarding the quantizer's derivative as STE does."
+tldr: Replaces the straight-through estimator's identity gradient with a Rotated Fourier Surrogate that reflects quantization's structure; across integer/float, weight/activation and QAT/distillation/PTQ settings it improves on strong quantization baselines.
+key_contribution: Introduces a unified, plug-and-play gradient estimator for quantization with theoretical guarantees for well-conditioned gradients and an optimized kernel with negligible overhead, rather than discarding the quantizer's derivative as STE does.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "inference"
-  - "efficiency"
-  - "quantization"
-  - "training"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - inference
+  - efficiency
+  - quantization
+  - training
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

@@ -1,48 +1,63 @@
 ---
 id: agent-browser
-name: "Agent Browser"
+name: Agent Browser
 version_tracked: null
 artifact_type: tool
 category: agents
 subcategory: browser-agents
-description: "Native Rust browser-automation CLI for AI agents that returns compact accessibility snapshots with element refs"
-github_url: "https://github.com/vercel-labs/agent-browser"
-license: "Apache-2.0"
-primary_language: "Rust"
-org_or_maintainer: "Vercel Labs"
-tags: [agents, tool-use, local, mcp]
+description: Native Rust browser-automation CLI for AI agents that returns compact accessibility snapshots with element refs
+github_url: https://github.com/vercel-labs/agent-browser
+license: Apache-2.0
+primary_language: Rust
+org_or_maintainer: Vercel Labs
+tags:
+  - agents
+  - tool-use
+  - local
+  - mcp
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 56833
 trending_score: 0
-last_commit: "2026-12-24"
-docs_url: "https://agent-browser.dev"
+last_commit: '2026-12-24'
+docs_url: https://agent-browser.dev
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Shell-first browser automation CLI that an agent drives one snapshot-and-action command at a time"
+  - Shell-first browser automation CLI that an agent drives one snapshot-and-action command at a time
 best_for:
-  - "Your coding agent or shell script needs a persistent browser it can control through short commands without loading a large MCP tool schema"
-  - "You want deterministic accessibility-tree element refs instead of pixel coordinates or screenshot matching for web tasks"
-  - "You are building an agent loop that checks the page after every action and needs a browser process that stays open between commands"
+  - Your coding agent or shell script needs a persistent browser it can control through short commands without loading a large MCP tool schema
+  - You want deterministic accessibility-tree element refs instead of pixel coordinates or screenshot matching for web tasks
+  - You are building an agent loop that checks the page after every action and needs a browser process that stays open between commands
 avoid_if:
-  - "You need full end-to-end test authoring with Playwright's assertions and test runner; this is an agent control surface, not a test framework replacement"
-  - "Your environment cannot install or launch a native browser binary, or must run in a fully sandboxed browser service with no local process"
-  - "You require a stable long-term API with no CLI command changes; pin a version and check the changelog before depending on it"
+  - You need full end-to-end test authoring with Playwright's assertions and test runner; this is an agent control surface, not a test framework replacement
+  - Your environment cannot install or launch a native browser binary, or must run in a fully sandboxed browser service with no local process
+  - You require a stable long-term API with no CLI command changes; pin a version and check the changelog before depending on it
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [playwright-mcp, browser-use]
+alternatives:
+  - playwright-mcp
+  - browser-use
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (56,833), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Command and snapshot claims come from the README; no browser session was driven locally."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent DevelopersIO measurement of agent-browser (https://dev.classmethod.jp/en/articles/agent-browser-output-and-time-measured, 2026-09-17) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [workarena, appworld, assistantbench, terminal-bench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the TheAgentCompany repository, the official leaderboard and website, the NeurIPS 2025 paper, and arXiv:2412.14161 on 2026-12-25. No hands-on run; the about-175 task count comes from the paper and project site."
 tags: [evaluation, agents, planning, benchmark]
 ---

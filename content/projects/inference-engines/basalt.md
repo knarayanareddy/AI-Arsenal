@@ -1,48 +1,61 @@
 ---
 id: basalt
-name: "Basalt"
+name: Basalt
 version_tracked: null
 artifact_type: framework
 category: llms
 subcategory: inference-engines
-description: "Local LLM inference engine for NVIDIA Blackwell GPUs with MoE expert offloading and OpenAI/Anthropic-compatible APIs"
-github_url: "https://github.com/jesdga95/basalt"
-license: "MIT"
-primary_language: "C++"
-org_or_maintainer: "jesdga95"
-tags: [llm, inference, local, efficiency]
+description: Local LLM inference engine for NVIDIA Blackwell GPUs with MoE expert offloading and OpenAI/Anthropic-compatible APIs
+github_url: https://github.com/jesdga95/basalt
+license: MIT
+primary_language: C++
+org_or_maintainer: jesdga95
+tags:
+  - llm
+  - inference
+  - local
+  - efficiency
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 9975
 trending_score: 0
-last_commit: "2026-12-25"
-docs_url: "https://basaltllm.com"
+last_commit: '2026-12-25'
+docs_url: https://basaltllm.com
 demo_url: null
 paper_url: null
 paper_id: null
 phase: inference-engine
-domain: [general-purpose, language]
-relation_to_stack: [deploy-as-is, study-and-reference]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+  - language
+relation_to_stack:
+  - deploy-as-is
+  - study-and-reference
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Blackwell-targeted local inference engine that keeps MoE experts in system RAM and exposes OpenAI and Anthropic API shapes"
+  - Blackwell-targeted local inference engine that keeps MoE experts in system RAM and exposes OpenAI and Anthropic API shapes
 best_for:
-  - "You have an NVIDIA Blackwell GPU or DGX Spark and want a local server that can run large mixture-of-experts models with experts in system RAM"
-  - "You need an OpenAI-compatible or Anthropic-compatible endpoint for coding tools and agents while keeping inference on your own hardware"
-  - "You want to experiment with a newer, narrowly optimized local inference stack rather than a general multi-backend engine"
+  - You have an NVIDIA Blackwell GPU or DGX Spark and want a local server that can run large mixture-of-experts models with experts in system RAM
+  - You need an OpenAI-compatible or Anthropic-compatible endpoint for coding tools and agents while keeping inference on your own hardware
+  - You want to experiment with a newer, narrowly optimized local inference stack rather than a general multi-backend engine
 avoid_if:
-  - "You run NVIDIA Hopper/Ampere, AMD, CPU-only, or Mac hardware; Basalt targets Blackwell (sm_120/sm_121) specifically"
-  - "You need a mature engine with broad model coverage and years of production hardening; this project is focused on a listed model set and a newer hardware target"
-  - "You need a fully managed service or a simple one-command installer for every platform; source builds and hardware setup remain part of the workflow"
+  - You run NVIDIA Hopper/Ampere, AMD, CPU-only, or Mac hardware; Basalt targets Blackwell (sm_120/sm_121) specifically
+  - You need a mature engine with broad model coverage and years of production hardening; this project is focused on a listed model set and a newer hardware target
+  - You need a fully managed service or a simple one-command installer for every platform; source builds and hardware setup remain part of the workflow
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [vllm, llama-cpp, omlx]
+alternatives:
+  - vllm
+  - llama-cpp
+  - omlx
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (9,975), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Hardware, model-list, offload, and API claims come from the README; no inference run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (9,975), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Hardware, model-list, offload, and API claims come from the README; no inference run was performed. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

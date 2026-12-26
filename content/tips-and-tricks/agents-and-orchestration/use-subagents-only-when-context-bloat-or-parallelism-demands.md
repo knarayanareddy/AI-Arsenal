@@ -1,24 +1,36 @@
 ---
-id: "use-subagents-only-when-context-bloat-or-parallelism-demands"
-title: "Use Subagents Only When Context Bloat or Parallel Work Demands Them"
-category: "agent-reliability"
-tags: ["agents", "orchestration", "llm"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "3 hours"
+id: use-subagents-only-when-context-bloat-or-parallelism-demands
+title: Use Subagents Only When Context Bloat or Parallel Work Demands Them
+category: agent-reliability
+tags:
+  - agents
+  - orchestration
+  - llm
+difficulty: intermediate
+impact: medium
+time_to_implement: 3 hours
 phase: agents-and-orchestration
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-architecture", "agent-harnesses"]
-gotchas: ["Every subagent description stays in the main prompt, so a large roster can consume more context than the task it was meant to isolate", "A summary returned by a subagent drops details the main agent may need to make a later decision", "Subagents often inherit overlapping permissions unless each role gets its own tool allowlist"]
-source_url: "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-architecture
+  - agent-harnesses
+gotchas:
+  - Every subagent description stays in the main prompt, so a large roster can consume more context than the task it was meant to isolate
+  - A summary returned by a subagent drops details the main agent may need to make a later decision
+  - Subagents often inherit overlapping permissions unless each role gets its own tool allowlist
+source_url: https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

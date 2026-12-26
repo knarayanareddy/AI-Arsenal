@@ -1,48 +1,64 @@
 ---
 id: openmaic
-name: "OpenMAIC"
+name: OpenMAIC
 version_tracked: null
 artifact_type: platform
 category: agents
 subcategory: multi-agent
-description: "Multi-agent interactive classroom platform that turns lessons into immersive agent-led learning scenarios"
-github_url: "https://github.com/THU-MAIC/OpenMAIC"
-license: "MIT"
-primary_language: "TypeScript"
-org_or_maintainer: "THU-MAIC"
-tags: [agents, orchestration, multimodal, voice, research]
+description: Multi-agent interactive classroom platform that turns lessons into immersive agent-led learning scenarios
+github_url: https://github.com/THU-MAIC/OpenMAIC
+license: MIT
+primary_language: TypeScript
+org_or_maintainer: THU-MAIC
+tags:
+  - agents
+  - orchestration
+  - multimodal
+  - voice
+  - research
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 49167
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [general-purpose, audio]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, research-origin, community-driven]
+domain:
+  - general-purpose
+  - audio
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - research-origin
+  - community-driven
 ecosystem_role:
-  - "Multi-agent classroom application with mentor, planner, coder, whiteboard, avatar, and learner-assessment roles"
+  - Multi-agent classroom application with mentor, planner, coder, whiteboard, avatar, and learner-assessment roles
 best_for:
-  - "You want to build or study an agent-led learning environment where several roles collaborate on a lesson, project, or code exercise"
-  - "You need a TypeScript application with PostgreSQL persistence, provider configuration, and an escape hatch for local or hosted models"
-  - "You are researching multi-agent collaboration, whiteboard explanations, and learner-paced assessment in a realistic educational workflow"
+  - You want to build or study an agent-led learning environment where several roles collaborate on a lesson, project, or code exercise
+  - You need a TypeScript application with PostgreSQL persistence, provider configuration, and an escape hatch for local or hosted models
+  - You are researching multi-agent collaboration, whiteboard explanations, and learner-paced assessment in a realistic educational workflow
 avoid_if:
-  - "You need a general-purpose agent framework for backend automation; OpenMAIC is a classroom product, not a minimal orchestration library"
-  - "You cannot deploy a web stack with a database and model API keys, or you need a fully offline classroom"
-  - "You need a mature learning management system with accreditation, gradebooks, and enterprise compliance; this is a research-oriented platform"
+  - You need a general-purpose agent framework for backend automation; OpenMAIC is a classroom product, not a minimal orchestration library
+  - You cannot deploy a web stack with a database and model API keys, or you need a fully offline classroom
+  - You need a mature learning management system with accreditation, gradebooks, and enterprise compliance; this is a research-oriented platform
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (49,167), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Role, deployment, database, and release claims come from the README; no classroom deployment was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and Caixin report on OpenMAIC (https://www.caixin.com/2026-04-03/102430399.html, 2026-04-03) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

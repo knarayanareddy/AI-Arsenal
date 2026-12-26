@@ -1,24 +1,36 @@
 ---
-id: "give-compaction-explicit-keep-and-drop-instructions"
-title: "Give Compaction Explicit Keep and Drop Instructions"
-category: "context-window-management"
-tags: ["agents", "memory", "llm"]
-difficulty: "beginner"
-impact: "high"
-time_to_implement: "20 minutes"
+id: give-compaction-explicit-keep-and-drop-instructions
+title: Give Compaction Explicit Keep and Drop Instructions
+category: context-window-management
+tags:
+  - agents
+  - memory
+  - llm
+difficulty: beginner
+impact: high
+time_to_implement: 20 minutes
 phase: prompting
 effort: minutes
-estimated_time: "~20 minutes"
+estimated_time: ~20 minutes
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["coding-agents", "long-running-sessions"]
-gotchas: ["Compaction is lossy; a summary can drop a subtle constraint whose importance appears only later", "A keep list written for an old task can preserve irrelevant detail and crowd out new decisions", "Compaction can change the prompt prefix and lower prompt-cache hit rate"]
-source_url: "https://claude.com/blog/using-claude-code-session-management-and-1m-context"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - coding-agents
+  - long-running-sessions
+gotchas:
+  - Compaction is lossy; a summary can drop a subtle constraint whose importance appears only later
+  - A keep list written for an old task can preserve irrelevant detail and crowd out new decisions
+  - Compaction can change the prompt prefix and lower prompt-cache hit rate
+source_url: https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +61,4 @@ Write a short keep and drop list when the task has run long enough to need compa
 ## Verification
 
 After compaction, ask the agent to list the active constraints, files, and next step. Fail if any required item is missing. Compare task success on a long task with default compaction and with a steered compaction.
-Source: https://claude.com/blog/using-claude-code-session-management-and-1m-context
+Source: https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context

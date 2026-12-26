@@ -1,38 +1,42 @@
 ---
-id: "you-2026-memory-writers"
-title: "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents"
+id: you-2026-memory-writers
+title: 'Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents'
 phase: retrieval-and-memory
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "You, H."
-  - "Liu, J."
-  - "Li, H."
-  - "Zhu, Y."
-  - "et al."
-arxiv_id: "2612.37536"
-arxiv_url: "https://arxiv.org/abs/2612.37536"
-pdf_url: "https://arxiv.org/pdf/2612.37536"
+  - You, H.
+  - Liu, J.
+  - Li, H.
+  - Zhu, Y.
+  - et al.
+arxiv_id: '2612.37536'
+arxiv_url: https://arxiv.org/abs/2612.37536
+pdf_url: https://arxiv.org/pdf/2612.37536
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Trains dedicated memory-writer models on Qwen3.5-9B with a unified five-field protocol; an Efficient Writer cut serialized memory tokens by 52.1% versus Quality Writer while offline QA fell 3.13 points."
-key_contribution: "Shows that memory writing benefits from dedicated trained models rather than prompts alone, and introduces an SFT plus two-phase RL recipe with an answer-quality-plus-length reward that produces Quality and Efficient writers, plus an evaluation framework and private benchmark."
+tldr: Trains dedicated memory-writer models on Qwen3.5-9B with a unified five-field protocol; an Efficient Writer cut serialized memory tokens by 52.1% versus Quality Writer while offline QA fell 3.13 points.
+key_contribution: Shows that memory writing benefits from dedicated trained models rather than prompts alone, and introduces an SFT plus two-phase RL recipe with an answer-quality-plus-length reward that produces Quality and Efficient writers, plus an evaluation framework and private benchmark.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "memory"
-  - "llm"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - memory
+  - llm
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

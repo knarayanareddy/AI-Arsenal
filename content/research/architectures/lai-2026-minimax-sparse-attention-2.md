@@ -1,38 +1,42 @@
 ---
-id: "lai-2026-minimax-sparse-attention-2"
-title: "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale"
+id: lai-2026-minimax-sparse-attention-2
+title: 'MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale'
 phase: architectures
 venue: technical-report
 year: 2026
 authors:
-  - "Lai, X."
-  - "Zhang, V."
-  - "Yang, Y."
-  - "Xu, W."
-  - "et al."
-arxiv_id: "2612.07395"
-arxiv_url: "https://arxiv.org/abs/2612.07395"
-pdf_url: "https://arxiv.org/pdf/2612.07395"
+  - Lai, X.
+  - Zhang, V.
+  - Yang, Y.
+  - Xu, W.
+  - et al.
+arxiv_id: '2612.07395'
+arxiv_url: https://arxiv.org/abs/2612.07395
+pdf_url: https://arxiv.org/pdf/2612.07395
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Co-designs sparse attention with GPU constraints: shared-KV MQA main branch, low-precision index branch and a 2-layer lookahead; deployed in MiniMax-M4, it cuts per-token per-layer KV cache 4x and reaches 4.48x/8.00x MSA TFLOP/s in FP8 prefill/decoding."
-key_contribution: "Presents MSA2, pairing a hardware-aware attention architecture with kernels and context-parallel training (MagiSparse), and shows theoretical FLOP reductions only become speedups when arithmetic intensity and index scoring are co-designed."
+tldr: 'Co-designs sparse attention with GPU constraints: shared-KV MQA main branch, low-precision index branch and a 2-layer lookahead; deployed in MiniMax-M4, it cuts per-token per-layer KV cache 4x and reaches 4.48x/8.00x MSA TFLOP/s in FP8 prefill/decoding.'
+key_contribution: Presents MSA2, pairing a hardware-aware attention architecture with kernels and context-parallel training (MagiSparse), and shows theoretical FLOP reductions only become speedups when arithmetic intensity and index scoring are co-designed.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "attention"
-  - "efficiency"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - attention
+  - efficiency
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

@@ -5,7 +5,7 @@ entry_type: benchmark
 category: evaluation-methods
 modality: [text]
 status: active
-protocol_confidence: ambiguous
+protocol_confidence: evolving
 score_interpretation: higher-is-better
 what_it_measures: "Applied emotional and social intelligence in multi-turn role-play chats with simulated user personas whose traits and preferences conflict; current EQ-Bench 4 measures whether a model can read, adapt to, and repair trust with each persona."
 metrics:
@@ -42,7 +42,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [lmarena, mt-bench, alpacaeval]
 enrichment_status: draft
-enrichment_notes: "Verified against eqbench.com, the EQ-Bench 4 repository, and the EQ-Bench 3 legacy leaderboard on 2026-12-25. The current board is EQ-Bench 4; eqbench.com/about.html still describes EQ-Bench 3. No hands-on run; counts and judge settings come from the EQ-Bench 4 site and repository."
+enrichment_notes: "Verified against eqbench.com and the EQ-Bench 4 repository on 2026-12-25; checked independent third-party profile https://benchlm.ai/benchmarks/eqbench4 (retrieved 2026-12-24). Current board is EQ-Bench 4; eqbench.com/about.html still describes EQ-Bench 3. No hands-on run; counts and judge settings come from the official site and repository."
 tags: [evaluation, benchmark]
 ---
 
@@ -109,6 +109,7 @@ EQ-Bench is the emotional-intelligence benchmark in the catalog. It complements 
 ## Resources
 
 - [EQ-Bench 4 leaderboard](https://eqbench.com/)
+- [BenchLM EQ-Bench 4 profile](https://benchlm.ai/benchmarks/eqbench4)
 - [EQ-Bench 4 methodology](https://github.com/EQ-bench/eqbench4/blob/main/README.md)
 - [EQ-Bench 4 repository](https://github.com/EQ-bench/eqbench4)
 - [EQ-Bench 3 legacy leaderboard](https://eqbench.com/eqbench3.html)

@@ -1,24 +1,37 @@
 ---
-id: "correlate-multi-run-agent-traces-with-conversation-id"
-title: "Correlate Multi-Run Agent Traces With a Conversation ID"
-category: "debugging-llm-apps"
-tags: ["tracing", "observability", "agents", "stateful"]
-difficulty: "beginner"
-impact: "medium"
-time_to_implement: "2 hours"
+id: correlate-multi-run-agent-traces-with-conversation-id
+title: Correlate Multi-Run Agent Traces With a Conversation ID
+category: debugging-llm-apps
+tags:
+  - tracing
+  - observability
+  - agents
+  - stateful
+difficulty: beginner
+impact: medium
+time_to_implement: 2 hours
 phase: debugging-and-observability
 effort: hours
-estimated_time: "~2 hours"
+estimated_time: ~2 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-observability", "multi-turn-agents"]
-gotchas: ["Each user turn may be a separate agent run and a separate trace; without a conversation ID the turns look unrelated", "Conversation IDs can be long-lived and link personal data across sessions, so apply retention and access controls", "A resumed session on another device needs the same conversation ID or the history splits again"]
-source_url: "https://rafaelmarcos.tech/articles/ai-agent-observability"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-observability
+  - multi-turn-agents
+gotchas:
+  - Each user turn may be a separate agent run and a separate trace; without a conversation ID the turns look unrelated
+  - Conversation IDs can be long-lived and link personal data across sessions, so apply retention and access controls
+  - A resumed session on another device needs the same conversation ID or the history splits again
+source_url: https://rafaelmarcos.tech/articles/ai-agent-observability/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ Create a conversation ID when the session starts and store it with the session r
 ## Verification
 
 Run a three-turn conversation and query all traces by conversation ID. Confirm the traces appear in order and that a compaction or context change is visible between turns. Resume the session and confirm a new trace joins the same conversation.
-Source: https://rafaelmarcos.tech/articles/ai-agent-observability
+Source: https://rafaelmarcos.tech/articles/ai-agent-observability/

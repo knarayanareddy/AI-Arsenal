@@ -1,38 +1,42 @@
 ---
-id: "shi-2026-decentralized-agent-swarms"
-title: "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?"
+id: shi-2026-decentralized-agent-swarms
+title: 'Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?'
 phase: agents-and-reasoning
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Shi, H."
-  - "Bansal, S."
-  - "Liu, Z."
-  - "Pandit, S."
-  - "et al."
-arxiv_id: "2612.31265"
-arxiv_url: "https://arxiv.org/abs/2612.31265"
-pdf_url: "https://arxiv.org/pdf/2612.31265"
+  - Shi, H.
+  - Bansal, S.
+  - Liu, Z.
+  - Pandit, S.
+  - et al.
+arxiv_id: '2612.31265'
+arxiv_url: https://arxiv.org/abs/2612.31265
+pdf_url: https://arxiv.org/pdf/2612.31265
 code_url: null
 venue_url: null
 practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Tests swarms of up to eight coding agents across five benchmarks and finds parallel activity rarely becomes cumulative progress; shared workspaces helped up to 2x, while explicit ownership and stopping rules cut tokens by more than 33%."
-key_contribution: "Disentangles communication, workspace and integration mechanisms in agent swarms and shows that organizational rules such as shared workspaces, ownership and stopping criteria can matter more than richer communication between workers."
+tldr: Tests swarms of up to eight coding agents across five benchmarks and finds parallel activity rarely becomes cumulative progress; shared workspaces helped up to 2x, while explicit ownership and stopping rules cut tokens by more than 33%.
+key_contribution: Disentangles communication, workspace and integration mechanisms in agent swarms and shows that organizational rules such as shared workspaces, ownership and stopping criteria can matter more than richer communication between workers.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "orchestration"
-  - "evaluation"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - orchestration
+  - evaluation
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

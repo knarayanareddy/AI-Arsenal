@@ -1,38 +1,59 @@
 ---
-id: "nimbleway"
-name: "Nimble"
-type: "tool"
-job: ["web-scraping"]
-description: "Web search and extraction API that returns live web data and parsed content for AI agents"
-url: "https://www.nimbleway.com"
-cost_model: "usage-based"
-pricing_detail: "Only successful requests are charged: extraction from $1 per 1,000 URLs, search lite $1.10 per 1,000 inputs, standard $5 per 1,000; file parsing and full-content add-ons extra."
-tags: ["rag","data","cloud"]
-maturity: "production"
-stack: ["polyglot"]
+id: nimbleway
+name: Nimble
+type: tool
+job:
+  - web-scraping
+description: Web search and extraction API that returns live web data and parsed content for AI agents
+url: https://www.nimbleway.com
+cost_model: usage-based
+pricing_detail: 'Only successful requests are charged: extraction from $1 per 1,000 URLs, search lite $1.10 per 1,000 inputs, standard $5 per 1,000; file parsing and full-content add-ons extra.'
+tags:
+  - rag
+  - data
+  - cloud
+maturity: production
+stack:
+  - polyglot
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.nimbleway.com"
+docs_url: https://docs.nimbleway.com
 github_url: null
-alternatives: ["exa","tavily","firecrawl-tool","jina-reader"]
-integrates_with: ["playwright","browserbase","langchain-tool"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - exa
+  - tavily
+  - firecrawl-tool
+  - jina-reader
+integrates_with:
+  - playwright
+  - browserbase
+  - langchain-tool
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good fit for teams that need search plus structured extraction from live pages; add-on pricing and hosted-only delivery require workload testing."
-status: "active"
-phase: "data-ingestion"
-audience: ["production","prototype"]
-best_when: ["Your agent needs both web search results and clean extracted page content from one API rather than separate search and scraper vendors.","You want per-URL extraction with templates or file parsing and can pay only for successful requests."]
-avoid_when: ["You need a free permanent tier with predictable flat pricing, because Nimble bills per URL, page and search depth with no free tier published on its pricing page.","All data must stay in infrastructure you run, since Nimble is a hosted API with no documented self-hosted edition."]
+verdict: solid-choice
+verdict_rationale: Good fit for teams that need search plus structured extraction from live pages; add-on pricing and hosted-only delivery require workload testing.
+status: active
+phase: data-ingestion
+audience:
+  - production
+  - prototype
+best_when:
+  - Your agent needs both web search results and clean extracted page content from one API rather than separate search and scraper vendors.
+  - You want per-URL extraction with templates or file parsing and can pay only for successful requests.
+avoid_when:
+  - You need a free permanent tier with predictable flat pricing, because Nimble bills per URL, page and search depth with no free tier published on its pricing page.
+  - All data must stay in infrastructure you run, since Nimble is a hosted API with no documented self-hosted edition.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.nimbleway.com/nimble-sdk/admin/pricing (extraction from $1/1K URLs, max driver $2.50/1K, file parsing add-ons, templates $3/1K runs, media $2/GB, search lite $1.10/1K and standard $5/1K; successful requests only) and nimbleway.com."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against docs.nimbleway.com pricing and independent Openbenchmarks multi-turn test (Nimble Standard F1 31.3, Lite 23.5; https://openbenchmarks.com/multi-turn-company-search, 2026). Extraction from $1/1k URLs, search lite $1.10/1k, standard $5/1k; successful requests only. No test.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +114,6 @@ Costs multiply with usage: each extracted URL, parsed page, search depth and add
 
 ## Buzz & Reception
 
-Nimble publishes per-unit prices and success-based billing rules in its documentation. This review used public pricing and product pages only. No extraction benchmark was run; test coverage and success rates on your own target sites.
+
+Openbenchmarks' 2026 multi-turn company-search benchmark scored Nimble Standard at 31.3 F1 and Nimble Lite at 23.5 F1. Nimble's pricing and docs remain the official source for extraction and search rates; no hands-on query test was run for this entry.
+

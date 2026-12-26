@@ -4,8 +4,8 @@
   "title": "AI Arsenal Tip Entry",
   "type": "object",
   "additionalProperties": false,
-  "x-schema-version": "1.1.0",
-  "x-migration-note": "Tips-vertical reorganisation COMPLETE (102/102 tips migrated into 8 phase folders, confirmed via `pnpm run migration:tips:progress` reporting 100%). This atomic commit flips the previously-optional-but-typed migration fields to required, adds `minItems: 1` to `applies_to` (all 102 entries now carry at least one real context descriptor; the pre-migration `applies_to: []` state no longer exists), and switches `package.json`'s `ci` script from `migration:tips:progress` to `migration:tips:enforce` in the same commit -- matching the exact sequencing already used for the tools/projects/research verticals.",
+  "x-schema-version": "1.2.0",
+  "x-migration-note": "Tips-vertical reorganisation COMPLETE (102/102 tips migrated into 8 phase folders, confirmed via `pnpm run migration:tips:progress` reporting 100%). This atomic commit flips the previously-optional-but-typed migration fields to required, adds `minItems: 1` to `applies_to` (all 102 entries now carry at least one real context descriptor; the pre-migration `applies_to: []` state no longer exists), and switches `package.json`'s `ci` script from `migration:tips:progress` to `migration:tips:enforce` in the same commit -- matching the exact sequencing already used for the tools/projects/research verticals. Schema 1.2.0 adds optional enrichment_notes and buzz_sources so research/tips entries can carry the same review record as projects/tools.",
   "required": [
     "id",
     "title",
@@ -196,6 +196,20 @@
         "verified"
       ]
     },
+    "enrichment_notes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 400
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "buzz_sources": {
+      "$ref": "#/$defs/buzzSources"
+    },
     "quality_grade": {
       "type": "string",
       "enum": [
@@ -261,6 +275,46 @@
         "minLength": 1
       },
       "uniqueItems": true
+    },
+    "buzzSources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "url",
+          "date",
+          "description"
+        ],
+        "properties": {
+          "source": {
+            "enum": [
+              "x-twitter",
+              "youtube",
+              "hackernews",
+              "reddit",
+              "arxiv",
+              "github-trending",
+              "newsletter",
+              "conference",
+              "podcast"
+            ]
+          },
+          "url": {
+            "$ref": "#/$defs/url"
+          },
+          "date": {
+            "$ref": "#/$defs/date"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        }
+      },
+      "default": []
     }
   }
 }

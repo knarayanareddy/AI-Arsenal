@@ -1,25 +1,39 @@
 ---
-id: "pair-smaller-models-with-curated-skills"
-title: "Pair Smaller Models With Curated Skills Before Paying for Larger Models"
-category: "cost-reduction"
-tags: ["agents", "llm", "efficiency", "evaluation"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "3 hours"
+id: pair-smaller-models-with-curated-skills
+title: Pair Smaller Models With Curated Skills Before Paying for Larger Models
+category: cost-reduction
+tags:
+  - agents
+  - llm
+  - efficiency
+  - evaluation
+difficulty: intermediate
+impact: high
+time_to_implement: 3 hours
 phase: cost-and-performance
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["model-selection", "agent-skills"]
-gotchas: ["Skill gains vary by model and harness configuration, so the gain measured on one tier may shrink on another", "A small model that fails multi-step planning will not be rescued by a skill that only describes domain procedure", "Skill text and extra reference files add input tokens on every call, so compare cost per solved task rather than token price alone"]
-metrics: ["Average pass rate rose from 33.9% to 50.5% across 87 tasks in the 2026 SkillsBench study"]
-source_url: "https://arxiv.org/abs/2602.12670"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - model-selection
+  - agent-skills
+gotchas:
+  - Skill gains vary by model and harness configuration, so the gain measured on one tier may shrink on another
+  - A small model that fails multi-step planning will not be rescued by a skill that only describes domain procedure
+  - Skill text and extra reference files add input tokens on every call, so compare cost per solved task rather than token price alone
+metrics:
+  - Average pass rate rose from 33.9% to 50.5% across 87 tasks in the 2026 SkillsBench study
+source_url: https://arxiv.org/abs/2602.12670
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

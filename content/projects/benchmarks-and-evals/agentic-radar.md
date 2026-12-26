@@ -1,48 +1,59 @@
 ---
 id: agentic-radar
-name: "Agentic Radar"
+name: Agentic Radar
 version_tracked: null
 artifact_type: tool
 category: evaluation
 subcategory: tools
-description: "Security scanner and visualizer for LLM agent workflows that scans, hardens prompts, and tests for vulnerabilities"
-github_url: "https://github.com/splx-ai/agentic-radar"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "splx-ai"
-tags: [security, agents, evaluation, tool-use, guardrails]
+description: Security scanner and visualizer for LLM agent workflows that scans, hardens prompts, and tests for vulnerabilities
+github_url: https://github.com/splx-ai/agentic-radar
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: splx-ai
+tags:
+  - security
+  - agents
+  - evaluation
+  - tool-use
+  - guardrails
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 1091
 trending_score: 0
-last_commit: "2026-11-13"
+last_commit: '2026-11-13'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: benchmark-and-eval
-domain: [safety-and-alignment, general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [community-driven]
+domain:
+  - safety-and-alignment
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - community-driven
 ecosystem_role:
-  - "CLI security scanner that visualizes an agent workflow, scans it for weaknesses, hardens prompts, and runs vulnerability tests"
+  - CLI security scanner that visualizes an agent workflow, scans it for weaknesses, hardens prompts, and runs vulnerability tests
 best_for:
-  - "You want to inspect an agent workflow as a graph and identify risky tools, prompts, or data flows before deployment"
-  - "You need a CLI that scans and tests supported agent frameworks with framework-specific extras"
-  - "You are adding prompt hardening and vulnerability checks to an agent security review"
+  - You want to inspect an agent workflow as a graph and identify risky tools, prompts, or data flows before deployment
+  - You need a CLI that scans and tests supported agent frameworks with framework-specific extras
+  - You are adding prompt hardening and vulnerability checks to an agent security review
 avoid_if:
-  - "You need a full penetration test or runtime sandbox; Agentic Radar is a workflow scanner and tester, not an infrastructure pentest"
-  - "Your agent framework is not supported by the scanner's integrations"
-  - "You need an actively maintained project with recent commits; the last recorded commit is 2026-11-13, so check activity before relying on it"
+  - You need a full penetration test or runtime sandbox; Agentic Radar is a workflow scanner and tester, not an infrastructure pentest
+  - Your agent framework is not supported by the scanner's integrations
+  - You need an actively maintained project with recent commits; the last recorded commit is 2026-11-13, so check activity before relying on it
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [ifixai]
+alternatives:
+  - ifixai
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (1,091), licence (Apache-2.0) and last commit (2026-11-13) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Scanner, visualizer, prompt-hardening, testing, and framework-extra claims come from the README; no agent workflow was scanned."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (1,091), licence (Apache-2.0) and last commit (2026-11-13) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Scanner, visualizer, prompt-hardening, testing, and framework-extra claims come from the README; no agent workflow was scanned. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

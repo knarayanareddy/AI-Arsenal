@@ -1,38 +1,42 @@
 ---
-id: "venus-team-2026-skill-venus"
-title: "Skill-Venus: Towards Agent-Oriented Skill Search"
+id: venus-team-2026-skill-venus
+title: 'Skill-Venus: Towards Agent-Oriented Skill Search'
 phase: agents-and-reasoning
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Venus Team"
-  - "Dai, S."
-  - "Qu, C."
-  - "Tang, M."
-  - "et al."
-arxiv_id: "2611.38132"
-arxiv_url: "https://arxiv.org/abs/2611.38132"
-pdf_url: "https://arxiv.org/pdf/2611.38132"
+  - Venus Team
+  - Dai, S.
+  - Qu, C.
+  - Tang, M.
+  - et al.
+arxiv_id: '2611.38132'
+arxiv_url: https://arxiv.org/abs/2611.38132
+pdf_url: https://arxiv.org/pdf/2611.38132
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Lets an agent search for skills on demand during execution via a meta-skill; trained on about 100K executable tasks, it improved average end-to-end task scores by 6.3% and cut skill-search calls by 26.4% across three agent models."
-key_contribution: "Frames skill retrieval as an iterative on-demand agent action instead of one-shot lookup from the initial request, and builds a skill-grounded synthesis pipeline plus a masked contrastive objective for training a skill searcher."
+tldr: Lets an agent search for skills on demand during execution via a meta-skill; trained on about 100K executable tasks, it improved average end-to-end task scores by 6.3% and cut skill-search calls by 26.4% across three agent models.
+key_contribution: Frames skill retrieval as an iterative on-demand agent action instead of one-shot lookup from the initial request, and builds a skill-grounded synthesis pipeline plus a masked contrastive objective for training a skill searcher.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "retrieval"
-  - "tool-use"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - retrieval
+  - tool-use
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

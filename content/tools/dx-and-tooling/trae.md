@@ -1,38 +1,53 @@
 ---
-id: "trae"
-name: "Trae"
-type: "tool"
-job: ["prototyping"]
-description: "AI IDE from ByteDance with agent mode, cloud tasks and dollar-usage quotas per plan"
-url: "https://www.trae.ai"
-cost_model: "freemium"
-pricing_detail: "Free $0 (Auto mode only, limited usage, 5,000 autocompletes/mo, 2 cloud tasks); Lite $8/mo (selected countries); Pro $20/mo; Pro+ $60/mo; Ultra $200/mo."
-tags: ["code-gen","cloud"]
-maturity: "production"
-stack: ["polyglot"]
+id: trae
+name: Trae
+type: tool
+job:
+  - prototyping
+description: AI IDE from ByteDance with agent mode, cloud tasks and dollar-usage quotas per plan
+url: https://www.trae.ai
+cost_model: freemium
+pricing_detail: Free $0 (Auto mode only, limited usage, 5,000 autocompletes/mo, 2 cloud tasks); Lite $8/mo (selected countries); Pro $20/mo; Pro+ $60/mo; Ultra $200/mo.
+tags:
+  - code-gen
+  - cloud
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Free: Auto mode only, limited monthly allowance, 5,000 autocompletes/month and 2 concurrent cloud tasks; paid plans add manual model choice and dollar usage quotas."
+free_tier_limits: 'Free: Auto mode only, limited monthly allowance, 5,000 autocompletes/month and 2 concurrent cloud tasks; paid plans add manual model choice and dollar usage quotas.'
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.trae.ai"
+docs_url: https://docs.trae.ai
 github_url: null
-alternatives: ["cursor","windsurf","claude-code","github-copilot"]
-integrates_with: ["github-copilot"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - cursor
+  - windsurf
+  - claude-code
+  - github-copilot
+integrates_with:
+  - github-copilot
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Competitively priced IDE with cloud tasks and a usable free tier; Auto-only free mode and regional Lite availability limit the entry path."
-status: "active"
-phase: "dx-and-tooling"
-audience: ["prototype","production"]
-best_when: ["You want an AI IDE with concurrent cloud tasks and a low-cost Pro plan, and you are comfortable with a hosted development environment.","A limited free tier with Auto model routing and 5,000 autocompletes is enough for evaluation before paying for manual model selection."]
-avoid_when: ["You need manual model selection on a free or very cheap plan, because Trae's Free tier is Auto mode only and the $8 Lite tier is sold in selected countries.","You require a fully local or self-hosted coding assistant, since Trae is a proprietary hosted IDE product."]
+verdict: solid-choice
+verdict_rationale: Competitively priced IDE with cloud tasks and a usable free tier; Auto-only free mode and regional Lite availability limit the entry path.
+status: active
+phase: dx-and-tooling
+audience:
+  - prototype
+  - production
+best_when:
+  - You want an AI IDE with concurrent cloud tasks and a low-cost Pro plan, and you are comfortable with a hosted development environment.
+  - A limited free tier with Auto model routing and 5,000 autocompletes is enough for evaluation before paying for manual model selection.
+avoid_when:
+  - You need manual model selection on a free or very cheap plan, because Trae's Free tier is Auto mode only and the $8 Lite tier is sold in selected countries.
+  - You require a fully local or self-hosted coding assistant, since Trae is a proprietary hosted IDE product.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: trae.ai/pricing and docs.trae.ai/ide/new-plans-and-billing (Free Auto-only/limited/5,000 autocompletes/2 cloud tasks; Lite $8/mo selected countries; Pro $20; Pro+ $60; Ultra $200; dollar usage quotas; TRAE SOLO mode on paid tiers; enterprise via BytePlus)."
+enrichment_status: reviewed
+enrichment_notes: Verified against trae.ai/pricing/docs and independent Second Talent comparison (https://www.secondtalent.com/resources/trae-vs-qoder, 2026-12-09). Free Auto-only/limited/5,000 autocompletes/2 cloud tasks; Lite $8/mo selected countries; Pro $20; Pro+ $60; Ultra $200; SOLO on paid tiers. No hands-on test.
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +108,6 @@ The free plan is Auto mode only with limited usage and two concurrent cloud task
 
 ## Buzz & Reception
 
-Trae publishes plan tiers, usage quotas and regional Lite availability in its pricing and billing documentation. This review used official pages only; no IDE benchmark or agent evaluation was performed.
+
+Second Talent tested Trae 3.6.24 and Qoder on the same seven agent coding tasks on 2026-12-09; the two tied on correctness while differing in model access and plan structure. Trae's pricing and docs remain the official source; no hands-on test was run for this entry.
+

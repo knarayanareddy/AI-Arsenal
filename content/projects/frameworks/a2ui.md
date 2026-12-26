@@ -1,48 +1,58 @@
 ---
 id: a2ui
-name: "A2UI"
+name: A2UI
 version_tracked: null
 artifact_type: framework
 category: agents
 subcategory: agent-frameworks
-description: "Open generative-UI protocol and renderers that let agents stream native interface layouts instead of text-only replies"
-github_url: "https://github.com/a2ui-project/a2ui"
-license: "Apache-2.0"
-primary_language: "TypeScript"
-org_or_maintainer: "A2UI Project"
-tags: [agents, streaming, structured-output, orchestration, tool-use]
+description: Open generative-UI protocol and renderers that let agents stream native interface layouts instead of text-only replies
+github_url: https://github.com/a2ui-project/a2ui
+license: Apache-2.0
+primary_language: TypeScript
+org_or_maintainer: A2UI Project
+tags:
+  - agents
+  - streaming
+  - structured-output
+  - orchestration
+  - tool-use
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 20450
 trending_score: 0
-last_commit: "2026-12-24"
-docs_url: "https://a2ui.org"
-demo_url: "https://a2ui-project.github.io/composer/"
+last_commit: '2026-12-24'
+docs_url: https://a2ui.org
+demo_url: https://a2ui-project.github.io/composer/
 paper_url: null
 paper_id: null
 phase: framework
-domain: [general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Protocol and SDK family for streaming declarative UI from agents into native web and mobile renderers"
+  - Protocol and SDK family for streaming declarative UI from agents into native web and mobile renderers
 best_for:
-  - "You want an agent to answer with interactive widgets, forms, or cards that render natively in an existing React, Angular, Flutter, SwiftUI, or Compose application"
-  - "You need a low-latency streaming UI protocol so a user sees progress while an agent is still composing the interface"
-  - "You are building an agent client in TypeScript, Python, Dart, or Swift and want one UI schema across platforms"
+  - You want an agent to answer with interactive widgets, forms, or cards that render natively in an existing React, Angular, Flutter, SwiftUI, or Compose application
+  - You need a low-latency streaming UI protocol so a user sees progress while an agent is still composing the interface
+  - You are building an agent client in TypeScript, Python, Dart, or Swift and want one UI schema across platforms
 avoid_if:
-  - "A plain Markdown or text response meets the need; adding a UI protocol, renderer, and schema increases client complexity"
-  - "You need a mature standard with broad third-party support; A2UI is a young specification and its protocol may still change"
-  - "Your threat model cannot tolerate model-generated UI layouts; untrusted agents need strict component allowlists and validation before rendering"
+  - A plain Markdown or text response meets the need; adding a UI protocol, renderer, and schema increases client complexity
+  - You need a mature standard with broad third-party support; A2UI is a young specification and its protocol may still change
+  - Your threat model cannot tolerate model-generated UI layouts; untrusted agents need strict component allowlists and validation before rendering
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (20,450), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Protocol, renderer, and SDK claims come from the README and a2ui.org links; no renderer integration was built."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (20,450), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Protocol, renderer, and SDK claims come from the README and a2ui.org links; no renderer integration was built. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

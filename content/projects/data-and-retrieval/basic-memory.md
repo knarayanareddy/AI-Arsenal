@@ -1,48 +1,64 @@
 ---
 id: basic-memory
-name: "Basic Memory"
+name: Basic Memory
 version_tracked: null
 artifact_type: tool
 category: rag
 subcategory: libraries
-description: "Local-first Markdown knowledge base and MCP server that lets AI assistants remember and edit notes users can read"
-github_url: "https://github.com/basicmachines-co/basic-memory"
-license: "AGPL-3.0"
-primary_language: "Python"
-org_or_maintainer: "Basic Machines"
-tags: [agents, memory, mcp, local, stateful]
+description: Local-first Markdown knowledge base and MCP server that lets AI assistants remember and edit notes users can read
+github_url: https://github.com/basicmachines-co/basic-memory
+license: AGPL-3.0
+primary_language: Python
+org_or_maintainer: Basic Machines
+tags:
+  - agents
+  - memory
+  - mcp
+  - local
+  - stateful
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 5093
 trending_score: 0
-last_commit: "2026-12-23"
+last_commit: '2026-12-23'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Markdown-backed memory service where humans and assistants read, search, and write the same notes through MCP"
+  - Markdown-backed memory service where humans and assistants read, search, and write the same notes through MCP
 best_for:
-  - "You want an AI assistant to remember project facts in plain Markdown files that a person can read, edit, and version-control"
-  - "You need an MCP memory backend for Claude, Codex, Cursor, or ChatGPT that uses local files rather than a proprietary database"
-  - "You want team members and agents to share a knowledge workspace where edits are visible in real time or synchronized"
+  - You want an AI assistant to remember project facts in plain Markdown files that a person can read, edit, and version-control
+  - You need an MCP memory backend for Claude, Codex, Cursor, or ChatGPT that uses local files rather than a proprietary database
+  - You want team members and agents to share a knowledge workspace where edits are visible in real time or synchronized
 avoid_if:
-  - "You need a high-throughput vector database over millions of chunks; this is a Markdown knowledge base with search, not a large-scale retrieval engine"
-  - "You cannot use AGPL-3.0 software or need to keep all data out of a cloud sync path while using Teams"
-  - "You want a fully managed memory service with no local files or MCP server to configure"
+  - You need a high-throughput vector database over millions of chunks; this is a Markdown knowledge base with search, not a large-scale retrieval engine
+  - You cannot use AGPL-3.0 software or need to keep all data out of a cloud sync path while using Teams
+  - You want a fully managed memory service with no local files or MCP server to configure
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [claude-mem, openviking]
+alternatives:
+  - claude-mem
+  - openviking
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (5,093), licence (AGPL-3.0) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Markdown storage, MCP, cloud, and teams claims come from the README; no MCP client was connected."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent Basic Memory MCP review (https://sharedbrain.fyi/articles/review-basic-memory-mcp, 2026-12-10) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

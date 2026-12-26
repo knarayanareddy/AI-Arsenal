@@ -1,48 +1,63 @@
 ---
 id: playwright-mcp
-name: "Playwright MCP"
+name: Playwright MCP
 version_tracked: null
 artifact_type: tool
 category: tooling
 subcategory: libraries
-description: "Model Context Protocol server that lets LLM clients automate browsers through Playwright accessibility snapshots"
-github_url: "https://github.com/microsoft/playwright-mcp"
-license: "Apache-2.0"
-primary_language: "TypeScript"
-org_or_maintainer: "Microsoft"
-tags: [agents, tool-use, mcp, local]
+description: Model Context Protocol server that lets LLM clients automate browsers through Playwright accessibility snapshots
+github_url: https://github.com/microsoft/playwright-mcp
+license: Apache-2.0
+primary_language: TypeScript
+org_or_maintainer: Microsoft
+tags:
+  - agents
+  - tool-use
+  - mcp
+  - local
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 41460
 trending_score: 0
-last_commit: "2026-12-23"
+last_commit: '2026-12-23'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: framework
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "MCP browser server that exposes interaction through structured accessibility snapshots rather than vision models"
+  - MCP browser server that exposes interaction through structured accessibility snapshots rather than vision models
 best_for:
-  - "Your MCP client needs browser automation and you want Playwright's accessibility-tree snapshots instead of screenshot-based control"
-  - "You want a Microsoft-maintained MCP server that works with Claude, Codex, Cursor, VS Code, and other MCP hosts"
-  - "You need browser profiles, configuration files, and network/security controls for agent-driven local browsing"
+  - Your MCP client needs browser automation and you want Playwright's accessibility-tree snapshots instead of screenshot-based control
+  - You want a Microsoft-maintained MCP server that works with Claude, Codex, Cursor, VS Code, and other MCP hosts
+  - You need browser profiles, configuration files, and network/security controls for agent-driven local browsing
 avoid_if:
-  - "You are using a coding agent that prefers CLI plus skills; the README itself notes Playwright CLI with skills can be more token-efficient"
-  - "You need pixel-accurate visual testing or canvas interaction that accessibility snapshots cannot describe"
-  - "You cannot grant a server access to a browser profile and local sites, or your policy disallows MCP servers"
+  - You are using a coding agent that prefers CLI plus skills; the README itself notes Playwright CLI with skills can be more token-efficient
+  - You need pixel-accurate visual testing or canvas interaction that accessibility snapshots cannot describe
+  - You cannot grant a server access to a browser profile and local sites, or your policy disallows MCP servers
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [agent-browser, browser-use]
+alternatives:
+  - agent-browser
+  - browser-use
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (41,460), licence (Apache-2.0) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. MCP, snapshot, configuration, and CLI-comparison claims come from the README; no MCP client was connected."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=43485740 (2025-03-26; 181 points, 34 comments) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

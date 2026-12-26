@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [gaia2, tau2-bench, bfcl, theagentcompany]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against appworld.dev, the StonyBrookNLP/appworld repository, and arXiv:2407.18901 on 2026-12-25. No hands-on run; task counts and split names come from the paper and leaderboard documentation."
 tags: [evaluation, agents, tool-use, code-gen, benchmark]
 ---

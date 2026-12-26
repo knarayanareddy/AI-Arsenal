@@ -1,24 +1,37 @@
 ---
-id: "sample-traces-by-failure-signal-not-only-at-random"
-title: "Sample Traces by Failure Signal, Not Only at Random"
-category: "debugging-llm-apps"
-tags: ["observability", "tracing", "evaluation", "llm"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "3 hours"
+id: sample-traces-by-failure-signal-not-only-at-random
+title: Sample Traces by Failure Signal, Not Only at Random
+category: debugging-llm-apps
+tags:
+  - observability
+  - tracing
+  - evaluation
+  - llm
+difficulty: intermediate
+impact: medium
+time_to_implement: 3 hours
 phase: debugging-and-observability
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["llm-apps", "agent-debugging"]
-gotchas: ["A failure detector only knows the failure types it was built for; keep a small random control sample to catch new ones", "Selection bias means the failure-weighted sample is not representative of overall traffic volume; report both views", "Flagging thresholds drift as traffic changes and need periodic review"]
-source_url: "https://laminar.sh/article/production-traces-to-eval-dataset"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - llm-apps
+  - agent-debugging
+gotchas:
+  - A failure detector only knows the failure types it was built for; keep a small random control sample to catch new ones
+  - Selection bias means the failure-weighted sample is not representative of overall traffic volume; report both views
+  - Flagging thresholds drift as traffic changes and need periodic review
+source_url: https://laminar.sh/article/production-traces-to-eval-dataset
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

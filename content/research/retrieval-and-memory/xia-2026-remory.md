@@ -1,38 +1,42 @@
 ---
-id: "xia-2026-remory"
-title: "REMORY: Learning Residual Memory for Context Compaction"
+id: xia-2026-remory
+title: 'REMORY: Learning Residual Memory for Context Compaction'
 phase: retrieval-and-memory
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Xia, H."
-  - "Chen, B."
-  - "Ge, Y."
-  - "Deng, N."
-  - "et al."
-arxiv_id: "2610.11287"
-arxiv_url: "https://arxiv.org/abs/2610.11287"
-pdf_url: "https://arxiv.org/pdf/2610.11287"
+  - Xia, H.
+  - Chen, B.
+  - Ge, Y.
+  - Deng, N.
+  - et al.
+arxiv_id: '2610.11287'
+arxiv_url: https://arxiv.org/abs/2610.11287
+pdf_url: https://arxiv.org/pdf/2610.11287
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Supplements a textual compaction summary with a bounded sequence of learned soft memory tokens conditioned on the summary; on SummHay it approaches the full-context joint score using only 5.2% of input positions."
-key_contribution: "Learns a neural residual memory that helps a frozen LLM approximate the continuation it would produce with full history, appended after the summary like a residual connection along the sequence dimension."
+tldr: Supplements a textual compaction summary with a bounded sequence of learned soft memory tokens conditioned on the summary; on SummHay it approaches the full-context joint score using only 5.2% of input positions.
+key_contribution: Learns a neural residual memory that helps a frozen LLM approximate the continuation it would produce with full history, appended after the summary like a residual connection along the sequence dimension.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "memory"
-  - "reasoning"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - memory
+  - reasoning
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

@@ -1,38 +1,56 @@
 ---
-id: "sambanova-cloud"
-name: "SambaNova Cloud"
-type: "tool"
-job: ["production-serving"]
-description: "Hosted fast-inference API serving open models through a Chat Completions-style endpoint"
-url: "https://cloud.sambanova.ai"
-cost_model: "usage-based"
-pricing_detail: "Per-token pricing on SambaCloud (e.g. gpt-oss-120b $0.22 input/$0.59 output per 1M tokens; GLM-5.3 $2.80/$8.80); free tier without payment method; Developer tier 20M tokens/day."
-tags: ["inference","cloud","experimental"]
-maturity: "beta"
-stack: ["polyglot"]
+id: sambanova-cloud
+name: SambaNova Cloud
+type: tool
+job:
+  - production-serving
+description: Hosted fast-inference API serving open models through a Chat Completions-style endpoint
+url: https://cloud.sambanova.ai
+cost_model: usage-based
+pricing_detail: Per-token pricing on SambaCloud (e.g. gpt-oss-120b $0.22 input/$0.59 output per 1M tokens; GLM-5.3 $2.80/$8.80); free tier without payment method; Developer tier 20M tokens/day.
+tags:
+  - inference
+  - cloud
+  - experimental
+maturity: beta
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Free tier without a payment method: 20 RPM, 20 RPD and 200k tokens/day per listed model; Developer tier with a card: 20M tokens/day, 60 RPM and 12k RPD per model."
+free_tier_limits: 'Free tier without a payment method: 20 RPM, 20 RPD and 200k tokens/day per listed model; Developer tier with a card: 20M tokens/day, 60 RPM and 12k RPD per model.'
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.sambanova.ai"
+docs_url: https://docs.sambanova.ai
 github_url: null
-alternatives: ["groq","cerebras-inference","together-ai","deepinfra"]
-integrates_with: ["litellm","vllm-tool","openai-agents-python"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - groq
+  - cerebras-inference
+  - together-ai
+  - deepinfra
+integrates_with:
+  - litellm
+  - vllm-tool
+  - openai-agents-python
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "use-with-caution"
-verdict_rationale: "Only preview models are documented, intended for evaluation and removable at short notice; do not build production dependencies without a contract."
-status: "active"
-phase: "model-layer"
-audience: ["prototype","research"]
-best_when: ["You want to benchmark fast hosted inference on current open models with a free tier and per-token pricing before committing to production.","You are doing evaluation or experimentation where preview model availability can change and requests fit within rate limits."]
-avoid_when: ["You need production stability or contractual model lifetimes, because SambaNova documents all SambaCloud models as preview and subject to removal at short notice.","Your workload exceeds free or Developer rate limits, since higher capacity requires a sales contact rather than self-serve scaling."]
+verdict: use-with-caution
+verdict_rationale: Only preview models are documented, intended for evaluation and removable at short notice; do not build production dependencies without a contract.
+status: active
+phase: model-layer
+audience:
+  - prototype
+  - research
+best_when:
+  - You want to benchmark fast hosted inference on current open models with a free tier and per-token pricing before committing to production.
+  - You are doing evaluation or experimentation where preview model availability can change and requests fit within rate limits.
+avoid_when:
+  - You need production stability or contractual model lifetimes, because SambaNova documents all SambaCloud models as preview and subject to removal at short notice.
+  - Your workload exceeds free or Developer rate limits, since higher capacity requires a sales contact rather than self-serve scaling.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.sambanova.ai model and rate-limit pages (all SambaCloud models are Preview for evaluation/dev only; free tier 20 RPM/20 RPD/200k tokens/day; Developer tier 20M tokens/day; model list), cloud.sambanova.ai/plans/pricing (per-token prices) and API reference."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: docs.sambanova.ai model and rate-limit pages (all SambaCloud models are Preview for evaluation/dev only; free tier 20 RPM/20 RPD/200k tokens/day; Developer tier 20M tokens/day; model list), cloud.sambanova.ai/plans/pricing (per-token prices) and API reference. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

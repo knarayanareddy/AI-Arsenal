@@ -1,38 +1,42 @@
 ---
-id: "fu-2026-tokenrouter"
-title: "TokenRouter: Efficient Serving System for Token-Level LLM Routing"
+id: fu-2026-tokenrouter
+title: 'TokenRouter: Efficient Serving System for Token-Level LLM Routing'
 phase: inference-and-efficiency
 venue: neurips
 year: 2026
 authors:
-  - "Fu, T."
-  - "Liu, T."
-  - "Wang, R."
-  - "Dong, Y."
-  - "et al."
-arxiv_id: "2610.12242"
-arxiv_url: "https://arxiv.org/abs/2610.12242"
-pdf_url: "https://arxiv.org/pdf/2610.12242"
-code_url: "https://github.com/thu-nics/TokenRouter"
+  - Fu, T.
+  - Liu, T.
+  - Wang, R.
+  - Dong, Y.
+  - et al.
+arxiv_id: '2610.12242'
+arxiv_url: https://arxiv.org/abs/2610.12242
+pdf_url: https://arxiv.org/pdf/2610.12242
+code_url: https://github.com/thu-nics/TokenRouter
 venue_url: null
 practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Serving system for token-level LLM routing: request-centric programming with a subserver per model and delayed batching; across routing algorithms and model pairs it reports 2.01-64.15x higher decoding throughput than existing systems."
-key_contribution: "Demonstrates a request-centric programming, model-centric execution architecture for token-level routing, with per-model subservers, asynchronous dispatch, delayed batching and a throughput model for choosing scheduler hyperparameters."
+tldr: 'Serving system for token-level LLM routing: request-centric programming with a subserver per model and delayed batching; across routing algorithms and model pairs it reports 2.01-64.15x higher decoding throughput than existing systems.'
+key_contribution: Demonstrates a request-centric programming, model-centric execution architecture for token-level routing, with per-model subservers, asynchronous dispatch, delayed batching and a throughput model for choosing scheduler hyperparameters.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "inference"
-  - "routing"
-  - "efficiency"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - inference
+  - routing
+  - efficiency
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

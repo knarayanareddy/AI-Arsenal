@@ -1,24 +1,38 @@
 ---
-id: "give-every-side-effecting-tool-a-durable-operation-id"
-title: "Give Every Side-Effecting Tool a Durable Operation ID"
-category: "production-gotchas"
-tags: ["tracing", "agents", "tool-use", "observability"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "1 day"
+id: give-every-side-effecting-tool-a-durable-operation-id
+title: Give Every Side-Effecting Tool a Durable Operation ID
+category: production-gotchas
+tags:
+  - tracing
+  - agents
+  - tool-use
+  - observability
+difficulty: intermediate
+impact: high
+time_to_implement: 1 day
 phase: debugging-and-observability
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-tools", "audit-logging", "idempotency"]
-gotchas: ["Let the runtime or application mint the operation ID, not the model; a model-generated ID can collide or be reused across tasks", "The downstream API must accept the ID as an idempotency key for it to prevent duplicate side effects", "Operation IDs live longer than traces; keep the mapping readable after trace retention expires"]
-source_url: "https://hosseinhezami.blogspot.com/2026/11/instrumenting-ai-tool-calls-for.html"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-tools
+  - audit-logging
+  - idempotency
+gotchas:
+  - Let the runtime or application mint the operation ID, not the model; a model-generated ID can collide or be reused across tasks
+  - The downstream API must accept the ID as an idempotency key for it to prevent duplicate side effects
+  - Operation IDs live longer than traces; keep the mapping readable after trace retention expires
+source_url: https://hosseinhezami.blogspot.com/2026/11/instrumenting-ai-tool-calls-for.html
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

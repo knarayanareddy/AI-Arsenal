@@ -1,24 +1,38 @@
 ---
-id: "choose-prompt-cache-ttl-by-reuse-interval"
-title: "Choose Prompt-Cache TTL by Your Prefix Reuse Interval"
-category: "cost-reduction"
-tags: ["caching", "inference", "efficiency", "llm"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "2 hours"
+id: choose-prompt-cache-ttl-by-reuse-interval
+title: Choose Prompt-Cache TTL by Your Prefix Reuse Interval
+category: cost-reduction
+tags:
+  - caching
+  - inference
+  - efficiency
+  - llm
+difficulty: intermediate
+impact: medium
+time_to_implement: 2 hours
 phase: cost-and-performance
 effort: hours
-estimated_time: "~2 hours"
+estimated_time: ~2 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["prompt-caching", "batch-workloads", "cost-optimization"]
-gotchas: ["A longer TTL is not automatically cheaper because writes cost more than the base input rate", "TTL options and prices differ by model and provider; check the current support matrix before choosing", "Prompt caching only helps when the beginning of the request matches exactly, including tool definitions"]
-source_url: "https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - prompt-caching
+  - batch-workloads
+  - cost-optimization
+gotchas:
+  - A longer TTL is not automatically cheaper because writes cost more than the base input rate
+  - TTL options and prices differ by model and provider; check the current support matrix before choosing
+  - Prompt caching only helps when the beginning of the request matches exactly, including tool definitions
+source_url: https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +63,4 @@ Instrument cache write tokens, cache read tokens, and request timestamps for eac
 ## Verification
 
 Log cache reads and writes per prefix and compare actual cost with the no-cache or alternative-TTL baseline over a week. Confirm the TTL matches the measured inter-request interval. Check that a prompt change does not silently invalidate the prefix.
-Source: https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost
+Source: https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/

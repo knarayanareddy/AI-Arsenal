@@ -1,24 +1,38 @@
 ---
-id: "use-progressive-disclosure-for-tools-and-skills"
-title: "Use Progressive Disclosure for Tools and Skills"
-category: "context-window-management"
-tags: ["agents", "mcp", "tool-use", "llm"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: use-progressive-disclosure-for-tools-and-skills
+title: Use Progressive Disclosure for Tools and Skills
+category: context-window-management
+tags:
+  - agents
+  - mcp
+  - tool-use
+  - llm
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: agents-and-orchestration
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-harnesses", "mcp-servers", "coding-agents"]
-gotchas: ["Tool search adds a model round trip before the first real tool call, which can increase latency on simple tasks", "An incomplete or badly indexed tool catalog hides valid capabilities, so the agent reports it cannot perform a task it could have done", "Deferred skill bodies are invisible to the model until loaded, so the short description must contain the real trigger words"]
-source_url: "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-harnesses
+  - mcp-servers
+  - coding-agents
+gotchas:
+  - Tool search adds a model round trip before the first real tool call, which can increase latency on simple tasks
+  - An incomplete or badly indexed tool catalog hides valid capabilities, so the agent reports it cannot perform a task it could have done
+  - Deferred skill bodies are invisible to the model until loaded, so the short description must contain the real trigger words
+source_url: https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

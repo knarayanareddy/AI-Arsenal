@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-26T00:34:27.963Z",
+  "generated_at": "2026-12-26T14:47:14.587Z",
   "config": {
     "document": {
       "id": "id",
@@ -189,8 +189,8 @@
       "paid": 15
     },
     "status": {
-      "active": 1134,
-      "archived": 24,
+      "active": 1133,
+      "archived": 25,
       "deprecated": 2,
       "watching": 23,
       "reviewed": 3,
@@ -275,8 +275,8 @@
     "reproduction_status": {
       "reproduced": 78,
       "not-reproduced": 28,
-      "no-code": 48,
-      "code-available": 34,
+      "no-code": 43,
+      "code-available": 39,
       "partially-reproduced": 6
     },
     "effort": {
@@ -378,14 +378,14 @@
       "type": "digest",
       "name": "AI Arsenal Digest — 2026-12",
       "title": "AI Arsenal Digest — 2026-12",
-      "description": "2026-12 digest: 298 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 647 done / 1006 queued. Catalogue total 1653 entries.",
+      "description": "2026-12 digest: 298 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 892 done / 761 queued. Catalogue total 1653 entries.",
       "tags": [
         "trending",
         "new-arrival"
       ],
       "path": "content/digests/2026-12/digest.md",
       "url": "content/digests/2026-12/digest",
-      "body": "TL;DR 2026 12 at a glance: 298 new entries this month: 2 tools dated 2026 12 13 + 1 dated 2026 12 16 + 295 on 2026 12 25 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 647 entries done, 1006 still need work Catalogue total: 1653 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent rules books — trending 55/100 5. AgentScope — trending 55/100 Top Tools Orkas — MIT licensed desktop app where a Co…"
+      "body": "TL;DR 2026 12 at a glance: 298 new entries this month: 2 tools dated 2026 12 13 + 1 dated 2026 12 16 + 295 on 2026 12 25 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 892 entries done, 761 still need work Catalogue total: 1653 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent rules books — trending 55/100 5. AgentScope — trending 55/100 Top Tools Orkas — MIT licensed desktop app where a Com…"
     },
     {
       "id": "2fastlabs-agent-squad",
@@ -7529,7 +7529,7 @@
       ],
       "maturity": "production",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "archived",
       "phase": "serving-and-deployment",
       "path": "content/tools/serving-and-deployment/docker-mcp-gateway.md",
       "url": "content/tools/serving-and-deployment/docker-mcp-gateway",

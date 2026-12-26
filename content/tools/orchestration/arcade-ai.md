@@ -1,38 +1,59 @@
 ---
-id: "arcade-ai"
-name: "Arcade"
-type: "tool"
-job: ["orchestration","security-and-guardrails"]
-description: "Actions runtime that handles user OAuth and policy checks so AI agents can call thousands of app tools safely"
-url: "https://arcade.dev"
-cost_model: "freemium"
-pricing_detail: "Free: 2,000 tool calls/mo on Arcade Cloud; Team $25/mo platform fee plus $0.01 per tool call; Enterprise custom with self-host options."
-tags: ["agents","security","mcp","tool-use"]
-maturity: "production"
-stack: ["python","typescript"]
+id: arcade-ai
+name: Arcade
+type: tool
+job:
+  - orchestration
+  - security-and-guardrails
+description: Actions runtime that handles user OAuth and policy checks so AI agents can call thousands of app tools safely
+url: https://arcade.dev
+cost_model: freemium
+pricing_detail: 'Free: 2,000 tool calls/mo on Arcade Cloud; Team $25/mo platform fee plus $0.01 per tool call; Enterprise custom with self-host options.'
+tags:
+  - agents
+  - security
+  - mcp
+  - tool-use
+maturity: production
+stack:
+  - python
+  - typescript
 free_tier: true
-free_tier_limits: "Free plan includes 2,000 tool calls per month on Arcade Cloud with community support; no credit card required."
+free_tier_limits: Free plan includes 2,000 tool calls per month on Arcade Cloud with community support; no credit card required.
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://docs.arcade.dev"
+docs_url: https://docs.arcade.dev
 github_url: null
-alternatives: ["composio","scalekit","pipedream-connect"]
-integrates_with: ["langchain-tool","openai-agents-python","pydantic-ai-tool","mastra-tool"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - composio
+  - scalekit
+  - pipedream-connect
+integrates_with:
+  - langchain-tool
+  - openai-agents-python
+  - pydantic-ai-tool
+  - mastra-tool
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good fit when agents need per-user authorization for SaaS actions; call-based pricing and OAuth setup favor teams that already know their tool mix."
-status: "active"
-phase: "orchestration"
-audience: ["production","prototype"]
-best_when: ["Your agent must act inside each user's own Gmail, Drive, Slack or CRM account with that user's consent and policy limits.","You want an MCP-compatible tool runtime that adds OAuth, per-action authorization and audit logs without building an auth service."]
-avoid_when: ["Your agent only calls internal APIs with service credentials, because Arcade's per-user OAuth and tool catalog add setup you do not need.","You need a fully open-source runtime with no commercial platform dependency, since Arcade's hosted service and enterprise features are proprietary."]
+verdict: solid-choice
+verdict_rationale: Good fit when agents need per-user authorization for SaaS actions; call-based pricing and OAuth setup favor teams that already know their tool mix.
+status: active
+phase: orchestration
+audience:
+  - production
+  - prototype
+best_when:
+  - Your agent must act inside each user's own Gmail, Drive, Slack or CRM account with that user's consent and policy limits.
+  - You want an MCP-compatible tool runtime that adds OAuth, per-action authorization and audit logs without building an auth service.
+avoid_when:
+  - Your agent only calls internal APIs with service credentials, because Arcade's per-user OAuth and tool catalog add setup you do not need.
+  - You need a fully open-source runtime with no commercial platform dependency, since Arcade's hosted service and enterprise features are proprietary.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.arcade.dev (OAuth/token management, per-action authorization, 7,500+ tools, MCP gateways, audit logs, Cloud or Helm deployment), arcade.dev/pricing (Free 2,000 calls, Team $25 + $0.01/call, Enterprise)."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: docs.arcade.dev (OAuth/token management, per-action authorization, 7,500+ tools, MCP gateways, audit logs, Cloud or Helm deployment), arcade.dev/pricing (Free 2,000 calls, Team $25 + $0.01/call, Enterprise). Still draft: weak third-party citation removed in the 2026-12-26 audit.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

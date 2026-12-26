@@ -1,24 +1,36 @@
 ---
-id: "test-agents-stop-after-success"
-title: "Test That Agents Stop After Success and Do Not Claim Unverified Completion"
-category: "production-gotchas"
-tags: ["evaluation", "agents", "tool-use"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: test-agents-stop-after-success
+title: Test That Agents Stop After Success and Do Not Claim Unverified Completion
+category: production-gotchas
+tags:
+  - evaluation
+  - agents
+  - tool-use
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: evaluation
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-evals", "tool-use"]
-gotchas: ["An agent can say \"done\" without writing the change; compare the claim with final state and tool results", "A legitimate cleanup or idempotent retry after the main action can look like extra work, so define allowed post-success calls", "A judge that reads only the final reply may accept a confident false completion claim"]
-source_url: "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-evals
+  - tool-use
+gotchas:
+  - An agent can say "done" without writing the change; compare the claim with final state and tool results
+  - A legitimate cleanup or idempotent retry after the main action can look like extra work, so define allowed post-success calls
+  - A judge that reads only the final reply may accept a confident false completion claim
+source_url: https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +61,4 @@ Record the step index that first achieves the success condition. Fail runs that 
 ## Verification
 
 Add a mock run that claims success while writing nothing and confirm the eval fails. Add a mock run that reaches success and then makes an extra side-effect call; confirm the stop check flags it. Check that a normal successful run passes with its cleanup call allowed.
-Source: https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites
+Source: https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/

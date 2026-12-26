@@ -39,7 +39,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [video-mme, mmmu-pro, longvideobench, gaia2]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the LiveAV-Bench paper PDF, the google/liveav-bench Hugging Face showcase, and the google-deepmind/liveav_bench repository on 2026-12-25. No hands-on run; counts and scoring details come from the paper."
 tags: [evaluation, multimodal, voice, streaming, benchmark]
 ---

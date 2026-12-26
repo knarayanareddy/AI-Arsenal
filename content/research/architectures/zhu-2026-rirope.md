@@ -1,38 +1,42 @@
 ---
-id: "zhu-2026-rirope"
-title: "Native Position Reindexing for Sparse Attention"
+id: zhu-2026-rirope
+title: Native Position Reindexing for Sparse Attention
 phase: architectures
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Zhu, L."
-  - "Qiu, Z."
-  - "Li, Z."
-  - "Wan, Z."
-  - "et al."
-arxiv_id: "2611.37952"
-arxiv_url: "https://arxiv.org/abs/2611.37952"
-pdf_url: "https://arxiv.org/pdf/2611.37952"
+  - Zhu, L.
+  - Qiu, Z.
+  - Li, Z.
+  - Wan, Z.
+  - et al.
+arxiv_id: '2611.37952'
+arxiv_url: https://arxiv.org/abs/2611.37952
+pdf_url: https://arxiv.org/pdf/2611.37952
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Co-designs positional encoding with sparse attention by reindexing each query's selected tokens to consecutive positions during training and inference; RiRoPE gained 6.14 RULER points at 64K and 4.40 HELMET points on OLMo-3-7B."
-key_contribution: "Shows sparse-attention positions should be trained natively rather than inherited from dense attention, and solves the key-reuse problem with structure-aware rotation reuse and fused kernels that keep tensor-core matrix multiplication."
+tldr: Co-designs positional encoding with sparse attention by reindexing each query's selected tokens to consecutive positions during training and inference; RiRoPE gained 6.14 RULER points at 64K and 4.40 HELMET points on OLMo-3-7B.
+key_contribution: Shows sparse-attention positions should be trained natively rather than inherited from dense attention, and solves the key-reuse problem with structure-aware rotation reuse and fused kernels that keep tensor-core matrix multiplication.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "attention"
-  - "transformers"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - attention
+  - transformers
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

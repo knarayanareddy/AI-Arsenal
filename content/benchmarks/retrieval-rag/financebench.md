@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [frames, crag, natural-questions, loft]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the Patronus AI FinanceBench page, the Hugging Face dataset, the GitHub repository, benchmarks.finance leaderboard, and arXiv:2311.11944 on 2026-12-25. No hands-on run; 10,231 questions, 361 filings, and the 150-case public sample come from the paper and benchmark directory."
 tags: [evaluation, retrieval, rag, benchmark]
 ---

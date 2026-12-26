@@ -1,48 +1,62 @@
 ---
 id: future-agi-omega
-name: "Omega"
+name: Omega
 version_tracked: null
 artifact_type: framework
 category: agents
 subcategory: agent-frameworks
-description: "TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops"
-github_url: "https://github.com/future-agi/omega"
-license: "Apache-2.0"
-primary_language: "TypeScript"
-org_or_maintainer: "Future AGI"
-tags: [agents, orchestration, memory, stateful, planning]
+description: TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops
+github_url: https://github.com/future-agi/omega
+license: Apache-2.0
+primary_language: TypeScript
+org_or_maintainer: Future AGI
+tags:
+  - agents
+  - orchestration
+  - memory
+  - stateful
+  - planning
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 5760
 trending_score: 0
-last_commit: "2026-12-25"
-docs_url: "https://docs.futureagi.com/docs/omega/"
+last_commit: '2026-12-25'
+docs_url: https://docs.futureagi.com/docs/omega/
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [reasoning, general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - reasoning
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Runtime and framework for long-running agent teams that keep state across sessions and restarts"
+  - Runtime and framework for long-running agent teams that keep state across sessions and restarts
 best_for:
-  - "You need an agent to keep pursuing a goal for hours or days, survive a restart, and resume from persisted session state rather than starting from a fresh prompt"
-  - "You want multiple specialist agents to share tools and memory while a supervisor coordinates work across a TypeScript or Python call boundary"
-  - "You are evaluating self-improving harness patterns and need an open implementation with explicit session, memory, and evaluation components"
+  - You need an agent to keep pursuing a goal for hours or days, survive a restart, and resume from persisted session state rather than starting from a fresh prompt
+  - You want multiple specialist agents to share tools and memory while a supervisor coordinates work across a TypeScript or Python call boundary
+  - You are evaluating self-improving harness patterns and need an open implementation with explicit session, memory, and evaluation components
 avoid_if:
-  - "Your task fits in one model call or a short chat turn: the session, memory, and team machinery adds latency and operational surface you do not need"
-  - "You refuse to run a Node 22.18+ TypeScript runtime or container stack, even though the Python client is lighter"
-  - "You need a mature, long-supported API with years of compatibility guarantees; this project is young and its interfaces can still move"
+  - 'Your task fits in one model call or a short chat turn: the session, memory, and team machinery adds latency and operational surface you do not need'
+  - You refuse to run a Node 22.18+ TypeScript runtime or container stack, even though the Python client is lighter
+  - You need a mature, long-supported API with years of compatibility guarantees; this project is young and its interfaces can still move
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [langgraph, crewai]
+alternatives:
+  - langgraph
+  - crewai
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (5,760), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Behavioural claims come from the README and linked docs; no hands-on run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (5,760), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Behavioural claims come from the README and linked docs; no hands-on run was performed. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

@@ -1,48 +1,63 @@
 ---
 id: inferrax
-name: "Inferrax"
+name: Inferrax
 version_tracked: null
 artifact_type: framework
 category: llms
 subcategory: inference-engines
-description: "Independent Rust and Metal LLM inference engine for Apple Silicon that hosts large MoE models with bounded selective residency"
-github_url: "https://github.com/erfanzar/inferrax"
-license: "MIT"
-primary_language: "Rust"
-org_or_maintainer: "erfanzar"
-tags: [llm, inference, local, quantization, efficiency]
+description: Independent Rust and Metal LLM inference engine for Apple Silicon that hosts large MoE models with bounded selective residency
+github_url: https://github.com/erfanzar/inferrax
+license: MIT
+primary_language: Rust
+org_or_maintainer: erfanzar
+tags:
+  - llm
+  - inference
+  - local
+  - quantization
+  - efficiency
 maturity: experimental
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 786
 trending_score: 0
-last_commit: "2026-12-23"
+last_commit: '2026-12-23'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: inference-engine
-domain: [general-purpose, language]
-relation_to_stack: [deploy-as-is, study-and-reference]
-health_signals: [actively-maintained, community-driven, experimental]
+domain:
+  - general-purpose
+  - language
+relation_to_stack:
+  - deploy-as-is
+  - study-and-reference
+health_signals:
+  - actively-maintained
+  - community-driven
+  - experimental
 ecosystem_role:
-  - "Native Rust and Metal 4.1 inference-only server that keeps part of large MoE checkpoints resident and streams the rest"
+  - Native Rust and Metal 4.1 inference-only server that keeps part of large MoE checkpoints resident and streams the rest
 best_for:
-  - "You want to run a large MoE model on Apple Silicon with much lower resident memory by keeping only selected experts in memory"
-  - "You need an OpenAI- or Anthropic-compatible server written in Rust with no Python or llama.cpp runtime dependency"
-  - "You are researching bounded expert residency, Metal 4.1 kernels, or speculative decoding on Apple GPUs"
+  - You want to run a large MoE model on Apple Silicon with much lower resident memory by keeping only selected experts in memory
+  - You need an OpenAI- or Anthropic-compatible server written in Rust with no Python or llama.cpp runtime dependency
+  - You are researching bounded expert residency, Metal 4.1 kernels, or speculative decoding on Apple GPUs
 avoid_if:
-  - "You need a mature, widely tested engine; Inferrax is days old with a small star count and an explicit inference-only scope"
-  - "You run on NVIDIA, Linux, or non-Apple hardware, or need multimodal input rather than text"
-  - "You need a stable production support contract or a broad model architecture list"
+  - You need a mature, widely tested engine; Inferrax is days old with a small star count and an explicit inference-only scope
+  - You run on NVIDIA, Linux, or non-Apple hardware, or need multimodal input rather than text
+  - You need a stable production support contract or a broad model architecture list
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [omlx, llama-cpp, basalt]
+alternatives:
+  - omlx
+  - llama-cpp
+  - basalt
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (786), licence (MIT) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Rust/Metal, mmap, MoE residency, speculative decoding, and benchmark claims come from the README; no Apple Silicon run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (786), licence (MIT) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Rust/Metal, mmap, MoE residency, speculative decoding, and benchmark claims come from the README; no Apple Silicon run was performed. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

@@ -39,7 +39,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [agent-safetybench, agentdojo, agentharm, toolemu]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against rjudgebench.github.io, the R-Judge GitHub repository and EMNLP 2024 Findings paper, and the 2026 validity audit arXiv:2607.28685 on 2026-12-25. No hands-on run; record counts are reported as they appear in each source because the site lists 162 records while the repository/paper and audit use 569-571 records."
 tags: [evaluation, guardrails, agents, benchmark]
 ---

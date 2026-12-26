@@ -1,38 +1,42 @@
 ---
-id: "li-2026-flide"
-title: "Flide: Accelerating Decision Inference with Exact State Forking"
+id: li-2026-flide
+title: 'Flide: Accelerating Decision Inference with Exact State Forking'
 phase: inference-and-efficiency
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Li, B."
-  - "Song, J."
-  - "Fei, H."
-  - "Hsu, W."
-  - "et al."
-arxiv_id: "2610.42148"
-arxiv_url: "https://arxiv.org/abs/2610.42148"
-pdf_url: "https://arxiv.org/pdf/2610.42148"
-code_url: null
+  - Li, B.
+  - Song, J.
+  - Fei, H.
+  - Hsu, W.
+  - et al.
+arxiv_id: '2610.42148'
+arxiv_url: https://arxiv.org/abs/2610.42148
+pdf_url: https://arxiv.org/pdf/2610.42148
+code_url: https://github.com/OmniJev/flide
 venue_url: null
 practical_applicability: medium
-reproduction_status: no-code
+reproduction_status: code-available
 result_status: current
-has_code: false
-tldr: "An exact inference engine for decision models that flattens request trees into one token stream using ForkAttention over GPU-resident metadata, answering queries up to 9.5x faster than vLLM and SGLang while staying closest to a float32 reference."
-key_contribution: "Decouples a decision request's logical tree structure from physical execution in a single flattened stream, with ForkAttention navigating dependencies across standard attention and recurrent Gated DeltaNet layers while preserving exact isolated-forward semantics."
+has_code: true
+tldr: An exact inference engine for decision models that flattens request trees into one token stream using ForkAttention over GPU-resident metadata, answering queries up to 9.5x faster than vLLM and SGLang while staying closest to a float32 reference.
+key_contribution: Decouples a decision request's logical tree structure from physical execution in a single flattened stream, with ForkAttention navigating dependencies across standard attention and recurrent Gated DeltaNet layers while preserving exact isolated-forward semantics.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "inference"
-  - "efficiency"
-  - "agents"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - inference
+  - efficiency
+  - agents
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview
@@ -64,11 +68,11 @@ If your agent uses decision models with branching categorical reasoning, Flide i
 
 ## Limitations & Critiques
 
-The abstract evaluates public hybrid and decision models, not general text generation, and reports relative speedups without workload details or tail-latency numbers. Exactness is in exact arithmetic; hardware floating-point and kernel implementation can still introduce small differences, and the method requires engine modifications. No code link was listed in the arXiv metadata checked on 2026-12-25, and no independent reproduction was identified.
+The abstract evaluates public hybrid and decision models, not general text generation, and reports relative speedups without workload details or tail-latency numbers. Exactness is in exact arithmetic; hardware floating-point and kernel implementation can still introduce small differences, and the method requires engine modifications. The arXiv metadata does not list a code link, but the project page links the official GitHub repository (OmniJev/flide) and package releases; the repository was reachable on 2026-12-25. No independent reproduction was identified.
 
 ## Reproductions & Follow-up Work
 
-No independent reproduction was identified as of 2026-12-25. The arXiv record lists a project page but no code repository in its metadata, so verifying the ForkAttention kernels and exactness claims requires the implementation or a careful re-build from the paper.
+No independent reproduction was identified as of 2026-12-25. The project page at flide.org links the official GitHub repository (OmniJev/flide), PyPI package and documentation; the repository was reachable on 2026-12-25.
 
 ## Relation to the Arsenal
 
@@ -78,4 +82,6 @@ Flide belongs in inference-and-efficiency and connects to agent-system work on d
 
 - [Paper (PDF)](https://arxiv.org/pdf/2610.42148)
 - [arXiv](https://arxiv.org/abs/2610.42148) — abstract and submission history checked 2026-12-25.
+- [Project Page](https://flide.org/)
+- [Code](https://github.com/OmniJev/flide) — official repository linked from the project page; reachable 2026-12-25.
 - [Hugging Face Papers discussion](https://huggingface.co/papers/2610.42148)

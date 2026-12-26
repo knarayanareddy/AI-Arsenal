@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmlu, mmlu-pro, gpqa-diamond, hle]
-enrichment_status: draft
-enrichment_notes: "Verified against supergpqa.github.io, the m-a-p/SuperGPQA Hugging Face dataset, and arXiv:2502.14739 on 2026-12-25. No hands-on run; the more-than-26,000 count comes from the project and dataset."
+enrichment_status: reviewed
+enrichment_notes: "Verified against supergpqa.github.io, the m-a-p/SuperGPQA Hugging Face dataset, and arXiv:2502.14739 on 2026-12-25. No hands-on run; the more-than-26,000 count comes from the project and dataset.\n\nPromoted draft→reviewed on 2026-12-25 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed). Batch report: docs/reports/draft-promotion-2026-12-25.md"
 tags: [evaluation, llm, reasoning, benchmark]
 ---
 

@@ -1,24 +1,37 @@
 ---
-id: "log-denied-tool-calls-with-reason-codes"
-title: "Log Denied Tool Calls With Stable Reason Codes"
-category: "security-best-practices"
-tags: ["security", "observability", "tracing", "tool-use"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "3 hours"
+id: log-denied-tool-calls-with-reason-codes
+title: Log Denied Tool Calls With Stable Reason Codes
+category: security-best-practices
+tags:
+  - security
+  - observability
+  - tracing
+  - tool-use
+difficulty: intermediate
+impact: high
+time_to_implement: 3 hours
 phase: debugging-and-observability
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-observability", "tool-authorization"]
-gotchas: ["Denied calls can carry sensitive arguments; log a safe target reference and reason code instead of the raw payload", "The denial event must come from the enforcement point, not from the model, because the model can misreport what happened", "Without a stable code list, dashboards fragment into hundreds of free-text error strings"]
-source_url: "https://hosseinhezami.blogspot.com/2026/11/instrumenting-ai-tool-calls-for.html"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-observability
+  - tool-authorization
+gotchas:
+  - Denied calls can carry sensitive arguments; log a safe target reference and reason code instead of the raw payload
+  - The denial event must come from the enforcement point, not from the model, because the model can misreport what happened
+  - Without a stable code list, dashboards fragment into hundreds of free-text error strings
+source_url: https://hosseinhezami.blogspot.com/2026/11/instrumenting-ai-tool-calls-for.html
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

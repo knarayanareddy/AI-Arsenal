@@ -1,24 +1,37 @@
 ---
-id: "filter-synthetic-training-examples-with-cheapest-checks-first"
-title: "Filter Synthetic Training Examples With the Cheapest Checks First"
-category: "production-gotchas"
-tags: ["fine-tuning", "training", "data", "evaluation"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: filter-synthetic-training-examples-with-cheapest-checks-first
+title: Filter Synthetic Training Examples With the Cheapest Checks First
+category: production-gotchas
+tags:
+  - fine-tuning
+  - training
+  - data
+  - evaluation
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: fine-tuning
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["synthetic-data", "fine-tuning-datasets"]
-gotchas: ["An LLM judge can be biased or miscalibrated; validate it against human labels before trusting its filter", "Deduplication thresholds that are too loose leave near-repeats, while too-tight thresholds remove valid variants", "PII in the seed examples can survive into synthetic rows even when the prompt asks the teacher to anonymize"]
-source_url: "https://attempts.ai/learn/synthetic-data-for-fine-tuning"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - synthetic-data
+  - fine-tuning-datasets
+gotchas:
+  - An LLM judge can be biased or miscalibrated; validate it against human labels before trusting its filter
+  - Deduplication thresholds that are too loose leave near-repeats, while too-tight thresholds remove valid variants
+  - PII in the seed examples can survive into synthetic rows even when the prompt asks the teacher to anonymize
+source_url: https://attempts.ai/learn/synthetic-data-for-fine-tuning
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

@@ -1,48 +1,59 @@
 ---
 id: sandbox-runtime
-name: "Anthropic Sandbox Runtime (srt)"
+name: Anthropic Sandbox Runtime (srt)
 version_tracked: null
 artifact_type: library
 category: agents
 subcategory: libraries
-description: "Lightweight OS-level sandbox for AI agents and MCP servers that restricts filesystem and network access without a container"
-github_url: "https://github.com/anthropics/sandbox-runtime"
-license: "Apache-2.0"
-primary_language: "TypeScript"
-org_or_maintainer: "Anthropic"
-tags: [agents, security, local, mcp]
+description: Lightweight OS-level sandbox for AI agents and MCP servers that restricts filesystem and network access without a container
+github_url: https://github.com/anthropics/sandbox-runtime
+license: Apache-2.0
+primary_language: TypeScript
+org_or_maintainer: Anthropic
+tags:
+  - agents
+  - security
+  - local
+  - mcp
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 8577
 trending_score: 0
-last_commit: "2026-12-23"
+last_commit: '2026-12-23'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: framework
-domain: [safety-and-alignment, general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed, experimental]
+domain:
+  - safety-and-alignment
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - experimental
 ecosystem_role:
-  - "OS-primitive sandbox and proxy filter that wraps agent processes, bash commands, and local MCP servers without a full container"
+  - OS-primitive sandbox and proxy filter that wraps agent processes, bash commands, and local MCP servers without a full container
 best_for:
-  - "You want to restrict an agent or MCP server's filesystem and network access on macOS or Linux without paying the startup or operational cost of a container"
-  - "You are prototyping safer agent execution and need a CLI plus library that can sandbox arbitrary commands through a settings file"
-  - "You want a reference implementation of dual filesystem and network isolation using platform primitives and a filtering proxy"
+  - You want to restrict an agent or MCP server's filesystem and network access on macOS or Linux without paying the startup or operational cost of a container
+  - You are prototyping safer agent execution and need a CLI plus library that can sandbox arbitrary commands through a settings file
+  - You want a reference implementation of dual filesystem and network isolation using platform primitives and a filtering proxy
 avoid_if:
-  - "You need a hardened multi-tenant container boundary with kernel-level isolation for untrusted code; OS-level sandboxing is a lighter, different guarantee"
-  - "You target Windows production hosts; the README describes a research preview and platform behavior differs across operating systems"
-  - "You need stable, long-term configuration formats; this is a beta research preview whose APIs and settings may change"
+  - You need a hardened multi-tenant container boundary with kernel-level isolation for untrusted code; OS-level sandboxing is a lighter, different guarantee
+  - You target Windows production hosts; the README describes a research preview and platform behavior differs across operating systems
+  - You need stable, long-term configuration formats; this is a beta research preview whose APIs and settings may change
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (8,577), licence (Apache-2.0) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Isolation, platform, proxy, and preview-status claims come from the README; no sandboxed process was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (8,577), licence (Apache-2.0) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Isolation, platform, proxy, and preview-status claims come from the README; no sandboxed process was run. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

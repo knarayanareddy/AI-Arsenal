@@ -1,48 +1,64 @@
 ---
 id: xerj
-name: "XERJ"
+name: XERJ
 version_tracked: null
 artifact_type: tool
 category: rag
 subcategory: libraries
-description: "AI-native search engine and MCP server in a single Rust binary with a facts model for querying local data"
-github_url: "https://github.com/xerj-org/xerj"
-license: "Apache-2.0"
-primary_language: "Rust"
-org_or_maintainer: "xerj-org"
-tags: [agents, retrieval, mcp, local, structured-output]
+description: AI-native search engine and MCP server in a single Rust binary with a facts model for querying local data
+github_url: https://github.com/xerj-org/xerj
+license: Apache-2.0
+primary_language: Rust
+org_or_maintainer: xerj-org
+tags:
+  - agents
+  - retrieval
+  - mcp
+  - local
+  - structured-output
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 27998
 trending_score: 0
-last_commit: "2026-12-14"
+last_commit: '2026-12-14'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose, language]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+  - language
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Single-binary AI search engine that indexes local folders and serves full-text, structured, and facts-program queries to agents"
+  - Single-binary AI search engine that indexes local folders and serves full-text, structured, and facts-program queries to agents
 best_for:
-  - "You want an agent to search a local folder of documents or code through one Rust binary and an MCP interface"
-  - "You need a facts model that turns a natural-language question into a small program over facts you provide rather than only vector similarity"
-  - "You prefer a self-contained binary with signed releases and no external vector database"
+  - You want an agent to search a local folder of documents or code through one Rust binary and an MCP interface
+  - You need a facts model that turns a natural-language question into a small program over facts you provide rather than only vector similarity
+  - You prefer a self-contained binary with signed releases and no external vector database
 avoid_if:
-  - "You need a distributed search engine over billions of documents; XERJ targets local or single-node agent search"
-  - "You want a standard BM25-only search with no model bundle; XERJ includes a query model and a specific facts workflow"
-  - "You cannot verify signed binaries or run a model locally, or your policy forbids adding a search service"
+  - You need a distributed search engine over billions of documents; XERJ targets local or single-node agent search
+  - You want a standard BM25-only search with no model bundle; XERJ includes a query model and a specific facts workflow
+  - You cannot verify signed binaries or run a model locally, or your policy forbids adding a search service
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [code-graph-rag, openkb]
+alternatives:
+  - code-graph-rag
+  - openkb
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (27,998), licence (Apache-2.0) and last commit (2026-12-14) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Indexing, query, facts, MCP, and release claims come from the README; no search index was built."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent XERJ review (https://andrew.ooo/posts/xerj-review-elasticsearch-compatible-search-for-ai-agents, 2026-10-16) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

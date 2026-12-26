@@ -1,48 +1,63 @@
 ---
 id: mcp-memory-service
-name: "MCP Memory Service"
+name: MCP Memory Service
 version_tracked: null
 artifact_type: service
 category: rag
 subcategory: platforms
-description: "Self-hosted persistent memory service for AI agents with REST API, MCP, OAuth, CLI, and a dashboard"
-github_url: "https://github.com/doobidoo/mcp-memory-service"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "doobidoo"
-tags: [agents, memory, mcp, self-hosted, retrieval]
+description: Self-hosted persistent memory service for AI agents with REST API, MCP, OAuth, CLI, and a dashboard
+github_url: https://github.com/doobidoo/mcp-memory-service
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: doobidoo
+tags:
+  - agents
+  - memory
+  - mcp
+  - self-hosted
+  - retrieval
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 2238
 trending_score: 0
-last_commit: "2026-12-25"
-docs_url: "https://mcpmemory.services/"
+last_commit: '2026-12-25'
+docs_url: https://mcpmemory.services/
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Self-hosted memory backend exposing one store over MCP, REST, OAuth, CLI, and dashboard interfaces"
+  - Self-hosted memory backend exposing one store over MCP, REST, OAuth, CLI, and dashboard interfaces
 best_for:
-  - "You need a shared memory backend for several agent tools and frameworks, reachable through MCP and a local REST API"
-  - "You want to self-host persistent memory with SQLite or Docker and no per-call cloud dependency"
-  - "You want causal knowledge-graph memories and a dashboard to inspect what agents stored"
+  - You need a shared memory backend for several agent tools and frameworks, reachable through MCP and a local REST API
+  - You want to self-host persistent memory with SQLite or Docker and no per-call cloud dependency
+  - You want causal knowledge-graph memories and a dashboard to inspect what agents stored
 avoid_if:
-  - "You need a managed service with a support contract; this is a community-maintained self-hosted project"
-  - "You cannot operate a service, OAuth configuration, and database backups"
-  - "You need massive multi-tenant scale; the project targets agent pipeline memory rather than a distributed warehouse"
+  - You need a managed service with a support contract; this is a community-maintained self-hosted project
+  - You cannot operate a service, OAuth configuration, and database backups
+  - You need massive multi-tenant scale; the project targets agent pipeline memory rather than a distributed warehouse
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [basic-memory, hindsight]
+alternatives:
+  - basic-memory
+  - hindsight
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (2,238), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. REST, MCP, OAuth, SQLite, dashboard, and performance claims come from the README; no service was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent security and data-flow review of mcp-memory-service (https://greenlitbooks.com/field-notes/is-mcp-memory-service-safe, 2026-09-25) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

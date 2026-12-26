@@ -1,38 +1,62 @@
 ---
-id: "factory"
-name: "Factory"
-type: "tool"
-job: ["prototyping","orchestration"]
-description: "Agent-native software development platform with Droid CLI, SDK, app and parallel Workstreams"
-url: "https://factory.ai"
-cost_model: "freemium"
-pricing_detail: "Free BYOK via ChatGPT, GitHub Copilot, OpenRouter or Vercel AI Gateway; Pro $20/mo; Plus $100/mo; Max $200/mo; Teams $60/mo plus $40/seat; Business/Enterprise custom."
-tags: ["code-gen","local","tool-use","orchestration"]
-maturity: "production"
-stack: ["typescript"]
+id: factory
+name: Factory
+type: tool
+job:
+  - prototyping
+  - orchestration
+description: Agent-native software development platform with Droid CLI, SDK, app and parallel Workstreams
+url: https://factory.ai
+cost_model: freemium
+pricing_detail: Free BYOK via ChatGPT, GitHub Copilot, OpenRouter or Vercel AI Gateway; Pro $20/mo; Plus $100/mo; Max $200/mo; Teams $60/mo plus $40/seat; Business/Enterprise custom.
+tags:
+  - code-gen
+  - local
+  - tool-use
+  - orchestration
+maturity: production
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Free plan is $0/mo with bring-your-own inference via ChatGPT, GitHub Copilot, OpenRouter, Vercel AI Gateway or API keys; rate limits apply."
+free_tier_limits: Free plan is $0/mo with bring-your-own inference via ChatGPT, GitHub Copilot, OpenRouter, Vercel AI Gateway or API keys; rate limits apply.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.factory.ai"
+docs_url: https://docs.factory.ai
 github_url: null
-alternatives: ["claude-code","cursor","openai-codex-cli","windsurf"]
-integrates_with: ["github-copilot","openrouter","vercel","openai-agents-python"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - claude-code
+  - cursor
+  - openai-codex-cli
+  - windsurf
+integrates_with:
+  - github-copilot
+  - openrouter
+  - vercel
+  - openai-agents-python
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good fit for teams that want coding agents across CLI, SDK and cloud with orchestration; rate limits and proprietary hosting shape cost and control."
-status: "active"
-phase: "dx-and-tooling"
-audience: ["production","prototype"]
-best_when: ["You want to delegate tasks to coding agents across a terminal, desktop app, browser or your own TypeScript product through the Droid SDK.","You need an orchestrator that runs a team of agents in parallel on a larger project through Workstreams or cloud computers."]
-avoid_when: ["You require a local-only or open-source agent with no vendor service, because Factory is a proprietary platform with hosted and cloud components.","Your usage is occasional and BYOK free-tier rate limits would block you, since heavy use requires Pro or higher plans and prepaid extra usage."]
+verdict: solid-choice
+verdict_rationale: Good fit for teams that want coding agents across CLI, SDK and cloud with orchestration; rate limits and proprietary hosting shape cost and control.
+status: active
+phase: dx-and-tooling
+audience:
+  - production
+  - prototype
+best_when:
+  - You want to delegate tasks to coding agents across a terminal, desktop app, browser or your own TypeScript product through the Droid SDK.
+  - You need an orchestrator that runs a team of agents in parallel on a larger project through Workstreams or cloud computers.
+avoid_when:
+  - You require a local-only or open-source agent with no vendor service, because Factory is a proprietary platform with hosted and cloud components.
+  - Your usage is occasional and BYOK free-tier rate limits would block you, since heavy use requires Pro or higher plans and prepaid extra usage.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.factory.ai (Factory App, Droid CLI, Web/Mobile, Droid SDK, Workstreams orchestrator with parallel agents, enterprise rollout) and docs.factory.ai/pricing + factory.com/pricing (Free BYOK, Pro $20, Plus $100, Max $200, Teams $60 + $40/seat, rolling rate limits, Droid Core)."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against docs.factory.ai/pricing and independent hands-on review by nlsmdn (https://www.nlsmdn.com/posts/2026/i-tried-factory-droid-so-you-dont-have-to, 2026-11-12). Free BYOK; Pro $20, Plus $100, Max $200; Teams $60 + $40/seat; Droid CLI, SDK, Workstreams. No hands-on test here.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +117,6 @@ Factory is proprietary and hosted; source and control over the agent loop are li
 
 ## Buzz & Reception
 
-Factory publishes plan prices, rate-limit behavior and SDK documentation. This review used official pages only; no hands-on agent run was performed. Evaluate code-context handling and plan limits against your repository size.
+
+nlsmdn published a hands-on Factory Droid trial on 2026-11-12, finding it useful for non-frontier models while reporting dropped subagent results and usage limits. Factory's docs and pricing remain the official source; no hands-on test was run for this entry.
+

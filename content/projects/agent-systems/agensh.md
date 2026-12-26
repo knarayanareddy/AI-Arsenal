@@ -1,48 +1,66 @@
 ---
 id: agensh
-name: "Agensh"
+name: Agensh
 version_tracked: null
 artifact_type: framework
 category: agents
 subcategory: multi-agent
-description: "Microsoft research harness for self-organized multi-agent work that scales to 1,024 agents with shared workspace, messaging, and context"
-github_url: "https://github.com/microsoft/agensh"
-license: "MIT"
-primary_language: "Python"
-org_or_maintainer: "Microsoft"
-tags: [agents, orchestration, stateful, research, tool-use]
+description: Microsoft research harness for self-organized multi-agent work that scales to 1,024 agents with shared workspace, messaging, and context
+github_url: https://github.com/microsoft/agensh
+license: MIT
+primary_language: Python
+org_or_maintainer: Microsoft
+tags:
+  - agents
+  - orchestration
+  - stateful
+  - research
+  - tool-use
 maturity: experimental
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 2116
 trending_score: 0
-last_commit: "2026-12-15"
+last_commit: '2026-12-15'
 docs_url: null
 demo_url: null
-paper_url: "https://arxiv.org/abs/2609.26781"
+paper_url: https://arxiv.org/abs/2609.26781
 paper_id: null
 phase: agent-system
-domain: [reasoning, general-purpose]
-relation_to_stack: [study-and-reference, build-on-top]
-health_signals: [actively-maintained, org-backed, research-origin, experimental]
+domain:
+  - reasoning
+  - general-purpose
+relation_to_stack:
+  - study-and-reference
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - research-origin
+  - experimental
 ecosystem_role:
-  - "Decentralized multi-agent research harness where workers claim, verify, and merge sub-tasks through shared infrastructure"
+  - Decentralized multi-agent research harness where workers claim, verify, and merge sub-tasks through shared infrastructure
 best_for:
-  - "You are studying decentralized multi-agent coordination and want an open harness that scales worker count without a central orchestrator"
-  - "You need a reproducible stack for comparing team sizes on long coding tasks such as ProgramBench or DeepSWE-Hard"
-  - "You want to test multiple single-agent harnesses behind one cooperation protocol, including Copilot, Codex, Claude Code, and Pi"
+  - You are studying decentralized multi-agent coordination and want an open harness that scales worker count without a central orchestrator
+  - You need a reproducible stack for comparing team sizes on long coding tasks such as ProgramBench or DeepSWE-Hard
+  - You want to test multiple single-agent harnesses behind one cooperation protocol, including Copilot, Codex, Claude Code, and Pi
 avoid_if:
-  - "You need a lightweight library for one agent or a few workers; Agensh's Docker Compose stack, database, messaging, and proxy are heavy for small tasks"
-  - "You want a supported product with stable APIs; this is a research release with experiment scripts and moving infrastructure"
-  - "You cannot run containers and multiple sandboxed workers in your environment"
+  - You need a lightweight library for one agent or a few workers; Agensh's Docker Compose stack, database, messaging, and proxy are heavy for small tasks
+  - You want a supported product with stable APIs; this is a research release with experiment scripts and moving infrastructure
+  - You cannot run containers and multiple sandboxed workers in your environment
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [claw-orchestrator, orchestrator-ao]
+alternatives:
+  - claw-orchestrator
+  - orchestrator-ao
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (2,116), licence (MIT) and last commit (2026-12-15) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Architecture, scale, and experiment claims come from the README, core README, and REPRODUCE guide; no experiment was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=50223759 (2026-10-24; 12 points, 1 comments) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

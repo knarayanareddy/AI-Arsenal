@@ -1,24 +1,36 @@
 ---
-id: "write-skill-descriptions-as-explicit-trigger-conditions"
-title: "Write Skill Descriptions as Explicit Trigger Conditions"
-category: "agent-reliability"
-tags: ["agents", "llm", "evaluation"]
-difficulty: "beginner"
-impact: "high"
-time_to_implement: "30 minutes"
+id: write-skill-descriptions-as-explicit-trigger-conditions
+title: Write Skill Descriptions as Explicit Trigger Conditions
+category: agent-reliability
+tags:
+  - agents
+  - llm
+  - evaluation
+difficulty: beginner
+impact: high
+time_to_implement: 30 minutes
 phase: prompting
 effort: minutes
-estimated_time: "~30 minutes"
+estimated_time: ~30 minutes
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-skills", "tool-selection"]
-gotchas: ["Skill descriptions consume context in every session, so a long description adds cost even when the skill is not loaded", "Overlapping trigger conditions across skills create ambiguous selection, and the model may pick the wrong one", "A description that promises more than the skill body delivers causes the model to invoke it for unsupported tasks"]
-source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-skills
+  - tool-selection
+gotchas:
+  - Skill descriptions consume context in every session, so a long description adds cost even when the skill is not loaded
+  - Overlapping trigger conditions across skills create ambiguous selection, and the model may pick the wrong one
+  - A description that promises more than the skill body delivers causes the model to invoke it for unsupported tasks
+source_url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

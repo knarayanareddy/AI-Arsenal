@@ -1,24 +1,36 @@
 ---
-id: "skip-sample-packing-when-too-few-steps"
-title: "Skip Sample Packing When It Leaves Too Few Optimizer Steps"
-category: "debugging-llm-apps"
-tags: ["fine-tuning", "training", "data"]
-difficulty: "beginner"
-impact: "medium"
-time_to_implement: "20 minutes"
+id: skip-sample-packing-when-too-few-steps
+title: Skip Sample Packing When It Leaves Too Few Optimizer Steps
+category: debugging-llm-apps
+tags:
+  - fine-tuning
+  - training
+  - data
+difficulty: beginner
+impact: medium
+time_to_implement: 20 minutes
 phase: fine-tuning
 effort: minutes
-estimated_time: "~20 minutes"
+estimated_time: ~20 minutes
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["fine-tuning-runs", "sft"]
-gotchas: ["Packing increases the effective batch size beyond the batch_size setting, so learning-rate and schedule comparisons change too", "Disabling packing increases padding waste and memory on large datasets; it is a small-dataset fix", "Sequence boundary handling varies by trainer; verify that packed examples do not bleed attention or loss across boundaries"]
-source_url: "https://www.together.ai/blog/how-to-fine-tune-llms"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - fine-tuning-runs
+  - sft
+gotchas:
+  - Packing increases the effective batch size beyond the batch_size setting, so learning-rate and schedule comparisons change too
+  - Disabling packing increases padding waste and memory on large datasets; it is a small-dataset fix
+  - Sequence boundary handling varies by trainer; verify that packed examples do not bleed attention or loss across boundaries
+source_url: https://www.together.ai/blog/how-to-fine-tune-llms
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

@@ -1,24 +1,36 @@
 ---
-id: "test-every-skill-against-every-model-you-deploy"
-title: "Test Every Skill Against Every Model You Deploy"
-category: "agent-reliability"
-tags: ["agents", "evaluation", "llm"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "3 hours"
+id: test-every-skill-against-every-model-you-deploy
+title: Test Every Skill Against Every Model You Deploy
+category: agent-reliability
+tags:
+  - agents
+  - evaluation
+  - llm
+difficulty: intermediate
+impact: medium
+time_to_implement: 3 hours
 phase: prompting
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-skills", "model-selection"]
-gotchas: ["A skill tuned for a small model can over-explain to a stronger one and add noise or cost", "Model version upgrades can change how a skill is followed, so rerun the matrix after upgrades", "Testing every model on every skill grows expensive; sample in-scope tasks and track the failure rate"]
-source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-skills
+  - model-selection
+gotchas:
+  - A skill tuned for a small model can over-explain to a stronger one and add noise or cost
+  - Model version upgrades can change how a skill is followed, so rerun the matrix after upgrades
+  - Testing every model on every skill grows expensive; sample in-scope tasks and track the failure rate
+source_url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

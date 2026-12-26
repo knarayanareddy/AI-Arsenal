@@ -1,37 +1,41 @@
 ---
-id: "xiao-2026-loom-attention"
-title: "Rewirable Circuits in Transformers with Loom Attention"
+id: xiao-2026-loom-attention
+title: Rewirable Circuits in Transformers with Loom Attention
 phase: architectures
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Xiao, D."
-  - "Meng, Q."
-  - "Li, S."
-  - "Yuan, X."
-arxiv_id: "2611.30634"
-arxiv_url: "https://arxiv.org/abs/2611.30634"
-pdf_url: "https://arxiv.org/pdf/2611.30634"
-code_url: "https://github.com/Caiyun-AI/LoomFormer"
+  - Xiao, D.
+  - Meng, Q.
+  - Li, S.
+  - Yuan, X.
+arxiv_id: '2611.30634'
+arxiv_url: https://arxiv.org/abs/2611.30634
+pdf_url: https://arxiv.org/pdf/2611.30634
+code_url: https://github.com/Caiyun-AI/LoomFormer
 venue_url: null
 practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Loom attention lets a Transformer rewire circuits at every token by interweaving vertical attention over earlier heads with horizontal attention over tokens; LoomFormer matches Transformers trained with over 3x compute."
-key_contribution: "Introduces vertical attention over compressed earlier-head outputs stored in a per-token matrix memory, creating a dual-stream architecture that splits control and content between a vector stream and a matrix stream."
+tldr: Loom attention lets a Transformer rewire circuits at every token by interweaving vertical attention over earlier heads with horizontal attention over tokens; LoomFormer matches Transformers trained with over 3x compute.
+key_contribution: Introduces vertical attention over compressed earlier-head outputs stored in a per-token matrix memory, creating a dual-stream architecture that splits control and content between a vector stream and a matrix stream.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "transformers"
-  - "attention"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - transformers
+  - attention
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

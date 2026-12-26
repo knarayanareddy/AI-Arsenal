@@ -1,24 +1,38 @@
 ---
-id: "measure-effective-task-completion-under-load"
-title: "Measure Effective Task Completion Under Load, Not Only Output Quality"
-category: "inference-optimization"
-tags: ["inference", "evaluation", "agents", "efficiency"]
-difficulty: "advanced"
-impact: "high"
-time_to_implement: "1 day"
+id: measure-effective-task-completion-under-load
+title: Measure Effective Task Completion Under Load, Not Only Output Quality
+category: inference-optimization
+tags:
+  - inference
+  - evaluation
+  - agents
+  - efficiency
+difficulty: advanced
+impact: high
+time_to_implement: 1 day
 phase: inference-and-serving
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-serving", "multi-agent-systems", "benchmarking"]
-gotchas: ["The workflow that wins at low load can lose under KV-cache pressure while its surviving outputs still look fine", "A quality score that ignores timeouts and abandoned runs hides the work that never produced a delivered result", "Results depend on the workload families and serving substrate you test; rerun on the one you deploy"]
-source_url: "https://arxiv.org/abs/2611.28671"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-serving
+  - multi-agent-systems
+  - benchmarking
+gotchas:
+  - The workflow that wins at low load can lose under KV-cache pressure while its surviving outputs still look fine
+  - A quality score that ignores timeouts and abandoned runs hides the work that never produced a delivered result
+  - Results depend on the workload families and serving substrate you test; rerun on the one you deploy
+source_url: https://arxiv.org/abs/2611.28671
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

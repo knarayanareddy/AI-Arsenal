@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [terminal-bench, skillsbench, hle]
-enrichment_status: draft
-enrichment_notes: "Verified against harbor-index.org, the harbor-framework repository and release 1.4 notes, the Harbor Hub leaderboard, and arXiv:2609.04298 on 2026-12-25. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified against harbor-index.org, the harbor-framework repository and release 1.4 notes, the Harbor Hub leaderboard, and arXiv:2609.04298 on 2026-12-25. No hands-on run.\n\nPromoted draft→reviewed on 2026-12-25 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed). Batch report: docs/reports/draft-promotion-2026-12-25.md"
 tags: [evaluation, agents, benchmark]
 ---
 

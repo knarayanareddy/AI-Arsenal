@@ -1,48 +1,61 @@
 ---
 id: orchestrator-ao
-name: "Orchestrator"
+name: Orchestrator
 version_tracked: null
 artifact_type: platform
 category: agents
 subcategory: multi-agent
-description: "Local desktop workspace that runs fleets of coding agents with isolated branches, worktrees, review, and CI feedback"
-github_url: "https://github.com/OrchestratorInc/agent-orchestrator"
-license: "Apache-2.0"
-primary_language: "TypeScript"
-org_or_maintainer: "Orchestrator"
-tags: [agents, code-gen, orchestration, tool-use, stateful]
+description: Local desktop workspace that runs fleets of coding agents with isolated branches, worktrees, review, and CI feedback
+github_url: https://github.com/OrchestratorInc/agent-orchestrator
+license: Apache-2.0
+primary_language: TypeScript
+org_or_maintainer: Orchestrator
+tags:
+  - agents
+  - code-gen
+  - orchestration
+  - tool-use
+  - stateful
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 16196
 trending_score: 0
-last_commit: "2026-12-25"
-docs_url: "https://docs.orchestrator.inc"
+last_commit: '2026-12-25'
+docs_url: https://docs.orchestrator.inc
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [general-purpose, language]
-relation_to_stack: [deploy-as-is]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+  - language
+relation_to_stack:
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Desktop fleet supervisor that gives each coding-agent task its own branch, worktree, and CI/review loop"
+  - Desktop fleet supervisor that gives each coding-agent task its own branch, worktree, and CI/review loop
 best_for:
-  - "You run several coding agents in parallel and need branches, worktrees, PRs, and CI failures attached to the right task instead of colliding in one checkout"
-  - "You want a local desktop board that shows which worker is waiting, which PR failed, and which agent is fixing the latest failure"
-  - "You want to keep using Claude Code, Codex, and other agent CLIs while adding supervision and merge discipline around them"
+  - You run several coding agents in parallel and need branches, worktrees, PRs, and CI failures attached to the right task instead of colliding in one checkout
+  - You want a local desktop board that shows which worker is waiting, which PR failed, and which agent is fixing the latest failure
+  - You want to keep using Claude Code, Codex, and other agent CLIs while adding supervision and merge discipline around them
 avoid_if:
-  - "You work on one task at a time in a single repository; creating worktrees and a fleet board adds overhead without a coordination payoff"
-  - "Your organization requires a server-hosted control plane with central audit and no local desktop application"
-  - "You need a fully autonomous merge bot with no human review; Orchestrator still expects people to supervise branches, reviews, and CI"
+  - You work on one task at a time in a single repository; creating worktrees and a fleet board adds overhead without a coordination payoff
+  - Your organization requires a server-hosted control plane with central audit and no local desktop application
+  - You need a fully autonomous merge bot with no human review; Orchestrator still expects people to supervise branches, reviews, and CI
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [t3-code, claw-orchestrator]
+alternatives:
+  - t3-code
+  - claw-orchestrator
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (16,196), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25; the repository redirects from Untrivial-ai/agent-orchestrator to OrchestratorInc/agent-orchestrator. Claims come from the README; no run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (16,196), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25; the repository redirects from Untrivial-ai/agent-orchestrator to OrchestratorInc/agent-orchestrator. Claims come from the README; no run was performed. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

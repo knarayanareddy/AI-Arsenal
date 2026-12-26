@@ -1,48 +1,64 @@
 ---
 id: rea
-name: "REA"
+name: REA
 version_tracked: null
 artifact_type: tool
 category: agents
 subcategory: autonomous
-description: "MCP server and agent skill pack that lets coding agents reverse engineer binaries, apps, games, and websites with evidence"
-github_url: "https://github.com/morluto/rea"
-license: "MIT"
-primary_language: "TypeScript"
-org_or_maintainer: "morluto"
-tags: [agents, tool-use, mcp, security, code-gen]
+description: MCP server and agent skill pack that lets coding agents reverse engineer binaries, apps, games, and websites with evidence
+github_url: https://github.com/morluto/rea
+license: MIT
+primary_language: TypeScript
+org_or_maintainer: morluto
+tags:
+  - agents
+  - tool-use
+  - mcp
+  - security
+  - code-gen
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 510700
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [general-purpose, safety-and-alignment]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+  - safety-and-alignment
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Agent skill pack and MCP server for reverse engineering app and binary behavior with traceable evidence"
+  - Agent skill pack and MCP server for reverse engineering app and binary behavior with traceable evidence
 best_for:
-  - "You need a coding agent to inspect an application, game, or website and explain how a feature works with evidence from the binary or runtime"
-  - "You are doing authorized interoperability or security research and want the agent to move from behavior to implementation notes"
-  - "You want reverse-engineering capabilities available through an MCP server or setup command inside existing coding agents"
+  - You need a coding agent to inspect an application, game, or website and explain how a feature works with evidence from the binary or runtime
+  - You are doing authorized interoperability or security research and want the agent to move from behavior to implementation notes
+  - You want reverse-engineering capabilities available through an MCP server or setup command inside existing coding agents
 avoid_if:
-  - "You do not have authorization to inspect or reverse engineer the target; the project is a capability, not a legal or ethical permission"
-  - "You need a deterministic decompiler output for a safety-critical build pipeline; agent-guided exploration adds non-determinism and model cost"
-  - "Your target is protected by technical measures or license terms that prohibit reverse engineering in your jurisdiction"
+  - You do not have authorization to inspect or reverse engineer the target; the project is a capability, not a legal or ethical permission
+  - You need a deterministic decompiler output for a safety-critical build pipeline; agent-guided exploration adds non-determinism and model cost
+  - Your target is protected by technical measures or license terms that prohibit reverse engineering in your jurisdiction
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [zword, reverse-api-engineer]
+alternatives:
+  - zword
+  - reverse-api-engineer
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (510,700), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Capabilities and setup claims come from the README; no binary was analysed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=50058850 (2026-10-12; 101 points, 39 comments) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

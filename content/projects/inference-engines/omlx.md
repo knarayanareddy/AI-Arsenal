@@ -1,48 +1,65 @@
 ---
 id: omlx
-name: "oMLX"
+name: oMLX
 version_tracked: null
 artifact_type: framework
 category: llms
 subcategory: inference-engines
-description: "LLM inference server for Apple Silicon with continuous batching, tiered KV caching, and a macOS menu-bar app"
-github_url: "https://github.com/jundot/omlx"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "jundot"
-tags: [llm, inference, local, caching, batching]
+description: LLM inference server for Apple Silicon with continuous batching, tiered KV caching, and a macOS menu-bar app
+github_url: https://github.com/jundot/omlx
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: jundot
+tags:
+  - llm
+  - inference
+  - local
+  - caching
+  - batching
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 26304
 trending_score: 0
-last_commit: "2026-12-23"
-docs_url: "https://omlx.ai"
+last_commit: '2026-12-23'
+docs_url: https://omlx.ai
 demo_url: null
 paper_url: null
 paper_id: null
 phase: inference-engine
-domain: [general-purpose, language]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+  - language
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Apple Silicon LLM server with continuous batching, tiered KV cache management, CLI, and macOS menu-bar control"
+  - Apple Silicon LLM server with continuous batching, tiered KV cache management, CLI, and macOS menu-bar control
 best_for:
-  - "You want to serve local models on a Mac with continuous batching and tiered KV caching rather than a single-request runtime"
-  - "You prefer a menu-bar app or Homebrew service to manage a background OpenAI-style server on Apple Silicon"
-  - "You want optional MCP support and a CLI alongside a local inference server for agent workloads"
+  - You want to serve local models on a Mac with continuous batching and tiered KV caching rather than a single-request runtime
+  - You prefer a menu-bar app or Homebrew service to manage a background OpenAI-style server on Apple Silicon
+  - You want optional MCP support and a CLI alongside a local inference server for agent workloads
 avoid_if:
-  - "You run NVIDIA, Linux, or Windows inference; oMLX targets Apple Silicon and macOS"
-  - "You need a multi-node serving system with Kubernetes autoscaling; this is a local Mac server"
-  - "You cannot build or install custom MLX kernels, though a no-kernels Homebrew path exists"
+  - You run NVIDIA, Linux, or Windows inference; oMLX targets Apple Silicon and macOS
+  - You need a multi-node serving system with Kubernetes autoscaling; this is a local Mac server
+  - You cannot build or install custom MLX kernels, though a no-kernels Homebrew path exists
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [llama-cpp, inferrax, lm-studio]
+alternatives:
+  - llama-cpp
+  - inferrax
+  - lm-studio
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (26,304), licence (Apache-2.0) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Batching, caching, menu-bar, CLI, MCP, and Homebrew claims come from the README; no Mac server was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent oMLX review (https://andrew.ooo/posts/omlx-apple-silicon-ssd-kv-cache-review, 2026-08-20) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

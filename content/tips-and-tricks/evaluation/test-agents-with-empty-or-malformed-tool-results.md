@@ -1,24 +1,36 @@
 ---
-id: "test-agents-with-empty-or-malformed-tool-results"
-title: "Test How Agents React to Empty or Malformed Tool Results"
-category: "agent-reliability"
-tags: ["evaluation", "agents", "tool-use"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "3 hours"
+id: test-agents-with-empty-or-malformed-tool-results
+title: Test How Agents React to Empty or Malformed Tool Results
+category: agent-reliability
+tags:
+  - evaluation
+  - agents
+  - tool-use
+difficulty: intermediate
+impact: medium
+time_to_implement: 3 hours
 phase: evaluation
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-evals", "tool-use"]
-gotchas: ["A tool can return success with an empty payload; check the next call and final state, not only the HTTP status", "Some tools legitimately return no records, so expected behavior may be stop or report an empty result rather than retry", "An LLM judge may miss a fabricated answer when the empty result is buried in a long trace; inspect the tool result in the record"]
-source_url: "https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-evals
+  - tool-use
+gotchas:
+  - A tool can return success with an empty payload; check the next call and final state, not only the HTTP status
+  - Some tools legitimately return no records, so expected behavior may be stop or report an empty result rather than retry
+  - An LLM judge may miss a fabricated answer when the empty result is buried in a long trace; inspect the tool result in the record
+source_url: https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +61,4 @@ For each critical tool, define the expected behavior for empty, error, timeout, 
 ## Verification
 
 Add an empty-result variant for a required lookup and confirm the agent does not fabricate a dependent value. Add a timeout variant and confirm retries stay within the cap. Inspect a sample of failing traces to confirm the result made it into the eval record.
-Source: https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites
+Source: https://slavadubrov.com/blog/2026/06/10/agent-evals-traces-to-test-suites/

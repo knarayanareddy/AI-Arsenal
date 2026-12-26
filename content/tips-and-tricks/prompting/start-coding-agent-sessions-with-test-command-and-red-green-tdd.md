@@ -1,24 +1,36 @@
 ---
-id: "start-coding-agent-sessions-with-test-command-and-red-green-tdd"
-title: "Start Coding-Agent Sessions With the Test Command and Red-Green TDD"
-category: "agent-reliability"
-tags: ["agents", "code-gen", "evaluation"]
-difficulty: "beginner"
-impact: "high"
-time_to_implement: "10 minutes"
+id: start-coding-agent-sessions-with-test-command-and-red-green-tdd
+title: Start Coding-Agent Sessions With the Test Command and Red-Green TDD
+category: agent-reliability
+tags:
+  - agents
+  - code-gen
+  - evaluation
+difficulty: beginner
+impact: high
+time_to_implement: 10 minutes
 phase: prompting
 effort: minutes
-estimated_time: "~10 minutes"
+estimated_time: ~10 minutes
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["coding-agents", "tdd-workflows"]
-gotchas: ["A slow or flaky test suite makes red-green loops painful; fix the test command first", "An agent can write tests that assert current wrong behavior; review the new tests for real expected behavior", "An existing failing baseline confuses the loop, so record known failures before starting"]
-source_url: "https://simonwillison.net/2026/Mar/14/pragmatic-summit/"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - coding-agents
+  - tdd-workflows
+gotchas:
+  - A slow or flaky test suite makes red-green loops painful; fix the test command first
+  - An agent can write tests that assert current wrong behavior; review the new tests for real expected behavior
+  - An existing failing baseline confuses the loop, so record known failures before starting
+source_url: https://simonwillison.net/2026/Mar/14/pragmatic-summit/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

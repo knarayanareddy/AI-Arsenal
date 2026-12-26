@@ -1,48 +1,65 @@
 ---
 id: mem-os
-name: "MemOS"
+name: MemOS
 version_tracked: null
 artifact_type: framework
 category: rag
 subcategory: advanced-rag
-description: "Memory operating system for LLM and AI agents that unifies long-term memory storage, retrieval, management, and multimodal memory"
-github_url: "https://github.com/MemTensor/MemOS"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "MemTensor"
-tags: [agents, memory, retrieval, stateful, multimodal]
+description: Memory operating system for LLM and AI agents that unifies long-term memory storage, retrieval, management, and multimodal memory
+github_url: https://github.com/MemTensor/MemOS
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: MemTensor
+tags:
+  - agents
+  - memory
+  - retrieval
+  - stateful
+  - multimodal
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 12706
 trending_score: 0
-last_commit: "2026-12-19"
+last_commit: '2026-12-19'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Memory operating system that stores, retrieves, and manages knowledge-base, multimodal, and tool memory for agents"
+  - Memory operating system that stores, retrieves, and manages knowledge-base, multimodal, and tool memory for agents
 best_for:
-  - "You want one memory core for long-term facts, knowledge-base content, multimodal items, and tool memory rather than separate stores"
-  - "You need a self-hosted memory service with Neo4j and Qdrant or a hosted cloud API and plugin path"
-  - "You want a Memory Viewer and plugin integrations for agent harnesses while keeping the core inspectable"
+  - You want one memory core for long-term facts, knowledge-base content, multimodal items, and tool memory rather than separate stores
+  - You need a self-hosted memory service with Neo4j and Qdrant or a hosted cloud API and plugin path
+  - You want a Memory Viewer and plugin integrations for agent harnesses while keeping the core inspectable
 avoid_if:
-  - "You need a lightweight embedded store with no graph or vector database; self-hosting MemOS requires Neo4j and Qdrant"
-  - "You cannot allow memory data or model calls to leave your environment and do not want to operate the self-hosted stack"
-  - "You need a stable API with a long support record; MemOS 2.0 is a fast-moving research-origin product"
+  - You need a lightweight embedded store with no graph or vector database; self-hosting MemOS requires Neo4j and Qdrant
+  - You cannot allow memory data or model calls to leave your environment and do not want to operate the self-hosted stack
+  - You need a stable API with a long support record; MemOS 2.0 is a fast-moving research-origin product
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [hindsight, supermemory, claude-mem]
+alternatives:
+  - hindsight
+  - supermemory
+  - claude-mem
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (12,706), licence (Apache-2.0) and last commit (2026-12-19) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Storage, self-host, cloud API, plugin, and Memory Viewer claims come from the README; no memory service was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent FDEInterviews explainer on MemOS (https://fdeinterviews.com/papers/memos, 2025-07-01) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

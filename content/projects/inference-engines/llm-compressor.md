@@ -1,48 +1,63 @@
 ---
 id: llm-compressor
-name: "LLM Compressor"
+name: LLM Compressor
 version_tracked: null
 artifact_type: framework
 category: llms
 subcategory: quantization
-description: "Library for quantizing, compressing, and optimizing LLMs for production inference with vLLM using compressed-tensors"
-github_url: "https://github.com/vllm-project/llm-compressor"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "vLLM Project"
-tags: [llm, inference, quantization, efficiency]
+description: Library for quantizing, compressing, and optimizing LLMs for production inference with vLLM using compressed-tensors
+github_url: https://github.com/vllm-project/llm-compressor
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: vLLM Project
+tags:
+  - llm
+  - inference
+  - quantization
+  - efficiency
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 4057
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: inference-engine
-domain: [general-purpose, language]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+  - language
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Compression library that applies weight, activation, attention, and KV-cache quantization and exports vLLM-ready compressed-tensors checkpoints"
+  - Compression library that applies weight, activation, attention, and KV-cache quantization and exports vLLM-ready compressed-tensors checkpoints
 best_for:
-  - "You need to quantize a Hugging Face model for vLLM and want a library that handles weights, activations, attention, and KV cache consistently"
-  - "You want compressed checkpoints in the compressed-tensors format so the same artifact loads in vLLM"
-  - "You need DDP or disk offloading to compress very large models with limited hardware"
+  - You need to quantize a Hugging Face model for vLLM and want a library that handles weights, activations, attention, and KV cache consistently
+  - You want compressed checkpoints in the compressed-tensors format so the same artifact loads in vLLM
+  - You need DDP or disk offloading to compress very large models with limited hardware
 avoid_if:
-  - "You are serving with a runtime other than vLLM and cannot consume compressed-tensors checkpoints"
-  - "Your task needs no quantization and the model already fits comfortably; adding calibration and compression steps introduces quality risk and work"
-  - "You need a no-code service; LLM Compressor is a Python library with recipes, calibration, and command-line or code workflows"
+  - You are serving with a runtime other than vLLM and cannot consume compressed-tensors checkpoints
+  - Your task needs no quantization and the model already fits comfortably; adding calibration and compression steps introduces quality risk and work
+  - You need a no-code service; LLM Compressor is a Python library with recipes, calibration, and command-line or code workflows
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [model-optimizer]
+alternatives:
+  - model-optimizer
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (4,057), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Quantization scope, compressed-tensors, DDP/offload, and vLLM claims come from the README; no model was compressed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent measured comparison including LLM Compressor (https://theservingstack.com/quantization-tools, 2026-11-02) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

@@ -1,24 +1,37 @@
 ---
-id: "evaluate-raw-execution-trajectories-not-closing-summary"
-title: "Evaluate Raw Execution Trajectories, Not the Closing Summary"
-category: "debugging-llm-apps"
-tags: ["evaluation", "agents", "tool-use", "llm"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: evaluate-raw-execution-trajectories-not-closing-summary
+title: Evaluate Raw Execution Trajectories, Not the Closing Summary
+category: debugging-llm-apps
+tags:
+  - evaluation
+  - agents
+  - tool-use
+  - llm
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: evaluation
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-evals", "tool-use"]
-gotchas: ["An LLM judge that reads only the final answer can miss a correct action the agent did not mention in its summary", "Exact tool-path matching penalizes valid alternative paths, so check required actions and final state where the path can vary", "Trajectory logs can contain sensitive tool arguments and outputs, so apply the same redaction rules as production traces"]
-source_url: "https://cloud.google.com/blog/topics/developers-practitioners/four-eval-engineering-lessons"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-evals
+  - tool-use
+gotchas:
+  - An LLM judge that reads only the final answer can miss a correct action the agent did not mention in its summary
+  - Exact tool-path matching penalizes valid alternative paths, so check required actions and final state where the path can vary
+  - Trajectory logs can contain sensitive tool arguments and outputs, so apply the same redaction rules as production traces
+source_url: https://cloud.google.com/blog/topics/developers-practitioners/four-eval-engineering-lessons
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

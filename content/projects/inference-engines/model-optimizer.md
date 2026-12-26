@@ -1,48 +1,64 @@
 ---
 id: model-optimizer
-name: "NVIDIA Model Optimizer (ModelOpt)"
+name: NVIDIA Model Optimizer (ModelOpt)
 version_tracked: null
 artifact_type: framework
 category: llms
 subcategory: quantization
-description: "NVIDIA library for quantization, pruning, distillation, NAS, speculative decoding, and sparsity across PyTorch, ONNX, and Hugging Face models"
-github_url: "https://github.com/NVIDIA/Model-Optimizer"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "NVIDIA"
-tags: [inference, quantization, distillation, efficiency, llm]
+description: NVIDIA library for quantization, pruning, distillation, NAS, speculative decoding, and sparsity across PyTorch, ONNX, and Hugging Face models
+github_url: https://github.com/NVIDIA/Model-Optimizer
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: NVIDIA
+tags:
+  - inference
+  - quantization
+  - distillation
+  - efficiency
+  - llm
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 5868
 trending_score: 0
-last_commit: "2026-12-23"
-docs_url: "https://nvidia.github.io/Model-Optimizer"
+last_commit: '2026-12-23'
+docs_url: https://nvidia.github.io/Model-Optimizer
 demo_url: null
 paper_url: null
 paper_id: null
 phase: inference-engine
-domain: [general-purpose, language]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+  - language
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "NVIDIA model compression toolkit that composes quantization, pruning, distillation, NAS, and sparsity into deployable checkpoints"
+  - NVIDIA model compression toolkit that composes quantization, pruning, distillation, NAS, and sparsity into deployable checkpoints
 best_for:
-  - "You need to quantize or sparsify a Hugging Face, PyTorch, or ONNX model for an NVIDIA deployment stack"
-  - "You want to compose techniques such as quantization, pruning, distillation, and speculative decoding through Python APIs"
-  - "You are preparing models for TensorRT-LLM, TensorRT, or vLLM and want NVIDIA-supported optimization recipes"
+  - You need to quantize or sparsify a Hugging Face, PyTorch, or ONNX model for an NVIDIA deployment stack
+  - You want to compose techniques such as quantization, pruning, distillation, and speculative decoding through Python APIs
+  - You are preparing models for TensorRT-LLM, TensorRT, or vLLM and want NVIDIA-supported optimization recipes
 avoid_if:
-  - "Your deployment target is CPU-only, Apple Silicon, or a non-NVIDIA accelerator path where these techniques may not be supported"
-  - "You need a simple weight-only quantizer with no NVIDIA runtime; a smaller community tool may be enough"
-  - "You cannot run calibration or validate accuracy regressions after optimization"
+  - Your deployment target is CPU-only, Apple Silicon, or a non-NVIDIA accelerator path where these techniques may not be supported
+  - You need a simple weight-only quantizer with no NVIDIA runtime; a smaller community tool may be enough
+  - You cannot run calibration or validate accuracy regressions after optimization
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [llm-compressor]
+alternatives:
+  - llm-compressor
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (5,868), licence (Apache-2.0) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Techniques, input formats, integrations, and install claims come from the README; no model was optimized."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent experiments with NVIDIA Model Optimizer (https://torus.ai/blog/smaller-faster-still-accurate-a-look-at-nvidia-model-optimizer, 2026-12-19) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

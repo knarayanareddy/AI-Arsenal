@@ -1,48 +1,58 @@
 ---
 id: reverse-api-engineer
-name: "Reverse API Engineer"
+name: Reverse API Engineer
 version_tracked: null
 artifact_type: tool
 category: code-generation
 subcategory: tools
-description: "CLI and agent skill that captures a website's network traffic and generates a typed API client in one of several languages"
-github_url: "https://github.com/kalil0321/reverse-api-engineer"
-license: "MIT"
-primary_language: "Python"
-org_or_maintainer: "kalil0321"
-tags: [agents, code-gen, tool-use, local]
+description: CLI and agent skill that captures a website's network traffic and generates a typed API client in one of several languages
+github_url: https://github.com/kalil0321/reverse-api-engineer
+license: MIT
+primary_language: Python
+org_or_maintainer: kalil0321
+tags:
+  - agents
+  - code-gen
+  - tool-use
+  - local
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 11283
 trending_score: 0
-last_commit: "2026-12-24"
+last_commit: '2026-12-24'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: framework
-domain: [language, general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - language
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Browser-assisted workflow that turns observed website network traffic into a working typed API client"
+  - Browser-assisted workflow that turns observed website network traffic into a working typed API client
 best_for:
-  - "You need a typed client for a website's private or undocumented endpoints and can capture the traffic you are authorized to use"
-  - "You want a coding agent to browse a site, inspect a HAR capture, and write a Python, TypeScript, Go, Java, C#, PHP, Ruby, C, or PowerShell client"
-  - "You are building internal automation against a site you own or have permission to integrate with and want repeatable client scaffolds"
+  - You need a typed client for a website's private or undocumented endpoints and can capture the traffic you are authorized to use
+  - You want a coding agent to browse a site, inspect a HAR capture, and write a Python, TypeScript, Go, Java, C#, PHP, Ruby, C, or PowerShell client
+  - You are building internal automation against a site you own or have permission to integrate with and want repeatable client scaffolds
 avoid_if:
-  - "You do not have permission to access the site's endpoints or the terms of service prohibit automated extraction"
-  - "The site's traffic is protected by bot defenses, certificate pinning, or client-side encryption that your browser cannot capture in a HAR"
-  - "You need a maintained vendor SDK; generated clients are starting points and still require review, retries, and contract tests"
+  - You do not have permission to access the site's endpoints or the terms of service prohibit automated extraction
+  - The site's traffic is protected by bot defenses, certificate pinning, or client-side encryption that your browser cannot capture in a HAR
+  - You need a maintained vendor SDK; generated clients are starting points and still require review, retries, and contract tests
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (11,283), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Workflow, language, and CLI claims come from the README; no client was generated."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (11,283), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Workflow, language, and CLI claims come from the README; no client was generated. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

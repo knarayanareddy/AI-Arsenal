@@ -1,37 +1,41 @@
 ---
-id: "ivanova-2026-hidden-positives"
-title: "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality"
+id: ivanova-2026-hidden-positives
+title: 'Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality'
 phase: retrieval-and-memory
 venue: neurips
 year: 2026
 authors:
-  - "Ivanova, M."
-  - "Kadulin, V."
-  - "Babaev, D."
-arxiv_id: "2612.33656"
-arxiv_url: "https://arxiv.org/abs/2612.33656"
-pdf_url: "https://arxiv.org/pdf/2612.33656"
+  - Ivanova, M.
+  - Kadulin, V.
+  - Babaev, D.
+arxiv_id: '2612.33656'
+arxiv_url: https://arxiv.org/abs/2612.33656
+pdf_url: https://arxiv.org/pdf/2612.33656
 code_url: null
 venue_url: null
 practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "A six-benchmark audit of 11,861 query-code pairs finds 58.9-92.6% of candidates judged relevant are missing from original positive labels; under a unified LLM-judged protocol, a fine-tuned 7B model beats the strongest baseline by 4.6 points."
-key_contribution: "Exposes false negatives in code-retrieval benchmarks and introduces a unified LLM-judged evaluation protocol plus MegaCode, a 193M-pair semantically curated dataset for training code-search embeddings."
+tldr: A six-benchmark audit of 11,861 query-code pairs finds 58.9-92.6% of candidates judged relevant are missing from original positive labels; under a unified LLM-judged protocol, a fine-tuned 7B model beats the strongest baseline by 4.6 points.
+key_contribution: Exposes false negatives in code-retrieval benchmarks and introduces a unified LLM-judged evaluation protocol plus MegaCode, a 193M-pair semantically curated dataset for training code-search embeddings.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "retrieval"
-  - "embeddings"
-  - "code-gen"
-  - "evaluation"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - retrieval
+  - embeddings
+  - code-gen
+  - evaluation
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

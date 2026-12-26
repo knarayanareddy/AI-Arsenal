@@ -41,7 +41,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmmu-pro, hallusionbench, pope, seed-bench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the BLINK project page, the BLINK-Benchmark Hugging Face dataset, the GitHub repository, and arXiv:2404.12390 on 2026-12-25. No hands-on run; task count and question count come from the paper."
 tags: [evaluation, multimodal, vision, benchmark]
 ---

@@ -1,38 +1,58 @@
 ---
-id: "qwen-code"
-name: "Qwen Code"
-type: "tool"
-job: ["prototyping"]
-description: "Open-source terminal, IDE and desktop coding agent with memory, skills, subagents and local-model support"
-url: "https://github.com/QwenLM/qwen-code"
-cost_model: "open-source"
-pricing_detail: "Open-source CLI and framework; free to install and self-host; model inference is billed by Qwen or the provider and local runtime you configure."
-tags: ["code-gen","local","self-hosted","llm","mcp"]
-maturity: "beta"
-stack: ["typescript"]
+id: qwen-code
+name: Qwen Code
+type: tool
+job:
+  - prototyping
+description: Open-source terminal, IDE and desktop coding agent with memory, skills, subagents and local-model support
+url: https://github.com/QwenLM/qwen-code
+cost_model: open-source
+pricing_detail: Open-source CLI and framework; free to install and self-host; model inference is billed by Qwen or the provider and local runtime you configure.
+tags:
+  - code-gen
+  - local
+  - self-hosted
+  - llm
+  - mcp
+maturity: beta
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Open-source CLI is free to use; model usage is billed by the configured provider or runs on local Ollama/vLLM hardware."
+free_tier_limits: Open-source CLI is free to use; model usage is billed by the configured provider or runs on local Ollama/vLLM hardware.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/QwenLM/qwen-code"
-docs_url: "https://github.com/QwenLM/qwen-code"
-github_url: "https://github.com/QwenLM/qwen-code"
-alternatives: ["gemini-cli","claude-code","openai-codex-cli","mistral-vibe"]
-integrates_with: ["vllm-tool","litellm","mcp-toolbox"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/QwenLM/qwen-code
+docs_url: https://github.com/QwenLM/qwen-code
+github_url: https://github.com/QwenLM/qwen-code
+alternatives:
+  - gemini-cli
+  - claude-code
+  - openai-codex-cli
+  - mistral-vibe
+integrates_with:
+  - vllm-tool
+  - litellm
+  - mcp-toolbox
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Broad open-source coding agent with strong local-model support; its 1.0 Preview status and experimental multi-agent features call for cautious rollout."
-status: "active"
-phase: "dx-and-tooling"
-audience: ["prototype","production"]
-best_when: ["You want an open-source coding agent for terminal, IDE or desktop that can run against Qwen or third-party/local models such as Ollama and vLLM.","You need built-in skills, subagents, MCP support and SDKs across TypeScript, Python and Java for embedding the agent."]
-avoid_when: ["You require a frozen 1.0 API with no experimental surface, because Qwen Code 1.0 is labeled Preview and includes opt-in experimental features.","You cannot manage model keys or local GPU capacity, since using the agent depends on configuring a model provider or local runtime."]
+verdict: solid-choice
+verdict_rationale: Broad open-source coding agent with strong local-model support; its 1.0 Preview status and experimental multi-agent features call for cautious rollout.
+status: active
+phase: dx-and-tooling
+audience:
+  - prototype
+  - production
+best_when:
+  - You want an open-source coding agent for terminal, IDE or desktop that can run against Qwen or third-party/local models such as Ollama and vLLM.
+  - You need built-in skills, subagents, MCP support and SDKs across TypeScript, Python and Java for embedding the agent.
+avoid_when:
+  - You require a frozen 1.0 API with no experimental surface, because Qwen Code 1.0 is labeled Preview and includes opt-in experimental features.
+  - You cannot manage model keys or local GPU capacity, since using the agent depends on configuring a model provider or local runtime.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: github.com/QwenLM/qwen-code README (Qwen Code 1.0 Preview combining Qoder and Qwen Code harness; terminal, IDE, desktop, browser, chat; Auto-Memory, Skills, SubAgents, MCP; Agent Teams/Arena/Dynamic Workflows experimental or opt-in; third-party and local Ollama/vLLM; TS/Python/Java SDKs; qwen serve; computer use via MCP/Node REPL). No install test."
+enrichment_status: reviewed
+enrichment_notes: 'Verified against repo README and independent DevHandbook benchmark (https://devhandbook.io/blog/2026-11-18-qwen-code-local-vs-claude-code-cursor, 2026-11-18). GitHub live check 2026-12-25: 31,587 stars, last commit 2026-12-25, Apache-2.0. Terminal, IDE, desktop; Auto-Memory, Skills, SubAgents, MCP; no install test here.'
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +113,6 @@ Qwen Code 1.0 is labeled Preview, so interfaces and flags may change; Agent Team
 
 ## Buzz & Reception
 
-Qwen Code publishes its 1.0 Preview status and capability list in the repository. This review used the README and repository only; no agent run or benchmark was performed. Treat experimental features as evaluation-grade.
+
+DevHandbook spent a week testing Qwen Code locally against Claude Code and Cursor and rated it genuinely useful on a local Qwen3-Coder model. Qwen Code's repository remains the official source for features and Apache-2.0 licensing; no install test was run for this entry.
+

@@ -1,48 +1,63 @@
 ---
 id: sensenova-vision
-name: "SenseNova-Vision"
+name: SenseNova-Vision
 version_tracked: null
 artifact_type: model
 category: multimodal
 subcategory: open-source-models
-description: "Open multimodal model that treats vision tasks as unified text and image generation across understanding and geometry"
-github_url: "https://github.com/OpenSenseNova/SenseNova-Vision"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "SenseTime OpenSenseNova"
-tags: [multimodal, vision, reasoning, structured-output, research]
+description: Open multimodal model that treats vision tasks as unified text and image generation across understanding and geometry
+github_url: https://github.com/OpenSenseNova/SenseNova-Vision
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: SenseTime OpenSenseNova
+tags:
+  - multimodal
+  - vision
+  - reasoning
+  - structured-output
+  - research
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 748
 trending_score: 0
-last_commit: "2026-12-21"
+last_commit: '2026-12-21'
 docs_url: null
 demo_url: null
-paper_url: "https://arxiv.org/abs/2607.06560"
+paper_url: https://arxiv.org/abs/2607.06560
 paper_id: null
 phase: foundation-model
-domain: [vision, multimodal]
-relation_to_stack: [study-and-reference, build-on-top]
-health_signals: [actively-maintained, org-backed, research-origin]
+domain:
+  - vision
+  - multimodal
+relation_to_stack:
+  - study-and-reference
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - research-origin
 ecosystem_role:
-  - "Unified multimodal model that expresses visual understanding, segmentation, depth, normals, and camera geometry through native text and image outputs"
+  - Unified multimodal model that expresses visual understanding, segmentation, depth, normals, and camera geometry through native text and image outputs
 best_for:
-  - "You are researching a single multimodal model that can emit boxes, OCR strings, masks, depth maps, normals, or multi-view geometry on instruction"
-  - "You need an open 7B-class model with weights, training pipeline, data corpus, and evaluation code for vision tasks beyond classification"
-  - "You want to compare unified-generation vision models against task-specific detectors, OCR systems, or depth estimators"
+  - You are researching a single multimodal model that can emit boxes, OCR strings, masks, depth maps, normals, or multi-view geometry on instruction
+  - You need an open 7B-class model with weights, training pipeline, data corpus, and evaluation code for vision tasks beyond classification
+  - You want to compare unified-generation vision models against task-specific detectors, OCR systems, or depth estimators
 avoid_if:
-  - "You need a small production vision API with per-task guarantees; this is a research release with a single 7B model and heavy GPU needs"
-  - "Your task requires exact licensed CAD or safety-certified geometry; generated dense outputs still require validation"
-  - "You cannot run a large multimodal model or fine-tune on your own domain data"
+  - You need a small production vision API with per-task guarantees; this is a research release with a single 7B model and heavy GPU needs
+  - Your task requires exact licensed CAD or safety-certified geometry; generated dense outputs still require validation
+  - You cannot run a large multimodal model or fine-tune on your own domain data
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (748), licence (Apache-2.0) and last commit (2026-12-21) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Unified generation, 7B-MoT model, corpus, training, and ICLR acceptance claims come from the README and linked technical report; no model was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and TechNode report on SenseNova-Vision (https://technode.com/2026/07/14/sensetime-open-sources-sensenova-vision-unified-vision-model, 2026-07-14) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

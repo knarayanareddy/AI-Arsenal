@@ -1,48 +1,63 @@
 ---
 id: loongforge
-name: "LoongForge"
+name: LoongForge
 version_tracked: null
 artifact_type: framework
 category: llms
 subcategory: fine-tuning
-description: "Baidu training framework for LLMs, VLMs, diffusion, and embodied models with configs for 40+ open models and large-scale runs"
-github_url: "https://github.com/baidu-baige/LoongForge"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "Baidu AI Cloud Baige"
-tags: [llm, training, fine-tuning, multimodal, efficiency]
+description: Baidu training framework for LLMs, VLMs, diffusion, and embodied models with configs for 40+ open models and large-scale runs
+github_url: https://github.com/baidu-baige/LoongForge
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: Baidu AI Cloud Baige
+tags:
+  - llm
+  - training
+  - fine-tuning
+  - multimodal
+  - efficiency
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 1157
 trending_score: 0
-last_commit: "2026-12-25"
-docs_url: "https://loongforge.readthedocs.io/en/latest/index.html"
+last_commit: '2026-12-25'
+docs_url: https://loongforge.readthedocs.io/en/latest/index.html
 demo_url: null
 paper_url: null
 paper_id: null
 phase: training-and-alignment
-domain: [general-purpose, vision]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+  - vision
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Baidu training stack spanning LLM, VLM, diffusion, and embodied-model pretraining, SFT, and LoRA on NVIDIA GPUs and Kunlun XPUs"
+  - Baidu training stack spanning LLM, VLM, diffusion, and embodied-model pretraining, SFT, and LoRA on NVIDIA GPUs and Kunlun XPUs
 best_for:
-  - "You need one training framework that covers language, vision-language, diffusion, and embodied models with ready configs for 40+ open models"
-  - "You want pretraining, mid-training, SFT, and LoRA from a Megatron-LM and torch-native base with checkpoint conversion and data preprocessing tools"
-  - "You are running on NVIDIA GPUs or Kunlun XPUs and want a Baidu-backed framework proven in enterprise-scale training environments"
+  - You need one training framework that covers language, vision-language, diffusion, and embodied models with ready configs for 40+ open models
+  - You want pretraining, mid-training, SFT, and LoRA from a Megatron-LM and torch-native base with checkpoint conversion and data preprocessing tools
+  - You are running on NVIDIA GPUs or Kunlun XPUs and want a Baidu-backed framework proven in enterprise-scale training environments
 avoid_if:
-  - "You need a simple single-GPU fine-tuning script; this framework targets multi-GPU and cluster training with substantial configuration"
-  - "You need a mature, globally adopted community with extensive third-party recipes; the repository is newer and smaller than the largest training stacks"
-  - "Your hardware or model architecture falls outside the supported NVIDIA or Kunlun matrix"
+  - You need a simple single-GPU fine-tuning script; this framework targets multi-GPU and cluster training with substantial configuration
+  - You need a mature, globally adopted community with extensive third-party recipes; the repository is newer and smaller than the largest training stacks
+  - Your hardware or model architecture falls outside the supported NVIDIA or Kunlun matrix
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (1,157), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Model coverage, training stages, hardware, Docker, and throughput claims come from the README; no training run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=48221214 (2026-05-21; 10 points, 2 comments) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

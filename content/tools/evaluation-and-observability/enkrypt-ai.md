@@ -1,38 +1,58 @@
 ---
-id: "enkrypt-ai"
-name: "Enkrypt AI"
-type: "tool"
-job: ["security-and-guardrails","evaluation","monitoring"]
-description: "AI security platform with agent guardrails, red teaming, MCP scanning and policy enforcement"
-url: "https://www.enkryptai.com"
-cost_model: "freemium"
-pricing_detail: "Explore $0 (500 start credits, 50/mo); Launch $149/mo; Scale $1,499/mo; Enterprise custom; annual billing saves about 10%."
-tags: ["security","guardrails","mcp"]
-maturity: "production"
-stack: ["polyglot"]
+id: enkrypt-ai
+name: Enkrypt AI
+type: tool
+job:
+  - security-and-guardrails
+  - evaluation
+  - monitoring
+description: AI security platform with agent guardrails, red teaming, MCP scanning and policy enforcement
+url: https://www.enkryptai.com
+cost_model: freemium
+pricing_detail: Explore $0 (500 start credits, 50/mo); Launch $149/mo; Scale $1,499/mo; Enterprise custom; annual billing saves about 10%.
+tags:
+  - security
+  - guardrails
+  - mcp
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Explore plan is $0/month with 500 credits to start and 50 credits per month; paid plans add monthly credits and features."
+free_tier_limits: Explore plan is $0/month with 500 credits to start and 50 credits per month; paid plans add monthly credits and features.
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://docs.enkryptai.com"
+docs_url: https://docs.enkryptai.com
 github_url: null
-alternatives: ["llm-guard","garak","pyrit","rebuff"]
-integrates_with: ["litellm","portkey","langsmith"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - llm-guard
+  - garak
+  - pyrit
+  - rebuff
+integrates_with:
+  - litellm
+  - portkey
+  - langsmith
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Broad security suite with a free tier for basic testing; credit limits and enterprise-gated MCP governance make it best for funded teams with clear scope."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["production","prototype"]
-best_when: ["You want guardrails, red teaming, PII masking and MCP server scanning from one vendor, with a free tier to test basic defenses.","Your compliance program needs OWASP, NIST or EU AI Act reporting and enterprise VPC or on-prem options."]
-avoid_when: ["You only need a lightweight prompt filter and want no usage credits, because Enkrypt bundles many modules into a credit-metered suite.","You need full MCP gateway and multi-modal red-team features on a free plan, since those are listed on the Scale or Enterprise tiers."]
+verdict: solid-choice
+verdict_rationale: Broad security suite with a free tier for basic testing; credit limits and enterprise-gated MCP governance make it best for funded teams with clear scope.
+status: active
+phase: evaluation-and-observability
+audience:
+  - production
+  - prototype
+best_when:
+  - You want guardrails, red teaming, PII masking and MCP server scanning from one vendor, with a free tier to test basic defenses.
+  - Your compliance program needs OWASP, NIST or EU AI Act reporting and enterprise VPC or on-prem options.
+avoid_when:
+  - You only need a lightweight prompt filter and want no usage credits, because Enkrypt bundles many modules into a credit-metered suite.
+  - You need full MCP gateway and multi-modal red-team features on a free plan, since those are listed on the Scale or Enterprise tiers.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: enkryptai.com (Agent Guardrails, Red Teaming, Policy Engine, Data Risk Audit, MCP Gateway, MCP Scanner, ClawPatrol; Anaconda announcement) and enkryptai.com/pricing (Explore $0, Launch $149/mo, Scale $1,499/mo, Enterprise VPC/on-prem)."
+enrichment_status: reviewed
+enrichment_notes: Verified against enkryptai.com/pricing and independent SiliconANGLE reporting on Anaconda's Enkrypt acquisition (https://siliconangle.com/2026/10/06/anaconda-expands-beyond-python-with-agent-swarms-and-ai-security-testing, 2026-10-06). Explore $0, Launch $149/mo, Scale $1,499/mo; guardrails, red teaming, policy engine, MCP scanner. No hands-on test.
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +113,6 @@ Usage is credit-metered, and higher-value modules such as multi-modal red teamin
 
 ## Buzz & Reception
 
-Enkrypt AI publishes an explicit credit-based pricing table and a security module list including MCP scanning. The site also announces the company is joining Anaconda. No independent security test or customer reference was verified; confirm current packaging with the vendor.
+
+SiliconANGLE reported on 2026-10-06 that Anaconda acquired Enkrypt and is folding its agent red-teaming, guardrails and MCP security testing into its platform. Enkrypt's pricing and site remain the official source; no hands-on test was run for this entry.
+

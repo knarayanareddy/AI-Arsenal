@@ -1,38 +1,56 @@
 ---
-id: "parallel"
-name: "Parallel"
-type: "tool"
-job: ["web-scraping"]
-description: "Web search API and MCP server built for AI agents with agentic search controls"
-url: "https://parallel.ai"
-cost_model: "usage-based"
-pricing_detail: "Free Launch tier via Parallel MCP; Scale $1,000/mo (or $10,000/yr for $12,000 in credits) at standard API rates; enterprise custom."
-tags: ["rag","agents","cloud","research"]
-maturity: "production"
-stack: ["polyglot"]
+id: parallel
+name: Parallel
+type: tool
+job:
+  - web-scraping
+description: Web search API and MCP server built for AI agents with agentic search controls
+url: https://parallel.ai
+cost_model: usage-based
+pricing_detail: Free Launch tier via Parallel MCP; Scale $1,000/mo (or $10,000/yr for $12,000 in credits) at standard API rates; enterprise custom.
+tags:
+  - rag
+  - agents
+  - cloud
+  - research
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Launch tier is free for web search in your own AI tools powered by Parallel MCP; Scale includes $1,000 in credits per month."
+free_tier_limits: Launch tier is free for web search in your own AI tools powered by Parallel MCP; Scale includes $1,000 in credits per month.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.parallel.ai"
+docs_url: https://docs.parallel.ai
 github_url: null
-alternatives: ["exa","tavily","firecrawl-tool","linkup"]
-integrates_with: ["openai-agents-python","langchain-tool"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - exa
+  - tavily
+  - firecrawl-tool
+  - linkup
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good fit for research-heavy agents that need search controls and an MCP option; the Scale commitment and hosted-only delivery favor funded teams."
-status: "active"
-phase: "data-ingestion"
-audience: ["production","prototype"]
-best_when: ["Your agents run multi-step web research and need iterative search, result viewing and query refinement through one API.","You want to start with a free MCP search tier and later move to a committed plan with monthly API credits."]
-avoid_when: ["You need a low-cost general scraper or browser automation tool, because Parallel is a search API rather than a page-action or crawling platform.","You cannot commit to a $1,000/month Scale plan and need high-volume paid API search outside the free MCP tier, so compare pay-as-you-go providers first."]
+verdict: solid-choice
+verdict_rationale: Good fit for research-heavy agents that need search controls and an MCP option; the Scale commitment and hosted-only delivery favor funded teams.
+status: active
+phase: data-ingestion
+audience:
+  - production
+  - prototype
+best_when:
+  - Your agents run multi-step web research and need iterative search, result viewing and query refinement through one API.
+  - You want to start with a free MCP search tier and later move to a committed plan with monthly API credits.
+avoid_when:
+  - You need a low-cost general scraper or browser automation tool, because Parallel is a search API rather than a page-action or crawling platform.
+  - You cannot commit to a $1,000/month Scale plan and need high-volume paid API search outside the free MCP tier, so compare pay-as-you-go providers first.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: parallel.ai/pricing (Launch free via Parallel MCP; Scale $1,000/mo or $10,000/yr for $12,000 credits at standard API rates) and docs.parallel.ai. No hands-on search test; vendor performance quotes were not used as facts."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: parallel.ai/pricing (Launch free via Parallel MCP; Scale $1,000/mo or $10,000/yr for $12,000 credits at standard API rates) and docs.parallel.ai. No hands-on search test; vendor performance quotes were not used as facts. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

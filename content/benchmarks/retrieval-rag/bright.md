@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [beir, mteb, crag, multihop-rag]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against brightbenchmark.github.io, the xlang-ai/BRIGHT repository, the Hugging Face dataset, and arXiv:2407.12883 on 2026-12-25. No hands-on run; 1,385 queries and 12 datasets come from the project page and paper."
 tags: [evaluation, retrieval, reasoning, rag, benchmark]
 ---

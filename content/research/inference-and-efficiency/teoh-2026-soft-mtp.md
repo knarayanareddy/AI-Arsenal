@@ -1,34 +1,38 @@
 ---
-id: "teoh-2026-soft-mtp"
-title: "Multi-Token Prediction Done Right"
+id: teoh-2026-soft-mtp
+title: Multi-Token Prediction Done Right
 phase: inference-and-efficiency
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Teoh, J."
-arxiv_id: "2610.38331"
-arxiv_url: "https://arxiv.org/abs/2610.38331"
-pdf_url: "https://arxiv.org/pdf/2610.38331"
-code_url: "https://github.com/JaydenTeoh/Soft-MTP"
+  - Teoh, J.
+arxiv_id: '2610.38331'
+arxiv_url: https://arxiv.org/abs/2610.38331
+pdf_url: https://arxiv.org/pdf/2610.38331
+code_url: https://github.com/JaydenTeoh/Soft-MTP
 venue_url: null
 practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Shows standard Multi-Token Prediction gradients contain a noisy residual that interferes with NTP; Soft-MTP isolates the KL self-distillation term via a gradient-recovery trick, adds no parameters and improves NTP perplexity and speculative decoding from 167M to 1.2B."
-key_contribution: "Decomposes the MTP cross-entropy gradient into a KL self-distillation term and a low-SNR residual, then recovers the KL gradient exactly using a straight-through combination of shared-head cross-entropy gradients without vocabulary-sized logit matrices."
+tldr: Shows standard Multi-Token Prediction gradients contain a noisy residual that interferes with NTP; Soft-MTP isolates the KL self-distillation term via a gradient-recovery trick, adds no parameters and improves NTP perplexity and speculative decoding from 167M to 1.2B.
+key_contribution: Decomposes the MTP cross-entropy gradient into a KL self-distillation term and a low-SNR residual, then recovers the KL gradient exactly using a straight-through combination of shared-head cross-entropy gradients without vocabulary-sized logit matrices.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "training"
-  - "inference"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - training
+  - inference
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

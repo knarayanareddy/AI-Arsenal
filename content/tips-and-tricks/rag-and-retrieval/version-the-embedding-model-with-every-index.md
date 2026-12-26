@@ -1,24 +1,37 @@
 ---
-id: "version-the-embedding-model-with-every-index"
-title: "Version the Embedding Model With Every Index"
-category: "rag-tuning"
-tags: ["rag", "embeddings", "retrieval", "efficiency"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: version-the-embedding-model-with-every-index
+title: Version the Embedding Model With Every Index
+category: rag-tuning
+tags:
+  - rag
+  - embeddings
+  - retrieval
+  - efficiency
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: rag-and-retrieval
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["vector-search", "rag-pipelines"]
-gotchas: ["Vectors from different embedding models or revisions are not comparable even when dimensions match, so a partial re-embed silently degrades recall", "A vector cache keyed only by content hash returns vectors from the old model after an upgrade", "Rebuilding a large index takes time and money; plan a dual-index or shadow read before switching"]
-source_url: "https://www.tencentcloud.com/techpedia/148026?lang=en"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - vector-search
+  - rag-pipelines
+gotchas:
+  - Vectors from different embedding models or revisions are not comparable even when dimensions match, so a partial re-embed silently degrades recall
+  - A vector cache keyed only by content hash returns vectors from the old model after an upgrade
+  - Rebuilding a large index takes time and money; plan a dual-index or shadow read before switching
+source_url: https://www.tencentcloud.com/techpedia/148026?lang=en
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

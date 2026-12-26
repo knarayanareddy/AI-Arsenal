@@ -1,24 +1,37 @@
 ---
-id: "keep-table-headers-and-row-context-in-chunks"
-title: "Keep Table Headers and Row Context Inside Every Table Chunk"
-category: "rag-tuning"
-tags: ["rag", "retrieval", "data", "chunking"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: keep-table-headers-and-row-context-in-chunks
+title: Keep Table Headers and Row Context Inside Every Table Chunk
+category: rag-tuning
+tags:
+  - rag
+  - retrieval
+  - data
+  - chunking
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: rag-and-retrieval
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["document-rag", "table-extraction"]
-gotchas: ["A merged header spanning several rows can be lost when a parser flattens a table; inspect parsed output before indexing", "A long table split into row groups must repeat the header in every group or later rows lose column meaning", "OCR errors in headers propagate into every chunk and make a column look like a different quantity"]
-source_url: "https://www.tencentcloud.com/techpedia/148026?lang=en"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - document-rag
+  - table-extraction
+gotchas:
+  - A merged header spanning several rows can be lost when a parser flattens a table; inspect parsed output before indexing
+  - A long table split into row groups must repeat the header in every group or later rows lose column meaning
+  - OCR errors in headers propagate into every chunk and make a column look like a different quantity
+source_url: https://www.tencentcloud.com/techpedia/148026?lang=en
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

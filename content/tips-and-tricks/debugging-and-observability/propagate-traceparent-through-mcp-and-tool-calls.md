@@ -1,24 +1,38 @@
 ---
-id: "propagate-traceparent-through-mcp-and-tool-calls"
-title: "Propagate traceparent Through MCP and Tool Calls"
-category: "debugging-llm-apps"
-tags: ["tracing", "mcp", "observability", "tool-use"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: propagate-traceparent-through-mcp-and-tool-calls
+title: Propagate traceparent Through MCP and Tool Calls
+category: debugging-llm-apps
+tags:
+  - tracing
+  - mcp
+  - observability
+  - tool-use
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: debugging-and-observability
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["mcp-servers", "agent-observability", "distributed-tracing"]
-gotchas: ["Do not accept inbound trace context blindly from untrusted callers; validate and start a new trace when the source is not trusted", "Trace baggage can carry personal data across service boundaries, so limit it to routing fields", "A missing span at the MCP server or downstream API breaks the tree even if the agent and gateway are instrumented"]
-source_url: "https://www.tigera.io/learn/guides/ai-agent-security/ai-agent-observability"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - mcp-servers
+  - agent-observability
+  - distributed-tracing
+gotchas:
+  - Do not accept inbound trace context blindly from untrusted callers; validate and start a new trace when the source is not trusted
+  - Trace baggage can carry personal data across service boundaries, so limit it to routing fields
+  - A missing span at the MCP server or downstream API breaks the tree even if the agent and gateway are instrumented
+source_url: https://www.tigera.io/learn/guides/ai-agent-security/ai-agent-observability/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +63,4 @@ Use an OpenTelemetry-compatible SDK or set traceparent manually on outbound HTTP
 ## Verification
 
 Send one request through agent, MCP server, and a downstream test API. Confirm all spans share the same trace ID and form a parent-child tree. Break the header propagation on purpose and confirm a trace test fails.
-Source: https://www.tigera.io/learn/guides/ai-agent-security/ai-agent-observability
+Source: https://www.tigera.io/learn/guides/ai-agent-security/ai-agent-observability/

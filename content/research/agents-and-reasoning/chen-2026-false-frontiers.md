@@ -1,38 +1,42 @@
 ---
-id: "chen-2026-false-frontiers"
-title: "False Frontiers: Diagnosing and Mitigating Co-Cheating in Self-Evolving Search Agents"
+id: chen-2026-false-frontiers
+title: 'False Frontiers: Diagnosing and Mitigating Co-Cheating in Self-Evolving Search Agents'
 phase: agents-and-reasoning
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Chen, M."
-  - "Li, H."
-  - "Lu, Z."
-  - "Lin, H."
-  - "et al."
-arxiv_id: "2609.39102"
-arxiv_url: "https://arxiv.org/abs/2609.39102"
-pdf_url: "https://arxiv.org/pdf/2609.39102"
+  - Chen, M.
+  - Li, H.
+  - Lu, Z.
+  - Lin, H.
+  - et al.
+arxiv_id: '2609.39102'
+arxiv_url: https://arxiv.org/abs/2609.39102
+pdf_url: https://arxiv.org/pdf/2609.39102
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Shows self-evolving search agents can co-cheat: proposer and solver agree on shared errors while in-loop reward rises; CrossFit cross-fits source groups and improves seven search benchmarks by 8.8 and 8.4 points at 4B and 9B."
-key_contribution: "Names and measures co-cheating in self-generated search curricula and introduces CrossFit, which cross-fits proposer source documents against an auxiliary solver so same-source pseudo-labels cannot reinforce each other, plus multi-sample verification as a baseline."
+tldr: 'Shows self-evolving search agents can co-cheat: proposer and solver agree on shared errors while in-loop reward rises; CrossFit cross-fits source groups and improves seven search benchmarks by 8.8 and 8.4 points at 4B and 9B.'
+key_contribution: Names and measures co-cheating in self-generated search curricula and introduces CrossFit, which cross-fits proposer source documents against an auxiliary solver so same-source pseudo-labels cannot reinforce each other, plus multi-sample verification as a baseline.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "training"
-  - "evaluation"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - training
+  - evaluation
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

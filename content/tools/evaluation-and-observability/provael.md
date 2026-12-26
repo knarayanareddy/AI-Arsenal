@@ -1,38 +1,58 @@
 ---
-id: "provael"
-name: "Provael"
-type: "tool"
-job: ["security-and-guardrails","evaluation"]
-description: "Open-source red-team CLI with paid independent assessments for AI policy and embodied-agent safety"
-url: "https://www.provael.com"
-cost_model: "freemium"
-pricing_detail: "Apache-2.0 red-team CLI free; Checkpoint Report $1,950 fixed; red-team assessments from $5,000 founding rate; assurance subscription $30,000/yr."
-tags: ["security","agents","evaluation"]
-maturity: "beta"
-stack: ["python"]
+id: provael
+name: Provael
+type: tool
+job:
+  - security-and-guardrails
+  - evaluation
+description: Open-source red-team CLI with paid independent assessments for AI policy and embodied-agent safety
+url: https://www.provael.com
+cost_model: freemium
+pricing_detail: Apache-2.0 red-team CLI free; Checkpoint Report $1,950 fixed; red-team assessments from $5,000 founding rate; assurance subscription $30,000/yr.
+tags:
+  - security
+  - agents
+  - evaluation
+maturity: beta
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Apache-2.0 CLI and every attack family are free to run locally; fixed-fee checkpoints, assessments and assurance are optional services."
+free_tier_limits: Apache-2.0 CLI and every attack family are free to run locally; fixed-fee checkpoints, assessments and assurance are optional services.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/provael/provael"
-docs_url: "https://www.provael.com/docs"
-github_url: "https://github.com/provael/provael"
-alternatives: ["garak","pyrit","fuzzyai","inspect-ai"]
-integrates_with: ["garak","pyrit","inspect-ai"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/provael/provael
+docs_url: https://www.provael.com/docs
+github_url: https://github.com/provael/provael
+alternatives:
+  - garak
+  - pyrit
+  - fuzzyai
+  - inspect-ai
+integrates_with:
+  - garak
+  - pyrit
+  - inspect-ai
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good fit for teams that need reproducible policy red-teaming with audit artifacts; its embodied-AI focus and paid services narrow the audience."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["production","research"]
-best_when: ["You need a reproducible red-team CLI that reports attack success with a benign control and can gate CI through SARIF output.","Your safety work involves embodied agents, simulators or policies that benefit from fixed-scope external measurement.","You want free local testing first and optional paid evidence reports when auditors require a third-party run."]
-avoid_when: ["You need broad web-application penetration testing rather than policy and embodied-agent red teaming, since Provael targets an AI-specific attack surface.","You require a permanent free hosted service with dashboards; the free part is a local CLI, while reports and assurance are paid."]
+verdict: solid-choice
+verdict_rationale: Good fit for teams that need reproducible policy red-teaming with audit artifacts; its embodied-AI focus and paid services narrow the audience.
+status: active
+phase: evaluation-and-observability
+audience:
+  - production
+  - research
+best_when:
+  - You need a reproducible red-team CLI that reports attack success with a benign control and can gate CI through SARIF output.
+  - Your safety work involves embodied agents, simulators or policies that benefit from fixed-scope external measurement.
+  - You want free local testing first and optional paid evidence reports when auditors require a third-party run.
+avoid_when:
+  - You need broad web-application penetration testing rather than policy and embodied-agent red teaming, since Provael targets an AI-specific attack surface.
+  - You require a permanent free hosted service with dashboards; the free part is a local CLI, while reports and assurance are paid.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: provael.com and provael.com/pricing (Apache-2.0 CLI, attack families, ASR with benign control, SARIF/OSCAL/CycloneDX, GitHub Action gate, Checkpoint Report $1,950, assessments and assurance) and provael.com/docs, github.com/provael/provael."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: provael.com and provael.com/pricing (Apache-2.0 CLI, attack families, ASR with benign control, SARIF/OSCAL/CycloneDX, GitHub Action gate, Checkpoint Report $1,950, assessments and assurance) and provael.com/docs, github.com/provael/provael. Still draft: no independently verifiable third-party source found.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

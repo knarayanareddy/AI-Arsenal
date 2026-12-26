@@ -1,48 +1,62 @@
 ---
 id: t3-code
-name: "T3 Code"
+name: T3 Code
 version_tracked: null
 artifact_type: platform
 category: agents
 subcategory: coding-agents
-description: "Open-source control plane that runs coding-agent CLIs locally and lets you supervise threads from desktop, web, or phone"
-github_url: "https://github.com/pingdotgg/t3code"
-license: "MIT"
-primary_language: "TypeScript"
-org_or_maintainer: "Pingdotgg"
-tags: [agents, code-gen, tool-use, local, stateful]
+description: Open-source control plane that runs coding-agent CLIs locally and lets you supervise threads from desktop, web, or phone
+github_url: https://github.com/pingdotgg/t3code
+license: MIT
+primary_language: TypeScript
+org_or_maintainer: Pingdotgg
+tags:
+  - agents
+  - code-gen
+  - tool-use
+  - local
+  - stateful
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 112020
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [general-purpose, language]
-relation_to_stack: [deploy-as-is]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+  - language
+relation_to_stack:
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Local control plane that keeps one thread and one server across desktop, web, and mobile coding-agent clients"
+  - Local control plane that keeps one thread and one server across desktop, web, and mobile coding-agent clients
 best_for:
-  - "You already use several coding-agent CLIs and want one place to start threads, switch models mid-task, and hand work between agents"
-  - "You start a task at your desk and want to approve the next agent step from a phone while the agent keeps running on your machine"
-  - "You want the agent to use your existing subscriptions and local sign-ins instead of routing tokens through a reseller"
+  - You already use several coding-agent CLIs and want one place to start threads, switch models mid-task, and hand work between agents
+  - You start a task at your desk and want to approve the next agent step from a phone while the agent keeps running on your machine
+  - You want the agent to use your existing subscriptions and local sign-ins instead of routing tokens through a reseller
 avoid_if:
-  - "You need a fully hosted, vendor-managed coding agent with no local server or desktop client to maintain"
-  - "Your environment forbids running a local control-plane process that can drive multiple agent CLIs and their credentials"
-  - "You only use one agent in one terminal and do not need cross-device threads or multi-provider handoff; a single CLI is simpler"
+  - You need a fully hosted, vendor-managed coding agent with no local server or desktop client to maintain
+  - Your environment forbids running a local control-plane process that can drive multiple agent CLIs and their credentials
+  - You only use one agent in one terminal and do not need cross-device threads or multi-provider handoff; a single CLI is simpler
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (112,020), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Feature and compatibility claims come from the README and docs links; no hands-on run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=50175075 (2026-10-21; 8 points, 21 comments) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

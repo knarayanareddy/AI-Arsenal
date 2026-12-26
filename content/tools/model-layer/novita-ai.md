@@ -1,38 +1,57 @@
 ---
-id: "novita-ai"
-name: "Novita AI"
-type: "tool"
-job: ["production-serving"]
-description: "Model API and agent sandbox platform with per-token inference across language, image, audio and video"
-url: "https://novita.ai"
-cost_model: "usage-based"
-pricing_detail: "Usage-based per-token LLM pricing (input, output, cache read/write) plus serverless/dedicated endpoints and Agent Sandbox resources; batch inference has an introductory 50% discount on supported models."
-tags: ["inference","cloud","local","llm"]
-maturity: "production"
-stack: ["polyglot"]
+id: novita-ai
+name: Novita AI
+type: tool
+job:
+  - production-serving
+description: Model API and agent sandbox platform with per-token inference across language, image, audio and video
+url: https://novita.ai
+cost_model: usage-based
+pricing_detail: Usage-based per-token LLM pricing (input, output, cache read/write) plus serverless/dedicated endpoints and Agent Sandbox resources; batch inference has an introductory 50% discount on supported models.
+tags:
+  - inference
+  - cloud
+  - local
+  - llm
+maturity: production
+stack:
+  - polyglot
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://novita.ai/docs"
+docs_url: https://novita.ai/docs
 github_url: null
-alternatives: ["together-ai","fireworks-ai","runpod","replicate"]
-integrates_with: ["litellm","openai-agents-python","vllm-tool"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - together-ai
+  - fireworks-ai
+  - runpod
+  - replicate
+integrates_with:
+  - litellm
+  - openai-agents-python
+  - vllm-tool
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Broad model and sandbox catalog with usage-based pricing; evaluate per-token rates and sandbox costs against specialist providers for your workload."
-status: "active"
-phase: "model-layer"
-audience: ["production","prototype"]
-best_when: ["You want one API account for LLM, image, audio, video and AI search calls without operating GPU infrastructure.","Your agent workflow also needs hosted sandbox resources, and you can separate model API usage from sandbox billing."]
-avoid_when: ["You want self-hosted inference or predictable flat monthly pricing, since Novita bills per token and resource with trial credits only when offered.","You need a single specialized model provider with contractual latency or capacity guarantees, which requires checking dedicated deployment terms."]
+verdict: solid-choice
+verdict_rationale: Broad model and sandbox catalog with usage-based pricing; evaluate per-token rates and sandbox costs against specialist providers for your workload.
+status: active
+phase: model-layer
+audience:
+  - production
+  - prototype
+best_when:
+  - You want one API account for LLM, image, audio, video and AI search calls without operating GPU infrastructure.
+  - Your agent workflow also needs hosted sandbox resources, and you can separate model API usage from sandbox billing.
+avoid_when:
+  - You want self-hosted inference or predictable flat monthly pricing, since Novita bills per token and resource with trial credits only when offered.
+  - You need a single specialized model provider with contractual latency or capacity guarantees, which requires checking dedicated deployment terms.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: novita.ai/pricing (LLM input/output/cache token billing, serverless and dedicated endpoints, Agent Sandbox, batch inference introductory 50% discount, trial credits if eligible) and novita.ai/docs. No latency or price test."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: novita.ai/pricing (LLM input/output/cache token billing, serverless and dedicated endpoints, Agent Sandbox, batch inference introductory 50% discount, trial credits if eligible) and novita.ai/docs. No latency or price test. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

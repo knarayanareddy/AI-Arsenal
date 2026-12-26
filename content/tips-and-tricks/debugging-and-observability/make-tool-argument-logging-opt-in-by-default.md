@@ -1,24 +1,37 @@
 ---
-id: "make-tool-argument-logging-opt-in-by-default"
-title: "Make Tool-Argument and Content Logging Opt-In by Default"
-category: "security-best-practices"
-tags: ["security", "observability", "tracing", "monitoring"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "2 hours"
+id: make-tool-argument-logging-opt-in-by-default
+title: Make Tool-Argument and Content Logging Opt-In by Default
+category: security-best-practices
+tags:
+  - security
+  - observability
+  - tracing
+  - monitoring
+difficulty: intermediate
+impact: medium
+time_to_implement: 2 hours
 phase: debugging-and-observability
 effort: hours
-estimated_time: "~2 hours"
+estimated_time: ~2 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-observability", "privacy-governance"]
-gotchas: ["With argument logging off, debugging a wrong-argument tool call needs another way to inspect inputs without exposing them broadly", "Redaction rules can miss secrets in nested JSON, file contents, or free text", "A default truncation limit can remove the evidence you need for a failure; record the original size and a reference to the full payload"]
-source_url: "https://code.claude.com/docs/en/monitoring-usage"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-observability
+  - privacy-governance
+gotchas:
+  - With argument logging off, debugging a wrong-argument tool call needs another way to inspect inputs without exposing them broadly
+  - Redaction rules can miss secrets in nested JSON, file contents, or free text
+  - A default truncation limit can remove the evidence you need for a failure; record the original size and a reference to the full payload
+source_url: https://code.claude.com/docs/en/monitoring-usage
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

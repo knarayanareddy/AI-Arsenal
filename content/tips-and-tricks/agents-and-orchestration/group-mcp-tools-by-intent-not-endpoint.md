@@ -1,24 +1,37 @@
 ---
-id: "group-mcp-tools-by-intent-not-endpoint"
-title: "Group MCP Tools by Intent, Not API Endpoints"
-category: "agent-reliability"
-tags: ["mcp", "agents", "orchestration", "tool-use"]
-difficulty: "advanced"
-impact: "high"
-time_to_implement: "1 day"
+id: group-mcp-tools-by-intent-not-endpoint
+title: Group MCP Tools by Intent, Not API Endpoints
+category: agent-reliability
+tags:
+  - mcp
+  - agents
+  - orchestration
+  - tool-use
+difficulty: advanced
+impact: high
+time_to_implement: 1 day
 phase: agents-and-orchestration
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["mcp-servers", "agent-tooling"]
-gotchas: ["A broad intent tool hides edge cases that callers could handle by composing lower-level endpoints", "One coarse call makes partial failure harder to retry because several side effects now happen inside a single request", "A thin code-execution tool needs a sandbox, strict quotas, and no broad production credentials"]
-source_url: "https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - mcp-servers
+  - agent-tooling
+gotchas:
+  - A broad intent tool hides edge cases that callers could handle by composing lower-level endpoints
+  - One coarse call makes partial failure harder to retry because several side effects now happen inside a single request
+  - A thin code-execution tool needs a sandbox, strict quotas, and no broad production credentials
+source_url: https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

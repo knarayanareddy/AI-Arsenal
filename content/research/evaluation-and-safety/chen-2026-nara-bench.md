@@ -1,39 +1,43 @@
 ---
-id: "chen-2026-nara-bench"
-title: "From Security to Safety: Towards Non-Adversarial Risks of AI Agents"
+id: chen-2026-nara-bench
+title: 'From Security to Safety: Towards Non-Adversarial Risks of AI Agents'
 phase: evaluation-and-safety
-venue: arxiv-preprint
+venue: iclr
 year: 2026
 authors:
-  - "Chen, Y."
-  - "Li, J."
-  - "Liu, Y."
-  - "Hang, S."
-  - "et al."
-arxiv_id: "2612.40619"
-arxiv_url: "https://arxiv.org/abs/2612.40619"
-pdf_url: "https://arxiv.org/pdf/2612.40619"
+  - Chen, Y.
+  - Li, J.
+  - Liu, Y.
+  - Hang, S.
+  - et al.
+arxiv_id: '2612.40619'
+arxiv_url: https://arxiv.org/abs/2612.40619
+pdf_url: https://arxiv.org/pdf/2612.40619
 code_url: null
-venue_url: null
+venue_url: https://openreview.net/forum?id=vQOOcJ16ZO
 practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Defines non-adversarial agent safety risks and builds NARA-Bench, 1,800 executable risky tasks across 6 risk models, 12 scenario scopes, 45 tools and 7 outcome categories; current agents remain susceptible even under benign intent."
-key_contribution: "Introduces risk models for non-adversarial agent safety, captures causal pathways from risk triggers through inherent agent failures to unsafe actions, and generates executable evaluation tasks from those models at scale."
+tldr: Defines non-adversarial agent safety risks and builds NARA-Bench, 1,800 executable risky tasks across 6 risk models, 12 scenario scopes, 45 tools and 7 outcome categories; current agents remain susceptible even under benign intent.
+key_contribution: Introduces risk models for non-adversarial agent safety, captures causal pathways from risk triggers through inherent agent failures to unsafe actions, and generates executable evaluation tasks from those models at scale.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "guardrails"
-  - "evaluation"
-  - "benchmark"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - guardrails
+  - evaluation
+  - benchmark
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview
@@ -78,4 +82,6 @@ NARA-Bench is an evaluation-and-safety entry that complements SABER (coding-agen
 ## Resources
 
 - [Paper (PDF)](https://arxiv.org/pdf/2612.40619)
-- [arXiv](https://arxiv.org/abs/2612.40619) — abstract and submission history checked 2026-12-25.
+- [arXiv](https://arxiv.org/abs/2612.40619) — abstract and submission history checked 2026-12-25; arXiv comments state acceptance at ICLR 2027.
+- [Venue (ICLR 2027)](https://openreview.net/forum?id=vQOOcJ16ZO) — OpenReview record; reachable 2026-12-25.
+- [alphaXiv](https://www.alphaxiv.org/abs/2612.40619) — third-party paper page; reachable 2026-12-25.

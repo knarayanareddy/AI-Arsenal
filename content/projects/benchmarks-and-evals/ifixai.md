@@ -1,48 +1,60 @@
 ---
 id: ifixai
-name: "iFixAi"
+name: iFixAi
 version_tracked: null
 artifact_type: platform
 category: evaluation
 subcategory: evaluation
-description: "Independent auditor for AI agents that simulates a workday, sends policy-challenging requests, and grades every response"
-github_url: "https://github.com/ifixai-ai/iFixAi"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "iFixAi"
-tags: [evaluation, agents, guardrails, security, tool-use]
+description: Independent auditor for AI agents that simulates a workday, sends policy-challenging requests, and grades every response
+github_url: https://github.com/ifixai-ai/iFixAi
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: iFixAi
+tags:
+  - evaluation
+  - agents
+  - guardrails
+  - security
+  - tool-use
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 47334
 trending_score: 0
-last_commit: "2026-12-24"
+last_commit: '2026-12-24'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: benchmark-and-eval
-domain: [safety-and-alignment, general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - safety-and-alignment
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Agent assurance platform that runs simulated business scenarios and grades whether an agent stayed within role, policy, and authorization boundaries"
+  - Agent assurance platform that runs simulated business scenarios and grades whether an agent stayed within role, policy, and authorization boundaries
 best_for:
-  - "You need to test whether an agent oversteps its role or authorization when a realistic workday request pushes against policy"
-  - "You want a judge-graded audit report showing what was asked and what the agent did for each finding"
-  - "You want to combine red-teaming, governance, and assurance checks in one repeatable inspection"
+  - You need to test whether an agent oversteps its role or authorization when a realistic workday request pushes against policy
+  - You want a judge-graded audit report showing what was asked and what the agent did for each finding
+  - You want to combine red-teaming, governance, and assurance checks in one repeatable inspection
 avoid_if:
-  - "You need a deterministic security scanner with no model judge; iFixAi uses simulated scenarios and grading"
-  - "Your agent cannot be connected to a test environment or exposed to simulated requests"
-  - "You expect a simulation to prove production safety; it is one assurance layer, not a certification"
+  - You need a deterministic security scanner with no model judge; iFixAi uses simulated scenarios and grading
+  - Your agent cannot be connected to a test environment or exposed to simulated requests
+  - You expect a simulation to prove production safety; it is one assurance layer, not a certification
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (47,334), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Simulation, judging, command, SDK, and demo claims come from the README; no agent audit was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (47,334), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Simulation, judging, command, SDK, and demo claims come from the README; no agent audit was run. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

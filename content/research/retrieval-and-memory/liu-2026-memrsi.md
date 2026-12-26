@@ -1,39 +1,43 @@
 ---
-id: "liu-2026-memrsi"
-title: "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution"
+id: liu-2026-memrsi
+title: 'MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution'
 phase: retrieval-and-memory
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Liu, L."
-  - "Wei, T."
-  - "Bei, Y."
-  - "Cheng, S."
-  - "et al."
-arxiv_id: "2611.36706"
-arxiv_url: "https://arxiv.org/abs/2611.36706"
-pdf_url: "https://arxiv.org/pdf/2611.36706"
-code_url: "https://github.com/Litong-Liu/MemRSI"
+  - Liu, L.
+  - Wei, T.
+  - Bei, Y.
+  - Cheng, S.
+  - et al.
+arxiv_id: '2611.36706'
+arxiv_url: https://arxiv.org/abs/2611.36706
+pdf_url: https://arxiv.org/pdf/2611.36706
+code_url: https://github.com/Litong-Liu/MemRSI
 venue_url: null
 practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Recursive policy-harness evolution for personal memory agents: raises average judge score by 8.6 points over the strongest controlled baseline on three multimodal long-term conversational memory benchmarks, with gains across 4B, 9B and 27B managers."
-key_contribution: "Builds a multimodal memory environment with a structured memory bank, validated operations, source evidence and outcome feedback, and lets a memory manager diagnose its own failures and revise its harness only when later learning improves memory utility."
+tldr: 'Recursive policy-harness evolution for personal memory agents: raises average judge score by 8.6 points over the strongest controlled baseline on three multimodal long-term conversational memory benchmarks, with gains across 4B, 9B and 27B managers.'
+key_contribution: Builds a multimodal memory environment with a structured memory bank, validated operations, source evidence and outcome feedback, and lets a memory manager diagnose its own failures and revise its harness only when later learning improves memory utility.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "memory"
-  - "training"
-  - "multimodal"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - memory
+  - training
+  - multimodal
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

@@ -1,24 +1,36 @@
 ---
-id: "drop-saturated-eval-cases"
-title: "Drop Saturated Eval Cases So the Suite Stays Discriminative"
-category: "debugging-llm-apps"
-tags: ["evaluation", "agents", "llm"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "3 hours"
+id: drop-saturated-eval-cases
+title: Drop Saturated Eval Cases So the Suite Stays Discriminative
+category: debugging-llm-apps
+tags:
+  - evaluation
+  - agents
+  - llm
+difficulty: intermediate
+impact: medium
+time_to_implement: 3 hours
 phase: evaluation
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-evals", "eval-maintenance"]
-gotchas: ["A saturated case can still be valuable regression coverage for a stable behavior; keep it in the regression suite rather than deleting it", "Pruning cases without keeping a frozen holdout can hide a real regression", "Behavior tags drift when the product changes, so review category assignments when you prune"]
-source_url: "https://www.langchain.com/blog/better-harness-a-recipe-for-harness-hill-climbing-with-evals"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-evals
+  - eval-maintenance
+gotchas:
+  - A saturated case can still be valuable regression coverage for a stable behavior; keep it in the regression suite rather than deleting it
+  - Pruning cases without keeping a frozen holdout can hide a real regression
+  - Behavior tags drift when the product changes, so review category assignments when you prune
+source_url: https://www.langchain.com/blog/better-harness-a-recipe-for-harness-hill-climbing-with-evals
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

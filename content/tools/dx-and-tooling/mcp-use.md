@@ -1,38 +1,56 @@
 ---
-id: "mcp-use"
-name: "mcp-use"
-type: "tool"
-job: ["prototyping","orchestration"]
-description: "TypeScript framework for building, testing and shipping MCP servers, clients and agent connectors"
-url: "https://mcp-use.com"
-cost_model: "open-source"
-pricing_detail: "MIT-licensed open-source framework; free to install and self-host. Model and hosting costs are separate."
-tags: ["mcp","tool-use","agents"]
-maturity: "production"
-stack: ["typescript"]
+id: mcp-use
+name: mcp-use
+type: tool
+job:
+  - prototyping
+  - orchestration
+description: TypeScript framework for building, testing and shipping MCP servers, clients and agent connectors
+url: https://mcp-use.com
+cost_model: open-source
+pricing_detail: MIT-licensed open-source framework; free to install and self-host. Model and hosting costs are separate.
+tags:
+  - mcp
+  - tool-use
+  - agents
+maturity: production
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "MIT open-source framework is free to self-host; model provider and hosting costs remain separate."
+free_tier_limits: MIT open-source framework is free to self-host; model provider and hosting costs remain separate.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/mcp-use/mcp-use"
-docs_url: "https://docs.mcp-use.com"
-github_url: "https://github.com/mcp-use/mcp-use"
-alternatives: ["mcp-toolbox","mcp-context-forge","chrome-devtools-mcp"]
-integrates_with: ["openai-agents-python","langchain-tool","claude-code"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/mcp-use/mcp-use
+docs_url: https://docs.mcp-use.com
+github_url: https://github.com/mcp-use/mcp-use
+alternatives:
+  - mcp-toolbox
+  - mcp-context-forge
+  - chrome-devtools-mcp
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+  - claude-code
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Useful TypeScript developer kit when you are building MCP servers or agent connectors; the MCP ecosystem itself is still changing quickly."
-status: "active"
-phase: "dx-and-tooling"
-audience: ["prototype","production"]
-best_when: ["You are building an MCP server or a TypeScript agent that needs to connect to several MCP servers with typed tool schemas.","You want a testable framework for MCP servers, clients and connectors instead of hand-writing JSON-RPC glue for each client."]
-avoid_when: ["Your stack is Python-only and you do not want a Node.js runtime in the toolchain, because mcp-use is a TypeScript framework.","You need a fully managed hosted MCP gateway, since this is a developer library and local runtime rather than a governance service."]
+verdict: solid-choice
+verdict_rationale: Useful TypeScript developer kit when you are building MCP servers or agent connectors; the MCP ecosystem itself is still changing quickly.
+status: active
+phase: dx-and-tooling
+audience:
+  - prototype
+  - production
+best_when:
+  - You are building an MCP server or a TypeScript agent that needs to connect to several MCP servers with typed tool schemas.
+  - You want a testable framework for MCP servers, clients and connectors instead of hand-writing JSON-RPC glue for each client.
+avoid_when:
+  - Your stack is Python-only and you do not want a Node.js runtime in the toolchain, because mcp-use is a TypeScript framework.
+  - You need a fully managed hosted MCP gateway, since this is a developer library and local runtime rather than a governance service.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: mcp-use.com, docs.mcp-use.com, and github.com/mcp-use/mcp-use README/LICENSE (MIT, TypeScript framework for MCP servers, clients and connectors). No hands-on build test."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: mcp-use.com, docs.mcp-use.com, and github.com/mcp-use/mcp-use README/LICENSE (MIT, TypeScript framework for MCP servers, clients and connectors). No hands-on build test. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

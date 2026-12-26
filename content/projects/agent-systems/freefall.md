@@ -1,48 +1,61 @@
 ---
 id: freefall
-name: "Freefall"
+name: Freefall
 version_tracked: null
 artifact_type: tool
 category: agents
 subcategory: browser-agents
-description: "Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model"
-github_url: "https://github.com/walidboulanouar/freefall"
-license: "MIT"
-primary_language: "Python"
-org_or_maintainer: "walidboulanouar"
-tags: [agents, voice, tool-use, local, streaming]
+description: Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model
+github_url: https://github.com/walidboulanouar/freefall
+license: MIT
+primary_language: Python
+org_or_maintainer: walidboulanouar
+tags:
+  - agents
+  - voice
+  - tool-use
+  - local
+  - streaming
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 43539
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [audio, vision, general-purpose]
-relation_to_stack: [deploy-as-is]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - audio
+  - vision
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Desktop computer-use agent that fuses live voice and screen streams with a fast decision model and a larger planning model"
+  - Desktop computer-use agent that fuses live voice and screen streams with a fast decision model and a larger planning model
 best_for:
-  - "You want a hands-free desktop assistant that can see the screen and act while you are still speaking, on macOS with Windows and Linux preview builds"
-  - "You need to run the agent against a local model or switch between OpenAI, Anthropic, Google Gemini, and OpenRouter providers per task"
-  - "You are studying low-latency voice-plus-screen agent loops and want an inspectable Python implementation with an MCP entry point"
+  - You want a hands-free desktop assistant that can see the screen and act while you are still speaking, on macOS with Windows and Linux preview builds
+  - You need to run the agent against a local model or switch between OpenAI, Anthropic, Google Gemini, and OpenRouter providers per task
+  - You are studying low-latency voice-plus-screen agent loops and want an inspectable Python implementation with an MCP entry point
 avoid_if:
-  - "You need a mature cross-platform product with stable Windows and Linux behavior; those builds are explicitly previews and the macOS path is the primary target"
-  - "You cannot grant screen capture, microphone, or input-control permissions to a desktop process"
-  - "Your use case is text-only automation in a headless server with no display or audio stream; a browser or terminal agent is a better fit"
+  - You need a mature cross-platform product with stable Windows and Linux behavior; those builds are explicitly previews and the macOS path is the primary target
+  - You cannot grant screen capture, microphone, or input-control permissions to a desktop process
+  - Your use case is text-only automation in a headless server with no display or audio stream; a browser or terminal agent is a better fit
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [agent-s, agent-desktop]
+alternatives:
+  - agent-s
+  - agent-desktop
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (43,539), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Claims about screen streaming, voice, and model routing come from the README; no hands-on desktop test was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (43,539), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Claims about screen streaming, voice, and model routing come from the README; no hands-on desktop test was performed. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

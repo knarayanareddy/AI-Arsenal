@@ -1,48 +1,61 @@
 ---
 id: mobilerun
-name: "MobileRun"
+name: MobileRun
 version_tracked: null
 artifact_type: framework
 category: agents
 subcategory: autonomous
-description: "Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals"
-github_url: "https://github.com/droidrun/mobilerun"
-license: "MIT"
-primary_language: "Python"
-org_or_maintainer: "Droidrun"
-tags: [agents, tool-use, mcp, local, vision]
+description: Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals
+github_url: https://github.com/droidrun/mobilerun
+license: MIT
+primary_language: Python
+org_or_maintainer: Droidrun
+tags:
+  - agents
+  - tool-use
+  - mcp
+  - local
+  - vision
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 10491
 trending_score: 0
-last_commit: "2026-12-12"
-docs_url: "https://docs.mobilerun.ai"
+last_commit: '2026-12-12'
+docs_url: https://docs.mobilerun.ai
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [vision, general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - vision
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Python framework and MCP server for phone-use agents across local Android and iOS devices and cloud phones"
+  - Python framework and MCP server for phone-use agents across local Android and iOS devices and cloud phones
 best_for:
-  - "You want an agent to operate an Android or iOS app from a plain-language goal for testing, data collection, or repetitive mobile workflows"
-  - "You need an MCP server that lets a chat client control a phone, or a Python API that scripts taps step by step"
-  - "You are evaluating cloud-phone execution versus a local device and want macros, recordings, and credential masking in the same tool"
+  - You want an agent to operate an Android or iOS app from a plain-language goal for testing, data collection, or repetitive mobile workflows
+  - You need an MCP server that lets a chat client control a phone, or a Python API that scripts taps step by step
+  - You are evaluating cloud-phone execution versus a local device and want macros, recordings, and credential masking in the same tool
 avoid_if:
-  - "Your workflow can run against a service API or a mobile emulator with deterministic automation; an LLM-driven phone agent is slower and less repeatable"
-  - "You need an iOS path with no host Mac or device setup, or a production support contract; the project is young and phone integrations vary by platform"
-  - "The task involves payments, account deletion, or other irreversible actions that should not be delegated without a human approval gate"
+  - Your workflow can run against a service API or a mobile emulator with deterministic automation; an LLM-driven phone agent is slower and less repeatable
+  - You need an iOS path with no host Mac or device setup, or a production support contract; the project is young and phone integrations vary by platform
+  - The task involves payments, account deletion, or other irreversible actions that should not be delegated without a human approval gate
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [agent-s, browser-use]
+alternatives:
+  - agent-s
+  - browser-use
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (10,491), licence (MIT) and last commit (2026-12-12) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Phone-control, MCP, and cloud-phone claims come from the README and docs; no device run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (10,491), licence (MIT) and last commit (2026-12-12) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Phone-control, MCP, and cloud-phone claims come from the README and docs; no device run was performed. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

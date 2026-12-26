@@ -1,40 +1,65 @@
 ---
-id: "zed"
-name: "Zed"
-type: "tool"
-job: ["prototyping"]
-description: "High-performance code editor with collaboration and Agent Client Protocol support for external coding agents"
-url: "https://zed.dev"
-cost_model: "freemium"
-pricing_detail: "Personal $0 forever with your own API keys or external agents; Pro $10/mo with $5 tokens and unlimited edit predictions; Business $30/seat/mo with org policies and no bundled credits."
-tags: ["local","code-gen","tool-use","agents"]
-maturity: "production"
-stack: ["rust"]
+id: zed
+name: Zed
+type: tool
+job:
+  - prototyping
+description: High-performance code editor with collaboration and Agent Client Protocol support for external coding agents
+url: https://zed.dev
+cost_model: freemium
+pricing_detail: Personal $0 forever with your own API keys or external agents; Pro $10/mo with $5 tokens and unlimited edit predictions; Business $30/seat/mo with org policies and no bundled credits.
+tags:
+  - local
+  - code-gen
+  - tool-use
+  - agents
+maturity: production
+stack:
+  - rust
 free_tier: true
-free_tier_limits: "Personal plan is free forever with your own API keys or external agents; Pro $10/mo includes $5 of tokens and unlimited edit predictions."
+free_tier_limits: Personal plan is free forever with your own API keys or external agents; Pro $10/mo includes $5 of tokens and unlimited edit predictions.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/zed-industries/zed"
-docs_url: "https://zed.dev/docs"
-github_url: "https://github.com/zed-industries/zed"
-alternatives: ["cursor","windsurf","continue-dev"]
-integrates_with: ["claude-code","openai-codex-cli","gemini-cli"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/zed-industries/zed
+docs_url: https://zed.dev/docs
+github_url: https://github.com/zed-industries/zed
+alternatives:
+  - cursor
+  - windsurf
+  - continue-dev
+integrates_with:
+  - claude-code
+  - openai-codex-cli
+  - gemini-cli
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Fast, collaborative editor with a clean external-agent path; hosted AI features and team governance are optional and cost extra beyond the free editor."
-status: "active"
-phase: "dx-and-tooling"
-audience: ["prototype","production"]
-best_when: ["You want a fast native editor that can run external coding agents such as Claude Agent or Codex CLI without locking into one AI vendor.","Your team wants multiplayer editing and org-level AI policies, spend visibility and role controls on a business plan."]
-avoid_when: ["You need a full managed coding-agent platform with cloud task orchestration out of the box, because Zed is primarily an editor that integrates agents through protocols.","You require bundled AI credits on every seat, since Business plans do not include a fixed credit allotment and AI usage is billed separately."]
+verdict: solid-choice
+verdict_rationale: Fast, collaborative editor with a clean external-agent path; hosted AI features and team governance are optional and cost extra beyond the free editor.
+status: active
+phase: dx-and-tooling
+audience:
+  - prototype
+  - production
+best_when:
+  - You want a fast native editor that can run external coding agents such as Claude Agent or Codex CLI without locking into one AI vendor.
+  - Your team wants multiplayer editing and org-level AI policies, spend visibility and role controls on a business plan.
+avoid_when:
+  - You need a full managed coding-agent platform with cloud task orchestration out of the box, because Zed is primarily an editor that integrates agents through protocols.
+  - You require bundled AI credits on every seat, since Business plans do not include a fixed credit allotment and AI usage is billed separately.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: zed.dev/pricing (Personal $0, Pro $10/mo with $5 tokens and unlimited edit predictions, Business $30/seat/mo with no bundled credits, org AI policies, data governance, RBAC) and zed.dev/docs, github.com/zed-industries/zed. No hands-on editor test."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against zed.dev/pricing/docs and HN discussion of Zed 1.0 https://news.ycombinator.com/item?id=47949027 (2026-04-29). GitHub live check 2026-12-25: 97,628 stars, last commit 2026-12-25, GPL-3.0. Personal $0, Pro $10/mo with $5 tokens, Business $30/seat/mo. No hands-on editor test.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=47949027
+    date: '2026-04-29'
+    description: HN discussion of Zed 1.0 release (2,153 points, 690 comments)
 ---
 
 ## Overview
@@ -93,4 +118,6 @@ Zed is an editor, not a cloud agent orchestration platform; long-running remote 
 
 ## Buzz & Reception
 
-Zed publishes pricing, collaboration features and an open repository. This review used official pages only; no editor benchmark or agent run was performed. Check current agent integrations and plan limits in the docs.
+
+Zed 1.0's Hacker News thread drew 2,153 points and 690 comments on 2026-04-29, with discussion of performance, AI features and the GPL-3.0 release. Zed's pricing and docs remain the official source for plan details; no hands-on editor test was added.
+

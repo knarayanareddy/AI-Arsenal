@@ -1,38 +1,59 @@
 ---
-id: "latitude"
-name: "Latitude"
-type: "tool"
-job: ["evaluation","tracing","monitoring"]
-description: "Agent observability workspace that finds behavior signals in sessions and turns them into evals"
-url: "https://latitude.so"
-cost_model: "freemium"
-pricing_detail: "Starter free with 20K credits/month and 30-day retention; Pro $99/mo with 100K credits/month, 90-day retention and unlimited seats; Enterprise custom."
-tags: ["observability","evaluation","agents"]
-maturity: "production"
-stack: ["typescript"]
+id: latitude
+name: Latitude
+type: tool
+job:
+  - evaluation
+  - tracing
+  - monitoring
+description: Agent observability workspace that finds behavior signals in sessions and turns them into evals
+url: https://latitude.so
+cost_model: freemium
+pricing_detail: Starter free with 20K credits/month and 30-day retention; Pro $99/mo with 100K credits/month, 90-day retention and unlimited seats; Enterprise custom.
+tags:
+  - observability
+  - evaluation
+  - agents
+maturity: production
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Free Starter plan includes 20K credits per month, 30-day data retention and unlimited seats; extra credits are $20 per 10K."
+free_tier_limits: Free Starter plan includes 20K credits per month, 30-day data retention and unlimited seats; extra credits are $20 per 10K.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/latitude-dev/latitude-llm"
-docs_url: "https://docs.latitude.so"
-github_url: "https://github.com/latitude-dev/latitude-llm"
-alternatives: ["langsmith","langwatch","langfuse-prompts","langsmith-hub"]
-integrates_with: ["openai-agents-python","langchain-tool","claude-code","cursor"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/latitude-dev/latitude-llm
+docs_url: https://docs.latitude.so
+github_url: https://github.com/latitude-dev/latitude-llm
+alternatives:
+  - langsmith
+  - langwatch
+  - langfuse-prompts
+  - langsmith-hub
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+  - claude-code
+  - cursor
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good fit for teams turning production failures into evals; credit pricing and a newer platform mean you should pilot on one agent first."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["production","prototype"]
-best_when: ["You want to analyze completed agent sessions for failure patterns and convert them into versioned evals and regression tests.","You like letting a coding agent inspect trace context and work on fixes from the same workspace through MCP."]
-avoid_when: ["You only need infrastructure-grade tracing with long retention and enterprise controls, because Latitude is focused on conversation-quality signals and credits.","You require a fully managed launch with no open-source licensing questions, as Latitude publishes an LGPL-3.0 repository and credit-based plans."]
+verdict: solid-choice
+verdict_rationale: Good fit for teams turning production failures into evals; credit pricing and a newer platform mean you should pilot on one agent first.
+status: active
+phase: evaluation-and-observability
+audience:
+  - production
+  - prototype
+best_when:
+  - You want to analyze completed agent sessions for failure patterns and convert them into versioned evals and regression tests.
+  - You like letting a coding agent inspect trace context and work on fixes from the same workspace through MCP.
+avoid_when:
+  - You only need infrastructure-grade tracing with long retention and enterprise controls, because Latitude is focused on conversation-quality signals and credits.
+  - You want a closed-source managed-only service with no self-hosting path, because Latitude publishes an MIT-licensed repository and self-hosting is available.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: latitude.so, latitude.so/pricing (Starter free 20K credits, Pro $99/mo 100K credits, Enterprise), docs.latitude.so and github.com/latitude-dev/latitude-llm LICENSE (LGPL-3.0). No hands-on trace test."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: latitude.so/pricing/docs (Starter free 20K credits, Pro $99/mo 100K credits, Enterprise) and the repository LICENSE at https://github.com/latitude-dev/latitude-llm (MIT). GitHub metadata checked 2026-12-25: 4,779 stars, last commit 2026-12-16. No hands-on trace test. Still draft: no third-party source remains after audit.'
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -76,7 +97,7 @@ Create a Latitude workspace and project, then instrument one agent using the doc
 
 ## Limitations / When NOT to Use
 
-Pricing is credit-based, and a heavy trace or analysis workload can consume the monthly allowance quickly; extra credits are sold separately. The platform is younger than established APM and tracing vendors, so evaluate its retention, export and support commitments carefully. The open-source repository is LGPL-3.0, which may require legal review before embedding or modifying the code. Latitude is centered on conversation and agent-quality signals rather than general infrastructure monitoring, and it does not replace model-provider logging or safety filters.
+Pricing is credit-based, and a heavy trace or analysis workload can consume the monthly allowance quickly; extra credits are sold separately. The platform is younger than established APM and tracing vendors, so evaluate its retention, export and support commitments carefully. The open-source repository is MIT-licensed, so embedding and modifying the code carries few license restrictions. Latitude is centered on conversation and agent-quality signals rather than general infrastructure monitoring, and it does not replace model-provider logging or safety filters.
 
 ## Integration Patterns
 
@@ -93,4 +114,4 @@ Pricing is credit-based, and a heavy trace or analysis workload can consume the 
 
 ## Buzz & Reception
 
-Latitude publishes a free starter tier, paid credit plans and an LGPL-3.0 repository. This review uses official pages and the repository license only. No independent benchmark or production deployment was verified.
+Latitude publishes a free starter tier, paid credit plans and an MIT-licensed repository. This review uses official pages and the repository license only. No independent benchmark or production deployment was verified.

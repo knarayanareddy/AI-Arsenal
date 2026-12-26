@@ -1,48 +1,56 @@
 ---
 id: gemini-skills
-name: "Gemini API Skills"
+name: Gemini API Skills
 version_tracked: null
 artifact_type: tool
 category: tooling
 subcategory: libraries
-description: "Library of agent skills for the Gemini API, SDK, and model interactions that installs into coding agents and skills CLIs"
-github_url: "https://github.com/google-gemini/gemini-skills"
-license: "Apache-2.0"
-primary_language: "Other"
-org_or_maintainer: "Google"
-tags: [agents, tool-use, structured-output]
+description: Library of agent skills for the Gemini API, SDK, and model interactions that installs into coding agents and skills CLIs
+github_url: https://github.com/google-gemini/gemini-skills
+license: Apache-2.0
+primary_language: Other
+org_or_maintainer: Google
+tags:
+  - agents
+  - tool-use
+  - structured-output
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 8190
 trending_score: 0
-last_commit: "2026-12-18"
+last_commit: '2026-12-18'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: framework
-domain: [general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed]
+domain:
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "Maintained set of Gemini API skills that gives coding agents current SDK, parameter, and thought-signature guidance"
+  - Maintained set of Gemini API skills that gives coding agents current SDK, parameter, and thought-signature guidance
 best_for:
-  - "Your coding agent has stale knowledge of the Gemini API and needs maintained skill files for SDK usage, parameters, and current best practices"
-  - "You want to install a focused Gemini skill through the Vercel skills CLI, Context7, Claude Code marketplace, or Antigravity"
-  - "You are building Gemini-powered applications and want examples of thought circulation, SDK changes, and model interaction patterns from the vendor"
+  - Your coding agent has stale knowledge of the Gemini API and needs maintained skill files for SDK usage, parameters, and current best practices
+  - You want to install a focused Gemini skill through the Vercel skills CLI, Context7, Claude Code marketplace, or Antigravity
+  - You are building Gemini-powered applications and want examples of thought circulation, SDK changes, and model interaction patterns from the vendor
 avoid_if:
-  - "You need a runtime library or SDK; these are agent skills and instructions, not a replacement for the Gemini SDK"
-  - "Your agent harness does not support Agent Skills or a skills installer, unless you manually adapt the markdown files"
-  - "You need a vendor-neutral guide across many model providers; this repository is specific to Gemini and will track Google's API"
+  - You need a runtime library or SDK; these are agent skills and instructions, not a replacement for the Gemini SDK
+  - Your agent harness does not support Agent Skills or a skills installer, unless you manually adapt the markdown files
+  - You need a vendor-neutral guide across many model providers; this repository is specific to Gemini and will track Google's API
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (8,190), licence (Apache-2.0) and last commit (2026-12-18) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Skill contents, installers, and performance claims come from the README; no skill was installed or run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (8,190), licence (Apache-2.0) and last commit (2026-12-18) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Skill contents, installers, and performance claims come from the README; no skill was installed or run. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

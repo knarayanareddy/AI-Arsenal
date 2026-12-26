@@ -1,48 +1,62 @@
 ---
 id: hindsight
-name: "Hindsight"
+name: Hindsight
 version_tracked: null
 artifact_type: platform
 category: rag
 subcategory: advanced-rag
-description: "Agent memory system focused on learning from experience with retain, recall, and reflect operations and self-hosted or cloud modes"
-github_url: "https://github.com/hindsightai/hindsight"
-license: "MIT"
-primary_language: "Python"
-org_or_maintainer: "Hindsight AI"
-tags: [agents, memory, retrieval, stateful, local]
+description: Agent memory system focused on learning from experience with retain, recall, and reflect operations and self-hosted or cloud modes
+github_url: https://github.com/hindsightai/hindsight
+license: MIT
+primary_language: Python
+org_or_maintainer: Hindsight AI
+tags:
+  - agents
+  - memory
+  - retrieval
+  - stateful
+  - local
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 76410
 trending_score: 0
-last_commit: "2026-12-23"
-docs_url: "https://hindsight.ai/oss"
+last_commit: '2026-12-23'
+docs_url: https://hindsight.ai/oss
 demo_url: null
-paper_url: "https://arxiv.org/abs/2512.12818"
+paper_url: https://arxiv.org/abs/2512.12818
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Memory service and client library whose retain, recall, and reflect operations aim to turn experience into reusable agent memory"
+  - Memory service and client library whose retain, recall, and reflect operations aim to turn experience into reusable agent memory
 best_for:
-  - "You want an agent to retain experience over time and retrieve it through memory operations rather than only replaying chat history"
-  - "You need a self-hosted memory server or Python embedded mode with Python and Node.js clients"
-  - "You are comparing memory architectures and want an open implementation with a published paper and benchmark site"
+  - You want an agent to retain experience over time and retrieve it through memory operations rather than only replaying chat history
+  - You need a self-hosted memory server or Python embedded mode with Python and Node.js clients
+  - You are comparing memory architectures and want an open implementation with a published paper and benchmark site
 avoid_if:
-  - "You need a lightweight in-memory conversation buffer; a full memory server and model-backed compression are unnecessary overhead"
-  - "You cannot send stored memories through a model or cannot host the service where data residency matters"
-  - "You need a mature API with years of stability; this is a young, fast-changing memory project"
+  - You need a lightweight in-memory conversation buffer; a full memory server and model-backed compression are unnecessary overhead
+  - You cannot send stored memories through a model or cannot host the service where data residency matters
+  - You need a mature API with years of stability; this is a young, fast-changing memory project
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [supermemory, mem-os, claude-mem]
+alternatives:
+  - supermemory
+  - mem-os
+  - claude-mem
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (76,410), licence (MIT) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Retain/recall/reflect, server, client, and benchmark claims come from the README and links; no memory workload was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (76,410), licence (MIT) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Retain/recall/reflect, server, client, and benchmark claims come from the README and links; no memory workload was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

@@ -1,48 +1,61 @@
 ---
 id: surogate
-name: "Surogate Engine"
+name: Surogate Engine
 version_tracked: null
 artifact_type: framework
 category: llms
 subcategory: inference-engines
-description: "Native C++/CUDA toolkit that combines LLM fine-tuning and serving with GGUF, FP4, BF16, and FP8 support"
-github_url: "https://github.com/invergent-ai/surogate"
-license: "Apache-2.0"
-primary_language: "C++"
-org_or_maintainer: "Invergent AI"
-tags: [llm, inference, fine-tuning, quantization, local]
+description: Native C++/CUDA toolkit that combines LLM fine-tuning and serving with GGUF, FP4, BF16, and FP8 support
+github_url: https://github.com/invergent-ai/surogate
+license: Apache-2.0
+primary_language: C++
+org_or_maintainer: Invergent AI
+tags:
+  - llm
+  - inference
+  - fine-tuning
+  - quantization
+  - local
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 903
 trending_score: 0
-last_commit: "2026-12-24"
+last_commit: '2026-12-24'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: inference-engine
-domain: [general-purpose, language]
-relation_to_stack: [deploy-as-is, study-and-reference]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+  - language
+relation_to_stack:
+  - deploy-as-is
+  - study-and-reference
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Dual native training and serving toolkit that carries a model from fine-tuning to HTTP serving in one C++/CUDA stack"
+  - Dual native training and serving toolkit that carries a model from fine-tuning to HTTP serving in one C++/CUDA stack
 best_for:
-  - "You want one native C++/CUDA stack for fine-tuning a model and serving the result on NVIDIA GPUs without switching runtimes"
-  - "You need GGUF, NVFP4, BF16, or FP8 support with LoRA, QLoRA, GRPO, DPO, or distillation in the training path"
-  - "You are benchmarking training and serving throughput on consumer or datacenter NVIDIA GPUs and want an inspectable implementation"
+  - You want one native C++/CUDA stack for fine-tuning a model and serving the result on NVIDIA GPUs without switching runtimes
+  - You need GGUF, NVFP4, BF16, or FP8 support with LoRA, QLoRA, GRPO, DPO, or distillation in the training path
+  - You are benchmarking training and serving throughput on consumer or datacenter NVIDIA GPUs and want an inspectable implementation
 avoid_if:
-  - "You need a mature training ecosystem with broad model coverage and community recipes; Surogate is new and lists a narrower model set"
-  - "You do not have NVIDIA CUDA hardware or need CPU/Apple Silicon support"
-  - "You need a managed service or a long-term stability guarantee; this is an early project with self-reported benchmarks"
+  - You need a mature training ecosystem with broad model coverage and community recipes; Surogate is new and lists a narrower model set
+  - You do not have NVIDIA CUDA hardware or need CPU/Apple Silicon support
+  - You need a managed service or a long-term stability guarantee; this is an early project with self-reported benchmarks
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [llama-cpp]
+alternatives:
+  - llama-cpp
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (903), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Training/serving features, formats, and benchmark claims come from the README; no model was trained or served."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (903), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Training/serving features, formats, and benchmark claims come from the README; no model was trained or served. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

@@ -1,48 +1,64 @@
 ---
 id: code-graph-rag
-name: "Code-Graph-RAG"
+name: Code-Graph-RAG
 version_tracked: null
 artifact_type: framework
 category: rag
 subcategory: advanced-rag
-description: "Multi-language codebase knowledge-graph RAG with deterministic graph queries, semantic search, AST-safe refactoring, and MCP access"
-github_url: "https://github.com/vitali87/code-graph-rag"
-license: "MIT"
-primary_language: "Python"
-org_or_maintainer: "vitali87"
-tags: [rag, retrieval, code-gen, graphs, mcp]
+description: Multi-language codebase knowledge-graph RAG with deterministic graph queries, semantic search, AST-safe refactoring, and MCP access
+github_url: https://github.com/vitali87/code-graph-rag
+license: MIT
+primary_language: Python
+org_or_maintainer: vitali87
+tags:
+  - rag
+  - retrieval
+  - code-gen
+  - graphs
+  - mcp
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 5492
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [language, general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - language
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Codebase knowledge graph that combines Tree-sitter parsing, compiler frontends, and runtime traces for graph, semantic, and refactoring queries"
+  - Codebase knowledge graph that combines Tree-sitter parsing, compiler frontends, and runtime traces for graph, semantic, and refactoring queries
 best_for:
-  - "You need an agent to query a mixed-language monorepo by structure, call relationships, or semantic intent rather than grepping files"
-  - "You want deterministic graph queries and AST-safe refactoring exposed through a CLI, Python SDK, and MCP server"
-  - "You prefer an embedded graph database with no separate server for code understanding"
+  - You need an agent to query a mixed-language monorepo by structure, call relationships, or semantic intent rather than grepping files
+  - You want deterministic graph queries and AST-safe refactoring exposed through a CLI, Python SDK, and MCP server
+  - You prefer an embedded graph database with no separate server for code understanding
 avoid_if:
-  - "Your codebase is a single small file set where a simple grep or compiler tooling is faster than building a graph"
-  - "You need guaranteed parser coverage for an unsupported language or a complex build system with no runtime traces"
-  - "You cannot run a Python/Rust toolchain or expose a local MCP server to your agent"
+  - Your codebase is a single small file set where a simple grep or compiler tooling is faster than building a graph
+  - You need guaranteed parser coverage for an unsupported language or a complex build system with no runtime traces
+  - You cannot run a Python/Rust toolchain or expose a local MCP server to your agent
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [xerj, openkb]
+alternatives:
+  - xerj
+  - openkb
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stars (5,492), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Tree-sitter, graph database, Rust engine, MCP, and refactoring claims come from the README; no repository was indexed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent hands-on code-graph-rag working note (https://www.betagento.com/ai/2026/10/26/index-source-code-with-code-graph-rag, 2026-10-26) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

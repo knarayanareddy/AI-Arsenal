@@ -1,24 +1,37 @@
 ---
-id: "alarm-on-agent-sessions-without-terminal-state"
-title: "Alarm on Agent Sessions That Never Reach a Terminal State"
-category: "cost-reduction"
-tags: ["agents", "monitoring", "llm"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "3 hours"
+id: alarm-on-agent-sessions-without-terminal-state
+title: Alarm on Agent Sessions That Never Reach a Terminal State
+category: cost-reduction
+tags:
+  - agents
+  - monitoring
+  - llm
+difficulty: intermediate
+impact: high
+time_to_implement: 3 hours
 phase: cost-and-performance
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-monitoring", "cost-control", "on-call"]
-gotchas: ["A legitimate long-running task can exceed the grace window, so set it from the task-duration distribution", "A crashed worker may never write a terminal event; add a heartbeat and count missing heartbeats as an outcome", "A per-run budget that counts only completed runs misses the loop that never finishes"]
-source_url: "https://rajmurugan.com/blog/battle-tested-ai-mistakes-and-lessons"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-monitoring
+  - cost-control
+  - on-call
+gotchas:
+  - A legitimate long-running task can exceed the grace window, so set it from the task-duration distribution
+  - A crashed worker may never write a terminal event; add a heartbeat and count missing heartbeats as an outcome
+  - A per-run budget that counts only completed runs misses the loop that never finishes
+source_url: https://rajmurugan.com/blog/battle-tested-ai-mistakes-and-lessons/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ Define a run identifier and a bounded outcome enum. Write a heartbeat while the 
 ## Verification
 
 Inject a mock tool that keeps returning success and confirm the alarm fires inside the grace window and the kill switch stops the run. Check that a crashed worker appears as abandoned. Compare per-run cost percentiles before and after adding the cap.
-Source: https://rajmurugan.com/blog/battle-tested-ai-mistakes-and-lessons
+Source: https://rajmurugan.com/blog/battle-tested-ai-mistakes-and-lessons/

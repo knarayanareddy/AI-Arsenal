@@ -1,36 +1,40 @@
 ---
-id: "lu-2026-loopmax"
-title: "LoopMax: Aggressive Speculative Decoding for Looped Transformers"
+id: lu-2026-loopmax
+title: 'LoopMax: Aggressive Speculative Decoding for Looped Transformers'
 phase: inference-and-efficiency
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Lu, H."
-  - "Chen, Z."
-  - "Wang, X."
-arxiv_id: "2612.11533"
-arxiv_url: "https://arxiv.org/abs/2612.11533"
-pdf_url: "https://arxiv.org/pdf/2612.11533"
+  - Lu, H.
+  - Chen, Z.
+  - Wang, X.
+arxiv_id: '2612.11533'
+arxiv_url: https://arxiv.org/abs/2612.11533
+pdf_url: https://arxiv.org/pdf/2612.11533
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Speculative decoding for looped Transformers reuses the target's weights and final-loop prefix KV cache to draft multiple tokens at shallow depth; across three looped Transformers and seven benchmarks it reports 9.9x average decoding speedup."
-key_contribution: "Introduces speculative verification across recurrent depths, letting a shallow-depth drafter reuse the target model's pretrained weights and prefix KV cache and propose blocks for a single full-depth verification pass."
+tldr: Speculative decoding for looped Transformers reuses the target's weights and final-loop prefix KV cache to draft multiple tokens at shallow depth; across three looped Transformers and seven benchmarks it reports 9.9x average decoding speedup.
+key_contribution: Introduces speculative verification across recurrent depths, letting a shallow-depth drafter reuse the target model's pretrained weights and prefix KV cache and propose blocks for a single full-depth verification pass.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "inference"
-  - "efficiency"
-  - "transformers"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - inference
+  - efficiency
+  - transformers
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

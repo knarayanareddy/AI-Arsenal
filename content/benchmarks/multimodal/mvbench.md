@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [video-mme, longvideobench, video-mmmu, seed-bench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the OpenGVLab/MVBench Hugging Face dataset card, the CVPR 2024 paper metadata, and arXiv:2311.17005 on 2026-12-25. No hands-on run; about-4,000 instances and 20 tasks come from the dataset card and paper."
 tags: [evaluation, multimodal, reasoning, benchmark]
 ---

@@ -1,38 +1,42 @@
 ---
-id: "qian-2026-meta-skills"
-title: "Learning Meta-Skills for Agent Harness Design in Test-Time AI4AI"
+id: qian-2026-meta-skills
+title: Learning Meta-Skills for Agent Harness Design in Test-Time AI4AI
 phase: agents-and-reasoning
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Qian, C."
-  - "Zhu, K."
-  - "Li, B."
-  - "Wang, Z."
-  - "et al."
-arxiv_id: "2609.38143"
-arxiv_url: "https://arxiv.org/abs/2609.38143"
-pdf_url: "https://arxiv.org/pdf/2609.38143"
+  - Qian, C.
+  - Zhu, K.
+  - Li, B.
+  - Wang, Z.
+  - et al.
+arxiv_id: '2609.38143'
+arxiv_url: https://arxiv.org/abs/2609.38143
+pdf_url: https://arxiv.org/pdf/2609.38143
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "A Builder learns meta-skills that specify when and what support to give a fixed Target agent; across Harness-Bench and NewtonBench, full-bank meta-skills added 8.95 points over no-skill construction and 12.02 over giving the raw bank to the Target."
-key_contribution: "Recasts test-time AI-for-AI as learning reusable principles for constructing an execution environment for another model, with both model weights frozen, instead of letting the Target run unaided."
+tldr: A Builder learns meta-skills that specify when and what support to give a fixed Target agent; across Harness-Bench and NewtonBench, full-bank meta-skills added 8.95 points over no-skill construction and 12.02 over giving the raw bank to the Target.
+key_contribution: Recasts test-time AI-for-AI as learning reusable principles for constructing an execution environment for another model, with both model weights frozen, instead of letting the Target run unaided.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "reasoning"
-  - "training"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - reasoning
+  - training
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

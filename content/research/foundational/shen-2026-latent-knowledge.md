@@ -1,39 +1,43 @@
 ---
-id: "shen-2026-latent-knowledge"
-title: "Understanding and Harnessing Latent Knowledge in Large Foundation Models"
+id: shen-2026-latent-knowledge
+title: Understanding and Harnessing Latent Knowledge in Large Foundation Models
 phase: foundational
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Shen, F."
-  - "Xu, L."
-  - "Shi, C."
-  - "Cui, C."
-  - "et al."
-arxiv_id: "2612.17246"
-arxiv_url: "https://arxiv.org/abs/2612.17246"
-pdf_url: "https://arxiv.org/pdf/2612.17246"
+  - Shen, F.
+  - Xu, L.
+  - Shi, C.
+  - Cui, C.
+  - et al.
+arxiv_id: '2612.17246'
+arxiv_url: https://arxiv.org/abs/2612.17246
+pdf_url: https://arxiv.org/pdf/2612.17246
 code_url: null
 venue_url: null
 practical_applicability: low
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Reviews latent knowledge in foundation models: what it is, how probes and interventions test access versus use, and why improved performance does not prove a model learned or used the intended information."
-key_contribution: "Defines latent knowledge by expression and use under specified conditions, separates parametric, implicit and dark knowledge, and sets out evidence standards for distinguishing elicitation, new learning and donor-model clues."
+tldr: 'Reviews latent knowledge in foundation models: what it is, how probes and interventions test access versus use, and why improved performance does not prove a model learned or used the intended information.'
+key_contribution: Defines latent knowledge by expression and use under specified conditions, separates parametric, implicit and dark knowledge, and sets out evidence standards for distinguishing elicitation, new learning and donor-model clues.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "foundational"
-  - "llm"
-  - "reasoning"
-  - "evaluation"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - foundational
+  - llm
+  - reasoning
+  - evaluation
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

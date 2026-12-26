@@ -1,35 +1,39 @@
 ---
-id: "balestriero-2026-platonic-jepas"
-title: "Proving and Improving the Platonic Representation Hypothesis with JEPAs"
+id: balestriero-2026-platonic-jepas
+title: Proving and Improving the Platonic Representation Hypothesis with JEPAs
 phase: foundational
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Balestriero, R."
-  - "LeCun, Y."
-arxiv_id: "2610.39302"
-arxiv_url: "https://arxiv.org/abs/2610.39302"
-pdf_url: "https://arxiv.org/pdf/2610.39302"
+  - Balestriero, R.
+  - LeCun, Y.
+arxiv_id: '2610.39302'
+arxiv_url: https://arxiv.org/abs/2610.39302
+pdf_url: https://arxiv.org/pdf/2610.39302
 code_url: null
 venue_url: null
 practical_applicability: theoretical
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Turns the Platonic Representation Hypothesis into a theorem for JEPAs trained on good views of one scene, then shows next-token prediction behaves like a JEPA with bad views and is 42x less sample-efficient for alignment."
-key_contribution: "Proves separately trained JEPAs on any number of modalities learn the same representation up to one rotation under bounded misalignment, and validates a scaling law of alignment from 145K captions and 940M web images."
+tldr: Turns the Platonic Representation Hypothesis into a theorem for JEPAs trained on good views of one scene, then shows next-token prediction behaves like a JEPA with bad views and is 42x less sample-efficient for alignment.
+key_contribution: Proves separately trained JEPAs on any number of modalities learn the same representation up to one rotation under bounded misalignment, and validates a scaling law of alignment from 145K captions and 940M web images.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "foundational"
-  - "llm"
-  - "multimodal"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - foundational
+  - llm
+  - multimodal
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

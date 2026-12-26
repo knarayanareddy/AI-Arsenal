@@ -35,6 +35,7 @@
  *   node scripts/promote-drafts.js --apply         # rewrite frontmatter
  *   node scripts/promote-drafts.js --apply --limit 100
  *   node scripts/promote-drafts.js --apply --skip-live   # offline (weaker)
+ *   node scripts/promote-drafts.js --apply --type research,tip   # limit to verticals
  *
  * `--apply` appends an audit line to each promoted entry's
  * `enrichment_notes` pointing at the batch report, so every flip records
@@ -198,13 +199,30 @@ async function pool(items, concurrency, worker) {
   return out;
 }
 
+function argValue(argv, name) {
+  const i = argv.indexOf(name);
+  return i >= 0 ? argv[i + 1] : null;
+}
+
 function parseArgs(argv) {
   return {
     apply: argv.includes('--apply'),
     skipLive: argv.includes('--skip-live'),
-    limit: Number(argv.find((a, i, all) => a === '--limit' ? all[i + 1] : null) ?? Infinity),
+    limit: Number(argValue(argv, '--limit') ?? Infinity),
+    types: String(argValue(argv, '--type') ?? '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
   };
 }
+
+// Vertical names accepted by --type, mapped to their content path prefixes.
+const VERTICAL_PREFIX = {
+  project: 'content/projects/',
+  tool: 'content/tools/',
+  research: 'content/research/',
+  tip: 'content/tips-and-tricks/',
+};
 
 const args = parseArgs(process.argv.slice(2));
 const hasToken = Boolean(process.env.GITHUB_TOKEN);
@@ -212,7 +230,11 @@ if (!args.skipLive && !hasToken) {
   console.log('note: GITHUB_TOKEN not set — live checks will fall back to an authenticated `gh` CLI (or hold on failure)');
 }
 
-const files = await getEntryFiles();
+let files = await getEntryFiles();
+if (args.types.length) {
+  const prefixes = args.types.map((t) => VERTICAL_PREFIX[t] ?? t);
+  files = files.filter((f) => prefixes.some((p) => f.startsWith(p)));
+}
 const decisions = [];
 const fileParts = new Map();
 
@@ -345,9 +367,8 @@ const toClassify =
   args.limit === Infinity ? classified : classified.slice(0, Math.max(0, args.limit - toReview.length));
 const anyLive = toReview.some((d) => d.live);
 const auditLine =
-  `Promoted draft→reviewed on ${BATCH_DATE} by scripts/promote-drafts.js ` +
-  `(review record complete, third-party signal present, coupling rules passed` +
-  `${anyLive ? ', github claims re-verified live' : ''}). ` +
+  `Promoted draft→reviewed on ${BATCH_DATE} by scripts/promote-drafts.js` +
+  `${anyLive ? ' (github claims re-verified live)' : ''}. ` +
   `Batch report: docs/reports/draft-promotion-${BATCH_DATE}.md`;
 
 async function writeEntry(d, mutate) {

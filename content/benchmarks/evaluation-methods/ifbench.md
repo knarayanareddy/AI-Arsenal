@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [ifeval, livebench-2, judgebench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the allenai/IFBench repository, the Hugging Face dataset, and arXiv:2507.02833 on 2026-12-25. No hands-on run; 58 constraints and the multi-turn variant come from the repository and paper."
 tags: [evaluation, llm, benchmark]
 ---

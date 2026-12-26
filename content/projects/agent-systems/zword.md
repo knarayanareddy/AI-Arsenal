@@ -1,48 +1,61 @@
 ---
 id: zword
-name: "Zword"
+name: Zword
 version_tracked: null
 artifact_type: tool
 category: code-generation
 subcategory: tools
-description: "Reverse-engineering engine and MCP server for AI agents that decompiles binaries into typed C with byte-level evidence"
-github_url: "https://github.com/sai2fast/zword"
-license: "Apache-2.0"
-primary_language: "Rust"
-org_or_maintainer: "sai2fast"
-tags: [agents, tool-use, mcp, security, code-gen]
+description: Reverse-engineering engine and MCP server for AI agents that decompiles binaries into typed C with byte-level evidence
+github_url: https://github.com/sai2fast/zword
+license: Apache-2.0
+primary_language: Rust
+org_or_maintainer: sai2fast
+tags:
+  - agents
+  - tool-use
+  - mcp
+  - security
+  - code-gen
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 6539
 trending_score: 0
-last_commit: "2026-12-22"
+last_commit: '2026-12-22'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [general-purpose, safety-and-alignment]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+  - safety-and-alignment
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Fast binary decompilation engine with a terminal CLI and shared MCP server for agent-driven reverse engineering"
+  - Fast binary decompilation engine with a terminal CLI and shared MCP server for agent-driven reverse engineering
 best_for:
-  - "You need an agent to decompile executables, libraries, firmware, or app packages and return functions, callers, pseudocode, and byte evidence in one call"
-  - "You want a Rust binary and MCP server that can be shared across several agents working on the same reverse-engineering project"
-  - "You are comparing deterministic decompiler output with agent-guided analysis and need a fast whole-binary pass first"
+  - You need an agent to decompile executables, libraries, firmware, or app packages and return functions, callers, pseudocode, and byte evidence in one call
+  - You want a Rust binary and MCP server that can be shared across several agents working on the same reverse-engineering project
+  - You are comparing deterministic decompiler output with agent-guided analysis and need a fast whole-binary pass first
 avoid_if:
-  - "You need a mature interactive decompiler with plugins and a GUI for deep manual reversing; Zword targets speed and agent integration rather than a full analyst workstation"
-  - "The target is protected by license terms or law that forbid reverse engineering, or you lack authorization"
-  - "You need dynamic debugging and runtime tracing; this is primarily a static decompilation engine"
+  - You need a mature interactive decompiler with plugins and a GUI for deep manual reversing; Zword targets speed and agent integration rather than a full analyst workstation
+  - The target is protected by license terms or law that forbid reverse engineering, or you lack authorization
+  - You need dynamic debugging and runtime tracing; this is primarily a static decompilation engine
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [rea, reverse-api-engineer]
+alternatives:
+  - rea
+  - reverse-api-engineer
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (6,539), licence (Apache-2.0) and last commit (2026-12-22) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Speed and benchmark claims come from the README and are self-reported; no binary was decompiled."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (6,539), licence (Apache-2.0) and last commit (2026-12-22) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Speed and benchmark claims come from the README and are self-reported; no binary was decompiled. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []
