@@ -32,7 +32,7 @@ best_when: ["Each user must authorize their own Gmail, Salesforce or project-man
 avoid_when: ["Your tools are internal services with service-account credentials, because user-scoped OAuth and connector setup adds work without a benefit.","A surprise $99/mo upgrade after exceeding free limits is unacceptable for a prototype, since the free plan auto-upgrades rather than blocking traffic."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.scalekit.com AgentKit docs (hosted OAuth flow, token storage and refresh, SDK/REST/virtual MCP, connectors) and scalekit.com/pricing (Free, Growth $99, Scale $699, auto-upgrade, Enterprise self-hosted)."
+enrichment_notes: "Verified against docs.scalekit.com and independent UnboxedAI hands-on review (https://unboxedai.tech/articles/scalekit-review, 2026-12-05). Hosted OAuth flow, token storage/refresh, SDK/REST/virtual MCP, connectors; Free; Growth $99/mo; Scale $699/mo; Enterprise self-hosted. No hands-on test here."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ Scalekit is an auth and action layer, not an agent framework or planner. Its cor
 
 ## Buzz & Reception
 
-The product is documented as an agent auth and tool-calling platform with hosted and virtual MCP options. Pricing details come from the official pricing page on 2026-12-25. No independent security audit or production case study was verified for this entry.
+
+UnboxedAI tested Scalekit AgentKit on 2026-11-30, creating a virtual MCP server with three read-only GitHub tools in about two minutes on the free plan. Scalekit's docs and pricing remain the official source; no hands-on test was run for this entry.
+

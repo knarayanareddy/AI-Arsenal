@@ -32,7 +32,7 @@ best_when: ["You must connect agents to internal and external MCP servers with O
 avoid_when: ["You want a small free self-hosted gateway with no commercial control plane, because advanced governance and air-gapped deployment sit in the enterprise offering.","Your agents only need one or two public MCP servers and no SSO integration, where the identity and registry setup costs more than direct config."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: TrueFoundry MCP Gateway page (IdP federation, RBAC, discovery, audit, air-gapped option), docs.truefoundry.com and truefoundry.com/pricing (Free up to 3 users with 10K requests and tool calls per user/month and 5 MCP servers; Pro $25/user/month; Enterprise custom)."
+enrichment_notes: "Verified against TrueFoundry docs/pricing and independent MCP Gateway review (https://mcp-gateway.org/gateways/truefoundry-mcp-gateway, reviewed 2026-11-11). IdP federation, RBAC, discovery, audit, air-gapped; Free up to 3 users/10K requests per user per month/5 MCP servers; Pro $25/user/mo; Enterprise custom. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -94,4 +94,6 @@ The product is proprietary and priced as a commercial platform, with advanced de
 
 ## Buzz & Reception
 
-This entry relies on TrueFoundry's product page, documentation and pricing page. The company positions the gateway alongside its AI Gateway and Agentic Control Plane products. No independent security review or hands-on trial was conducted for this entry.
+
+MCP Gateway's 2026-11-11 review ranked TrueFoundry fifth of 15, citing strong all-round governance and outbound credential choices, with audit export and self-hosting on Enterprise. TrueFoundry's docs and pricing remain the official source; no hands-on test was run for this entry.
+

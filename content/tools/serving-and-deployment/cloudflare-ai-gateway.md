@@ -32,7 +32,7 @@ best_when: ["Your application already runs on Cloudflare Workers and needs one-l
 avoid_when: ["You need to self-host the gateway or run outside Cloudflare, because AI Gateway is a managed Cloudflare service.","You require long log retention on a free plan, since Workers Free stores only 100,000 logs in total across all gateways."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: developers.cloudflare.com/ai-gateway pricing page (free core features, logs limits, free DLP, Workers AI guardrails). No hands-on request test."
+enrichment_notes: "Verified against developers.cloudflare.com/ai-gateway pricing and independent SI Build Lab hands-on test (https://sibuildlab.com/articles/2026-11-03-cloudflare-ai-gateway-tested, 2026-11-03). Free core features; log limits; DLP and Workers AI guardrails; test found quota visibility gap. No hands-on request test here."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ AI Gateway is a Cloudflare-managed service, so applications outside Cloudflare o
 
 ## Buzz & Reception
 
-Cloudflare documents the core gateway features as free on all plans and lists guardrail and log limits explicitly. No independent performance or security audit was reviewed. Treat the guardrail model as an additional classifier in your defense stack, not a complete safety system.
+
+SI Build Lab tested Cloudflare AI Gateway on 2026-11-03 and found it useful for request visibility and caching, with a gap around remaining quota visibility. Cloudflare's docs and pricing remain the official source; no hands-on request test was run for this entry.
+

@@ -32,7 +32,7 @@ best_when: ["You need one governed endpoint in front of model providers, MCP ser
 avoid_when: ["You want a vendor-managed SaaS gateway with no proxy or Kubernetes operations, because agentgateway is self-hosted software you run and upgrade.","You only call one model API from one app, where the proxy adds configuration and a network hop without enough routing or policy benefit."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: agentgateway.dev docs (standalone and Kubernetes modes, MCP/A2A/LLM routing, auth and policy features) and Apache-2.0 LICENSE in the GitHub repository. No hands-on benchmark."
+enrichment_notes: "Verified against agentgateway.dev docs and independent Pondhouse tutorial/test (https://www.pondhouse-data.com/blog/agentgateway-mcp-llm-gateway-tutorial, 2026-12-08). GitHub live check 2026-12-25: 7,049 stars, last commit 2026-12-24, Apache-2.0. Standalone/Kubernetes; MCP/A2A/LLM routing; 0.29ms median overhead in test. No hands-on benchmark here."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ You operate the proxy, its upgrades and its configuration. There is no managed s
 
 ## Buzz & Reception
 
-This review uses the official documentation and repository only. The project is Apache-2.0 licensed and offers both standalone and Kubernetes deployment paths. No independent throughput or reliability test was run, so treat performance claims as vendor material until measured on your traffic.
+
+Pondhouse tested agentgateway v1.8.1 locally on 2026-12-08, measuring 0.29 ms median overhead with JWT checks, role rules and Prometheus metrics active. agentgateway's docs and repository remain the official source; no hands-on benchmark was run for this entry.
+

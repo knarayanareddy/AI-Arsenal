@@ -40,7 +40,7 @@ alternatives: [basic-memory, hindsight]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (2,238), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. REST, MCP, OAuth, SQLite, dashboard, and performance claims come from the README; no service was run."
+enrichment_notes: "Verified against official GitHub repository/docs and independent security and data-flow review of mcp-memory-service (https://greenlitbooks.com/field-notes/is-mcp-memory-service-safe, 2026-09-25) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

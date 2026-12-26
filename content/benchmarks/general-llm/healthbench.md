@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmlu, gpqa-diamond, legalbench, simpleqa]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the OpenAI HealthBench page, the openai/healthbench dataset link, and arXiv:2505.08775 on 2026-12-25. No hands-on run; the 5,000-conversation and 48,562-criteria counts come from the paper and publication."
 tags: [evaluation, llm, guardrails, benchmark]
 ---

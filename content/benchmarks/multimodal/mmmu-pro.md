@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmmu, mmstar, blink, mathvista]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the MMMU-Pro page and leaderboard, the MMMU/MMMU_Pro Hugging Face dataset, and arXiv:2409.02813 / ACL 2025 anthology on 2026-12-25. No hands-on run; the three-step construction and settings come from the paper."
 tags: [evaluation, multimodal, vision, reasoning, benchmark]
 ---

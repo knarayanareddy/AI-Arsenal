@@ -1,38 +1,42 @@
 ---
-id: "wang-2026-artrl"
-title: "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL"
+id: wang-2026-artrl
+title: 'ArtRL: Adaptively Rewriting Tasks Online for Agentic RL'
 phase: training-and-alignment
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Wang, Y."
-  - "Li, Z."
-  - "Zhao, F."
-  - "Zhu, J."
-  - "et al."
-arxiv_id: "2612.21970"
-arxiv_url: "https://arxiv.org/abs/2612.21970"
-pdf_url: "https://arxiv.org/pdf/2612.21970"
-code_url: "https://github.com/facebookresearch/ArtRL"
+  - Wang, Y.
+  - Li, Z.
+  - Zhao, F.
+  - Zhu, J.
+  - et al.
+arxiv_id: '2612.21970'
+arxiv_url: https://arxiv.org/abs/2612.21970
+pdf_url: https://arxiv.org/pdf/2612.21970
+code_url: https://github.com/facebookresearch/ArtRL
 venue_url: null
 practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Rewrites each training task online when it gives no signal: ArtRL lifts Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1 with 1,235 seed tasks, more than doubling fixed-task RL's 31.0%."
-key_contribution: "Turns agentic RL training data into a dynamic loop: a coding agent rewrites instructions, environments, reference solutions and verifiers, using trace-guided rewriting, two-level task memory, blind decoupled verification and asynchronous refresh."
+tldr: 'Rewrites each training task online when it gives no signal: ArtRL lifts Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1 with 1,235 seed tasks, more than doubling fixed-task RL''s 31.0%.'
+key_contribution: 'Turns agentic RL training data into a dynamic loop: a coding agent rewrites instructions, environments, reference solutions and verifiers, using trace-guided rewriting, two-level task memory, blind decoupled verification and asynchronous refresh.'
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "training"
-  - "reasoning"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - training
+  - reasoning
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

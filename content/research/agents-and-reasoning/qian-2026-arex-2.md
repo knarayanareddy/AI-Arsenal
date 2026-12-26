@@ -1,38 +1,42 @@
 ---
-id: "qian-2026-arex-2"
-title: "AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks"
+id: qian-2026-arex-2
+title: 'AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks'
 phase: agents-and-reasoning
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Qian, H."
-  - "Li, C."
-  - "Luo, K."
-  - "Wei, W."
-  - "et al."
-arxiv_id: "2609.38288"
-arxiv_url: "https://arxiv.org/abs/2609.38288"
-pdf_url: "https://arxiv.org/pdf/2609.38288"
-code_url: "https://github.com/VectorSpaceLab/AREX"
+  - Qian, H.
+  - Li, C.
+  - Luo, K.
+  - Wei, W.
+  - et al.
+arxiv_id: '2609.38288'
+arxiv_url: https://arxiv.org/abs/2609.38288
+pdf_url: https://arxiv.org/pdf/2609.38288
+code_url: https://github.com/VectorSpaceLab/AREX
 venue_url: null
 practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Synthesizes long-horizon reflective trajectories from ML and algorithmic programming tasks; a Qwen3.8-27B agent reached 81.8 on MLE-bench Lite and 70.7 on Frontier-CS and transferred to deep research benchmarks."
-key_contribution: "Defines self-improvement as reflection plus long-horizon execution, shows both can be learned from verifiable programming domains, and reports transfer to ML engineering, competitive programming and deep research with released code and models."
+tldr: Synthesizes long-horizon reflective trajectories from ML and algorithmic programming tasks; a Qwen3.8-27B agent reached 81.8 on MLE-bench Lite and 70.7 on Frontier-CS and transferred to deep research benchmarks.
+key_contribution: Defines self-improvement as reflection plus long-horizon execution, shows both can be learned from verifiable programming domains, and reports transfer to ML engineering, competitive programming and deep research with released code and models.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "reasoning"
-  - "training"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - reasoning
+  - training
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

@@ -38,8 +38,8 @@ reference_paper: "li-2026-agencybench"
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [theagentcompany, terminal-bench, gaia2, appworld]
-enrichment_status: draft
-enrichment_notes: "Verified against the GAIR-NLP/AgencyBench repository, the GAIR Hugging Face dataset, the ACL 2026 anthology entry, and arXiv:2601.11044 on 2026-12-25. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified against the GAIR-NLP/AgencyBench repository, the GAIR Hugging Face dataset, the ACL 2026 anthology entry, and arXiv:2601.11044 on 2026-12-25. No hands-on run.\n\nPromoted draft→reviewed on 2026-12-25 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed). Batch report: docs/reports/draft-promotion-2026-12-25.md"
 tags: [evaluation, agents, planning, memory, benchmark]
 ---
 

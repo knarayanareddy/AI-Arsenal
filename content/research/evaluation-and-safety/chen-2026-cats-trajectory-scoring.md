@@ -1,38 +1,42 @@
 ---
-id: "chen-2026-cats-trajectory-scoring"
-title: "CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring"
+id: chen-2026-cats-trajectory-scoring
+title: 'CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring'
 phase: evaluation-and-safety
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Chen, W."
-  - "Li, T."
-  - "Huang, W."
-  - "Yin, Y."
-  - "et al."
-arxiv_id: "2612.11019"
-arxiv_url: "https://arxiv.org/abs/2612.11019"
-pdf_url: "https://arxiv.org/pdf/2612.11019"
+  - Chen, W.
+  - Li, T.
+  - Huang, W.
+  - Yin, Y.
+  - et al.
+arxiv_id: '2612.11019'
+arxiv_url: https://arxiv.org/abs/2612.11019
+pdf_url: https://arxiv.org/pdf/2612.11019
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Zero-rollout agent evaluation that scores capability-specific spans in verified teacher trajectories; it recovered the exact rollout ranking of seven instruction-tuned models, matched capability rankings at macro Spearman 0.975 and cut evaluation compute over 30x."
-key_contribution: "Introduces Capability-Aware Trajectory Scoring (CATS), which localises capability spans offline, projects them onto a candidate model's tokens and aggregates next-token rank signals to diagnose fine-grained agent capabilities without live rollouts."
+tldr: Zero-rollout agent evaluation that scores capability-specific spans in verified teacher trajectories; it recovered the exact rollout ranking of seven instruction-tuned models, matched capability rankings at macro Spearman 0.975 and cut evaluation compute over 30x.
+key_contribution: Introduces Capability-Aware Trajectory Scoring (CATS), which localises capability spans offline, projects them onto a candidate model's tokens and aggregates next-token rank signals to diagnose fine-grained agent capabilities without live rollouts.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "evaluation"
-  - "reasoning"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - evaluation
+  - reasoning
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview
@@ -78,3 +82,4 @@ This evaluation-and-safety entry fits with agent evaluation benchmarks such as G
 
 - [Paper (PDF)](https://arxiv.org/pdf/2612.11019)
 - [arXiv](https://arxiv.org/abs/2612.11019) — abstract and submission history checked 2026-12-25.
+- [alphaXiv](https://www.alphaxiv.org/abs/2612.11019) — third-party paper page; reachable 2026-12-25.

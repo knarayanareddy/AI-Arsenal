@@ -40,7 +40,7 @@ alternatives: [hindsight, supermemory, claude-mem]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (12,706), licence (Apache-2.0) and last commit (2026-12-19) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Storage, self-host, cloud API, plugin, and Memory Viewer claims come from the README; no memory service was run."
+enrichment_notes: "Verified against official GitHub repository/docs and independent FDEInterviews explainer on MemOS (https://fdeinterviews.com/papers/memos, 2025-07-01) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

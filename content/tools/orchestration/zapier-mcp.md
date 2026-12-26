@@ -32,7 +32,7 @@ best_when: ["Your team already pays for Zapier and wants agents in Claude, ChatG
 avoid_when: ["You need custom tool schemas, per-action authorization or deterministic code-level control, because Zapier MCP abstracts actions behind its workflow platform.","High-volume tool calls would burn Zapier tasks faster than a direct API integration, so compare task cost with engineering cost."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: zapier.com/mcp (10,000+ apps, 90,000+ triggers/actions, managed OAuth credentials kept out of model, task billing FAQ, agent installation for Claude, ChatGPT, Codex, Cursor) and zapier.com/pricing. No hands-on connection."
+enrichment_notes: "Verified against zapier.com/mcp/pricing and independent hands-on review by AI Alleyway (https://aialleyway.com/zapier-mcp, 2026-11-05). 10,000+ apps; 90,000+ triggers/actions; managed OAuth; task billing; free-call promotion ends 2027-01-05. No hands-on connection."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ MCP actions run through Zapier's platform, so latency, retries and error message
 
 ## Buzz & Reception
 
-Zapier documents MCP tool-call task billing and shows Claude, ChatGPT, Codex and Cursor setup paths. No independent reliability or security review was performed. Verify credential scopes and task costs in your own workspace.
+
+AI Alleyway connected Zapier MCP to Claude Code on 2026-11-05 and ran five test sessions, measuring task usage and onboarding friction. Zapier's MCP page and pricing remain the official source; no hands-on connection was run for this entry.
+

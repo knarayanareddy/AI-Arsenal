@@ -40,7 +40,7 @@ alternatives: [clip, bge-embeddings]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (58), licence (Apache-2.0) and last commit (2026-12-01) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Parameter count, embedding dimension, native-resolution processing, modalities, and paper link come from the README; no embedding run was performed."
+enrichment_notes: "Verified against official GitHub repository/docs and independent analysis of Mistral Multimodal Embed (https://saiteja.ai/blog/introducing-mistral-multimodal-embed, 2026-12-01) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

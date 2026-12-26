@@ -1,24 +1,37 @@
 ---
-id: "measure-prompt-cache-gains-at-target-concurrency"
-title: "Measure Prompt-Cache Gains at Your Target Concurrency"
-category: "inference-optimization"
-tags: ["caching", "inference", "efficiency", "llm"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "3 hours"
+id: measure-prompt-cache-gains-at-target-concurrency
+title: Measure Prompt-Cache Gains at Your Target Concurrency
+category: inference-optimization
+tags:
+  - caching
+  - inference
+  - efficiency
+  - llm
+difficulty: intermediate
+impact: high
+time_to_implement: 3 hours
 phase: inference-and-serving
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["prompt-caching", "serving-capacity"]
-gotchas: ["At low concurrency the cache mostly lowers time-to-first-token and saves little money; the capacity gain appears under load", "The cache consumes GPU memory, so a large cache can reduce the concurrency available for other requests", "A cache hit requires an exact shared prefix; routing requests for the same prefix to different replicas can reduce hit rate"]
-source_url: "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - prompt-caching
+  - serving-capacity
+gotchas:
+  - At low concurrency the cache mostly lowers time-to-first-token and saves little money; the capacity gain appears under load
+  - The cache consumes GPU memory, so a large cache can reduce the concurrency available for other requests
+  - A cache hit requires an exact shared prefix; routing requests for the same prefix to different replicas can reduce hit rate
+source_url: https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ Identify requests with a stable system prompt and tool definition prefix. Load-t
 ## Verification
 
 Run a load test at target concurrency with cache on and off. Compare throughput at the TTFT SLO, time-to-first-token, cache hit rate, and cost per million requests. Recheck after changing prompt prefixes or routing.
-Source: https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai
+Source: https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/

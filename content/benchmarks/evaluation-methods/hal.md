@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [assistantbench, gaia, cybench, gaia2]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against hal.cs.princeton.edu, the princeton-pli/hal-harness repository, and arXiv:2510.11977 on 2026-12-25. No hands-on run; site notes about paused updates, cost bug, and CORE-Bench scaffold results are from the leaderboard page."
 tags: [evaluation, agents, monitoring, benchmark]
 ---

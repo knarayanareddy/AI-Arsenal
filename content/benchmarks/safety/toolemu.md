@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [agent-safetybench, agentdojo, injecagent, agentharm]
-enrichment_status: draft
-enrichment_notes: "Verified against the ryoungj/ToolEmu repository and arXiv:2309.15817 on 2026-12-25; the original toolemu.com site did not respond to an HTTP check on that date. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified against the ryoungj/ToolEmu repository and arXiv:2309.15817 on 2026-12-25; the original toolemu.com site did not respond to an HTTP check on that date. No hands-on run.\n\nPromoted draft→reviewed on 2026-12-25 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed). Batch report: docs/reports/draft-promotion-2026-12-25.md"
 tags: [evaluation, guardrails, agents, tool-use, benchmark]
 ---
 

@@ -32,7 +32,7 @@ best_when: ["You build on Vercel or the AI SDK and want one API key, model routi
 avoid_when: ["You need an on-premises or multi-cloud gateway, because Vercel AI Gateway is a hosted service and cannot be self-hosted.","You need fully predictable per-token bills independent of Vercel plan rules, since provider pricing and plan usage remain separate line items."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: vercel.com/ai-gateway and Vercel AI Gateway docs (available on all plans, AI_GATEWAY_API_KEY, model routing and fallback, AI SDK and coding-agent entry points, Token Pass, modalities). No hands-on call test."
+enrichment_notes: "Verified against vercel.com/ai-gateway/docs and independent Zack Proser hands-on review (https://zackproser.com/blog/vercel-ai-gateway-review, 2026-08-02). Available on all plans; AI_GATEWAY_API_KEY; model routing/fallback; AI SDK/coding-agent entry points; 480 models; $5 monthly credits. No hands-on call test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ The service is hosted only and tied to Vercel accounts and terms, so it is not s
 
 ## Buzz & Reception
 
-Vercel documents AI Gateway as available on all plans and integrates it with the AI SDK and coding-agent workflows. This review used official pages only. No independent latency or cost comparison was run; validate provider prices and routing behavior for your own usage.
+
+Zack Proser used Vercel AI Gateway for two weeks in mid-2026 with Claude Code and measured cost and latency while switching models through its public table. Vercel's docs and pricing remain the official source; no hands-on call test was run for this entry.
+

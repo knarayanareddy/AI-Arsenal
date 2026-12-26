@@ -1,24 +1,37 @@
 ---
-id: "store-trace-id-with-user-feedback"
-title: "Store the Trace ID With Every User Feedback Event"
-category: "debugging-llm-apps"
-tags: ["observability", "tracing", "evaluation", "llm"]
-difficulty: "beginner"
-impact: "high"
-time_to_implement: "2 hours"
+id: store-trace-id-with-user-feedback
+title: Store the Trace ID With Every User Feedback Event
+category: debugging-llm-apps
+tags:
+  - observability
+  - tracing
+  - evaluation
+  - llm
+difficulty: beginner
+impact: high
+time_to_implement: 2 hours
 phase: debugging-and-observability
 effort: hours
-estimated_time: "~2 hours"
+estimated_time: ~2 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["llm-apps", "agent-observability"]
-gotchas: ["Trace retention may be shorter than feedback retention; copy the trace or extend retention for flagged runs", "Feedback text can contain personal data, so apply the same privacy rules as traces", "A conversation can contain several traces; store the response or message ID used by the feedback UI as well as the trace ID"]
-source_url: "https://mlflow.org/articles/llm-agent-tracing"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - llm-apps
+  - agent-observability
+gotchas:
+  - Trace retention may be shorter than feedback retention; copy the trace or extend retention for flagged runs
+  - Feedback text can contain personal data, so apply the same privacy rules as traces
+  - A conversation can contain several traces; store the response or message ID used by the feedback UI as well as the trace ID
+source_url: https://mlflow.org/articles/llm-agent-tracing
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

@@ -32,9 +32,13 @@ best_when: ["Your team already writes DeepEval tests and wants a hosted dashboar
 avoid_when: ["You need a free or low-cost hosted tier for a small prototype, because paid plans start at $200/month after the limited Free Forever allowance.","Data must remain self-hosted, since Confident AI is a hosted platform even though DeepEval itself is open source."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: confident-ai.com/pricing (Free Forever $0 with 1 GB obs data, Starter $200/mo, Team $2,000/mo, overage $1/GB and $1/1k evals), product page and docs.confident-ai.com (evaluation, observability, red teaming, DeepEval)."
+enrichment_notes: "Verified against confident-ai.com/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=43116633 (2025-02-20). Free Forever $0 with 1 GB obs data; Starter $200/mo; Team $2,000/mo; overage $1/GB and $1/1k evals; DeepEval evaluation, observability, red teaming. No hands-on test."
 corresponding_project_entry: "deepeval"
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=43116633
+    date: "2025-02-20"
+    description: "Launch HN: Confident AI open-source LLM evaluation framework (117 points, 27 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ The hosted product is proprietary and paid plans jump from free to $200/month, w
 
 ## Buzz & Reception
 
-Confident AI publishes explicit plan pricing and ties its platform to the open-source DeepEval project. No independent evaluation benchmark or security audit was performed for this review; check storage and evaluation billing with realistic sample volume.
+
+Confident AI's Launch HN thread drew 117 points and 27 comments on 2025-02-20 about its open-source evaluation framework. Confident AI's pricing and docs remain the official source for plan limits and DeepEval details; no hands-on test was added.
+

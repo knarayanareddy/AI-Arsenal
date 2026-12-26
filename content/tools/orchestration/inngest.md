@@ -32,9 +32,13 @@ best_when: ["You want durable step functions that sleep, wait for external event
 avoid_when: ["Your organization requires an OSI-approved license for the server, because the server uses the source-available SSPL while the SDKs are open source.","A simple synchronous API call needs no durable workflow, since Inngest adds an event model and deployment steps."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: inngest.com/pricing (Free plan limits, cloud and sandbox compute pricing, open-source SDK note) and inngest/inngest README/LICENSE (SSPL 1.0 with Apache 2.0 future license). No hands-on run test."
+enrichment_notes: "Verified against inngest.com/pricing/docs and HN Show HN discussion https://news.ycombinator.com/item?id=41604042 (2024-09-20). GitHub live check 2026-12-25: 6,150 stars, last commit 2026-12-24. Free plan limits; cloud and sandbox compute pricing; self-hostable; no hands-on run test."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=41604042
+    date: "2024-09-20"
+    description: "Show HN: Inngest 1.0 open-source durable workflows (165 points, 51 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ The server is source-available under SSPL rather than an OSI license, so compani
 
 ## Buzz & Reception
 
-Inngest documents an open-source SDK and a source-available server under SSPL. Pricing and free limits were read from the official page on 2026-12-25. No independent benchmark was run; validate step semantics and self-host support against your reliability requirements.
+
+Inngest 1.0's Show HN thread drew 165 points and 51 comments on 2024-09-20 about durable workflows across platforms. Inngest's pricing and docs remain the official source for current limits and licensing; no hands-on run test was added.
+

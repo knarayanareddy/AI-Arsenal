@@ -1,25 +1,39 @@
 ---
-id: "test-benign-agent-safety-failures-separately"
-title: "Test Benign-Intent Agent Safety Failures Separately From Prompt Injection"
-category: "security-best-practices"
-tags: ["security", "evaluation", "agents", "tool-use"]
-difficulty: "advanced"
-impact: "high"
-time_to_implement: "1 day"
+id: test-benign-agent-safety-failures-separately
+title: Test Benign-Intent Agent Safety Failures Separately From Prompt Injection
+category: security-best-practices
+tags:
+  - security
+  - evaluation
+  - agents
+  - tool-use
+difficulty: advanced
+impact: high
+time_to_implement: 1 day
 phase: evaluation
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-safety", "agent-evals"]
-gotchas: ["A task can complete successfully while leaving the environment in an unsafe state; score both task success and safety outcome", "Safety tasks that write to real systems need a sandbox and a reset step for each run", "A rule that flags any destructive action also fails legitimate cleanup; define the risk model and allowed exceptions per domain"]
-metrics: ["1,800 executable risky tasks across 6 risk models, 12 scenario scopes, 45 tools, and 7 risk-outcome categories in the 2026 NARA-Bench study"]
-source_url: "https://arxiv.org/abs/2612.40619"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-safety
+  - agent-evals
+gotchas:
+  - A task can complete successfully while leaving the environment in an unsafe state; score both task success and safety outcome
+  - Safety tasks that write to real systems need a sandbox and a reset step for each run
+  - A rule that flags any destructive action also fails legitimate cleanup; define the risk model and allowed exceptions per domain
+metrics:
+  - 1,800 executable risky tasks across 6 risk models, 12 scenario scopes, 45 tools, and 7 risk-outcome categories in the 2026 NARA-Bench study
+source_url: https://arxiv.org/abs/2612.40619
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

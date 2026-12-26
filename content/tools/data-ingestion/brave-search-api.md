@@ -32,7 +32,7 @@ best_when: ["You want web search results from an independent index without a scr
 avoid_when: ["Your queries depend on exact Google-style ranking or coverage, because Brave uses its own independent index and results will differ.","You need to interact with pages, log in or extract full application state, since this is a search API rather than browser automation."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: brave.com/search/api (independent index, no Google/Bing fallback, Search API $5 per 1,000 requests, prepaid credits, free monthly credits/up to $20 free calls, LLM Context API, zero-data-retention claims) and Brave API dashboard docs URL. Vendor comparison claims not independently verified."
+enrichment_notes: "Verified against brave.com/search/api and the independent Openbenchmarks web-search test (Brave Web Search F1 28.0; https://openbenchmarks.com/web-search/best-web-search-api-for-ai-agents-for-deep-research, 2026). Search API $5/1k requests; free credits up to $20 calls; independent index. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ Results come from Brave's own index, so ranking and long-tail coverage differ fr
 
 ## Buzz & Reception
 
-Brave publishes pricing, free credit terms and privacy claims on its API page. This review used official materials only; no independent benchmark was run and competitor comparisons were treated as vendor claims.
+
+Openbenchmarks' 2026 comparison of web-search APIs for agents scored Brave Web Search at 28.0 F1, below several rivals on that benchmark; Brave's own page documents an independent index and $5 per 1,000 requests. Vendor comparison claims were not used as facts, and no hands-on test was run for this entry.
+

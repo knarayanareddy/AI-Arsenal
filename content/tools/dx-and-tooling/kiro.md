@@ -32,9 +32,13 @@ best_when: ["You want an agentic IDE built around spec-driven development and a 
 avoid_when: ["You need an open-source or self-hosted coding agent, because Kiro is a proprietary hosted IDE product.","Your usage exceeds the free credit allowance and you cannot absorb variable credit costs, since paid plans and add-on credits are required for sustained agent work."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: kiro.dev/pricing (free 50 credits/month, model access, Pro $20, Pro+ $40, Pro Max $100, Power $200, first Pro upgrade trial, seat pools adding 500 credits/month, add-on credits $0.04, admin dashboards and alerts) and kiro.dev/docs. No hands-on IDE test."
+enrichment_notes: "Verified against kiro.dev/pricing/docs and HN launch discussion https://news.ycombinator.com/item?id=44560662 (2025-07-14). Free 50 credits/month; Pro $20, Pro+ $40, Pro Max $100, Power $200; seat pools add 500 credits/month; add-on credits $0.04. No hands-on IDE test."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=44560662
+    date: "2025-07-14"
+    description: "HN discussion of Kiro agentic IDE launch (1,063 points, 462 comments)"
 ---
 
 ## Overview
@@ -94,4 +98,6 @@ Kiro is proprietary and hosted, with no self-hosted deployment for the agent ser
 
 ## Buzz & Reception
 
-Kiro publishes credit tiers, team pool rules and model access in its pricing page and docs. This review used official materials only; no hands-on IDE evaluation was performed.
+
+Kiro's launch discussion on Hacker News drew 1,063 points and 462 comments on 2025-07-14, making it one of the most-discussed agentic IDE launches. Kiro's pricing and docs remain the official source for credits and plans; no hands-on IDE test was added.
+

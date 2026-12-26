@@ -1,38 +1,42 @@
 ---
-id: "wang-2026-sparsedecoding"
-title: "SparseDecoding: Decoding-Aware Pruning for Accurate and Efficient LLM Inference"
+id: wang-2026-sparsedecoding
+title: 'SparseDecoding: Decoding-Aware Pruning for Accurate and Efficient LLM Inference'
 phase: inference-and-efficiency
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Wang, Q."
-  - "Niu, X."
-  - "Su, M."
-  - "Zhao, S."
-  - "et al."
-arxiv_id: "2610.12327"
-arxiv_url: "https://arxiv.org/abs/2610.12327"
-pdf_url: "https://arxiv.org/pdf/2610.12327"
+  - Wang, Q.
+  - Niu, X.
+  - Su, M.
+  - Zhao, S.
+  - et al.
+arxiv_id: '2610.12327'
+arxiv_url: https://arxiv.org/abs/2610.12327
+pdf_url: https://arxiv.org/pdf/2610.12327
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Prunes LLMs using calibration matrices from dense autoregressive decoding rather than pre-collected text, plus an N:M sparse matrix-vector kernel; on Llama and Qwen models it reports up to 1.48x wall-clock decoding speedup on A100."
-key_contribution: "Aligns Hessian-based pruning with the decoding activation distribution by collecting layer-wise activations during dense autoregressive generation and excluding prefill, and adds an N:M sparse matrix-vector kernel with bitmask indexing and fixed-step traversal."
+tldr: Prunes LLMs using calibration matrices from dense autoregressive decoding rather than pre-collected text, plus an N:M sparse matrix-vector kernel; on Llama and Qwen models it reports up to 1.48x wall-clock decoding speedup on A100.
+key_contribution: Aligns Hessian-based pruning with the decoding activation distribution by collecting layer-wise activations during dense autoregressive generation and excluding prefill, and adds an N:M sparse matrix-vector kernel with bitmask indexing and fixed-step traversal.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "inference"
-  - "efficiency"
-  - "llm"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - inference
+  - efficiency
+  - llm
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

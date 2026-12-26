@@ -32,7 +32,7 @@ best_when: ["You need a central inventory of approved MCP servers, curated virtu
 avoid_when: ["You only need a lightweight local MCP proxy for one developer, because Obot adds a server, database and admin surface to operate.","You cannot self-host or buy an enterprise agreement and need only the free tier at large user counts, since paid cloud and enterprise features cover the broader rollout."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.obot.ai (v0.30.0 docs: MCP/LLM gateway, vMCPs, registries, skills, device management, audit, Obot Cloud trial), obot.ai, MIT LICENSE and GitHub repo. Hosted and enterprise pricing not published in reviewed docs."
+enrichment_notes: "Verified against docs.obot.ai and independent MCP Gateway ranking (https://mcp-gateway.org/gateways/obot, reviewed 2026-11-11). GitHub live check 2026-12-25: 1,309 stars, last commit 2026-12-23, MIT. MCP/LLM gateway, vMCPs, registries, skills, device management, audit; no hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ Obot is a platform with a server, database, identity configuration and upgrades,
 
 ## Buzz & Reception
 
-Obot is MIT licensed and documented as an open-source platform with self-hosted and hosted options. The docs mention an Obot Cloud trial and enterprise features, but no public self-serve cloud price was found in the pages reviewed. No independent deployment review was performed; validate SSO, backup and upgrade behavior in your environment.
+
+MCP Gateway's 2026-11-11 review ranked Obot second of 15 gateways, with strong authentication, credential handling, policy and audit, and partial observability. Obot's docs and repository remain the official source; no hands-on test was run for this entry.
+

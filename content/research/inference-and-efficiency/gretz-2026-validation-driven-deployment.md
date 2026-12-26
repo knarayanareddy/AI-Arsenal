@@ -1,38 +1,42 @@
 ---
-id: "gretz-2026-validation-driven-deployment"
-title: "Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads"
+id: gretz-2026-validation-driven-deployment
+title: Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads
 phase: inference-and-efficiency
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Gretz, S."
-  - "Halfon, A."
-  - "Katz, Y."
-  - "Dankin, L."
-  - "et al."
-arxiv_id: "2611.25905"
-arxiv_url: "https://arxiv.org/abs/2611.25905"
-pdf_url: "https://arxiv.org/pdf/2611.25905"
+  - Gretz, S.
+  - Halfon, A.
+  - Katz, Y.
+  - Dankin, L.
+  - et al.
+arxiv_id: '2611.25905'
+arxiv_url: https://arxiv.org/abs/2611.25905
+pdf_url: https://arxiv.org/pdf/2611.25905
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Replaying captured agent traces reproduces per-session token load (95th percentile within 1.18x of recorded input tokens vs 4.98x for live re-runs), and a case study on llm-d shows models reached about half optimal concurrency on captured workloads."
-key_contribution: "Presents an end-to-end validation pipeline for agentic LLM serving, showing that trace replay, live re-runs and synthetic workloads cover complementary serving paths and that public traces can mis-size private agent workloads."
+tldr: Replaying captured agent traces reproduces per-session token load (95th percentile within 1.18x of recorded input tokens vs 4.98x for live re-runs), and a case study on llm-d shows models reached about half optimal concurrency on captured workloads.
+key_contribution: Presents an end-to-end validation pipeline for agentic LLM serving, showing that trace replay, live re-runs and synthetic workloads cover complementary serving paths and that public traces can mis-size private agent workloads.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "inference"
-  - "evaluation"
-  - "cloud"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - inference
+  - evaluation
+  - cloud
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview
@@ -78,3 +82,4 @@ This inference-and-efficiency entry also fits evaluation practice for production
 
 - [Paper (PDF)](https://arxiv.org/pdf/2611.25905)
 - [arXiv](https://arxiv.org/abs/2611.25905) — abstract and submission history checked 2026-12-25.
+- [alphaXiv](https://www.alphaxiv.org/abs/2611.25905) — third-party paper page; reachable 2026-12-25.

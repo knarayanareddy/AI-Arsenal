@@ -1,38 +1,42 @@
 ---
-id: "li-2026-ride"
-title: "The Teacher Is a Direction, Not a Destination: Extrapolating RL-Induced Representation Residuals in On-Policy Distillation"
+id: li-2026-ride
+title: 'The Teacher Is a Direction, Not a Destination: Extrapolating RL-Induced Representation Residuals in On-Policy Distillation'
 phase: training-and-alignment
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Li, H."
-  - "Chen, M."
-  - "Ren, W."
-  - "Li, D."
-  - "et al."
-arxiv_id: "2609.36484"
-arxiv_url: "https://arxiv.org/abs/2609.36484"
-pdf_url: "https://arxiv.org/pdf/2609.36484"
-code_url: "https://github.com/xixixixixxxx/RIDE"
+  - Li, H.
+  - Chen, M.
+  - Ren, W.
+  - Li, D.
+  - et al.
+arxiv_id: '2609.36484'
+arxiv_url: https://arxiv.org/abs/2609.36484
+pdf_url: https://arxiv.org/pdf/2609.36484
+code_url: https://github.com/xixixixixxxx/RIDE
 venue_url: null
 practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "RIDE extrapolates the RL-induced hidden-state residual between a teacher and its pre-RL checkpoint instead of extrapolating output logits; it approaches or exceeds the RL teacher across four base/teacher pairs and avoids output-space extrapolation failures."
-key_contribution: "Moves on-policy distillation beyond output-space reward extrapolation by regressing student hidden states toward targets displaced beyond the teacher along the teacher-versus-pre-RL residual at every layer and token position."
+tldr: RIDE extrapolates the RL-induced hidden-state residual between a teacher and its pre-RL checkpoint instead of extrapolating output logits; it approaches or exceeds the RL teacher across four base/teacher pairs and avoids output-space extrapolation failures.
+key_contribution: Moves on-policy distillation beyond output-space reward extrapolation by regressing student hidden states toward targets displaced beyond the teacher along the teacher-versus-pre-RL residual at every layer and token position.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "training"
-  - "distillation"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - training
+  - distillation
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [swe-bench, swe-bench-pro, bigcodebench, terminal-bench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the swelancer leaderboard, the openai/SWELancer-Benchmark repository, arXiv:2502.12115, and the ICML 2025 proceedings page on 2026-12-25. No hands-on run; the diamond subset count comes from the leaderboard page."
 tags: [evaluation, code-gen, agents, benchmark]
 ---

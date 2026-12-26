@@ -40,7 +40,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (748), licence (Apache-2.0) and last commit (2026-12-21) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Unified generation, 7B-MoT model, corpus, training, and ICLR acceptance claims come from the README and linked technical report; no model was run."
+enrichment_notes: "Verified against official GitHub repository/docs and TechNode report on SenseNova-Vision (https://technode.com/2026/07/14/sensetime-open-sources-sensenova-vision-unified-vision-model, 2026-07-14) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

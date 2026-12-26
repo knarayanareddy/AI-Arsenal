@@ -1,24 +1,37 @@
 ---
-id: "use-resettable-fixtures-for-every-agent-eval-task"
-title: "Use Resettable Fixtures for Every Agent Eval Task"
-category: "production-gotchas"
-tags: ["evaluation", "agents", "data", "tool-use"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "1 day"
+id: use-resettable-fixtures-for-every-agent-eval-task
+title: Use Resettable Fixtures for Every Agent Eval Task
+category: production-gotchas
+tags:
+  - evaluation
+  - agents
+  - data
+  - tool-use
+difficulty: intermediate
+impact: high
+time_to_implement: 1 day
 phase: evaluation
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-evals", "sandbox-testing"]
-gotchas: ["External services that cannot be reset make a task non-deterministic; mock them or mark those cases as live-only", "A reset that fails silently leaves state from the previous run and changes the result", "Fixtures that drift from production data slowly stop predicting real behavior, so refresh them on a schedule"]
-source_url: "https://blog.suryarao.in/2026/12/11/agentic-development-4-agents-in-production"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-evals
+  - sandbox-testing
+gotchas:
+  - External services that cannot be reset make a task non-deterministic; mock them or mark those cases as live-only
+  - A reset that fails silently leaves state from the previous run and changes the result
+  - Fixtures that drift from production data slowly stop predicting real behavior, so refresh them on a schedule
+source_url: https://blog.suryarao.in/2026/12/11/agentic-development-4-agents-in-production/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ Create a fixture per task or task family. Snapshot the starting state and restor
 ## Verification
 
 Run the same task five times with resets and confirm the starting state hash is identical each time. Inject a leftover record and confirm it does not appear in the reset run. Check that a reset failure marks the run as error rather than pass.
-Source: https://blog.suryarao.in/2026/12/11/agentic-development-4-agents-in-production
+Source: https://blog.suryarao.in/2026/12/11/agentic-development-4-agents-in-production/

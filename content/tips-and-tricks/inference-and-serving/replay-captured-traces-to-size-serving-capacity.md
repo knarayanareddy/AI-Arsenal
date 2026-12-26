@@ -1,24 +1,39 @@
 ---
-id: "replay-captured-traces-to-size-serving-capacity"
-title: "Replay Captured Traces to Size Serving Capacity"
-category: "inference-optimization"
-tags: ["inference", "efficiency", "agents", "benchmark"]
-difficulty: "advanced"
-impact: "high"
-time_to_implement: "1 day"
+id: replay-captured-traces-to-size-serving-capacity
+title: Replay Captured Traces to Size Serving Capacity
+category: inference-optimization
+tags:
+  - inference
+  - efficiency
+  - agents
+  - benchmark
+difficulty: advanced
+impact: high
+time_to_implement: 1 day
 phase: inference-and-serving
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["llm-serving", "capacity-planning", "agent-workloads"]
-gotchas: ["Captured traces cover only traffic that already happened; a new workflow can have a different turn count and token shape", "Replay must not trigger real side effects such as payments, emails, or file writes; mock tool responses instead", "Traces contain user data, so redact prompts and outputs before sharing them with capacity planning", "Replay load is not identical to live traffic when tools introduce variable latency and retries"]
-source_url: "https://arxiv.org/abs/2611.25905"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - llm-serving
+  - capacity-planning
+  - agent-workloads
+gotchas:
+  - Captured traces cover only traffic that already happened; a new workflow can have a different turn count and token shape
+  - Replay must not trigger real side effects such as payments, emails, or file writes; mock tool responses instead
+  - Traces contain user data, so redact prompts and outputs before sharing them with capacity planning
+  - Replay load is not identical to live traffic when tools introduce variable latency and retries
+source_url: https://arxiv.org/abs/2611.25905
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

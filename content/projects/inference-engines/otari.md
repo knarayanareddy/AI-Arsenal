@@ -40,7 +40,7 @@ alternatives: [agentgateway]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (1,147), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Provider count, virtual keys, budgets, any-llm, Docker, and setup claims come from the README; no gateway was deployed."
+enrichment_notes: "Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=48810528 (2026-07-06; 20 points, 1 comments) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

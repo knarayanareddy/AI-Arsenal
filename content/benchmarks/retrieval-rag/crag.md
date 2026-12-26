@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [frames, multihop-rag, bright, natural-questions]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the facebookresearch/CRAG repository, the KDD Cup 2024 site, and arXiv:2406.04744 on 2026-12-25. No hands-on run; 4,409 QA pairs, five domains, and eight question types come from the paper and challenge page."
 tags: [evaluation, retrieval, rag, benchmark]
 ---

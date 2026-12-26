@@ -1,38 +1,42 @@
 ---
-id: "kang-2026-mid-harness"
-title: "Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents"
+id: kang-2026-mid-harness
+title: 'Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents'
 phase: agents-and-reasoning
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Kang, M."
-  - "Hachiuma, R."
-  - "Zhang, S."
-  - "Radhakrishnan, S."
-  - "et al."
-arxiv_id: "2609.39982"
-arxiv_url: "https://arxiv.org/abs/2609.39982"
-pdf_url: "https://arxiv.org/pdf/2609.39982"
+  - Kang, M.
+  - Hachiuma, R.
+  - Zhang, S.
+  - Radhakrishnan, S.
+  - et al.
+arxiv_id: '2609.39982'
+arxiv_url: https://arxiv.org/abs/2609.39982
+pdf_url: https://arxiv.org/pdf/2609.39982
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Samples and verifies several candidate actions at the model-harness boundary before execution; a strong verifier raised TerminalBench-Lite Pass@1 from 50.00% to 68.03% with 8 sampled actions."
-key_contribution: "Shows that action-level test-time compute can improve terminal-agent reliability without changing the generator or harness: sample multiple candidate actions, verify them before execution, and optionally distill the stronger verifier into the smaller policy."
+tldr: Samples and verifies several candidate actions at the model-harness boundary before execution; a strong verifier raised TerminalBench-Lite Pass@1 from 50.00% to 68.03% with 8 sampled actions.
+key_contribution: 'Shows that action-level test-time compute can improve terminal-agent reliability without changing the generator or harness: sample multiple candidate actions, verify them before execution, and optionally distill the stronger verifier into the smaller policy.'
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "reasoning"
-  - "tool-use"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - reasoning
+  - tool-use
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

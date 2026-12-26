@@ -40,7 +40,7 @@ alternatives: [moss-vl]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (25), licence (MIT) and last commit (2026-12-08) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Model range, frame rate, silence/respond behavior, data pipelines, and paper link come from the README; no model was run."
+enrichment_notes: "Verified against official GitHub repository/docs and GPUJournal report on Kyutai MIRAGE (https://gpujournal.ai/story/kyutai-mirage-dec-8, 2026-12-08) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

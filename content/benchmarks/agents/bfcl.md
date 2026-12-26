@@ -32,6 +32,7 @@ known_issues:
   - "AST matching is sensitive to argument formatting and can penalize semantically equivalent calls unless the executable or relevance path applies"
   - "Tool schemas and prompts are part of the input; results do not transfer automatically to another framework's serialization or constrained decoder"
   - "Leaderboard versions add or change categories over time, so rows from different BFCL versions are not automatically comparable"
+  - "Independent audits report material defects: Samaritan Research found defects that could affect accuracy in 24 of 50 sampled tasks (48%, 2026-09-10), and arXiv:2607.02577 reports evaluator-human disagreements across tool-calling benchmarks including BFCL v4"
 recommended_usage:
   - "Use BFCL to test raw function-calling reliability before blaming an agent framework for tool errors"
   - "Inspect category tables for parallel calls, multiple functions, relevance detection, multi-turn, and agentic web search separately"
@@ -42,7 +43,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [tau-bench, tau2-bench, appworld, gaia2]
 enrichment_status: draft
-enrichment_notes: "Verified against the BFCL V4 leaderboard page, the gorilla-llm dataset URL, and the ShishirPatil/gorilla repository on 2026-12-25. No hands-on run; category descriptions follow the public leaderboard documentation."
+enrichment_notes: "Verified against the BFCL V4 leaderboard, gorilla-llm dataset, and ShishirPatil/gorilla repo on 2026-12-25; checked independent third-party audits: Samaritan Research BFCL review (2026-09-10) and arXiv:2607.02577. No hands-on run."
 tags: [evaluation, agents, tool-use, benchmark]
 ---
 
@@ -88,6 +89,7 @@ cd gorilla/berkeley-function-call-leaderboard
 - Some categories depend on a particular prompt format or constrained decoding mode; compare like-for-like.
 - Public schemas and questions can leak into training data, and newer model releases may benefit from version familiarity.
 - Agentic categories are newer and closer to evolving harnesses than the older AST-matching splits.
+- Independent audits report material defects: Samaritan Research found defects that could affect accuracy in 24 of 50 sampled tasks (48%, dated 2026-09-10), and arXiv:2607.02577 reports evaluator-human disagreements across tool-calling benchmarks including BFCL v4.
 
 ## How to Interpret Scores
 
@@ -114,3 +116,5 @@ BFCL is the function-calling reference for the catalog's orchestration and struc
 - [Dataset (Hugging Face)](https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard)
 - [Gorilla repository](https://github.com/ShishirPatil/gorilla)
 - [BFCL V4 announcement](https://gorilla.cs.berkeley.edu/blogs/15_bfcl_v4_web_search.html)
+- [Independent BFCL v4 review — Samaritan Research](https://samaritan-research.org/benchmarks/berkeley-function-calling-leaderboard/review)
+- [Validity audit of tool-calling evaluation — arXiv:2607.02577](https://arxiv.org/abs/2607.02577)

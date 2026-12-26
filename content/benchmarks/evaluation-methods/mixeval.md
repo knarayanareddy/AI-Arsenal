@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [lmarena, arena-hard, alpacaeval, mt-bench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against mixeval.github.io, the Psycoy/MixEval repository, the Hugging Face dataset, and arXiv:2406.06565 on 2026-12-25. No hands-on run; dataset structure and the 2024-06-01 version come from the project page and paper."
 tags: [evaluation, llm, benchmark]
 ---

@@ -5,7 +5,7 @@ entry_type: benchmark
 category: general-llm
 modality: [text]
 status: active
-protocol_confidence: ambiguous
+protocol_confidence: evolving
 score_interpretation: higher-is-better
 what_it_measures: "Exceptionally hard, original mathematics problems written and vetted by expert mathematicians, aimed at frontier reasoning systems."
 metrics:
@@ -29,6 +29,7 @@ known_issues:
   - "The benchmark's creation involved OpenAI commissioning a large part of the problem set, raising transparency concerns documented by Epoch AI"
   - "V2 corrected 135 problems and removed 12 after review; pre-v2 scores are not comparable"
   - "FrontierMath problems are extremely hard and expensive to attempt; small sample sizes and model access conditions can swing results"
+  - "Epoch's about page still cites v1 counts (350 problems: 300 Tiers 1-3 plus 50 Tier 4) and an older ~1-in-20 error estimate; use the v2 hub and changelog for current counts and corrections"
 recommended_usage:
   - "Use FrontierMath as a frontier mathematics stress test, not as a routine model-selection metric"
   - "Report the v2 tier breakdown, attempt budget, tool access, and whether the evaluation was run by Epoch or by the model provider"
@@ -39,7 +40,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [math-500, gpqa-diamond, arc-agi-2, supergpqa]
 enrichment_status: draft
-enrichment_notes: "Verified against Epoch AI's FrontierMath hub, the v2 update notes, the public problems page, and arXiv:2411.04872 on 2026-12-25. No hands-on run; the private problem count and v2 update details come from Epoch AI."
+enrichment_notes: "Verified against Epoch AI's FrontierMath hub, v2 update notes, public problems page, arXiv:2411.04872, and independent coverage from Our World in Data on 2026-12-25. No hands-on run; v2 counts (338 = 295 + 43) come from the v2 hub; the about page still cites v1 counts."
 tags: [evaluation, reasoning, llm, benchmark]
 ---
 
@@ -83,6 +84,7 @@ Evaluation hub: https://epoch.ai/benchmarks/frontiermath-tier-4-v2
 - Epoch AI has disclosed that OpenAI commissioned part of the original problem set and had access to many problems and solutions; this is relevant when interpreting comparisons.
 - The v2 correction pass shows that v1 had material errors, so old scores are not a clean baseline.
 - Supply-chain and access asymmetry: providers with early access may tune models or evaluation settings before publishing a score.
+- Epoch's about page still cites v1 counts (350 problems: 300 Tiers 1–3 plus 50 Tier 4) and an older ~1-in-20 error estimate; use the v2 hub and changelog for current counts and corrections.
 
 ## How to Interpret Scores
 
@@ -110,3 +112,4 @@ FrontierMath is the hardest mathematics benchmark in the catalog. It complements
 - [Public benchmark problems](https://epoch.ai/frontiermath/tiers-1-4/benchmark-problems)
 - [Paper](https://arxiv.org/abs/2411.04872)
 - [Epoch AI transparency note on OpenAI and FrontierMath](https://epoch.ai/blog/openai-and-frontiermath)
+- [Our World in Data: FrontierMath indicator](https://ourworldindata.org/grapher/ai-frontiermath-over-time)

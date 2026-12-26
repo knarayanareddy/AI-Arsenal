@@ -1,38 +1,42 @@
 ---
-id: "huang-2026-ecos"
-title: "ECOS: Exploration-Calibrated On-Policy Self-Distillation"
+id: huang-2026-ecos
+title: 'ECOS: Exploration-Calibrated On-Policy Self-Distillation'
 phase: training-and-alignment
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Huang, C."
-  - "Zhang, H."
-  - "Dai, R."
-  - "Liu, K."
-  - "et al."
-arxiv_id: "2612.09310"
-arxiv_url: "https://arxiv.org/abs/2612.09310"
-pdf_url: "https://arxiv.org/pdf/2612.09310"
+  - Huang, C.
+  - Zhang, H.
+  - Dai, R.
+  - Liu, K.
+  - et al.
+arxiv_id: '2612.09310'
+arxiv_url: https://arxiv.org/abs/2612.09310
+pdf_url: https://arxiv.org/pdf/2612.09310
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Finds extrapolated on-policy self-distillation can collapse when student generation entropy drops abruptly; ECOS estimates each target's entropy effect, keeps targets consistent with the teacher and recalibrates overly aggressive ones across 15 task-scale settings."
-key_contribution: "Identifies entropy collapse as the failure signature of reward-extrapolated on-policy self-distillation and introduces an exploration-calibrated target step that preserves supervision while preventing near-deterministic, degenerate outputs."
+tldr: Finds extrapolated on-policy self-distillation can collapse when student generation entropy drops abruptly; ECOS estimates each target's entropy effect, keeps targets consistent with the teacher and recalibrates overly aggressive ones across 15 task-scale settings.
+key_contribution: Identifies entropy collapse as the failure signature of reward-extrapolated on-policy self-distillation and introduces an exploration-calibrated target step that preserves supervision while preventing near-deterministic, degenerate outputs.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "training"
-  - "distillation"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - training
+  - distillation
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

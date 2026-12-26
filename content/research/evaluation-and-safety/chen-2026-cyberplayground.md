@@ -1,39 +1,43 @@
 ---
-id: "chen-2026-cyberplayground"
-title: "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery"
+id: chen-2026-cyberplayground
+title: 'CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery'
 phase: evaluation-and-safety
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Chen, Y."
-  - "Chen, L."
-  - "Li, J."
-  - "Wang, Z."
-  - "et al."
-arxiv_id: "2612.18102"
-arxiv_url: "https://arxiv.org/abs/2612.18102"
-pdf_url: "https://arxiv.org/pdf/2612.18102"
+  - Chen, Y.
+  - Chen, L.
+  - Li, J.
+  - Wang, Z.
+  - et al.
+arxiv_id: '2612.18102'
+arxiv_url: https://arxiv.org/abs/2612.18102
+pdf_url: https://arxiv.org/pdf/2612.18102
 code_url: null
 venue_url: null
 practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Repository-level vulnerability discovery benchmark with 178 audit tasks and 501 synthesized vulnerabilities across 90 open-source projects; across nine frontier models even the strongest scored only 61.7% verified recall."
-key_contribution: "Synthesises novel, verified vulnerabilities rather than transplanting known CVEs, creating a controllable multi-dimensional benchmark that analyses how vulnerability structure shapes agentic auditing behaviour."
+tldr: Repository-level vulnerability discovery benchmark with 178 audit tasks and 501 synthesized vulnerabilities across 90 open-source projects; across nine frontier models even the strongest scored only 61.7% verified recall.
+key_contribution: Synthesises novel, verified vulnerabilities rather than transplanting known CVEs, creating a controllable multi-dimensional benchmark that analyses how vulnerability structure shapes agentic auditing behaviour.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "security"
-  - "evaluation"
-  - "benchmark"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - security
+  - evaluation
+  - benchmark
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

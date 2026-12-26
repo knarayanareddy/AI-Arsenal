@@ -40,7 +40,7 @@ alternatives: [xerj, openkb]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (5,492), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Tree-sitter, graph database, Rust engine, MCP, and refactoring claims come from the README; no repository was indexed."
+enrichment_notes: "Verified against official GitHub repository/docs and independent hands-on code-graph-rag working note (https://www.betagento.com/ai/2026/10/26/index-source-code-with-code-graph-rag, 2026-10-26) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

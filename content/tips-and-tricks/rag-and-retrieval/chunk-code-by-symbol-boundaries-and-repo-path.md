@@ -1,24 +1,37 @@
 ---
-id: "chunk-code-by-symbol-boundaries-and-repo-path"
-title: "Chunk Code by Symbol Boundaries and Keep the Repository Path"
-category: "rag-tuning"
-tags: ["rag", "retrieval", "code-gen", "chunking"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: chunk-code-by-symbol-boundaries-and-repo-path
+title: Chunk Code by Symbol Boundaries and Keep the Repository Path
+category: rag-tuning
+tags:
+  - rag
+  - retrieval
+  - code-gen
+  - chunking
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: rag-and-retrieval
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["code-search", "codebase-rag"]
-gotchas: ["A parser update can change symbol boundaries, so record parser and chunker versions with each chunk", "A function alone can omit imports and type definitions that the answer needs; include a short signature header or link to dependencies", "Generated files and vendored dependencies can flood the index with low-value chunks"]
-source_url: "https://www.tencentcloud.com/techpedia/148026?lang=en"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - code-search
+  - codebase-rag
+gotchas:
+  - A parser update can change symbol boundaries, so record parser and chunker versions with each chunk
+  - A function alone can omit imports and type definitions that the answer needs; include a short signature header or link to dependencies
+  - Generated files and vendored dependencies can flood the index with low-value chunks
+source_url: https://www.tencentcloud.com/techpedia/148026?lang=en
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

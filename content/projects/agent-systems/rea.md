@@ -40,7 +40,7 @@ alternatives: [zword, reverse-api-engineer]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (510,700), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Capabilities and setup claims come from the README; no binary was analysed."
+enrichment_notes: "Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=50058850 (2026-10-12; 101 points, 39 comments) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

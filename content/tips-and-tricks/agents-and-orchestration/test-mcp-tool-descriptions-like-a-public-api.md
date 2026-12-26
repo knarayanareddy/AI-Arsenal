@@ -1,24 +1,37 @@
 ---
-id: "test-mcp-tool-descriptions-like-a-public-api"
-title: "Test MCP Tool Descriptions Like a Public API"
-category: "agent-reliability"
-tags: ["mcp", "agents", "evaluation", "security"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "1 day"
+id: test-mcp-tool-descriptions-like-a-public-api
+title: Test MCP Tool Descriptions Like a Public API
+category: agent-reliability
+tags:
+  - mcp
+  - agents
+  - evaluation
+  - security
+difficulty: intermediate
+impact: high
+time_to_implement: 1 day
 phase: agents-and-orchestration
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["mcp-servers", "agent-platforms"]
-gotchas: ["A recorded session replay drifts when live APIs change, so refresh fixtures on a schedule", "Schema contract tests can pass while the model still selects the wrong tool because descriptions overlap", "Forwarding the client token to a downstream API is token passthrough and breaks per-service audience checks"]
-source_url: "https://leaddev.com/ai/what-mcp-servers-taught-me-about-ai-platform-engineering"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - mcp-servers
+  - agent-platforms
+gotchas:
+  - A recorded session replay drifts when live APIs change, so refresh fixtures on a schedule
+  - Schema contract tests can pass while the model still selects the wrong tool because descriptions overlap
+  - Forwarding the client token to a downstream API is token passthrough and breaks per-service audience checks
+source_url: https://leaddev.com/ai/what-mcp-servers-taught-me-about-ai-platform-engineering
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

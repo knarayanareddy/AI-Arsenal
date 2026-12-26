@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [crag, frames, multihop-rag, truthfulqa]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the ParticleMedia/RAGTruth repository, the Hugging Face dataset page, and arXiv:2401.00396 on 2026-12-25. No hands-on run; response and annotation counts follow the repository and paper documentation."
 tags: [evaluation, retrieval, rag, benchmark]
 ---

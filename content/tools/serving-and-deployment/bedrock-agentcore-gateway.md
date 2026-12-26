@@ -32,7 +32,7 @@ best_when: ["You run agents on AWS and need to expose existing Lambda functions,
 avoid_when: ["You need a portable or self-hosted gateway that runs outside AWS, because AgentCore Gateway is an AWS-managed service.","You only need to call a single MCP server from a local agent, where AWS setup and IAM policy work add unnecessary overhead."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: AWS Bedrock AgentCore Gateway developer guide (single managed endpoint, API/Lambda conversion to MCP tools, passthrough targets including A2A, inference routing) and aws.amazon.com/bedrock/agentcore. No hands-on AWS deployment."
+enrichment_notes: "Verified against AWS AgentCore Gateway developer guide and independent DevelopersIO test (https://dev.classmethod.jp/en/articles/agentcore-gateway-as-mcp-gateway-with-user-permissions, 2026-12-14). Single managed endpoint; API/Lambda to MCP tools; passthrough targets including A2A; inference routing; per-user OAuth conditions. No AWS deployment test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ The gateway is AWS-specific and managed, so it cannot run on-premises or in anot
 
 ## Buzz & Reception
 
-AWS documents AgentCore Gateway as a fully managed gateway for agentic traffic and tool conversion. This review relies on that documentation. No independent AWS deployment or cost measurement was performed; confirm regional availability, quotas and IAM requirements before adopting.
+
+DevelopersIO tested AgentCore Gateway as an enterprise MCP gateway on 2026-12-14, checking aggregation, per-user OAuth, access control and rate limiting. AWS's developer guide remains the official source; no AWS deployment test was run for this entry.
+

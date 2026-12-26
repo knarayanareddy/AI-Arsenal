@@ -1,38 +1,42 @@
 ---
-id: "kumaraswamy-2026-mars-serving-search"
-title: "Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations"
+id: kumaraswamy-2026-mars-serving-search
+title: Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations
 phase: inference-and-efficiency
 venue: other
 year: 2026
 authors:
-  - "Kumaraswamy, V."
-  - "Saboo, R."
-  - "Mansoori, F."
-  - "Bojja, B."
-  - "et al."
-arxiv_id: "2612.40066"
-arxiv_url: "https://arxiv.org/abs/2612.40066"
-pdf_url: "https://arxiv.org/pdf/2612.40066"
+  - Kumaraswamy, V.
+  - Saboo, R.
+  - Mansoori, F.
+  - Bojja, B.
+  - et al.
+arxiv_id: '2612.40066'
+arxiv_url: https://arxiv.org/abs/2612.40066
+pdf_url: https://arxiv.org/pdf/2612.40066
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Searches cloud instance, serving framework, precision, tensor parallelism and engine settings together using a roofline surrogate corrected by small measured batches; it finds configurations within about 3% of the cheapest measured while measuring under 0.3% of candidates."
-key_contribution: "Shows that the biggest serving-cost levers are stack choices (instance, framework, precision, tensor parallelism), not engine tuning alone, and combines offline roofline ranking with measured correction to search 12,480-66,200 configurations efficiently."
+tldr: Searches cloud instance, serving framework, precision, tensor parallelism and engine settings together using a roofline surrogate corrected by small measured batches; it finds configurations within about 3% of the cheapest measured while measuring under 0.3% of candidates.
+key_contribution: Shows that the biggest serving-cost levers are stack choices (instance, framework, precision, tensor parallelism), not engine tuning alone, and combines offline roofline ranking with measured correction to search 12,480-66,200 configurations efficiently.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "inference"
-  - "efficiency"
-  - "cloud"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - inference
+  - efficiency
+  - cloud
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview
@@ -78,3 +82,4 @@ MARS sits in inference-and-efficiency and serving-cost work. It complements serv
 
 - [Paper (PDF)](https://arxiv.org/pdf/2612.40066)
 - [arXiv](https://arxiv.org/abs/2612.40066) — abstract and submission history checked 2026-12-25.
+- [alphaXiv](https://www.alphaxiv.org/abs/2612.40066) — third-party paper page; reachable 2026-12-25.

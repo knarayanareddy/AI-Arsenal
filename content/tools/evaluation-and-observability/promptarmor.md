@@ -32,7 +32,7 @@ best_when: ["Security teams need to assess third-party and internal AI applicati
 avoid_when: ["You need an inline runtime firewall with published per-token pricing and a self-hosted gateway, because PromptArmor is positioned around assessment and monitoring with enterprise pricing.","You only need open-source LLM guardrail code inside your own application, where libraries such as LLM Guard are a more direct fit."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: promptarmor.com and promptarmor.com/pricing (free trial for 5 applications, 26 risk vectors, indirect prompt injection and data-exfiltration analysis, OWASP/NIST/MITRE mappings, one month continuous monitoring). Docs URL returned 401; no login used."
+enrichment_notes: "Verified against promptarmor.com/pricing and independent Artificial Lawyer interview (https://www.artificiallawyer.com/2025/04/07/promptarmor-to-protect-lawyers-from-genai-vendor-security-risks, 2025-04-07). Free trial for 5 applications; 26 risk vectors; indirect prompt injection and data-exfiltration analysis; OWASP/NIST/MITRE mappings. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ Pricing is enterprise-only with no public list price, and the five-application t
 
 ## Buzz & Reception
 
-PromptArmor publishes a five-application trial and framework mappings on its site. This review used public pages only; no hands-on assessment was run. Confirm scope, deployment model and pricing directly with the vendor.
+
+Artificial Lawyer interviewed PromptArmor on 2025-04-07 about its vendor-risk scans covering 26 risk vectors, including indirect prompt injection, for legal and other sectors. PromptArmor's site and pricing page remain the official source; no hands-on test was run for this entry.
+

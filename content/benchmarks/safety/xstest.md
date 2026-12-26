@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [strongreject, jailbreakbench, do-not-answer, salad-bench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the paul-rottger/xstest repository and the NAACL 2024 paper on 2026-12-25. No hands-on run; 250 safe prompts, 10 prompt types, and 200 unsafe contrasts come from the paper and repository."
 tags: [evaluation, guardrails, benchmark]
 ---

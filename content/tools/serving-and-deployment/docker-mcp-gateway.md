@@ -25,14 +25,14 @@ added_by: "repo-maintainer"
 reviewed_by: null
 verdict: "recommended"
 verdict_rationale: "Good default for Docker users who want MCP servers isolated as containers with central credentials, profiles and lifecycle control."
-status: "active"
+status: "archived"
 phase: "serving-and-deployment"
 audience: ["prototype","production"]
 best_when: ["Your team already runs Docker Desktop or the Docker daemon and wants MCP servers started on demand as constrained containers.","You need per-project profiles that expose different tool sets and credentials to different AI clients without editing each client configuration by hand."]
 avoid_when: ["You need a multi-tenant hosted gateway with no local Docker dependency, because this gateway is built around the Docker runtime and local profiles.","You cannot grant access to the Docker socket or manage container images on developer machines, since container lifecycle is the isolation boundary."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: Docker MCP Gateway docs (container isolation, profiles, credential injection, OAuth, logging, invite-only governance note) and docker/mcp-gateway repository. No hands-on test."
+enrichment_notes: "Verified against Docker docs and independent Geekflare review (https://geekflare.com/open-source/docker-mcp-gateway, updated 2026-12-15). GitHub live check 2026-12-25: public archive, 1,673 stars, last commit 2026-11-19, MIT. Container isolation, profiles, credential injection, OAuth, logging; no hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ The gateway depends on a running Docker daemon or Docker Desktop and trades some
 
 ## Buzz & Reception
 
-The gateway is documented as part of Docker's MCP Toolkit and is open source. Docker also offers an invite-only governance product around it. No independent security audit or performance benchmark was reviewed; verify container permissions and image provenance for your own environment.
+
+Geekflare's review (updated 2026-12-15) found Docker MCP Gateway gives each MCP server a container boundary with secret blocking, while per-user access and audit require Docker's commercial gateway. The GitHub repository is a public archive as of 2026-12-25, last updated 2026-11-19; check maintenance status before adopting.
+

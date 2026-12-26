@@ -40,7 +40,7 @@ alternatives: [agent-s, browser-use]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (12,922), licence (Apache-2.0) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Architecture and sandbox claims come from the NOCA README; no experiment was run locally."
+enrichment_notes: "Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=50986171 (2026-12-21; 28 points, 1 comments) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

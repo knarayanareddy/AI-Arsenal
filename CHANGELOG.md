@@ -44,3 +44,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bypass of CODEOWNERS due to non-existent handles.
 - SSRF amplification vector in link checker.
 
+## [2026-11]
+
+### Other
+
+- Merge pull request #142 from knarayanareddy/chore/daily-curation-2026-11-27
+- Merge pull request #141 from knarayanareddy/chore/daily-curation-2026-11-24
+- Merge pull request #140 from knarayanareddy/chore/daily-curation-2026-11-22
+- Merge pull request #139 from knarayanareddy/chore/daily-curation-2026-11-21
+- Merge pull request #138 from knarayanareddy/chore/daily-curation-2026-11-20
+- Merge pull request #137 from knarayanareddy/chore/daily-curation-2026-11-16
+- Merge pull request #136 from knarayanareddy/chore/daily-curation-2026-11-15
+- Merge pull request #135 from knarayanareddy/chore/daily-curation-2026-11-13
+- Merge pull request #134 from knarayanareddy/chore/daily-curation-2026-11-11
+- Merge pull request #133 from knarayanareddy/chore/daily-curation-2026-11-10
+- Merge pull request #132 from knarayanareddy/chore/daily-curation-2026-11-07
+- Merge pull request #131 from knarayanareddy/chore/daily-curation-2026-11-06
+- Merge pull request #130 from knarayanareddy/chore/daily-curation-2026-11-05
+- Merge pull request #128 from knarayanareddy/chore/daily-curation-2026-11-02
+- Merge pull request #127 from knarayanareddy/chore/daily-curation-2026-11-01
+
+### Maintenance
+
+- chore: daily curation (2026-11-27)
+- chore: daily curation (2026-11-24)
+- chore: daily curation (2026-11-22)
+- chore: daily curation (2026-11-21)
+- chore: daily curation (2026-11-20)
+- chore: daily curation (2026-11-16)
+- chore: daily curation (2026-11-15)
+- chore: daily curation (2026-11-13)
+- chore: daily curation (2026-11-11)
+- chore: daily curation (2026-11-10)
+- chore: daily curation (2026-11-07)
+- chore: daily curation (2026-11-06)
+- chore: daily curation (2026-11-05)
+- chore: daily curation (2026-11-02)
+- chore: daily curation (2026-11-01)
+
+## [2026-10]
+
+### Other
+
+- Merge pull request #126 from knarayanareddy/chore/daily-curation-2026-10-30
+- Merge pull request #125 from knarayanareddy/chore/daily-curation-2026-10-29
+
+### Maintenance
+
+- chore: daily curation (2026-10-30)
+

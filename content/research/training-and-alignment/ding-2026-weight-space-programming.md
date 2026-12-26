@@ -1,38 +1,42 @@
 ---
-id: "ding-2026-weight-space-programming"
-title: "Can Weight-Space Programming Replace GRPO for LLM Post-Training?"
+id: ding-2026-weight-space-programming
+title: Can Weight-Space Programming Replace GRPO for LLM Post-Training?
 phase: training-and-alignment
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Ding, K."
-  - "Huang, Z."
-  - "Chen, H."
-  - "Zhang, Y."
-  - "et al."
-arxiv_id: "2612.25872"
-arxiv_url: "https://arxiv.org/abs/2612.25872"
-pdf_url: "https://arxiv.org/pdf/2612.25872"
+  - Ding, K.
+  - Huang, Z.
+  - Chen, H.
+  - Zhang, Y.
+  - et al.
+arxiv_id: '2612.25872'
+arxiv_url: https://arxiv.org/abs/2612.25872
+pdf_url: https://arxiv.org/pdf/2612.25872
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Compares weight-space programming with GRPO under a matched protocol and a Format-Content Split: WSP behaves as format and termination repair, not a GRPO substitute, improving only 1 of 20 parsed-answer settings versus 12 for GRPO."
-key_contribution: "Introduces the Format-Content Split to separate recovering unparsed or truncated answers from genuine content gains, and shows WSP gains come mostly from rescaling one or two answer or end-of-turn token embeddings."
+tldr: 'Compares weight-space programming with GRPO under a matched protocol and a Format-Content Split: WSP behaves as format and termination repair, not a GRPO substitute, improving only 1 of 20 parsed-answer settings versus 12 for GRPO.'
+key_contribution: Introduces the Format-Content Split to separate recovering unparsed or truncated answers from genuine content gains, and shows WSP gains come mostly from rescaling one or two answer or end-of-turn token embeddings.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "training"
-  - "reasoning"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - training
+  - reasoning
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

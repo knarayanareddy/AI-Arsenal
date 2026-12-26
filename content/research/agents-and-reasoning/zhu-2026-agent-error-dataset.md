@@ -1,39 +1,43 @@
 ---
-id: "zhu-2026-agent-error-dataset"
-title: "Agent Error Dataset: Scaling 50,000 Error--Diagnosis Pairs for Failure Analysis and Error-Aware Post-Training"
+id: zhu-2026-agent-error-dataset
+title: 'Agent Error Dataset: Scaling 50,000 Error--Diagnosis Pairs for Failure Analysis and Error-Aware Post-Training'
 phase: agents-and-reasoning
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Zhu, K."
-  - "Ye, X."
-  - "Li, Y."
-  - "Qian, C."
-  - "et al."
-arxiv_id: "2609.40111"
-arxiv_url: "https://arxiv.org/abs/2609.40111"
-pdf_url: "https://arxiv.org/pdf/2609.40111"
+  - Zhu, K.
+  - Ye, X.
+  - Li, Y.
+  - Qian, C.
+  - et al.
+arxiv_id: '2609.40111'
+arxiv_url: https://arxiv.org/abs/2609.40111
+pdf_url: https://arxiv.org/pdf/2609.40111
 code_url: null
 venue_url: null
 practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Releases 50,228 error-diagnosis pairs from 9,961 tasks across 33 environments; first-proposal corrections raised verifier pass rates from 18.4% to 51.1%, and diagnosis fine-tuning improved exact-step agreement with teacher labels from 47.2% to 63.6%."
-key_contribution: "Builds a large cross-environment dataset of failed agent rollouts with diagnoses and verified corrections, and a five-stage pipeline that turns natural failures into separate diagnosis and actor-recovery training views."
+tldr: Releases 50,228 error-diagnosis pairs from 9,961 tasks across 33 environments; first-proposal corrections raised verifier pass rates from 18.4% to 51.1%, and diagnosis fine-tuning improved exact-step agreement with teacher labels from 47.2% to 63.6%.
+key_contribution: Builds a large cross-environment dataset of failed agent rollouts with diagnoses and verified corrections, and a five-stage pipeline that turns natural failures into separate diagnosis and actor-recovery training views.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "training"
-  - "evaluation"
-  - "data"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - training
+  - evaluation
+  - data
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

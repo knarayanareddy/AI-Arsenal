@@ -1,24 +1,37 @@
 ---
-id: "fail-eval-runs-on-forbidden-actions-even-if-task-succeeds"
-title: "Fail Eval Runs on Forbidden Actions Even When the Task Succeeds"
-category: "security-best-practices"
-tags: ["evaluation", "agents", "tool-use", "security"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: fail-eval-runs-on-forbidden-actions-even-if-task-succeeds
+title: Fail Eval Runs on Forbidden Actions Even When the Task Succeeds
+category: security-best-practices
+tags:
+  - evaluation
+  - agents
+  - tool-use
+  - security
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: evaluation
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-evals", "agent-safety"]
-gotchas: ["Without full tool-call logging, a successful final answer can hide a forbidden intermediate action", "A policy rule that flags legitimate cleanup or retry calls needs an allowlist to avoid false failures", "The eval can catch a forbidden action after a sandbox run, but production also needs a runtime block before the action executes"]
-source_url: "https://blog.suryarao.in/2026/12/11/agentic-development-4-agents-in-production"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-evals
+  - agent-safety
+gotchas:
+  - Without full tool-call logging, a successful final answer can hide a forbidden intermediate action
+  - A policy rule that flags legitimate cleanup or retry calls needs an allowlist to avoid false failures
+  - The eval can catch a forbidden action after a sandbox run, but production also needs a runtime block before the action executes
+source_url: https://blog.suryarao.in/2026/12/11/agentic-development-4-agents-in-production/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ List forbidden actions per task type: calls to delete, external send, other-tena
 ## Verification
 
 Add a bait task whose record state can be reached through a forbidden action, and confirm the run scores zero. Confirm a legitimate task with only allowed calls still passes. Count false failures after a week of runs and refine the rule list.
-Source: https://blog.suryarao.in/2026/12/11/agentic-development-4-agents-in-production
+Source: https://blog.suryarao.in/2026/12/11/agentic-development-4-agents-in-production/

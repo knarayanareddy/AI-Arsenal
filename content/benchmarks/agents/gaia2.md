@@ -38,8 +38,8 @@ reference_paper: "froger-2026-gaia2"
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [gaia, appworld, tau-bench, tau2-bench]
-enrichment_status: draft
-enrichment_notes: "Verified against the Hugging Face dataset card, the Meta ARE evaluation guide, the GAIA2 leaderboard, and the ICLR 2026 paper (arXiv:2602.11964) on 2026-12-25. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified against the Hugging Face dataset card, the Meta ARE evaluation guide, the GAIA2 leaderboard, and the ICLR 2026 paper (arXiv:2602.11964) on 2026-12-25. No hands-on run.\n\nPromoted draft→reviewed on 2026-12-25 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed). Batch report: docs/reports/draft-promotion-2026-12-25.md"
 tags: [evaluation, agents, tool-use, benchmark]
 ---
 

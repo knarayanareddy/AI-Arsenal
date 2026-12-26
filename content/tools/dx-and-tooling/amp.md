@@ -32,9 +32,13 @@ best_when: ["You want to send a coding task from CLI or editor and have it keep 
 avoid_when: ["You need a fully self-hosted or open-source coding agent, because Amp is a proprietary client and hosted Orb platform.","You only want short in-editor edits and do not need cloud environments or multi-device threads, where a simpler IDE assistant costs less."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: ampcode.com/manual (CLI, apps, Orbs, threads across surfaces, Puck, remote execution), ampcode.com/pricing (Hobby free with BYOK/external subs, Megawatt $20/mo with $20 usage and 45k a1.small orb minutes, Teams, Enterprise) and ampcode.com/news/free-agent."
+enrichment_notes: "Verified against ampcode.com manual/pricing and HN discussion https://news.ycombinator.com/item?id=46124649 (2025-12-02). Hobby free with BYOK/external subs; Megawatt $20/mo with $20 usage; CLI, apps, Orbs, threads across surfaces, Puck, remote execution. No hands-on run."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=46124649
+    date: "2025-12-02"
+    description: "HN discussion: Amp spinning out of Sourcegraph (90 points, 37 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ Amp is a proprietary hosted product; the client and service are not self-hosted.
 
 ## Buzz & Reception
 
-Amp documents free BYOK usage, paid tiers and remote Orbs on its official pages. This review did not run the agent or benchmark its output; evaluate model access, remote environment security and tier limits for your workflow.
+
+A Hacker News discussion from 2025-12-02 covered Amp's spin-out from Sourcegraph and drew 90 points and 37 comments. Amp's manual and pricing pages remain the official source for plan and feature details; no hands-on run was added for this entry.
+

@@ -1,38 +1,42 @@
 ---
-id: "yehudai-2026-agent-evaluation-survey"
-title: "Survey on Evaluation of LLM-based Agents"
+id: yehudai-2026-agent-evaluation-survey
+title: Survey on Evaluation of LLM-based Agents
 phase: surveys
 venue: acl
 year: 2026
 authors:
-  - "Yehudai, A."
-  - "Eden, L."
-  - "Li, A."
-  - "Uziel, G."
-  - "et al."
-arxiv_id: "2503.16416"
-arxiv_url: "https://arxiv.org/abs/2503.16416"
-pdf_url: "https://arxiv.org/pdf/2503.16416"
+  - Yehudai, A.
+  - Eden, L.
+  - Li, A.
+  - Uziel, G.
+  - et al.
+arxiv_id: '2503.16416'
+arxiv_url: https://arxiv.org/abs/2503.16416
+pdf_url: https://arxiv.org/pdf/2503.16416
 code_url: null
-venue_url: "https://aclanthology.org/2026.findings-acl.1330/"
+venue_url: https://aclanthology.org/2026.findings-acl.1330/
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "A comprehensive survey of LLM agent evaluation across core capabilities, application benchmarks, generalist agents, benchmark dimensions and developer frameworks; it tracks the shift to more realistic evaluations and flags cost-efficiency, safety and robustness gaps."
-key_contribution: "Organises the agent-evaluation landscape across five perspectives, from core LLM capabilities and application-specific benchmarks to generalist agents, benchmark design dimensions and evaluation frameworks, and identifies fine-grained scalable evaluation as a key gap."
+tldr: A comprehensive survey of LLM agent evaluation across core capabilities, application benchmarks, generalist agents, benchmark dimensions and developer frameworks; it tracks the shift to more realistic evaluations and flags cost-efficiency, safety and robustness gaps.
+key_contribution: Organises the agent-evaluation landscape across five perspectives, from core LLM capabilities and application-specific benchmarks to generalist agents, benchmark design dimensions and evaluation frameworks, and identifies fine-grained scalable evaluation as a key gap.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "evaluation"
-  - "research"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - evaluation
+  - research
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

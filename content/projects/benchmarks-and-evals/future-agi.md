@@ -40,7 +40,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (5,763), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Tracing, evals, simulations, datasets, gateway, guardrails, and self-host claims come from the README; no platform deployment was run."
+enrichment_notes: "Verified against official GitHub repository/docs and independent Future AGI review (https://andrew.ooo/posts/future-agi-review-open-source-llm-eval-observability, 2026-09-07) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

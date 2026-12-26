@@ -41,7 +41,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [cybench, cve-bench, agentdojo, harmbench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the Meta Purple Llama CyberSecEval site, the Hugging Face CyberSecEval 2 leaderboard, the PurpleLlama repository, and arXiv:2312.04724 on 2026-12-25. No hands-on run; version differences are documented by Meta."
 tags: [evaluation, guardrails, security, code-gen, benchmark]
 ---

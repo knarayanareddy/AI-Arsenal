@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [theagentcompany, healthbench, legalbench, assistantbench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the OpenAI GDPval publication, the openai/gdpval dataset URL, the evals.openai.com grading service, and arXiv:2510.04374 on 2026-12-25. No hands-on run; task and occupation counts come from the publication and paper."
 tags: [evaluation, llm, benchmark]
 ---

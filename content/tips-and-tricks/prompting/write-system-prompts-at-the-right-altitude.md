@@ -1,24 +1,37 @@
 ---
-id: "write-system-prompts-at-the-right-altitude"
-title: "Write System Prompts at the Right Altitude"
-category: "prompting"
-tags: ["llm", "agents", "reasoning", "structured-output"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "1 hour"
+id: write-system-prompts-at-the-right-altitude
+title: Write System Prompts at the Right Altitude
+category: prompting
+tags:
+  - llm
+  - agents
+  - reasoning
+  - structured-output
+difficulty: intermediate
+impact: medium
+time_to_implement: 1 hour
 phase: prompting
 effort: hours
-estimated_time: "~1 hour"
+estimated_time: ~1 hour
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["system-prompts", "agent-prompts"]
-gotchas: ["The right level of detail depends on the model and task; a prompt tuned for one model can be too rigid or too vague for another", "A prompt that encodes every branch becomes fragile when the product adds a case the branch does not cover", "Vague goals without output format or priorities leave the model to invent conventions"]
-source_url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - system-prompts
+  - agent-prompts
+gotchas:
+  - The right level of detail depends on the model and task; a prompt tuned for one model can be too rigid or too vague for another
+  - A prompt that encodes every branch becomes fragile when the product adds a case the branch does not cover
+  - Vague goals without output format or priorities leave the model to invent conventions
+source_url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ Write the role and goal first. Add the decision priorities that resolve tradeoff
 ## Verification
 
 Run the eval suite on edge cases and failed production traces before and after rewriting the prompt. Compare task success, token use, and failures caused by missing rules versus over-constrained branches. Keep the version that performs better on real tasks.
-Source: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+Source: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents

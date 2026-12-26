@@ -1,38 +1,42 @@
 ---
-id: "zhang-2026-autoragbench"
-title: "AutoRAGBench: A Benchmark for LLM Agents Automating RAG System Development"
+id: zhang-2026-autoragbench
+title: 'AutoRAGBench: A Benchmark for LLM Agents Automating RAG System Development'
 phase: evaluation-and-safety
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Zhang, H."
-  - "Pan, Y."
-  - "Zhong, Z."
-  - "Wang, C."
-  - "et al."
-arxiv_id: "2611.25582"
-arxiv_url: "https://arxiv.org/abs/2611.25582"
-pdf_url: "https://arxiv.org/pdf/2611.25582"
+  - Zhang, H.
+  - Pan, Y.
+  - Zhong, Z.
+  - Wang, C.
+  - et al.
+arxiv_id: '2611.25582'
+arxiv_url: https://arxiv.org/abs/2611.25582
+pdf_url: https://arxiv.org/pdf/2611.25582
 code_url: null
 venue_url: null
 practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Benchmarks LLM agents building RAG systems from scratch in an open code space across nine tasks; GPT-6.1 Sol with Codex CLI scored 56.1 average versus 44.4 for a composite Human-SOTA baseline."
-key_contribution: "Introduces an open-ended RAG-development benchmark with nine tasks, a six-hour single-GPU budget and no starter code or prescribed strategy, and evaluates both resulting system quality and the agent's development trajectory."
+tldr: Benchmarks LLM agents building RAG systems from scratch in an open code space across nine tasks; GPT-6.1 Sol with Codex CLI scored 56.1 average versus 44.4 for a composite Human-SOTA baseline.
+key_contribution: Introduces an open-ended RAG-development benchmark with nine tasks, a six-hour single-GPU budget and no starter code or prescribed strategy, and evaluates both resulting system quality and the agent's development trajectory.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "evaluation"
-  - "benchmark"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - evaluation
+  - benchmark
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview
@@ -78,3 +82,4 @@ This evaluation entry connects to RAG system design and agent-evaluation work. I
 
 - [Paper (PDF)](https://arxiv.org/pdf/2611.25582)
 - [arXiv](https://arxiv.org/abs/2611.25582) — abstract and submission history checked 2026-12-25.
+- [alphaXiv](https://www.alphaxiv.org/abs/2611.25582) — third-party paper page; reachable 2026-12-25.

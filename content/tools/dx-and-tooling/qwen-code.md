@@ -32,7 +32,7 @@ best_when: ["You want an open-source coding agent for terminal, IDE or desktop t
 avoid_when: ["You require a frozen 1.0 API with no experimental surface, because Qwen Code 1.0 is labeled Preview and includes opt-in experimental features.","You cannot manage model keys or local GPU capacity, since using the agent depends on configuring a model provider or local runtime."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: github.com/QwenLM/qwen-code README (Qwen Code 1.0 Preview combining Qoder and Qwen Code harness; terminal, IDE, desktop, browser, chat; Auto-Memory, Skills, SubAgents, MCP; Agent Teams/Arena/Dynamic Workflows experimental or opt-in; third-party and local Ollama/vLLM; TS/Python/Java SDKs; qwen serve; computer use via MCP/Node REPL). No install test."
+enrichment_notes: "Verified against repo README and independent DevHandbook benchmark (https://devhandbook.io/blog/2026-11-18-qwen-code-local-vs-claude-code-cursor, 2026-11-18). GitHub live check 2026-12-25: 31,587 stars, last commit 2026-12-25, Apache-2.0. Terminal, IDE, desktop; Auto-Memory, Skills, SubAgents, MCP; no install test here."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ Qwen Code 1.0 is labeled Preview, so interfaces and flags may change; Agent Team
 
 ## Buzz & Reception
 
-Qwen Code publishes its 1.0 Preview status and capability list in the repository. This review used the README and repository only; no agent run or benchmark was performed. Treat experimental features as evaluation-grade.
+
+DevHandbook spent a week testing Qwen Code locally against Claude Code and Cursor and rated it genuinely useful on a local Qwen3-Coder model. Qwen Code's repository remains the official source for features and Apache-2.0 licensing; no install test was run for this entry.
+

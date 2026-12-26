@@ -32,7 +32,7 @@ best_when: ["Your agent needs current web search plus the ability to search or f
 avoid_when: ["You need deep crawling and structured extraction across an entire site, because Linkup is a search and fetch API rather than a browser automation or scraping platform.","You need a free self-hosted deployment, since on-premises delivery is a custom $0.25 CPM arrangement."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: linkup.so/pricing (4,000 free queries, $1 CPM pay-as-you-go for search/fetch/Rewind, custom/on-prem $0.25 CPM, Rewind search and fetch with asOf date over the past ten years) and docs.linkup.so. No query test."
+enrichment_notes: "Verified against linkup.so/pricing/docs and independent Openbenchmarks test (Linkup Standard F1 36.7; https://openbenchmarks.com/web-search/best-web-search-api-for-ai-agents-for-deep-research, 2026). 4,000 free queries; $1 CPM pay-as-you-go; Rewind asOf search over ten years. No query test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ Historical results are only as complete as the archived index, so coverage varie
 
 ## Buzz & Reception
 
-Linkup publishes per-query pricing and describes Rewind coverage as the past ten years. This review used official pages only; no independent coverage test was run across historical sites.
+
+Openbenchmarks' 2026 comparison scored Linkup Standard at 36.7 F1 on its agent web-search benchmark, placing it above several larger rivals. Linkup's pricing and docs remain the source for free-query, CPM and Rewind details; no hands-on query test was run for this entry.
+

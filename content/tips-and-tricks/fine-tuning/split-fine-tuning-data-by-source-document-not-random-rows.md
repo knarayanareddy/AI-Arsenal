@@ -1,24 +1,37 @@
 ---
-id: "split-fine-tuning-data-by-source-document-not-random-rows"
-title: "Split Fine-Tuning Data by Source Document, Not Random Rows"
-category: "production-gotchas"
-tags: ["fine-tuning", "training", "data", "evaluation"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "3 hours"
+id: split-fine-tuning-data-by-source-document-not-random-rows
+title: Split Fine-Tuning Data by Source Document, Not Random Rows
+category: production-gotchas
+tags:
+  - fine-tuning
+  - training
+  - data
+  - evaluation
+difficulty: intermediate
+impact: high
+time_to_implement: 3 hours
 phase: fine-tuning
 effort: hours
-estimated_time: "~3 hours"
+estimated_time: ~3 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["fine-tuning-datasets", "instruction-tuning"]
-gotchas: ["A grouped split can leave the validation slice too small for some classes; check slice coverage before training", "Stratifying by label while preserving groups is useful for imbalanced tasks, but random row splitting still leaks", "Time-dependent tasks need a chronological split, not a random split, to reflect future traffic"]
-source_url: "https://diogoribeiro7.github.io/machine-learning/how_to_fine_tune_an_llm"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - fine-tuning-datasets
+  - instruction-tuning
+gotchas:
+  - A grouped split can leave the validation slice too small for some classes; check slice coverage before training
+  - Stratifying by label while preserving groups is useful for imbalanced tasks, but random row splitting still leaks
+  - Time-dependent tasks need a chronological split, not a random split, to reflect future traffic
+source_url: https://diogoribeiro7.github.io/machine-learning/how_to_fine_tune_an_llm/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ Add a group key to every example at collection time: source URL or document ID, 
 ## Verification
 
 Compute shared group key overlap between train and validation sets; it must be zero. Measure n-gram overlap between splits and review the highest pairs. Compare eval scores before and after switching to a group split to see how much the random split inflated results.
-Source: https://diogoribeiro7.github.io/machine-learning/how_to_fine_tune_an_llm
+Source: https://diogoribeiro7.github.io/machine-learning/how_to_fine_tune_an_llm/

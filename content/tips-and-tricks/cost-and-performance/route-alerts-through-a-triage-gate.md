@@ -1,24 +1,38 @@
 ---
-id: "route-alerts-through-a-triage-gate"
-title: "Route Alerts Through a Triage Gate Before Starting an Agent"
-category: "cost-reduction"
-tags: ["agents", "monitoring", "efficiency", "orchestration"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: route-alerts-through-a-triage-gate
+title: Route Alerts Through a Triage Gate Before Starting an Agent
+category: cost-reduction
+tags:
+  - agents
+  - monitoring
+  - efficiency
+  - orchestration
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: cost-and-performance
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["on-call-agents", "alerting", "agent-ops"]
-gotchas: ["A triage rule can suppress a novel incident that looks like a known benign pattern, so skipped alerts need an audit path", "Deduplication windows and severity thresholds drift as services change and need periodic review", "The triage gate itself must be cheap and reliable; a model call at the gate moves the cost problem instead of solving it"]
-source_url: "https://blog.atlan.com/engineering/loop-engineering-in-production-putting-ai-agents-on-call"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - on-call-agents
+  - alerting
+  - agent-ops
+gotchas:
+  - A triage rule can suppress a novel incident that looks like a known benign pattern, so skipped alerts need an audit path
+  - Deduplication windows and severity thresholds drift as services change and need periodic review
+  - The triage gate itself must be cheap and reliable; a model call at the gate moves the cost problem instead of solving it
+source_url: https://blog.atlan.com/engineering/loop-engineering-in-production-putting-ai-agents-on-call/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +63,4 @@ Start with rules: deduplicate by alert fingerprint, match runbook patterns, and 
 ## Verification
 
 Compare agent invocations per day, cost per real incident, and time to acknowledge before and after. Sample skipped alerts for a week and check the missed-incident rate. Confirm a repeat alert reuses the earlier conclusion instead of starting a new investigation.
-Source: https://blog.atlan.com/engineering/loop-engineering-in-production-putting-ai-agents-on-call
+Source: https://blog.atlan.com/engineering/loop-engineering-in-production-putting-ai-agents-on-call/

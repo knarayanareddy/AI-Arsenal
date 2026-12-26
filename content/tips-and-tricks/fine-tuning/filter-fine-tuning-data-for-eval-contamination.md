@@ -1,24 +1,37 @@
 ---
-id: "filter-fine-tuning-data-for-eval-contamination"
-title: "Filter Fine-Tuning Data for Eval Contamination Before Training"
-category: "production-gotchas"
-tags: ["fine-tuning", "training", "data", "evaluation"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: filter-fine-tuning-data-for-eval-contamination
+title: Filter Fine-Tuning Data for Eval Contamination Before Training
+category: production-gotchas
+tags:
+  - fine-tuning
+  - training
+  - data
+  - evaluation
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: fine-tuning
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["fine-tuning-datasets", "synthetic-data"]
-gotchas: ["n-gram filters miss paraphrases and translations; add embedding similarity but review its false positives", "Generating synthetic examples from the same question bank as the eval set contaminates the run at the seed stage", "A public benchmark item can appear in training data with a different surface form; decontaminate against benchmark IDs where possible"]
-source_url: "https://attempts.ai/learn/synthetic-data-for-fine-tuning"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - fine-tuning-datasets
+  - synthetic-data
+gotchas:
+  - n-gram filters miss paraphrases and translations; add embedding similarity but review its false positives
+  - Generating synthetic examples from the same question bank as the eval set contaminates the run at the seed stage
+  - A public benchmark item can appear in training data with a different surface form; decontaminate against benchmark IDs where possible
+source_url: https://attempts.ai/learn/synthetic-data-for-fine-tuning
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

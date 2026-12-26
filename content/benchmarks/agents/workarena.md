@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [webarena, mind2web, theagentcompany]
-enrichment_status: draft
-enrichment_notes: "Verified against the ServiceNow/WorkArena repository, the BrowserGym leaderboard, and arXiv:2403.07718 and arXiv:2407.05291 on 2026-12-25. No hands-on run; suite sizes come from the papers."
+enrichment_status: reviewed
+enrichment_notes: "Verified against the ServiceNow/WorkArena repository, the BrowserGym leaderboard, and arXiv:2403.07718 and arXiv:2407.05291 on 2026-12-25. No hands-on run; suite sizes come from the papers.\n\nPromoted draft→reviewed on 2026-12-25 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed). Batch report: docs/reports/draft-promotion-2026-12-25.md"
 tags: [evaluation, agents, tool-use, benchmark]
 ---
 

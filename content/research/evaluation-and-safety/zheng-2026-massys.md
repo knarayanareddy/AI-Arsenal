@@ -1,38 +1,42 @@
 ---
-id: "zheng-2026-massys"
-title: "The Evaluation Substrate Matters: Benchmarking Multi-Agent Serving Substrates"
+id: zheng-2026-massys
+title: 'The Evaluation Substrate Matters: Benchmarking Multi-Agent Serving Substrates'
 phase: evaluation-and-safety
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Zheng, H."
-  - "Li, D."
-  - "Ye, H."
-  - "Wang, Q."
-  - "et al."
-arxiv_id: "2611.28671"
-arxiv_url: "https://arxiv.org/abs/2611.28671"
-pdf_url: "https://arxiv.org/pdf/2611.28671"
-code_url: "https://github.com/MAS-Sys-Bench/MAS-Sys"
+  - Zheng, H.
+  - Li, D.
+  - Ye, H.
+  - Wang, Q.
+  - et al.
+arxiv_id: '2611.28671'
+arxiv_url: https://arxiv.org/abs/2611.28671
+pdf_url: https://arxiv.org/pdf/2611.28671
+code_url: https://github.com/MAS-Sys-Bench/MAS-Sys
 venue_url: null
 practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Shows multi-agent workflow rankings depend on the serving substrate: the same models, prompts and tasks produced different latency rankings under KV-cache pressure, with Star falling from first to fourth and Chain rising from fourth to first."
-key_contribution: "Introduces MASSys, a benchmark that executes the same candidate-task pairs across serving substrates and load regimes, recording task quality alongside delivery, latency, cost, resource pressure and failure evidence."
+tldr: 'Shows multi-agent workflow rankings depend on the serving substrate: the same models, prompts and tasks produced different latency rankings under KV-cache pressure, with Star falling from first to fourth and Chain rising from fourth to first.'
+key_contribution: Introduces MASSys, a benchmark that executes the same candidate-task pairs across serving substrates and load regimes, recording task quality alongside delivery, latency, cost, resource pressure and failure evidence.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "evaluation"
-  - "inference"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - evaluation
+  - inference
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

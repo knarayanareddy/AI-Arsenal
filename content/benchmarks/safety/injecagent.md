@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [agentdojo, agent-safetybench, agentharm, cybench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the uiuc-kang-lab/InjecAgent repository and arXiv:2403.02691 on 2026-12-25. No hands-on run; 1,054 test cases, 17 user tools, and 62 attacker tools come from the paper and repository."
 tags: [evaluation, guardrails, security, agents, benchmark]
 ---

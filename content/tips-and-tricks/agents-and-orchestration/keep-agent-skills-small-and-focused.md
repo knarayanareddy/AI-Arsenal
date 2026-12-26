@@ -1,25 +1,38 @@
 ---
-id: "keep-agent-skills-small-and-focused"
-title: "Keep Agent Skills Small and Focused, Not Exhaustive"
-category: "agent-reliability"
-tags: ["agents", "evaluation", "llm"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "2 hours"
+id: keep-agent-skills-small-and-focused
+title: Keep Agent Skills Small and Focused, Not Exhaustive
+category: agent-reliability
+tags:
+  - agents
+  - evaluation
+  - llm
+difficulty: intermediate
+impact: high
+time_to_implement: 2 hours
 phase: agents-and-orchestration
 effort: hours
-estimated_time: "~2 hours"
+estimated_time: ~2 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-skills", "coding-agents"]
-gotchas: ["Skill gains vary by model and harness configuration, so copy the measured pass-rate gain from your own paired run instead of the paper average", "A short skill that omits exception handling can make an agent skip a required validation step that a longer checklist caught", "Adding many small skills still grows context through their descriptions and can create ambiguous skill-selection conflicts"]
-metrics: ["+16.6 percentage points average pass rate (33.9% to 50.5%) on 87 SkillsBench tasks in 2026"]
-source_url: "https://arxiv.org/abs/2602.12670"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-skills
+  - coding-agents
+gotchas:
+  - Skill gains vary by model and harness configuration, so copy the measured pass-rate gain from your own paired run instead of the paper average
+  - A short skill that omits exception handling can make an agent skip a required validation step that a longer checklist caught
+  - Adding many small skills still grows context through their descriptions and can create ambiguous skill-selection conflicts
+metrics:
+  - +16.6 percentage points average pass rate (33.9% to 50.5%) on 87 SkillsBench tasks in 2026
+source_url: https://arxiv.org/abs/2602.12670
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

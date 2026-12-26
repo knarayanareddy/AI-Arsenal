@@ -32,7 +32,7 @@ best_when: ["You want to run post-training and sampling experiments on supported
 avoid_when: ["You need to train arbitrary architectures or keep the whole training stack on your own GPUs, because Tinker is a managed API over a supported model catalog.","You require full-parameter training control and custom kernels, since the SDK shown in the docs exposes LoRA training clients rather than a general training framework."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: tinker-docs.thinkingmachines.ai model and pricing page (prefill/cached prefill/sample/train token rates, 64K free tier for Inkling 2 Mini with rate limits and positive prepaid balance, MoE active-parameter pricing, vision input, checkpoint storage billing), thinkingmachines.ai/tinker, and model docs with create_lora_training_client/create_sampling_client APIs."
+enrichment_notes: "Verified against tinker-docs.thinkingmachines.ai pricing/docs and independent IADecider review (https://iadecider.com/articles/thinking-machines-review, updated 2026-12-24). Prefill/cached prefill/sample/train token rates; 64K free tier for Inkling 2 Mini with limits; MoE active-parameter pricing; checkpoint storage billing. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ Tinker is a managed, proprietary service limited to its supported model catalog;
 
 ## Buzz & Reception
 
-Thinking Machines publishes model pricing and SDK examples for Tinker. This review used the docs and product page only; no training run was performed. Validate convergence and cost on your own dataset before committing.
+
+IADecider's 2026 review examined Tinker's token-metered fine-tuning API and Inkling model cards against pricing and independent measurements. Thinking Machines' docs remain the official source for rates and APIs; no hands-on test was run for this entry.
+

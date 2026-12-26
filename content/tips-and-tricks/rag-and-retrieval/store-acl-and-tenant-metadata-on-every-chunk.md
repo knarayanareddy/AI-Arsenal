@@ -1,24 +1,37 @@
 ---
-id: "store-acl-and-tenant-metadata-on-every-chunk"
-title: "Store ACL and Tenant Metadata on Every Chunk"
-category: "security-best-practices"
-tags: ["rag", "retrieval", "security", "data"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "1 day"
+id: store-acl-and-tenant-metadata-on-every-chunk
+title: Store ACL and Tenant Metadata on Every Chunk
+category: security-best-practices
+tags:
+  - rag
+  - retrieval
+  - security
+  - data
+difficulty: intermediate
+impact: high
+time_to_implement: 1 day
 phase: rag-and-retrieval
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["enterprise-rag", "multi-tenant-search"]
-gotchas: ["Permissions can change after ingestion, so filtering only at ingestion time leaves chunks exposed after a revocation", "An optional tenant filter that can be omitted broadens access without any error; make the tenant predicate mandatory", "Retrieval logs with chunk IDs and ACL metadata can become a second data leak if access is broad"]
-source_url: "https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - enterprise-rag
+  - multi-tenant-search
+gotchas:
+  - Permissions can change after ingestion, so filtering only at ingestion time leaves chunks exposed after a revocation
+  - An optional tenant filter that can be omitted broadens access without any error; make the tenant predicate mandatory
+  - Retrieval logs with chunk IDs and ACL metadata can become a second data leak if access is broad
+source_url: https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [ruler, longbench-v2, loft, natural-questions]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the HELMET project page, GitHub repository, Hugging Face dataset card, and arXiv:2410.02694 on 2026-12-25. No hands-on run; seven categories and the 128K length target come from the paper and project page."
 tags: [evaluation, retrieval, rag, benchmark]
 ---

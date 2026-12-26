@@ -40,7 +40,7 @@ alternatives: [openkb, openviking]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (40,033), licence (repository LICENSE says MIT except third-party components) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. RAG, agent, sandbox, wiki, and deployment claims come from the README; no deployment was run."
+enrichment_notes: "Verified against official GitHub repository/docs and independent WeKnora review (https://andrew.ooo/posts/weknora-tencent-open-source-rag-wiki-platform-review, 2026-09-17) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

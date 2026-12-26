@@ -1,38 +1,42 @@
 ---
-id: "li-2026-agencybench"
-title: "AgencyBench: Benchmarking the Frontiers of Autonomous Agents in 1M-Token Real-World Contexts"
+id: li-2026-agencybench
+title: 'AgencyBench: Benchmarking the Frontiers of Autonomous Agents in 1M-Token Real-World Contexts'
 phase: evaluation-and-safety
 venue: acl
 year: 2026
 authors:
-  - "Li, K."
-  - "Shi, J."
-  - "Xiao, Y."
-  - "Jiang, M."
-  - "et al."
-arxiv_id: "2601.11044"
-arxiv_url: "https://arxiv.org/abs/2601.11044"
-pdf_url: "https://arxiv.org/pdf/2601.11044"
-code_url: "https://github.com/GAIR-NLP/AgencyBench"
-venue_url: "https://aclanthology.org/2026.acl-long.337"
+  - Li, K.
+  - Shi, J.
+  - Xiao, Y.
+  - Jiang, M.
+  - et al.
+arxiv_id: '2601.11044'
+arxiv_url: https://arxiv.org/abs/2601.11044
+pdf_url: https://arxiv.org/pdf/2601.11044
+code_url: https://github.com/GAIR-NLP/AgencyBench
+venue_url: https://aclanthology.org/2026.acl-long.337
 practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Long-horizon agent benchmark with 138 tasks across 32 real-world scenarios and 6 capabilities, requiring an average of 90 tool calls and 1M tokens; closed-source models scored 48.4% versus 32.1% for open-source models."
-key_contribution: "Builds an automatically evaluated long-horizon benchmark from daily AI-usage scenarios, with user-simulation feedback and Docker-sandboxed visual and functional rubric assessment, and analyses how agent scaffolds interact with model choice."
+tldr: Long-horizon agent benchmark with 138 tasks across 32 real-world scenarios and 6 capabilities, requiring an average of 90 tool calls and 1M tokens; closed-source models scored 48.4% versus 32.1% for open-source models.
+key_contribution: Builds an automatically evaluated long-horizon benchmark from daily AI-usage scenarios, with user-simulation feedback and Docker-sandboxed visual and functional rubric assessment, and analyses how agent scaffolds interact with model choice.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "evaluation"
-  - "benchmark"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - evaluation
+  - benchmark
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

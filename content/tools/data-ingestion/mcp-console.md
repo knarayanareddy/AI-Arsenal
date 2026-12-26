@@ -32,7 +32,7 @@ best_when: ["An agent needs to explore a local dataset interactively in R, Pytho
 avoid_when: ["You need a stable production interface with compatibility guarantees, because the project labels itself a development preview with changing interfaces.","The agent must never read local files, since the default read-only sandbox still allows reading files your account can read, including readable secrets."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: posit-dev.github.io/mcp-console docs (R, Python, DuckDB in one process; persistent sessions; OS sandbox; default read_only policy; development preview), Posit announcement (2026-12-04), and github.com/posit-dev/mcp-console MIT LICENSE. No install test."
+enrichment_notes: "Verified against docs and independent hands-on review by AI Affer (https://aiaffer.com/2026/12/posit-mcp-console-persistent-sessions-2026, 2026-12-06). GitHub live check 2026-12-25: 91 stars, last commit 2026-12-23, MIT. R/Python/DuckDB share one persistent session; development preview; no install test here."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ The documentation explicitly calls this a development preview and warns that int
 
 ## Buzz & Reception
 
-Posit announced MCP Console on 2026-12-04 as an open-source project and its docs mark it as a development preview. No independent security review or benchmark was performed; treat sandbox configuration and readable-file scope as the first things to verify.
+
+AI Affer installed MCP Console 0.4.0 on Ubuntu 24.04 on 2026-12-06 and ran persistent R, Python and SQL test cells, confirming its development-preview status. Posit's docs and announcement remain the official source; this entry adds the independent review and no install test was run here.
+

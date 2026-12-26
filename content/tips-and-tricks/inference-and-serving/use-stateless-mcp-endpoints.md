@@ -1,24 +1,37 @@
 ---
-id: "use-stateless-mcp-endpoints"
-title: "Use Stateless MCP Endpoints Where the Spec Allows It"
-category: "agent-reliability"
-tags: ["mcp", "agents", "serverless", "docker"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "4 hours"
+id: use-stateless-mcp-endpoints
+title: Use Stateless MCP Endpoints Where the Spec Allows It
+category: agent-reliability
+tags:
+  - mcp
+  - agents
+  - serverless
+  - docker
+difficulty: intermediate
+impact: medium
+time_to_implement: 4 hours
 phase: inference-and-serving
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["mcp-servers", "deployment"]
-gotchas: ["Some tools need server-side session state, long-running tasks, or resumable streams that a stateless request flow cannot provide", "Client support for newer MCP transport details varies, so test the clients your users run", "A read-only SQL tool still needs a read-only database role and server-side limits; an instruction cannot make a write-capable connection safe"]
-source_url: "https://simonwillison.net/2026/Jul/31/stateless-mcp"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - mcp-servers
+  - deployment
+gotchas:
+  - Some tools need server-side session state, long-running tasks, or resumable streams that a stateless request flow cannot provide
+  - Client support for newer MCP transport details varies, so test the clients your users run
+  - A read-only SQL tool still needs a read-only database role and server-side limits; an instruction cannot make a write-capable connection safe
+source_url: https://simonwillison.net/2026/Jul/31/stateless-mcp/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ Choose tools that do not depend on prior calls and expose them over the stateles
 ## Verification
 
 Call the endpoint from a cold client with no session initialization and confirm the result. Run a horizontal scaling test across replicas. Try a write statement through a read-only tool and confirm rejection. Inspect auth and rate-limit logs.
-Source: https://simonwillison.net/2026/Jul/31/stateless-mcp
+Source: https://simonwillison.net/2026/Jul/31/stateless-mcp/

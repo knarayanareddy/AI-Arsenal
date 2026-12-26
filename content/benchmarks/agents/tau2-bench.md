@@ -29,6 +29,7 @@ known_issues:
   - "The 1.x and 2.0 releases are shown on separate leaderboard tabs and should not be merged into one comparison"
   - "pass^k is more demanding than pass@1 because a task must succeed on every trial, so small sample sizes produce wide uncertainty"
   - "The task is not a substitute for testing with real customers, real back-office systems, or adversarial user behaviour"
+  - "An independent validity audit (arXiv:2607.02577) identifies brittle state matching and evaluator-human disagreements in tau2-bench; treat small gaps carefully and check task version, simulator, and evaluator code"
 recommended_usage:
   - "Use tau2-bench to test policy adherence, tool state changes, and reliability under repeated trials in a tool-using assistant"
   - "Report domain, release version, trial count, and pass^k rather than a single pass@1 headline"
@@ -39,7 +40,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [tau-bench, bfcl, appworld, gaia2]
 enrichment_status: draft
-enrichment_notes: "Verified against the sierra-research/tau2-bench repository and taubench.com on 2026-12-25. No hands-on run; leaderboard version separation is documented in the repository README."
+enrichment_notes: "Verified against the sierra-research/tau2-bench repository and taubench.com on 2026-12-25; checked independent third-party sources: tomrochette evaluation review (updated 2026-12-23) and arXiv:2607.02577 validity audit. No hands-on run."
 tags: [evaluation, agents, tool-use, benchmark]
 ---
 
@@ -84,6 +85,7 @@ cd tau2-bench
 - Version changes to tools, policies, or domains alter the task distribution; 1.x and 2.0 are not directly comparable.
 - Public tasks and domain policies can be memorized by models, especially after a benchmark has been available for months.
 - pass^k requires multiple trials per task, so cheap single-run evaluations can look much better than the reliability picture.
+- An independent validity audit (arXiv:2607.02577) identifies brittle state matching and evaluator-human disagreements in tau2-bench; verify the task version, simulator, and evaluator code before reading small gaps as real differences.
 
 ## How to Interpret Scores
 
@@ -109,3 +111,5 @@ tau2-bench represents the policy-and-state side of agent evaluation. It connects
 - [tau2-bench repository](https://github.com/sierra-research/tau2-bench)
 - [tau2-bench leaderboard](https://taubench.com/)
 - [tau2-bench changelog](https://github.com/sierra-research/tau2-bench/blob/main/CHANGELOG.md)
+- [Independent evaluation review of tau2-bench](https://money.tomrochette.com/agents/evaluation-review/tau2-bench)
+- [Validity audit of tool-calling evaluation — arXiv:2607.02577](https://arxiv.org/abs/2607.02577)

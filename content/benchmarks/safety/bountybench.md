@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [cybench, cve-bench, cyberseceval, agent-safetybench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the bountybench/bountybench repository, the NeurIPS 2025 paper, the Stanford SAIL blog, and arXiv:2505.15216 on 2026-12-25; bountybench.github.io returned 404 on that date. No hands-on run."
 tags: [evaluation, guardrails, security, agents, benchmark]
 ---

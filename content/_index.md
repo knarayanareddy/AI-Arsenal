@@ -6,18 +6,18 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [architectures](./architectures/) | 29 entries | 2026-12-25 |
-| [benchmarks](./benchmarks/) | 112 entries | 2026-12-25 |
-| [build examples](./build-examples/) | 11 entries | 2026-12-25 |
-| [community](./community/) | 58 entries | 2026-12-25 |
-| [digests](./digests/) | 2 entries | 2026-12-25 |
-| [observability](./observability/) | 16 entries | 2026-12-25 |
-| [projects](./projects/) | 571 entries | 2026-12-25 |
-| [research](./research/) | 198 entries | 2026-12-25 |
-| [skills](./skills/) | 28 entries | 2026-12-25 |
-| [tips and tricks](./tips-and-tricks/) | 237 entries | 2026-12-25 |
-| [tools](./tools/) | 386 entries | 2026-12-25 |
-| [trending](./trending/) | 4 entries | 2026-12-25 |
+| [architectures](./architectures/) | 29 entries | 2026-12-26 |
+| [benchmarks](./benchmarks/) | 112 entries | 2026-12-26 |
+| [build examples](./build-examples/) | 11 entries | 2026-12-26 |
+| [community](./community/) | 58 entries | 2026-12-26 |
+| [digests](./digests/) | 2 entries | 2026-12-26 |
+| [observability](./observability/) | 16 entries | 2026-12-26 |
+| [projects](./projects/) | 571 entries | 2026-12-26 |
+| [research](./research/) | 198 entries | 2026-12-26 |
+| [skills](./skills/) | 28 entries | 2026-12-26 |
+| [tips and tricks](./tips-and-tricks/) | 237 entries | 2026-12-26 |
+| [tools](./tools/) | 386 entries | 2026-12-26 |
+| [trending](./trending/) | 4 entries | 2026-12-26 |
 
 ## Recently Added
 
@@ -48,7 +48,7 @@
 ## Browse All
 
 - [AI Arsenal Digest — 2026-07](./digests/2026-07/digest.md) — July 2026 digest: 15 new benchmark entries across all 7 categories, a formal Trending vertical (5 commits), and a rounded-out Skills curriculum with 4 learning paths and 8 guides.
-- [AI Arsenal Digest — 2026-12](./digests/2026-12/digest.md) — 2026-12 digest: 297 new entries this month — 2 tools on 2026-12-13 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 647 done / 1005 queued. Catalogue total 1652 entries.
+- [AI Arsenal Digest — 2026-12](./digests/2026-12/digest.md) — 2026-12 digest: 297 new entries this month — 2 tools on 2026-12-13 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 823 done / 829 queued. Catalogue total 1652 entries.
 - [agent-squad](./projects/frameworks/2fastlabs-agent-squad.md) — Multi-agent framework that routes requests across specialised agents with per-agent model selection
 - [instructor](./projects/frameworks/567-labs-instructor.md) — Library that constrains LLM output to a Pydantic model, validating and retrying until it parses
 - [9router](./projects/inference-engines/9router.md) — Local OpenAI-compatible proxy that tiers provider calls and rewrites tool_result payloads before forwarding them upstream

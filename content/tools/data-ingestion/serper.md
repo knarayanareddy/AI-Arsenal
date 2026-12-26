@@ -32,7 +32,7 @@ best_when: ["Your agent needs Google-style search results, news, maps or shoppin
 avoid_when: ["You need an independent search index or guaranteed long-term access to Google results, because Serper is a third-party SERP API whose upstream is Google.","You need full page interaction or clean extracted content, since Serper returns search-engine result data rather than browser automation or deep crawling."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: serper.dev landing page (2,500 free queries without a credit card; search, images, news, maps, places, videos and shopping endpoints; 1-2 second response claim). Paid tier prices were not visible on the fetched page and are not stated here."
+enrichment_notes: "Verified against serper.dev and independent XPDay benchmark (20/20 first-try, 1.79s median, $1/1k; https://xpday.org/research/best-serp-api-google-serp-apis-tested, 2026-12-12). 2,500 free queries; Google search, images, news, maps, places, videos, shopping endpoints. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ Serper is a third-party layer over Google results, so it depends on Google's ava
 
 ## Buzz & Reception
 
-Serper publishes free query terms and product endpoints on its landing page. This review did not verify paid plan prices or run a search-quality benchmark; evaluate result consistency and terms for your use case.
+
+XPDay's December 2026 test of 12 Google SERP APIs found Serper completed 20 of 20 first-try requests with a 1.79s median at $1 per 1,000 searches. Serper's site documents the free tier and endpoints; no hands-on test was run for this entry.
+

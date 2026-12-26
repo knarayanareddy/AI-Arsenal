@@ -40,7 +40,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (49,167), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Role, deployment, database, and release claims come from the README; no classroom deployment was run."
+enrichment_notes: "Verified against official GitHub repository/docs and Caixin report on OpenMAIC (https://www.caixin.com/2026-04-03/102430399.html, 2026-04-03) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

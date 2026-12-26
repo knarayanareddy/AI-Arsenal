@@ -32,9 +32,13 @@ best_when: ["You need to turn business PDFs into structured JSON for extraction,
 avoid_when: ["You need a free open-source parser that runs entirely inside your infrastructure, because Extend is a hosted commercial API.","Your documents are simple text PDFs where a lightweight parser or open-source tool is accurate enough at lower cost."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: extend.ai/pricing (10k free credits/$100, Parse light $2/1k pages, performance $10/1k, auto mode $2-$10/1k pages, Extract light $7/1k and performance $30/1k, Split/Classify rates; custom Growth/Enterprise) and docs.extend.ai. No document test."
+enrichment_notes: "Verified against extend.ai/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=45529628 (2025-10-09). 10k free credits/$100; Parse light $2/1k pages, performance $10/1k; Extract light $7/1k, performance $30/1k. No document test here."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=45529628
+    date: "2025-10-09"
+    description: "Launch HN discussion of Extend document AI (61 points, 33 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ Extend is a proprietary hosted service with no self-hosted deployment documented
 
 ## Buzz & Reception
 
-Extend publishes per-page endpoint pricing and free credit terms. This review used public pages only; no accuracy benchmark was run. Test on your own document mix before committing to volume contracts.
+
+Extend launched on Hacker News on 2025-10-09; the thread drew 61 points and 33 comments about turning messy documents into structured data. Pricing and API details come from Extend's official pages, and no hands-on document test was run for this entry.
+

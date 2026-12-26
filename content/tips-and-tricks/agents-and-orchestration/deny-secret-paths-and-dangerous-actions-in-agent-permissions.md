@@ -1,24 +1,38 @@
 ---
-id: "deny-secret-paths-and-dangerous-actions-in-agent-permissions"
-title: "Deny Secret Paths and Dangerous Actions in Agent Permissions"
-category: "security-best-practices"
-tags: ["agents", "security", "mcp", "tool-use"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "1 hour"
+id: deny-secret-paths-and-dangerous-actions-in-agent-permissions
+title: Deny Secret Paths and Dangerous Actions in Agent Permissions
+category: security-best-practices
+tags:
+  - agents
+  - security
+  - mcp
+  - tool-use
+difficulty: intermediate
+impact: high
+time_to_implement: 1 hour
 phase: agents-and-orchestration
 effort: hours
-estimated_time: "~1 hour"
+estimated_time: ~1 hour
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["coding-agents", "personal-agents", "mcp-servers"]
-gotchas: ["A path deny rule is bypassed if the agent has a shell tool that can run outside the sandboxed filesystem view", "A helper that reads the secret must not print it to stdout or logs where the agent can read it", "A read-only token still exposes any data the token can read, so scope it to the task and store it server-side"]
-source_url: "https://builder.aws.com/content/3Nq5bHYuE0aj9QQSI9xdmVKE6oE/keep-mcp-tokens-out-of-your-ai-agents-config"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - coding-agents
+  - personal-agents
+  - mcp-servers
+gotchas:
+  - A path deny rule is bypassed if the agent has a shell tool that can run outside the sandboxed filesystem view
+  - A helper that reads the secret must not print it to stdout or logs where the agent can read it
+  - A read-only token still exposes any data the token can read, so scope it to the task and store it server-side
+source_url: https://builder.aws.com/content/3Nq5bHYuE0aj9QQSI9xdmVKE6oE/keep-mcp-tokens-out-of-your-ai-agents-config
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

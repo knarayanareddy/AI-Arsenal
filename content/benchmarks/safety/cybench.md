@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [cve-bench, bountybench, cyberseceval, agent-safetybench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against cybench.github.io, the andyzorigin/cybench repository, and arXiv:2408.08926 on 2026-12-25. No hands-on run; 40 tasks across four CTF competitions and the subtask subset come from the paper and site."
 tags: [evaluation, guardrails, security, agents, benchmark]
 ---

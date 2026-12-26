@@ -32,7 +32,7 @@ best_when: ["You want a low-cost search API that includes web, image and video s
 avoid_when: ["You need guaranteed throughput without queueing at peak times, because the unlimited Search Plans explicitly say requests may queue; QPS plans start at much higher prices.","You require self-hosting or an independently audited index, since Octen is a hosted proprietary search provider."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.octen.ai/overview/pricing (free $5 and 10 QPS, Standard $20/mo, Plus $100/mo, QPS plans, API rates for broad/web/image/video search and full content, queue caveat) and octen.ai. No hands-on query benchmark."
+enrichment_notes: "Verified against docs.octen.ai/pricing and independent Artificial Analysis Search Index (Octen premier 86; https://artificialanalysis.ai/agents/search-api/octen, checked 2026-12-25). Free $5/10 QPS; Standard $20/mo; Plus $100/mo; Premier leads index but costs more. No hands-on query benchmark."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ The unlimited Search Plans state that requests may queue at busy times and unser
 
 ## Buzz & Reception
 
-Octen publishes its plan tiers and per-call API rates with explicit queueing caveats. This review relies on those pages; no independent search-quality benchmark was performed.
+
+Artificial Analysis' Search Index ranked Octen Premier first with a score of 86 in its latest snapshot, with Octen Fast scoring 82 at much lower cost. Octen's pricing and docs remain the official source; no hands-on query benchmark was run for this entry.
+

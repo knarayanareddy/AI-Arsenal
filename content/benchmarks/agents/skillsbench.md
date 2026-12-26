@@ -38,7 +38,7 @@ reference_paper: "li-2026-skillsbench"
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [terminal-bench, harbor-index, gaia2]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against skillsbench.ai, the leaderboard page, the v1.1 release page, and arXiv:2602.12670 on 2026-12-25. No hands-on run; the task count and leaderboard configuration counts come from the v1.1 release note."
 tags: [evaluation, agents, orchestration, tool-use, benchmark]
 ---

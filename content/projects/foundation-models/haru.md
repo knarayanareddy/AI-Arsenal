@@ -40,7 +40,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (1,498), licence (Apache-2.0) and last commit (2026-12-07) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Full-duplex rate, architecture, checkpoint sizes, and serving claims come from the README; no audio run was performed."
+enrichment_notes: "Verified against official GitHub repository/docs and independent hands-on Haru-4B test by Forest Watch (https://forest.watch.impress.co.jp/docs/serial/usecopilotpc/2159732.html, 2026-11-26) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

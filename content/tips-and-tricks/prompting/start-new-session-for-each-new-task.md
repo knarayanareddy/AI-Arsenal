@@ -1,24 +1,37 @@
 ---
-id: "start-new-session-for-each-new-task"
-title: "Start a New Session for Each New Task"
-category: "context-window-management"
-tags: ["agents", "memory", "llm"]
-difficulty: "beginner"
-impact: "high"
-time_to_implement: "15 minutes"
+id: start-new-session-for-each-new-task
+title: Start a New Session for Each New Task
+category: context-window-management
+tags:
+  - agents
+  - memory
+  - llm
+difficulty: beginner
+impact: high
+time_to_implement: 15 minutes
 phase: prompting
 effort: minutes
-estimated_time: "~15 minutes"
+estimated_time: ~15 minutes
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["coding-agents", "chat-assistants", "long-running-sessions"]
-gotchas: ["A new session drops context, so write down the decisions, constraints, and file paths that must carry over", "Task boundaries are not always obvious; a follow-up question about the same work can stay in the session", "Starting fresh adds setup time and may require re-reading files or rerunning tests"]
-source_url: "https://claude.com/blog/using-claude-code-session-management-and-1m-context"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - coding-agents
+  - chat-assistants
+  - long-running-sessions
+gotchas:
+  - A new session drops context, so write down the decisions, constraints, and file paths that must carry over
+  - Task boundaries are not always obvious; a follow-up question about the same work can stay in the session
+  - Starting fresh adds setup time and may require re-reading files or rerunning tests
+source_url: https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ Define a task boundary for yourself or your team. At the boundary, write a short
 ## Verification
 
 Compare task success and token use on a mixed three-task workflow run in one session versus separate sessions with handoffs. Check that constraints from earlier tasks do not leak into later answers. Review the handoff notes for missing decisions.
-Source: https://claude.com/blog/using-claude-code-session-management-and-1m-context
+Source: https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context

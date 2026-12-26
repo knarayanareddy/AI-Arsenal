@@ -1,38 +1,42 @@
 ---
-id: "froger-2026-gaia2"
-title: "Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments"
+id: froger-2026-gaia2
+title: 'Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments'
 phase: evaluation-and-safety
 venue: iclr
 year: 2026
 authors:
-  - "Froger, R."
-  - "Andrews, P."
-  - "Bettini, M."
-  - "Budhiraja, A."
-  - "et al."
-arxiv_id: "2602.11964"
-arxiv_url: "https://arxiv.org/abs/2602.11964"
-pdf_url: "https://arxiv.org/pdf/2602.11964"
+  - Froger, R.
+  - Andrews, P.
+  - Bettini, M.
+  - Budhiraja, A.
+  - et al.
+arxiv_id: '2602.11964'
+arxiv_url: https://arxiv.org/abs/2602.11964
+pdf_url: https://arxiv.org/pdf/2602.11964
 code_url: null
 venue_url: null
 practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Gaia2 evaluates LLM agents in dynamic, asynchronous environments with scenarios that evolve independently of agent actions; GPT-5 high led overall at 42% pass@1, with no model dominating across capabilities."
-key_contribution: "Introduces an asynchronous agent benchmark with write-action verifiers for fine-grained action-level evaluation, building on a consumer environment and the open-source Agents Research Environments platform, and exposes trade-offs between reasoning, efficiency and robustness."
+tldr: Gaia2 evaluates LLM agents in dynamic, asynchronous environments with scenarios that evolve independently of agent actions; GPT-5 high led overall at 42% pass@1, with no model dominating across capabilities.
+key_contribution: Introduces an asynchronous agent benchmark with write-action verifiers for fine-grained action-level evaluation, building on a consumer environment and the open-source Agents Research Environments platform, and exposes trade-offs between reasoning, efficiency and robustness.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "evaluation"
-  - "benchmark"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - evaluation
+  - benchmark
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

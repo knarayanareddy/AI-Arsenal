@@ -32,9 +32,13 @@ best_when: ["An agent task can run for minutes or hours and must survive deploys
 avoid_when: ["You need a synchronous in-process agent loop inside a web request, because Trigger's task queue and deployment model add latency and infrastructure for short calls.","A managed cloud is not allowed and your team cannot operate the self-hosted stack, since the hosted service is the default path."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: trigger.dev/pricing (Free $5 credits, 20 concurrent runs, 5 members; Hobby $10; Pro $50; run invocation $0.25/10k plus compute; self-host FAQ) and GitHub repository triggerdotdev/trigger.dev. No hands-on run test."
+enrichment_notes: "Verified against trigger.dev/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=45250720 (2025-09-15). GitHub live check 2026-12-25: 17,014 stars, last commit 2026-12-16, Apache-2.0. Free $5 credits/20 concurrent runs; Hobby $10; Pro $50; run invocation $0.25/10k plus compute. No hands-on run test."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=45250720
+    date: "2025-09-15"
+    description: "Launch HN: Trigger.dev open-source AI app workflow platform (162 points, 65 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ Trigger.dev is a workflow runtime, not an agent framework; planning, prompts and
 
 ## Buzz & Reception
 
-Trigger.dev publishes self-hosting instructions and documents runs lasting more than six months for long-running agents. Pricing and limits were read from the official pricing page on 2026-12-25. No independent performance or reliability test was run.
+
+Trigger.dev's Launch HN thread drew 162 points and 65 comments on 2025-09-15 about its open-source workflow platform for AI apps. Trigger.dev's pricing and docs remain the official source; no hands-on run test was added.
+

@@ -40,7 +40,7 @@ alternatives: [agent-browser, browser-use]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (41,460), licence (Apache-2.0) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. MCP, snapshot, configuration, and CLI-comparison claims come from the README; no MCP client was connected."
+enrichment_notes: "Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=43485740 (2025-03-26; 181 points, 34 comments) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

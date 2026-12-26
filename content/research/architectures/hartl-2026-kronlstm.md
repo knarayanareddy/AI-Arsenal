@@ -1,38 +1,42 @@
 ---
-id: "hartl-2026-kronlstm"
-title: "Kronecker Delta Rule for Long Context Linear Attention"
+id: hartl-2026-kronlstm
+title: Kronecker Delta Rule for Long Context Linear Attention
 phase: architectures
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Hartl, A."
-  - "Zólyomi, L."
-  - "List, M."
-  - "Klambauer, G."
-  - "et al."
-arxiv_id: "2610.26834"
-arxiv_url: "https://arxiv.org/abs/2610.26834"
-pdf_url: "https://arxiv.org/pdf/2610.26834"
-code_url: "https://github.com/NX-AI/KronLSTM"
+  - Hartl, A.
+  - Zólyomi, L.
+  - List, M.
+  - Klambauer, G.
+  - et al.
+arxiv_id: '2610.26834'
+arxiv_url: https://arxiv.org/abs/2610.26834
+pdf_url: https://arxiv.org/pdf/2610.26834
+code_url: https://github.com/NX-AI/KronLSTM
 venue_url: null
 practical_applicability: low
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "KronLSTM adds a Kronecker Delta Rule update to xLSTM's linear attention, revising targeted associations along one matrix direction; it is competitive with DeltaNet models and strongest on long-context benchmarks."
-key_contribution: "Introduces a minimally invasive associative-memory update rule whose dynamics form a Markov chain with uniformly bounded expected memory norm, so long-context recurrent attention stays stable without extra normalisation of the memory state."
+tldr: KronLSTM adds a Kronecker Delta Rule update to xLSTM's linear attention, revising targeted associations along one matrix direction; it is competitive with DeltaNet models and strongest on long-context benchmarks.
+key_contribution: Introduces a minimally invasive associative-memory update rule whose dynamics form a Markov chain with uniformly bounded expected memory norm, so long-context recurrent attention stays stable without extra normalisation of the memory state.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "transformers"
-  - "attention"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - transformers
+  - attention
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

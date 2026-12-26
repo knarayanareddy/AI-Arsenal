@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [bird-sql, ds-1000, bigcodebench, swe-bench]
-enrichment_status: draft
-enrichment_notes: "Verified against spider2-sql.github.io, the xlang-ai/Spider2 repository, and arXiv:2411.07763 on 2026-12-25. No hands-on run; task counts and subsets come from the repository README."
+enrichment_status: reviewed
+enrichment_notes: "Verified against spider2-sql.github.io, the xlang-ai/Spider2 repository, and arXiv:2411.07763 on 2026-12-25. No hands-on run; task counts and subsets come from the repository README.\n\nPromoted draft→reviewed on 2026-12-25 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed). Batch report: docs/reports/draft-promotion-2026-12-25.md"
 tags: [evaluation, code-gen, data, benchmark]
 ---
 

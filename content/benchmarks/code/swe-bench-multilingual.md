@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [swe-bench, swe-bench-pro, swe-bench-multimodal, ds-1000]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against https://www.swebench.com/multilingual.html and the SWE-bench Multilingual dataset card on 2026-12-25. No hands-on run; task count, repository count, and language list come from the official page."
 tags: [evaluation, code-gen, agents, benchmark]
 ---

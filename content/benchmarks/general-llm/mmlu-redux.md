@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmlu, mmlu-pro, supergpqa, gpqa-diamond]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the mmlu-redux-2.0 dataset card and citation, the DeepMind gbench protocol notes, and arXiv:2406.04127 on 2026-12-25. No hands-on run; the 57-subject and 5,330 scored-row figures come from the dataset card and protocol notes."
 tags: [evaluation, llm, benchmark]
 ---

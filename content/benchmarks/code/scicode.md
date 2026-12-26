@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [ds-1000, bigcodebench, swe-bench]
-enrichment_status: draft
-enrichment_notes: "Verified against scicode-bench.github.io and its leaderboard, the SciCode GitHub repository, the Hugging Face dataset, and arXiv:2407.13168 on 2026-12-25. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified against scicode-bench.github.io and its leaderboard, the SciCode GitHub repository, the Hugging Face dataset, and arXiv:2407.13168 on 2026-12-25. No hands-on run.\n\nPromoted draft→reviewed on 2026-12-25 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed). Batch report: docs/reports/draft-promotion-2026-12-25.md"
 tags: [evaluation, code-gen, research, benchmark]
 ---
 

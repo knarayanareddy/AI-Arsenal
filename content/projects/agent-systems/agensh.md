@@ -40,7 +40,7 @@ alternatives: [claw-orchestrator, orchestrator-ao]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (2,116), licence (MIT) and last commit (2026-12-15) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Architecture, scale, and experiment claims come from the README, core README, and REPRODUCE guide; no experiment was run."
+enrichment_notes: "Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=50223759 (2026-10-24; 12 points, 1 comments) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

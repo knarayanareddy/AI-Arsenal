@@ -32,7 +32,7 @@ best_when: ["You want to fine-tune with SFT and then run reinforcement learning 
 avoid_when: ["You just need cheap model API calls, because Prime Intellect is a post-training and deployment platform rather than a simple per-token inference endpoint.","Your team lacks ML or RL engineering capacity, since collecting traces, building reward environments and evaluating runs still requires post-training expertise."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: primeintellect.ai (train with SFT and RL, hosted evaluations, observability/traces, sandboxes built on open-source Prime-RL, inference, Prime Hosted models, Prime Gateway, dedicated deployments, `uv tool install prime`) and docs.primeintellect.ai. No pricing or run test."
+enrichment_notes: "Verified against primeintellect.ai/docs and independent ClusterMAX review by SemiAnalysis (https://www.clustermax.ai/cloudreview/primeintellect, 2025-11-06). Train with SFT/RL, hosted evals, observability, Prime-RL sandboxes, inference, Prime Gateway, dedicated deployments; no pricing or run test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ The platform is commercial and pricing is not self-serve on the main product pag
 
 ## Buzz & Reception
 
-Prime Intellect presents an end-to-end post-training and deployment platform and points to open-source Prime-RL tooling. This review used public pages only; no training, evaluation or pricing test was performed.
+
+ClusterMAX by SemiAnalysis rated Prime Intellect's GPU cloud Bronze in 2025 while praising its open-source RL environments and training work. Prime Intellect's site and docs remain the official source; no pricing or hands-on run test was added for this entry.
+

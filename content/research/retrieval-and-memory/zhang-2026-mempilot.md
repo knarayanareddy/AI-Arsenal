@@ -1,38 +1,42 @@
 ---
-id: "zhang-2026-mempilot"
-title: "MemPilot: Orchestrating On-Demand Multimodal Memory Curation for LLM Agents"
+id: zhang-2026-mempilot
+title: 'MemPilot: Orchestrating On-Demand Multimodal Memory Curation for LLM Agents'
 phase: retrieval-and-memory
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Zhang, H."
-  - "Yue, H."
-  - "Long, Q."
-  - "Bao, J."
-  - "et al."
-arxiv_id: "2610.06830"
-arxiv_url: "https://arxiv.org/abs/2610.06830"
-pdf_url: "https://arxiv.org/pdf/2610.06830"
-code_url: "https://github.com/ViktorAxelsen/MemPilot"
+  - Zhang, H.
+  - Yue, H.
+  - Long, Q.
+  - Bao, J.
+  - et al.
+arxiv_id: '2610.06830'
+arxiv_url: https://arxiv.org/abs/2610.06830
+pdf_url: https://arxiv.org/pdf/2610.06830
+code_url: https://github.com/ViktorAxelsen/MemPilot
 venue_url: null
 practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "RL-trains a multi-step memory policy that chooses between query-agnostic retrieval and on-demand curation of raw multimodal history by heterogeneous LLMs/VLMs; on five multimodal agent-memory benchmarks it yields wider performance-cost-latency frontiers."
-key_contribution: "Frames memory curation as runtime control over evidence amount, curation instructions, model selection and visual access, optimized with objective-wise advantage decoupling and prefix-based marginal utility estimation across multi-step rollouts."
+tldr: RL-trains a multi-step memory policy that chooses between query-agnostic retrieval and on-demand curation of raw multimodal history by heterogeneous LLMs/VLMs; on five multimodal agent-memory benchmarks it yields wider performance-cost-latency frontiers.
+key_contribution: Frames memory curation as runtime control over evidence amount, curation instructions, model selection and visual access, optimized with objective-wise advantage decoupling and prefix-based marginal utility estimation across multi-step rollouts.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "memory"
-  - "multimodal"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - memory
+  - multimodal
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

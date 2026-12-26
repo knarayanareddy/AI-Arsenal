@@ -1,24 +1,37 @@
 ---
-id: "pin-mcp-tool-definitions-by-hash"
-title: "Pin MCP Tool Definitions by Hash and Review Changes"
-category: "security-best-practices"
-tags: ["mcp", "security", "agents", "tool-use"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: pin-mcp-tool-definitions-by-hash
+title: Pin MCP Tool Definitions by Hash and Review Changes
+category: security-best-practices
+tags:
+  - mcp
+  - security
+  - agents
+  - tool-use
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: agents-and-orchestration
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["mcp-servers", "agent-harnesses"]
-gotchas: ["A hash over the definition does not detect a server whose code changes while its schema stays the same", "Schema hashing fails on false changes unless keys and whitespace are canonicalized first", "Tool annotations such as readOnlyHint are hints from the server and cannot enforce safety"]
-source_url: "https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - mcp-servers
+  - agent-harnesses
+gotchas:
+  - A hash over the definition does not detect a server whose code changes while its schema stays the same
+  - Schema hashing fails on false changes unless keys and whitespace are canonicalized first
+  - Tool annotations such as readOnlyHint are hints from the server and cannot enforce safety
+source_url: https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

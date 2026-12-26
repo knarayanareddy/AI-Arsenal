@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [video-mme, video-mmmu, mvbench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against longvideobench.github.io, the Hugging Face dataset and leaderboard, the GitHub repository, and arXiv:2407.15754 on 2026-12-25. No hands-on run; counts come from the paper and dataset card."
 tags: [evaluation, multimodal, benchmark]
 ---

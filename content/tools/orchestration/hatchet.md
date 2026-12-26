@@ -32,9 +32,13 @@ best_when: ["You need durable task retries, concurrency controls and event-drive
 avoid_when: ["You need agent planning, prompt management or LLM tracing out of the box, because Hatchet is a task and workflow engine below that layer.","Your workload is a single lightweight cron job, where a scheduler and a small worker are easier than operating a workflow engine."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: hatchet.run/pricing (open source MIT, 1M runs and 1M events free monthly, overage $30/M runs and $5/M events, volume plans from $425/mo, self-hosted/BYOC) and GitHub hatchet-dev/hatchet. No hands-on benchmark."
+enrichment_notes: "Verified against hatchet.run/pricing and HN Show HN discussion https://news.ycombinator.com/item?id=39643136 (2024-03-08). GitHub live check 2026-12-25: 8,502 stars, last commit 2026-12-24, MIT. 1M runs and 1M events free monthly; overage $30/M runs and $5/M events; self-hosted/BYOC. No hands-on benchmark."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=39643136
+    date: "2024-03-08"
+    description: "Show HN: Hatchet open-source distributed task queue (578 points, 189 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ Hatchet is workflow infrastructure, so you still design task boundaries, idempot
 
 ## Buzz & Reception
 
-Hatchet publishes self-hosting guidance, SDKs and explicit run/event pricing. No independent load test was run for this review. Validate queue throughput, database sizing and retry behavior with your production-like workloads.
+
+Hatchet's Show HN thread drew 578 points and 189 comments on 2024-03-08 about its open-source distributed task queue. Hatchet's pricing page and repository remain the official source; no hands-on benchmark was added.
+

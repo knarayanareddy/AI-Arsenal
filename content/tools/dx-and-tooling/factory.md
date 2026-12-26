@@ -32,7 +32,7 @@ best_when: ["You want to delegate tasks to coding agents across a terminal, desk
 avoid_when: ["You require a local-only or open-source agent with no vendor service, because Factory is a proprietary platform with hosted and cloud components.","Your usage is occasional and BYOK free-tier rate limits would block you, since heavy use requires Pro or higher plans and prepaid extra usage."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.factory.ai (Factory App, Droid CLI, Web/Mobile, Droid SDK, Workstreams orchestrator with parallel agents, enterprise rollout) and docs.factory.ai/pricing + factory.com/pricing (Free BYOK, Pro $20, Plus $100, Max $200, Teams $60 + $40/seat, rolling rate limits, Droid Core)."
+enrichment_notes: "Verified against docs.factory.ai/pricing and independent hands-on review by nlsmdn (https://www.nlsmdn.com/posts/2026/i-tried-factory-droid-so-you-dont-have-to, 2026-11-12). Free BYOK; Pro $20, Plus $100, Max $200; Teams $60 + $40/seat; Droid CLI, SDK, Workstreams. No hands-on test here."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ Factory is proprietary and hosted; source and control over the agent loop are li
 
 ## Buzz & Reception
 
-Factory publishes plan prices, rate-limit behavior and SDK documentation. This review used official pages only; no hands-on agent run was performed. Evaluate code-context handling and plan limits against your repository size.
+
+nlsmdn published a hands-on Factory Droid trial on 2026-11-12, finding it useful for non-frontier models while reporting dropped subagent results and usage limits. Factory's docs and pricing remain the official source; no hands-on test was run for this entry.
+

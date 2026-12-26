@@ -1,38 +1,42 @@
 ---
-id: "li-2026-generative-renderers"
-title: "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond"
+id: li-2026-generative-renderers
+title: 'Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond'
 phase: surveys
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Li, X."
-  - "Zhang, L."
-  - "Sun, T."
-  - "Luo, S."
-  - "et al."
-arxiv_id: "2612.02428"
-arxiv_url: "https://arxiv.org/abs/2612.02428"
-pdf_url: "https://arxiv.org/pdf/2612.02428"
-code_url: "https://github.com/GenRender-Hub/Awesome-Generative-Renderers"
+  - Li, X.
+  - Zhang, L.
+  - Sun, T.
+  - Luo, S.
+  - et al.
+arxiv_id: '2612.02428'
+arxiv_url: https://arxiv.org/abs/2612.02428
+pdf_url: https://arxiv.org/pdf/2612.02428
+code_url: https://github.com/GenRender-Hub/Awesome-Generative-Renderers
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: true
-tldr: "Surveys video models as generative renderers that fill in visual detail around external specifications; synthesises over 340 works and compares 72 systems across a four-tier ladder from text prompts to externally constructed structure and streaming state."
-key_contribution: "Frames video generation as moving from open-ended content invention toward faithful conditional rendering, introduces a specification ladder for external inputs and analyses interfaces, proxy interpretation, training, streaming, adherence evaluation and when end-to-end generation might return."
+tldr: Surveys video models as generative renderers that fill in visual detail around external specifications; synthesises over 340 works and compares 72 systems across a four-tier ladder from text prompts to externally constructed structure and streaming state.
+key_contribution: Frames video generation as moving from open-ended content invention toward faithful conditional rendering, introduces a specification ladder for external inputs and analyses interfaces, proxy interpretation, training, streaming, adherence evaluation and when end-to-end generation might return.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "multimodal"
-  - "vision"
-  - "research"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - multimodal
+  - vision
+  - research
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

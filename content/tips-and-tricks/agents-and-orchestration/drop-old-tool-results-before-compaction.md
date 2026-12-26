@@ -1,24 +1,38 @@
 ---
-id: "drop-old-tool-results-before-compaction"
-title: "Drop Old Tool Results Before Compacting the Full Transcript"
-category: "context-window-management"
-tags: ["agents", "memory", "efficiency", "llm"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: drop-old-tool-results-before-compaction
+title: Drop Old Tool Results Before Compacting the Full Transcript
+category: context-window-management
+tags:
+  - agents
+  - memory
+  - efficiency
+  - llm
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: agents-and-orchestration
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["agent-harnesses", "anthropic-api", "context-management"]
-gotchas: ["Cleared tool results are no longer available for replay or audit unless you copy them to a separate store first", "Clearing tool inputs removes the call parameters as well, which can make a trace hard to interpret", "A summary or deletion can change the prompt prefix and lower prompt-cache hit rate"]
-source_url: "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - agent-harnesses
+  - anthropic-api
+  - context-management
+gotchas:
+  - Cleared tool results are no longer available for replay or audit unless you copy them to a separate store first
+  - Clearing tool inputs removes the call parameters as well, which can make a trace hard to interpret
+  - A summary or deletion can change the prompt prefix and lower prompt-cache hit rate
+source_url: https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

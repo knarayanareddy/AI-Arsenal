@@ -1,25 +1,39 @@
 ---
-id: "screen-models-with-zero-rollout-trajectory-scoring"
-title: "Rank Agent Models With Zero-Rollout Trajectory Scoring Before Live Evals"
-category: "cost-reduction"
-tags: ["evaluation", "agents", "efficiency", "llm"]
-difficulty: "advanced"
-impact: "medium"
-time_to_implement: "1 day"
+id: screen-models-with-zero-rollout-trajectory-scoring
+title: Rank Agent Models With Zero-Rollout Trajectory Scoring Before Live Evals
+category: cost-reduction
+tags:
+  - evaluation
+  - agents
+  - efficiency
+  - llm
+difficulty: advanced
+impact: medium
+time_to_implement: 1 day
 phase: evaluation
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["model-selection", "agent-evals"]
-gotchas: ["The method needs verified teacher trajectories for each capability you want to score; it does not replace live rollouts on brand-new task types", "Offline ranking predicts relative capability, not absolute production success or cost", "Base models need unadapted scoring; applying instruction-tuned assumptions can misrank checkpoints"]
-metrics: ["Recovered the exact rollout ranking of seven instruction-tuned models with macro Spearman rho 0.975 at over 30x lower evaluation compute in the 2026 CATS study"]
-source_url: "https://arxiv.org/abs/2612.11019"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - model-selection
+  - agent-evals
+gotchas:
+  - The method needs verified teacher trajectories for each capability you want to score; it does not replace live rollouts on brand-new task types
+  - Offline ranking predicts relative capability, not absolute production success or cost
+  - Base models need unadapted scoring; applying instruction-tuned assumptions can misrank checkpoints
+metrics:
+  - Recovered the exact rollout ranking of seven instruction-tuned models with macro Spearman rho 0.975 at over 30x lower evaluation compute in the 2026 CATS study
+source_url: https://arxiv.org/abs/2612.11019
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

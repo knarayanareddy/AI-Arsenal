@@ -32,9 +32,13 @@ best_when: ["You want an agentic terminal plus hosted cloud sandboxes for runnin
 avoid_when: ["You need a free local terminal with no per-agent-hour platform fee, because Warp Factories bill agent runtime and infrastructure as usage.","You require self-hosted workers and custom model routing from the start, since those controls are reserved for higher or enterprise tiers."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: warp.dev/pricing (Start $0/mo + usage up to 10 seats, $3.50/agent hour, inference at API rates, passthrough compute, Scale/Enterprise features, BYO keys and self-host workers on Enterprise) and docs.warp.dev. No hands-on run."
+enrichment_notes: "Verified against warp.dev/pricing/docs and HN Show HN discussion https://news.ycombinator.com/item?id=30921231 (2022-04-05). Start $0/mo up to 10 seats, $3.50/agent hour, inference at API rates; Scale/Enterprise features; BYO keys. No hands-on run."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=30921231
+    date: "2022-04-05"
+    description: "Show HN: Warp, a Rust-based terminal (946 points, 726 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ Warp is proprietary and hosted by default; self-hosted workers and full custom r
 
 ## Buzz & Reception
 
-Warp publishes detailed usage pricing for agent hours, inference and compute. This review used the pricing page and docs only; no benchmark or trial run was performed. Model your expected parallel-agent hours before adopting.
+
+Warp's Show HN launch thread drew 946 points and 726 comments on 2022-04-05, making it one of the most-discussed developer terminal launches. Warp's pricing and docs remain the official source for current plans; no hands-on run was added.
+

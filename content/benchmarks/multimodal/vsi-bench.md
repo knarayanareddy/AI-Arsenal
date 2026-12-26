@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [video-mme, video-mmmu, mvbench, longvideobench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the VSI-Bench Hugging Face dataset card, the project page, the GitHub repository, and arXiv:2412.14171 on 2026-12-25. No hands-on run; the 288-video and 5,000-plus QA counts come from the paper and dataset card."
 tags: [evaluation, multimodal, reasoning, benchmark]
 ---

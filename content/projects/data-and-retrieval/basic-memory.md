@@ -40,7 +40,7 @@ alternatives: [claude-mem, openviking]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (5,093), licence (AGPL-3.0) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Markdown storage, MCP, cloud, and teams claims come from the README; no MCP client was connected."
+enrichment_notes: "Verified against official GitHub repository/docs and independent Basic Memory MCP review (https://sharedbrain.fyi/articles/review-basic-memory-mcp, 2026-12-10) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

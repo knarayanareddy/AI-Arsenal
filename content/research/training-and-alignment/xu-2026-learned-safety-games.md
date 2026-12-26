@@ -1,38 +1,42 @@
 ---
-id: "xu-2026-learned-safety-games"
-title: "Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games"
+id: xu-2026-learned-safety-games
+title: Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games
 phase: training-and-alignment
-venue: arxiv-preprint
+venue: other
 year: 2026
 authors:
-  - "Xu, R."
-  - "Dai, S."
-  - "Qiu, X."
-  - "Xu, C."
-  - "et al."
-arxiv_id: "2612.23339"
-arxiv_url: "https://arxiv.org/abs/2612.23339"
-pdf_url: "https://arxiv.org/pdf/2612.23339"
+  - Xu, R.
+  - Dai, S.
+  - Qiu, X.
+  - Xu, C.
+  - et al.
+arxiv_id: '2612.23339'
+arxiv_url: https://arxiv.org/abs/2612.23339
+pdf_url: https://arxiv.org/pdf/2612.23339
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Formulates tool-call enforcement as a two-player safety game and learns shields with self-play and MCTS; on AgentDojo with a live open-weight agent, attack success fell from 24.2% to 0.0%, with about 230 microsecond inference per decision."
-key_contribution: "Learns scalable runtime intervention policies for tool-using agents without exact state-space model checking, and shows specification-free policies can generalise to unseen attacks with a protection-versus-utility trade-off."
+tldr: Formulates tool-call enforcement as a two-player safety game and learns shields with self-play and MCTS; on AgentDojo with a live open-weight agent, attack success fell from 24.2% to 0.0%, with about 230 microsecond inference per decision.
+key_contribution: Learns scalable runtime intervention policies for tool-using agents without exact state-space model checking, and shows specification-free policies can generalise to unseen attacks with a protection-versus-utility trade-off.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "security"
-  - "alignment"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - security
+  - alignment
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview
@@ -77,5 +81,5 @@ This entry sits in training-and-alignment and connects directly to evaluation-an
 ## Resources
 
 - [Paper (PDF)](https://arxiv.org/pdf/2612.23339)
-- [arXiv](https://arxiv.org/abs/2612.23339) — abstract and submission history checked 2026-12-25.
-- [Hugging Face Papers discussion](https://huggingface.co/papers/2612.23339)
+- [arXiv](https://arxiv.org/abs/2612.23339) — abstract and submission history checked 2026-12-25; arXiv comments note acceptance to the Agentic AI4SE Track at SANER 2027.
+- [alphaXiv](https://www.alphaxiv.org/abs/2612.23339) — third-party paper page; reachable 2026-12-25.

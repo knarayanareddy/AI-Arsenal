@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-25T21:20:31.375Z",
+    "generated_at": "2026-12-26T14:06:20.961Z",
     "total_projects": 571,
     "total_tools": 358,
     "total_papers": 194,
@@ -40,7 +40,7 @@
       "id": "2026-12",
       "type": "digest",
       "name": "AI Arsenal Digest — 2026-12",
-      "description": "2026-12 digest: 297 new entries this month — 2 tools on 2026-12-13 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 647 done / 1005 queued. Catalogue total 1652 entries.",
+      "description": "2026-12 digest: 297 new entries this month — 2 tools on 2026-12-13 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 823 done / 829 queued. Catalogue total 1652 entries.",
       "tags": [
         "trending",
         "new-arrival"
@@ -7316,7 +7316,7 @@
       "category": null,
       "maturity": "production",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "archived",
       "featured": false
     },
     {

@@ -29,10 +29,10 @@ status: "active"
 phase: "evaluation-and-observability"
 audience: ["production","prototype"]
 best_when: ["You want to analyze completed agent sessions for failure patterns and convert them into versioned evals and regression tests.","You like letting a coding agent inspect trace context and work on fixes from the same workspace through MCP."]
-avoid_when: ["You only need infrastructure-grade tracing with long retention and enterprise controls, because Latitude is focused on conversation-quality signals and credits.","You require a fully managed launch with no open-source licensing questions, as Latitude publishes an LGPL-3.0 repository and credit-based plans."]
+avoid_when: ["You only need infrastructure-grade tracing with long retention and enterprise controls, because Latitude is focused on conversation-quality signals and credits.","You want a closed-source managed-only service with no self-hosting path, because Latitude publishes an MIT-licensed repository and self-hosting is available."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: latitude.so, latitude.so/pricing (Starter free 20K credits, Pro $99/mo 100K credits, Enterprise), docs.latitude.so and github.com/latitude-dev/latitude-llm LICENSE (LGPL-3.0). No hands-on trace test."
+enrichment_notes: "Sources checked 2026-12-25: latitude.so/pricing/docs (Starter free 20K credits, Pro $99/mo 100K credits, Enterprise) and the repository LICENSE at https://github.com/latitude-dev/latitude-llm (MIT). GitHub metadata checked 2026-12-25: 4,779 stars, last commit 2026-12-16. No hands-on trace test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -76,7 +76,7 @@ Create a Latitude workspace and project, then instrument one agent using the doc
 
 ## Limitations / When NOT to Use
 
-Pricing is credit-based, and a heavy trace or analysis workload can consume the monthly allowance quickly; extra credits are sold separately. The platform is younger than established APM and tracing vendors, so evaluate its retention, export and support commitments carefully. The open-source repository is LGPL-3.0, which may require legal review before embedding or modifying the code. Latitude is centered on conversation and agent-quality signals rather than general infrastructure monitoring, and it does not replace model-provider logging or safety filters.
+Pricing is credit-based, and a heavy trace or analysis workload can consume the monthly allowance quickly; extra credits are sold separately. The platform is younger than established APM and tracing vendors, so evaluate its retention, export and support commitments carefully. The open-source repository is MIT-licensed, so embedding and modifying the code carries few license restrictions. Latitude is centered on conversation and agent-quality signals rather than general infrastructure monitoring, and it does not replace model-provider logging or safety filters.
 
 ## Integration Patterns
 
@@ -93,4 +93,4 @@ Pricing is credit-based, and a heavy trace or analysis workload can consume the 
 
 ## Buzz & Reception
 
-Latitude publishes a free starter tier, paid credit plans and an LGPL-3.0 repository. This review uses official pages and the repository license only. No independent benchmark or production deployment was verified.
+Latitude publishes a free starter tier, paid credit plans and an MIT-licensed repository. This review uses official pages and the repository license only. No independent benchmark or production deployment was verified.

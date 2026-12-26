@@ -32,7 +32,7 @@ best_when: ["Your services already send APM traces, logs and infrastructure metr
 avoid_when: ["You want an open-source or self-hosted tracing stack, because LLM Observability is a hosted Datadog module.","Your budget cannot absorb usage-based observability pricing or you only need a lightweight trace viewer for a small prototype."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: Datadog LLM Observability product page and docs.datadoghq.com/llm_observability (tracing, evaluation, monitoring, annotation queues, APM/log correlation), plus Datadog pricing page for paid add-on/trial framing."
+enrichment_notes: "Verified against Datadog docs and independent Eval Teardown review (https://evalteardown.com/posts/scoring-datadog-llm-observability-against-an-eval-rubric-it-was-never-designed-t, 2026-11-28). Tracing, evaluation, monitoring, annotation queues, APM/log correlation; strong traces/judges but agent correctness still needs auditing. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ The module is a paid add-on with usage-based pricing that is not fully published
 
 ## Buzz & Reception
 
-Datadog documents LLM Observability as a product within its observability platform. Pricing is usage-based and not fully public in the docs, so this review records only the paid add-on and free-trial framing. No independent benchmark was run.
+
+Eval Teardown's 2026 review found Datadog's tracing and judges strong while arguing that agent correctness still needs auditing beyond the product's built-in evaluations. Datadog's docs and pricing page remain the official source; no hands-on test was run for this entry.
+

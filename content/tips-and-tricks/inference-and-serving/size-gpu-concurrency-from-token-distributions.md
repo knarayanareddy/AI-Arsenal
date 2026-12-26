@@ -1,24 +1,38 @@
 ---
-id: "size-gpu-concurrency-from-token-distributions"
-title: "Measure Live Prompt and Output Token Distributions Before Sizing Concurrency"
-category: "inference-optimization"
-tags: ["inference", "efficiency", "llm", "quantization"]
-difficulty: "advanced"
-impact: "high"
-time_to_implement: "1 day"
+id: size-gpu-concurrency-from-token-distributions
+title: Measure Live Prompt and Output Token Distributions Before Sizing Concurrency
+category: inference-optimization
+tags:
+  - inference
+  - efficiency
+  - llm
+  - quantization
+difficulty: advanced
+impact: high
+time_to_implement: 1 day
 phase: inference-and-serving
 effort: day
-estimated_time: "~1 day"
+estimated_time: ~1 day
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["gpu-capacity", "llm-serving", "capacity-planning"]
-gotchas: ["Parameter count divided by GPU memory estimates weights only; it says little about KV cache, queueing, or long-context concurrency", "Sizing at the advertised maximum context or at the mean request length both misestimate real concurrency", "A simulation is useful only after you validate it against observed KV usage and preemption counts"]
-source_url: "https://stanleycyang.com/writing/gpu-capacity-planner-llm-inference"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - gpu-capacity
+  - llm-serving
+  - capacity-planning
+gotchas:
+  - Parameter count divided by GPU memory estimates weights only; it says little about KV cache, queueing, or long-context concurrency
+  - Sizing at the advertised maximum context or at the mean request length both misestimate real concurrency
+  - A simulation is useful only after you validate it against observed KV usage and preemption counts
+source_url: https://stanleycyang.com/writing/gpu-capacity-planner-llm-inference
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

@@ -32,9 +32,13 @@ best_when: ["You want a fast native editor that can run external coding agents s
 avoid_when: ["You need a full managed coding-agent platform with cloud task orchestration out of the box, because Zed is primarily an editor that integrates agents through protocols.","You require bundled AI credits on every seat, since Business plans do not include a fixed credit allotment and AI usage is billed separately."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: zed.dev/pricing (Personal $0, Pro $10/mo with $5 tokens and unlimited edit predictions, Business $30/seat/mo with no bundled credits, org AI policies, data governance, RBAC) and zed.dev/docs, github.com/zed-industries/zed. No hands-on editor test."
+enrichment_notes: "Verified against zed.dev/pricing/docs and HN discussion of Zed 1.0 https://news.ycombinator.com/item?id=47949027 (2026-04-29). GitHub live check 2026-12-25: 97,628 stars, last commit 2026-12-25, GPL-3.0. Personal $0, Pro $10/mo with $5 tokens, Business $30/seat/mo. No hands-on editor test."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=47949027
+    date: "2026-04-29"
+    description: "HN discussion of Zed 1.0 release (2,153 points, 690 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ Zed is an editor, not a cloud agent orchestration platform; long-running remote 
 
 ## Buzz & Reception
 
-Zed publishes pricing, collaboration features and an open repository. This review used official pages only; no editor benchmark or agent run was performed. Check current agent integrations and plan limits in the docs.
+
+Zed 1.0's Hacker News thread drew 2,153 points and 690 comments on 2026-04-29, with discussion of performance, AI features and the GPL-3.0 release. Zed's pricing and docs remain the official source for plan details; no hands-on editor test was added.
+

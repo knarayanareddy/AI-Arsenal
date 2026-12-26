@@ -40,7 +40,7 @@ alternatives: [decepticon]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (52,590), licence (AGPL-3.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Planner/worker, graph, evidence, and control claims come from the README; no security test was run."
+enrichment_notes: "Verified against official GitHub repository/docs, Hacker News thread https://news.ycombinator.com/item?id=50846892 (2026-12-11; 220 points, 82 comments), and independent RCE analysis of ARTEX (https://baldur.dk/blog/artex-go-hack-yourself/, 2026-11-30) on 2026-12-25; no hands-on run."
 added_date: "2026-12-25"
 last_reviewed: "2026-12-25"
 added_by: repo-maintainer

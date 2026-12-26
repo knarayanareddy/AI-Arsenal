@@ -32,9 +32,13 @@ best_when: ["You need a ready-made scraper for a specific site and would rather 
 avoid_when: ["You need a single general-purpose crawler with deterministic output and no marketplace dependency, because Apify's value is its catalog of hosted Actors.","You cannot accept variable compute and proxy charges, since Actor runtime, memory and residential proxies are billed in addition to plan fees."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: apify.com/pricing (Free plan $5 usage/mo no card; Creator $1/mo with $500 usage first six months; Actor memory $5/run add-on; proxies; MCP server configuration mention) and docs.apify.com. No Actor test."
+enrichment_notes: "Verified against apify.com/pricing/docs and a third-party Webtap case study linked in HN thread https://news.ycombinator.com/item?id=40464639 (2024-05-24). Free plan $5 usage/mo; Creator $1/mo with $500 usage for six months; Actor memory $5/run add-on. No Actor test."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=40464639
+    date: "2024-05-24"
+    description: "HN discussion linking Webtap case study on using Apify infrastructure for NL web scraping (11 points, 5 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ Quality and maintenance vary by Actor because many are community-published; a br
 
 ## Buzz & Reception
 
-Apify publishes plan pricing, usage add-ons and MCP configuration guidance. This review used public pages only; no Actor quality or cost test was run. Check each Actor's maintenance and run costs on your workload.
+
+A Hacker News thread from 2024-05-24 links an independent Webtap case study describing its use of Apify infrastructure for natural-language web scraping. The entry still has no hands-on Actor quality or cost test; check maintenance and run costs on your workload.
+

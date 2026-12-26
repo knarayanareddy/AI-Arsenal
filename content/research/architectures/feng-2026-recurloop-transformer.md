@@ -1,38 +1,42 @@
 ---
-id: "feng-2026-recurloop-transformer"
-title: "Recurloop Transformer: Superposition Across Depth and Tokens"
+id: feng-2026-recurloop-transformer
+title: 'Recurloop Transformer: Superposition Across Depth and Tokens'
 phase: architectures
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Feng, W."
-  - "Shen, Y."
-  - "Liu, H."
-  - "Sun, J."
-  - "et al."
-arxiv_id: "2612.03907"
-arxiv_url: "https://arxiv.org/abs/2612.03907"
-pdf_url: "https://arxiv.org/pdf/2612.03907"
+  - Feng, W.
+  - Shen, Y.
+  - Liu, H.
+  - Sun, J.
+  - et al.
+arxiv_id: '2612.03907'
+arxiv_url: https://arxiv.org/abs/2612.03907
+pdf_url: https://arxiv.org/pdf/2612.03907
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Combines vertical depth loops and horizontal cross-token loops with gated RMS-rescaled feedback and two-stream multiplexing; at matched tokens and FLOPs it reports up to 2.39x FLOP efficiency and 1.64x-1.85x H100 training speedups."
-key_contribution: "Unifies depth looping and cross-token looping in one Transformer while resolving the representation conflict between token identity and carried history through gated RMS-rescaled feedback, asymmetric two-stream multiplexing and a periodic multi-pass schedule."
+tldr: Combines vertical depth loops and horizontal cross-token loops with gated RMS-rescaled feedback and two-stream multiplexing; at matched tokens and FLOPs it reports up to 2.39x FLOP efficiency and 1.64x-1.85x H100 training speedups.
+key_contribution: Unifies depth looping and cross-token looping in one Transformer while resolving the representation conflict between token identity and carried history through gated RMS-rescaled feedback, asymmetric two-stream multiplexing and a periodic multi-pass schedule.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "transformers"
-  - "efficiency"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - transformers
+  - efficiency
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

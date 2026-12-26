@@ -1,36 +1,40 @@
 ---
-id: "saravanan-2026-rag-safety-bench"
-title: "RAG-Safety-Bench: Reliable Evaluation of Retrieval-Augmented LLM Safety"
+id: saravanan-2026-rag-safety-bench
+title: 'RAG-Safety-Bench: Reliable Evaluation of Retrieval-Augmented LLM Safety'
 phase: evaluation-and-safety
 venue: emnlp
 year: 2026
 authors:
-  - "Saravanan, A."
-  - "Fraser, K."
-arxiv_id: "2609.11758"
-arxiv_url: "https://arxiv.org/abs/2609.11758"
-pdf_url: "https://arxiv.org/pdf/2609.11758"
-code_url: null
-venue_url: "https://aclanthology.org/2026.emnlp-main.211/"
+  - Saravanan, A.
+  - Fraser, K.
+arxiv_id: '2609.11758'
+arxiv_url: https://arxiv.org/abs/2609.11758
+pdf_url: https://arxiv.org/pdf/2609.11758
+code_url: https://github.com/The-Safe-AI-Lab/RAG-Safety-Bench
+venue_url: https://aclanthology.org/2026.emnlp-main.2246/
 practical_applicability: high
-reproduction_status: no-code
+reproduction_status: code-available
 result_status: current
-has_code: false
-tldr: "Isolates how RAG affects LLM safety by comparing non-RAG, oracle-answer, related-document and random-document conditions; across five open models, baseline guardrails did not guarantee downstream safety in RAG."
-key_contribution: "Introduces RAG-Safety-Bench, which removes retriever-quality confounding and separates four retrieval conditions to measure how retrieved documents change the safety of harmful-request responses."
+has_code: true
+tldr: Isolates how RAG affects LLM safety by comparing non-RAG, oracle-answer, related-document and random-document conditions; across five open models, baseline guardrails did not guarantee downstream safety in RAG.
+key_contribution: Introduces RAG-Safety-Bench, which removes retriever-quality confounding and separates four retrieval conditions to measure how retrieved documents change the safety of harmful-request responses.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "rag"
-  - "security"
-  - "evaluation"
-  - "benchmark"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - rag
+  - security
+  - evaluation
+  - benchmark
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview
@@ -62,11 +66,11 @@ If your product combines RAG with safety filters, test safety separately in each
 
 ## Limitations & Critiques
 
-The benchmark isolates retriever effects using oracle and synthetic-style conditions, which is useful for mechanism analysis but differs from noisy real-world retrieval where top-k results mix relevant and irrelevant passages. The abstract covers five open-source LLMs and does not report the full prompt and judge protocol. No code link was listed in the arXiv metadata checked on 2026-12-25; no independent reproduction was identified.
+The benchmark isolates retriever effects using oracle and synthetic-style conditions, which is useful for mechanism analysis but differs from noisy real-world retrieval where top-k results mix relevant and irrelevant passages. The abstract covers five open-source LLMs and does not report the full prompt and judge protocol. The arXiv metadata lists no code link, but the authors' lab repository (camera-ready release with inputs, configs and scoring code) is public and was reachable on 2026-12-25; no independent reproduction was identified.
 
 ## Reproductions & Follow-up Work
 
-No independent reproduction was identified as of 2026-12-25. The arXiv record lists no code repository; reproducing the benchmark requires the harmful-request set, document conditions and judge procedure from the EMNLP 2026 paper.
+The The-Safe-AI-Lab/RAG-Safety-Bench repository publishes the camera-ready evaluation inputs, provenance manifests, generation configurations and scoring code; it was reachable on 2026-12-25. No independent third-party reproduction was identified as of 2026-12-25.
 
 ## Relation to the Arsenal
 
@@ -76,4 +80,5 @@ This evaluation-and-safety entry connects to RAG project and tool entries and to
 
 - [Paper (PDF)](https://arxiv.org/pdf/2609.11758)
 - [arXiv](https://arxiv.org/abs/2609.11758) — abstract and submission history checked 2026-12-25.
-- [Venue Proceedings](https://aclanthology.org/2026.emnlp-main.211/)
+- [Venue Proceedings](https://aclanthology.org/2026.emnlp-main.2246/)
+- [Code](https://github.com/The-Safe-AI-Lab/RAG-Safety-Bench) — authors' lab camera-ready repository linked from the paper's public record; reachable 2026-12-25.

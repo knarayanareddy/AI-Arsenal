@@ -32,9 +32,13 @@ best_when: ["You want a terminal-first coding agent where any supported model pr
 avoid_when: ["An OSI-approved license is mandatory, because Crush uses the Functional Source License 1.1 with an MIT future license rather than an open-source license today.","You need a hosted cloud agent with remote sandboxes and team orchestration, since Crush is a local TUI and ACP agent that uses providers you configure."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: charm.land/crush and github.com/charmbracelet/crush README (terminal agent, provider selection, Charm Hyper official provider, ACP editor support with Zed/JetBrains, background jobs, context/cost display, Catwalk model list) and LICENSE.md (FSL-1.1-MIT)."
+enrichment_notes: "Verified against charm.land/crush, README/LICENSE (FSL-1.1-MIT) and HN Show HN discussion https://news.ycombinator.com/item?id=44736176 (2025-07-30). GitHub live check 2026-12-25: 29,866 stars, last commit 2026-12-25. Terminal agent; ACP support; no hands-on run."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=44736176
+    date: "2025-07-30"
+    description: "HN discussion of Crush terminal coding agent (367 points, 235 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ Crush is licensed under FSL-1.1-MIT, which is source-available with a future MIT
 
 ## Buzz & Reception
 
-Charm documents Crush, its provider model and ACP integration on the project site and repository. This review did not run the agent or benchmark it; verify license terms and provider compatibility before team-wide adoption.
+
+Crush's launch thread on Hacker News drew 367 points and 235 comments on 2025-07-30, giving the terminal coding agent substantial third-party discussion. The official site, README and license remain the source for features and FSL terms; no hands-on run was added.
+

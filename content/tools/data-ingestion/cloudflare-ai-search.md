@@ -32,7 +32,7 @@ best_when: ["You need to crawl a documentation site or index D1 data and expose 
 avoid_when: ["Your retrieval needs require a self-hosted vector database, custom ranking pipelines or data sources beyond the supported connectors, because AI Search is a Cloudflare-managed product.","You expect a large free crawl allowance, since Workers Free limits crawling to 500 pages per day and instances have their own limits."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: developers.cloudflare.com/ai-search platform limits and pricing (billing began 2026-12-01; included 5M ingestion tokens, 10 GB-month storage, 1k semantic and 1k full-text queries; overage rates; instance and crawl limits). No hands-on indexing test."
+enrichment_notes: "Verified against developers.cloudflare.com/ai-search limits/pricing and independent hands-on tests by Flavio Copes (https://flaviocopes.com/cloudflare-search-for-agents, 2026-11-27). Billing began 2026-12-01; included 5M ingestion tokens, 10 GB-month storage, 1k semantic and 1k full-text queries. No indexing test here."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ Teams give up control of the indexing lifecycle: Cloudflare schedules crawls, ch
 
 ## Buzz & Reception
 
-Cloudflare documents AI Search limits, included usage and per-unit pricing. This review relies on those pages; no crawl or query benchmark was run. Confirm current billing and crawler limits for your Workers plan before indexing a large site.
+
+Flavio Copes ran live GET and QUERY tests against Cloudflare Search for Agents on 2026-11-27 and documented the Free-plan limits and quirks. Cloudflare's limits and pricing pages remain the official source for billing; this entry adds the third-party test and no hands-on indexing test was run here.
+

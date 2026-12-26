@@ -1,38 +1,42 @@
 ---
-id: "zgcm-team-2026-zgcm-1-5-27b"
-title: "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training"
+id: zgcm-team-2026-zgcm-1-5-27b
+title: 'ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training'
 phase: training-and-alignment
 venue: technical-report
 year: 2026
 authors:
-  - "ZGCM Team"
-  - "Guan, H."
-  - "He, J."
-  - "Shen, Y."
-  - "et al."
-arxiv_id: "2612.09708"
-arxiv_url: "https://arxiv.org/abs/2612.09708"
-pdf_url: "https://arxiv.org/pdf/2612.09708"
+  - ZGCM Team
+  - Guan, H.
+  - He, J.
+  - Shen, Y.
+  - et al.
+arxiv_id: '2612.09708'
+arxiv_url: https://arxiv.org/abs/2612.09708
+pdf_url: https://arxiv.org/pdf/2612.09708
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Fully open Qwen3.8-27B derivative trained with Environment-Task RSI on contamination-screened tasks; gains on in-distribution benchmarks, near GLM-5.2 on held-out ALE and OfficeQA-Pro V2, and 3.23x faster training and 3.16x faster MXFP4 inference."
-key_contribution: "Studies benchmaxxing openly: converts failures into executable tasks and environments, reports where benchmark gains transfer and where they cost user experience (longer reasoning, redundant tool calls, context exhaustion), and states that weights, data, environments and infrastructure code are released."
+tldr: Fully open Qwen3.8-27B derivative trained with Environment-Task RSI on contamination-screened tasks; gains on in-distribution benchmarks, near GLM-5.2 on held-out ALE and OfficeQA-Pro V2, and 3.23x faster training and 3.16x faster MXFP4 inference.
+key_contribution: 'Studies benchmaxxing openly: converts failures into executable tasks and environments, reports where benchmark gains transfer and where they cost user experience (longer reasoning, redundant tool calls, context exhaustion), and states that weights, data, environments and infrastructure code are released.'
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "training"
-  - "benchmark"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - training
+  - benchmark
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

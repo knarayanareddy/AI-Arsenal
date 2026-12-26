@@ -1,24 +1,38 @@
 ---
-id: "measure-p50-p95-p99-task-profiles"
-title: "Measure p50, p95, and p99 Task Profiles Before Sizing Agent Capacity"
-category: "cost-reduction"
-tags: ["agents", "inference", "efficiency", "llm"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: measure-p50-p95-p99-task-profiles
+title: Measure p50, p95, and p99 Task Profiles Before Sizing Agent Capacity
+category: cost-reduction
+tags:
+  - agents
+  - inference
+  - efficiency
+  - llm
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: cost-and-performance
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["capacity-planning", "agent-workloads", "cost-optimization"]
-gotchas: ["An average hides the long tail of tasks that cause throttling and breaches of the latency SLO", "Headroom does not remove upstream tool rate limits or quota delays that take weeks to raise", "A task mix change, such as adding a new tool loop, invalidates an old per-task profile"]
-source_url: "https://builder.aws.com/content/3LvHoy2Pq18v5rFrr42tDmsKsa8/planning-capacity-and-cost-for-agentic-ai-before-you-go-to-production"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - capacity-planning
+  - agent-workloads
+  - cost-optimization
+gotchas:
+  - An average hides the long tail of tasks that cause throttling and breaches of the latency SLO
+  - Headroom does not remove upstream tool rate limits or quota delays that take weeks to raise
+  - A task mix change, such as adding a new tool loop, invalidates an old per-task profile
+source_url: https://builder.aws.com/content/3LvHoy2Pq18v5rFrr42tDmsKsa8/planning-capacity-and-cost-for-agentic-ai-before-you-go-to-production
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

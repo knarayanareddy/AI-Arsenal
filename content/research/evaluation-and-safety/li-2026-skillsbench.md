@@ -1,38 +1,42 @@
 ---
-id: "li-2026-skillsbench"
-title: "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks"
+id: li-2026-skillsbench
+title: 'SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks'
 phase: evaluation-and-safety
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Li, X."
-  - "Liu, Y."
-  - "Chen, W."
-  - "You, B."
-  - "et al."
-arxiv_id: "2602.12670"
-arxiv_url: "https://arxiv.org/abs/2602.12670"
-pdf_url: "https://arxiv.org/pdf/2602.12670"
+  - Li, X.
+  - Liu, Y.
+  - Chen, W.
+  - You, B.
+  - et al.
+arxiv_id: '2602.12670'
+arxiv_url: https://arxiv.org/abs/2602.12670
+pdf_url: https://arxiv.org/pdf/2602.12670
 code_url: null
 venue_url: null
 practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Paired evaluation of agent skills across 87 tasks in 8 domains with deterministic verifiers; curated Skills raised average pass rate from 33.9% to 50.5%, and focused Skills with at most three modules beat larger bundles."
-key_contribution: "Establishes paired no-Skills versus curated-Skills evaluation for agent skills, with 87 tasks and deterministic verifiers across 18 model-harness configurations, and reports how skill size and model scale interact."
+tldr: Paired evaluation of agent skills across 87 tasks in 8 domains with deterministic verifiers; curated Skills raised average pass rate from 33.9% to 50.5%, and focused Skills with at most three modules beat larger bundles.
+key_contribution: Establishes paired no-Skills versus curated-Skills evaluation for agent skills, with 87 tasks and deterministic verifiers across 18 model-harness configurations, and reports how skill size and model scale interact.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "evaluation"
-  - "benchmark"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - evaluation
+  - benchmark
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

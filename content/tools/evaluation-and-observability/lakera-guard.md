@@ -32,7 +32,7 @@ best_when: ["You need agent discovery plus runtime protection for prompt attacks
 avoid_when: ["You want to evaluate or embed guardrails locally without an enterprise contract, because the docs list no self-serve pricing or self-hosted runtime.","Your only need is simple regex or schema validation, where an open-source guardrail library keeps latency and procurement overhead lower."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.lakera.ai/guard, now titled Check Point AI Agent Security (agent discovery across Bedrock/AgentCore, Google Cloud, Copilot Studio, Agentforce, n8n and Relevance AI; risk assessment mapped to OWASP and MITRE ATLAS; Guard API runtime coverage of tool calls, responses and descriptions)."
+enrichment_notes: "Verified against docs.lakera.ai/guard and third-party arXiv comparative evaluation (https://arxiv.org/html/2604.24826, 2026; Lakera Guard recall 95.3%). Check Point AI Agent Security covers agent discovery, risk assessment, Guard API runtime checks for tool calls, responses and descriptions. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -93,4 +93,6 @@ The product is enterprise-licensed through Check Point with no public self-serve
 
 ## Buzz & Reception
 
-Lakera's Guard documentation has been folded into Check Point AI Agent Security. This review used public documentation only; no trial or independent security test was performed. Confirm pricing and deployment options directly with Check Point.
+
+A third-party comparative guardrail study on arXiv reported Lakera Guard at 95.3% recall on blocked attacks and 87.3% true-negative rate on allowed prompts. Lakera's docs remain the official source for product scope; no hands-on test was run for this entry.
+

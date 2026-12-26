@@ -1,38 +1,42 @@
 ---
-id: "tu-2026-nested-moe"
-title: "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE"
+id: tu-2026-nested-moe
+title: 'Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE'
 phase: architectures
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Tu, C."
-  - "Cheng, W."
-  - "Ye, P."
-  - "Rong, Y."
-  - "et al."
-arxiv_id: "2612.37744"
-arxiv_url: "https://arxiv.org/abs/2612.37744"
-pdf_url: "https://arxiv.org/pdf/2612.37744"
-code_url: "https://github.com/Transl9/Nested-MoE"
+  - Tu, C.
+  - Cheng, W.
+  - Ye, P.
+  - Rong, Y.
+  - et al.
+arxiv_id: '2612.37744'
+arxiv_url: https://arxiv.org/abs/2612.37744
+pdf_url: https://arxiv.org/pdf/2612.37744
+code_url: https://github.com/Transl9/Nested-MoE
 venue_url: null
 practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-tldr: "Adapts one pretrained MoE into a nested family of intact-expert sub-models; at half capacity Qwen3.5-35B-A3B kept 97.1% of teacher accuracy while using 45.9% less BF16 weight memory."
-key_contribution: "Combines recalibrated backward expert ordering, which removes intact experts across memory budgets while preserving reasoning closure, with verifier-protected joint distillation that blocks gradient interference when a smaller sub-model passes verification."
+tldr: Adapts one pretrained MoE into a nested family of intact-expert sub-models; at half capacity Qwen3.5-35B-A3B kept 97.1% of teacher accuracy while using 45.9% less BF16 weight memory.
+key_contribution: Combines recalibrated backward expert ordering, which removes intact experts across memory budgets while preserving reasoning closure, with verifier-protected joint distillation that blocks gradient interference when a smaller sub-model passes verification.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "llm"
-  - "efficiency"
-  - "transformers"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - llm
+  - efficiency
+  - transformers
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

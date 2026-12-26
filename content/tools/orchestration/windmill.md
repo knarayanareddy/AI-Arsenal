@@ -32,9 +32,13 @@ best_when: ["You want to turn Python, TypeScript or Go scripts into scheduled fl
 avoid_when: ["You only need a simple cron job or one background task, because a full workflow platform and worker fleet add operational weight.","You need a visual no-code builder with no code steps, since Windmill assumes scripts and developer workflows are central."]
 version_tracked: null
 enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: windmill.dev/pricing (free open-source self-hosted unlimited executions; cloud $20/builder, $10/non-builder, compute units, worker groups and agent workers) and GitHub windmill-labs/windmill. No hands-on deployment."
+enrichment_notes: "Verified against windmill.dev/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=32400849 (2022-08-09). GitHub live check 2026-12-25: 19,255 stars, last commit 2026-12-25. Open-source self-hosted unlimited executions; cloud $20/builder, $10/non-builder; worker groups; no hands-on deployment."
 corresponding_project_entry: null
-buzz_sources: []
+buzz_sources:
+  - source: hackernews
+    url: https://news.ycombinator.com/item?id=32400849
+    date: "2022-08-09"
+    description: "Launch HN: Windmill scripts to internal apps and workflows (212 points, 79 comments)"
 ---
 
 ## Overview
@@ -93,4 +97,6 @@ Windmill is a general workflow platform, not an agent framework with built-in mo
 
 ## Buzz & Reception
 
-Windmill publishes its pricing model and an open-source repository. This review uses official docs and the pricing page only. No independent load test was run; validate worker sizing and queue behavior with your own workloads.
+
+Windmill's Launch HN thread drew 212 points and 79 comments on 2022-08-09 about turning scripts into internal apps and workflows. Windmill's pricing and docs remain the official source for current cloud and self-host details; no hands-on deployment was added.
+

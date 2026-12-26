@@ -1,24 +1,37 @@
 ---
-id: "verify-synthetic-examples-answerable-from-input"
-title: "Verify Each Synthetic Example Is Answerable From Model-Visible Input"
-category: "production-gotchas"
-tags: ["fine-tuning", "training", "data", "evaluation"]
-difficulty: "intermediate"
-impact: "high"
-time_to_implement: "4 hours"
+id: verify-synthetic-examples-answerable-from-input
+title: Verify Each Synthetic Example Is Answerable From Model-Visible Input
+category: production-gotchas
+tags:
+  - fine-tuning
+  - training
+  - data
+  - evaluation
+difficulty: intermediate
+impact: high
+time_to_implement: 4 hours
 phase: fine-tuning
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["synthetic-data", "instruction-tuning"]
-gotchas: ["A plausible rationale is not evidence; check the answer against the authorized source and the task rule", "Generated answers may rely on a previous conversation turn or privileged background text that the deployed model will not receive", "Another paraphrase of an easy, common case can dilute the dataset without teaching a new decision"]
-source_url: "https://nodus-compute.ai/blog/audit-synthetic-fine-tuning-data"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - synthetic-data
+  - instruction-tuning
+gotchas:
+  - A plausible rationale is not evidence; check the answer against the authorized source and the task rule
+  - Generated answers may rely on a previous conversation turn or privileged background text that the deployed model will not receive
+  - Another paraphrase of an easy, common case can dilute the dataset without teaching a new decision
+source_url: https://nodus-compute.ai/blog/audit-synthetic-fine-tuning-data/
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why
@@ -49,4 +62,4 @@ For each accepted synthetic row, try to answer it using only the prompt and cont
 ## Verification
 
 Sample 20 accepted synthetic rows and have a reviewer answer each from the model-visible input alone. Flag any row that needs extra context or has an unsupported fact. Test the trained model on held-out real examples that require the same decisions.
-Source: https://nodus-compute.ai/blog/audit-synthetic-fine-tuning-data
+Source: https://nodus-compute.ai/blog/audit-synthetic-fine-tuning-data/

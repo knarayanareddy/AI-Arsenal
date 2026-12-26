@@ -1,38 +1,42 @@
 ---
-id: "liu-2026-searchevo"
-title: "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement"
+id: liu-2026-searchevo
+title: 'Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement'
 phase: agents-and-reasoning
 venue: arxiv-preprint
 year: 2026
 authors:
-  - "Liu, X."
-  - "Li, C."
-  - "Li, Y."
-  - "Jiang, K."
-  - "et al."
-arxiv_id: "2612.15230"
-arxiv_url: "https://arxiv.org/abs/2612.15230"
-pdf_url: "https://arxiv.org/pdf/2612.15230"
+  - Liu, X.
+  - Li, C.
+  - Li, Y.
+  - Jiang, K.
+  - et al.
+arxiv_id: '2612.15230'
+arxiv_url: https://arxiv.org/abs/2612.15230
+pdf_url: https://arxiv.org/pdf/2612.15230
 code_url: null
 venue_url: null
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-tldr: "Evolves a search agent's seven-layer harness rather than its weights; SearchEvo improved DRACO by up to 10.1 points, cut tool calls up to 6.9x and cost up to 57% with frozen backbones."
-key_contribution: "Separates three locked evaluation layers from four causally ordered evolvable execution layers, and runs bottom-up, ledger-guided single-layer edits with a three-state acceptance gate for open-web search agents."
+tldr: Evolves a search agent's seven-layer harness rather than its weights; SearchEvo improved DRACO by up to 10.1 points, cut tool calls up to 6.9x and cost up to 57% with frozen backbones.
+key_contribution: Separates three locked evaluation layers from four causally ordered evolvable execution layers, and runs bottom-up, ledger-guided single-layer edits with a three-state acceptance gate for open-web search agents.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "reasoning"
-  - "retrieval"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - reasoning
+  - retrieval
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview

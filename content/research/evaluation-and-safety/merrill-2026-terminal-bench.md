@@ -1,38 +1,42 @@
 ---
-id: "merrill-2026-terminal-bench"
-title: "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces"
+id: merrill-2026-terminal-bench
+title: 'Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces'
 phase: evaluation-and-safety
 venue: iclr
 year: 2026
 authors:
-  - "Merrill, M."
-  - "Shaw, A."
-  - "Carlini, N."
-  - "Li, B."
-  - "et al."
-arxiv_id: "2601.11868"
-arxiv_url: "https://arxiv.org/abs/2601.11868"
-pdf_url: "https://arxiv.org/pdf/2601.11868"
-code_url: null
-venue_url: null
+  - Merrill, M.
+  - Shaw, A.
+  - Carlini, N.
+  - Li, B.
+  - et al.
+arxiv_id: '2601.11868'
+arxiv_url: https://arxiv.org/abs/2601.11868
+pdf_url: https://arxiv.org/pdf/2601.11868
+code_url: https://github.com/harbor-framework/terminal-bench
+venue_url: https://openreview.net/forum?id=a7Qa4CcHak
 practical_applicability: high
-reproduction_status: no-code
+reproduction_status: code-available
 result_status: current
-has_code: false
-tldr: "Terminal-Bench 2.0 has 89 hard terminal tasks with unique environments, human-written solutions and verification tests; frontier models and agents scored under 65% in the 2026 evaluation."
-key_contribution: "Provides a curated hard benchmark for command-line agents with containerized environments, human-written solutions and comprehensive tests, then uses an error analysis to identify model and agent improvement areas."
+has_code: true
+tldr: Terminal-Bench 2.0 has 89 hard terminal tasks with unique environments, human-written solutions and verification tests; frontier models and agents scored under 65% in the 2026 evaluation.
+key_contribution: Provides a curated hard benchmark for command-line agents with containerized environments, human-written solutions and comprehensive tests, then uses an error analysis to identify model and agent improvement areas.
 superseded_by: null
 builds_on: []
 implemented_in: []
 corresponding_project_entry: null
 tags:
-  - "agents"
-  - "evaluation"
-  - "benchmark"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+  - agents
+  - evaluation
+  - benchmark
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the arXiv record and the linked venue or third-party index page; title, authors, venue, code and reproduction fields checked. Abstract-level check only; no full-paper reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## Overview
@@ -64,11 +68,11 @@ If you build or evaluate terminal agents, Terminal-Bench 2.0 is a strong externa
 
 ## Limitations & Critiques
 
-The benchmark has 89 tasks, so per-task variance can be high and specialised domains may be underrepresented. The abstract does not report per-task pass rates, run counts or contamination analysis. No code link was listed in the arXiv metadata checked on 2026-12-25, although the abstract says the dataset and harness are published at tbench.ai; no independent reproduction was identified.
+The benchmark has 89 tasks, so per-task variance can be high and specialised domains may be underrepresented. The abstract does not report per-task pass rates, run counts or contamination analysis. The arXiv metadata lists no repository, but the abstract points to tbench.ai and the official project now links the GitHub repository (harbor-framework/terminal-bench), both reachable on 2026-12-25. The benchmark is maintained as a continuous project, so replication should pin the 2.0 dataset release; no independent reproduction was identified.
 
 ## Reproductions & Follow-up Work
 
-No independent reproduction was identified as of 2026-12-25. The abstract points to tbench.ai for the dataset and harness, but no repository URL appeared in the arXiv metadata; verify availability and version at that site.
+No independent reproduction was identified as of 2026-12-25. The project at tbench.ai and its official GitHub repository (harbor-framework/terminal-bench) publish the task dataset, evaluation harness and release artifacts; both were reachable on 2026-12-25. Pin the 2.0 dataset version when reproducing the paper's evaluation.
 
 ## Relation to the Arsenal
 
@@ -78,4 +82,7 @@ Terminal-Bench is an evaluation-and-safety entry that pairs with WebsiteBench an
 
 - [Paper (PDF)](https://arxiv.org/pdf/2601.11868)
 - [arXiv](https://arxiv.org/abs/2601.11868) — abstract and submission history checked 2026-12-25.
+- [Venue (ICLR 2026)](https://openreview.net/forum?id=a7Qa4CcHak)
+- [Project](https://www.tbench.ai/)
+- [Code and Dataset](https://github.com/harbor-framework/terminal-bench) — official repository; reachable 2026-12-25.
 - [Hugging Face Papers discussion](https://huggingface.co/papers/2601.11868)

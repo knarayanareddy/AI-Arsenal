@@ -1,24 +1,37 @@
 ---
-id: "keep-a-real-data-anchor-when-adding-synthetic-examples"
-title: "Keep a Real Data Anchor When Adding Synthetic Examples"
-category: "production-gotchas"
-tags: ["fine-tuning", "training", "data", "evaluation"]
-difficulty: "intermediate"
-impact: "medium"
-time_to_implement: "4 hours"
+id: keep-a-real-data-anchor-when-adding-synthetic-examples
+title: Keep a Real Data Anchor When Adding Synthetic Examples
+category: production-gotchas
+tags:
+  - fine-tuning
+  - training
+  - data
+  - evaluation
+difficulty: intermediate
+impact: medium
+time_to_implement: 4 hours
 phase: fine-tuning
 effort: hours
-estimated_time: "~4 hours"
+estimated_time: ~4 hours
 reversible: true
-verification_status: "community-reported"
+verification_status: community-reported
 verified_by: null
-applies_to: ["synthetic-data", "fine-tuning-datasets"]
-gotchas: ["Replacing real data with a larger synthetic set can narrow diversity and bake the teacher model mistakes into the student", "A synthetic mix that wins on one slice can lose on real long-tail examples that were not represented in generation", "Teacher model terms and data licenses still apply to synthetic outputs; check them before training"]
-source_url: "https://attempts.ai/learn/synthetic-data-for-fine-tuning"
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
-enrichment_status: "draft"
+applies_to:
+  - synthetic-data
+  - fine-tuning-datasets
+gotchas:
+  - Replacing real data with a larger synthetic set can narrow diversity and bake the teacher model mistakes into the student
+  - A synthetic mix that wins on one slice can lose on real long-tail examples that were not represented in generation
+  - Teacher model terms and data licenses still apply to synthetic outputs; check them before training
+source_url: https://attempts.ai/learn/synthetic-data-for-fine-tuning
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
+enrichment_status: reviewed
+enrichment_notes: |-
+  Reviewed 2026-12-25 against the linked third-party source; guidance and gotchas checked against its text. No independent reproduction.
+
+  Promoted draft→reviewed on 2026-12-26 by scripts/promote-drafts.js. Batch report: docs/reports/draft-promotion-2026-12-26.md
 ---
 
 ## What & Why

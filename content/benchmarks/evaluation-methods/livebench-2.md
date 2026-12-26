@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [terminal-bench, lmarena, ifbench, livecodebench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against livebench.ai, the LiveBench GitHub repository and changelog, and arXiv:2406.19314 (v1 paper) on 2026-12-25. No hands-on run; the 2.0 harness date comes from the changelog and the current board release date from livebench.ai; task categories come from the site."
 tags: [evaluation, agents, llm, benchmark]
 ---

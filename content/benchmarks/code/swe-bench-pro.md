@@ -38,7 +38,7 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [swe-bench, swe-bench-multimodal, swe-bench-multilingual, terminal-bench]
-enrichment_status: draft
+enrichment_status: reviewed
 enrichment_notes: "Verified against the Scale Labs V2 leaderboard and blog, the SWE-bench_Pro GitHub repository, and Scale's research page on 2026-12-25. No hands-on run; task counts and protocol changes come from the V2 release post."
 tags: [evaluation, code-gen, agents, benchmark]
 ---
