@@ -27,16 +27,16 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
+- [agentgateway](./agentgateway.md)
+- [Amazon Bedrock AgentCore Gateway](./bedrock-agentcore-gateway.md)
+- [Bifrost](./bifrost.md)
+- [Cloudflare AI Gateway](./cloudflare-ai-gateway.md)
+- [Docker MCP Gateway](./docker-mcp-gateway.md)
+- [Obot](./obot.md)
+- [TrueFoundry MCP Gateway](./truefoundry-mcp-gateway.md)
+- [Vercel AI Gateway](./vercel-ai-gateway.md)
 - [rtp-llm](./rtp-llm.md)
 - [inference-optimisation-skill](./inference-optimisation-skill.md)
-- [LLM Gateway](./llmgateway.md)
-- [vLLM Ascend Plugin](./vllm-ascend.md)
-- [trnrt](./trnrt.md)
-- [uzu](./uzu.md)
-- [mlx-serve](./mlx-serve.md)
-- [Superlinked Inference Engine (SIE)](./sie-tool.md)
-- [CSGHub](./csghub.md)
-- [llm-d](./llm-d-tool.md)
 
 ### Most Popular
 
@@ -44,17 +44,22 @@ _No star-tracked entries yet._
 
 ### Browse All
 
+- [agentgateway](./agentgateway.md) — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
 - [Envoy AI Gateway](./ai-gateway.md) — Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally
 - [Anyscale](./anyscale.md) — Managed platform from the creators of Ray for running distributed AI workloads — training, batch inference, and serving — on autoscaling Ray clusters
 - [AWS Bedrock](./aws-bedrock.md) — AWS managed service for accessing foundation models and building generative AI apps
 - [AxonHub](./axonhub.md) — Go-based LLM gateway translating provider schemas, failing over automatically and metering spend per key
 - [Azure AI Studio](./azure-ai-studio.md) — Microsoft Azure platform for building, evaluating, and deploying AI applications
 - [Baseten](./baseten.md) — Managed platform to deploy and autoscale ML/LLM models in production, built on the open-source Truss packaging format with scale-to-zero
+- [Amazon Bedrock AgentCore Gateway](./bedrock-agentcore-gateway.md) — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
 - [BentoML](./bentoml.md) — A framework for packaging, deploying, and scaling AI model services
+- [Bifrost](./bifrost.md) — Self-hosted Go AI gateway with provider routing, failover, semantic caching and MCP tool controls
+- [Cloudflare AI Gateway](./cloudflare-ai-gateway.md) — Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic
 - [Cloudflare Workers AI](./cloudflare-workers-ai.md) — Serverless GPU inference on Cloudflare's global edge network, billed per request with zero infrastructure
 - [Cog (Replicate)](./cog.md) — Replicate's open tool for packaging ML models into containers — declare Python/CUDA deps and a predict interface, get a served HTTP API with no Dockerfile
 - [CSGHub](./csghub.md) — Open-source, self-hostable model registry and AI platform offering Git-based asset management, Hugging Face SDK interoperability, and end-to-end LLM finetuning…
 - [CubeSandbox](./cubesandbox.md) — Self-hostable, hardware-isolated sandbox service for AI agent code execution with tens-of-milliseconds startup and an E2B-compatible API
+- [Docker MCP Gateway](./docker-mcp-gateway.md) — Docker CLI and proxy that runs MCP servers in isolated containers with shared credentials and profiles
 - [FastAPI](./fastapi.md) — Async Python API framework over Starlette and Pydantic — typed request models, generated OpenAPI docs and streaming responses for LLM endpoints
 - [Fireworks AI](./fireworks-ai.md) — A managed platform for fast inference and fine-tuning of open models
 - [Fly.io](./fly-io.md) — Application hosting platform with global machines and GPU options for AI services
@@ -77,6 +82,7 @@ _No star-tracked entries yet._
 - [Modal](./modal.md) — A serverless platform for deploying Python apps and GPU workloads
 - [Mooncake](./mooncake.md) — KVCache-centric serving platform that separates prefill from decode and moves caches over RDMA
 - [NVIDIA NIM](./nvidia-nim.md) — Prebuilt, optimized inference microservices: enterprise models packaged as containers with OpenAI-compatible APIs
+- [Obot](./obot.md) — Open-source platform for governing MCP servers, LLM access, skills and device activity across AI clients
 - [OpenLLM](./openllm.md) — BentoML's tool for running any open-source LLM as an OpenAI-compatible API with one command
 - [optillm](./optillm.md) — OpenAI-compatible proxy that applies search, sampling and multi-agent strategies behind a model name
 - [Portkey](./portkey.md) — An AI gateway for routing, observability, guardrails, and prompt management
@@ -96,8 +102,10 @@ _No star-tracked entries yet._
 - [ToolHive](./toolhive.md) — Enterprise-oriented platform for running, isolating, and managing Model Context Protocol servers
 - [NVIDIA Triton Inference Server](./triton-inference-server.md) — NVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles
 - [trnrt](./trnrt.md) — High-performance, open-source LLM inference engine optimized for AWS Trainium (Trn1/Trn2) chips, featuring NKI megakernels and long-context processing
+- [TrueFoundry MCP Gateway](./truefoundry-mcp-gateway.md) — Managed or self-hosted enterprise MCP gateway with IdP federation, per-server RBAC and audit logging
 - [uzu](./uzu.md) — High-performance AI model inference engine written in Rust, leveraging Apple Metal hardware acceleration for low-latency LLM and text-to-speech execution
 - [Vercel](./vercel.md) — Frontend cloud platform for deploying and scaling Next.js apps with edge functions
+- [Vercel AI Gateway](./vercel-ai-gateway.md) — Vercel-managed gateway that gives apps and coding agents one API for many models with routing and observability
 - [vLLM Ascend Plugin](./vllm-ascend.md) — Community-maintained hardware plugin integrating Huawei Ascend NPU architectures into the vLLM serving framework via CANN and Ascend PyTorch
 - [vLLM](./vllm-tool.md) — A high-throughput and memory-efficient inference and serving engine for LLMs featuring PagedAttention and continuous batching
 - [XiuRouter](./xiurouter.md) — Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records

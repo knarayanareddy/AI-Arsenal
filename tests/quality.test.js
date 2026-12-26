@@ -1,11 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import {
   computeQuality,
   gradeFor,
   freshnessScore,
   completenessScore,
 } from '../scripts/lib/quality.js';
+
+const scriptPath = fileURLToPath(new URL('../scripts/generate-quality-grades.js', import.meta.url));
 
 const TODAY = new Date('2026-12-14T00:00:00Z');
 const daysAgo = (n) => new Date(TODAY.getTime() - n * 86400000).toISOString().slice(0, 10);
@@ -63,6 +70,40 @@ test('never-reviewed, linkless entry lands low but not below F floor logic', () 
   // completeness 33·0.4 + freshness 0 + links 25·0.25 = 19.4 → F
   assert.equal(q.quality_grade, 'F');
   assert.ok(q.quality_score < 55);
+});
+
+test('generate-quality-grades --now produces stable grades for the same reference date', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'quality-grades-'));
+  try {
+    fs.mkdirSync(path.join(dir, 'data'), { recursive: true });
+    fs.mkdirSync(path.join(dir, 'schemas'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, 'schemas', 'tool.schema.json'),
+      JSON.stringify({ required: ['id', 'name', 'url'] })
+    );
+    const fixture = {
+      schema_version: '1.0.0',
+      generated_at: '2026-12-14T16:33:59.016Z',
+      count: 1,
+      items: [{ id: 'x', name: 'X', url: 'https://example.com', last_reviewed: '2026-12-01' }],
+    };
+    const dataPath = path.join(dir, 'data', 'tools.json');
+    const run = (now) => {
+      fs.writeFileSync(dataPath, JSON.stringify(fixture, null, 2) + '\n');
+      execFileSync(process.execPath, [scriptPath, '--now', now], { cwd: dir, stdio: 'pipe' });
+      return JSON.parse(fs.readFileSync(dataPath, 'utf8')).items[0];
+    };
+
+    const first = run('2026-12-14T16:33:59.016Z');
+    const second = run('2026-12-14T16:33:59.016Z');
+    assert.deepEqual(first, second);
+
+    const later = run('2027-06-01T00:00:00.000Z');
+    assert.notEqual(later.quality_score, first.quality_score);
+    assert.notEqual(later.quality_grade, first.quality_grade);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('a hard-broken link subtracts the25-point links bonus', () => {

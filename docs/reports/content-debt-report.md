@@ -4,88 +4,79 @@
 
 ## 1. Editorial baseline (suppressed full-catalog findings)
 
-Total suppressed findings: **602** (see `docs/editorial-baseline.json`).
+Total suppressed findings: **454** (see `docs/editorial-baseline.json`).
 
 ### By rule (attack the highest-count classes first)
 
 | Rule | Count |
 |---|---:|
-| `tool-section-missing-technical-content` | 201 |
-| `repeated-paragraph` | 189 |
-| `section-too-short` | 81 |
-| `tool-section-length` | 67 |
-| `project-section-missing-technical-content` | 24 |
-| `research-section-missing-detail` | 21 |
-| `ecosystem-position-missing-comparison` | 9 |
-| `project-section-length` | 8 |
-| `best-for-avoid-if-scenarios` | 2 |
+| `rejected-boilerplate` | 454 |
 
 ### By content vertical
 
 | Vertical | Count |
 |---|---:|
-| tools | 434 |
-| projects | 97 |
-| research | 71 |
+| tools | 276 |
+| projects | 178 |
 
 ### Worst 25 files (most suppressed findings)
 
 | File | Findings |
 |---|---:|
-| `content/projects/frameworks/uiverse-design.md` | 6 |
-| `content/tools/dx-and-tooling/basedash.md` | 6 |
-| `content/tools/evaluation-and-observability/astra-autonomous-pentest.md` | 6 |
-| `content/tools/evaluation-and-observability/superlog.md` | 6 |
-| `content/tools/orchestration/seaticket.md` | 6 |
-| `content/tools/data-ingestion/agent-browser-shield.md` | 5 |
-| `content/tools/data-ingestion/jina-reader.md` | 5 |
-| `content/tools/data-ingestion/tabstack.md` | 5 |
-| `content/tools/data-ingestion/taste-lab.md` | 5 |
-| `content/tools/dx-and-tooling/langsmith-hub.md` | 5 |
-| `content/tools/dx-and-tooling/qursor.md` | 5 |
-| `content/tools/evaluation-and-observability/code-arena.md` | 5 |
-| `content/tools/evaluation-and-observability/conan.md` | 5 |
-| `content/tools/evaluation-and-observability/monako-glass.md` | 5 |
-| `content/tools/evaluation-and-observability/spotlight-by-backplanes.md` | 5 |
-| `content/tools/model-layer/qwen-3.md` | 5 |
-| `content/tools/orchestration/manus.md` | 5 |
-| `content/projects/benchmarks-and-evals/opik.md` | 4 |
-| `content/tools/data-ingestion/argilla.md` | 4 |
-| `content/tools/data-ingestion/playwright.md` | 4 |
-| `content/tools/data-ingestion/scale-ai.md` | 4 |
-| `content/tools/data-ingestion/trafilatura.md` | 4 |
-| `content/tools/dx-and-tooling/claude-artifact-player.md` | 4 |
-| `content/tools/evaluation-and-observability/langsmith.md` | 4 |
-| `content/tools/evaluation-and-observability/nemo-guardrails.md` | 4 |
+| `content/projects/foundation-models/command-r-plus.md` | 5 |
+| `content/projects/foundation-models/glm-4.md` | 5 |
+| `content/projects/foundation-models/olmo.md` | 5 |
+| `content/projects/foundation-models/phi-4.md` | 5 |
+| `content/projects/frameworks/haystack.md` | 5 |
+| `content/projects/benchmarks-and-evals/mteb.md` | 4 |
+| `content/projects/benchmarks-and-evals/phoenix.md` | 4 |
+| `content/projects/foundation-models/open-sora.md` | 4 |
+| `content/projects/frameworks/langgraph.md` | 4 |
+| `content/projects/frameworks/openai-agents-sdk.md` | 4 |
+| `content/projects/frameworks/paddlex.md` | 4 |
+| `content/projects/frameworks/pydantic-ai.md` | 4 |
+| `content/projects/frameworks/txtai.md` | 4 |
+| `content/projects/inference-engines/vllm.md` | 4 |
+| `content/projects/training-and-alignment/ms-swift.md` | 4 |
+| `content/projects/training-and-alignment/openrlhf.md` | 4 |
+| `content/projects/benchmarks-and-evals/bigcodebench.md` | 3 |
+| `content/projects/data-and-retrieval/unstructured.md` | 3 |
+| `content/projects/data-and-retrieval/weaviate.md` | 3 |
+| `content/projects/foundation-models/falcon-3.md` | 3 |
+| `content/projects/foundation-models/kimi-k2.md` | 3 |
+| `content/projects/foundation-models/llama-3.md` | 3 |
+| `content/projects/foundation-models/qwen-2-5.md` | 3 |
+| `content/projects/foundation-models/translategemma.md` | 3 |
+| `content/projects/frameworks/autogpt.md` | 3 |
 
 ## 2. Enrichment status (verification debt)
 
-Total content entries: **1062** — `draft` share: **69.2%**.
+Total content entries: **1652** — `draft` share: **59.0%**.
 
 | Status | Count | Share |
 |---|---:|---:|
-| draft | 735 | 69.2% |
-| reviewed | 167 | 15.7% |
-| unset | 156 | 14.7% |
-| verified | 4 | 0.4% |
+| draft | 975 | 59.0% |
+| reviewed | 624 | 37.8% |
+| unset | 30 | 1.8% |
+| verified | 23 | 1.4% |
 
 ### By type
 
 | Type | Total | Breakdown |
 |---|---:|---|
-| project | 322 | draft: 270, reviewed: 51, verified: 1 |
-| tool | 215 | draft: 144, unset: 71 |
-| tip | 171 | draft: 147, reviewed: 24 |
-| paper | 128 | draft: 104, reviewed: 21, verified: 3 |
-| guide | 59 | unset: 59 |
-| benchmark | 52 | reviewed: 29, draft: 23 |
-| community | 32 | draft: 16, reviewed: 16 |
+| project | 571 | reviewed: 388, draft: 173, verified: 10 |
+| tool | 358 | draft: 256, reviewed: 92, verified: 10 |
+| tip | 237 | draft: 213, reviewed: 24 |
+| paper | 194 | draft: 170, reviewed: 21, verified: 3 |
+| benchmark | 112 | draft: 62, reviewed: 50 |
+| guide | 60 | draft: 32, unset: 28 |
+| community | 33 | reviewed: 20, draft: 13 |
 | architecture | 29 | draft: 15, reviewed: 14 |
-| person | 25 | unset: 25 |
+| person | 25 | draft: 25 |
 | observability | 16 | draft: 11, reviewed: 5 |
-| build-example | 8 | draft: 4, reviewed: 4 |
+| build-example | 11 | reviewed: 7, draft: 4 |
 | trend | 4 | reviewed: 3, draft: 1 |
-| digest | 1 | unset: 1 |
+| digest | 2 | unset: 2 |
 
 ## 3. Recommended burn-down order
 

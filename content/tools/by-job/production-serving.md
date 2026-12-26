@@ -151,16 +151,23 @@ This table is exhaustive for tools tagged with job = production-serving.
 
 | Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|
+| [agentgateway](../serving-and-deployment/agentgateway.md) | serving and deployment | freemium | Yes | Yes | Yes | rust | recommended |
 | [Envoy AI Gateway](../serving-and-deployment/ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | go | recommended |
 | [Anyscale](../serving-and-deployment/anyscale.md) | serving and deployment | usage-based | Yes | No | No | python | solid-choice |
 | [Baseten](../serving-and-deployment/baseten.md) | serving and deployment | usage-based | Yes | No | No | python | recommended |
+| [Amazon Bedrock AgentCore Gateway](../serving-and-deployment/bedrock-agentcore-gateway.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [BentoML](../serving-and-deployment/bentoml.md) | serving and deployment | freemium | Yes | Yes | Yes | python | recommended |
+| [Bifrost](../serving-and-deployment/bifrost.md) | serving and deployment | freemium | Yes | Yes | Yes | go | solid-choice |
 | [Cerebras Inference](../model-layer/cerebras-inference.md) | model layer | usage-based | Yes | No | No | python, polyglot | watching |
+| [Cloudflare AI Gateway](../serving-and-deployment/cloudflare-ai-gateway.md) | serving and deployment | freemium | Yes | No | No | typescript | recommended |
 | [Cloudflare Workers AI](../serving-and-deployment/cloudflare-workers-ai.md) | serving and deployment | usage-based | Yes | No | No | typescript | solid-choice |
 | [Cohere](../model-layer/cohere.md) | model layer | usage-based | Yes | Yes | No | python, polyglot | solid-choice |
 | [CSGHub](../serving-and-deployment/csghub.md) | serving and deployment | open-source | Yes | Yes | Yes | typescript, go, python | recommended |
 | [dbhub](../dx-and-tooling/dbhub.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
+| [DeepInfra](../model-layer/deepinfra.md) | model layer | usage-based | No | No | No | polyglot | solid-choice |
+| [Docker MCP Gateway](../serving-and-deployment/docker-mcp-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | go | recommended |
 | [FastAPI](../serving-and-deployment/fastapi.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
+| [Featherless AI](../model-layer/featherless-ai.md) | model layer | usage-based | No | No | No | polyglot | watching |
 | [Fireworks AI](../serving-and-deployment/fireworks-ai.md) | serving and deployment | usage-based | No | No | No | python, typescript | solid-choice |
 | [Fly.io](../serving-and-deployment/fly-io.md) | serving and deployment | usage-based | Yes | No | No | polyglot | recommended |
 | [Groq](../model-layer/groq.md) | model layer | usage-based | Yes | No | No | python, polyglot | recommended |
@@ -183,6 +190,7 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [mlx-serve](../serving-and-deployment/mlx-serve.md) | serving and deployment | open-source | Yes | Yes | Yes | zig, swift | recommended |
 | [Modal](../serving-and-deployment/modal.md) | serving and deployment | usage-based | No | No | No | python | recommended |
 | [Mooncake](../serving-and-deployment/mooncake.md) | serving and deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
+| [Novita AI](../model-layer/novita-ai.md) | model layer | usage-based | No | No | No | polyglot | solid-choice |
 | [NVIDIA NIM](../serving-and-deployment/nvidia-nim.md) | serving and deployment | paid | Yes | Yes | No | python, cpp | solid-choice |
 | [oneDNN](../model-layer/onednn.md) | model layer | open-source | Yes | Yes | Yes | cpp | best-in-class |
 | [OpenLLM](../serving-and-deployment/openllm.md) | serving and deployment | open-source | Yes | Yes | Yes | python | solid-choice |
@@ -196,6 +204,7 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [Replicate](../serving-and-deployment/replicate.md) | serving and deployment | usage-based | No | No | No | python, typescript | solid-choice |
 | [rtp-llm](../serving-and-deployment/rtp-llm.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [RunPod](../serving-and-deployment/runpod.md) | serving and deployment | usage-based | No | No | No | python, polyglot | solid-choice |
+| [SambaNova Cloud](../model-layer/sambanova-cloud.md) | model layer | usage-based | Yes | No | No | polyglot | use-with-caution |
 | [semantic-router](../serving-and-deployment/semantic-router-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | go, python | recommended |
 | [SGLang](../serving-and-deployment/sglang-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
 | [ShellMate](../dx-and-tooling/shellmate.md) | dx and tooling | freemium | Yes | No | No | python | watching |
@@ -204,8 +213,10 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [Together AI](../model-layer/together-ai.md) | model layer | usage-based | Yes | No | No | python, polyglot | recommended |
 | [NVIDIA Triton Inference Server](../serving-and-deployment/triton-inference-server.md) | serving and deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
 | [trnrt](../serving-and-deployment/trnrt.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | watching |
+| [TrueFoundry MCP Gateway](../serving-and-deployment/truefoundry-mcp-gateway.md) | serving and deployment | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [uzu](../serving-and-deployment/uzu.md) | serving and deployment | open-source | Yes | Yes | Yes | rust, cpp | watching |
 | [Vercel](../serving-and-deployment/vercel.md) | serving and deployment | freemium | Yes | No | No | typescript | best-in-class |
+| [Vercel AI Gateway](../serving-and-deployment/vercel-ai-gateway.md) | serving and deployment | usage-based | Yes | No | No | typescript | solid-choice |
 | [vLLM Ascend Plugin](../serving-and-deployment/vllm-ascend.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [vLLM](../serving-and-deployment/vllm-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
 | [Voyage AI](../model-layer/voyage-ai.md) | model layer | usage-based | Yes | No | No | python, polyglot | recommended |

@@ -70,26 +70,54 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | Tool | Phase | Jobs | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | [Agent Skills (Addy Osmani)](../dx-and-tooling/addyosmani-agent-skills.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | polyglot | recommended |
+| [Apify](../data-ingestion/apify.md) | data ingestion | web-scraping, data-labeling | freemium | Yes | No | No | polyglot | solid-choice |
+| [Arize AX](../evaluation-and-observability/arize-ax.md) | evaluation and observability | evaluation, tracing, monitoring | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [Awesome-AITools](../dx-and-tooling/awesome-aitools.md) | dx and tooling | prototyping | open-source | Yes | No | Yes | polyglot | solid-choice |
 | [awesome-opensource-ai](../dx-and-tooling/awesome-opensource-ai.md) | dx and tooling | model-registry | open-source | Yes | No | Yes | polyglot | recommended |
 | [AWS Bedrock](../serving-and-deployment/aws-bedrock.md) | serving and deployment | deployment | usage-based | Yes | No | No | polyglot | recommended |
 | [Azure AI Studio](../serving-and-deployment/azure-ai-studio.md) | serving and deployment | deployment | usage-based | Yes | No | No | polyglot | recommended |
+| [Amazon Bedrock AgentCore Gateway](../serving-and-deployment/bedrock-agentcore-gateway.md) | serving and deployment | deployment, production-serving, security-and-guardrails | usage-based | No | No | No | polyglot | solid-choice |
+| [Brave Search API](../data-ingestion/brave-search-api.md) | data ingestion | web-scraping | usage-based | Yes | No | No | polyglot | recommended |
 | [Cerebras Inference](../model-layer/cerebras-inference.md) | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | watching |
 | [Cohere](../model-layer/cohere.md) | model layer | production-serving | usage-based | Yes | Yes | No | python, polyglot | solid-choice |
+| [Confident AI](../evaluation-and-observability/confident-ai.md) | evaluation and observability | evaluation, monitoring | freemium | Yes | No | No | polyglot | solid-choice |
+| [Coval](../evaluation-and-observability/coval.md) | evaluation and observability | evaluation, monitoring | usage-based | No | No | No | polyglot | solid-choice |
+| [Datadog LLM Observability](../evaluation-and-observability/datadog-llm-observability.md) | evaluation and observability | tracing, monitoring, evaluation | usage-based | No | No | No | polyglot | solid-choice |
+| [DeepInfra](../model-layer/deepinfra.md) | model layer | production-serving | usage-based | No | No | No | polyglot | solid-choice |
+| [Enkrypt AI](../evaluation-and-observability/enkrypt-ai.md) | evaluation and observability | security-and-guardrails, evaluation, monitoring | freemium | Yes | Yes | No | polyglot | solid-choice |
+| [Extend](../data-ingestion/extend-ai.md) | data ingestion | data-labeling, structured-output | usage-based | Yes | No | No | polyglot | solid-choice |
+| [Featherless AI](../model-layer/featherless-ai.md) | model layer | production-serving | usage-based | No | No | No | polyglot | watching |
 | [Fly.io](../serving-and-deployment/fly-io.md) | serving and deployment | deployment, production-serving | usage-based | Yes | No | No | polyglot | recommended |
 | [FuzzyAI](../evaluation-and-observability/fuzzyai.md) | evaluation and observability | security-and-guardrails, evaluation | open-source | Yes | Yes | Yes | polyglot | use-with-caution |
 | [GitHub Copilot](../dx-and-tooling/github-copilot.md) | dx and tooling | prototyping | freemium | Yes | No | No | typescript, python, polyglot | solid-choice |
 | [Google Vertex AI](../serving-and-deployment/google-vertex-ai.md) | serving and deployment | deployment | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Groq](../model-layer/groq.md) | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | recommended |
 | [Jina AI Reader](../data-ingestion/jina-reader.md) | data ingestion | web-scraping | freemium | Yes | No | No | polyglot | recommended |
+| [Kiro](../dx-and-tooling/kiro.md) | dx and tooling | prototyping | freemium | Yes | No | No | polyglot | solid-choice |
 | [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | watching |
+| [Check Point AI Agent Security (Lakera Guard)](../evaluation-and-observability/lakera-guard.md) | evaluation and observability | security-and-guardrails, evaluation, monitoring | paid | No | No | No | polyglot | solid-choice |
+| [Linkup](../data-ingestion/linkup.md) | data ingestion | web-scraping | usage-based | Yes | Yes | No | polyglot | solid-choice |
+| [Nimble](../data-ingestion/nimbleway.md) | data ingestion | web-scraping | usage-based | No | No | No | polyglot | solid-choice |
+| [Novita AI](../model-layer/novita-ai.md) | model layer | production-serving | usage-based | No | No | No | polyglot | solid-choice |
+| [Octen](../data-ingestion/octen.md) | data ingestion | web-scraping | freemium | Yes | No | No | polyglot | solid-choice |
+| [OpenGuardrails](../evaluation-and-observability/openguardrails.md) | evaluation and observability | security-and-guardrails, evaluation | freemium | Yes | Yes | Yes | polyglot | solid-choice |
 | [OpenRouter](../model-layer/openrouter.md) | model layer | production-serving, prototyping | usage-based | Yes | No | No | typescript, python, polyglot | recommended |
+| [Parallel](../data-ingestion/parallel.md) | data ingestion | web-scraping | usage-based | Yes | No | No | polyglot | solid-choice |
+| [Pipedream Connect](../orchestration/pipedream-connect.md) | orchestration | orchestration, deployment | freemium | Yes | No | No | polyglot | solid-choice |
+| [PromptArmor](../evaluation-and-observability/promptarmor.md) | evaluation and observability | security-and-guardrails, evaluation, monitoring | paid | No | No | No | polyglot | solid-choice |
+| [Qoder](../dx-and-tooling/qoder.md) | dx and tooling | prototyping | freemium | Yes | No | No | polyglot | solid-choice |
 | [Railway](../serving-and-deployment/railway.md) | serving and deployment | deployment, production-serving | usage-based | Yes | No | No | polyglot | recommended |
 | [Redis](../orchestration/redis-memory.md) | orchestration | memory-management | self-hostable | Yes | Yes | Yes | polyglot | recommended |
 | [RunPod](../serving-and-deployment/runpod.md) | serving and deployment | production-serving, deployment, fine-tuning | usage-based | No | No | No | python, polyglot | solid-choice |
+| [SambaNova Cloud](../model-layer/sambanova-cloud.md) | model layer | production-serving | usage-based | Yes | No | No | polyglot | use-with-caution |
 | [Scale AI](../data-ingestion/scale-ai.md) | data ingestion | data-labeling | paid | No | No | No | polyglot | solid-choice |
+| [Serper](../data-ingestion/serper.md) | data ingestion | web-scraping | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Superpowers](../dx-and-tooling/superpowers.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | polyglot | recommended |
 | [Temporal](../orchestration/temporal.md) | orchestration | orchestration | self-hostable | Yes | Yes | Yes | go, polyglot | recommended |
 | [Together AI](../model-layer/together-ai.md) | model layer | production-serving, fine-tuning | usage-based | Yes | No | No | python, polyglot | recommended |
+| [Trae](../dx-and-tooling/trae.md) | dx and tooling | prototyping | freemium | Yes | No | No | polyglot | solid-choice |
+| [TrueFoundry MCP Gateway](../serving-and-deployment/truefoundry-mcp-gateway.md) | serving and deployment | deployment, production-serving, security-and-guardrails | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [Voyage AI](../model-layer/voyage-ai.md) | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | recommended |
+| [Warp](../dx-and-tooling/warp.md) | dx and tooling | prototyping, orchestration | freemium | Yes | No | No | polyglot | solid-choice |
 | [XiuRouter](../serving-and-deployment/xiurouter.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | watching |
+| [Zapier MCP](../orchestration/zapier-mcp.md) | orchestration | orchestration | freemium | Yes | No | No | polyglot | solid-choice |

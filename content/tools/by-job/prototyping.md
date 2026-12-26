@@ -156,6 +156,7 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [AI Engineering From Scratch](../dx-and-tooling/ai-engineering-from-scratch.md) | dx and tooling | open-source | Yes | Yes | Yes | python, rust, typescript | recommended |
 | [Aider](../dx-and-tooling/aider.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
 | [Hugging Face AI Sheets](../data-ingestion/aisheets.md) | data ingestion | open-source | Yes | Yes | Yes | typescript | watching |
+| [Amp](../dx-and-tooling/amp.md) | dx and tooling | freemium | Yes | No | No | typescript | solid-choice |
 | [awesome-ai-apps](../dx-and-tooling/awesome-ai-apps.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
 | [Awesome-AITools](../dx-and-tooling/awesome-aitools.md) | dx and tooling | open-source | Yes | No | Yes | polyglot | solid-choice |
 | [awesome-llm-agents](../orchestration/awesome-llm-agents.md) | orchestration | open-source | Yes | No | Yes | python | solid-choice |
@@ -166,8 +167,10 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Cline](../dx-and-tooling/cline.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
 | [Codex Plugin for Claude Code](../dx-and-tooling/codex-plugin-cc.md) | dx and tooling | freemium | Yes | No | Yes | typescript | recommended |
 | [Continue](../dx-and-tooling/continue-dev.md) | dx and tooling | freemium | Yes | Yes | Yes | typescript | recommended |
+| [Crush](../dx-and-tooling/crush.md) | dx and tooling | freemium | Yes | Yes | No | go | solid-choice |
 | [Cursor](../dx-and-tooling/cursor.md) | dx and tooling | freemium | Yes | No | No | typescript | recommended |
 | [Dropstone 3](../dx-and-tooling/dropstone-3.md) | dx and tooling | freemium | Yes | No | No | typescript | watching |
+| [Factory](../dx-and-tooling/factory.md) | dx and tooling | freemium | Yes | No | No | typescript | solid-choice |
 | [FastAPI](../serving-and-deployment/fastapi.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Flowise](../orchestration/flowise.md) | orchestration | open-source | Yes | Yes | Yes | typescript | use-with-caution |
 | [Gemini CLI](../dx-and-tooling/gemini-cli.md) | dx and tooling | freemium | Yes | No | Yes | typescript | recommended |
@@ -178,12 +181,15 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Gradio](../dx-and-tooling/gradio.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
 | [headroom](../dx-and-tooling/headroom.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
 | [Jan](../dx-and-tooling/jan.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript, rust | solid-choice |
+| [Kiro](../dx-and-tooling/kiro.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
 | [KiroCrew](../dx-and-tooling/kirocrew.md) | dx and tooling | open-source | Yes | Yes | Yes | python | watching |
 | [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
 | [Langflow](../orchestration/langflow.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [LM Studio](../dx-and-tooling/lm-studio.md) | dx and tooling | freemium | Yes | Yes | No | typescript, cpp | recommended |
 | [Manus](../orchestration/manus.md) | orchestration | paid | No | No | No | python | watching |
 | [marimo](../dx-and-tooling/marimo.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
+| [MCP Console](../data-ingestion/mcp-console.md) | data ingestion | open-source | Yes | Yes | Yes | rust | watching |
+| [mcp-use](../dx-and-tooling/mcp-use.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Mesop](../dx-and-tooling/mesop.md) | dx and tooling | open-source | Yes | Yes | Yes | python | deprecated |
 | [ml-engineering](../dx-and-tooling/ml-engineering.md) | dx and tooling | open-source | Yes | Yes | Yes | python | best-in-class |
 | [n8n](../orchestration/n8n.md) | orchestration | self-hostable | Yes | Yes | Yes | typescript | recommended |
@@ -192,14 +198,19 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [OpenRouter](../model-layer/openrouter.md) | model layer | usage-based | Yes | No | No | typescript, python, polyglot | recommended |
 | [OpenUI](../dx-and-tooling/openui.md) | dx and tooling | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Prompty](../dx-and-tooling/prompty.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
+| [Qoder](../dx-and-tooling/qoder.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
+| [Qwen Code](../dx-and-tooling/qwen-code.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [RamaLama](../serving-and-deployment/ramalama.md) | serving and deployment | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Repomix](../dx-and-tooling/repomix.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
 | [rtk](../dx-and-tooling/rtk.md) | dx and tooling | open-source | Yes | Yes | Yes | rust | recommended |
 | [Streamlit](../dx-and-tooling/streamlit.md) | dx and tooling | freemium | Yes | Yes | Yes | python | recommended |
 | [Superpowers](../dx-and-tooling/superpowers.md) | dx and tooling | open-source | Yes | Yes | Yes | polyglot | recommended |
 | [Tabby](../dx-and-tooling/tabby-ml.md) | dx and tooling | open-source | Yes | Yes | Yes | rust | solid-choice |
+| [Trae](../dx-and-tooling/trae.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
+| [Warp](../dx-and-tooling/warp.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
 | [Windsurf](../dx-and-tooling/windsurf.md) | dx and tooling | freemium | Yes | No | No | typescript | solid-choice |
 | [XiuRouter](../serving-and-deployment/xiurouter.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
+| [Zed](../dx-and-tooling/zed.md) | dx and tooling | freemium | Yes | Yes | Yes | rust | solid-choice |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 
 ## Use Cases

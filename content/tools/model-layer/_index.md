@@ -27,16 +27,16 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
+- [DeepInfra](./deepinfra.md)
+- [Featherless AI](./featherless-ai.md)
+- [Novita AI](./novita-ai.md)
+- [Prime Intellect](./prime-intellect.md)
+- [SambaNova Cloud](./sambanova-cloud.md)
+- [Tinker](./tinker.md)
 - [oneDNN](./onednn.md)
 - [Oumi](./oumi-tool.md)
 - [llmfit](./llmfit.md)
 - [FastEmbed](./fastembed.md)
-- [Hugging Face Accelerate](./accelerate.md)
-- [Cerebras Inference](./cerebras-inference.md)
-- [ClearML](./clearml.md)
-- [Cohere](./cohere.md)
-- [DeepSpeed](./deepspeed.md)
-- [Groq](./groq.md)
 
 ### Most Popular
 
@@ -49,9 +49,11 @@ _No star-tracked entries yet._
 - [Cerebras Inference](./cerebras-inference.md) — Wafer-scale-engine inference API claiming the fastest open-model token rates available
 - [ClearML](./clearml.md) — Open-source MLOps suite bundling experiment tracking, dataset versioning, remote execution, pipelines, orchestration, Triton-backed serving and fractional GPUs
 - [Cohere](./cohere.md) — Enterprise AI platform: Command models plus best-in-class Embed and Rerank APIs for search and RAG
+- [DeepInfra](./deepinfra.md) — Serverless inference API for open models with per-token pricing, priority tiers and dedicated GPUs
 - [DeepSpeed](./deepspeed.md) — Microsoft's distributed-training library: ZeRO sharding, offloading, and pipeline parallelism for training beyond single-GPU memory
 - [DVC](./dvc.md) — Git-native version control for datasets and models — pointer files in Git, content in a cache, and a pipeline graph that reproduces only what changed
 - [FastEmbed](./fastembed.md) — A lightweight ONNX Runtime library for embedding and reranking without PyTorch
+- [Featherless AI](./featherless-ai.md) — Beta serverless GPU cloud serving open models with prepaid usage and a flat unlimited Chat plan
 - [Groq](./groq.md) — Ultra-low-latency inference on custom LPU hardware, serving open models at hundreds of tokens per second
 - [Guidance](./guidance.md) — Microsoft guidance library for controlling and constraining language model generation
 - [Hugging Face Hub](./hugging-face-hub.md) — The default distribution platform for open models, datasets and demo Spaces — Git-backed repositories with LFS/Xet storage and a first-class Python client
@@ -65,15 +67,19 @@ _No star-tracked entries yet._
 - [Megatron-LM](./megatron-lm.md) — NVIDIA's reference framework for training transformer models at scale with tensor, pipeline, and sequence parallelism
 - [MLflow](./mlflow.md) — Open-source platform for experiment tracking, model registry, and ML lifecycle management
 - [MLX-LM](./mlx-lm.md) — Apple MLX library for running and fine-tuning LLMs on Apple Silicon
+- [Novita AI](./novita-ai.md) — Model API and agent sandbox platform with per-token inference across language, image, audio and video
 - [oneDNN](./onednn.md) — Open-source performance library offering highly optimized primitives for deep learning workloads, including convolutions, matrix multiplications, and attention…
 - [OpenPipe ART](./openpipe-art.md) — Open-source Agent Reinforcement Trainer that fine-tunes multi-step LLM agents with RL (GRPO) using an LLM-judge reward instead of labeled steps
 - [OpenRouter](./openrouter.md) — Unified API over 400+ models from all major providers with automatic fallbacks and pass-through pricing
 - [Oumi](./oumi-tool.md) — An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…
 - [Outlines](./outlines.md) — A library for constrained generation and structured outputs with LLMs
 - [PEFT](./peft.md) — Hugging Face library for parameter-efficient fine-tuning methods
+- [Prime Intellect](./prime-intellect.md) — Managed platform to post-train, deploy and improve models with RL, hosted evals and inference
 - [PyTorch Lightning](./pytorch-lightning.md) — The organize-don't-abstract PyTorch training framework — LightningModule structures your code while the Trainer owns distribution and checkpointing
 - [Qwen 3](./qwen-3.md) — Alibaba open-weight model family with multimodal and coding variants
+- [SambaNova Cloud](./sambanova-cloud.md) — Hosted fast-inference API serving open models through a Chat Completions-style endpoint
 - [Sentence Transformers](./sentence-transformers.md) — The standard Python library for computing, training, and fine-tuning text embedding and reranker models
+- [Tinker](./tinker.md) — Managed fine-tuning and sampling API for open models from Thinking Machines with token-based pricing
 - [Together AI](./together-ai.md) — Inference and fine-tuning cloud for 200+ open-source models with strong price/performance and dedicated endpoints
 - [torchtune](./torchtune.md) — PyTorch-native post-training library with readable SFT, KD, DPO, PPO and GRPO recipes — development wound down in 2025, so treat it as reference code
 - [TRL](./trl.md) — Hugging Face's library for post-training LLMs: SFT, DPO, GRPO, PPO, and reward modeling on top of Transformers

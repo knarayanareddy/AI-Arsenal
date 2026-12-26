@@ -147,8 +147,14 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve
 if (isMain) {
   const outIdx = process.argv.indexOf('--out');
   const out = outIdx > -1 ? process.argv[outIdx + 1] : path.join('web', 'public', 'feed.xml');
-  const items = collectFeedItems();
+  // `--now` pins the 30-day "recent additions" window and lastBuildDate, so
+  // the freshness check can regenerate the feed as of its last build date.
+  const nowIdx = process.argv.indexOf('--now');
+  const nowArg = nowIdx > -1 ? process.argv[nowIdx + 1] : process.env.GENERATE_RSS_NOW;
+  const parsedNow = nowArg ? new Date(nowArg) : new Date();
+  const now = Number.isNaN(parsedNow.getTime()) ? new Date() : parsedNow;
+  const items = collectFeedItems(now.getTime());
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, buildRssFeed(items));
+  fs.writeFileSync(out, buildRssFeed(items, { lastBuildDate: now }));
   console.log(`[rss] wrote ${out} (${items.length} items)`);
 }

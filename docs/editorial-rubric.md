@@ -66,7 +66,8 @@ Every entry carries a mechanical **`quality_grade`** (A–F) and
 rows, grid cards, and the preview modal. It is computed by
 `scripts/generate-quality-grades.js` (pure logic in
 `scripts/lib/quality.js`, unit-tested in `tests/quality.test.js`) and
-runs as part of `npm run generate`:
+runs as part of `npm run generate`. Pass `--now <ISO date>` to pin the freshness
+reference date (the freshness check does this so grades do not drift over time):
 
 ```
 score = 0.40·completeness + 0.35·freshness + 0.25·links

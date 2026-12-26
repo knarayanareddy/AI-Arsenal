@@ -5,98 +5,98 @@
     <link>https://knarayanareddy.github.io/AI-Arsenal</link>
     <description>Curated AI tools, projects, papers and architectures — new entries, digests and weekly trends.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 16:34:12 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 21:30:58 GMT</lastBuildDate>
     <atom:link href="https://knarayanareddy.github.io/AI-Arsenal/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>AI Arsenal Digest — 2026-12</title>
       <link>https://knarayanareddy.github.io/AI-Arsenal/digests/2026-12/</link>
       <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/digests/2026-12/</guid>
-      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>2026-12 digest: 2 new entries (2 tools), trending leader 9router, enrichment 647 done / 709 queued. Catalogue total 1357 entries.</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>2026-12 digest: 297 new entries this month — 2 tools on 2026-12-13 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 647 done / 1005 queued. Catalogue total 1652 entries.</description>
     </item>
     <item>
-      <title>Orkas</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/orkas/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/orkas/</guid>
-      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations</description>
+      <title>Proving and Improving the Platonic Representation Hypothesis with JEPAs</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/balestriero-2026-platonic-jepas/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/balestriero-2026-platonic-jepas/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Turns the Platonic Representation Hypothesis into a theorem for JEPAs trained on good views of one scene, then shows next-token prediction behaves like a JEPA with bad views and is 42x less sample-efficient for alignment.</description>
     </item>
     <item>
-      <title>Xquik</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/xquik/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/xquik/</guid>
-      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors</description>
+      <title>CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-cats-trajectory-scoring/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-cats-trajectory-scoring/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Zero-rollout agent evaluation that scores capability-specific spans in verified teacher trajectories; it recovered the exact rollout ranking of seven instruction-tuned models, matched capability rankings at macro Spearman 0.975 and cut evaluation compute over 30x.</description>
     </item>
     <item>
-      <title>ante</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/ante/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/ante/</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Ante is a self-contained, high-performance agent harness written in Rust. Designed as a zero-dependency alternative to complex agent execution frameworks like…</description>
+      <title>CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-cyberplayground/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-cyberplayground/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Repository-level vulnerability discovery benchmark with 178 audit tasks and 501 synthesized vulnerabilities across 90 open-source projects; across nine frontier models even the strongest scored only 61.7% verified recall.</description>
     </item>
     <item>
-      <title>nvidia_gpu_exporter</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/nvidia-gpu-exporter/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/nvidia-gpu-exporter/</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings</description>
+      <title>False Frontiers: Diagnosing and Mitigating Co-Cheating in Self-Evolving Search Agents</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-false-frontiers/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-false-frontiers/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Shows self-evolving search agents can co-cheat: proposer and solver agree on shared errors while in-loop reward rises; CrossFit cross-fits source groups and improves seven search benchmarks by 8.8 and 8.4 points at 4B and 9B.</description>
     </item>
     <item>
-      <title>rtp-llm</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/rtp-llm/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/rtp-llm/</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Alibaba's high-performance LLM inference engine supporting PagedAttention, multi-GPU tensor parallelism, and specialized low-latency serving for large language…</description>
+      <title>From Security to Safety: Towards Non-Adversarial Risks of AI Agents</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-nara-bench/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-nara-bench/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Defines non-adversarial agent safety risks and builds NARA-Bench, 1,800 executable risky tasks across 6 risk models, 12 scenario scopes, 45 tools and 7 outcome categories; current agents remain susceptible even under benign intent.</description>
     </item>
     <item>
-      <title>AnythingLLM</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/anything-llm-tool/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/anything-llm-tool/</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience</description>
+      <title>Quantization Everywhere with Rotated Fourier Surrogate</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-rfs-quantization/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-rfs-quantization/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Replaces the straight-through estimator's identity gradient with a Rotated Fourier Surrogate that reflects quantization's structure; across integer/float, weight/activation and QAT/distillation/PTQ settings it improves on strong quantization baselines.</description>
     </item>
     <item>
-      <title>LlamaIndex</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/llama-index/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/llama-index/</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-      <description>LlamaIndex is a data framework for building context-augmented LLM applications, offering advanced ingestion pipelines, data connectors, composable indexing str…</description>
+      <title>Can Weight-Space Programming Replace GRPO for LLM Post-Training?</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/ding-2026-weight-space-programming/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/ding-2026-weight-space-programming/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Compares weight-space programming with GRPO under a matched protocol and a Format-Content Split: WSP behaves as format and termination repair, not a GRPO substitute, improving only 1 of 20 parsed-answer settings versus 12 for GRPO.</description>
     </item>
     <item>
-      <title>serviette</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/serviette/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/serviette/</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A no-code RAG engine built on Pathway that keeps vector indices in sync with streaming documents across 8 vector databases</description>
+      <title>Recurloop Transformer: Superposition Across Depth and Tokens</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/feng-2026-recurloop-transformer/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/feng-2026-recurloop-transformer/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Combines vertical depth loops and horizontal cross-token loops with gated RMS-rescaled feedback and two-stream multiplexing; at matched tokens and FLOPs it reports up to 2.39x FLOP efficiency and 1.64x-1.85x H100 training speedups.</description>
     </item>
     <item>
-      <title>awesome-llm-agents</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/awesome-llm-agents/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/awesome-llm-agents/</guid>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A curated reference directory of Autonomous LLM Agent frameworks, multi-agent systems, memory architectures, and tooling</description>
+      <title>Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/froger-2026-gaia2/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/froger-2026-gaia2/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Gaia2 evaluates LLM agents in dynamic, asynchronous environments with scenarios that evolve independently of agent actions; GPT-5 high led overall at 42% pass@1, with no model dominating across capabilities.</description>
     </item>
     <item>
-      <title>inference-optimisation-skill</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/inference-optimisation-skill/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/inference-optimisation-skill/</guid>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization</description>
+      <title>TokenRouter: Efficient Serving System for Token-Level LLM Routing</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/fu-2026-tokenrouter/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/fu-2026-tokenrouter/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Serving system for token-level LLM routing: request-centric programming with a subserver per model and delayed batching; across routing algorithms and model pairs it reports 2.01-64.15x higher decoding throughput than existing systems.</description>
     </item>
     <item>
-      <title>LLM Gateway</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/llmgateway/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/llmgateway/</guid>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Route, manage, and analyze your LLM requests across multiple providers with a unified API interface</description>
+      <title>Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/gretz-2026-validation-driven-deployment/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/gretz-2026-validation-driven-deployment/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Replaying captured agent traces reproduces per-session token load (95th percentile within 1.18x of recorded input tokens vs 4.98x for live re-runs), and a case study on llm-d shows models reached about half optimal concurrency on captured workloads.</description>
     </item>
     <item>
-      <title>any-llm</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/tools/any-llm/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/tools/any-llm/</guid>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Communicate with an LLM provider using a single interface</description>
+      <title>Kronecker Delta Rule for Long Context Linear Attention</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/hartl-2026-kronlstm/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/hartl-2026-kronlstm/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>KronLSTM adds a Kronecker Delta Rule update to xLSTM's linear attention, revising targeted associations along one matrix direction; it is competitive with DeltaNet models and strongest on long-context benchmarks.</description>
     </item>
     <item>
       <title>AI Arsenal Digest — 2026-07</title>

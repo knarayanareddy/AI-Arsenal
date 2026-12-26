@@ -1,0 +1,49 @@
+name: Weekly Count Drift Check
+
+on:
+  schedule:
+    # Mondays at 11:00 UTC, after the weekly refresh job has run earlier that
+    # day. A red run here means main has drifted from source data, even with
+    # no open PR.
+    - cron: '0 11 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: count-drift-check
+  cancel-in-progress: true
+
+# Read-only: this job reports drift, it does not commit or open issues.
+permissions:
+  contents: read
+
+jobs:
+  count-and-generated-docs:
+    name: Counts and Generated Docs on main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          run_install: false
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check published counts
+        run: pnpm run check:counts
+      # The OG image count check reads web/dist/sitemap.xml, so build the web
+      # app first. No browser is needed: the counts are read from the PNG.
+      - name: Build web app
+        run: |
+          cd web
+          pnpm install --frozen-lockfile
+          pnpm run build
+      # Same coverage as the PR gate in on-pr.yml: data layer, registries,
+      # README stats, feed.xml, reports, and the OG image counts. If external
+      # data changed since the last generator run, this shows the drift.
+      - name: Check generated outputs are fresh
+        run: node scripts/check-generated-fresh.js

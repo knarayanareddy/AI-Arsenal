@@ -1,15 +1,15 @@
 # AI Arsenal — Dense Context Summary
 
-Generated: 2026-12-13T20:05:23.565Z | Entries: 1357 | Schema version: 1.0.0
+Generated: 2026-12-25T21:20:39.923Z | Entries: 1652 | Schema version: 1.0.0
 
 AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineering. It is designed for humans browsing GitHub, LLMs ingesting context, autonomous agents routing to files, and future UI/API consumers.
 
 ## Counts
 
-- Projects: 511
-- Tools: 305
-- Papers: 138
-- Tips: 171
+- Projects: 571
+- Tools: 358
+- Papers: 194
+- Tips: 237
 - People: 25
 - Digests: 2
 - Guides: 60
@@ -17,7 +17,7 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - Architectures: 29
 - Observability: 16
 - Community: 33
-- Benchmarks: 52
+- Benchmarks: 112
 - Trending: 4
 
 ## Navigation
@@ -119,17 +119,17 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 
 ### data-labeling
 - Airbyte — Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
+- Apify — Web scraping and automation platform with ready-made Actors, datasets, proxies and an MCP server
 - Argilla — Human feedback and dataset curation UI in maintenance mode, with script-defined annotation and evaluation workflows
 - dlt — Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference
-- Hugging Face AI Sheets — Spreadsheet-style web app for building, enriching and transforming datasets with LLM columns, deployable from Docker or pnpm against Hub or local models
-- Label Studio — Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling
+- Extend — Document AI API for parsing, extracting and classifying PDFs and other business documents
 
 ### deployment
+- agentgateway — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
+- Amazon Bedrock AgentCore Gateway — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
 - Anyscale — Managed platform from the creators of Ray for running distributed AI workloads — training, batch inference, and serving — on autoscaling Ray clusters
 - AWS Bedrock — AWS managed service for accessing foundation models and building generative AI apps
 - AxonHub — Go-based LLM gateway translating provider schemas, failing over automatically and metering spend per key
-- Azure AI Studio — Microsoft Azure platform for building, evaluating, and deploying AI applications
-- Baseten — Managed platform to deploy and autoscale ML/LLM models in production, built on the open-source Truss packaging format with scale-to-zero
 
 ### evaluation
 - Agentic Security — Open-source scanner and fuzzer that probes LLM endpoints with multimodal, multi-step jailbreak and reinforcement-learning attack suites
@@ -161,10 +161,10 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 
 ### monitoring
 - AgentOps — Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
+- Arize AX — Managed agent observability and evaluation platform with issue detection, experiments and managed agents
+- Check Point AI Agent Security (Lakera Guard) — Runtime guardrails and agent risk assessment for prompt attacks, data leakage and off-policy tool behavior
+- Cloudflare AI Gateway — Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic
 - Conan — Live HUD for monitoring and interacting with AI agent sessions on macOS
-- Deepchecks — Testing-first validation for ML models and LLM apps: prebuilt check suites from data integrity to LLM quality
-- Evidently — Open-source evaluation and monitoring for ML and LLM systems: 100+ metrics from data drift to LLM-as-judge
-- Galileo — Commercial LLM evaluation and observability platform with research-backed, label-free metrics for hallucination, factuality, and guardrails
 
 ### orchestration
 - ADK for Go (Agent Development Kit) — Google's code-first Go toolkit for building, evaluating and deploying multi-agent systems
@@ -174,11 +174,11 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - Agno — Python SDK plus AgentOS runtime for building, serving and operating self-hosted agent platforms
 
 ### production-serving
+- agentgateway — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
+- Amazon Bedrock AgentCore Gateway — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
 - Anyscale — Managed platform from the creators of Ray for running distributed AI workloads — training, batch inference, and serving — on autoscaling Ray clusters
 - Baseten — Managed platform to deploy and autoscale ML/LLM models in production, built on the open-source Truss packaging format with scale-to-zero
 - BentoML — A framework for packaging, deploying, and scaling AI model services
-- Cerebras Inference — Wafer-scale-engine inference API claiming the fastest open-model token rates available
-- Cloudflare Workers AI — Serverless GPU inference on Cloudflare's global edge network, billed per request with zero infrastructure
 
 ### prompt-management
 - AdalFlow — PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted
@@ -192,42 +192,42 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - Agent Skills (Addy Osmani) — Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents
 - AI Engineering From Scratch — Dependency-light implementations of transformers, agent loops, RAG and MCP servers written to be read and run
 - Aider — Terminal pair-programming tool that maps your codebase, edits files in place and auto-commits each change so you can diff and undo with git
-- awesome-ai-apps — A curated collection of practical AI applications showcasing Retrieval-Augmented Generation (RAG), multi-agent systems, workflow automation, and Model Context…
+- Amp — Agentic coding tool with terminal, editor, mobile apps and remote Orbs for long-running tasks
 
 ### security-and-guardrails
 - Agent Browser Shield — Secure AI web browsing by cleaning content and masking PII during agent runs
 - Agentic Security — Open-source scanner and fuzzer that probes LLM endpoints with multimodal, multi-step jailbreak and reinforcement-learning attack suites
 - AGNT.Hub — Build and manage secure, private AI agents with custom skills and policies
 - AI Infra Guard — Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product
-- Astra Autonomous Pentest — Continuous AI-powered penetration testing for applications, APIs, and cloud infrastructure
+- Amazon Bedrock AgentCore Gateway — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
 
 ### structured-output
 - BAML — DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output
 - Basedash — AI-native platform for generating dashboards, reports, and insights from natural-language queries
 - Claude Artifact Player — Interact with and manage AI-generated artifacts from Claude and similar models
 - DB-GPT — Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving
-- Google Pomelli 2.0 — Explore and interact with large datasets through a visual, intuitive interface
+- Extend — Document AI API for parsing, extracting and classifying PDFs and other business documents
 
 ### tracing
 - AgentOps — Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
+- Arize AX — Managed agent observability and evaluation platform with issue detection, experiments and managed agents
 - Conan — Live HUD for monitoring and interacting with AI agent sessions on macOS
-- Laminar — OpenTelemetry-based tracing, evaluation, datasets, and monitoring for LLM and agent applications
-- LangSmith — A managed platform for tracing, evaluating, and monitoring LangChain applications
-- LangWatch — Open-source LLM observability and evaluation platform — OpenTelemetry-based tracing plus online/offline evals and datasets, self-hostable or cloud
+- Datadog LLM Observability — Datadog module for tracing, monitoring and evaluating LLM and agent calls beside infrastructure telemetry
+- Judgment — Monitoring and evaluation platform for long-horizon agents with trace search and offline testing
 
 ### vector-search
+- Cloudflare AI Search — Managed search and retrieval service that ingests websites and D1 data for AI agents and apps
 - DB-GPT — Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving
 - DocsGPT — Self-hostable RAG platform with ingestion workers, an agent builder and a ready-made chat UI
 - Dust — Hosted team platform for agents over company data, with connectors, permission-aware retrieval and credit pricing
 - Elasticsearch — Distributed search and analytics engine with a vector database, full-text search and near-real-time indexing
-- FAISS — C++ similarity search and clustering library for dense vectors with full Python and numpy wrappers and GPU implementations of key indexes
 
 ### web-scraping
 - Agent Browser Shield — Secure AI web browsing by cleaning content and masking PII during agent runs
 - Agent Reach — Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site
 - Airbyte — Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
-- Browserbase — Stagehand browser SDK with observe, act and extract primitives plus CUA models, MIT licensed and multi-language
-- Crawl4AI — Open-source crawler that returns LLM-ready Markdown from any page, with a paid cloud tier behind the same API
+- Apify — Web scraping and automation platform with ready-made Actors, datasets, proxies and an MCP server
+- Brave Search API — Independent web search API with an LLM Context endpoint and no dependency on Google or Bing
 
 ## Architecture Quick Refs
 
@@ -354,16 +354,16 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 
 ## Benchmark Catalog
 
+- AgencyBench
+- Agent-SafetyBench
 - AgentBench
 - AgentDojo
 - AgentHarm
 - Aider Polyglot Coding Benchmark
 - AlpacaEval 2.0 (Length-Controlled)
+- AppWorld
 - ARC-AGI (Abstraction and Reasoning Corpus)
-- Arena-Hard-Auto
-- BEIR
-- BIG-Bench Hard (BBH)
-- BIRD (Big Bench for Large-Scale Database Grounded Text-to-SQL)
+- ARC-AGI-2
 
 ## Trending Signals
 
@@ -388,11 +388,11 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection — Trains an LM to emit reflection tokens deciding when to retrieve and whether retrieved passages support its output — making retrieval adaptive and self-critiqued instead of always-on, and improving factuality over standard RAG
 - K9-Bench: Evaluating Multimodal LLMs on Canine-Centric Videos — A 5,000-pair question set over 907 home dog videos, built to test long-horizon reasoning about canine actions and interactions.
 - Constitutional AI: Harmlessness from AI Feedback — Trained a harmless assistant using AI self-critique and AI-judged preferences instead of human harm labels -- consider RLAIF when human labeling of harmful content is a bottleneck, though no reference code exists to reproduce it directly
+- Proving and Improving the Platonic Representation Hypothesis with JEPAs — Turns the Platonic Representation Hypothesis into a theorem for JEPAs trained on good views of one scene, then shows next-token prediction behaves like a JEPA with bad views and is 42x less sample-efficient for alignment.
 - AGC-Bench: Measuring Artificial General Creativity — An 78-dataset creativity benchmark paired with AGC-Judge, an open-weight judge calibrated to remove leniency bias.
 - Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation — Introduces AFTER, a 382-task benchmark for testing whether procedural skills learned by agents transfer across tasks, roles, and model backbones.
 - Graph of Thoughts: Solving Elaborate Problems with Large Language Models — Generalizes chain- and tree-of-thought by modeling reasoning as an arbitrary graph, where thoughts can be aggregated, refined, and looped -- enabling operations like merging partial solutions that a tree cannot express
 - Improving Language Models by Retrieving from Trillions of Tokens — RETRO augments a Transformer with chunk-level retrieval from a trillions-of-tokens database via cross-attention, letting a small model match much larger ones -- retrieval as a way to move knowledge out of parameters and into an index
-- Language Models are Few-Shot Learners — Showed scaling a decoder-only Transformer to 175B params produces strong few-shot in-context learning with zero gradient updates, meaning you can often solve a new task via prompting instead of fine-tuning
 
 ## High-Impact Tips
 
@@ -401,8 +401,8 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - Add an Eval Harness Before Refactoring Prompts or Retrieval Logic
 - Add Hybrid Search for Exact-Match Terms
 - Add Explicit Timeout, Retry, and Fallback Behavior to Every Provider Call
+- Alarm on Agent Sessions That Never Reach a Terminal State
 - Alarm on Empty and Unparseable Responses
 - Allowlist Tools Per Agent Role
 - Benchmark With Production-Shaped Inputs, Not Synthetic Toy Prompts
 - Benchmark Using Real Production Context Lengths, Not Short Toy Prompts
-- Block SSRF by Validating Outbound URLs From Tools

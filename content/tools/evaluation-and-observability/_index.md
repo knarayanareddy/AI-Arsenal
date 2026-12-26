@@ -27,16 +27,16 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
-- [nvidia_gpu_exporter](./nvidia-gpu-exporter.md)
-- [NVIDIA NeMo Gym](./gym.md)
-- [Agentic Security](./agentic-security.md)
-- [AI Infra Guard](./ai-infra-guard.md)
-- [EvalScope](./evalscope.md)
-- [FuzzyAI](./fuzzyai.md)
-- [Inspect Petri](./inspect-petri.md)
-- [Laminar](./laminar.md)
-- [OpenJudge](./openjudge.md)
-- [UltraEval-Audio](./ultraeval-audio.md)
+- [Arize AX](./arize-ax.md)
+- [Confident AI](./confident-ai.md)
+- [Coval](./coval.md)
+- [Datadog LLM Observability](./datadog-llm-observability.md)
+- [Enkrypt AI](./enkrypt-ai.md)
+- [Judgment](./judgeval.md)
+- [Check Point AI Agent Security (Lakera Guard)](./lakera-guard.md)
+- [Latitude](./latitude.md)
+- [OpenGuardrails](./openguardrails.md)
+- [PromptArmor](./promptarmor.md)
 
 ### Most Popular
 
@@ -47,10 +47,15 @@ _No star-tracked entries yet._
 - [Agentic Security](./agentic-security.md) — Open-source scanner and fuzzer that probes LLM endpoints with multimodal, multi-step jailbreak and reinforcement-learning attack suites
 - [AgentOps](./agentops.md) — Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
 - [AI Infra Guard](./ai-infra-guard.md) — Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product
+- [Arize AX](./arize-ax.md) — Managed agent observability and evaluation platform with issue detection, experiments and managed agents
 - [Astra Autonomous Pentest](./astra-autonomous-pentest.md) — Continuous AI-powered penetration testing for applications, APIs, and cloud infrastructure
 - [Code Arena](./code-arena.md) — Benchmark and compare AI models in a competitive coding environment
 - [Conan](./conan.md) — Live HUD for monitoring and interacting with AI agent sessions on macOS
+- [Confident AI](./confident-ai.md) — LLM evaluation and observability platform built around the open-source DeepEval framework
+- [Coval](./coval.md) — Simulation, evaluation and observability platform specialized for voice and chat AI agents
+- [Datadog LLM Observability](./datadog-llm-observability.md) — Datadog module for tracing, monitoring and evaluating LLM and agent calls beside infrastructure telemetry
 - [Deepchecks](./deepchecks.md) — Testing-first validation for ML models and LLM apps: prebuilt check suites from data integrity to LLM quality
+- [Enkrypt AI](./enkrypt-ai.md) — AI security platform with agent guardrails, red teaming, MCP scanning and policy enforcement
 - [EvalScope](./evalscope.md) — ModelScope framework for LLM, VLM, AIGC, agent evaluation, stress testing, and reports
 - [Evidently](./evidently.md) — Open-source evaluation and monitoring for ML and LLM systems: 100+ metrics from data drift to LLM-as-judge
 - [FuzzyAI](./fuzzyai.md) — CyberArk toolkit for automated LLM API fuzzing and jailbreak testing
@@ -63,9 +68,12 @@ _No star-tracked entries yet._
 - [Humanloop](./humanloop.md) — A platform for prompt management, evaluation, and product feedback workflows
 - [Inspect (UK AI Safety Institute)](./inspect-ai.md) — The UK AI Safety Institute's evaluation framework — a Python-first way to build agentic, tool-using, and graded evals with a built-in log viewer
 - [Inspect Petri](./inspect-petri.md) — An Inspect AI auditing agent for probing alignment failures, reward hacking, and unsafe model behavior
+- [Judgment](./judgeval.md) — Monitoring and evaluation platform for long-horizon agents with trace search and offline testing
+- [Check Point AI Agent Security (Lakera Guard)](./lakera-guard.md) — Runtime guardrails and agent risk assessment for prompt attacks, data leakage and off-policy tool behavior
 - [Laminar](./laminar.md) — OpenTelemetry-based tracing, evaluation, datasets, and monitoring for LLM and agent applications
 - [LangSmith](./langsmith.md) — A managed platform for tracing, evaluating, and monitoring LangChain applications
 - [LangWatch](./langwatch.md) — Open-source LLM observability and evaluation platform — OpenTelemetry-based tracing plus online/offline evals and datasets, self-hostable or cloud
+- [Latitude](./latitude.md) — Agent observability workspace that finds behavior signals in sessions and turns them into evals
 - [Llama Guard](./llamaguard.md) — Meta safety model family for classifying and moderating LLM inputs and outputs
 - [LLM Guard](./llm-guard.md) — Open-source security toolkit of input/output scanners for LLM interactions — prompt injection, PII, toxicity, and more
 - [LM Evaluation Harness (EleutherAI)](./lm-evaluation-harness.md) — The de facto standard benchmark harness for language models — hundreds of academic tasks behind one CLI, and the backend of the Open LLM Leaderboard
@@ -73,8 +81,11 @@ _No star-tracked entries yet._
 - [NeMo Guardrails](./nemo-guardrails.md) — NVIDIA framework for adding programmable guardrails to LLM applications
 - [nvidia_gpu_exporter](./nvidia-gpu-exporter.md) — NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings
 - [OpenAI Evals](./openai-evals.md) — An open-source framework for evaluating language model behavior
+- [OpenGuardrails](./openguardrails.md) — Open-source guardrail gateway with permissions, sandboxes and an optional hosted policy judge model
 - [OpenJudge](./openjudge.md) — AgentScope framework for reusable LLM graders, benchmark-backed evaluation, and judge-model training
+- [PromptArmor](./promptarmor.md) — AI security platform for assessing and monitoring prompt injection, data exfiltration and vendor AI risk
 - [promptfoo](./promptfoo.md) — An open-source CLI and platform for prompt and LLM regression testing
+- [Provael](./provael.md) — Open-source red-team CLI with paid independent assessments for AI policy and embodied-agent safety
 - [PyRIT](./pyrit.md) — Microsoft's Python Risk Identification Toolkit for red-teaming generative AI systems, born from its AI Red Team
 - [Ragas](./ragas.md) — Evaluation framework for LLM apps: reference-free RAG metrics, synthetic test-set generation and judge pipelines that plug into existing observability stacks
 - [Rebuff](./rebuff.md) — Prompt injection detection and guardrail toolkit for LLM applications

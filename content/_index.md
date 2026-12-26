@@ -6,34 +6,35 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [architectures](./architectures/) | 29 entries | 2026-12-14 |
-| [benchmarks](./benchmarks/) | 52 entries | 2026-12-14 |
-| [build examples](./build-examples/) | 11 entries | 2026-12-14 |
-| [community](./community/) | 58 entries | 2026-12-14 |
-| [digests](./digests/) | 2 entries | 2026-12-14 |
-| [observability](./observability/) | 16 entries | 2026-12-14 |
-| [projects](./projects/) | 511 entries | 2026-12-14 |
-| [research](./research/) | 142 entries | 2026-12-14 |
-| [skills](./skills/) | 28 entries | 2026-12-14 |
-| [tips and tricks](./tips-and-tricks/) | 171 entries | 2026-12-14 |
-| [tools](./tools/) | 333 entries | 2026-12-14 |
-| [trending](./trending/) | 4 entries | 2026-12-14 |
+| [architectures](./architectures/) | 29 entries | 2026-12-25 |
+| [benchmarks](./benchmarks/) | 112 entries | 2026-12-25 |
+| [build examples](./build-examples/) | 11 entries | 2026-12-25 |
+| [community](./community/) | 58 entries | 2026-12-25 |
+| [digests](./digests/) | 2 entries | 2026-12-25 |
+| [observability](./observability/) | 16 entries | 2026-12-25 |
+| [projects](./projects/) | 571 entries | 2026-12-25 |
+| [research](./research/) | 198 entries | 2026-12-25 |
+| [skills](./skills/) | 28 entries | 2026-12-25 |
+| [tips and tricks](./tips-and-tricks/) | 237 entries | 2026-12-25 |
+| [tools](./tools/) | 386 entries | 2026-12-25 |
+| [trending](./trending/) | 4 entries | 2026-12-25 |
 
 ## Recently Added
 
-- [Orkas](./tools/orchestration/orkas.md)
-- [Xquik](./tools/data-ingestion/xquik.md)
-- [ante](./tools/orchestration/ante.md)
-- [nvidia_gpu_exporter](./tools/evaluation-and-observability/nvidia-gpu-exporter.md)
-- [rtp-llm](./tools/serving-and-deployment/rtp-llm.md)
-- [AnythingLLM](./tools/orchestration/anything-llm-tool.md)
-- [LlamaIndex](./tools/orchestration/llama-index.md)
-- [serviette](./tools/orchestration/serviette.md)
-- [awesome-llm-agents](./tools/orchestration/awesome-llm-agents.md)
-- [inference-optimisation-skill](./tools/serving-and-deployment/inference-optimisation-skill.md)
+- [A2UI](./projects/frameworks/a2ui.md)
+- [Agensh](./projects/agent-systems/agensh.md)
+- [Agent Browser](./projects/agent-systems/agent-browser.md)
+- [Agent Desktop](./projects/agent-systems/agent-desktop.md)
+- [Agent S](./projects/agent-systems/agent-s.md)
+- [agentgateway](./tools/serving-and-deployment/agentgateway.md)
+- [Agentic Radar](./projects/benchmarks-and-evals/agentic-radar.md)
+- [Alarm on Agent Sessions That Never Reach a Terminal State](./tips-and-tricks/cost-and-performance/alarm-on-agent-sessions-without-terminal-state.md)
+- [Amp](./tools/dx-and-tooling/amp.md)
+- [Apify](./tools/data-ingestion/apify.md)
 
 ## Most Popular
 
+- [REA](./projects/agent-systems/rea.md) — ⭐ 510700
 - [OpenClaw](./projects/agent-systems/openclaw.md) — ⭐ 396068
 - [ECC](./projects/agent-systems/ecc.md) — ⭐ 321761
 - [DeepSeek Harness](./projects/agent-systems/deepseek-harness.md) — ⭐ 293978
@@ -43,15 +44,15 @@
 - [Firecrawl](./projects/data-and-retrieval/firecrawl.md) — ⭐ 219728
 - [ponytail](./projects/frameworks/ponytail.md) — ⭐ 210428
 - [tensorflow](./projects/frameworks/tensorflow-tensorflow.md) — ⭐ 201296
-- [Ollama](./projects/inference-engines/ollama.md) — ⭐ 189974
 
 ## Browse All
 
 - [AI Arsenal Digest — 2026-07](./digests/2026-07/digest.md) — July 2026 digest: 15 new benchmark entries across all 7 categories, a formal Trending vertical (5 commits), and a rounded-out Skills curriculum with 4 learning paths and 8 guides.
-- [AI Arsenal Digest — 2026-12](./digests/2026-12/digest.md) — 2026-12 digest: 2 new entries (2 tools), trending leader 9router, enrichment 647 done / 709 queued. Catalogue total 1357 entries.
+- [AI Arsenal Digest — 2026-12](./digests/2026-12/digest.md) — 2026-12 digest: 297 new entries this month — 2 tools on 2026-12-13 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 647 done / 1005 queued. Catalogue total 1652 entries.
 - [agent-squad](./projects/frameworks/2fastlabs-agent-squad.md) — Multi-agent framework that routes requests across specialised agents with per-agent model selection
 - [instructor](./projects/frameworks/567-labs-instructor.md) — Library that constrains LLM output to a Pydantic model, validating and retrying until it parses
 - [9router](./projects/inference-engines/9router.md) — Local OpenAI-compatible proxy that tiers provider calls and rewrites tool_result payloads before forwarding them upstream
+- [A2UI](./projects/frameworks/a2ui.md) — Open generative-UI protocol and renderers that let agents stream native interface layouts instead of text-only replies
 - [goose](./projects/agent-systems/aaif-goose-goose.md) — Apache-2.0 Rust agent that installs dependencies, edits files, and runs commands locally, extended through provider-agnostic MCP tools
 - [Hugging Face Accelerate](./tools/model-layer/accelerate.md) — Thin PyTorch wrapper that runs an existing training loop on CPU, TPU, or single and multi-GPU with fp8, fp16 and bf16 mixed precision
 - [AdalFlow](./tools/dx-and-tooling/adalflow.md) — PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted
@@ -68,20 +69,28 @@
 - [Google ADK (Agent Development Kit)](./tools/orchestration/adk-python.md) — Google's code-first Python SDK for building, evaluating and deploying multi-agent systems
 - [Multi-Agent Research System](./build-examples/agent-systems/advanced-multi-agent-research.md) — A planner/researcher/writer/reviewer LangGraph system with a citation-checked review loop and bounded retries
 - [Self-Correcting RAG](./build-examples/rag-systems/advanced-self-correcting-rag.md) — A RAG pipeline that grades retrieved context, rewrites the query on insufficient evidence, and falls back honestly after bounded retries
+- [AgencyBench](./benchmarks/agents/agencybench.md) — 
+- [Agensh](./projects/agent-systems/agensh.md) — Microsoft research harness for self-organized multi-agent work that scales to 1,024 agents with shared workspace, messaging, and context
+- [Agent Browser](./projects/agent-systems/agent-browser.md) — Native Rust browser-automation CLI for AI agents that returns compact accessibility snapshots with element refs
 - [Agent Browser Shield](./tools/data-ingestion/agent-browser-shield.md) — Secure AI web browsing by cleaning content and masking PII during agent runs
 - [Agent Builder Learning Path](./skills/learning-paths/agent-builder.md) — Project-first path for building reliable tool-using agents and multi-agent systems
 - [Agent Builder — Role Overview](./skills/by-role/agent-builder-role.md) — Role overview mapping the Agent Builder job to the Arsenal's learning paths, skill guides, and tooling
 - [Agent Design](./skills/applied/agent-design.md) — The skill of designing reliable LLM agents: tool interfaces, control loops, guardrails, and failure recovery
+- [Agent Desktop](./projects/agent-systems/agent-desktop.md) — Computer-use CLI and C library that exposes desktop-app accessibility trees to AI agents without screenshot matching
 - [Agent Lightning](./projects/training-and-alignment/agent-lightning.md) — Microsoft's roughly 3,500-line agentic RL framework that inserts a proxy between your agent and its model so a real harness can be trained without modification
 - [Agent_Memory_Techniques](./projects/frameworks/agent-memory-techniques.md) — Thirty executable notebooks that rebuild one chat assistant on progressively richer memory backends, then score them against the LoCoMo benchmark
 - [Agent Reach](./tools/data-ingestion/agent-reach.md) — Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site
 - [agent-rules-books](./projects/frameworks/agent-rules-books.md) — AGENTS.md rule sets distilled from Clean Code, Clean Architecture, DDD, and DDIA, each shipped in mini, nano, and full sizes
+- [Agent S](./projects/agent-systems/agent-s.md) — Open-source computer-use agent framework that operates desktop and web apps, with a private on-device model mode
+- [Agent-SafetyBench](./benchmarks/safety/agent-safetybench.md) — 
 - [Agent Skills — Ecosystem](./skills/agent-skills/agent-skills-ecosystem.md) — Verified map of the agent-skills ecosystem: the official spec, first-party packs, and major community collections
 - [Agent Skills — Overview](./skills/agent-skills/agent-skills-overview.md) — What agent skills are: reusable instruction packs for coding agents, how they work, and how to author them
 - [Agenta](./projects/benchmarks-and-evals/agenta.md) — Self-hostable workspace where you build agents by chatting with them, then share them with a team and run them in the background on schedules or events
 - [AgentBench](./benchmarks/agents/agentbench.md) — 
 - [AgentDojo](./benchmarks/safety/agentdojo.md) — 
+- [agentgateway](./tools/serving-and-deployment/agentgateway.md) — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
 - [AgentHarm](./benchmarks/safety/agentharm.md) — 
+- [Agentic Radar](./projects/benchmarks-and-evals/agentic-radar.md) — Security scanner and visualizer for LLM agent workflows that scans, hardens prompts, and tests for vulnerabilities
 - [Agentic Security](./tools/evaluation-and-observability/agentic-security.md) — Open-source scanner and fuzzer that probes LLM endpoints with multimodal, multi-step jailbreak and reinforcement-learning attack suites
 - [agenticSeek](./projects/agent-systems/agenticseek.md) — Self-hosted Python agent that routes browsing, coding and planning work to a local Ollama or LM Studio model through a bundled SearXNG instance
 - [agenticSeek](./tools/orchestration/agenticseek-tool.md) — Fully local autonomous AI agent alternative to proprietary platforms, combining local LLMs, headless web browsing, and code execution without external API depe…
@@ -112,6 +121,7 @@
 - [Airweave](./projects/data-and-retrieval/airweave.md) — Archived context-retrieval layer that continuously syncs apps and databases behind one LLM-friendly search API
 - [Hugging Face AI Sheets](./tools/data-ingestion/aisheets.md) — Spreadsheet-style web app for building, enriching and transforming datasets with LLM columns, deployable from Docker or pnpm against Hub or local models
 - [AiSOC](./projects/benchmarks-and-evals/aisoc.md) — A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step
+- [Alarm on Agent Sessions That Never Reach a Terminal State](./tips-and-tricks/cost-and-performance/alarm-on-agent-sessions-without-terminal-state.md) — 
 - [Alarm on Empty and Unparseable Responses](./tips-and-tricks/debugging-and-observability/alarm-on-empty-and-unparseable-responses.md) — 
 - [Flamingo: a Visual Language Model for Few-Shot Learning](./research/architectures/alayrac-2022-flamingo.md) — Bridged a frozen vision encoder and a frozen LLM with trainable cross-attention (Perceiver Resampler + gated cross-attention), enabling few-shot vision-language tasks from interleaved image-text prompts — the template most modern VLMs follow.
 - [Alert on SLO Burn Rate, Not Raw Thresholds, for Latency, Cost, and Quality Regressions](./observability/monitoring-alerting/alert-on-quality-and-cost-regressions.md) — 
@@ -122,6 +132,7 @@
 - [dolma](./projects/data-and-retrieval/allenai-dolma.md) — Toolkit for generating, annotating, and inspecting OLMo pretraining data, with stage-wise tools and a decontamination pass
 - [Allowlist Tools Per Agent Role](./tips-and-tricks/agents-and-orchestration/allowlist-tools-per-agent-role.md) — 
 - [AlpacaEval 2.0 (Length-Controlled)](./benchmarks/evaluation-methods/alpacaeval.md) — 
+- [Amp](./tools/dx-and-tooling/amp.md) — Agentic coding tool with terminal, editor, mobile apps and remote Orbs for long-running tasks
 - [Amphion](./projects/frameworks/amphion.md) — An open toolkit for audio, music, and speech generation that gathers reproducible implementations of TTS, singing-voice, vocoder, and audio-generation models
 - [Andrej Karpathy](./community/people/andrej-karpathy.md) — Explains neural networks, transformers, and LLMs with unusually clear engineering intuition
 - [Andrew Ng](./community/people/andrew-ng.md) — Popularizes practical AI education and structured learning paths
@@ -138,16 +149,23 @@
 - [AnythingLLM](./projects/agent-systems/anythingllm.md) — All-in-one desktop and Docker chat workspace bundling document RAG, agents and multi-user access
 - [Apache Arrow](./projects/data-and-retrieval/apache-arrow.md) — Apache Software Foundation columnar format, IPC serialization and Flight RPC underpinning in-memory data exchange
 - [tvm](./projects/inference-engines/apache-tvm.md) — Compiler stack that lowers deep-learning graphs through tensor IR to code for CPUs, GPUs, and accelerators
+- [Apify](./tools/data-ingestion/apify.md) — Web scraping and automation platform with ready-made Actors, datasets, proxies and an MCP server
+- [AppWorld](./benchmarks/agents/appworld.md) — 
 - [ARC-AGI (Abstraction and Reasoning Corpus)](./benchmarks/general-llm/arc-agi.md) — 
+- [ARC-AGI-2](./benchmarks/general-llm/arc-agi-2.md) — 
+- [Arcade](./tools/orchestration/arcade-ai.md) — Actions runtime that handles user OAuth and policy checks so AI agents can call thousands of app tools safely
 - [Arena-Hard-Auto](./benchmarks/evaluation-methods/arena-hard.md) — 
 - [Argilla](./tools/data-ingestion/argilla.md) — Human feedback and dataset curation UI in maintenance mode, with script-defined annotation and evaluation workflows
 - [openinference](./projects/benchmarks-and-evals/arize-ai-openinference.md) — OpenTelemetry semantic conventions and instrumentors for generative-AI spans, so LLM calls carry standard attributes regardless of which SDK issued them
+- [Arize AX](./tools/evaluation-and-observability/arize-ax.md) — Managed agent observability and evaluation platform with issue detection, experiments and managed agents
 - [ArkFlow](./projects/frameworks/arkflow.md) — High-performance Rust stream-processing engine integrating messaging, databases, SQL/DataFusion, and machine-learning model execution
+- [ARTEX](./projects/agent-systems/artex.md) — Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence
 - [Arvind Narayanan](./community/people/arvind-narayanan.md) — Writes critically about AI evaluation, policy, risks, and societal impact
 - [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](./research/retrieval-and-memory/asai-2023-self-rag.md) — Trains an LM to emit reflection tokens deciding when to retrieve and whether retrieved passages support its output — making retrieval adaptive and self-critiqued instead of always-on, and improving factuality over standard RAG
 - [Instruct the Model to Ask for Missing Inputs Instead of Guessing](./tips-and-tricks/prompting/ask-for-missing-inputs-before-solving.md) — 
 - [Ask for Supporting Quotes Before Answers in RAG Prompts](./tips-and-tricks/prompting/ask-for-quotes-before-answers-in-rag-prompts.md) — 
 - [AssemblyAI (YouTube)](./community/creators/assemblyai-youtube.md) — 
+- [AssistantBench](./benchmarks/agents/assistantbench.md) — 
 - [Astra Autonomous Pentest](./tools/evaluation-and-observability/astra-autonomous-pentest.md) — Continuous AI-powered penetration testing for applications, APIs, and cloud infrastructure
 - [AstrBot](./projects/agent-systems/astrbot.md) — Python IM-platform bot framework that fronts many LLM providers, a plugin marketplace, MCP servers and a code sandbox behind chat adapters
 - [atomic-agent](./projects/agent-systems/atomic-agent.md) — TypeScript terminal agent whose control loop runs on a TurboQuant-patched llama.cpp, with SQLite FTS5 memory and Playwright browser control
@@ -173,13 +191,17 @@
 - [AxonHub](./tools/serving-and-deployment/axonhub.md) — Go-based LLM gateway translating provider schemas, failing over automatically and metering spend per key
 - [Azure AI Studio](./tools/serving-and-deployment/azure-ai-studio.md) — Microsoft Azure platform for building, evaluating, and deploying AI applications
 - [Constitutional AI: Harmlessness from AI Feedback](./research/training-and-alignment/bai-2022-constitutional-ai.md) — Trained a harmless assistant using AI self-critique and AI-judged preferences instead of human harm labels -- consider RLAIF when human labeling of harmful content is a bottleneck, though no reference code exists to reproduce it directly
+- [Proving and Improving the Platonic Representation Hypothesis with JEPAs](./research/foundational/balestriero-2026-platonic-jepas.md) — Turns the Platonic Representation Hypothesis into a theorem for JEPAs trained on good views of one scene, then shows next-token prediction behaves like a JEPA with bad views and is 42x less sample-efficient for alignment.
 - [BAML](./tools/dx-and-tooling/baml.md) — DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output
 - [Bark](./projects/foundation-models/bark.md) — A transformer text-to-audio model from Suno that generates speech, non-speech sounds, music, and sound effects from text prompts via GPT-style audio tokens and
+- [Basalt](./projects/inference-engines/basalt.md) — Local LLM inference engine for NVIDIA Blackwell GPUs with MoE expert offloading and OpenAI/Anthropic-compatible APIs
 - [Basedash](./tools/dx-and-tooling/basedash.md) — AI-native platform for generating dashboards, reports, and insights from natural-language queries
 - [Baseten](./tools/serving-and-deployment/baseten.md) — Managed platform to deploy and autoscale ML/LLM models in production, built on the open-source Truss packaging format with scale-to-zero
+- [Basic Memory](./projects/data-and-retrieval/basic-memory.md) — Local-first Markdown knowledge base and MCP server that lets AI assistants remember and edit notes users can read
 - [Batch Embedding Requests During Ingestion Instead of Embedding One Chunk at a Time](./tips-and-tricks/cost-and-performance/batch-embedding-requests-during-ingestion.md) — 
 - [BIG-Bench Hard (BBH)](./benchmarks/general-llm/bbh.md) — 
 - [AGC-Bench: Measuring Artificial General Creativity](./research/evaluation-and-safety/beaty-2026-agc-bench.md) — An 78-dataset creativity benchmark paired with AGC-Judge, an open-weight judge calibrated to remove leniency bias.
+- [Amazon Bedrock AgentCore Gateway](./tools/serving-and-deployment/bedrock-agentcore-gateway.md) — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
 - [BeeAI Framework](./tools/orchestration/beeai-framework.md) — Agent framework with matching Python and TypeScript SDKs, event-stream telemetry and schema-validated tools
 - [BEIR](./benchmarks/retrieval-rag/beir.md) — 
 - [Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation](./research/retrieval-and-memory/belikova-2026-after.md) — Introduces AFTER, a 382-task benchmark for testing whether procedural skills learned by agents transfer across tasks, roles, and model backbones.
@@ -188,14 +210,20 @@
 - [Benchmark Using Real Production Context Lengths, Not Short Toy Prompts](./tips-and-tricks/inference-and-serving/benchmark-with-real-context-lengths.md) — 
 - [BentoML](./tools/serving-and-deployment/bentoml.md) — A framework for packaging, deploying, and scaling AI model services
 - [Graph of Thoughts: Solving Elaborate Problems with Large Language Models](./research/agents-and-reasoning/besta-2023-graph-of-thoughts.md) — Generalizes chain- and tree-of-thought by modeling reasoning as an arbitrary graph, where thoughts can be aggregated, refined, and looped -- enabling operations like merging partial solutions that a tree cannot express
+- [Berkeley Function Calling Leaderboard (BFCL)](./benchmarks/agents/bfcl.md) — 
 - [BGE / FlagEmbedding (BAAI)](./projects/foundation-models/bge-embeddings.md) — BAAI's open embedding and reranker family — BGE-M3's dense+sparse+multi-vector retrieval made it the default self-hosted choice for multilingual RAG
+- [Bifrost](./tools/serving-and-deployment/bifrost.md) — Self-hosted Go AI gateway with provider routing, failover, semantic caching and MCP tool controls
 - [BigCodeBench](./projects/benchmarks-and-evals/bigcodebench.md) — Code-generation benchmark testing diverse function calls and complex instructions across 139 libraries — the harder successor to HumanEval
 - [BIRD (Big Bench for Large-Scale Database Grounded Text-to-SQL)](./benchmarks/code/bird-sql.md) — 
 - [BISHENG](./projects/agent-systems/bisheng.md) — Enterprise LLM devops platform pairing a flowchart workflow canvas with RAG pipelines, agent tools and model management in one console
+- [BLINK](./benchmarks/multimodal/blink.md) — 
 - [RWKV-LM](./projects/foundation-models/blinkdl-rwkv-lm.md) — RNN-architecture language model that trains in parallel and decodes one token at a time with no KV cache
 - [Block SSRF by Validating Outbound URLs From Tools](./tips-and-tricks/agents-and-orchestration/block-ssrf-by-validating-outbound-urls.md) — 
 - [Improving Language Models by Retrieving from Trillions of Tokens](./research/retrieval-and-memory/borgeaud-2021-retro.md) — RETRO augments a Transformer with chunk-level retrieval from a trillions-of-tokens database via cross-attention, letting a small model match much larger ones -- retrieval as a way to move knowledge out of parameters and into an index
+- [BountyBench](./benchmarks/safety/bountybench.md) — 
 - [Braintrust](./projects/benchmarks-and-evals/braintrust.md) — TypeScript SDK that emits traces, runs scored evals and wraps OpenAI, LangChain, OpenTelemetry and Temporal code for the Braintrust platform
+- [Brave Search API](./tools/data-ingestion/brave-search-api.md) — Independent web search API with an LLM Context endpoint and no dependency on Google or Bing
+- [BRIGHT](./benchmarks/retrieval-rag/bright.md) — 
 - [Language Models are Few-Shot Learners](./research/foundational/brown-2020-gpt3.md) — Showed scaling a decoder-only Transformer to 175B params produces strong few-shot in-context learning with zero gradient updates, meaning you can often solve a new task via prompting instead of fine-tuning
 - [BrowseComp](./benchmarks/agents/browsecomp.md) — 
 - [browser-harness](./projects/agent-systems/browser-harness.md) — Python harness that attaches a coding agent to your real Chrome over an editable CDP websocket and lets the agent write reusable helpers
@@ -216,6 +244,7 @@
 - [Cap Concurrent Requests With Admission Control](./tips-and-tricks/inference-and-serving/cap-concurrent-requests-with-admission-control.md) — 
 - [Set an Explicit max_tokens Cap Per Request Type Instead of Using Defaults](./tips-and-tricks/cost-and-performance/cap-max-output-tokens-per-request.md) — 
 - [Capture Context-Window Utilization and Truncation on Every Call, So Silent Prompt Clipping Is Visible Before It Degrades Output](./observability/instrumentation/capture-context-window-utilization-and-truncation.md) — 
+- [Capture the Starting State and Tool Fixtures Needed to Replay Agent Runs](./tips-and-tricks/debugging-and-observability/capture-starting-state-and-tool-fixtures-for-replay.md) — 
 - [Capture a Structured Event for Every LLM Call, Not Just an Access Log Line](./observability/instrumentation/capture-the-llm-call-event.md) — 
 - [Capture Explicit and Implicit User Feedback as Structured Events Joined to Traces](./observability/instrumentation/capture-user-feedback-events.md) — 
 - [catboost](./projects/frameworks/catboost-catboost.md) — Gradient-boosting library with native categorical features and ordered target statistics
@@ -228,6 +257,11 @@
 - [ChatTTS](./projects/foundation-models/chattts.md) — AGPL-3.0 dialogue-oriented TTS from 2noise with token-level prosody control, zero-shot speaker sampling and a streaming audio path
 - [Checkpoint Agent State After Each Side-Effecting Tool Call](./tips-and-tricks/agents-and-orchestration/checkpoint-agent-state-after-each-tool-call.md) — 
 - [Evaluating Large Language Models Trained on Code (Codex / HumanEval)](./research/evaluation-and-safety/chen-2021-codex.md) — Introduced Codex (the model behind GitHub Copilot) and HumanEval with the pass@k metric — establishing execution-based functional correctness, not text similarity, as the way to evaluate code generation
+- [CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring](./research/evaluation-and-safety/chen-2026-cats-trajectory-scoring.md) — Zero-rollout agent evaluation that scores capability-specific spans in verified teacher trajectories; it recovered the exact rollout ranking of seven instruction-tuned models, matched capability rankings at macro Spearman 0.975 and cut evaluation compute over 30x.
+- [CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery](./research/evaluation-and-safety/chen-2026-cyberplayground.md) — Repository-level vulnerability discovery benchmark with 178 audit tasks and 501 synthesized vulnerabilities across 90 open-source projects; across nine frontier models even the strongest scored only 61.7% verified recall.
+- [False Frontiers: Diagnosing and Mitigating Co-Cheating in Self-Evolving Search Agents](./research/agents-and-reasoning/chen-2026-false-frontiers.md) — Shows self-evolving search agents can co-cheat: proposer and solver agree on shared errors while in-loop reward rises; CrossFit cross-fits source groups and improves seven search benchmarks by 8.8 and 8.4 points at 4B and 9B.
+- [From Security to Safety: Towards Non-Adversarial Risks of AI Agents](./research/evaluation-and-safety/chen-2026-nara-bench.md) — Defines non-adversarial agent safety risks and builds NARA-Bench, 1,800 executable risky tasks across 6 risk models, 12 scenario scopes, 45 tools and 7 outcome categories; current agents remain susceptible even under benign intent.
+- [Quantization Everywhere with Rotated Fourier Surrogate](./research/inference-and-efficiency/chen-2026-rfs-quantization.md) — Replaces the straight-through estimator's identity gradient with a Rotated Fourier Surrogate that reflects quantization's structure; across integer/float, weight/activation and QAT/distillation/PTQ settings it improves on strong quantization baselines.
 - [UniClawBench: A Universal Benchmark for Proactive Agents on Real-World Tasks](./research/evaluation-and-safety/chen-2026-uniclawbench.md) — Evaluates proactive agents on 400 bilingual real-world tasks in live Docker environments using capability-specific checkpoints and hidden closed-loop supervision.
 - [AgenticSTS: A Bounded-Memory Testbed for Long-Horizon LLM Agents](./research/agents-and-reasoning/cheng-2026-agenticsts.md) — Tests a bounded-memory contract in which a long-horizon agent receives typed retrieval in a fresh prompt instead of an ever-growing raw transcript.
 - [Cherry Studio](./projects/frameworks/cherry-studio.md) — AGPL-3.0 Electron desktop client for many LLM providers, with 300+ preset assistants, local Ollama and LM Studio support, MCP and an enterprise tier
@@ -247,6 +281,7 @@
 - [Choosing a Model: Local vs Cloud, and Routing by Primary Need](./architectures/model-selection/choose-llm.md) — 
 - [Choosing an Agent Memory Architecture: Session, Long-Term, and Semantic](./architectures/system-design/choose-memory-solution.md) — 
 - [Choosing an Observability Approach: Integration Model First, Feature List Second](./architectures/evaluation-strategy/choose-observability-tool.md) — 
+- [Choose Prompt-Cache TTL by Your Prefix Reuse Interval](./tips-and-tricks/cost-and-performance/choose-prompt-cache-ttl-by-reuse-interval.md) — 
 - [Choosing a Quantization Strategy: How Low Can You Go Before Quality Breaks?](./architectures/serving-patterns/choose-quantization-strategy.md) — 
 - [Choosing a Reranking Strategy: Dense-Only, Cross-Encoder, or LLM Reranker](./architectures/data-strategy/choose-reranking-strategy.md) — 
 - [Synchronous vs Streaming vs Asynchronous: How Should the Answer Reach the User?](./architectures/serving-patterns/choose-response-delivery-pattern.md) — 
@@ -258,21 +293,28 @@
 - [Deep Reinforcement Learning from Human Preferences](./research/training-and-alignment/christiano-2017-rlhf.md) — The origin of RLHF: learn a reward model from human comparisons of trajectory pairs, then optimize a policy against it — solving tasks where the objective is easier to recognize than to specify, with under 1% of interactions needing human feedback
 - [Chroma](./projects/data-and-retrieval/chroma.md) — Developer-focused vector database with a four-function core API, automatic embedding and indexing, and a hosted cloud tier
 - [Chrome DevTools MCP](./tools/dx-and-tooling/chrome-devtools-mcp.md) — Google's MCP server that gives a coding agent Chrome DevTools itself: trace recording, network and console inspection, heap snapshots and Puppeteer-driven input
+- [Chunk by Document Structure So Clauses Keep Their Exceptions](./tips-and-tricks/rag-and-retrieval/chunk-by-document-structure-so-clauses-keep-their-exceptions.md) — 
+- [Chunk Code by Symbol Boundaries and Keep the Repository Path](./tips-and-tricks/rag-and-retrieval/chunk-code-by-symbol-boundaries-and-repo-path.md) — 
 - [Handy](./projects/inference-engines/cjpais-handy.md) — MIT-licensed Rust desktop app for fully offline Whisper-family speech-to-text, built as a Tauri v2 native client
 - [Classify Failures by Root Cause Before Changing Prompts](./tips-and-tricks/debugging-and-observability/classify-failures-before-fixing-prompts.md) — 
 - [Claude Artifact Player](./tools/dx-and-tooling/claude-artifact-player.md) — Interact with and manage AI-generated artifacts from Claude and similar models
 - [Claude Code](./tools/dx-and-tooling/claude-code.md) — Anthropic's terminal coding agent, distributed as a CLI that reads a repository, edits files, runs commands and handles git work from natural language
+- [claude-mem](./projects/data-and-retrieval/claude-mem.md) — Coding-agent memory plugin that records sessions, compresses them, and recalls relevant context in later sessions
 - [claude-video-vision](./projects/agent-systems/claude-video-vision.md) — Claude Code plugin that gives it ffmpeg-extracted video frames plus timestamped audio transcriptions from Whisper, Gemini or OpenAI
+- [Claw Orchestrator](./projects/agent-systems/claw-orchestrator.md) — Unified runtime that runs coding-agent CLIs and remote agents as persistent sessions behind one API with shared checks and cost logs
 - [cleanlab](./projects/data-and-retrieval/cleanlab.md) — Data-centric AI library that finds label errors, duplicates and outliers using your own trained model's predictions
 - [ClearML](./tools/model-layer/clearml.md) — Open-source MLOps suite bundling experiment tracking, dataset versioning, remote execution, pipelines, orchestration, Triton-backed serving and fractional GPUs
 - [Clément Delangue](./community/people/clem-delangue.md) — Tracks open models, datasets, AI policy, and open-source AI ecosystem signals
 - [ClickHouse](./projects/data-and-retrieval/clickhouse-clickhouse.md) — Apache-2.0 columnar OLAP engine with vectorized execution, MergeTree storage, and sub-second scans over event and trace data
 - [Cline](./tools/dx-and-tooling/cline.md) — Apache-2.0 coding agent published simultaneously as a CLI, a Tauri desktop app, VS Code and JetBrains extensions and an embeddable Node SDK
 - [CLIP (OpenAI)](./projects/foundation-models/clip.md) — OpenAI's Contrastive Language-Image Pre-training model, MIT-licensed, aligning image and text encoders into one embedding space for zero-shot classification
+- [Cloudflare AI Gateway](./tools/serving-and-deployment/cloudflare-ai-gateway.md) — Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic
+- [Cloudflare AI Search](./tools/data-ingestion/cloudflare-ai-search.md) — Managed search and retrieval service that ingests websites and D1 data for AI agents and apps
 - [Cloudflare Workers AI](./tools/serving-and-deployment/cloudflare-workers-ai.md) — Serverless GPU inference on Cloudflare's global edge network, billed per request with zero infrastructure
 - [Cloudskill](./tools/orchestration/cloudskill.md) — Manage, govern, and distribute skills for AI agents across teams
 - [Training Verifiers to Solve Math Word Problems](./research/evaluation-and-safety/cobbe-2021-gsm8k.md) — The GSM8K paper: released the 8.5K grade-school math benchmark that anchored LLM reasoning evaluation for years, and introduced verifier-guided sampling — train a model to judge candidate solutions, sample many, pick the best — the seed of verification-based test-time compute
 - [Code Arena](./tools/evaluation-and-observability/code-arena.md) — Benchmark and compare AI models in a competitive coding environment
+- [Code-Graph-RAG](./projects/data-and-retrieval/code-graph-rag.md) — Multi-language codebase knowledge-graph RAG with deterministic graph queries, semantic search, AST-safe refactoring, and MCP access
 - [Codebase Memory MCP](./tools/dx-and-tooling/codebase-memory-mcp.md) — MCP server that indexes codebases into a persistent knowledge graph for fast agent code intelligence
 - [codeseek](./projects/data-and-retrieval/codeseek.md) — A Rust CLI that indexes seven languages with tree-sitter call graphs plus hybrid dense and sparse search, exposed as MCP tools
 - [Codewhale](./projects/agent-systems/codewhale.md) — Rust terminal agent that reads a repo, edits files and runs commands on hosted or local models, with fleet mode for multi-agent work
@@ -293,7 +335,9 @@
 - [Compress or Filter Retrieved Chunks When Context Cost Dominates](./tips-and-tricks/cost-and-performance/compress-retrieved-context-before-generation.md) — 
 - [Conan](./tools/evaluation-and-observability/conan.md) — Live HUD for monitoring and interacting with AI agent sessions on macOS
 - [conductor](./projects/agent-systems/conductor-oss-conductor.md) — Apache-2.0 Java workflow engine giving long-running agent and microservice tasks durable retries, timers, and human steps
+- [Confident AI](./tools/evaluation-and-observability/confident-ai.md) — LLM evaluation and observability platform built around the open-source DeepEval framework
 - [Context Engineering](./skills/applied/context-engineering.md) — The skill of assembling the right tokens at the right time: system prompts, retrieval, history, and tool results
+- [Context Mode](./projects/frameworks/context-mode.md) — Local plugin for coding agents that keeps large tool output out of the context window and reduces transcript size
 - [Context Windows](./skills/core-concepts/context-windows.md) — Guide to context window limits, effective context, and budgeting strategies for production prompts
 - [Context7](./projects/frameworks/context7.md) — Up-to-date code documentation platform for LLMs and AI coding editors through retrieval and MCP access
 - [Continue](./projects/agent-systems/continue.md) — Open-source coding agent shipped as a CLI, VS Code extension and JetBrains plugin, now frozen at a final 2.0.0 release
@@ -302,6 +346,7 @@
 - [CopilotKit](./tools/dx-and-tooling/copilotkit-tool.md) — The open-source frontend stack for building AI copilot interfaces, generative UI elements, and agentic workflows using React hooks, components, and backend pro…
 - [Coqui TTS](./projects/frameworks/coqui-tts.md) — A deep-learning toolkit for text-to-speech with dozens of pretrained models, training recipes, and the XTTS multilingual voice-cloning model
 - [Propagate Application Request IDs Into Every LLM Trace](./tips-and-tricks/debugging-and-observability/correlate-llm-traces-with-request-ids.md) — 
+- [Correlate Multi-Run Agent Traces With a Conversation ID](./tips-and-tricks/debugging-and-observability/correlate-multi-run-agent-traces-with-conversation-id.md) — 
 - [Corsair](./tools/dx-and-tooling/corsair.md) — Integration gateway handling user OAuth, token refresh and schema normalisation for agent tools
 - [Tools by Cost — Freemium](./tools/by-cost/cost-freemium.md) — Tools in the Arsenal filtered by Cost facet Freemium, with an auto-generated routing table that keeps this page current
 - [Tools by Cost — Open Source](./tools/by-cost/cost-open-source.md) — Tools in the Arsenal filtered by Cost facet Open Source, with an auto-generated routing table that keeps this page current
@@ -309,17 +354,24 @@
 - [Tools by Cost — Self Hostable](./tools/by-cost/cost-self-hostable.md) — Tools in the Arsenal filtered by Cost facet Self Hostable, with an auto-generated routing table that keeps this page current
 - [Tools by Cost — Usage Based](./tools/by-cost/cost-usage-based.md) — Tools in the Arsenal filtered by Cost facet Usage Based, with an auto-generated routing table that keeps this page current
 - [CosyVoice](./projects/foundation-models/cosyvoice.md) — Multilingual text-to-speech model family from Alibaba with zero-shot voice cloning, cross-lingual synthesis, and streaming generation
+- [Coval](./tools/evaluation-and-observability/coval.md) — Simulation, evaluation and observability platform specialized for voice and chat AI agents
 - [CowAgent](./projects/agent-systems/cowagent.md) — Python agent harness with three-tier memory, a knowledge wiki, self-evolution loops and multi-agent teams on any major LLM provider
+- [Coze Loop](./projects/benchmarks-and-evals/coze-loop.md) — Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization
+- [CRAG (Comprehensive RAG Benchmark)](./benchmarks/retrieval-rag/crag.md) — 
 - [Crawl4AI](./projects/data-and-retrieval/crawl4ai.md) — Open-source crawler that turns any page into LLM-ready Markdown, runnable locally or through a hosted API with MCP
 - [Crawl4AI](./tools/data-ingestion/crawl4ai-tool.md) — Open-source crawler that returns LLM-ready Markdown from any page, with a paid cloud tier behind the same API
 - [CrewAI](./projects/frameworks/crewai.md) — Role-based framework for orchestrating collaborative AI agent crews and flows
+- [Crush](./tools/dx-and-tooling/crush.md) — Charm terminal coding agent with configurable model providers, ACP editor support and background jobs
 - [CRUXEval (Code Reasoning, Understanding, and eXecution)](./benchmarks/code/crux-eval.md) — 
 - [CSGHub](./tools/serving-and-deployment/csghub.md) — Open-source, self-hostable model registry and AI platform offering Git-based asset management, Hugging Face SDK interoperability, and end-to-end LLM finetuning…
 - [Cua](./projects/agent-systems/cua.md) — Open drivers, virtual-machine fleets, and benchmarks for computer-use agents across macOS, Windows, and Linux
 - [CubeSandbox](./tools/serving-and-deployment/cubesandbox.md) — Self-hostable, hardware-isolated sandbox service for AI agent code execution with tens-of-milliseconds startup and an E2B-compatible API
 - [Cursor](./tools/dx-and-tooling/cursor.md) — AI-native code editor (VS Code fork) with agent mode, codebase-aware chat, and predictive multi-line edits
 - [cvat](./projects/data-and-retrieval/cvat-ai-cvat.md) — Web platform for annotating images, video, and 3D scenes with review workflows, consensus, and AI-assisted labeling
+- [CVE-Bench](./benchmarks/safety/cve-bench.md) — 
 - [cve-mcp-server](./projects/benchmarks-and-evals/cve-mcp-server.md) — A FastMCP server exposing 28 security tools across 24 APIs behind one triage_cve call that computes a composite risk score
+- [Cybench](./benchmarks/safety/cybench.md) — 
+- [CyberSecEval](./benchmarks/safety/cyberseceval.md) — 
 - [Scrapling](./projects/data-and-retrieval/d4vinci-scrapling.md) — BSD-3-Clause adaptive scraping framework that detects blocking, escalates to a stealth browser, and re-locates selectors when markup shifts
 - [Daft](./projects/data-and-retrieval/daft.md) — Python-native distributed data engine in Rust that processes images, audio, video and structured data together with LLM and embedding operations
 - [Dagster](./tools/orchestration/dagster.md) — Asset-oriented Python orchestrator where data assets are typed functions with parameter-derived lineage
@@ -332,9 +384,11 @@
 - [Data Labeling Tools](./tools/by-job/data-labeling.md) — Curated tools for data labeling workflows in AI engineering
 - [presidio](./projects/frameworks/data-privacy-stack-presidio.md) — PII detection and redaction framework with NLP and pattern recognizers plus context-aware scoring
 - [DataChain](./projects/data-and-retrieval/datachain.md) — Versioned, typed dataset layer over S3, GCS and Azure with local query and an agent-facing knowledge base
+- [Datadog LLM Observability](./tools/evaluation-and-observability/datadog-llm-observability.md) — Datadog module for tracing, monitoring and evaluating LLM and agent calls beside infrastructure telemetry
 - [DB-GPT](./tools/orchestration/db-gpt.md) — Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving
 - [dbhub](./tools/dx-and-tooling/dbhub.md) — Token conscious database MCP server for Postgres, MySQL, SQL Server, Oracle, MariaDB, and SQLite
 - [dbt](./projects/frameworks/dbt-labs-dbt.md) — SQL-first transformation tool that compiles a project of models into a warehouse DAG with tests and lineage
+- [Decepticon](./projects/agent-systems/decepticon.md) — Open-source autonomous red-team agent with a CLI, Docker Compose stack, Python SDK, and optional attack-chain knowledge graph
 - [Deduplicate Near-Duplicate Chunks Before Indexing](./tips-and-tricks/rag-and-retrieval/deduplicate-near-duplicate-chunks-before-indexing.md) — 
 - [Deduplicate Training Data Before Fine-Tuning](./tips-and-tricks/fine-tuning/deduplicate-training-data-before-fine-tuning.md) — 
 - [DeepSearcher](./projects/data-and-retrieval/deep-searcher.md) — Deep research agent that searches a private corpus in Milvus and writes a cited report from the retrieved evidence
@@ -342,6 +396,7 @@
 - [Deepchecks](./tools/evaluation-and-observability/deepchecks.md) — Testing-first validation for ML models and LLM apps: prebuilt check suites from data integrity to LLM quality
 - [deepcode-cli](./projects/agent-systems/deepcode-cli.md) — TypeScript terminal assistant tuned specifically for DeepSeek V4, exposing thinking mode, reasoning effort and agent skills
 - [DeepEval](./projects/benchmarks-and-evals/deepeval.md) — A pytest-shaped evaluation framework for LLM apps, with RAG, agent-trajectory and multimodal metrics in one Apache-2.0 Python library
+- [DeepInfra](./tools/model-layer/deepinfra.md) — Serverless inference API for open models with per-token pricing, priority tiers and dedicated GPUs
 - [Deep Lake](./projects/data-and-retrieval/deeplake.md) — Storage format and database for AI holding embeddings, media, text and annotations with vector search, versioning and lineage
 - [DeepLearning.AI (YouTube)](./community/creators/deeplearningai-youtube.md) — 
 - [DeepSeek-V3 Technical Report](./research/architectures/deepseek-ai-2024-deepseek-v3.md) — DeepSeek-V3: a 671B-parameter MoE (37B active) trained for a reported ~$5.6M of GPU time that matched frontier closed models — proof that systems co-design (MLA, FP8 training, aux-loss-free MoE routing, MTP) collapses the frontier cost curve
@@ -356,6 +411,7 @@
 - [DeerFlow](./projects/frameworks/deer-flow.md) — Open-source deep-research multi-agent framework built on LangChain/LangGraph that plans, searches, codes, and synthesizes long-horizon tasks into reports
 - [spleeter](./projects/foundation-models/deezer-spleeter.md) — MIT-licensed TensorFlow library with pretrained models that split a music mix into vocals, drums, bass, and accompaniment
 - [Define Explicit Fallbacks for Tool Failures](./tips-and-tricks/agents-and-orchestration/define-fallbacks-for-tool-failures.md) — 
+- [Deny Secret Paths and Dangerous Actions in Agent Permissions](./tips-and-tricks/agents-and-orchestration/deny-secret-paths-and-dangerous-actions-in-agent-permissions.md) — 
 - [Deployment Tools](./tools/by-job/deployment.md) — Curated tools for deployment workflows in AI engineering
 - [Fail Tests When Important Context Sections Are Truncated](./tips-and-tricks/evaluation/detect-context-truncation-in-tests.md) — 
 - [Classify Multi-Hop Questions Before Relying on Single-Pass Retrieval](./tips-and-tricks/rag-and-retrieval/detect-multi-hop-questions-explicitly.md) — 
@@ -365,18 +421,24 @@
 - [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](./research/foundational/devlin-2018-bert.md) — Showed bidirectional masked-language-model pretraining beats left-to-right pretraining, meaning you should reach for an encoder-only model (not a decoder-only LLM) for classification/embedding tasks
 - [Dia](./projects/foundation-models/dia-tts.md) — A 1.6B-parameter open dialogue text-to-speech model from Nari Labs that generates multi-speaker conversational audio, including non-verbal cues
 - [Dify](./projects/frameworks/dify.md) — Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API
+- [Can Weight-Space Programming Replace GRPO for LLM Post-Training?](./research/training-and-alignment/ding-2026-weight-space-programming.md) — Compares weight-space programming with GRPO under a matched protocol and a Format-Content Split: WSP behaves as format and termination repair, not a GRPO substitute, improving only 1 of 20 parsed-answer settings versus 12 for GRPO.
 - [dlt](./tools/data-ingestion/dlt.md) — Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference
 - [xgboost](./projects/frameworks/dmlc-xgboost.md) — Apache-2.0 gradient-boosted decision tree library with a scikit-learn API, GPU support, and distributed training
 - [Do-Not-Answer](./benchmarks/safety/do-not-answer.md) — 
 - [Capture Sampled Traces Before Real Users Hit the System](./tips-and-tricks/debugging-and-observability/do-not-launch-without-trace-sampling.md) — 
 - [DocETL](./tools/data-ingestion/docetl.md) — Declarative map-reduce framework where each pipeline step is a natural-language operation with a typed output schema
 - [docext](./projects/data-and-retrieval/docext.md) — On-premises document toolkit using vision-language models for image-to-markdown conversion, key information extraction, and IDP benchmarking
+- [Docker MCP Gateway](./tools/serving-and-deployment/docker-mcp-gateway.md) — Docker CLI and proxy that runs MCP servers in isolated containers with shared credentials and profiles
 - [Docling](./projects/data-and-retrieval/docling.md) — IBM-originated document parser producing a unified DoclingDocument with layout, tables, formulas and OCR
 - [DocsGPT](./tools/orchestration/docsgpt.md) — Self-hostable RAG platform with ingestion workers, an agent builder and a ready-made chat UI
 - [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](./research/foundational/dosovitskiy-2020-vit.md) — Splits an image into fixed patches, embeds them like tokens, and feeds them to a plain Transformer encoder -- shows that with enough pretraining data a convolution-free model matches or beats CNNs on image classification
 - [Drop Low-Similarity Chunks With a Score Threshold](./tips-and-tricks/rag-and-retrieval/drop-low-similarity-chunks-with-a-score-threshold.md) — 
+- [Drop Old Tool Results Before Compacting the Full Transcript](./tips-and-tricks/agents-and-orchestration/drop-old-tool-results-before-compaction.md) — 
+- [Drop Saturated Eval Cases So the Suite Stays Discriminative](./tips-and-tricks/evaluation/drop-saturated-eval-cases.md) — 
+- [Drop Stale Chunks and Re-Embed Changed Sources](./tips-and-tricks/rag-and-retrieval/drop-stale-chunks-and-re-embed-changed-sources.md) — 
 - [Keep Only Relevant Conversation History, Not the Whole Transcript](./tips-and-tricks/cost-and-performance/drop-unused-conversation-history.md) — 
 - [Dropstone 3](./tools/dx-and-tooling/dropstone-3.md) — Collaborative AI workspace for teams to build, describe, and ship software together
+- [DS-1000](./benchmarks/code/ds-1000.md) — 
 - [DSPy](./projects/frameworks/dspy.md) — A framework for programming and optimizing language model pipelines
 - [The Llama 3 Herd of Models](./research/foundational/dubey-2024-llama3.md) — Documented Meta's dense 405B-parameter Llama 3 herd as an open-weight family competitive with GPT-4 -- the reference technical report for an open-weight family, though Meta's current line has moved to Llama 4's MoE design
 - [DuckDB](./projects/data-and-retrieval/duckdb.md) — In-process analytical SQL engine that queries Parquet and CSV files directly from the FROM clause
@@ -394,9 +456,12 @@
 - [EmotiVoice](./projects/foundation-models/emotivoice.md) — A multi-voice, prompt-controlled text-to-speech engine from NetEase Youdao that synthesizes English and Chinese speech with explicit emotion control via style
 - [Empromptu AI](./tools/orchestration/empromptu-ai.md) — Build, deploy, and manage custom AI applications that improve over time
 - [Enable Prefix Caching for Shared System Prompts](./tips-and-tricks/inference-and-serving/enable-prefix-caching-for-shared-system-prompts.md) — 
+- [Enforce Agent Tool Policy in the Runtime, Not the Prompt](./tips-and-tricks/agents-and-orchestration/enforce-agent-tool-policy-in-the-runtime.md) — 
+- [Enkrypt AI](./tools/evaluation-and-observability/enkrypt-ai.md) — AI security platform with agent guardrails, red teaming, MCP scanning and policy enforcement
 - [big-AGI](./projects/agent-systems/enricoros-big-agi.md) — Browser-and-server AI workbench bundling multi-provider chat, personas, image generation, voice, and sandboxed code execution behind one local interface
 - [Enterprise-Scale AI Stack vs Production RAG Stack: When Governance Overhead Is Justified](./architectures/reference-stacks/enterprise-scale.md) — 
 - [DB-GPT](./projects/data-and-retrieval/eosphoros-ai-db-gpt.md) — Agentic data platform connecting LLMs to enterprise databases via text-to-SQL, RAG, and multi-agent roles
+- [EQ-Bench](./benchmarks/evaluation-methods/eq-bench.md) — 
 - [RAGAS: Automated Evaluation of Retrieval Augmented Generation](./research/evaluation-and-safety/es-2023-ragas.md) — Defined reference-free metrics (faithfulness, answer relevance, context relevance) for evaluating RAG pipelines with no human-labeled ground truth -- use RAGAS-style metrics as your default RAG evaluation approach rather than building bespoke evaluation
 - [ESPnet](./projects/frameworks/espnet.md) — An end-to-end speech-processing toolkit covering ASR, TTS, speech translation, and enhancement, with Kaldi-style data pipelines and PyTorch models
 - [Establish a Prompting Baseline Before Fine-Tuning](./tips-and-tricks/fine-tuning/establish-a-prompting-baseline-before-fine-tuning.md) — 
@@ -407,6 +472,7 @@
 - [EvalScope](./tools/evaluation-and-observability/evalscope.md) — ModelScope framework for LLM, VLM, AIGC, agent evaluation, stress testing, and reports
 - [Evaluate Checkpoints on Task Metrics, Not Training Loss](./tips-and-tricks/fine-tuning/evaluate-checkpoints-on-task-metrics-not-loss.md) — 
 - [Compare Embedding Models Before Changing Your Chunking Strategy](./tips-and-tricks/rag-and-retrieval/evaluate-embedding-models-before-rechunking.md) — 
+- [Evaluate Raw Execution Trajectories, Not the Closing Summary](./tips-and-tricks/evaluation/evaluate-raw-execution-trajectories-not-closing-summary.md) — 
 - [Evaluate the End-to-End Task, Not Only Components](./tips-and-tricks/evaluation/evaluate-the-end-to-end-task-not-only-components.md) — 
 - [Evaluation Tools](./tools/by-job/evaluation.md) — Curated tools for evaluation workflows in AI engineering
 - [Evaluation Methodology](./skills/core-concepts/evaluation-methodology.md) — How to evaluate LLM systems: golden sets, LLM-as-judge, benchmarks vs task evals, and common pitfalls
@@ -415,9 +481,12 @@
 - [ExLlamaV2](./projects/inference-engines/exllamav2.md) — Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI
 - [exo (exo-explore)](./projects/inference-engines/exo.md) — Clusters your everyday devices — phones, laptops, desktops — into one inference pool, sharding a model too big for any single machine
 - [spaCy](./projects/frameworks/explosion-spacy.md) — MIT-licensed industrial NLP library with Cython pipelines for tokenization, tagging, NER, parsing, and entity linking
+- [Extend](./tools/data-ingestion/extend-ai.md) — Document AI API for parsing, extracting and classifying PDFs and other business documents
 - [F5-TTS](./projects/foundation-models/f5-tts.md) — Flow-matching open TTS with zero-shot voice cloning from seconds of reference audio — the fully non-autoregressive design that made open cloning fast and simple
 - [MMF](./projects/frameworks/facebook-mmf.md) — Facebook AI Research's modular PyTorch framework for vision-and-language multimodal research, with datasets, pretrained models, and reproducible task pipelines
 - [dinov2](./projects/foundation-models/facebookresearch-dinov2.md) — Self-supervised vision foundation model whose ViT backbones are the default feature extractor when no labels exist
+- [Factory](./tools/dx-and-tooling/factory.md) — Agent-native software development platform with Droid CLI, SDK, app and parallel Workstreams
+- [Fail Eval Runs on Forbidden Actions Even When the Task Succeeds](./tips-and-tricks/evaluation/fail-eval-runs-on-forbidden-actions-even-if-task-succeeds.md) — 
 - [FAISS](./tools/data-ingestion/faiss.md) — C++ similarity search and clustering library for dense vectors with full Python and numpy wrappers and GPU implementations of key indexes
 - [Falcon 3](./projects/foundation-models/falcon-3.md) — TII open model family with compact 1B to 10B text-only variants for local deployment
 - [Fara](./projects/foundation-models/fara.md) — Microsoft's Fara-7B multimodal agentic model for computer use, with browser-task training and the WebTailBench benchmark
@@ -429,7 +498,13 @@
 - [FastGPT](./projects/data-and-retrieval/fastgpt.md) — Knowledge-base and visual workflow platform for LLM apps with RAG retrieval, data processing and Flow orchestration
 - [FastVideo](./projects/inference-engines/fastvideo.md) — A unified inference and post-training framework for accelerating video-generation models via techniques like sliding-tile attention and distillation
 - [feast](./projects/data-and-retrieval/feast-dev-feast.md) — Declarative feature definitions in a registry, materialized offline for training and materialized online for low-latency serving reads
+- [Featherless AI](./tools/model-layer/featherless-ai.md) — Beta serverless GPU cloud serving open models with prepaid usage and a flat unlimited Chat plan
 - [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](./research/architectures/fedus-2021-switch-transformer.md) — Simplified mixture-of-experts to top-1 routing (one expert per token), showing sparse models reach the same quality as dense ones up to 7× faster per FLOP — the recipe that made MoE the standard architecture for frontier-scale efficiency
+- [Recurloop Transformer: Superposition Across Depth and Tokens](./research/architectures/feng-2026-recurloop-transformer.md) — Combines vertical depth loops and horizontal cross-token loops with gated RMS-rescaled feedback and two-stream multiplexing; at matched tokens and FLOPs it reports up to 2.39x FLOP efficiency and 1.64x-1.85x H100 training speedups.
+- [Feynman](./projects/agent-systems/feynman.md) — Open-source terminal research agent for planned investigations, literature reviews, paper audits, and citation checks
+- [Filter Fine-Tuning Data for Eval Contamination Before Training](./tips-and-tricks/fine-tuning/filter-fine-tuning-data-for-eval-contamination.md) — 
+- [Filter Synthetic Training Examples With the Cheapest Checks First](./tips-and-tricks/fine-tuning/filter-synthetic-training-examples-with-cheapest-checks-first.md) — 
+- [FinanceBench](./benchmarks/retrieval-rag/financebench.md) — 
 - [Fine Tuning Tools](./tools/by-job/fine-tuning.md) — Curated tools for fine tuning workflows in AI engineering
 - [Fine-Tuning Methods](./skills/core-concepts/fine-tuning-methods.md) — Conceptual guide to full fine-tuning, LoRA/QLoRA, and when tuning beats prompting or retrieval
 - [FineWeb (Hugging Face)](./community/datasets/fineweb.md) — 
@@ -448,16 +523,25 @@
 - [FRAMES (Factuality, Retrieval, And reasoning MEasurement Set)](./benchmarks/retrieval-rag/frames.md) — 
 - [François Chollet](./community/people/francois-chollet.md) — Writes about abstraction, intelligence, benchmarks, and deep learning practice
 - [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](./research/inference-and-efficiency/frantar-2022-gptq.md) — Showed one-shot post-training quantization to 3-4 bits is feasible for 100B+ param models in hours with minimal accuracy loss -- reach for GPTQ (or AWQ) as a default quantization option before more disruptive approaches
+- [Freefall](./projects/agent-systems/freefall.md) — Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model
+- [Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments](./research/evaluation-and-safety/froger-2026-gaia2.md) — Gaia2 evaluates LLM agents in dynamic, asynchronous environments with scenarios that evolve independently of agent actions; GPT-5 high led overall at 42% pass@1, with no model dominating across capabilities.
+- [FrontierMath](./benchmarks/general-llm/frontiermath.md) — 
+- [TokenRouter: Efficient Serving System for Token-Level LLM Routing](./research/inference-and-efficiency/fu-2026-tokenrouter.md) — Serving system for token-level LLM routing: request-centric programming with a subserver per model and delayed batching; across routing algorithms and model pairs it reports 2.01-64.15x higher decoding throughput than existing systems.
 - [FunASR](./projects/frameworks/funasr.md) — An industrial speech-recognition toolkit from Alibaba DAMO offering ASR, VAD, punctuation, diarization
 - [Prompt Engineering Fundamentals](./skills/prompt-engineering/fundamentals.md) — Practical prompt engineering fundamentals for production LLM applications
+- [Future AGI](./projects/benchmarks-and-evals/future-agi.md) — Open-source platform for tracing, evaluating, simulating, and improving AI agents with datasets, gateway, and guardrails
+- [Omega](./projects/agent-systems/future-agi-omega.md) — TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops
 - [FuzzyAI](./tools/evaluation-and-observability/fuzzyai.md) — CyberArk toolkit for automated LLM API fuzzing and jailbreak testing
 - [GAIA](./benchmarks/agents/gaia.md) — 
+- [GAIA2](./benchmarks/agents/gaia2.md) — 
 - [Galileo](./tools/evaluation-and-observability/galileo.md) — Commercial LLM evaluation and observability platform with research-backed, label-free metrics for hallucination, factuality, and guardrails
 - [Precise Zero-Shot Dense Retrieval without Relevance Labels](./research/retrieval-and-memory/gao-2022-hyde.md) — Showed you can retrieve well in a zero-shot setting by generating a hypothetical answer first and embedding that instead of the raw query, meaning you should reach for HyDE specifically when you have no labeled relevance data to train or fine-tune a retriever
 - [Retrieval-Augmented Generation for Large Language Models: A Survey](./research/surveys/gao-2023-rag-survey.md) — The standard map of the RAG landscape: organizes the field into Naive, Advanced, and Modular RAG paradigms and systematizes retrieval, generation, and augmentation techniques — the orientation document for anyone building retrieval systems
 - [garak (NVIDIA)](./tools/evaluation-and-observability/garak.md) — NVIDIA's open LLM vulnerability scanner — nmap for language models, probing deployed systems for jailbreaks, prompt injection, leakage, and toxic generation
 - [Gate Prompt, Model, and Retriever Changes on a Versioned Eval Dataset Before They Ship](./observability/evaluation-quality/gate-releases-on-eval-regression.md) — 
+- [GDPval](./benchmarks/general-llm/gdpval.md) — 
 - [Gemini CLI](./tools/dx-and-tooling/gemini-cli.md) — Google's open-source terminal AI agent that brings Gemini models to the command line with a generous free tier
+- [Gemini API Skills](./projects/frameworks/gemini-skills.md) — Library of agent skills for the Gemini API, SDK, and model interactions that installs into coding agents and skills CLIs
 - [Gemma](./projects/foundation-models/gemma.md) — The 2024 Gemma 1 and Gemma 2 open-weight checkpoints (2B-27B, 8K context, text-only) that precede Gemma 3 and Gemma 4
 - [Gemma 3](./projects/foundation-models/gemma-3.md) — Google open model family with efficient text and multimodal variants for local and hosted use
 - [Gemma 4 Technical Report](./research/architectures/gemma-team-2026-gemma4.md) — Open-weight, natively multimodal model family (2.3B-31B, dense + MoE) with a thinking mode and an encoder-free 12B that ingests raw audio and image patches -- the strongest open-weight option at small/mid scale as of mid-2026
@@ -472,6 +556,8 @@
 - [GitHub Copilot](./tools/dx-and-tooling/github-copilot.md) — GitHub's AI pair programmer: completions, chat, and an autonomous coding agent woven through GitHub and major IDEs
 - [Source Feed: GitHub Trending](./trending/by-source/github-trending.md) — 
 - [Gitingest](./tools/data-ingestion/gitingest.md) — Turns a Git repository into a prompt-friendly text digest with file tree, size and token count
+- [Give Compaction Explicit Keep and Drop Instructions](./tips-and-tricks/prompting/give-compaction-explicit-keep-and-drop-instructions.md) — 
+- [Give Every Side-Effecting Tool a Durable Operation ID](./tips-and-tricks/debugging-and-observability/give-every-side-effecting-tool-a-durable-operation-id.md) — 
 - [Give the Agent a Scratchpad Instead of Carrying Everything in Context](./tips-and-tricks/agents-and-orchestration/give-the-agent-a-scratchpad-for-intermediate-results.md) — 
 - [gLLM](./projects/inference-engines/gllm.md) — Research-grade serving engine combining paged attention, chunked prefill and composable tensor, expert and pipeline parallelism
 - [GLM-4 / GLM-4.5](./projects/foundation-models/glm-4.md) — Zhipu AI's open-weights model family unifying reasoning, coding, and agentic capability, with MoE flagships and strong small dense variants
@@ -502,8 +588,10 @@
 - [Graphiti](./projects/data-and-retrieval/graphiti.md) — Framework for temporal knowledge graphs that track how facts change over time with provenance, incremental updates and hybrid retrieval
 - [GraphRAG](./projects/data-and-retrieval/graphrag.md) — Microsoft's knowledge-graph RAG — LLM-extracted entity graphs with hierarchical community summaries that answer global questions vector RAG can't
 - [Great Expectations (GX Core)](./tools/data-ingestion/great-expectations.md) — Data quality library where Expectations are unit tests for datasets, runnable in a pipeline or in CI
+- [Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads](./research/inference-and-efficiency/gretz-2026-validation-driven-deployment.md) — Replaying captured agent traces reproduces per-session token load (95th percentile within 1.18x of recorded input tokens vs 4.98x for live re-runs), and a case study on llm-d shows models reached about half optimal concurrency on captured workloads.
 - [Groq](./tools/model-layer/groq.md) — Ultra-low-latency inference on custom LPU hardware, serving open models at hundreds of tokens per second
 - [Grounding DINO](./projects/foundation-models/grounding-dino.md) — An open-set object detector that localizes arbitrary objects from free-text prompts by fusing language and vision in a DINO-style detection transformer
+- [Group MCP Tools by Intent, Not API Endpoints](./tips-and-tricks/agents-and-orchestration/group-mcp-tools-by-intent-not-endpoint.md) — 
 - [GSM8K](./benchmarks/general-llm/gsm8k.md) — 
 - [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](./research/architectures/gu-2023-mamba.md) — Introduced selective state-space models with input-dependent dynamics and a hardware-aware parallel scan, achieving Transformer-quality language modeling with linear-time inference — the strongest attention alternative, now shipping in hybrid production models
 - [Guardrails AI](./tools/evaluation-and-observability/guardrails-ai.md) — A framework for validating, correcting, and constraining LLM outputs
@@ -513,24 +601,34 @@
 - [NVIDIA NeMo Gym](./tools/evaluation-and-observability/gym.md) — Evaluate and improve LLMs and autonomous agents using scalable Gym-compatible reinforcement learning environments and benchmarks
 - [H2O LLM Studio](./projects/training-and-alignment/h2o-llmstudio.md) — A framework and no-code GUI from H2O.ai for fine-tuning LLMs, supporting LoRA/QLoRA, RLHF/DPO, and experiment tracking without writing training code
 - [h2o-3](./projects/frameworks/h2oai-h2o-3.md) — Distributed ML platform spanning AutoML, GLM, GBM, and model serving across data frames and Spark
+- [HAL (Holistic Agent Leaderboard)](./benchmarks/evaluation-methods/hal.md) — 
 - [AI Arsenal Hall of Fame](./trending/hall-of-fame.md) — 
+- [HallusionBench](./benchmarks/multimodal/hallusionbench.md) — 
 - [Hamel Husain](./community/people/hamel-husain.md) — Focuses on practical LLM evaluation, error analysis, and product-quality workflows
+- [Harbor-Index](./benchmarks/agents/harbor-index.md) — 
 - [HarmBench](./benchmarks/safety/harmbench.md) — 
 - [harness-anything](./projects/agent-systems/harness-anything.md) — Windows-only Python toolset driving WPS, Microsoft Office, Zotero, Illustrator and Photoshop through 47 CLI commands over COM automation
 - [Harness SDK](./tools/orchestration/harness-sdk.md) — Dual-language SDK for stateful agent harnesses with MCP tooling and multi-cloud model failover
+- [Harness²](./projects/frameworks/harness2.md) — Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed
 - [Harrison Chase](./community/people/harrison-chase.md) — Builder behind LangChain and LangGraph ecosystem for LLM apps and agents
+- [Kronecker Delta Rule for Long Context Linear Attention](./research/architectures/hartl-2026-kronlstm.md) — KronLSTM adds a Kronecker Delta Rule update to xLSTM's linear attention, revising targeted associations along one matrix direction; it is competitive with DeltaNet models and strongest on long-context benchmarks.
+- [Haru](./projects/foundation-models/haru.md) — Low-latency multilingual full-duplex spoken dialogue model that listens and speaks simultaneously
+- [Hatchet](./tools/orchestration/hatchet.md) — Open-source task queue and workflow engine for long-running background jobs and AI workflows
 - [Haystack](./projects/frameworks/haystack.md) — Modular framework for production search, RAG, agents, routing, and generation pipelines
 - [Haystack](./tools/orchestration/haystack-tool.md) — Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with ex…
 - [Deep Residual Learning for Image Recognition](./research/foundational/he-2015-resnet.md) — Introduced residual connections (skip connections) that let networks learn residual functions relative to the identity, making very deep networks trainable and unblocking the depth scaling that later architectures — including Transformers — depend on
 - [headroom](./tools/dx-and-tooling/headroom.md) — Local compression layer for agent context that shrinks tool output, logs, files and RAG chunks before they hit the model
+- [HealthBench](./benchmarks/general-llm/healthbench.md) — 
 - [Helicone](./projects/benchmarks-and-evals/helicone.md) — Apache-2.0 AI gateway plus observability: one base-URL change covers 100+ providers with routing, fallbacks, cost tracking and sessions
 - [Holistic Evaluation of Language Models](./research/evaluation-and-safety/helm.md) — HELM established a reproducible evaluation framework that compares language models across scenarios and multiple quality, robustness, fairness, and efficiency metrics rather than relying on one accuracy leaderboard.
+- [HELMET](./benchmarks/retrieval-rag/helmet.md) — 
 - [Measuring Massive Multitask Language Understanding](./research/evaluation-and-safety/hendrycks-2020-mmlu.md) — Introduced MMLU: 57-subject multiple-choice knowledge exam that became the field's default capability number for half a decade — now saturated and largely superseded (MMLU-Pro, GPQA), but still the single most-cited benchmark score in model cards
 - [Hermes Agent](./projects/agent-systems/hermes-agent.md) — Nous Research's self-improving personal agent with a TUI, messaging gateway, skill authoring and seven terminal backends
 - [Hugging Face Diffusers](./projects/frameworks/hf-diffusers.md) — The de facto Python library for diffusion models, providing pipelines, schedulers, and model components for image, video, and audio generation in PyTorch
 - [Hugging Face Inference Endpoints](./tools/serving-and-deployment/hf-inference-endpoints.md) — Managed Hugging Face service for deploying models as production inference endpoints
 - [Hugging Face Optimum](./projects/inference-engines/hf-optimum.md) — Hugging Face's extension of Transformers that accelerates training and inference on specialized hardware via ONNX Runtime, TensorRT, OpenVINO
 - [Hugging Face Tokenizers](./projects/data-and-retrieval/hf-tokenizers.md) — Hugging Face's fast Rust-backed tokenizers library for training and running BPE, WordPiece, and Unigram tokenizers with full alignment tracking
+- [Hindsight](./projects/data-and-retrieval/hindsight.md) — Agent memory system focused on learning from experience with retain, recall, and reflect operations and self-hosted or cloud modes
 - [Distilling the Knowledge in a Neural Network](./research/inference-and-efficiency/hinton-2015-distillation.md) — Introduced knowledge distillation — training a small 'student' model to match the soft output distribution of a large 'teacher' — the basis for compressing large models into cheap, fast ones for deployment
 - [hive](./projects/agent-systems/hive.md) — Python agent harness where a Queen agent loop spawns worker clones coordinated through a shared ledger, with crash-safe park and resume
 - [LlamaFactory](./projects/training-and-alignment/hiyouga-llamafactory.md) — Apache-2.0 fine-tuning workbench covering 100+ LLM and VLM families behind one YAML config for LoRA, QLoRA, and RLHF
@@ -541,7 +639,9 @@
 - [Honen](./tools/dx-and-tooling/honen.md) — Transform any content into interactive AI-generated courses
 - [ORPO: Monolithic Preference Optimization without Reference Model](./research/training-and-alignment/hong-2024-orpo.md) — Folds preference alignment into supervised fine-tuning in a single stage by adding an odds-ratio penalty to the SFT loss — no separate reference model and no separate DPO/RLHF phase, cutting alignment to one training run.
 - [LoRA: Low-Rank Adaptation of Large Language Models](./research/training-and-alignment/hu-2021-lora.md) — Showed you can fine-tune a large model by training only small low-rank update matrices injected into attention weights, meaning you should use LoRA (not full fine-tuning) whenever GPU memory or storage for many fine-tuned variants is a constraint
+- [SABER: Benchmarking Operational Safety of LLM Coding Agents in Stateful Project Workspaces](./research/evaluation-and-safety/hu-2026-saber.md) — Evaluates LLM coding-agent safety from the final state of a stateful project workspace across 716 executable tasks in Docker sandboxes; the best model still had more than a 54% harmful safety-violation rate.
 - [A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions](./research/surveys/huang-2023-hallucination-survey.md) — The reference taxonomy for hallucination: splits it into factuality vs faithfulness, traces causes through data, training, and inference, and catalogs detection benchmarks and mitigation strategies — the structured map behind grounding and guardrail engineering
+- [ECOS: Exploration-Calibrated On-Policy Self-Distillation](./research/training-and-alignment/huang-2026-ecos.md) — Finds extrapolated on-policy self-distillation can collapse when student generation entropy drops abruptly; ECOS estimates each target's entropy effect, keeps targets consistent with the teacher and recalibrates overly aggressive ones across 15 task-scale settings.
 - [Regression Accumulation in Multi-Turn LLM Programming Conversations](./research/evaluation-and-safety/huang-2026-regression-accumulation.md) — Shows that later coding-agent turns can break earlier requirements and evaluates a verification gate that retests prior behavior before accepting a change.
 - [Meta-Benchmarks for Financial-Services LLM Evaluation](./research/evaluation-and-safety/hudson-2026-financial-llm-metabench.md) — A weighting scheme that scores 288 models on banking work activities by Elo, down-weighting benchmarks that no longer separate leaders.
 - [Hugging Face Discord](./community/chat/hugging-face-discord.md) — 
@@ -563,15 +663,21 @@
 - [HunyuanVideo](./projects/foundation-models/hunyuanvideo.md) — Tencent's large open text-to-video generation model with a diffusion-transformer backbone and a 3D VAE, targeting cinematic-quality clips
 - [Ideogram](./tools/model-layer/ideogram.md) — AI image generation with reliable text rendering in outputs
 - [Ideogram AI](./tools/model-layer/ideogram-ai.md) — AI image generation platform with reliable text rendering and broad style coverage
+- [IFBench](./benchmarks/evaluation-methods/ifbench.md) — 
 - [IFEval](./benchmarks/general-llm/ifeval.md) — 
+- [iFixAi](./projects/benchmarks-and-evals/ifixai.md) — Independent auditor for AI agents that simulates a workday, sends policy-challenging requests, and grades every response
 - [ii-agent](./projects/agent-systems/ii-agent.md) — Apache-2.0 agent framework and web app for building apps, slides, storybooks and research briefs, out of beta with BYOK model config
 - [colpali](./projects/data-and-retrieval/illuin-tech-colpali.md) — Vision-language retrieval models that index document page images directly with one embedding per image patch instead of OCR text
 - [Import AI (Jack Clark)](./community/newsletters/import-ai.md) — 
+- [Report Citation Precision and Coverage in RAG Evals](./tips-and-tricks/rag-and-retrieval/include-citation-precision-and-coverage-in-rag-evals.md) — 
 - [IndexTTS](./projects/foundation-models/index-tts.md) — An industrial-grade controllable zero-shot text-to-speech system from Bilibili, designed for efficient
 - [Xinference](./tools/serving-and-deployment/inference.md) — Unified, distributed inference framework for running LLMs, image generation models, audio recognition, and multimodal architectures across heterogeneous backen…
 - [inference-optimisation-skill](./tools/serving-and-deployment/inference-optimisation-skill.md) — Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization
 - [Inference Optimization](./skills/core-concepts/inference-optimization.md) — Conceptual guide to LLM serving performance: batching, KV cache, speculative decoding, and latency metrics
+- [Inferrax](./projects/inference-engines/inferrax.md) — Independent Rust and Metal LLM inference engine for Apple Silicon that hosts large MoE models with bounded selective residency
 - [infinity](./projects/data-and-retrieval/infiniflow-infinity.md) — C++ database that runs dense, sparse, tensor, and full-text search plus relational filtering in a single engine over one table
+- [InjecAgent](./benchmarks/safety/injecagent.md) — 
+- [Inngest](./tools/orchestration/inngest.md) — Event-driven durable workflow platform and SDKs for background jobs, AI agents and scheduled tasks
 - [InsForge](./projects/agent-systems/insforge.md) — Backend-as-a-service that exposes Postgres, auth, storage and edge functions to coding agents over MCP
 - [Inspect (UK AI Safety Institute)](./tools/evaluation-and-observability/inspect-ai.md) — The UK AI Safety Institute's evaluation framework — a Python-first way to build agentic, tool-using, and graded evals with a built-in log viewer
 - [Inspect Petri](./tools/evaluation-and-observability/inspect-petri.md) — An Inspect AI auditing agent for probing alignment failures, reward hacking, and unsafe model behavior
@@ -590,6 +696,7 @@
 - [InternLM](./projects/foundation-models/internlm-internlm.md) — Shanghai AI Laboratory's bilingual model family, shipping InternLM, InternLM2, InternLM2.5, and InternLM3 weights alongside training and RLHF code
 - [InternVideo](./projects/foundation-models/internvideo.md) — Open-source family of video foundation models and datasets from OpenGVLab for video understanding, retrieval, and multimodal tasks
 - [InvokeAI](./projects/agent-systems/invoke-ai-invokeai.md) — Apache-2.0 creative engine for Stable Diffusion with a managed asset database, board, and metadata stored per generation
+- [Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality](./research/retrieval-and-memory/ivanova-2026-hidden-positives.md) — A six-benchmark audit of 11,861 query-code pairs finds 58.9-92.6% of candidates judged relevant are missing from original positive labels; under a unified LLM-judged protocol, a fine-tuned 7B model beats the strongest baseline by 4.6 points.
 - [Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering (Fusion-in-Decoder)](./research/retrieval-and-memory/izacard-2020-fid.md) — Fusion-in-Decoder: encode each retrieved passage independently, concatenate the encodings, and let the decoder attend across all of them — scaling QA accuracy monotonically with passage count at linear (not quadratic) encoding cost
 - [Unsupervised Dense Information Retrieval with Contrastive Learning (Contriever)](./research/retrieval-and-memory/izacard-2021-contriever.md) — Trained a competitive dense retriever with no labeled query-document pairs, using contrastive learning over automatically-constructed positive pairs — strong zero-shot retrieval and a much better fine-tuning starting point than BM25 or random init.
 - [JailbreakBench](./benchmarks/safety/jailbreakbench.md) — 
@@ -607,16 +714,22 @@
 - [Jina-serve](./projects/frameworks/jina-serve.md) — A cloud-native framework for building and serving multimodal AI services and pipelines as scalable microservices with gRPC/HTTP/WebSocket APIs and Kubernetes
 - [minimind](./projects/training-and-alignment/jingyaogong-minimind.md) — Apache-2.0 minimal LLM codebase that pretrains and instruction-tunes a 64M-parameter model on one consumer GPU in roughly two hours
 - [Billion-scale similarity search with GPUs](./research/retrieval-and-memory/johnson-2017-faiss.md) — The FAISS paper — GPU-accelerated similarity search with product quantization that made billion-vector nearest-neighbor search practical, underpinning large-scale retrieval and vector-store backends
+- [JudgeBench](./benchmarks/evaluation-methods/judgebench.md) — 
+- [Judgment](./tools/evaluation-and-observability/judgeval.md) — Monitoring and evaluation platform for long-horizon agents with trace search and offline testing
 - [kagent](./projects/agent-systems/kagent-dev-kagent.md) — Kubernetes-native platform that runs AI agents as cluster workloads with declared tools, scheduled tasks, and event-driven triggers
+- [Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents](./research/agents-and-reasoning/kang-2026-mid-harness.md) — Samples and verifies several candidate actions at the model-harness boundary before execution; a strong verifier raised TerminalBench-Lite Pass@1 from 50.00% to 68.03% with 8 sampled actions.
 - [Scaling Laws for Neural Language Models](./research/foundational/kaplan-2020-scaling-laws.md) — Established that language-model loss falls as smooth power laws in parameters, data, and compute across many orders of magnitude — the empirical foundation of the scaling era — though its specific compute-optimal allocation was later corrected by Chinchilla
 - [micrograd](./projects/frameworks/karpathy-micrograd.md) — Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines
 - [nanochat](./projects/training-and-alignment/karpathy-nanochat.md) — MIT-licensed single-GPU recipe that pretrains, midtrains, and instruction-tunes a small chat model end to end in one repository
 - [Dense Passage Retrieval for Open-Domain Question Answering](./research/retrieval-and-memory/karpukhin-2020-dpr.md) — Showed a simple dual-encoder trained with in-batch negatives beats BM25 for passage retrieval — the paper that made dense embedding retrieval the default, and the direct ancestor of every embedding model powering today's RAG stacks
 - [Kedro](./projects/frameworks/kedro.md) — A Python framework that applies software-engineering best practices to data science, structuring reproducible, maintainable
 - [Keep a Kill Switch for Risky Agent Tools](./tips-and-tricks/agents-and-orchestration/keep-a-kill-switch-for-agent-actions.md) — 
+- [Keep a Real Data Anchor When Adding Synthetic Examples](./tips-and-tricks/fine-tuning/keep-a-real-data-anchor-when-adding-synthetic-examples.md) — 
+- [Keep Agent Skills Small and Focused, Not Exhaustive](./tips-and-tricks/agents-and-orchestration/keep-agent-skills-small-and-focused.md) — 
 - [Keep Instructions Outside Retrieved Context](./tips-and-tricks/rag-and-retrieval/keep-instructions-outside-retrieved-context.md) — 
 - [Keep Local Model Weight Files Out of Git](./tips-and-tricks/inference-and-serving/keep-model-files-out-of-git.md) — 
 - [Store Source Page and Section Metadata With Every Chunk](./tips-and-tricks/rag-and-retrieval/keep-source-page-and-section-metadata.md) — 
+- [Keep Table Headers and Row Context Inside Every Table Chunk](./tips-and-tricks/rag-and-retrieval/keep-table-headers-and-row-context-in-chunks.md) — 
 - [kestra](./projects/frameworks/kestra-io-kestra.md) — Apache-2.0 Java orchestration platform with event-driven triggers, durable execution, and a UI for data and AI pipelines
 - [ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](./research/retrieval-and-memory/khattab-2020-colbert.md) — Introduced late interaction: keep one vector per token and score via MaxSim at query time, capturing term-level matching that single-vector retrieval loses — the architecture behind ColBERTv2/PLAID and modern multi-vector rerankers
 - [Khoj](./projects/agent-systems/khoj.md) — Self-hostable personal AI that searches your documents and the web, answers with citations, and runs scheduled automations from any surface
@@ -624,6 +737,7 @@
 - [Kilo Code](./projects/agent-systems/kilocode.md) — IDE-based agentic coding platform shipped as a VS Code and JetBrains extension with a model-agnostic gateway
 - [Kimi K2](./projects/foundation-models/kimi-k2.md) — Moonshot AI's trillion-parameter open-weights MoE model optimized for agentic tool use and coding, with 32B active parameters
 - [Kimi K2.5](./tools/model-layer/kimi-k2-5.md) — AI assistant with deep understanding, analysis, and reasoning capabilities
+- [Kiro](./tools/dx-and-tooling/kiro.md) — Spec-driven agentic IDE with free credit tier, shared team credit pools and add-on credits
 - [KiroCrew](./tools/dx-and-tooling/kirocrew.md) — Agent workspace that keeps files, shell history and learned helper scripts across sessions
 - [Large Language Models are Zero-Shot Reasoners](./research/agents-and-reasoning/kojima-2022-zero-shot-cot.md) — Appending the single trigger phrase 'Let's think step by step' elicits chain-of-thought reasoning zero-shot — no exemplars needed — showing that reasoning behavior in LLMs is latent and can be unlocked by prompt format alone
 - [Kokoro TTS](./projects/foundation-models/kokoro.md) — 82M-parameter open TTS that punches far above its size — Apache-2.0 weights, near-instant CPU-capable synthesis, and browser/edge deployment via ONNX
@@ -634,9 +748,12 @@
 - [KTransformers](./projects/inference-engines/ktransformers.md) — CPU/GPU heterogeneous inference for giant MoE models — experts on CPU with AMX kernels, attention on GPU, running DeepSeek-class models on desktops
 - [ktx](./projects/data-and-retrieval/ktx.md) — An executable context layer that ingests warehouse metadata and company docs, then serves approved metrics as read-only SQL to agents
 - [KubeAI](./tools/serving-and-deployment/kubeai.md) — Kubernetes operator for serving LLMs and embeddings: an OpenAI-compatible endpoint with autoscaling (scale-from-zero) over vLLM/Ollama backends
+- [Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations](./research/inference-and-efficiency/kumaraswamy-2026-mars-serving-search.md) — Searches cloud instance, serving framework, precision, tensor parallelism and engine settings together using a roofline surrogate corrected by small measured batches; it finds configurations within about 3% of the cheapest measured while measuring under 0.3% of candidates.
 - [Efficient Memory Management for Large Language Model Serving with PagedAttention](./research/inference-and-efficiency/kwon-2023-pagedattention.md) — Applied OS virtual-memory paging to the KV cache: non-contiguous fixed-size blocks eliminate the 60-80% memory waste of contiguous allocation, enabling 2-4x serving throughput — this is the vLLM paper, and paged KV caches are now universal
 - [Label Studio](./tools/data-ingestion/label-studio.md) — Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling
+- [MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](./research/architectures/lai-2026-minimax-sparse-attention-2.md) — Co-designs sparse attention with GPU constraints: shared-KV MQA main branch, low-precision index branch and a 2-layer lookahead; deployed in MiniMax-M4, it cuts per-token per-layer KV cache 4x and reaches 4.48x/8.00x MSA TFLOP/s in FP8 prefill/decoding.
 - [LAION (Large-scale Artificial Intelligence Open Network)](./community/datasets/laion.md) — 
+- [Check Point AI Agent Security (Lakera Guard)](./tools/evaluation-and-observability/lakera-guard.md) — Runtime guardrails and agent risk assessment for prompt attacks, data leakage and off-policy tool behavior
 - [Laminar](./tools/evaluation-and-observability/laminar.md) — OpenTelemetry-based tracing, evaluation, datasets, and monitoring for LLM and agent applications
 - [LanceDB](./projects/data-and-retrieval/lancedb.md) — Embedded multimodal lakehouse on the Lance columnar format, with vector, full-text and SQL search in one engine
 - [LangChain](./projects/frameworks/langchain.md) — The Python (and JS) framework that standardised LLM component interfaces — now positioned as an agent-engineering layer above LangGraph
@@ -650,6 +767,7 @@
 - [Langfuse Prompts](./tools/dx-and-tooling/langfuse-prompts.md) — Prompt management and versioning workflows inside the Langfuse observability platform
 - [LangGraph](./projects/frameworks/langgraph.md) — Graph-based framework for building stateful, durable LLM agents and workflows
 - [LangGraph](./tools/orchestration/langgraph-tool.md) — A low-level orchestration framework for building resilient, stateful multi-agent workflows using cyclic computational graphs with native persistence and human-…
+- [LangMem](./projects/data-and-retrieval/langmem.md) — LangChain library for extracting and managing long-term agent memory and refining prompts from interactions over time
 - [Langroid](./tools/orchestration/langroid.md) — Python multi-agent framework built on message passing, with Pydantic-validated tool calls and built-in RAG
 - [LangSmith](./tools/evaluation-and-observability/langsmith.md) — A managed platform for tracing, evaluating, and monitoring LangChain applications
 - [LangSmith Hub](./tools/dx-and-tooling/langsmith-hub.md) — LangSmith prompt and dataset workflows for LangChain and LangGraph applications
@@ -659,11 +777,13 @@
 - [Latent Space (Newsletter)](./community/newsletters/latent-space-newsletter.md) — 
 - [Latent Space (Podcast)](./community/creators/latent-space-podcast.md) — 
 - [LaTeX-OCR (pix2tex)](./projects/data-and-retrieval/latex-ocr.md) — A vision-transformer model that converts images of mathematical equations into LaTeX code, with CLI, GUI, and API interfaces
+- [Latitude](./tools/evaluation-and-observability/latitude.md) — Agent observability workspace that finds behavior signals in sessions and turns them into evals
 - [Benchmarking Code Improvement with Progressive, Adaptive, and Interactive Feedback](./research/evaluation-and-safety/le-2026-pair-bench.md) — A repair benchmark that scores feedback-guided code improvement on trajectories rather than a single pass/fail verdict.
 - [Lean MVP Stack vs Production RAG Stack: Speed vs Durability Tradeoff](./architectures/reference-stacks/lean-mvp.md) — 
 - [LEANN](./projects/data-and-retrieval/leann.md) — Vector index that recomputes embeddings on demand, claiming 97 percent storage savings without accuracy loss
 - [learn-claude-code](./projects/frameworks/learn-claude-code.md) — A from-scratch teaching build of a coding-agent harness, arguing that agency comes from training and the harness is the vehicle
 - [RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback](./research/training-and-alignment/lee-2023-rlaif.md) — Showed that preference labels generated by an off-the-shelf LLM (RLAIF) can match human-labeled RLHF on summarization and dialogue, and that policies can even be trained directly against LLM-assigned rewards — making preference alignment far cheaper to scale.
+- [LegalBench](./benchmarks/general-llm/legalbench.md) — 
 - [Leon](./projects/agent-systems/leon.md) — TypeScript and Python personal assistant with native skills, layered memory and progressive computer use
 - [The Power of Scale for Parameter-Efficient Prompt Tuning](./research/training-and-alignment/lester-2021-prompt-tuning.md) — Showed you can adapt a frozen LLM to a task by learning only a small set of continuous 'soft prompt' vectors, and that this matches full fine-tuning as model scale grows — an early parameter-efficient tuning method
 - [Letta](./tools/orchestration/letta.md) — Stateful agent runtime that gives agents persistent memory and identity, distributed today as a letta-code CLI, App Server and SDK
@@ -672,7 +792,13 @@
 - [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](./research/foundational/lewis-2020-rag.md) — Coined 'RAG': a jointly-trained retriever plus generator beats closed-book generation on knowledge-intensive tasks -- ground generation in retrieved documents, though production RAG today uses a simpler decoupled pipeline
 - [BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models](./research/architectures/li-2023-blip2.md) — Connected a frozen image encoder to a frozen LLM with a small trainable Querying Transformer (Q-Former), two-stage trained — reaching strong VQA/captioning with a tiny fraction of trainable parameters, the efficient bridge pattern behind many open VLMs.
 - [ADR: An Agentic Detection System for Enterprise Agentic AI Security](./research/evaluation-and-safety/li-2026-adr-agentic-security.md) — Describes an enterprise agent-security detection and response system combining high-fidelity telemetry, red-team exploration, and two-tier online detection.
+- [AgencyBench: Benchmarking the Frontiers of Autonomous Agents in 1M-Token Real-World Contexts](./research/evaluation-and-safety/li-2026-agencybench.md) — Long-horizon agent benchmark with 138 tasks across 32 real-world scenarios and 6 capabilities, requiring an average of 90 tool calls and 1M tokens; closed-source models scored 48.4% versus 32.1% for open-source models.
 - [Dual-Confidence Contrastive Decoding for Retrieval-Augmented Generation](./research/retrieval-and-memory/li-2026-dccd-rag.md) — Uses document- and token-level confidence to suppress conflicting retrieved evidence during training-free RAG decoding.
+- [Flide: Accelerating Decision Inference with Exact State Forking](./research/inference-and-efficiency/li-2026-flide.md) — An exact inference engine for decision models that flattens request trees into one token stream using ForkAttention over GPU-resident metadata, answering queries up to 9.5x faster than vLLM and SGLang while staying closest to a float32 reference.
+- [Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond](./research/surveys/li-2026-generative-renderers.md) — Surveys video models as generative renderers that fill in visual detail around external specifications; synthesises over 340 works and compares 72 systems across a four-tier ladder from text prompts to externally constructed structure and streaming state.
+- [MemT-1.0: Towards Memory-Native Evolution](./research/retrieval-and-memory/li-2026-memt-1-0.md) — Memory foundation model family built on Gated DeltaNet-2 with a stable token-level update and Mixture-of-Storage; at 128K history, MemT-1.0-Nano reports about 1.86x end-to-end inference speedup and 66x less persistent storage than full-context KV cache.
+- [The Teacher Is a Direction, Not a Destination: Extrapolating RL-Induced Representation Residuals in On-Policy Distillation](./research/training-and-alignment/li-2026-ride.md) — RIDE extrapolates the RL-induced hidden-state residual between a teacher and its pre-RL checkpoint instead of extrapolating output logits; it approaches or exceeds the RL teacher across four base/teacher pairs and avoids output-space extrapolation failures.
+- [SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks](./research/evaluation-and-safety/li-2026-skillsbench.md) — Paired evaluation of agent skills across 87 tasks in 8 domains with deterministic verifiers; curated Skills raised average pass rate from 33.9% to 50.5%, and focused Skills with at most three modules beat larger bundles.
 - [The Mirage of Optimizing Training Policies: Monotonic Inference Policies as the Real Objective for LLM Reinforcement Learning](./research/training-and-alignment/liang-2026-mipi.md) — LLM RL optimizes the training-engine policy, but you deploy the inference-engine policy -- and the two disagree on trajectory probabilities even with synced weights. Proposes MIPI/MIPU to make the deployed policy the optimization objective
 - [LibreChat](./projects/agent-systems/librechat.md) — Self-hostable ChatGPT-style web client with multi-user auth, agents, MCP, skills and a sandboxed code interpreter
 - [Liger Kernel](./tools/model-layer/liger-kernel.md) — Fused Triton kernels for LLM training (RMSNorm, RoPE, SwiGLU, fused cross-entropy) that cut memory and raise throughput as near drop-in layer replacements
@@ -685,6 +811,7 @@
 - [Lilian Weng](./community/people/lilian-weng.md) — Publishes deeply researched explainers on agents, alignment, diffusion, and LLM techniques
 - [TruthfulQA: Measuring How Models Mimic Human Falsehoods](./research/evaluation-and-safety/lin-2021-truthfulqa.md) — A benchmark of questions engineered to trigger common human misconceptions, revealing that larger models can be *less* truthful because they better imitate popular false beliefs in their training data -- truthfulness is not a free byproduct of scale
 - [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](./research/inference-and-efficiency/lin-2023-awq.md) — Showed ~1% of weight channels are 'salient' — identified by activation magnitudes, not weight values — and protecting them via per-channel scaling enables accurate 4-bit weight quantization without backpropagation; AWQ is now a standard deployment format
+- [Linkup](./tools/data-ingestion/linkup.md) — Web search API for AI with a Rewind index for searching and fetching pages as they were in the past
 - [LiteLLM](./tools/serving-and-deployment/litellm.md) — A proxy and SDK for routing requests across many LLM providers
 - [Liteparse](./projects/data-and-retrieval/liteparse.md) — A fast open-source document parser from LlamaIndex, written in Rust, that converts PDFs and documents into structured, LLM-ready output
 - [LitGPT](./projects/training-and-alignment/litgpt.md) — Lightning AI's hackable library of 20+ LLM implementations with recipes to pretrain, fine-tune and deploy at scale
@@ -693,6 +820,10 @@
 - [Visual Instruction Tuning (LLaVA)](./research/architectures/liu-2023-llava.md) — Connected a frozen CLIP vision encoder to a LLaMA-family LLM with just a linear projection, trained on GPT-4-generated visual instruction data — establishing the minimal recipe (encoder + projector + LLM) behind most open vision-language models
 - [Lost in the Middle: How Language Models Use Long Contexts](./research/retrieval-and-memory/liu-2023-lost-in-the-middle.md) — Documented the U-shaped curve: LLMs use information at the beginning and end of long contexts far better than the middle — sometimes scoring worse with relevant context mid-prompt than with no context at all — the finding that shaped RAG context-ordering practice
 - [From Tool Connection to Execution Control: Benchmarking Security Invariants in MCP-Style Agent Runtimes](./research/evaluation-and-safety/liu-2026-mcp-execution-control.md) — Argues that MCP-style connection conventions need an explicit execution-control layer with principals, capabilities, data-flow checks, and deny-path audit.
+- [MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution](./research/retrieval-and-memory/liu-2026-memrsi.md) — Recursive policy-harness evolution for personal memory agents: raises average judge score by 8.6 points over the strongest controlled baseline on three multimodal long-term conversational memory benchmarks, with gains across 4B, 9B and 27B managers.
+- [Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement](./research/agents-and-reasoning/liu-2026-searchevo.md) — Evolves a search agent's seven-layer harness rather than its weights; SearchEvo improved DRACO by up to 10.1 points, cut tool calls up to 6.9x and cost up to 57% with frozen backbones.
+- [LiveAV-Bench](./benchmarks/multimodal/liveav-bench.md) — 
+- [LiveBench 2.0](./benchmarks/evaluation-methods/livebench-2.md) — 
 - [LiveCodeBench](./benchmarks/code/livecodebench.md) — 
 - [LiveKit Agents](./projects/frameworks/livekit-agents.md) — Framework for realtime voice and video AI agents that join a LiveKit room as participants
 - [Llama 3.x](./projects/foundation-models/llama-3.md) — Meta open-weight Llama 3 family for general, multilingual, code, and multimodal applications
@@ -708,6 +839,7 @@
 - [Fooocus](./projects/agent-systems/lllyasviel-fooocus.md) — GPL-3.0 minimal UI over SDXL and Flux that reduces image generation to prompt, style, aspect ratio, and advanced knobs
 - [LLM-as-a-Judge](./benchmarks/evaluation-methods/llm-as-a-judge.md) — 
 - [LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics: How Should You Grade Outputs?](./architectures/evaluation-strategy/llm-as-judge-vs-human-evaluation.md) — 
+- [LLM Compressor](./projects/inference-engines/llm-compressor.md) — Library for quantizing, compressing, and optimizing LLMs for production inference with vLLM using compressed-tensors
 - [llm-d](./projects/inference-engines/llm-d.md) — Kubernetes-native distributed LLM inference framework with routing, disaggregation, and batch-serving components
 - [llm-d](./tools/serving-and-deployment/llm-d-tool.md) — High-performance inference routing and workload orchestration engine for large language models deployed on Kubernetes across heterogeneous GPU accelerators
 - [LLM Guard](./tools/evaluation-and-observability/llm-guard.md) — Open-source security toolkit of input/output scanners for LLM interactions — prompt injection, PII, toxicity, and more
@@ -720,6 +852,7 @@
 - [LM Format Enforcer](./tools/model-layer/lm-format-enforcer.md) — Token-filtering library that guarantees LLM output conforms to JSON Schema or regex, integrated into vLLM
 - [LM Studio](./tools/dx-and-tooling/lm-studio.md) — Desktop app for discovering, downloading, and running local LLMs with chat UI and an OpenAI-compatible local server
 - [FastChat](./projects/inference-engines/lm-sys-fastchat.md) — Apache-2.0 research platform from LMSYS covering model training, multi-backend serving, and the Chatbot Arena evaluation harness
+- [LMArena (Chatbot Arena)](./benchmarks/evaluation-methods/lmarena.md) — 
 - [LMCache](./tools/serving-and-deployment/lmcache.md) — KV cache layer that persists and shares prefix state across vLLM instances and storage tiers
 - [LMDeploy](./projects/inference-engines/lmdeploy.md) — Toolkit for compressing, deploying, and serving LLMs with TurboMind and PyTorch backends
 - [lmms-eval](./projects/benchmarks-and-evals/lmms-eval.md) — Multimodal evaluation toolkit spanning text, image, video, and audio tasks and model adapters
@@ -729,23 +862,29 @@
 - [LocalAI](./tools/serving-and-deployment/localai-tool.md) — LocalAI is an open-source, drop-in replacement REST API for OpenAI services. It supports multi-modal inference across LLMs, vision, voice synthesis, audio tran…
 - [LOFT (Long-Context Frontiers)](./benchmarks/retrieval-rag/loft.md) — 
 - [Log Every Agent State Transition, Not Just Final Output](./tips-and-tricks/agents-and-orchestration/log-agent-state-transitions.md) — 
+- [Log Denied Tool Calls With Stable Reason Codes](./tips-and-tricks/debugging-and-observability/log-denied-tool-calls-with-reason-codes.md) — 
 - [Log Judge Rationales, Not Only Scores](./tips-and-tricks/evaluation/log-judge-rationales-not-only-scores.md) — 
 - [Break Down Latency by Pipeline Stage Before Optimizing Anything](./tips-and-tricks/debugging-and-observability/log-latency-by-pipeline-stage.md) — 
 - [Log Both the Raw Model Output and the Parsed Result](./tips-and-tricks/debugging-and-observability/log-raw-and-parsed-model-outputs.md) — 
 - [Log the Retrieved Context for Every RAG Answer](./tips-and-tricks/debugging-and-observability/log-retrieved-context.md) — 
 - [Log Token Counts and Cost Per Request](./tips-and-tricks/debugging-and-observability/log-token-counts-and-cost-per-request.md) — 
 - [Logan Kilpatrick](./community/people/logankilpatrick.md) — Shares practical AI developer ecosystem updates and product-building context
+- [LongBench v2](./benchmarks/retrieval-rag/longbench-v2.md) — 
+- [LongVideoBench](./benchmarks/multimodal/longvideobench.md) — 
+- [LoongForge](./projects/training-and-alignment/loongforge.md) — Baidu training framework for LLMs, VLMs, diffusion, and embodied models with configs for 40+ open models and large-scale runs
 - [loop-engineering](./projects/agent-systems/loop-engineering.md) — Pattern library and npx CLI for running recurring agent loops around a codebase, with autonomy levels, cost tiers and a Loop Ready score
 - [LoRA for Diffusion (cloneofsimo)](./projects/training-and-alignment/lora-diffusion.md) — An early, influential implementation of Low-Rank Adaptation for quickly fine-tuning Stable Diffusion, popularizing lightweight, composable diffusion adapters
 - [LoRAX](./tools/serving-and-deployment/lorax.md) — Archived multi-LoRA inference server that pioneered adapter multiplexing — read it as the reference design; serve adapters with vLLM or SGLang instead
 - [LTX-2](./projects/foundation-models/ltx-2.md) — Lightricks' DiT-based synchronized audio-and-video foundation model, released with open weights, a Python package, LoRA training, and an API
 - [LTX-Video](./projects/foundation-models/ltx-video.md) — Lightricks' open DiT-based video-generation model optimized for real-time, high-resolution text-to-video and image-to-video synthesis on a single GPU
+- [LoopMax: Aggressive Speculative Decoding for Looped Transformers](./research/inference-and-efficiency/lu-2026-loopmax.md) — Speculative decoding for looped Transformers reuses the target's weights and final-loop prefix KV cache to draft multiple tokens at shallow depth; across three looped Transformers and seven benchmarks it reports 9.9x average decoding speedup.
 - [Ludwig](./projects/frameworks/ludwig.md) — A declarative, low-code framework for building custom models and fine-tuning LLMs from a YAML config, without writing training code
 - [Lunary](./projects/benchmarks-and-evals/lunary.md) — Closed-source LLM observability platform for chatbot analytics, prompt templates and agent tracing — sold as SaaS at $20/user/month or self-hosted in your VPC
 - [Self-Refine: Iterative Refinement with Self-Feedback](./research/agents-and-reasoning/madaan-2023-self-refine.md) — Showed self-critique-then-revise loops can improve output quality, but later rigorous studies found weak initial-response prompts inflated the reported improvement -- treat this with caution, not as a validated default
 - [maestro](./projects/training-and-alignment/maestro.md) — Roboflow's fine-tuning toolkit that packages config, data loading and training loops for Florence-2, PaliGemma 2 and Qwen2.5-VL
 - [Magenta RealTime 2](./projects/foundation-models/magenta-realtime.md) — Google Magenta open-weight model for real-time and offline live-music generation
 - [Make Agent Success Criteria Machine-Checkable, Not Self-Reported](./tips-and-tricks/agents-and-orchestration/make-success-criteria-machine-checkable.md) — 
+- [Make Tool-Argument and Content Logging Opt-In by Default](./tips-and-tricks/debugging-and-observability/make-tool-argument-logging-opt-in-by-default.md) — 
 - [Make Side-Effecting Tools Idempotent So Retries Are Safe](./tips-and-tricks/agents-and-orchestration/make-tools-idempotent-so-retries-are-safe.md) — 
 - [Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs](./research/retrieval-and-memory/malkov-2016-hnsw.md) — Introduced the HNSW graph index for approximate nearest-neighbor search — the algorithm powering most production vector databases and the retrieval step of essentially every RAG system
 - [Manus](./tools/orchestration/manus.md) — AI-powered platform for building full-stack web applications and automating tasks
@@ -760,23 +899,32 @@
 - [Match the Vector Distance Metric to Your Embedding Model](./tips-and-tricks/rag-and-retrieval/match-the-distance-metric-to-your-embedding-model.md) — 
 - [Match Training and Inference Prompt Formats Exactly](./tips-and-tricks/fine-tuning/match-training-and-inference-prompt-formats.md) — 
 - [MATH-500](./benchmarks/general-llm/math-500.md) — 
+- [MathArena](./benchmarks/general-llm/matharena.md) — 
 - [MathVista](./benchmarks/multimodal/mathvista.md) — 
 - [MaxKB](./projects/agent-systems/maxkb.md) — Open-source knowledge-base agent platform with built-in RAG chunking, a workflow engine and MCP tool use in one Docker image
 - [AgentAtlas: Beyond Outcome Leaderboards for LLM Agents](./research/evaluation-and-safety/mazaheri-2026-agentatlas.md) — Provides a diagnostic vocabulary for separating agent outcomes, control decisions, trajectory failures, and benchmark coverage instead of relying on one success score.
 - [MBPP](./benchmarks/code/mbpp.md) — 
+- [MCP Console](./tools/data-ingestion/mcp-console.md) — Sandboxed MCP workbench that gives agents persistent R, Python and SQL sessions for data analysis
 - [MCP Context Forge](./tools/serving-and-deployment/mcp-context-forge.md) — IBM gateway and registry for MCP, A2A, REST, and gRPC services with discovery and governance
+- [MCP Memory Service](./projects/data-and-retrieval/mcp-memory-service.md) — Self-hosted persistent memory service for AI agents with REST API, MCP, OAuth, CLI, and a dashboard
 - [MCP Reference Servers](./projects/frameworks/mcp-servers.md) — Reference implementations of Model Context Protocol servers that expose files, search, and APIs to agents
 - [mcp-toolbox](./tools/orchestration/mcp-toolbox.md) — An open-source Model Context Protocol (MCP) server written in Go that exposes standardized query, schema inspection, and data interaction tools across major da…
+- [mcp-use](./tools/dx-and-tooling/mcp-use.md) — TypeScript framework for building, testing and shipping MCP servers, clients and agent connectors
 - [mcpkernel](./projects/benchmarks-and-evals/mcpkernel.md) — An MCP and A2A gateway that enforces policy, tracks taint, sandboxes tool calls, and signs audit records with Sigstore attestations
+- [Measure Effective Task Completion Under Load, Not Only Output Quality](./tips-and-tricks/inference-and-serving/measure-effective-task-completion-under-load.md) — 
 - [Measure Time-to-First-Token Separately From Total Generation Time](./tips-and-tricks/cost-and-performance/measure-first-token-latency.md) — 
 - [Track KV Cache Hit Rate for Long-Context Serving Economics](./tips-and-tricks/inference-and-serving/measure-kv-cache-hit-rate.md) — 
+- [Measure p50, p95, and p99 Task Profiles Before Sizing Agent Capacity](./tips-and-tricks/cost-and-performance/measure-p50-p95-p99-task-profiles.md) — 
+- [Measure Prompt-Cache Gains at Your Target Concurrency](./tips-and-tricks/inference-and-serving/measure-prompt-cache-gains-at-target-concurrency.md) — 
 - [Measure Queue Time Separately From Model Generation Time](./tips-and-tricks/cost-and-performance/measure-queue-time-separately.md) — 
 - [Measure Retrieval Recall Before Blaming Answer Quality](./tips-and-tricks/rag-and-retrieval/measure-retrieval-recall-before-answer-quality.md) — 
+- [Measure Steps, Cost, and Latency Alongside Task Success](./tips-and-tricks/evaluation/measure-steps-cost-and-latency-alongside-task-success.md) — 
 - [medusa](./projects/benchmarks-and-evals/medusa.md) — A single-binary security scanner with over forty thousand patterns targeting AI apps, agents, MCP servers, and leaked credentials
 - [meetily](./projects/agent-systems/meetily.md) — Tauri desktop app that captures meetings, transcribes locally with Parakeet or Whisper and summarises through Ollama or a hosted provider
 - [Megatron-LM](./tools/model-layer/megatron-lm.md) — NVIDIA's reference framework for training transformer models at scale with tensor, pipeline, and sequence parallelism
 - [Meilisearch](./tools/data-ingestion/meilisearch.md) — Lightning-fast open-source search engine with built-in hybrid keyword+vector search and typo tolerance
 - [Melanie Mitchell](./community/people/melanie-mitchell.md) — Writes about reasoning, analogy, complexity, and limits of AI systems
+- [MemOS](./projects/data-and-retrieval/mem-os.md) — Memory operating system for LLM and AI agents that unifies long-term memory storage, retrieval, management, and multimodal memory
 - [Mem0](./tools/orchestration/mem0.md) — Memory layer for agents using add-only fact extraction with entity linking and fused multi-signal retrieval
 - [Memoriq](./tools/orchestration/memoriq.md) — Private AI memory layer that learns from your conversations and documents
 - [Memory Management Tools](./tools/by-job/memory-management.md) — Curated tools for memory management workflows in AI engineering
@@ -784,6 +932,7 @@
 - [MemPalace](./projects/agent-systems/mempalace.md) — Local-first memory system that stores conversation history verbatim and retrieves it with scoped semantic search
 - [Memvid](./projects/agent-systems/memvid.md) — Single-file memory layer for agents that packs content, embeddings and search structure into an append-only sequence of Smart Frames
 - [SimPO: Simple Preference Optimization with a Reference-Free Reward](./research/training-and-alignment/meng-2024-simpo.md) — A preference-optimization objective that drops DPO's reference model, using the average log-probability of a response as an implicit reward plus a target margin — simpler, cheaper (no reference forward pass), and often stronger than DPO.
+- [Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces](./research/evaluation-and-safety/merrill-2026-terminal-bench.md) — Terminal-Bench 2.0 has 89 hard terminal tasks with unique environments, human-written solutions and verification tests; frontier models and agents scored under 65% in the 2026 evaluation.
 - [Mesh-LLM](./tools/serving-and-deployment/mesh-llm.md) — Rust inference fabric that pools heterogeneous machines into one OpenAI-compatible endpoint
 - [Mesop](./tools/dx-and-tooling/mesop.md) — Python UI framework from Google for internal apps and AI demos — archived on 30 September 2026, so it is a design reference rather than a dependency
 - [Metaflow](./projects/frameworks/metaflow.md) — Netflix's human-centric framework for building and managing real-life ML/AI systems, structuring workflows as DAGs with versioning, scaling to cloud
@@ -791,20 +940,25 @@
 - [MetaGPT](./projects/frameworks/metagpt.md) — Research framework encoding software-team SOPs as role-based agents that turn a one-line requirement into specs and code; last pushed January 2026
 - [Microsoft Agent Framework](./projects/frameworks/microsoft-agent-framework.md) — Microsoft framework for Python and .NET agents, workflows, and production orchestration
 - [DiskANN](./projects/data-and-retrieval/microsoft-diskann.md) — Disk-based approximate-nearest-neighbour index with filtered search, built for vector collections larger than one machine's memory
+- [Microsoft MCP Gateway](./projects/frameworks/microsoft-mcp-gateway.md) — Kubernetes-oriented MCP reverse proxy and control plane for stateless request routing, authorization, and server lifecycle management
 - [NNI (Neural Network Intelligence)](./projects/frameworks/microsoft-nni.md) — Microsoft's AutoML toolkit automating hyperparameter tuning, neural architecture search, and model compression across training frameworks and compute
 - [Efficient Estimation of Word Representations in Vector Space (word2vec)](./research/foundational/mikolov-2013-word2vec.md) — Introduced CBOW and skip-gram, shallow models that learn dense word vectors from raw text cheaply enough to scale to billions of words — establishing that meaning can be captured as geometry (king − man + woman ≈ queen) and seeding the entire embedding era.
 - [Milvus](./projects/data-and-retrieval/milvus.md) — Distributed vector database in Go and C++ with HNSW and DiskANN indexes plus a single-binary Lite mode
+- [MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement](./research/training-and-alignment/mimo-team-2026-mimo-v2-6.md) — Omni-modal model report on scaling RL compute with 1,568 samples and 2.7-3.7B tokens per asynchronous step at up to 1M context, diverse agent environments and groupwise agentic grading; router freezing and multi-layer defenses keep training stable.
 - [Mind2Web](./benchmarks/agents/mind2web.md) — 
 - [doctr](./projects/inference-engines/mindee-doctr.md) — OCR library for documents that pairs a text-detection backend with a recognizer and reconstructs word-level geometry for downstream extraction
 - [MinerU](./tools/data-ingestion/mineru.md) — OpenDataLab's high-fidelity PDF-to-Markdown/JSON extraction tool built on layout, formula, and table recognition models
 - [Retrieval as Reasoning: Self-Evolving Agent-Native Retrieval via LLM-Wiki](./research/retrieval-and-memory/ming-2026-llm-wiki.md) — Recasts agent retrieval as search, reading, link traversal, and evidence-sufficiency decisions over a compiled, self-evolving wiki rather than flat embedding lookup.
 - [mini-swe-agent](./projects/agent-systems/mini-swe-agent.md) — Deliberately minimal software-engineering agent: bash as the only tool, linear message history, stateless action execution
 - [MiniCPM-V](./projects/foundation-models/minicpm-v.md) — Efficient open vision-language model series from OpenBMB that runs strong image/video/OCR understanding on-device, including phones
+- [MIRAGE](./projects/foundation-models/mirage.md) — Family of streaming video models that decide on every frame whether to reply or stay silent
 - [Mirascope](./tools/orchestration/mirascope.md) — Decorator-based LLM interface with typed provider/model strings, Pydantic structured output and resumable tool loops
 - [Mistral / Mixtral](./projects/foundation-models/mistral-models.md) — Mistral open-weight model family including dense and mixture-of-experts language models
+- [Mistral Multimodal Embed (Clipstral)](./projects/foundation-models/mistral-multimodal-embed.md) — Open-weight 1.24B dual encoder that embeds images, videos, and multilingual text into one shared 1024-dimensional space
 - [mistral.rs](./projects/inference-engines/mistral-rs.md) — Pure-Rust cross-modality LLM inference server — text, vision, image generation, and speech behind OpenAI-compatible APIs with ISQ in-place quantization
 - [Mistral Vibe](./projects/agent-systems/mistral-vibe.md) — Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support
 - [Mix In General Data to Prevent Catastrophic Forgetting](./tips-and-tricks/fine-tuning/mix-in-general-data-to-prevent-forgetting.md) — 
+- [MixEval](./benchmarks/evaluation-methods/mixeval.md) — 
 - [ML Engineer to AI Engineer Bridge](./skills/learning-paths/ml-engineer.md) — Bridge path for ML engineers moving from training workflows to production LLM applications
 - [ML Engineer — Role Overview](./skills/by-role/ml-engineer-role.md) — Role overview mapping the ML Engineer job to the Arsenal's training, serving, and efficiency content
 - [ml-engineering](./tools/dx-and-tooling/ml-engineering.md) — An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…
@@ -822,10 +976,14 @@
 - [MMDetection](./projects/frameworks/mmdetection.md) — OpenMMLab's PyTorch object-detection toolbox with modular components and hundreds of reproducible detector/segmentation model implementations and pretrained
 - [MMLU](./benchmarks/general-llm/mmlu.md) — 
 - [MMLU-Pro](./benchmarks/general-llm/mmlu-pro.md) — 
+- [MMLU-Redux](./benchmarks/general-llm/mmlu-redux.md) — 
 - [MMMU](./benchmarks/multimodal/mmmu.md) — 
+- [MMMU-Pro](./benchmarks/multimodal/mmmu-pro.md) — 
 - [MMStar](./benchmarks/multimodal/mmstar.md) — 
 - [Mobile-Agent](./projects/agent-systems/mobileagent.md) — Alibaba Tongyi Lab's GUI agent family pairing Mobile-Agent orchestration with GUI-Owl vision-language models
+- [MobileRun](./projects/agent-systems/mobilerun.md) — Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals
 - [Modal](./tools/serving-and-deployment/modal.md) — A serverless platform for deploying Python apps and GPU workloads
+- [NVIDIA Model Optimizer (ModelOpt)](./projects/inference-engines/model-optimizer.md) — NVIDIA library for quantization, pruning, distillation, NAS, speculative decoding, and sparsity across PyTorch, ONNX, and Hugging Face models
 - [Model Registry Tools](./tools/by-job/model-registry.md) — Curated tools for model registry workflows in AI engineering
 - [Monako Glass](./tools/evaluation-and-observability/monako-glass.md) — Visualize and understand AI model outputs with dynamic Pulse Rings and overlays
 - [Monitor Cache Hit Rate and Realized Token Savings Per Cache Layer, So a Silently Ineffective Cache Stops Costing You Money It Was Supposed to Save](./observability/cost-usage/monitor-cache-hit-rate-and-token-savings.md) — 
@@ -834,6 +992,7 @@
 - [Mooncake](./tools/serving-and-deployment/mooncake.md) — KVCache-centric serving platform that separates prefill from decode and moves caches over RDMA
 - [Moshi](./projects/foundation-models/moshi.md) — Full-duplex speech-to-speech foundation model from Kyutai that listens and speaks simultaneously with low latency, no explicit ASR/TTS pipeline
 - [MOSS-TTS](./projects/foundation-models/moss-tts.md) — Open-source speech and sound generation model family for expressive, long-form, multi-speaker, and streaming audio
+- [MOSS-VL](./projects/foundation-models/moss-vl.md) — Open-weight 11B model series for long-form and real-time video understanding built on a unified cross-attention architecture
 - [MOVA](./projects/foundation-models/mova.md) — An OpenMOSS generative model that denoises video and audio jointly through asymmetric towers joined by cross-attention
 - [ms-swift](./projects/training-and-alignment/ms-swift.md) — ModelScope's one-stop fine-tuning framework supporting 600+ LLMs and 300+ multimodal models with SFT, DPO, GRPO and Megatron backends
 - [MS MARCO](./benchmarks/retrieval-rag/msmarco.md) — 
@@ -841,7 +1000,9 @@
 - [MTEB](./projects/benchmarks-and-evals/mteb.md) — The Massive Text Embedding Benchmark — the standard evaluation suite and leaderboard for embedding and reranker models across 1000+ tasks
 - [MTEB: Massive Text Embedding Benchmark](./research/evaluation-and-safety/muennighoff-2022-mteb.md) — MTEB: 8 embedding task families across 58 datasets and 112 languages, with a public leaderboard — the benchmark that made embedding models comparable and whose central finding still holds: no single model wins everywhere
 - [Multi-Agent System Stack vs Single-Agent Loop: When Role Decomposition Is Worth It](./architectures/reference-stacks/multi-agent-system.md) — 
+- [MultiHop-RAG](./benchmarks/retrieval-rag/multihop-rag.md) — 
 - [Must-Read AI Papers](./research/must-read-papers.md) — Categorized reading guide for foundational and high-leverage AI papers
+- [MVBench](./benchmarks/multimodal/mvbench.md) — 
 - [n8n](./tools/orchestration/n8n.md) — Fair-code workflow automation canvas with AI nodes, custom code steps and 1500+ integrations
 - [WebGPT: Browser-assisted question-answering with human feedback](./research/agents-and-reasoning/nakano-2021-webgpt.md) — Trained GPT-3 to operate a text-based web browser — searching, clicking, quoting — and answer questions with citations, using imitation learning plus human-preference RL; the first serious tool-using LLM agent and the origin of citation-grounded answers
 - [Name the Audience Explicitly in the Prompt](./tips-and-tricks/prompting/name-the-audience-in-the-prompt.md) — 
@@ -854,12 +1015,15 @@
 - [NeurIPS (Conference on Neural Information Processing Systems)](./community/events/neurips.md) — 
 - [Neuron AI](./tools/orchestration/neuron-ai.md) — An agentic framework for the PHP ecosystem to build production-ready AI applications connecting LLMs, vector stores, memory, and tools
 - [NExT-GPT: Any-to-Any Multimodal LLM](./research/architectures/next-gpt.md) — NExT-GPT combines a language model with modality encoders and diffusion decoders so one instruction-tuned system can perceive and generate text, images, video, and audio in arbitrary combinations.
+- [Nimble](./tools/data-ingestion/nimbleway.md) — Web search and extraction API that returns live web data and parsed content for AI agents
 - [hnswlib](./projects/data-and-retrieval/nmslib-hnswlib.md) — Header-only C++ HNSW implementation with Python bindings, tunable memory versus recall, and no server or daemon
 - [No Priors](./community/creators/no-priors-podcast.md) — 
 - [Noam Shazeer](./community/people/noam-shazeer.md) — Influential contributor to Transformers, mixture-of-experts, and large-scale model architecture
+- [NVIDIA Open Computer Agent (NOCA)](./projects/agent-systems/noca.md) — NVIDIA tool for running computer-use agent experiments across isolated desktops, browsers, and terminals with recorded actions
 - [Nod](./tools/orchestration/nod.md) — Open-source personal AI agent desktop application built with Electron and TypeScript that executes multi-step web and system tasks using LLM vision and local c…
 - [Nomic Atlas](./tools/data-ingestion/nomic-atlas.md) — Python client for a hosted platform that maps, labels and searches embeddings interactively in a browser
 - [nono](./projects/agent-systems/nono.md) — Rust sandbox from the Sigstore team that confines coding agents with least-privilege policy and no daemon or container
+- [Novita AI](./tools/model-layer/novita-ai.md) — Model API and agent sandbox platform with per-token inference across language, image, audio and video
 - [Nunchaku (SVDQuant)](./projects/inference-engines/nunchaku.md) — An inference engine implementing SVDQuant 4-bit quantization for diffusion transformers, absorbing outliers via low-rank components to run big image models on
 - [DALI](./projects/inference-engines/nvidia-dali.md) — GPU-accelerated data loading and augmentation library whose operator graph and execution engine keep accelerators busy during training and inference
 - [nvidia_gpu_exporter](./tools/evaluation-and-observability/nvidia-gpu-exporter.md) — NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings
@@ -870,11 +1034,14 @@
 - [NVIDIA NIM](./tools/serving-and-deployment/nvidia-nim.md) — Prebuilt, optimized inference microservices: enterprise models packaged as containers with OpenAI-compatible APIs
 - [TensorRT](./projects/inference-engines/nvidia-tensorrt.md) — NVIDIA inference SDK that fuses and specialises a framework graph into an optimised engine plan for one GPU
 - [TransformerEngine](./projects/inference-engines/nvidia-transformerengine.md) — NVIDIA library of fused transformer primitives with FP8 and FP4 GEMM paths, low-precision attention, and framework plugin integration
+- [Obot](./tools/serving-and-deployment/obot.md) — Open-source platform for governing MCP servers, LLM access, skills and device activity across AI clients
 - [OCRmyPDF](./projects/data-and-retrieval/ocrmypdf.md) — A command-line tool that adds a searchable OCR text layer to scanned PDFs using Tesseract while preserving the original page images and metadata
+- [Octen](./tools/data-ingestion/octen.md) — AI search API offering web, image and video search with optional full-content extraction
 - [Ollama](./projects/inference-engines/ollama.md) — Local runtime for downloading, running, and serving open-weight models on developer machines
 - [Ollama Discord](./community/chat/ollama-discord.md) — 
 - [OLMo](./projects/foundation-models/olmo.md) — AI2's fully-open language model family: weights, training data, code, and checkpoints all released — the reference for reproducible LLM science
 - [olmOCR](./tools/data-ingestion/olmocr.md) — Open toolkit from AI2 that linearizes PDFs into clean text for LLM datasets and RAG ingestion
+- [oMLX](./projects/inference-engines/omlx.md) — LLM inference server for Apple Silicon with continuous batching, tiered KV caching, and a macOS menu-bar app
 - [omnigent](./projects/agent-systems/omnigent.md) — Python meta-harness giving one orchestration, policy and sandboxing layer over Claude Code, Codex, Cursor, OpenCode, Hermes and custom agents
 - [Omnigent](./tools/orchestration/omnigent-tool.md) — An open-source multi-agent orchestration framework and meta-harness designed to unify coding agents like Claude Code, Codex, and Cursor under a single governan…
 - [Omnilingual ASR](./projects/foundation-models/omnilingual-asr.md) — Meta's speech recognition family covering more than 1,600 languages, including zero-shot adaptation to languages with few paired examples
@@ -887,6 +1054,7 @@
 - [Open Code Review](./projects/agent-systems/open-code-review.md) — Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments
 - [open-codex-computer-use](./projects/agent-systems/open-codex-computer-use.md) — MCP server giving Codex, Claude Code and Gemini CLI non-intrusive desktop control through the OS accessibility API
 - [open-connector](./projects/data-and-retrieval/open-connector.md) — A self-hostable connector gateway exposing 1500-plus SaaS providers and 10000-plus actions through SDK, CLI, MCP, and OpenAPI
+- [Open Design](./projects/agent-systems/open-design.md) — Local-first collaborative AI design workspace where agents produce prototypes, decks, images, motion graphics, and video
 - [mmcv](./projects/frameworks/open-mmlab-mmcv.md) — Vision operator library and config-runner stack that the OpenMMLab detection and segmentation projects are built on
 - [Open R1 (Hugging Face)](./projects/training-and-alignment/open-r1.md) — Hugging Face's fully open reproduction of the DeepSeek-R1 reasoning pipeline — scripts and recipes to train reasoning models with GRPO-style RL
 - [Open-Sora](./projects/foundation-models/open-sora.md) — Open-source text/image-to-video generation model and training pipeline from HPC-AI Tech, aiming for an accessible reproduction of Sora-style video synthesis
@@ -906,12 +1074,15 @@
 - [opencv](./projects/frameworks/opencv-opencv.md) — Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference
 - [opendataloader-pdf](./projects/data-and-retrieval/opendataloader-project-opendataloader-pdf.md) — Apache-2.0 Java PDF parser producing tagged, structured output for LLM ingestion while also repairing PDFs for accessibility
 - [OpenEnv](./projects/training-and-alignment/openenv.md) — Hugging Face's Gymnasium-style interface library for isolated agent environments used in reinforcement-learning post-training and HF Spaces deployment
+- [OpenGuardrails](./tools/evaluation-and-observability/openguardrails.md) — Open-source guardrail gateway with permissions, sandboxes and an optional hosted policy judge model
 - [OpenGUI](./projects/agent-systems/opengui.md) — Kotlin backend and Android accessibility client that lets a vision-language agent read and operate real Android app interfaces
 - [OpenHands](./projects/frameworks/openhands.md) — Self-hosted Agent Canvas that runs OpenHands, Claude Code, Codex or any ACP agent across local, Docker, VM and cloud backends, with Slack/GitHub automations
 - [OpenJudge](./tools/evaluation-and-observability/openjudge.md) — AgentScope framework for reusable LLM graders, benchmark-backed evaluation, and judge-model training
+- [OpenKB](./projects/data-and-retrieval/openkb.md) — CLI knowledge-base compiler that turns raw documents into an interlinked LLM-maintained wiki using vectorless PageIndex retrieval
 - [OpenLIT](./projects/benchmarks-and-evals/openlit.md) — Apache-2.0, OpenTelemetry-native platform for agent tracing, evals, guardrails, prompt management and GPU cost monitoring
 - [OpenLLM](./tools/serving-and-deployment/openllm.md) — BentoML's tool for running any open-source LLM as an OpenAI-compatible API with one command
 - [OpenLLMetry](./projects/benchmarks-and-evals/openllmetry.md) — OpenTelemetry instrumentation for GenAI and LLM applications from Traceloop
+- [OpenMAIC](./projects/agent-systems/openmaic.md) — Multi-agent interactive classroom platform that turns lessons into immersive agent-led learning scenarios
 - [OpenMontage](./projects/agent-systems/openmontage.md) — AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant
 - [OpenOSINT](./projects/agent-systems/openosint.md) — Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph
 - [OpenPhone](./projects/foundation-models/openphone.md) — HKUDS phone-agent models plus PhoneCLI, which exposes Android and iOS app actions as callable commands for mobile agents
@@ -922,6 +1093,7 @@
 - [OpenShell](./projects/frameworks/openshell.md) — NVIDIA's Rust sandboxed runtime for autonomous agents, governed by declarative YAML policies for files, network, and data exfiltration
 - [opensquilla](./projects/agent-systems/opensquilla.md) — Python microkernel agent whose local SquillaRouter picks the cheapest capable model per turn, with tool compression and one shared runtime
 - [OpenUI](./tools/dx-and-tooling/openui.md) — Open generative-UI stack that turns prompts and screenshots into React and Tailwind components
+- [OpenViking](./projects/data-and-retrieval/openviking.md) — Self-evolving context database that organizes agent knowledge, memory, and skills as an inspectable virtual filesystem
 - [OpenVINO](./projects/inference-engines/openvino.md) — Intel's open toolkit for optimizing and deploying AI inference across CPUs, integrated GPUs, and NPUs, with model conversion, quantization
 - [OpenVoice](./projects/foundation-models/openvoice.md) — An instant voice-cloning model from MIT and MyShell that separates tone color from a base speaker, enabling cross-lingual cloning and style control
 - [Opik](./projects/benchmarks-and-evals/opik.md) — Open-source Comet platform for LLM tracing, evaluation, prompt optimization, and dashboards
@@ -929,11 +1101,14 @@
 - [optuna](./projects/training-and-alignment/optuna-optuna.md) — Define-by-run hyperparameter optimization with pruning, distributed trials, and a study-based API
 - [Orama](./projects/data-and-retrieval/orama.md) — A tiny TypeScript search engine and RAG pipeline that runs full-text, vector, and hybrid search in the browser, on the server
 - [Orca](./tools/dx-and-tooling/orca.md) — Desktop "agent development environment" for running fleets of coding agents (Codex, Claude Code, OpenCode, Pi) in parallel, each in its own git worktree
+- [OrcaReplay](./projects/benchmarks-and-evals/orcareplay.md) — Record, replay, fork, and debug AI agent runs offline, including byte-for-byte replay and model comparison at any step
 - [OrchestraML](./tools/orchestration/orchestraml.md) — Automate end-to-end ML workflows from data prep to deployment using AI agents
 - [Orchestration Tools](./tools/by-job/orchestration.md) — Curated tools for orchestration workflows in AI engineering
+- [Orchestrator](./projects/agent-systems/orchestrator-ao.md) — Local desktop workspace that runs fleets of coding agents with isolated branches, worktrees, review, and CI feedback
 - [Order Few-Shot Examples by Similarity to the Actual Task](./tips-and-tricks/prompting/order-few-shot-examples-by-similarity.md) — 
 - [Orkas](./tools/orchestration/orkas.md) — MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations
 - [OSWorld](./benchmarks/agents/osworld.md) — 
+- [Otari](./projects/inference-engines/otari.md) — Self-hosted AI gateway that routes one endpoint to 40+ providers with virtual keys, budgets, and usage tracking
 - [Oumi](./projects/training-and-alignment/oumi.md) — An end-to-end open platform to fine-tune, evaluate, and deploy foundation LLMs and VLMs, spanning data prep, training, evaluation
 - [Oumi](./tools/model-layer/oumi-tool.md) — An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…
 - [Outlines](./tools/model-layer/outlines.md) — A library for constrained generation and structured outputs with LLMs
@@ -948,6 +1123,8 @@
 - [PageIndex](./projects/data-and-retrieval/pageindex.md) — Vectorless, reasoning-based document indexing system for structured retrieval over long documents
 - [PageIndex](./tools/orchestration/pageindex-tool.md) — A document indexing framework that replaces vector embedding similarity searches with hierarchical, tree-structured reasoning indices for LLM-driven document r…
 - [Pair Every Eval Score With a Baseline](./tips-and-tricks/evaluation/pair-every-eval-score-with-a-baseline.md) — 
+- [Pair Smaller Models With Curated Skills Before Paying for Larger Models](./tips-and-tricks/cost-and-performance/pair-smaller-models-with-curated-skills.md) — 
+- [Parallel](./tools/data-ingestion/parallel.md) — Web search API and MCP server built for AI agents with agentic search controls
 - [Run Independent Retrieval or Tool Calls Concurrently, Not Sequentially](./tips-and-tricks/cost-and-performance/parallelize-independent-retrieval-calls.md) — 
 - [Generative Agents: Interactive Simulacra of Human Behavior](./research/agents-and-reasoning/park-2023-generative-agents.md) — The Smallville paper: 25 LLM agents with a memory-stream architecture (observation, retrieval by recency/importance/relevance, reflection, planning) lived in a simulated town and produced emergent social behavior — the design that defined agent memory
 - [parlor](./projects/agent-systems/parlor.md) — Python FastAPI voice stack giving a browser full-duplex-feel conversation with Gemma 4 via llama.cpp, Kokoro TTS and smart-turn detection
@@ -963,21 +1140,25 @@
 - [Photo-agents](./projects/agent-systems/photo-agents.md) — Python package with a perceive-reason-act loop, layered memory and CDP browser control, shipped with Streamlit, PyQt and IM bot clients
 - [Pin and Log the Model Version in Every Trace](./tips-and-tricks/debugging-and-observability/pin-and-log-the-model-version-in-traces.md) — 
 - [Pin Runtime, CUDA, Driver, and Model Versions in Inference Container Images](./tips-and-tricks/inference-and-serving/pin-dependencies-for-inference-images.md) — 
+- [Pin MCP Tool Definitions by Hash and Review Changes](./tips-and-tricks/agents-and-orchestration/pin-mcp-tool-definitions-by-hash.md) — 
 - [Pin Model and Runtime Versions Before Running Any Benchmark](./tips-and-tricks/inference-and-serving/pin-model-and-runtime-versions.md) — 
 - [Pin Model Versions in Prompt Regression Tests](./tips-and-tricks/prompting/pin-model-versions-in-prompt-regression-tests.md) — 
 - [Pinecone](./tools/data-ingestion/pinecone.md) — A managed vector database for production semantic search applications
 - [Pinecone](./projects/data-and-retrieval/pinecone-vector-db.md) — Official Python client for the Pinecone managed vector database, with a schema-declared document index as the current API
 - [Pipecat](./projects/frameworks/pipecat.md) — Frame-pipeline framework for building realtime voice agents and multimodal conversational applications
+- [Pipedream Connect](./tools/orchestration/pipedream-connect.md) — Embedded integration layer that manages user OAuth and lets AI products call thousands of app APIs
 - [Pipelock](./projects/benchmarks-and-evals/pipelock.md) — AI-agent firewall for MCP, A2A, HTTP, and WebSocket egress with exfiltration and SSRF controls
 - [Piper](./projects/inference-engines/piper-tts.md) — A fast, local neural text-to-speech system optimized for the Raspberry Pi and low-power devices, using VITS-based voices exported to onnxruntime
 - [Validity of LLMs as Data Annotators: AMALIA on Authority](./research/evaluation-and-safety/pita-2026-amalia-authority.md) — Tests whether agreement between the Portuguese AMALIA model and human authority annotations reflects valid construct reasoning or surface-correlated shortcuts.
 - [PixelRAG](./projects/data-and-retrieval/pixelrag.md) — Renders documents as screenshot tiles and retrieves over the images, with an 8.28M-page Wikipedia index and a pixelbrowse agent skill
 - [Pixeltable](./projects/data-and-retrieval/pixeltable.md) — Unified multimodal backend for AI data apps with tables, computed columns, media, and model functions
 - [Playwright](./tools/data-ingestion/playwright.md) — Microsoft's browser automation framework — one API over Chromium, Firefox and WebKit, with auto-waiting, trace replay and storage-state reuse
+- [Playwright MCP](./projects/frameworks/playwright-mcp.md) — Model Context Protocol server that lets LLM clients automate browsers through Playwright accessibility snapshots
 - [PocketFlow](./projects/frameworks/pocketflow.md) — A hundred-line Python LLM framework whose Node, Flow, and nested-Flow primitives express multi-agent, RAG, and workflow patterns
 - [Polars](./projects/data-and-retrieval/polars.md) — A fast, multi-threaded DataFrame library in Rust with a lazy query optimizer and Arrow memory model, a high-performance alternative to pandas for AI/ML data
 - [polyaxon](./projects/frameworks/polyaxon-polyaxon.md) — Control plane that tracks runs, pipelines, and agents with full lineage from experiment through to deployment and restart
 - [ponytail](./projects/frameworks/ponytail.md) — An agent skill that pushes agents toward the laziest sufficient solution, with a benchmarked code-volume reduction writeup
+- [POPE](./benchmarks/multimodal/pope.md) — 
 - [Portkey](./tools/serving-and-deployment/portkey.md) — An AI gateway for routing, observability, guardrails, and prompt management
 - [Portkey AI Gateway](./projects/agent-systems/portkey-gateway.md) — Open-source AI gateway routing to 1,600+ language, vision, audio and image models with retries, fallbacks, guardrails and load balancing
 - [AGI Maze as a Benchmark Framework for World-Modeling Agents](./research/agents-and-reasoning/potapov-2026-agi-maze.md) — A grid-maze benchmark showing LLMs do not build persistent internal world models, even with message history as memory.
@@ -994,18 +1175,23 @@
 - [Prefer Pairwise Comparison When Absolute Scoring Is Noisy](./tips-and-tricks/evaluation/prefer-pairwise-comparison-when-scoring-is-noisy.md) — 
 - [Add a Reranker Before Changing Your Chunking Strategy](./tips-and-tricks/rag-and-retrieval/prefer-reranking-before-rechunking.md) — 
 - [Prepend the Document Title and Section Heading to Each Chunk](./tips-and-tricks/rag-and-retrieval/prepend-document-title-and-section-to-each-chunk.md) — 
+- [Prime Intellect](./tools/model-layer/prime-intellect.md) — Managed platform to post-train, deploy and improve models with RL, hosted evals and inference
 - [Prodigy](./tools/data-ingestion/prodigy.md) — Scriptable annotation tool for NLP, data labeling, and model-in-the-loop workflows
 - [Production RAG Stack vs Lean MVP Stack: When Ingestion, Eval, and Observability Earn Their Cost](./architectures/reference-stacks/production-rag.md) — 
 - [Production Serving Tools](./tools/by-job/production-serving.md) — Curated tools for production serving workflows in AI engineering
 - [Prompt Management Tools](./tools/by-job/prompt-management.md) — Curated tools for prompt management workflows in AI engineering
 - [Prompt Patterns Catalog](./skills/prompt-engineering/prompt-patterns-catalog.md) — Catalog of practical prompt patterns for structured LLM application behavior
+- [PromptArmor](./tools/evaluation-and-observability/promptarmor.md) — AI security platform for assessing and monitoring prompt injection, data exfiltration and vendor AI risk
 - [Prompt flow (Microsoft)](./tools/orchestration/promptflow.md) — Microsoft's LLM app development suite — build flows as executable DAGs with a visual trace UI, batch-evaluate them, and deploy the same flow to Azure ML
 - [promptfoo](./tools/evaluation-and-observability/promptfoo.md) — An open-source CLI and platform for prompt and LLM regression testing
 - [PromptLayer](./tools/dx-and-tooling/promptlayer.md) — Closed-source platform pairing production tracing with a prompt registry — versions, release labels and review, plus Tables for datasets and evals
 - [Prompty](./tools/dx-and-tooling/prompty.md) — Microsoft prompt asset format and SDKs for managing, debugging, and evaluating LLM prompts
 - [Propagate a Single Trace Context Across Service Hops and Streaming Responses, So One User Request Is One Trace](./observability/tracing/propagate-trace-context-across-services-and-streaming.md) — 
+- [Propagate traceparent Through MCP and Tool Calls](./tips-and-tricks/debugging-and-observability/propagate-traceparent-through-mcp-and-tool-calls.md) — 
 - [Prototyping Tools](./tools/by-job/prototyping.md) — Curated tools for prototyping workflows in AI engineering
+- [Provael](./tools/evaluation-and-observability/provael.md) — Open-source red-team CLI with paid independent assessments for AI policy and embodied-agent safety
 - [Puppeteer](./tools/data-ingestion/puppeteer.md) — Node.js browser automation library for Chrome and Chromium workflows
+- [Put Procedures in Skills and Hard Limits in Tools](./tips-and-tricks/prompting/put-procedures-in-skills-and-hard-limits-in-tools.md) — 
 - [Place Task Inputs After Stable Instructions, Not Before](./tips-and-tricks/prompting/put-task-inputs-after-instructions.md) — 
 - [pyannote-audio](./projects/frameworks/pyannote-pyannote-audio.md) — Neural building blocks for speaker diarization: activity detection, change detection, and speaker embeddings
 - [Pydantic AI](./projects/frameworks/pydantic-ai.md) — A Python agent framework built around typed models and structured outputs
@@ -1018,17 +1204,22 @@
 - [PyTorch Lightning](./tools/model-layer/pytorch-lightning.md) — The organize-don't-abstract PyTorch training framework — LightningModule structures your code while the Trainer owns distribution and checkpointing
 - [vision](./projects/frameworks/pytorch-vision.md) — Torchvision's datasets, image transforms, and reference vision models built directly on torch tensors
 - [Qdrant](./projects/data-and-retrieval/qdrant.md) — Rust vector database for high-performance similarity search with filtering and hybrid search
+- [AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks](./research/agents-and-reasoning/qian-2026-arex-2.md) — Synthesizes long-horizon reflective trajectories from ML and algorithmic programming tasks; a Qwen3.8-27B agent reached 81.8 on MLE-bench Lite and 70.7 on Frontier-CS and transferred to deep research benchmarks.
+- [Learning Meta-Skills for Agent Harness Design in Test-Time AI4AI](./research/agents-and-reasoning/qian-2026-meta-skills.md) — A Builder learns meta-skills that specify when and what support to give a fixed Target agent; across Harness-Bench and NewtonBench, full-bank meta-skills added 8.95 points over no-skill construction and 12.02 over giving the raw bank to the Target.
+- [Qoder](./tools/dx-and-tooling/qoder.md) — Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier
 - [Quantization](./skills/core-concepts/quantization.md) — Conceptual guide to model quantization: formats, quality tradeoffs, and when to use int8 vs int4
 - [Qursor](./tools/dx-and-tooling/qursor.md) — AI-powered UI context for faster front-end development with agents
 - [Qwen](./projects/foundation-models/qwen.md) — Alibaba's current open-weight flagship line (Qwen3.5, Qwen3.6, Qwen3.8) — hybrid gated-attention/MoE models with native vision and tunable reasoning depth
 - [Qwen 2.5 / QwQ](./projects/foundation-models/qwen-2-5.md) — Alibaba Qwen open-weight family spanning small, large, coding, math, and reasoning models
 - [Qwen 3](./tools/model-layer/qwen-3.md) — Alibaba open-weight model family with multimodal and coding variants
 - [Qwen-Agent](./projects/agent-systems/qwen-agent.md) — Alibaba's agent framework for Qwen models with RAG, code interpreter, MCP and a Gradio demo application
+- [Qwen Code](./tools/dx-and-tooling/qwen-code.md) — Open-source terminal, IDE and desktop coding agent with memory, skills, subagents and local-model support
 - [Qwen-VL-Series-Finetune](./projects/training-and-alignment/qwen-vl-series-finetune.md) — Single-repo training scripts for Qwen2-VL, Qwen2.5-VL, Qwen3-VL and Qwen3.5 spanning SFT, DPO, GRPO and classification
 - [Qwen3-Omni](./projects/foundation-models/qwen3-omni.md) — Qwen's end-to-end omni-modal model family that accepts text, images, audio, and video and can return text plus streaming speech
 - [Qwen3-TTS](./projects/foundation-models/qwen3-tts.md) — Alibaba's open-source TTS series for expressive speech synthesis, voice cloning, and voice design across ten languages
 - [Qwen3-VL](./projects/foundation-models/qwen3-vl.md) — Alibaba's open vision-language model family — image, video, and document understanding with strong OCR and GUI-grounding across sizes from edge to flagship
 - [QwenPaw](./projects/agent-systems/qwenpaw.md) — AgentScope-based personal assistant with three-layer memory, kernel sandboxing, sub-agents and channels from DingTalk to Discord
+- [R-Judge](./benchmarks/safety/r-judge.md) — 
 - [r/LocalLLaMA (Reddit)](./community/forums/r-localllama.md) — 
 - [r/MachineLearning (Reddit)](./community/forums/r-machinelearning.md) — 
 - [Language Models are Unsupervised Multitask Learners (GPT-2)](./research/foundational/radford-2019-gpt2.md) — Scaled a decoder-only Transformer LM to 1.5B params on WebText and showed it performs many NLP tasks zero-shot from a natural-language prompt alone — the paper that established prompting and task-agnostic pretraining as the path forward.
@@ -1043,6 +1234,7 @@
 - [RAGatouille](./tools/data-ingestion/ragatouille.md) — Library that makes ColBERT late-interaction retrieval usable in any RAG pipeline in a few lines
 - [RAGFlow](./projects/data-and-retrieval/ragflow.md) — Open-source RAG engine combining document understanding, retrieval, and agent capabilities
 - [RAGLite](./projects/data-and-retrieval/raglite.md) — Python RAG toolkit using DuckDB or PostgreSQL with late chunking, late interaction, reranking, and query adapters
+- [RAGTruth](./benchmarks/retrieval-rag/ragtruth.md) — 
 - [Railway](./tools/serving-and-deployment/railway.md) — Developer-friendly cloud deployment platform for apps, workers, databases, and prototypes
 - [RamaLama](./tools/serving-and-deployment/ramalama.md) — Containers-native CLI for pulling, isolating, and serving AI models on local systems
 - [Rank Context Sections by Expected Usefulness, Not Chronology](./tips-and-tricks/prompting/rank-context-by-expected-usefulness.md) — 
@@ -1052,8 +1244,11 @@
 - [Ray Serve](./tools/serving-and-deployment/ray-serve.md) — Scalable model-serving library on Ray for composing multi-model inference graphs in pure Python
 - [RD-Agent](./projects/agent-systems/rd-agent.md) — Microsoft agent framework that automates R&D — proposing ideas, writing and running code, and iterating on data-science/quant modeling and factor mining
 - [re_gent](./projects/agent-systems/re-gent.md) — Go CLI that version-controls agent activity in .regent/, so any line can be blamed to the prompt that wrote it
+- [REA](./projects/agent-systems/rea.md) — MCP server and agent skill pack that lets coding agents reverse engineer binaries, apps, games, and websites with evidence
 - [Read a Sample of Production Traces Every Week](./tips-and-tricks/debugging-and-observability/read-a-sample-of-production-traces-every-week.md) — 
+- [Read a Progress File to Resume Long-Running Agents](./tips-and-tricks/agents-and-orchestration/read-progress-file-to-resume-long-running-agents.md) — 
 - [Rebuff](./tools/evaluation-and-observability/rebuff.md) — Prompt injection detection and guardrail toolkit for LLM applications
+- [Record Provenance and Consent for Every Fine-Tuning Example](./tips-and-tricks/fine-tuning/record-provenance-and-consent-for-fine-tuning-data.md) — 
 - [Record the Fully Rendered Prompt Sent to the Model](./tips-and-tricks/debugging-and-observability/record-the-fully-rendered-prompt-sent-to-the-model.md) — 
 - [Recursi](./tools/dx-and-tooling/recursi.md) — Self-improving system for intuitive and efficient AI-assisted coding
 - [Detect and Redact PII in Traces at the Gateway Boundary, Before It Reaches Any Store](./observability/privacy-governance/redact-and-govern-trace-data.md) — 
@@ -1065,23 +1260,28 @@
 - [Refact.ai](./projects/agent-systems/refact.md) — Archived Rust coding agent that planned, executed and iterated on engineering tasks inside the IDE
 - [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](./research/retrieval-and-memory/reimers-2019-sentence-bert.md) — Sentence-BERT: fine-tune BERT in a siamese architecture so sentences map to independently comparable embeddings — turning O(n²) cross-encoder comparison into O(n) encoding + vector similarity, and spawning the sentence-transformers library that underpins semantic search and RAG
 - [GateMem: Benchmarking Memory Governance in Multi-Principal Shared-Memory Agents](./research/evaluation-and-safety/ren-2026-gatemem.md) — Tests whether shared agent memory can provide useful long-horizon assistance without crossing principal boundaries or retaining explicitly deleted information.
+- [Replay Captured Traces to Size Serving Capacity](./tips-and-tricks/inference-and-serving/replay-captured-traces-to-size-serving-capacity.md) — 
 - [Replay a Failing Trace With Exactly One Variable Changed](./tips-and-tricks/debugging-and-observability/replay-the-same-trace-with-one-variable-changed.md) — 
 - [Replicate](./tools/serving-and-deployment/replicate.md) — A hosted platform for running and deploying machine learning models via API
 - [Repomix](./tools/dx-and-tooling/repomix.md) — CLI that packs an entire repository into a single AI-friendly file for feeding codebases to LLMs
 - [repoprompt-ce](./projects/frameworks/repoprompt-ce.md) — A native macOS app that assembles reviewable CodeMaps, file selections, and Git diffs, then hands that context to agents via MCP
 - [Report Confidence Intervals on Small-Set Eval Scores](./tips-and-tricks/evaluation/report-confidence-intervals-on-eval-scores.md) — 
+- [Report Tool Choice, Arguments, and Outcome as Separate Named Scores](./tips-and-tricks/evaluation/report-tool-choice-arguments-and-outcome-separately.md) — 
 - [Require Human Approval Before Irreversible Agent Actions](./tips-and-tricks/agents-and-orchestration/require-human-approval-for-irreversible-actions.md) — 
 - [Rerun](./projects/frameworks/rerun.md) — Visualize, query, and stream multimodal and robotics data for AI development
 - [Research Platform Stack vs Product Stack: Reproducibility vs Shipping Speed](./architectures/reference-stacks/research-platform.md) — 
 - [Reserve Output Token Budget Before Filling Context With Input](./tips-and-tricks/prompting/reserve-output-tokens-before-adding-context.md) — 
 - [Return Structured Errors From Tools So the Agent Can Recover](./tips-and-tricks/agents-and-orchestration/return-structured-errors-from-tools-so-the-agent-can-recover.md) — 
+- [Reverse API Engineer](./projects/frameworks/reverse-api-engineer.md) — CLI and agent skill that captures a website's network traffic and generates a typed API client in one of several languages
 - [Set an Explicit Data Retention Policy for Stored Prompts Before Launch](./tips-and-tricks/debugging-and-observability/review-data-retention-for-prompts.md) — 
 - [RewardBench](./benchmarks/evaluation-methods/rewardbench.md) — 
 - [RF-DETR](./projects/foundation-models/rf-detr.md) — Roboflow real-time DETR architecture for object detection, instance segmentation, and preview keypoint detection
 - [RGB](./benchmarks/retrieval-rag/rgb.md) — 
 - [Rig](./projects/frameworks/rig.md) — A Rust library for building modular, scalable LLM applications with typed abstractions for completions, embeddings, vector stores, tools, and agents
 - [rLLM](./projects/training-and-alignment/rllm.md) — Reinforcement-learning framework for training language agents across model backends, sandboxes, rollouts, and benchmarks
+- [RM-Bench](./benchmarks/evaluation-methods/rm-bench.md) — 
 - [High-Resolution Image Synthesis with Latent Diffusion Models](./research/architectures/rombach-2022-ldm.md) — Ran diffusion in a compressed latent space rather than pixel space, cutting compute enough to make high-resolution, text-conditioned image generation practical — the architecture behind Stable Diffusion
+- [Route Alerts Through a Triage Gate Before Starting an Agent](./tips-and-tricks/cost-and-performance/route-alerts-through-a-triage-gate.md) — 
 - [Route Easy Requests to a Smaller Model First](./tips-and-tricks/inference-and-serving/route-easy-requests-to-a-smaller-model-first.md) — 
 - [Classify Task Difficulty and Route Easy Requests to Cheaper Models](./tips-and-tricks/cost-and-performance/route-simple-tasks-to-smaller-models.md) — 
 - [rowboat](./tools/orchestration/rowboat.md) — AI coworker platform and multi-agent framework featuring persistent memory, tool orchestration, and human-in-the-loop collaboration workflows
@@ -1103,18 +1303,29 @@
 - [SAM 3D Objects](./projects/foundation-models/sam-3d-objects.md) — Meta's foundation model for reconstructing object shape, texture, and layout in 3D from a single masked image
 - [SAM-Audio](./projects/foundation-models/sam-audio.md) — Meta's promptable audio foundation model for isolating sounds from mixtures with text, visual, or temporal prompts
 - [SAM 2 (Segment Anything Model 2)](./projects/foundation-models/sam2.md) — Meta's promptable segmentation foundation model unified across images and video — click/box prompts yield masks tracked through time via streaming memory
+- [SambaNova Cloud](./tools/model-layer/sambanova-cloud.md) — Hosted fast-inference API serving open models through a Chat Completions-style endpoint
 - [Continuously Sample Production Traffic Into Your Eval Sets](./tips-and-tricks/evaluation/sample-production-traffic-into-eval-sets.md) — 
+- [Sample Traces by Failure Signal, Not Only at Random](./tips-and-tricks/debugging-and-observability/sample-traces-by-failure-signal-not-only-at-random.md) — 
+- [SANA](./projects/foundation-models/sana.md) — NVlabs family of efficient generative models and training/inference engines for image, video, world modeling, and robotics
 - [Add Resource and Network Limits to Sandboxed Code Execution Calls](./tips-and-tricks/agents-and-orchestration/sandbox-code-execution-tools.md) — 
 - [Sandbox Model-Generated Code Execution](./tips-and-tricks/agents-and-orchestration/sandbox-model-generated-code-execution.md) — 
+- [Anthropic Sandbox Runtime (srt)](./projects/frameworks/sandbox-runtime.md) — Lightweight OS-level sandbox for AI agents and MCP servers that restricts filesystem and network access without a container
+- [RAG-Safety-Bench: Reliable Evaluation of Retrieval-Augmented LLM Safety](./research/evaluation-and-safety/saravanan-2026-rag-safety-bench.md) — Isolates how RAG affects LLM safety by comparing non-RAG, oracle-answer, related-document and random-document conditions; across five open models, baseline guardrails did not guarantee downstream safety in RAG.
 - [RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval](./research/retrieval-and-memory/sarthi-2024-raptor.md) — Showed recursively clustering and summarizing chunks into a multi-level tree lets retrieval pull both fine details and high-level themes -- reach for RAPTOR when queries need cross-document synthesis, not simple fact lookup
 - [Scale AI](./tools/data-ingestion/scale-ai.md) — Managed annotation and RLHF workforce plus a data engine covering generation, red teaming and model evaluation, sold as enterprise projects
+- [Scalekit AgentKit](./tools/orchestration/scalekit.md) — Hosted OAuth and tool-calling layer that lets agents act on per-user SaaS accounts through SDKs or MCP
 - [Toolformer: Language Models Can Teach Themselves to Use Tools](./research/agents-and-reasoning/schick-2023-toolformer.md) — Showed a model can teach itself which API calls to make via self-supervised annotation and perplexity-based filtering, but this approach is now superseded by native function-calling built into current frontier model APIs
 - [Proximal Policy Optimization Algorithms](./research/training-and-alignment/schulman-2017-ppo.md) — PPO: a clipped surrogate objective that keeps policy updates safely small using only first-order optimization — the RL algorithm that, five years later, became the engine of RLHF and thus of ChatGPT-style alignment
+- [SciCode](./benchmarks/code/scicode.md) — 
 - [scikit-learn](./projects/frameworks/scikit-learn-scikit-learn.md) — BSD-3-Clause classical ML library defining the estimator, transformer, and Pipeline contracts that tabular and structured stages still use
 - [Scope and Rotate LLM API Keys With Least Privilege](./tips-and-tricks/inference-and-serving/scope-and-rotate-api-keys-with-least-privilege.md) — 
 - [ScrapeGraphAI](./tools/data-ingestion/scrapegraphai.md) — LLM-driven web scraping: describe the data you want in natural language and it builds the extraction pipeline, adapting to page structure vs selectors
+- [Rank Agent Models With Zero-Rollout Trajectory Scoring Before Live Evals](./tips-and-tricks/evaluation/screen-models-with-zero-rollout-trajectory-scoring.md) — 
 - [Screenpipe](./tools/data-ingestion/screenpipe.md) — Local daemon recording screen OCR and audio transcripts into a queryable store for agents
 - [screenshot-to-code](./projects/agent-systems/screenshot-to-code.md) — Converts screenshots, mockups, and Figma designs into working frontend code (HTML/Tailwind, React, Vue) using multimodal LLMs — with video-to-prototype support
+- [ScreenSpot-Pro](./benchmarks/multimodal/screenspot-pro.md) — 
+- [Sculta](./projects/frameworks/sculta.md) — Compact pure-Rust headless 3D modeling engine with a CLI, WASM build, and MCP server for AI agents
+- [SealQA](./benchmarks/retrieval-rag/sealqa.md) — 
 - [SeaTicket](./tools/orchestration/seaticket.md) — Unify and resolve customer-support issues with autonomous AI agents
 - [Sébastien Bubeck](./community/people/sebastian-bubeck.md) — Researches reasoning, small models, and theoretical aspects of AI systems
 - [Sebastian Raschka](./community/people/sebastian-raschka.md) — Explains machine learning, LLMs, PyTorch, and model training with practical depth
@@ -1127,15 +1338,19 @@
 - [Semantic Router (vLLM)](./projects/inference-engines/semantic-router.md) — An intelligent mixture-of-models router that classifies each request semantically and routes it to the most suitable model for efficient heterogeneous LLM
 - [semantic-router](./tools/serving-and-deployment/semantic-router-tool.md) — An open, programmable decision layer for models and compute that routes prompts based on semantic intent, payload safety, and cluster latency metrics
 - [Semble](./projects/data-and-retrieval/semble.md) — MinishLab's CPU code-search library for agents, returning relevant snippets through natural-language retrieval, CLI, MCP, or subagent integrations
+- [SenseNova-Vision](./projects/foundation-models/sensenova-vision.md) — Open multimodal model that treats vision tasks as unified text and image generation across understanding and geometry
 - [SenseVoice](./projects/foundation-models/sensevoice.md) — A non-autoregressive multilingual speech-understanding model from Alibaba that jointly does ASR, spoken-language identification, emotion recognition
 - [Sentence Transformers](./tools/model-layer/sentence-transformers.md) — The standard Python library for computing, training, and fine-tuning text embedding and reranker models
 - [SentencePiece](./projects/data-and-retrieval/sentencepiece.md) — Google's unsupervised text tokenizer and detokenizer implementing BPE and unigram models directly on raw text, widely used to train tokenizers for LLMs and NMT
 - [Separate a Frozen Holdout From Your Dev Eval Set](./tips-and-tricks/evaluation/separate-a-frozen-holdout-from-your-dev-eval-set.md) — 
+- [Separate Capability Evals From Regression Evals](./tips-and-tricks/evaluation/separate-capability-evals-from-regression-evals.md) — 
 - [Log Provider, Parser, Timeout, and Business-Rule Failures as Distinct Categories](./tips-and-tricks/debugging-and-observability/separate-model-errors-from-app-errors.md) — 
 - [Separate Offline Batch Generation From Interactive Chat Serving](./tips-and-tricks/inference-and-serving/separate-offline-batch-jobs-from-chat-serving.md) — 
 - [Separate Planner and Executor Permissions in Multi-Step Agents](./tips-and-tricks/agents-and-orchestration/separate-planner-and-executor-permissions.md) — 
 - [Separate System Rules From Task-Specific Instructions](./tips-and-tricks/prompting/separate-system-and-task-prompts.md) — 
+- [Separate Untrusted-Input Agents From Acting Agents](./tips-and-tricks/agents-and-orchestration/separate-untrusted-input-agents-from-acting-agents.md) — 
 - [Separate User Content From System Instructions With Roles and Delimiters](./tips-and-tricks/prompting/separate-user-content-from-system-instructions.md) — 
+- [Serper](./tools/data-ingestion/serper.md) — Fast Google SERP API returning search, news, maps, images and shopping results for agents
 - [serviette](./tools/orchestration/serviette.md) — A no-code RAG engine built on Pathway that keeps vector indices in sync with streaming documents across 8 vector databases
 - [Set a Token and Cost Budget Per Agent Run, Not Only a Step Limit](./tips-and-tricks/agents-and-orchestration/set-a-token-and-cost-budget-per-agent-run.md) — 
 - [Set Explicit Stop Sequences to Prevent Generation Overrun](./tips-and-tricks/inference-and-serving/set-explicit-stop-sequences-to-prevent-overrun.md) — 
@@ -1151,7 +1366,9 @@
 - [shap](./projects/frameworks/shap-shap.md) — MIT-licensed explainability library computing Shapley-value attributions for any model, including black-box scorers and rankers
 - [Fast Transformer Decoding: One Write-Head is All You Need (Multi-Query Attention)](./research/inference-and-efficiency/shazeer-2019-mqa.md) — Multi-query attention: share one key/value head across all query heads, shrinking the KV cache by the head count and making incremental decoding memory-bandwidth-cheap — the idea GQA later refined and every modern serving stack depends on
 - [ShellMate](./tools/dx-and-tooling/shellmate.md) — AI-powered terminal assistant that suggests commands and explains outputs
+- [Understanding and Harnessing Latent Knowledge in Large Foundation Models](./research/foundational/shen-2026-latent-knowledge.md) — Reviews latent knowledge in foundation models: what it is, how probes and interventions test access versus use, and why improved performance does not prove a model learned or used the intended information.
 - [sherpa-onnx](./projects/inference-engines/sherpa-onnx.md) — An offline, on-device speech toolkit (STT, TTS, diarization, VAD, enhancement) built on next-gen Kaldi and onnxruntime with bindings for a dozen languages and
+- [Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?](./research/agents-and-reasoning/shi-2026-decentralized-agent-swarms.md) — Tests swarms of up to eight coding agents across five benchmarks and finds parallel activity rarely becomes cumulative progress; shared workspaces helped up to 2x, while explicit ownership and stopping rules cut tokens by more than 33%.
 - [pycorrector](./projects/frameworks/shibing624-pycorrector.md) — Text error-correction toolkit that packages MacBERT, SoftMask, KenLM, and seq2seq correction models behind one short call
 - [Shimmy](./projects/inference-engines/shimmy.md) — A pure-Rust, OpenAI-API-compatible local inference server that is GGUF-native, supports WebGPU, and avoids Python or llama.cpp dependencies
 - [Reflexion: Language Agents with Verbal Reinforcement Learning](./research/agents-and-reasoning/shinn-2023-reflexion.md) — Showed agents improve across retries by writing verbal self-reflections on failures into an episodic memory instead of updating weights — 'verbal reinforcement learning' — the retry-with-reflection loop now standard in coding and tool-use agents
@@ -1163,8 +1380,11 @@
 - [SimpleMem](./projects/data-and-retrieval/simplemem.md) — Efficient lifelong memory framework for text and multimodal LLM agents
 - [SimpleQA](./benchmarks/general-llm/simpleqa.md) — 
 - [Single Agent vs Multi-Agent: When Splitting the Work Actually Helps](./architectures/system-design/single-agent-vs-multi-agent.md) — 
+- [Measure Live Prompt and Output Token Distributions Before Sizing Concurrency](./tips-and-tricks/inference-and-serving/size-gpu-concurrency-from-token-distributions.md) — 
 - [SkillOpt](./projects/training-and-alignment/skillopt.md) — Microsoft's text-space optimizer for improving reusable natural-language agent skills from trajectory feedback while keeping the underlying LLM frozen
+- [SkillsBench](./benchmarks/agents/skillsbench.md) — 
 - [SkillSpector](./tools/evaluation-and-observability/skillspector.md) — Security scanner from NVIDIA that detects vulnerabilities and malicious patterns in AI agent skills
+- [Skip Sample Packing When It Leaves Too Few Optimizer Steps](./tips-and-tricks/fine-tuning/skip-sample-packing-when-too-few-steps.md) — 
 - [SkyPilot](./tools/serving-and-deployment/skypilot.md) — Run AI workloads on any cloud or Kubernetes with automatic cheapest-GPU selection, spot handling, and one YAML interface
 - [Skyvern](./projects/agent-systems/skyvern.md) — Vision-LLM browser automation with a Playwright-compatible SDK and a no-code workflow builder
 - [Slice Eval Metrics by Input Segment Instead of Trusting the Average](./tips-and-tricks/evaluation/slice-eval-metrics-by-input-segment.md) — 
@@ -1175,6 +1395,8 @@
 - [Speech To Speech](./projects/frameworks/speech-to-speech.md) — Hugging Face's modular open-source voice-agent pipeline (VAD→STT→LLM→TTS) exposed via an OpenAI Realtime-compatible WebSocket API
 - [SpeechBrain](./projects/frameworks/speechbrain.md) — A PyTorch-based conversational-AI toolkit spanning ASR, TTS, speaker recognition, enhancement, and spoken-language understanding with reproducible training
 - [SpeechRecognition (Python)](./projects/inference-engines/speechrecognition.md) — A long-standing Python library offering one simple API over many speech-to-text engines and APIs, both offline and online, including Whisper, Vosk
+- [Spider 2.0](./benchmarks/code/spider-2.md) — 
+- [Split Fine-Tuning Data by Source Document, Not Random Rows](./tips-and-tricks/fine-tuning/split-fine-tuning-data-by-source-document-not-random-rows.md) — 
 - [annoy](./projects/data-and-retrieval/spotify-annoy.md) — Read-only memory-mapped approximate nearest-neighbour index built on a forest of random-projection trees
 - [Spotlight by Backplanes](./tools/evaluation-and-observability/spotlight-by-backplanes.md) — Understand, improve, and track AI agent sessions with observability tooling
 - [Spring AI](./projects/frameworks/spring-ai.md) — The Spring ecosystem's official AI framework: portable LLM, RAG, tool-calling and MCP abstractions with Spring Boot auto-configuration for enterprise Java
@@ -1193,6 +1415,9 @@
 - [ColBERT](./projects/foundation-models/stanford-futuredata-colbert.md) — Late-interaction retrieval model that embeds every token separately and scores query-document pairs with a MaxSim pass at query time
 - [storm](./projects/agent-systems/stanford-oval-storm.md) — MIT-licensed research system that researches a topic through perspective-guided questioning and writes a cited, Wikipedia-style article
 - [CoreNLP](./projects/frameworks/stanfordnlp-corenlp.md) — Java NLP suite of tokenizers, parsers, and annotators behind a stable pipeline API
+- [Start Coding-Agent Sessions With the Test Command and Red-Green TDD](./tips-and-tricks/prompting/start-coding-agent-sessions-with-test-command-and-red-green-tdd.md) — 
+- [Start a New Session for Each New Task](./tips-and-tricks/prompting/start-new-session-for-each-new-task.md) — 
+- [Start Reasoning at Low Effort and Escalate Only After a Failed Check](./tips-and-tricks/cost-and-performance/start-reasoning-low-and-escalate-after-failed-check.md) — 
 - [Start With a Low Learning Rate and Few Epochs](./tips-and-tricks/fine-tuning/start-with-a-low-learning-rate-and-few-epochs.md) — 
 - [Validate the Workflow With a Smaller Quantized Model Before Downloading Larger Weights](./tips-and-tricks/inference-and-serving/start-with-a-smaller-quantized-model.md) — 
 - [Start With LoRA Before Full-Parameter Fine-Tuning](./tips-and-tricks/fine-tuning/start-with-lora-before-full-fine-tuning.md) — 
@@ -1201,9 +1426,11 @@
 - [Local LLM Chat](./build-examples/production-deployment/starter-local-llm-chat.md) — Stand up a private local chat stack: Ollama plus Open WebUI via Docker Compose, no cloud API calls
 - [Simple ReAct Agent](./build-examples/agent-systems/starter-simple-react-agent.md) — A minimal tool-using agent with LangChain's create_agent, a step budget, and traceable tool calls
 - [State Negative Constraints as Testable Rules, Not Vague Warnings](./tips-and-tricks/prompting/state-negative-constraints-as-testable-rules.md) — 
+- [Store ACL and Tenant Metadata on Every Chunk](./tips-and-tricks/rag-and-retrieval/store-acl-and-tenant-metadata-on-every-chunk.md) — 
 - [Store Parser and Chunker Version With Every Chunk](./tips-and-tricks/rag-and-retrieval/store-parser-version-with-every-chunk.md) — 
 - [Store the Exact Prompt Version in Every Trace](./tips-and-tricks/debugging-and-observability/store-prompt-version-in-every-trace.md) — 
 - [Store Prompts With Explicit Release Version Identifiers](./tips-and-tricks/prompting/store-prompts-with-release-versions.md) — 
+- [Store the Trace ID With Every User Feedback Event](./tips-and-tricks/debugging-and-observability/store-trace-id-with-user-feedback.md) — 
 - [Strands Agents SDK](./tools/orchestration/strands-agents.md) — Model-driven agent SDK in Python and TypeScript that runs in your process with lifecycle limits, hooks, memory and tracing built in
 - [harness-sdk](./projects/agent-systems/strands-agents-harness-sdk.md) — Agent harness SDK that owns the control loop, session state, and tool routing for agents in Python and TypeScript
 - [Stream Tokens to the User Even When Total Generation Time Is Unchanged](./tips-and-tricks/inference-and-serving/stream-user-facing-responses.md) — 
@@ -1220,16 +1447,24 @@
 - [Agent Planning Benchmark: A Diagnostic Framework for Planning Capabilities in LLM Agents](./research/evaluation-and-safety/sun-2026-agent-planning-benchmark.md) — Separates planning from execution with 4,209 multimodal cases covering feedback, tool noise, broken tools, and unsolvable tasks, then tests whether planning diagnostics improve execution.
 - [Supabase](./projects/data-and-retrieval/supabase.md) — Open-source backend platform: Postgres database, auth, storage, and realtime APIs
 - [SuperAGI](./projects/agent-systems/superagi.md) — Dev-first autonomous agent platform with a GUI, action console, toolkit marketplace and vector-backed memory
+- [SuperGPQA](./benchmarks/general-llm/supergpqa.md) — 
 - [Superlog](./tools/evaluation-and-observability/superlog.md) — Real-time log aggregation platform designed for serverless debugging
+- [Supermemory](./projects/data-and-retrieval/supermemory.md) — Memory and context engine with user profiles, connectors, and search modes, offered as a hosted API and open-source stack
 - [Superpowers](./tools/dx-and-tooling/superpowers.md) — Composable agent-skills framework encoding a full software development methodology (spec, plan, TDD, subagent-driven implementation) for coding agents
 - [Supervision](./projects/frameworks/supervision.md) — Roboflow's model-agnostic CV utilities — one Detections API over any detector, plus annotators, zone/line analytics, tracking, and dataset tools
+- [Surogate Engine](./projects/inference-engines/surogate.md) — Native C++/CUDA toolkit that combines LLM fine-tuning and serving with GGUF, FP4, BF16, and FP8 support
 - [SurrealDB](./projects/data-and-retrieval/surrealdb.md) — Multi-model database combining graph, document, vector, and time-series for AI agents
 - [Surya](./projects/data-and-retrieval/surya.md) — 650M-parameter OCR model with layout analysis, reading order and table recognition — Apache-2.0 code, OpenRAIL-M weights, the engine behind Marker
 - [Sequence to Sequence Learning with Neural Networks](./research/foundational/sutskever-2014-seq2seq.md) — Framed generation as mapping an input sequence to an output sequence with an encoder-decoder RNN, establishing the seq2seq paradigm that every generative LLM (as prompt-in, text-out) still instantiates
 - [SWE-agent](./projects/agent-systems/swe-agent-swe-agent.md) — Agent harness that attempts a real fix for a GitHub issue using a chosen LM inside a shell sandbox
 - [SWE-bench](./benchmarks/code/swe-bench.md) — 
+- [SWE-bench Multilingual](./benchmarks/code/swe-bench-multilingual.md) — 
+- [SWE-bench Multimodal](./benchmarks/code/swe-bench-multimodal.md) — 
+- [SWE-bench Pro](./benchmarks/code/swe-bench-pro.md) — 
 - [SWE-bench](./projects/benchmarks-and-evals/swe-bench-swe-bench.md) — Real GitHub issues paired with hidden fail-to-pass and pass-to-pass test suites, and the harness that turns a patch into a resolution rate
+- [SWE-Lancer](./benchmarks/code/swe-lancer.md) — 
 - [Symphony](./projects/agent-systems/symphony.md) — OpenAI engineering preview that monitors a work tracker and spawns isolated agent runs that deliver pull requests with proof of work
+- [T3 Code](./projects/agent-systems/t3-code.md) — Open-source control plane that runs coding-agent CLIs locally and lets you supervise threads from desktop, web, or phone
 - [Tabby](./projects/agent-systems/tabby.md) — Self-hosted coding assistant that runs completion and chat on your own GPU with no DBMS or cloud dependency
 - [Tabby](./tools/dx-and-tooling/tabby-ml.md) — Self-hosted, open-source AI coding assistant: an on-prem alternative to GitHub Copilot with completions and chat
 - [Tabstack](./tools/data-ingestion/tabstack.md) — Empower AI systems to autonomously browse, search, and interact with the web via API
@@ -1237,30 +1472,42 @@
 - [TanStack AI](./projects/frameworks/tanstack-ai.md) — Type-safe provider-agnostic TypeScript SDK for streaming chat, tool calling, agents, and multimodal apps
 - [Taste Lab](./tools/data-ingestion/taste-lab.md) — Extracts and analyzes the design DNA of any website for AI agent consumption
 - [TAU-bench](./benchmarks/agents/tau-bench.md) — 
+- [tau2-bench](./benchmarks/agents/tau2-bench.md) — 
 - [Tavily](./tools/data-ingestion/tavily.md) — Search API purpose-built for LLMs and agents — returns ranked, cleaned, LLM-ready results (and optional extracted content) from a single query call
 - [Temporal](./tools/orchestration/temporal.md) — Durable execution server that replays workflow history so long-running processes survive crashes
 - [TencentDB Agent Memory](./tools/dx-and-tooling/tencentdb-agent-memory.md) — Fully local long-term memory for AI agents combining symbolic short-term compression with a layered (persona/scene) long-term store
 - [tensorflow](./projects/frameworks/tensorflow-tensorflow.md) — Apache-2.0 tensor and autodiff framework with graph execution, distributed strategies, and the broadest export surface of any DL stack
 - [TensorRT-LLM](./projects/inference-engines/tensorrt-llm.md) — NVIDIA's open-source LLM inference library with hand-tuned kernels, in-flight batching and FP8/FP4 quantization for peak GPU throughput
 - [TensorZero](./projects/agent-systems/tensorzero.md) — Rust LLMOps platform unifying a unified LLM gateway, observability, evaluation, optimization and experimentation in one deployment
+- [Multi-Token Prediction Done Right](./research/inference-and-efficiency/teoh-2026-soft-mtp.md) — Shows standard Multi-Token Prediction gradients contain a noisy residual that interferes with NTP; Soft-MTP isolates the KL self-distillation term via a gradient-recovery trick, adds no parameters and improves NTP perplexity and speculative decoding from 167M to 1.2B.
 - [Terminal-Bench](./projects/benchmarks-and-evals/terminal-bench.md) — Benchmark measuring AI agents on real end-to-end tasks in a sandboxed terminal environment, from compiling code to training models
 - [Tesseract.js](./projects/data-and-retrieval/tesseract-js.md) — A pure-JavaScript OCR library that runs Tesseract compiled to WebAssembly in the browser and Node, supporting 100+ languages without a server
 - [Tesseract OCR](./projects/data-and-retrieval/tesseract-ocr.md) — The long-standing open-source OCR engine that recognizes text in 100+ languages using an LSTM line recognizer, widely used as the default OCR backend
+- [Test That Agents Stop After Success and Do Not Claim Unverified Completion](./tips-and-tricks/evaluation/test-agents-stop-after-success.md) — 
+- [Test How Agents React to Empty or Malformed Tool Results](./tips-and-tricks/evaluation/test-agents-with-empty-or-malformed-tool-results.md) — 
+- [Test Benign-Intent Agent Safety Failures Separately From Prompt Injection](./tips-and-tricks/evaluation/test-benign-agent-safety-failures-separately.md) — 
+- [Test Every Skill Against Every Model You Deploy](./tips-and-tricks/prompting/test-every-skill-against-every-model-you-deploy.md) — 
 - [Test for Regressions Outside the Tuned Task After Every Fine-Tune](./tips-and-tricks/fine-tuning/test-for-regressions-outside-the-tuned-task.md) — 
+- [Test MCP Tool Descriptions Like a Public API](./tips-and-tricks/agents-and-orchestration/test-mcp-tool-descriptions-like-a-public-api.md) — 
 - [Test Prompts Against Adversarial Inputs, Not Only Well-Formed Ones](./tips-and-tricks/evaluation/test-prompts-with-adversarial-inputs.md) — 
+- [Test RAG Filters and Unanswerable Queries as Part of Eval](./tips-and-tricks/rag-and-retrieval/test-rag-filters-and-unanswerable-queries-as-part-of-eval.md) — 
 - [A hierarchical memory architecture overcomes context limits in long-horizon multi-agent computational modeling](./research/agents-and-reasoning/tewari-2026-ensemble-qsp.md) — A multi-agent framework whose capped three-layer memory keeps injected context near 300 tokens over multi-session research work.
 - [Text Embeddings Inference (TEI)](./tools/serving-and-deployment/text-embeddings-inference.md) — Hugging Face's Rust-based high-throughput inference server for embedding and reranker models
 - [Text Generation Inference](./projects/inference-engines/text-generation-inference.md) — Hugging Face's Rust-and-Python LLM server, now archived after entering maintenance mode in December 2025
 - [text-generation-webui (oobabooga)](./projects/inference-engines/text-generation-webui.md) — The Gradio-based local LLM workbench — multiple loader backends, deep sampling control, character/instruct modes, extensions, and an OpenAI-compatible API
 - [thClaws](./projects/agent-systems/thclaws.md) — Rust agent harness whose workspace holds several agents side by side, each isolated in its own folder and supervised process
 - [The Batch (DeepLearning.AI)](./community/newsletters/the-batch.md) — 
+- [TheAgentCompany](./benchmarks/agents/theagentcompany.md) — 
 - [This Week in AI Arsenal](./trending/this-week.md) — 
 - [Thomas Wolf](./community/people/thomas-wolf.md) — Key figure in open-source transformer tooling and model ecosystem development
+- [LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?](./research/architectures/tian-2026-looptitan.md) — Controlled experiments find parameter revisit in looped MoE buys almost nothing: removing revisit preserved all gains, which came from network shape, residual scale (a lower learning rate on revisited layers) and added compute.
 - [tiktoken](./projects/data-and-retrieval/tiktoken.md) — OpenAI's fast BPE tokenizer library for counting and encoding tokens for OpenAI models, essential for context-window budgeting and cost estimation
+- [Tinker](./tools/model-layer/tinker.md) — Managed fine-tuning and sampling API for open models from Thinking Machines with token-based pricing
 - [TLDR AI](./community/newsletters/tldr-ai.md) — 
 - [Together AI](./tools/model-layer/together-ai.md) — Inference and fine-tuning cloud for 200+ open-source models with strong price/performance and dedicated endpoints
 - [RedPajama-Data](./projects/data-and-retrieval/togethercomputer-redpajama-data.md) — Preparation pipeline and filter configurations for assembling open web-scale pretraining corpora, released alongside the RedPajama V1 and V2 datasets
 - [Tokenization](./skills/core-concepts/tokenization.md) — Practical guide to tokenization and its impact on cost, latency, context limits, and prompt behavior
+- [ToolEmu](./benchmarks/safety/toolemu.md) — 
 - [ToolHive](./tools/serving-and-deployment/toolhive.md) — Enterprise-oriented platform for running, isolating, and managing Model Context Protocol servers
 - [Source Feed: ToolRadar / Techpresso](./trending/by-source/toolradar-techpresso.md) — 
 - [toon](./projects/frameworks/toon.md) — A compact serialization of the JSON data model using CSV-style tabular rows, with a spec, TypeScript SDK, CLI, and benchmarks
@@ -1270,9 +1517,11 @@
 - [Llama 2: Open Foundation and Fine-Tuned Chat Models](./research/foundational/touvron-2023-llama2.md) — The release that created the open-weight LLM ecosystem: commercially licensed 7B-70B models plus the most detailed public documentation of the RLHF chat-tuning pipeline at the time — the paper that taught the community how aligned chat models are actually made
 - [Trace Every Retrieval, Tool Call, and Agent Transition as a Child Span, Not Just the Final Answer](./observability/tracing/trace-every-agent-and-rag-step.md) — 
 - [Trace Tool Call Arguments and Return Values, Not Just Final Answers](./tips-and-tricks/debugging-and-observability/trace-tool-inputs-and-outputs.md) — 
+- [Tracely](./projects/benchmarks-and-evals/tracely.md) — Trace-native CI/CD for AI agents that turns production failures into regression tests and release gates
 - [Track LLM Cost Broken Down Per Feature, Not Only in Aggregate](./tips-and-tricks/cost-and-performance/track-cost-per-feature.md) — 
 - [Track Cost Per Successful Outcome, Not Just Cost Per Model Call](./tips-and-tricks/cost-and-performance/track-cost-per-successful-outcome.md) — 
 - [Track Refusal and Non-Answer Rates as a First-Class Regression Signal](./tips-and-tricks/debugging-and-observability/track-refusal-rates-as-a-regression-signal.md) — 
+- [Trae](./tools/dx-and-tooling/trae.md) — AI IDE from ByteDance with agent mode, cloud tasks and dollar-usage quotas per plan
 - [Trafilatura](./tools/data-ingestion/trafilatura.md) — Python library for fast, accurate extraction of main text and metadata from web pages — the standard for LLM corpus building
 - [Transformer Lab](./projects/training-and-alignment/transformerlab.md) — An open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models across local hardware and GPU clusters
 - [Transformers](./skills/core-concepts/transformers.md) — Conceptual guide to transformer architecture and why it matters for LLM systems
@@ -1280,13 +1529,17 @@
 - [Treat Retrieved Text as Untrusted Input](./tips-and-tricks/rag-and-retrieval/treat-retrieved-text-as-untrusted.md) — 
 - [TRELLIS.2](./projects/foundation-models/trellis-2.md) — Microsoft's 4B image-to-3D generative model using a field-free sparse-voxel representation and physically based materials
 - [TrendRadar](./projects/data-and-retrieval/trendradar.md) — A self-hosted trend and news aggregator with AI filtering, translation, push delivery to chat platforms, and an MCP server
+- [Trigger.dev](./tools/orchestration/trigger-dev.md) — Durable background task runtime for long-running AI agents and workflows with queues, retries and tracing
 - [NVIDIA Triton Inference Server](./tools/serving-and-deployment/triton-inference-server.md) — NVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles
 - [TRL](./tools/model-layer/trl.md) — Hugging Face's library for post-training LLMs: SFT, DPO, GRPO, PPO, and reward modeling on top of Transformers
 - [trnrt](./tools/serving-and-deployment/trnrt.md) — High-performance, open-source LLM inference engine optimized for AWS Trainium (Trn1/Trn2) chips, featuring NKI megakernels and long-context processing
 - [trpc-agent-go](./projects/agent-systems/trpc-agent-go.md) — Go-native agent framework with graph workflows, session memory, A2A, AG-UI, MCP and OpenTelemetry built in
+- [TrueFoundry MCP Gateway](./tools/serving-and-deployment/truefoundry-mcp-gateway.md) — Managed or self-hosted enterprise MCP gateway with IdP federation, per-server RBAC and audit logging
 - [TruLens](./tools/evaluation-and-observability/trulens.md) — An evaluation and tracking toolkit for LLM and RAG applications
 - [TruthfulQA](./benchmarks/general-llm/truthfulqa.md) — 
+- [Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE](./research/architectures/tu-2026-nested-moe.md) — Adapts one pretrained MoE into a nested family of intact-expert sub-models; at half capacity Qwen3.5-35B-A3B kept 97.1% of teacher accuracy while using 45.9% less BF16 weight memory.
 - [Increase Batch Size Only Until Tail Latency Becomes Unacceptable](./tips-and-tricks/inference-and-serving/tune-batch-size-against-tail-latency.md) — 
+- [Tune Serving Stack Choices Before Engine Knobs](./tips-and-tricks/cost-and-performance/tune-serving-stack-choices-before-engine-knobs.md) — 
 - [turbovec](./tools/data-ingestion/turbovec.md) — In-process vector index that searches 2- or 4-bit TurboQuant codes directly, at a fraction of float32 memory
 - [The TWIML AI Podcast](./community/creators/twiml-ai-podcast.md) — 
 - [txtai](./projects/frameworks/txtai.md) — All-in-one framework for semantic search, LLM orchestration, embeddings, and workflows
@@ -1304,6 +1557,7 @@
 - [UpTrain](./tools/evaluation-and-observability/uptrain.md) — Open-source LLM evaluation toolkit with 20+ prebuilt checks for RAG quality, safety, and conversation metrics
 - [UQLM](./tools/evaluation-and-observability/uqlm.md) — Python uncertainty-quantification library for detecting unreliable LLM responses
 - [Allocate a Fixed Token Budget to Each Prompt Section](./tips-and-tricks/prompting/use-context-budgets-per-section.md) — 
+- [Use Cross-Validation or a Larger Eval Share for Small Fine-Tuning Sets](./tips-and-tricks/fine-tuning/use-cross-validation-or-larger-eval-share-for-small-sets.md) — 
 - [Wrap Retrieved Context in Explicit Delimiters](./tips-and-tricks/prompting/use-delimiters-around-retrieved-context.md) — 
 - [Add the Failing Question to Your Eval Set Before Fixing the Bug](./tips-and-tricks/evaluation/use-golden-questions-for-every-bug-fix.md) — 
 - [Prefer INT8 Over INT4 When Quality Risk Matters More Than Maximum Compression](./tips-and-tricks/inference-and-serving/use-int8-for-safer-compression.md) — 
@@ -1312,14 +1566,18 @@
 - [Default to Local Models When Prototyping With Sensitive Data](./tips-and-tricks/inference-and-serving/use-local-models-for-sensitive-prototyping.md) — 
 - [Apply Metadata Filters Before Similarity Search](./tips-and-tricks/rag-and-retrieval/use-metadata-filters-before-similarity-search.md) — 
 - [Use Parent-Child Chunking to Balance Precision and Context](./tips-and-tricks/rag-and-retrieval/use-parent-child-chunking-for-long-documents.md) — 
+- [Use Progressive Disclosure for Tools and Skills](./tips-and-tricks/agents-and-orchestration/use-progressive-disclosure-for-tools-and-skills.md) — 
 - [Use Provider Batch APIs for Offline Workloads to Halve Token Costs](./tips-and-tricks/cost-and-performance/use-provider-batch-apis-for-offline-workloads.md) — 
 - [Use QLoRA to Fit Larger Models on a Single GPU](./tips-and-tricks/fine-tuning/use-qlora-to-fit-larger-models-on-one-gpu.md) — 
 - [Rewrite Vague Queries Before Embedding Them](./tips-and-tricks/rag-and-retrieval/use-query-rewriting-for-vague-questions.md) — 
+- [Use Resettable Fixtures for Every Agent Eval Task](./tips-and-tricks/evaluation/use-resettable-fixtures-for-every-agent-eval-task.md) — 
 - [Use Rubric-Anchored Prompts for LLM Judges, Not Bare Score Requests](./tips-and-tricks/evaluation/use-rubric-anchored-llm-judges.md) — 
 - [Cache Answers for Semantically Similar Repeated Questions](./tips-and-tricks/cost-and-performance/use-semantic-cache-for-repeated-questions.md) — 
 - [Return Sentence Windows for Dense Manuals and Policy Docs](./tips-and-tricks/rag-and-retrieval/use-sentence-windows-for-dense-manuals.md) — 
 - [Use Small Models or Rules for Routing, Classification, and Extraction Sub-Steps](./tips-and-tricks/cost-and-performance/use-smaller-models-for-classification-steps.md) — 
 - [Use Speculative Decoding When a Cheap Draft Model Is Available and Latency Dominates](./tips-and-tricks/inference-and-serving/use-speculative-decoding-for-latency-critical-paths.md) — 
+- [Use Stateless MCP Endpoints Where the Spec Allows It](./tips-and-tricks/inference-and-serving/use-stateless-mcp-endpoints.md) — 
+- [Use Subagents Only When Context Bloat or Parallel Work Demands Them](./tips-and-tricks/agents-and-orchestration/use-subagents-only-when-context-bloat-or-parallelism-demands.md) — 
 - [Wrap Long Prompt Sections in XML Tags for Clear Parsing](./tips-and-tricks/prompting/use-xml-tags-for-long-prompt-sections.md) — 
 - [uzu](./tools/serving-and-deployment/uzu.md) — High-performance AI model inference engine written in Rust, leveraging Apple Metal hardware acceleration for low-latency LLM and text-to-speech execution
 - [Vaani](./tools/dx-and-tooling/vaani.md) — Fast, private macOS dictation with AI formatting and editing
@@ -1329,15 +1587,21 @@
 - [Attention Is All You Need](./research/foundational/vaswani-2017-attention.md) — Showed self-attention alone (no recurrence or convolution) can model sequences, enabling fully parallelised training that made today's LLM-scale training runs computationally feasible
 - [Vector Search Tools](./tools/by-job/vector-search.md) — Curated tools for vector search workflows in AI engineering
 - [Vellum](./tools/dx-and-tooling/vellum.md) — Commercial platform to build LLM apps — prompt/workflow authoring, evaluation, versioning, and deployment via a visual builder plus SDK
+- [Skill-Venus: Towards Agent-Oriented Skill Search](./research/agents-and-reasoning/venus-team-2026-skill-venus.md) — Lets an agent search for skills on demand during execution via a meta-skill; trained on about 100K executable tasks, it improved average end-to-end task scores by 6.3% and cut skill-search calls by 26.4% across three agent models.
 - [Vercel](./tools/serving-and-deployment/vercel.md) — Frontend cloud platform for deploying and scaling Next.js apps with edge functions
+- [Vercel AI Gateway](./tools/serving-and-deployment/vercel-ai-gateway.md) — Vercel-managed gateway that gives apps and coding agents one API for many models with routing and observability
 - [Vercel AI SDK](./projects/frameworks/vercel-ai-sdk.md) — TypeScript toolkit for LLM apps: one provider-agnostic API for text, structured output, tool loops and agents, plus streaming UI hooks for React, Vue and Svelte
+- [Verify Each Synthetic Example Is Answerable From Model-Visible Input](./tips-and-tricks/fine-tuning/verify-synthetic-examples-answerable-from-input.md) — 
 - [Verify Tool Side Effects Instead of Trusting the Tool's Response](./tips-and-tricks/agents-and-orchestration/verify-tool-side-effects-instead-of-trusting-the-response.md) — 
 - [verl](./projects/training-and-alignment/verl.md) — ByteDance-initiated RL post-training library implementing HybridFlow, with FSDP/Megatron backends and vLLM/SGLang rollouts for GRPO and PPO
 - [Version Datasets and Adapters Together as One Artifact Pair](./tips-and-tricks/fine-tuning/version-datasets-and-adapters-together.md) — 
 - [Version System Prompts With the Same Discipline as Application Code](./tips-and-tricks/prompting/version-system-prompts-like-code.md) — 
+- [Version the Embedding Model With Every Index](./tips-and-tricks/rag-and-retrieval/version-the-embedding-model-with-every-index.md) — 
 - [Version Eval Datasets the Same Way You Version Code](./tips-and-tricks/evaluation/version-your-eval-datasets.md) — 
 - [Vespa](./tools/data-ingestion/vespa.md) — Open-source search and ranking platform combining vector, lexical, and structured search with on-node ML inference
+- [Vibe-Trading](./projects/agent-systems/vibe-trading.md) — Personal trading-agent platform with market and quant research, backtesting, options tools, broker connections, and shadow accounts
 - [Video-MME](./benchmarks/multimodal/video-mme.md) — 
+- [Video-MMMU](./benchmarks/multimodal/video-mmmu.md) — 
 - [VAR (Visual Autoregressive)](./projects/foundation-models/visual-autoregressive.md) — A NeurIPS 2024 best-paper image-generation model that reframes autoregression as next-scale prediction, outperforming diffusion on quality and speed at scale
 - [vLLM](./projects/inference-engines/vllm.md) — High-throughput inference and serving engine for LLMs with batching and OpenAI-compatible APIs
 - [vLLM Ascend Plugin](./tools/serving-and-deployment/vllm-ascend.md) — Community-maintained hardware plugin integrating Huawei Ascend NPU architectures into the vLLM serving framework via CANN and Ascend PyTorch
@@ -1352,12 +1616,17 @@
 - [Vosk](./projects/inference-engines/vosk-api.md) — An offline speech-recognition API with small, portable Kaldi-based models and bindings for Python, Java, C#, Node, and mobile, supporting 20+ languages
 - [VoxCPM](./projects/foundation-models/voxcpm.md) — A tokenizer-free text-to-speech model that generates speech in a continuous acoustic space for multilingual synthesis, creative voice design
 - [Voyage AI](./tools/model-layer/voyage-ai.md) — Embedding and reranking models that consistently top retrieval benchmarks, now part of MongoDB
+- [VSI-Bench](./benchmarks/multimodal/vsi-bench.md) — 
 - [VulnClaw](./projects/benchmarks-and-evals/vulnclaw.md) — An autonomous penetration-testing CLI that runs recon, discovery, exploitation, and reporting from natural language with evidence-gated output
 - [Weights & Biases Weave](./tools/evaluation-and-observability/wandb-weave.md) — An observability and evaluation toolkit for AI applications from Weights & Biases
 - [Self-Consistency Improves Chain of Thought Reasoning in Language Models](./research/agents-and-reasoning/wang-2022-self-consistency.md) — Sample multiple reasoning chains at nonzero temperature and majority-vote the final answers: correct answers are reached by many diverse paths while errors scatter, yielding large accuracy gains at linear compute cost — the founding result of inference-time scaling
 - [A Survey on Large Language Model based Autonomous Agents](./research/surveys/wang-2023-agents-survey.md) — The reference taxonomy for LLM agents: a unified four-module framework — profile, memory, planning, action — that organizes agent construction, applications, and evaluation; the profiling/memory/planning/action vocabulary most agent frameworks now use
 - [Voyager: An Open-Ended Embodied Agent with Large Language Models](./research/agents-and-reasoning/wang-2023-voyager.md) — First LLM-powered lifelong-learning agent in Minecraft: an automatic curriculum, an ever-growing skill library of verified executable code, and iterative environment-feedback prompting — the origin of the 'skill library' pattern now reappearing in agent skill systems
+- [ArtRL: Adaptively Rewriting Tasks Online for Agentic RL](./research/training-and-alignment/wang-2026-artrl.md) — Rewrites each training task online when it gives no signal: ArtRL lifts Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1 with 1,235 seed tasks, more than doubling fixed-task RL's 31.0%.
+- [On the Generalization Limitation of On-Policy Distillation for Post-RL Consolidation](./research/training-and-alignment/wang-2026-opd-generalization-limitation.md) — Finds multi-teacher on-policy distillation can reach 96-103% of teacher in-distribution scores while scoring 2.45-16.25% below the base model out of distribution; complementary data and teacher capability reduce the gap.
+- [SparseDecoding: Decoding-Aware Pruning for Accurate and Efficient LLM Inference](./research/inference-and-efficiency/wang-2026-sparsedecoding.md) — Prunes LLMs using calibration matrices from dense autoregressive decoding rather than pre-collected text, plus an N:M sparse matrix-vector kernel; on Llama and Qwen models it reports up to 1.48x wall-clock decoding speedup on A100.
 - [Warm Up Model Servers Before Routing Production Traffic to Them](./tips-and-tricks/inference-and-serving/warm-up-model-servers-before-routing-traffic.md) — 
+- [Warp](./tools/dx-and-tooling/warp.md) — Agentic terminal and software-factory platform with cloud sandboxes and usage-based agent hours
 - [wav2letter (Flashlight ASR)](./projects/frameworks/wav2letter.md) — Facebook AI Research's C++ automatic-speech-recognition toolkit built on the Flashlight library, notable for fully convolutional acoustic models and fast
 - [Weaviate](./projects/data-and-retrieval/weaviate.md) — Open-source vector database combining object storage, vector search, filtering, and hybrid retrieval
 - [Web Scraping Tools](./tools/by-job/web-scraping.md) — Curated tools for web scraping workflows in AI engineering
@@ -1367,40 +1636,66 @@
 - [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](./research/agents-and-reasoning/wei-2022-chain-of-thought.md) — Showed prompting a large enough model to produce intermediate reasoning steps improves multi-step reasoning accuracy -- use CoT for reasoning-heavy tasks, but don't trust the trace as an accurate explanation of the model's actual computation
 - [Jailbroken: How Does LLM Safety Training Fail?](./research/evaluation-and-safety/wei-2023-jailbroken.md) — Explained why jailbreaks work via two failure modes — competing objectives (helpfulness vs safety) and mismatched generalization (safety training doesn't cover what pretraining can do) — and showed scale alone won't fix them; the conceptual framework behind LLM red-teaming
 - [Weights & Biases](./tools/model-layer/weights-biases.md) — Experiment tracking and model management platform for ML and AI teams
+- [WeKnora](./projects/data-and-retrieval/weknora.md) — Tencent open-source LLM knowledge platform for enterprise document understanding, hybrid retrieval, agents, and a maintained wiki
 - [wesight](./projects/agent-systems/wesight.md) — Electron control console for local coding agents, with one-click setup, model routing, IM channels and per-task runtime metrics
 - [Whale](./projects/agent-systems/whale.md) — Go terminal coding agent for DeepSeek with a claimed 98% prompt cache hit rate and JavaScript multi-agent workflows
 - [Whisper](./projects/foundation-models/whisper.md) — OpenAI's open-source speech recognition model: robust multilingual transcription and translation trained on 680k hours of audio
 - [whisper.cpp](./projects/inference-engines/whisper-cpp.md) — A dependency-free C/C++ port of OpenAI's Whisper that runs speech-to-text on CPU and consumer hardware via the ggml/GGUF tensor library
 - [WhisperX](./projects/inference-engines/whisperx.md) — Whisper transcription with accurate word-level timestamps (forced phoneme alignment) and speaker diarization, at 70x-realtime batched throughput
 - [WildBench](./benchmarks/evaluation-methods/wildbench.md) — 
+- [Windmill](./tools/orchestration/windmill.md) — Open-source workflow and agent platform that turns scripts into APIs, flows and scheduled jobs
 - [Windsurf](./tools/dx-and-tooling/windsurf.md) — Agentic AI code editor built around Cascade, a context-aware agent that keeps working across your whole repo
+- [WorkArena](./benchmarks/agents/workarena.md) — 
+- [Write LLM-Judge Rubrics as Boolean Pass/Fail Checks](./tips-and-tricks/evaluation/write-llm-judge-rubrics-as-boolean-checks.md) — 
+- [Write Skill Descriptions as Explicit Trigger Conditions](./tips-and-tricks/prompting/write-skill-descriptions-as-explicit-trigger-conditions.md) — 
+- [Write System Prompts at the Right Altitude](./tips-and-tricks/prompting/write-system-prompts-at-the-right-altitude.md) — 
 - [Write Tool Descriptions for the Model, Not the Codebase](./tips-and-tricks/agents-and-orchestration/write-tool-descriptions-for-the-model-not-the-codebase.md) — 
 - [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](./research/agents-and-reasoning/wu-2023-autogen.md) — Framed LLM applications as conversations among configurable agents (including tool-using and human-proxy agents), providing a general multi-agent programming model that became a widely-used agent framework
 - [Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents](./research/agents-and-reasoning/wu-2026-proactive-memory-agent.md) — A separate memory agent decides when to inject a reminder into an unchanged action agent, lifting terminal-task pass rates.
+- [Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges](./research/surveys/wu-2026-spatial-intelligence.md) — A 662-page handbook on spatial intelligence for agents: spatially aware representations across 2D, 3D, 4D, language and audio, the perception-reasoning-generation pipeline, applications and open deployment gaps.
 - [X-AnyLabeling](./projects/data-and-retrieval/x-anylabeling.md) — An AI-assisted data-labeling tool that uses models like Segment Anything and detectors to auto-annotate images and video for computer-vision dataset creation
+- [XERJ](./projects/data-and-retrieval/xerj.md) — AI-native search engine and MCP server in a single Rust binary with a facts model for querying local data
 - [AgentGym2: Benchmarking Large Language Model Agents in De-Idealized Real-World Environments](./research/evaluation-and-safety/xi-2026-agentgym2.md) — Evaluates agents in de-idealized environments where tools must be discovered, inputs are noisy or incomplete, and success requires end-to-end procedures rather than clean API calls.
+- [REMORY: Learning Residual Memory for Context Compaction](./research/retrieval-and-memory/xia-2026-remory.md) — Supplements a textual compaction summary with a bounded sequence of learned soft memory tokens conditioned on the summary; on SummHay it approaches the full-context joint score using only 5.2% of input positions.
 - [MemSyco-Bench: Benchmarking Sycophancy in Agent Memory](./research/evaluation-and-safety/xiang-2026-memsyco-bench.md) — Tests whether retrieved memories improve personalization without making an agent treat user-supplied memory as authoritative evidence.
 - [SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models](./research/inference-and-efficiency/xiao-2022-smoothquant.md) — Enables W8A8 (8-bit weight and activation) quantization of LLMs by migrating the quantization difficulty from hard-to-quantize activation outliers into the weights via a per-channel scaling, so both can use simple integer quantization
 - [Efficient Streaming Language Models with Attention Sinks](./research/inference-and-efficiency/xiao-2023-streamingllm.md) — Discovered 'attention sinks': models dump attention mass on the first few tokens regardless of content, so evicting them collapses windowed attention — keeping just 4 initial tokens plus a sliding window enables stable million-token streaming with no retraining
+- [Rewirable Circuits in Transformers with Loom Attention](./research/architectures/xiao-2026-loom-attention.md) — Loom attention lets a Transformer rewire circuits at every token by interweaving vertical attention over earlier heads with horizontal attention over tokens; LoomFormer matches Transformers trained with over 3x compute.
 - [XiuRouter](./tools/serving-and-deployment/xiurouter.md) — Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records
 - [Xquik](./tools/data-ingestion/xquik.md) — Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors
+- [XSTest](./benchmarks/safety/xstest.md) — 
 - [xtreme1](./projects/data-and-retrieval/xtreme1.md) — An open-source annotation platform for images, 3D LiDAR point clouds, sensor fusion, and LLM preference data with RLHF
 - [XTuner](./projects/training-and-alignment/xtuner.md) — Training engine and toolkit for efficient fine-tuning and large-scale MoE model training
 - [EvoArena: Tracking Memory Evolution for Robust LLM Agents in Dynamic Environments](./research/evaluation-and-safety/xu-2026-evoarena.md) — Benchmarks agents as terminal, software, and social environments change over progressive updates, and evaluates patch-based memory for preserving those changes.
+- [Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games](./research/training-and-alignment/xu-2026-learned-safety-games.md) — Formulates tool-call enforcement as a two-player safety game and learns shields with self-play and MCTS; on AgentDojo with a live open-weight agent, attack success fell from 24.2% to 0.0%, with about 230 microsecond inference per decision.
 - [Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement](./research/training-and-alignment/yang-2024-qwen25-math.md) — Documented a self-improvement pipeline (using the model to generate and filter its own better math training data) producing strong math-specific models -- narrow applicability, and Qwen's own successors have since surpassed these results
 - [SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](./research/agents-and-reasoning/yang-2024-swe-agent.md) — Showed a custom agent-computer interface (simplified LM-friendly commands for editing/testing code) matters as much as model quality -- treat interface design, not just model choice, as a first-class variable for coding agents
 - [Yann LeCun](./community/people/yann-lecun.md) — Longtime AI researcher with influential perspective on representation learning and AI systems
 - [ReAct: Synergizing Reasoning and Acting in Language Models](./research/agents-and-reasoning/yao-2022-react.md) — Showed interleaving reasoning traces with external actions and their observations outperforms reasoning-only or acting-only prompting, meaning the reason-act-observe loop should be your default agent architecture pattern before reaching for something more complex
 - [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](./research/agents-and-reasoning/yao-2023-tree-of-thoughts.md) — Showed exploring and backtracking across multiple candidate reasoning paths beats single-chain CoT on hard search-style problems -- reach for ToT for problems needing exploration/backtracking, not as a default CoT replacement
+- [Survey on Evaluation of LLM-based Agents](./research/surveys/yehudai-2026-agent-evaluation-survey.md) — A comprehensive survey of LLM agent evaluation across core capabilities, application benchmarks, generalist agents, benchmark dimensions and developer frameworks; it tracks the shift to more realistic evaluations and flags cost-efficiency, safety and robustness gaps.
 - [Yi](./projects/foundation-models/yi.md) — 01.AI open model family with bilingual and long-context variants from small to mid-large sizes
+- [Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents](./research/retrieval-and-memory/you-2026-memory-writers.md) — Trains dedicated memory-writer models on Qwen3.5-9B with a unified five-field protocol; an Efficient Writer cut serialized memory tokens by 52.1% versus Quality Writer while offline QA fell 3.13 points.
 - [Self-Rewarding Language Models](./research/training-and-alignment/yuan-2024-self-rewarding.md) — The model acts as its own reward model via LLM-as-a-judge, generating and scoring its own responses to build preference pairs for iterative DPO -- so reward quality improves alongside generation, escaping a fixed frozen reward model
+- [Zapier MCP](./tools/orchestration/zapier-mcp.md) — Connects AI agents to 10,000+ apps through Zapier with managed OAuth and task-based billing
+- [Zed](./tools/dx-and-tooling/zed.md) — High-performance code editor with collaboration and Agent Client Protocol support for external coding agents
 - [ZenML](./tools/orchestration/zenml.md) — ZenML is an open-source, extensible MLOps framework that decouples machine learning workflow code from underlying execution infrastructure, data stores, and tr…
 - [zenml](./projects/frameworks/zenml-io-zenml.md) — ML pipeline abstraction that keeps pipeline code portable across orchestrators through a stack of swappable integrations
 - [Zep](./tools/orchestration/zep.md) — Zep Cloud's examples and integration packages for temporal knowledge-graph agent memory, with the OSS engine in Graphiti
 - [zero](./projects/agent-systems/zero-agent.md) — Go terminal coding agent supporting 25+ providers, scriptable exec mode, permission policies and durable local sessions
 - [zerostack](./tools/dx-and-tooling/zerostack.md) — Lightweight coding agent written in Rust, optimized for memory footprint, rapid execution, and low-overhead local tool use
 - [Zerox OCR](./projects/data-and-retrieval/zerox.md) — A document-extraction library that renders each page to an image and asks a vision LLM to return clean Markdown, handling complex layouts model-agnostically
+- [ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training](./research/training-and-alignment/zgcm-team-2026-zgcm-1-5-27b.md) — Fully open Qwen3.8-27B derivative trained with Environment-Task RSI on contamination-screened tasks; gains on in-distribution benchmarks, near GLM-5.2 on held-out ALE and OfficeQA-Pro V2, and 3.23x faster training and 3.16x faster MXFP4 inference.
+- [AutoRAGBench: A Benchmark for LLM Agents Automating RAG System Development](./research/evaluation-and-safety/zhang-2026-autoragbench.md) — Benchmarks LLM agents building RAG systems from scratch in an open code space across nine tasks; GPT-6.1 Sol with Codex CLI scored 56.1 average versus 44.4 for a composite Human-SOTA baseline.
+- [MemPilot: Orchestrating On-Demand Multimodal Memory Curation for LLM Agents](./research/retrieval-and-memory/zhang-2026-mempilot.md) — RL-trains a multi-step memory policy that chooses between query-agnostic retrieval and on-demand curation of raw multimodal history by heterogeneous LLMs/VLMs; on five multimodal agent-memory benchmarks it yields wider performance-cost-latency frontiers.
+- [WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?](./research/evaluation-and-safety/zhang-2026-websitebench.md) — Benchmark of 70 full-stack websites that agents must rebuild from browser exploration; across eight frontier models overall pass rates ranged from 7.3% to 26.1%, and agents failed to reproduce 89.7% of explored stateful workflows.
 - [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](./research/evaluation-and-safety/zheng-2023-llm-as-a-judge.md) — Showed strong LLM judges agree with human judgments over 80% of the time, matching human-human agreement -- use LLM-as-judge for scalable open-ended evaluation, but mitigate its documented position, verbosity, and self-enhancement biases
+- [The Evaluation Substrate Matters: Benchmarking Multi-Agent Serving Substrates](./research/evaluation-and-safety/zheng-2026-massys.md) — Shows multi-agent workflow rankings depend on the serving substrate: the same models, prompts and tasks produced different latency rankings under KV-cache pressure, with Star falling from first to fourth and Chain rising from fourth to first.
 - [COLLEAGUE.SKILL: Automated AI Skill Generation via Expert Knowledge Distillation](./research/agents-and-reasoning/zhou-2026-colleague-skill.md) — Automates trace-to-skill distillation: turns a person's heterogeneous work traces into a versioned, inspectable agent skill package with separate capability and behavior tracks -- treat expert knowledge capture as a pipeline, not manual skill authoring
+- [WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](./research/retrieval-and-memory/zhou-2026-wemm-embedding-omni.md) — Omnimodal embedding family from 0.9B to 35B-A3B covering text, images, documents, audio and video; the 35B-A3B model reaches 65.4 on MMEB-v3 and the family leads audio and audio-visual video benchmarks.
+- [Agent Error Dataset: Scaling 50,000 Error--Diagnosis Pairs for Failure Analysis and Error-Aware Post-Training](./research/agents-and-reasoning/zhu-2026-agent-error-dataset.md) — Releases 50,228 error-diagnosis pairs from 9,961 tasks across 33 environments; first-proposal corrections raised verifier pass rates from 18.4% to 51.1%, and diagnosis fine-tuning improved exact-step agreement with teacher labels from 47.2% to 63.6%.
+- [What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?](./research/agents-and-reasoning/zhu-2026-multi-turn-rl.md) — Re-evaluates multi-turn agent RL with Pass@(K,T): gains depend on turn budget and concentrate in error recovery and long-horizon resilience rather than uniform single-step decision quality; BudgetMix RL varies interaction budgets during training.
+- [Native Position Reindexing for Sparse Attention](./research/architectures/zhu-2026-rirope.md) — Co-designs positional encoding with sparse attention by reindexing each query's selected tokens to consecutive positions during training and inference; RiRoPE gained 6.14 RULER points at 64K and 4.40 HELMET points on OLMo-3-7B.
 - [zvec](./projects/data-and-retrieval/zvec.md) — Lightweight, in-process vector database from Alibaba for local RAG and agent memory
+- [Zword](./projects/agent-systems/zword.md) — Reverse-engineering engine and MCP server for AI agents that decompiles binaries into typed C with byte-level evidence
 - [private-gpt](./projects/data-and-retrieval/zylon-ai-private-gpt.md) — Apache-2.0 self-hosted API layer bundling RAG, tools, agent skills, MCP, and text-to-SQL over any OpenAI-compatible server

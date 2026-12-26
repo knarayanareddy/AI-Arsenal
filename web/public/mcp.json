@@ -3,25 +3,25 @@
   "url": "https://knarayanareddy.github.io/AI-Arsenal",
   "description": "A schema-first, machine-readable encyclopedia for practical AI engineering.",
   "catalogue": {
-    "total_entries": 1357,
-    "projects": 511,
-    "tools": 305,
-    "papers": 138,
+    "total_entries": 1652,
+    "projects": 571,
+    "tools": 358,
+    "papers": 194,
     "architectures": 29,
-    "tips": 171,
+    "tips": 237,
     "guides": 60,
-    "benchmarks": 52,
+    "benchmarks": 112,
     "people": 25,
     "community": 33,
     "observability": 16,
     "build_examples": 11,
     "trending": 4,
-    "digests": 1
+    "digests": 2
   },
   "tools": [
     {
       "name": "search_arsenal",
-      "description": "Search 1,357 curated AI engineering tools, projects, research papers, and architectures with keyword and facet filters.",
+      "description": "Search 1,652 curated AI engineering tools, projects, research papers, and architectures with keyword and facet filters.",
       "inputSchema": {
         "type": "object",
         "properties": {

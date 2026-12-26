@@ -18,4 +18,4 @@ _No star-tracked entries yet._
 
 ## Browse All
 
-- [AI Arsenal Digest — 2026-12](./digest.md) — 2026-12 digest: 2 new entries (2 tools), trending leader 9router, enrichment 647 done / 709 queued. Catalogue total 1357 entries.
+- [AI Arsenal Digest — 2026-12](./digest.md) — 2026-12 digest: 297 new entries this month — 2 tools on 2026-12-13 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 647 done / 1005 queued. Catalogue total 1652 entries.

@@ -28,16 +28,16 @@ Choosing an entire serving architecture (which inference engine, self-hosted vs.
 
 ### Recently Added
 
+- [Measure Effective Task Completion Under Load, Not Only Output Quality](./measure-effective-task-completion-under-load.md)
+- [Measure Prompt-Cache Gains at Your Target Concurrency](./measure-prompt-cache-gains-at-target-concurrency.md)
+- [Replay Captured Traces to Size Serving Capacity](./replay-captured-traces-to-size-serving-capacity.md)
+- [Measure Live Prompt and Output Token Distributions Before Sizing Concurrency](./size-gpu-concurrency-from-token-distributions.md)
+- [Use Stateless MCP Endpoints Where the Spec Allows It](./use-stateless-mcp-endpoints.md)
 - [Rate-Limit and Cap Spend Per User](./rate-limit-and-cap-spend-per-user.md)
 - [Redact PII Before Sending Prompts to Third-Party APIs](./redact-pii-before-sending-to-third-party-apis.md)
 - [Scope and Rotate LLM API Keys With Least Privilege](./scope-and-rotate-api-keys-with-least-privilege.md)
 - [Cap Concurrent Requests With Admission Control](./cap-concurrent-requests-with-admission-control.md)
 - [Enable Prefix Caching for Shared System Prompts](./enable-prefix-caching-for-shared-system-prompts.md)
-- [Prefer Continuous Batching Over Static Batching for Online Serving](./prefer-continuous-batching-for-online-serving.md)
-- [Route Easy Requests to a Smaller Model First](./route-easy-requests-to-a-smaller-model-first.md)
-- [Set Explicit Stop Sequences to Prevent Generation Overrun](./set-explicit-stop-sequences-to-prevent-overrun.md)
-- [Set max_tokens to Bound Tail Latency and Cost](./set-max-tokens-to-bound-tail-latency-and-cost.md)
-- [Warm Up Model Servers Before Routing Production Traffic to Them](./warm-up-model-servers-before-routing-traffic.md)
 
 ### Most Popular
 
@@ -54,22 +54,27 @@ _No star-tracked entries yet._
 - [Enable Prefix Caching for Shared System Prompts](./enable-prefix-caching-for-shared-system-prompts.md) — 
 - [Keep Local Model Weight Files Out of Git](./keep-model-files-out-of-git.md) — 
 - [Match Configured Context Length to Available RAM Before Demos](./match-context-length-to-ram.md) — 
+- [Measure Effective Task Completion Under Load, Not Only Output Quality](./measure-effective-task-completion-under-load.md) — 
 - [Track KV Cache Hit Rate for Long-Context Serving Economics](./measure-kv-cache-hit-rate.md) — 
+- [Measure Prompt-Cache Gains at Your Target Concurrency](./measure-prompt-cache-gains-at-target-concurrency.md) — 
 - [Pin Runtime, CUDA, Driver, and Model Versions in Inference Container Images](./pin-dependencies-for-inference-images.md) — 
 - [Pin Model and Runtime Versions Before Running Any Benchmark](./pin-model-and-runtime-versions.md) — 
 - [Prefer Continuous Batching Over Static Batching for Online Serving](./prefer-continuous-batching-for-online-serving.md) — 
 - [Prefer GGUF Format for llama.cpp and Ollama-Style Local Runtimes](./prefer-gguf-for-llama-cpp-workflows.md) — 
 - [Rate-Limit and Cap Spend Per User](./rate-limit-and-cap-spend-per-user.md) — 
 - [Redact PII Before Sending Prompts to Third-Party APIs](./redact-pii-before-sending-to-third-party-apis.md) — 
+- [Replay Captured Traces to Size Serving Capacity](./replay-captured-traces-to-size-serving-capacity.md) — 
 - [Route Easy Requests to a Smaller Model First](./route-easy-requests-to-a-smaller-model-first.md) — 
 - [Scope and Rotate LLM API Keys With Least Privilege](./scope-and-rotate-api-keys-with-least-privilege.md) — 
 - [Separate Offline Batch Generation From Interactive Chat Serving](./separate-offline-batch-jobs-from-chat-serving.md) — 
 - [Set Explicit Stop Sequences to Prevent Generation Overrun](./set-explicit-stop-sequences-to-prevent-overrun.md) — 
 - [Set max_tokens to Bound Tail Latency and Cost](./set-max-tokens-to-bound-tail-latency-and-cost.md) — 
+- [Measure Live Prompt and Output Token Distributions Before Sizing Concurrency](./size-gpu-concurrency-from-token-distributions.md) — 
 - [Validate the Workflow With a Smaller Quantized Model Before Downloading Larger Weights](./start-with-a-smaller-quantized-model.md) — 
 - [Stream Tokens to the User Even When Total Generation Time Is Unchanged](./stream-user-facing-responses.md) — 
 - [Increase Batch Size Only Until Tail Latency Becomes Unacceptable](./tune-batch-size-against-tail-latency.md) — 
 - [Prefer INT8 Over INT4 When Quality Risk Matters More Than Maximum Compression](./use-int8-for-safer-compression.md) — 
 - [Default to Local Models When Prototyping With Sensitive Data](./use-local-models-for-sensitive-prototyping.md) — 
 - [Use Speculative Decoding When a Cheap Draft Model Is Available and Latency Dominates](./use-speculative-decoding-for-latency-critical-paths.md) — 
+- [Use Stateless MCP Endpoints Where the Spec Allows It](./use-stateless-mcp-endpoints.md) — 
 - [Warm Up Model Servers Before Routing Production Traffic to Them](./warm-up-model-servers-before-routing-traffic.md) — 

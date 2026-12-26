@@ -36,6 +36,7 @@
     "generate:stats": "node scripts/generate-stats.js",
     "generate:readme-stats": "node scripts/generate-readme-stats.js",
     "generate:rss": "node scripts/generate-rss.js",
+    "generate:og-image": "node scripts/generate-og-image.js",
     "digest": "node scripts/draft-digest.js",
     "generate:changelog": "node scripts/generate-changelog.js",
     "generate:tool-facets": "node scripts/generate-tool-facet-guides.js",

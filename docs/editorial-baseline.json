@@ -5,7 +5,7 @@
     "generate": "pnpm run editorial:baseline",
     "prune": "pnpm run editorial:baseline:prune",
     "warning": "Do not edit by hand. CI fails on findings not listed here and on stale (resolved) entries.",
-    "count": 281
+    "count": 454
   },
   "entries": [
     {
@@ -21,10 +21,40 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/benchmarks-and-evals/bigcodebench.md::rejected-boilerplate::82356c447150d6a5",
+      "file": "content/projects/benchmarks-and-evals/bigcodebench.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
+      "fingerprint": "content/projects/benchmarks-and-evals/bigcodebench.md::rejected-boilerplate::f5d5fcb6fd5cbdeb",
+      "file": "content/projects/benchmarks-and-evals/bigcodebench.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/benchmarks-and-evals/langfuse.md::rejected-boilerplate::7fde0682b59f120d",
+      "file": "content/projects/benchmarks-and-evals/langfuse.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
+    },
+    {
+      "fingerprint": "content/projects/benchmarks-and-evals/langfuse.md::rejected-boilerplate::f363b017d5bb0f83",
+      "file": "content/projects/benchmarks-and-evals/langfuse.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
       "fingerprint": "content/projects/benchmarks-and-evals/mteb.md::rejected-boilerplate::4650f5ce410e51d9",
       "file": "content/projects/benchmarks-and-evals/mteb.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /which is the part you have to evaluate against your own workload/i"
+    },
+    {
+      "fingerprint": "content/projects/benchmarks-and-evals/mteb.md::rejected-boilerplate::abd552a356e0fced",
+      "file": "content/projects/benchmarks-and-evals/mteb.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
     },
     {
       "fingerprint": "content/projects/benchmarks-and-evals/mteb.md::rejected-boilerplate::b46568e9bcd02321",
@@ -39,6 +69,12 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/benchmarks-and-evals/openllmetry.md::rejected-boilerplate::c77b52883ec2769b",
+      "file": "content/projects/benchmarks-and-evals/openllmetry.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
       "fingerprint": "content/projects/benchmarks-and-evals/opik.md::rejected-boilerplate::f4a8efd4b158d4e6",
       "file": "content/projects/benchmarks-and-evals/opik.md",
       "rule": "rejected-boilerplate",
@@ -51,16 +87,40 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/benchmarks-and-evals/phoenix.md::rejected-boilerplate::64e91c218a87a674",
+      "file": "content/projects/benchmarks-and-evals/phoenix.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/benchmarks-and-evals/phoenix.md::rejected-boilerplate::b3f11b9f9bb69ad7",
       "file": "content/projects/benchmarks-and-evals/phoenix.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
     },
     {
+      "fingerprint": "content/projects/benchmarks-and-evals/phoenix.md::rejected-boilerplate::e78e73bb939c6267",
+      "file": "content/projects/benchmarks-and-evals/phoenix.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
+      "fingerprint": "content/projects/benchmarks-and-evals/ragas-rag-evaluation.md::rejected-boilerplate::86c641948eb9e00d",
+      "file": "content/projects/benchmarks-and-evals/ragas-rag-evaluation.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/data-and-retrieval/easyocr.md::rejected-boilerplate::871e436f8f5927b9",
       "file": "content/projects/data-and-retrieval/easyocr.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
+    },
+    {
+      "fingerprint": "content/projects/data-and-retrieval/easyocr.md::rejected-boilerplate::fe26f7d2da296dfd",
+      "file": "content/projects/data-and-retrieval/easyocr.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
     },
     {
       "fingerprint": "content/projects/data-and-retrieval/lightrag.md::rejected-boilerplate::0554c6b096d43214",
@@ -87,10 +147,34 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/data-and-retrieval/ragflow.md::rejected-boilerplate::c8f3765fb12b3728",
+      "file": "content/projects/data-and-retrieval/ragflow.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/data-and-retrieval/surrealdb.md::rejected-boilerplate::02ed25eadba5be18",
+      "file": "content/projects/data-and-retrieval/surrealdb.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/data-and-retrieval/surrealdb.md::rejected-boilerplate::8c3cd8cd9940936e",
       "file": "content/projects/data-and-retrieval/surrealdb.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
+    },
+    {
+      "fingerprint": "content/projects/data-and-retrieval/unstructured.md::rejected-boilerplate::0e031cd22124767a",
+      "file": "content/projects/data-and-retrieval/unstructured.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/data-and-retrieval/unstructured.md::rejected-boilerplate::3cd2ae7821955319",
+      "file": "content/projects/data-and-retrieval/unstructured.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
     },
     {
       "fingerprint": "content/projects/data-and-retrieval/unstructured.md::rejected-boilerplate::402d20fa681634ed",
@@ -111,6 +195,12 @@
       "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
     },
     {
+      "fingerprint": "content/projects/data-and-retrieval/weaviate.md::rejected-boilerplate::320e3c4037a698ea",
+      "file": "content/projects/data-and-retrieval/weaviate.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/foundation-models/command-r-plus.md::rejected-boilerplate::2e88ea2dc85038d3",
       "file": "content/projects/foundation-models/command-r-plus.md",
       "rule": "rejected-boilerplate",
@@ -123,16 +213,34 @@
       "finding": "contains rejected boilerplate: /rests on its documentation and observed adoption rather than on a controlled comparison here/i"
     },
     {
+      "fingerprint": "content/projects/foundation-models/command-r-plus.md::rejected-boilerplate::8e4e4eb05cecd4b0",
+      "file": "content/projects/foundation-models/command-r-plus.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/foundation-models/command-r-plus.md::rejected-boilerplate::ba1afced3ff3a83e",
       "file": "content/projects/foundation-models/command-r-plus.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/foundation-models/command-r-plus.md::rejected-boilerplate::da63c7b56e2e794d",
+      "file": "content/projects/foundation-models/command-r-plus.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
+    },
+    {
       "fingerprint": "content/projects/foundation-models/falcon-3.md::rejected-boilerplate::44be418e355d80cc",
       "file": "content/projects/foundation-models/falcon-3.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
+    },
+    {
+      "fingerprint": "content/projects/foundation-models/falcon-3.md::rejected-boilerplate::80a9fc4eec30fc30",
+      "file": "content/projects/foundation-models/falcon-3.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
     },
     {
       "fingerprint": "content/projects/foundation-models/falcon-3.md::rejected-boilerplate::d7cfaf66ec37589a",
@@ -153,10 +261,22 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/foundation-models/glm-4.md::rejected-boilerplate::02115105dac6102c",
+      "file": "content/projects/foundation-models/glm-4.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
+    },
+    {
       "fingerprint": "content/projects/foundation-models/glm-4.md::rejected-boilerplate::20c92cd6a109dbfc",
       "file": "content/projects/foundation-models/glm-4.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
+    },
+    {
+      "fingerprint": "content/projects/foundation-models/glm-4.md::rejected-boilerplate::27a208c01b180251",
+      "file": "content/projects/foundation-models/glm-4.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
     },
     {
       "fingerprint": "content/projects/foundation-models/glm-4.md::rejected-boilerplate::81fd3dfc2c081f5d",
@@ -195,6 +315,12 @@
       "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
     },
     {
+      "fingerprint": "content/projects/foundation-models/llama-3.md::rejected-boilerplate::9f466da15323862e",
+      "file": "content/projects/foundation-models/llama-3.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/foundation-models/llama-3.md::rejected-boilerplate::da7db8ccd14a565d",
       "file": "content/projects/foundation-models/llama-3.md",
       "rule": "rejected-boilerplate",
@@ -225,6 +351,12 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/foundation-models/olmo.md::rejected-boilerplate::5bfcca907c2d8299",
+      "file": "content/projects/foundation-models/olmo.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
+    },
+    {
       "fingerprint": "content/projects/foundation-models/olmo.md::rejected-boilerplate::650801c94baa6747",
       "file": "content/projects/foundation-models/olmo.md",
       "rule": "rejected-boilerplate",
@@ -235,6 +367,18 @@
       "file": "content/projects/foundation-models/olmo.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
+    },
+    {
+      "fingerprint": "content/projects/foundation-models/olmo.md::rejected-boilerplate::f14166b641b06ab9",
+      "file": "content/projects/foundation-models/olmo.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
+      "fingerprint": "content/projects/foundation-models/open-sora.md::rejected-boilerplate::1030d8761b1db06b",
+      "file": "content/projects/foundation-models/open-sora.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
     },
     {
       "fingerprint": "content/projects/foundation-models/open-sora.md::rejected-boilerplate::108e7adc68ebc0d6",
@@ -267,6 +411,18 @@
       "finding": "contains rejected boilerplate: /rests on its documentation and observed adoption rather than on a controlled comparison here/i"
     },
     {
+      "fingerprint": "content/projects/foundation-models/phi-4.md::rejected-boilerplate::70fd7981ca284c54",
+      "file": "content/projects/foundation-models/phi-4.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
+      "fingerprint": "content/projects/foundation-models/phi-4.md::rejected-boilerplate::8ebb3b5077ca24ff",
+      "file": "content/projects/foundation-models/phi-4.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/foundation-models/phi-4.md::rejected-boilerplate::f053f583c99cab9a",
       "file": "content/projects/foundation-models/phi-4.md",
       "rule": "rejected-boilerplate",
@@ -277,6 +433,12 @@
       "file": "content/projects/foundation-models/qwen-2-5.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
+    },
+    {
+      "fingerprint": "content/projects/foundation-models/qwen-2-5.md::rejected-boilerplate::477e6b25cfd157cf",
+      "file": "content/projects/foundation-models/qwen-2-5.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
     },
     {
       "fingerprint": "content/projects/foundation-models/qwen-2-5.md::rejected-boilerplate::95b2d12082299952",
@@ -327,6 +489,12 @@
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/autogpt.md::rejected-boilerplate::532acac8aa95d1f9",
+      "file": "content/projects/frameworks/autogpt.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/autogpt.md::rejected-boilerplate::747ee8a3e00a1f28",
       "file": "content/projects/frameworks/autogpt.md",
       "rule": "rejected-boilerplate",
@@ -339,16 +507,52 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/comfyui.md::rejected-boilerplate::199692b8e00ca215",
+      "file": "content/projects/frameworks/comfyui.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/comfyui.md::rejected-boilerplate::721bee03247f0fb3",
       "file": "content/projects/frameworks/comfyui.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/comfyui.md::rejected-boilerplate::a03abdd3449e6b61",
+      "file": "content/projects/frameworks/comfyui.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/crewai.md::rejected-boilerplate::390a120bbfb69c14",
       "file": "content/projects/frameworks/crewai.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/crewai.md::rejected-boilerplate::4d1c3c52965a657b",
+      "file": "content/projects/frameworks/crewai.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/crewai.md::rejected-boilerplate::97a8cfb7d6ee5296",
+      "file": "content/projects/frameworks/crewai.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/detectron2.md::rejected-boilerplate::16cb73acca2dce80",
+      "file": "content/projects/frameworks/detectron2.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/detectron2.md::rejected-boilerplate::bb7b09696c501784",
+      "file": "content/projects/frameworks/detectron2.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
     },
     {
       "fingerprint": "content/projects/frameworks/detectron2.md::rejected-boilerplate::e12d264cadb6c881",
@@ -405,10 +609,34 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/h2oai-h2o-3.md::rejected-boilerplate::b882ed29107d8f19",
+      "file": "content/projects/frameworks/h2oai-h2o-3.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/haystack.md::rejected-boilerplate::09afe553bb4b1d2f",
       "file": "content/projects/frameworks/haystack.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/haystack.md::rejected-boilerplate::4fef6c2dca89925d",
+      "file": "content/projects/frameworks/haystack.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/haystack.md::rejected-boilerplate::992fee8dfa94d4a6",
+      "file": "content/projects/frameworks/haystack.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/haystack.md::rejected-boilerplate::d92672c30c485af6",
+      "file": "content/projects/frameworks/haystack.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
     },
     {
       "fingerprint": "content/projects/frameworks/haystack.md::rejected-boilerplate::daa937727ad01e8a",
@@ -435,6 +663,24 @@
       "finding": "contains rejected boilerplate: /which is the part you have to evaluate against your own workload/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/langgraph.md::rejected-boilerplate::57f054ac2a982d11",
+      "file": "content/projects/frameworks/langgraph.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/langgraph.md::rejected-boilerplate::7eae45bd8aad3314",
+      "file": "content/projects/frameworks/langgraph.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/langgraph.md::rejected-boilerplate::b95cee8e1cd5f63e",
+      "file": "content/projects/frameworks/langgraph.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/langgraph.md::rejected-boilerplate::e43fcdd7642fbae0",
       "file": "content/projects/frameworks/langgraph.md",
       "rule": "rejected-boilerplate",
@@ -459,16 +705,46 @@
       "finding": "contains rejected boilerplate: /which is the part you have to evaluate against your own workload/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/ludwig.md::rejected-boilerplate::856001bd4c2ae477",
+      "file": "content/projects/frameworks/ludwig.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/ludwig.md::rejected-boilerplate::9102d1947b0cfb4e",
+      "file": "content/projects/frameworks/ludwig.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/mastra.md::rejected-boilerplate::095f7f45fff038fc",
       "file": "content/projects/frameworks/mastra.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/mastra.md::rejected-boilerplate::4f44b7ee2eb7094b",
+      "file": "content/projects/frameworks/mastra.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/microsoft-agent-framework.md::rejected-boilerplate::0be57b3e23d3cb82",
       "file": "content/projects/frameworks/microsoft-agent-framework.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/microsoft-agent-framework.md::rejected-boilerplate::e5d3b5a5aa2f129e",
+      "file": "content/projects/frameworks/microsoft-agent-framework.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/microsoft-nni.md::rejected-boilerplate::5a1edd6cda75a99f",
+      "file": "content/projects/frameworks/microsoft-nni.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
     },
     {
       "fingerprint": "content/projects/frameworks/openai-agents-sdk.md::rejected-boilerplate::6687ce940ecfb1e6",
@@ -489,6 +765,18 @@
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/openai-agents-sdk.md::rejected-boilerplate::f97ed0a41385431d",
+      "file": "content/projects/frameworks/openai-agents-sdk.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/paddlespeech.md::rejected-boilerplate::0a03933103132c66",
+      "file": "content/projects/frameworks/paddlespeech.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/paddlespeech.md::rejected-boilerplate::231e39e99178865e",
       "file": "content/projects/frameworks/paddlespeech.md",
       "rule": "rejected-boilerplate",
@@ -499,6 +787,18 @@
       "file": "content/projects/frameworks/paddlespeech.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/paddlex.md::rejected-boilerplate::66f9202e02d678f9",
+      "file": "content/projects/frameworks/paddlex.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/paddlex.md::rejected-boilerplate::7f51a84b7be3baa2",
+      "file": "content/projects/frameworks/paddlex.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
     },
     {
       "fingerprint": "content/projects/frameworks/paddlex.md::rejected-boilerplate::911fde3f24ea6cdf",
@@ -525,16 +825,40 @@
       "finding": "contains rejected boilerplate: /rests on its documentation and observed adoption rather than on a controlled comparison here/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/pydantic-ai.md::rejected-boilerplate::8805a7b99226b99f",
+      "file": "content/projects/frameworks/pydantic-ai.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/pydantic-ai.md::rejected-boilerplate::a944cd664f6b3ff0",
+      "file": "content/projects/frameworks/pydantic-ai.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/semantic-kernel.md::rejected-boilerplate::364a215e9ddd2293",
       "file": "content/projects/frameworks/semantic-kernel.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/semantic-kernel.md::rejected-boilerplate::3ba15f6d3cc5b7de",
+      "file": "content/projects/frameworks/semantic-kernel.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/semantic-kernel.md::rejected-boilerplate::4791c23926b5f1e4",
       "file": "content/projects/frameworks/semantic-kernel.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/smolagents.md::rejected-boilerplate::005150a73724fb5f",
+      "file": "content/projects/frameworks/smolagents.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
     },
     {
       "fingerprint": "content/projects/frameworks/smolagents.md::rejected-boilerplate::1d3705bd6dae3d34",
@@ -567,6 +891,24 @@
       "finding": "contains rejected boilerplate: /that reading the feature list does not/i"
     },
     {
+      "fingerprint": "content/projects/frameworks/toon.md::rejected-boilerplate::a54a80ea8873dd05",
+      "file": "content/projects/frameworks/toon.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/txtai.md::rejected-boilerplate::1adc5b718869c404",
+      "file": "content/projects/frameworks/txtai.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
+      "fingerprint": "content/projects/frameworks/txtai.md::rejected-boilerplate::2428b84377b71439",
+      "file": "content/projects/frameworks/txtai.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/frameworks/txtai.md::rejected-boilerplate::292504aef3c0af4d",
       "file": "content/projects/frameworks/txtai.md",
       "rule": "rejected-boilerplate",
@@ -579,16 +921,34 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/inference-engines/litserve.md::rejected-boilerplate::21d93d2f88f45b2d",
+      "file": "content/projects/inference-engines/litserve.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
       "fingerprint": "content/projects/inference-engines/litserve.md::rejected-boilerplate::230617d3b21ea49a",
       "file": "content/projects/inference-engines/litserve.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /rather than against projects in adjacent phases/i"
     },
     {
+      "fingerprint": "content/projects/inference-engines/litserve.md::rejected-boilerplate::c466ce323c6ccd5c",
+      "file": "content/projects/inference-engines/litserve.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
+    },
+    {
       "fingerprint": "content/projects/inference-engines/lmdeploy.md::rejected-boilerplate::9fda806187cded23",
       "file": "content/projects/inference-engines/lmdeploy.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
+    },
+    {
+      "fingerprint": "content/projects/inference-engines/lmdeploy.md::rejected-boilerplate::f3821f94615b7c6b",
+      "file": "content/projects/inference-engines/lmdeploy.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
     },
     {
       "fingerprint": "content/projects/inference-engines/ollama.md::rejected-boilerplate::0159de80f0dc7981",
@@ -601,6 +961,12 @@
       "file": "content/projects/inference-engines/ollama.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
+    },
+    {
+      "fingerprint": "content/projects/inference-engines/ollama.md::rejected-boilerplate::80fc79750addd84c",
+      "file": "content/projects/inference-engines/ollama.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
     },
     {
       "fingerprint": "content/projects/inference-engines/sglang.md::rejected-boilerplate::238da1b7ef764bd2",
@@ -645,6 +1011,24 @@
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
     },
     {
+      "fingerprint": "content/projects/inference-engines/vllm.md::rejected-boilerplate::942eb3771981ff9d",
+      "file": "content/projects/inference-engines/vllm.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
+    },
+    {
+      "fingerprint": "content/projects/inference-engines/vllm.md::rejected-boilerplate::f30b23c2ba11bcbb",
+      "file": "content/projects/inference-engines/vllm.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
+    },
+    {
+      "fingerprint": "content/projects/training-and-alignment/ms-swift.md::rejected-boilerplate::72d6f5ebb439b64b",
+      "file": "content/projects/training-and-alignment/ms-swift.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /running it in anger/i"
+    },
+    {
       "fingerprint": "content/projects/training-and-alignment/ms-swift.md::rejected-boilerplate::7c4170221f67da2c",
       "file": "content/projects/training-and-alignment/ms-swift.md",
       "rule": "rejected-boilerplate",
@@ -685,6 +1069,12 @@
       "file": "content/projects/training-and-alignment/openrlhf.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
+    },
+    {
+      "fingerprint": "content/projects/training-and-alignment/openrlhf.md::rejected-boilerplate::e61828784ad8b5bf",
+      "file": "content/projects/training-and-alignment/openrlhf.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /scenarios have in common/i"
     },
     {
       "fingerprint": "content/tools/data-ingestion/agent-browser-shield.md::rejected-boilerplate::756c7946eccc137c",
@@ -789,6 +1179,18 @@
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
     },
     {
+      "fingerprint": "content/tools/dx-and-tooling/awesome-ai-apps.md::rejected-boilerplate::95710930dc47aec5",
+      "file": "content/tools/dx-and-tooling/awesome-ai-apps.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/dx-and-tooling/awesome-ai-apps.md::rejected-boilerplate::c1d7c0f9adf846b3",
+      "file": "content/tools/dx-and-tooling/awesome-ai-apps.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
       "fingerprint": "content/tools/dx-and-tooling/basedash.md::rejected-boilerplate::2c7f033cf0c56142",
       "file": "content/tools/dx-and-tooling/basedash.md",
       "rule": "rejected-boilerplate",
@@ -823,6 +1225,30 @@
       "file": "content/tools/dx-and-tooling/continue-dev.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
+    },
+    {
+      "fingerprint": "content/tools/dx-and-tooling/copilotkit-tool.md::rejected-boilerplate::8f3616c117b93e8a",
+      "file": "content/tools/dx-and-tooling/copilotkit-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/dx-and-tooling/copilotkit-tool.md::rejected-boilerplate::d738009f8831269b",
+      "file": "content/tools/dx-and-tooling/copilotkit-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/dx-and-tooling/dbhub.md::rejected-boilerplate::011a26033d3c78e1",
+      "file": "content/tools/dx-and-tooling/dbhub.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/dx-and-tooling/dbhub.md::rejected-boilerplate::70e2739a5bc53d13",
+      "file": "content/tools/dx-and-tooling/dbhub.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
     },
     {
       "fingerprint": "content/tools/dx-and-tooling/dropstone-3.md::rejected-boilerplate::fb5715a4e93352bb",
@@ -933,6 +1359,18 @@
       "finding": "contains rejected boilerplate: /comes down to one question: who runs the process when it breaks/i"
     },
     {
+      "fingerprint": "content/tools/dx-and-tooling/ml-engineering.md::rejected-boilerplate::21927c40ad12cca2",
+      "file": "content/tools/dx-and-tooling/ml-engineering.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/dx-and-tooling/ml-engineering.md::rejected-boilerplate::5220f279d8c8af3a",
+      "file": "content/tools/dx-and-tooling/ml-engineering.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
       "fingerprint": "content/tools/dx-and-tooling/open-webui.md::rejected-boilerplate::85b89ea9f732c4c4",
       "file": "content/tools/dx-and-tooling/open-webui.md",
       "rule": "rejected-boilerplate",
@@ -997,6 +1435,18 @@
       "file": "content/tools/dx-and-tooling/windsurf.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
+    },
+    {
+      "fingerprint": "content/tools/dx-and-tooling/zerostack.md::rejected-boilerplate::a105985ecdfc7129",
+      "file": "content/tools/dx-and-tooling/zerostack.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/dx-and-tooling/zerostack.md::rejected-boilerplate::aa2fdb8fff09ee90",
+      "file": "content/tools/dx-and-tooling/zerostack.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
     },
     {
       "fingerprint": "content/tools/evaluation-and-observability/astra-autonomous-pentest.md::rejected-boilerplate::10c98455eac520ee",
@@ -1077,6 +1527,18 @@
       "finding": "contains rejected boilerplate: /comes down to one question: who runs the process when it breaks/i"
     },
     {
+      "fingerprint": "content/tools/evaluation-and-observability/gym.md::rejected-boilerplate::747c19ea586f3129",
+      "file": "content/tools/evaluation-and-observability/gym.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/evaluation-and-observability/gym.md::rejected-boilerplate::d4bb2c3e911f7c09",
+      "file": "content/tools/evaluation-and-observability/gym.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
       "fingerprint": "content/tools/evaluation-and-observability/humanloop.md::rejected-boilerplate::110bd66683a09ad0",
       "file": "content/tools/evaluation-and-observability/humanloop.md",
       "rule": "rejected-boilerplate",
@@ -1141,6 +1603,18 @@
       "file": "content/tools/evaluation-and-observability/nemo-guardrails.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /comes down to one question: who runs the process when it breaks/i"
+    },
+    {
+      "fingerprint": "content/tools/evaluation-and-observability/nvidia-gpu-exporter.md::rejected-boilerplate::e19745e46edca5d0",
+      "file": "content/tools/evaluation-and-observability/nvidia-gpu-exporter.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/evaluation-and-observability/nvidia-gpu-exporter.md::rejected-boilerplate::fc28f9d129b8d64f",
+      "file": "content/tools/evaluation-and-observability/nvidia-gpu-exporter.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
     },
     {
       "fingerprint": "content/tools/evaluation-and-observability/openai-evals.md::rejected-boilerplate::300a6fc75037c03b",
@@ -1359,6 +1833,18 @@
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
     },
     {
+      "fingerprint": "content/tools/model-layer/onednn.md::rejected-boilerplate::0bed7213f2789052",
+      "file": "content/tools/model-layer/onednn.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/model-layer/onednn.md::rejected-boilerplate::259c45caa81a5dc7",
+      "file": "content/tools/model-layer/onednn.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
       "fingerprint": "content/tools/model-layer/openrouter.md::rejected-boilerplate::17006afcd0cc68ef",
       "file": "content/tools/model-layer/openrouter.md",
       "rule": "rejected-boilerplate",
@@ -1369,6 +1855,18 @@
       "file": "content/tools/model-layer/openrouter.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
+    },
+    {
+      "fingerprint": "content/tools/model-layer/oumi-tool.md::rejected-boilerplate::978854e24688280f",
+      "file": "content/tools/model-layer/oumi-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/model-layer/oumi-tool.md::rejected-boilerplate::e0b701672b3527b0",
+      "file": "content/tools/model-layer/oumi-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
     },
     {
       "fingerprint": "content/tools/model-layer/outlines.md::rejected-boilerplate::87bd41a9f8d2e17c",
@@ -1467,10 +1965,202 @@
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
     {
+      "fingerprint": "content/tools/orchestration/agenticseek-tool.md::rejected-boilerplate::124486fb1505c9b7",
+      "file": "content/tools/orchestration/agenticseek-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/agenticseek-tool.md::rejected-boilerplate::aba804c5c3c06f0b",
+      "file": "content/tools/orchestration/agenticseek-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
       "fingerprint": "content/tools/orchestration/agnt-hub.md::rejected-boilerplate::0b5cc3ed86ce86ea",
       "file": "content/tools/orchestration/agnt-hub.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/ante.md::rejected-boilerplate::207a31449e311cbe",
+      "file": "content/tools/orchestration/ante.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/ante.md::rejected-boilerplate::b58e44f06efece20",
+      "file": "content/tools/orchestration/ante.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/any-llm.md::rejected-boilerplate::3e8971f71a114d4d",
+      "file": "content/tools/orchestration/any-llm.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/any-llm.md::rejected-boilerplate::75ae1aecf5c9b022",
+      "file": "content/tools/orchestration/any-llm.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/anything-llm-tool.md::rejected-boilerplate::848d8552aee59990",
+      "file": "content/tools/orchestration/anything-llm-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/anything-llm-tool.md::rejected-boilerplate::968addbcfd61c304",
+      "file": "content/tools/orchestration/anything-llm-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/atomic-agent-tool.md::rejected-boilerplate::46b4e7746a8884fb",
+      "file": "content/tools/orchestration/atomic-agent-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/atomic-agent-tool.md::rejected-boilerplate::75bd14cb5f95ecee",
+      "file": "content/tools/orchestration/atomic-agent-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/autogpt-tool.md::rejected-boilerplate::0612de645b4f7286",
+      "file": "content/tools/orchestration/autogpt-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/autogpt-tool.md::rejected-boilerplate::d4d6feb34180d6d2",
+      "file": "content/tools/orchestration/autogpt-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/awesome-llm-agents.md::rejected-boilerplate::6ccca4a47091878b",
+      "file": "content/tools/orchestration/awesome-llm-agents.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/awesome-llm-agents.md::rejected-boilerplate::7f222172a34d8230",
+      "file": "content/tools/orchestration/awesome-llm-agents.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/awesome-prompts.md::rejected-boilerplate::96894d9d9b006d29",
+      "file": "content/tools/orchestration/awesome-prompts.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/awesome-prompts.md::rejected-boilerplate::adbc47954bfa9bde",
+      "file": "content/tools/orchestration/awesome-prompts.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/commonly.md::rejected-boilerplate::87b4b02b100f8688",
+      "file": "content/tools/orchestration/commonly.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/commonly.md::rejected-boilerplate::d37f9a9083822e7e",
+      "file": "content/tools/orchestration/commonly.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/genai-agents.md::rejected-boilerplate::5565fdfa85cf0d8b",
+      "file": "content/tools/orchestration/genai-agents.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/genai-agents.md::rejected-boilerplate::b5f702f8db5861ab",
+      "file": "content/tools/orchestration/genai-agents.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/genkit-tool.md::rejected-boilerplate::112100ef1c2d8919",
+      "file": "content/tools/orchestration/genkit-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/genkit-tool.md::rejected-boilerplate::2474a404ff96c40b",
+      "file": "content/tools/orchestration/genkit-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/haystack-tool.md::rejected-boilerplate::047def58317603f7",
+      "file": "content/tools/orchestration/haystack-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/haystack-tool.md::rejected-boilerplate::56d6c71a75b946eb",
+      "file": "content/tools/orchestration/haystack-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/koog.md::rejected-boilerplate::42c0a6e520b5c4ba",
+      "file": "content/tools/orchestration/koog.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/koog.md::rejected-boilerplate::d5c7cb537ca151be",
+      "file": "content/tools/orchestration/koog.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/langchain-tool.md::rejected-boilerplate::5b5ec27e345b9c63",
+      "file": "content/tools/orchestration/langchain-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/langchain-tool.md::rejected-boilerplate::b7922d9b7a8a4940",
+      "file": "content/tools/orchestration/langchain-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/langgraph-tool.md::rejected-boilerplate::0b74f9f8fe18fdd3",
+      "file": "content/tools/orchestration/langgraph-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/langgraph-tool.md::rejected-boilerplate::cac50e1e76fffcd9",
+      "file": "content/tools/orchestration/langgraph-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/llama-index.md::rejected-boilerplate::e7cd6fc04829b763",
+      "file": "content/tools/orchestration/llama-index.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/llama-index.md::rejected-boilerplate::eaebac4215f093ca",
+      "file": "content/tools/orchestration/llama-index.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
     },
     {
       "fingerprint": "content/tools/orchestration/manus.md::rejected-boilerplate::de917cc59d4c832b",
@@ -1479,10 +2169,94 @@
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
     {
+      "fingerprint": "content/tools/orchestration/mastra-tool.md::rejected-boilerplate::14b71cc9f9fcd66c",
+      "file": "content/tools/orchestration/mastra-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/mastra-tool.md::rejected-boilerplate::d6340ac192b626fb",
+      "file": "content/tools/orchestration/mastra-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/mcp-toolbox.md::rejected-boilerplate::a4cb6a84ea9f6da7",
+      "file": "content/tools/orchestration/mcp-toolbox.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/mcp-toolbox.md::rejected-boilerplate::dfadd840f2286f81",
+      "file": "content/tools/orchestration/mcp-toolbox.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
       "fingerprint": "content/tools/orchestration/memoriq.md::rejected-boilerplate::c51ccd3334644cff",
       "file": "content/tools/orchestration/memoriq.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/metaflow-tool.md::rejected-boilerplate::4cb83f5c39e10bde",
+      "file": "content/tools/orchestration/metaflow-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/metaflow-tool.md::rejected-boilerplate::b48490a1ff797d11",
+      "file": "content/tools/orchestration/metaflow-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/neuron-ai.md::rejected-boilerplate::731784bbc803a0fa",
+      "file": "content/tools/orchestration/neuron-ai.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/neuron-ai.md::rejected-boilerplate::bd6a105435d9a410",
+      "file": "content/tools/orchestration/neuron-ai.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/nod.md::rejected-boilerplate::4c2fbf19270ea89d",
+      "file": "content/tools/orchestration/nod.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/nod.md::rejected-boilerplate::7af84d64aa57c837",
+      "file": "content/tools/orchestration/nod.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/omnigent-tool.md::rejected-boilerplate::1f0e021848d8f0a4",
+      "file": "content/tools/orchestration/omnigent-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/omnigent-tool.md::rejected-boilerplate::5e2680b5b15d2248",
+      "file": "content/tools/orchestration/omnigent-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/openai-agents-python.md::rejected-boilerplate::58d048d188eb0cec",
+      "file": "content/tools/orchestration/openai-agents-python.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/openai-agents-python.md::rejected-boilerplate::860858eefb81c1aa",
+      "file": "content/tools/orchestration/openai-agents-python.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
     },
     {
       "fingerprint": "content/tools/orchestration/orchestraml.md::rejected-boilerplate::1fe63f3a7169ca5a",
@@ -1491,10 +2265,94 @@
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
     {
+      "fingerprint": "content/tools/orchestration/pageindex-tool.md::rejected-boilerplate::bdc571d7e37ebd7e",
+      "file": "content/tools/orchestration/pageindex-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/pageindex-tool.md::rejected-boilerplate::eb173e4f61ca9d5e",
+      "file": "content/tools/orchestration/pageindex-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/praisonai-tool.md::rejected-boilerplate::6f69b15026efc454",
+      "file": "content/tools/orchestration/praisonai-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/praisonai-tool.md::rejected-boilerplate::98fd900990aa62ce",
+      "file": "content/tools/orchestration/praisonai-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/rowboat.md::rejected-boilerplate::4e5ac1baedc9d97b",
+      "file": "content/tools/orchestration/rowboat.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/rowboat.md::rejected-boilerplate::5500273039b34bb4",
+      "file": "content/tools/orchestration/rowboat.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
       "fingerprint": "content/tools/orchestration/seaticket.md::rejected-boilerplate::03d98fc02484857b",
       "file": "content/tools/orchestration/seaticket.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/serviette.md::rejected-boilerplate::22b99a328b0e6277",
+      "file": "content/tools/orchestration/serviette.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/serviette.md::rejected-boilerplate::b5882f89a7bb46cf",
+      "file": "content/tools/orchestration/serviette.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/txtai-tool.md::rejected-boilerplate::14b68e4b2393c2e3",
+      "file": "content/tools/orchestration/txtai-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/txtai-tool.md::rejected-boilerplate::8fe86fadf8f88e48",
+      "file": "content/tools/orchestration/txtai-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/voltagent.md::rejected-boilerplate::384bcfd75b40a93a",
+      "file": "content/tools/orchestration/voltagent.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/voltagent.md::rejected-boilerplate::d30477b8e2f53ad7",
+      "file": "content/tools/orchestration/voltagent.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/zenml.md::rejected-boilerplate::480a3a31e99fd348",
+      "file": "content/tools/orchestration/zenml.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/orchestration/zenml.md::rejected-boilerplate::717eade57baaaa85",
+      "file": "content/tools/orchestration/zenml.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
     },
     {
       "fingerprint": "content/tools/serving-and-deployment/anyscale.md::rejected-boilerplate::8589e5db7274e186",
@@ -1545,6 +2403,18 @@
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
     },
     {
+      "fingerprint": "content/tools/serving-and-deployment/csghub.md::rejected-boilerplate::58b87d3cefbd2745",
+      "file": "content/tools/serving-and-deployment/csghub.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/csghub.md::rejected-boilerplate::a55a435bf2a114bb",
+      "file": "content/tools/serving-and-deployment/csghub.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
       "fingerprint": "content/tools/serving-and-deployment/fireworks-ai.md::rejected-boilerplate::feef1ed2117ce54e",
       "file": "content/tools/serving-and-deployment/fireworks-ai.md",
       "rule": "rejected-boilerplate",
@@ -1575,6 +2445,30 @@
       "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
     },
     {
+      "fingerprint": "content/tools/serving-and-deployment/inference-optimisation-skill.md::rejected-boilerplate::825d04a2cea5e3f4",
+      "file": "content/tools/serving-and-deployment/inference-optimisation-skill.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/inference-optimisation-skill.md::rejected-boilerplate::9dc42bb91821cbfe",
+      "file": "content/tools/serving-and-deployment/inference-optimisation-skill.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/inference.md::rejected-boilerplate::823645f0d0d2e6e3",
+      "file": "content/tools/serving-and-deployment/inference.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/inference.md::rejected-boilerplate::f050a8c3e95cb973",
+      "file": "content/tools/serving-and-deployment/inference.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
       "fingerprint": "content/tools/serving-and-deployment/kserve.md::rejected-boilerplate::e0de55f2875bd61a",
       "file": "content/tools/serving-and-deployment/kserve.md",
       "rule": "rejected-boilerplate",
@@ -1585,6 +2479,54 @@
       "file": "content/tools/serving-and-deployment/litellm.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/llm-d-tool.md::rejected-boilerplate::9e4fa230f1afa5f2",
+      "file": "content/tools/serving-and-deployment/llm-d-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/llm-d-tool.md::rejected-boilerplate::ce1497a872379402",
+      "file": "content/tools/serving-and-deployment/llm-d-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/llmgateway.md::rejected-boilerplate::19a2a49f0aa7a34a",
+      "file": "content/tools/serving-and-deployment/llmgateway.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/llmgateway.md::rejected-boilerplate::594b17667632fd4c",
+      "file": "content/tools/serving-and-deployment/llmgateway.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/localai-tool.md::rejected-boilerplate::26b21f7d0e232b71",
+      "file": "content/tools/serving-and-deployment/localai-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/localai-tool.md::rejected-boilerplate::90ce02f0358382cb",
+      "file": "content/tools/serving-and-deployment/localai-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/mlx-serve.md::rejected-boilerplate::7e61c219f2fedda1",
+      "file": "content/tools/serving-and-deployment/mlx-serve.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/mlx-serve.md::rejected-boilerplate::c225c39fc3b63351",
+      "file": "content/tools/serving-and-deployment/mlx-serve.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
     },
     {
       "fingerprint": "content/tools/serving-and-deployment/nvidia-nim.md::rejected-boilerplate::1d3f7bb3833ad5a2",
@@ -1665,10 +2607,58 @@
       "finding": "contains rejected boilerplate: /which is the specific claim the rest of the entry has to support/i"
     },
     {
+      "fingerprint": "content/tools/serving-and-deployment/rtp-llm.md::rejected-boilerplate::51770cf3bad38edd",
+      "file": "content/tools/serving-and-deployment/rtp-llm.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/rtp-llm.md::rejected-boilerplate::dc43d62f3cdeee66",
+      "file": "content/tools/serving-and-deployment/rtp-llm.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
       "fingerprint": "content/tools/serving-and-deployment/runpod.md::rejected-boilerplate::ce7d3015e1a2035b",
       "file": "content/tools/serving-and-deployment/runpod.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/semantic-router-tool.md::rejected-boilerplate::ddabca5aa310b109",
+      "file": "content/tools/serving-and-deployment/semantic-router-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/semantic-router-tool.md::rejected-boilerplate::edff124a7d09d6e6",
+      "file": "content/tools/serving-and-deployment/semantic-router-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/sglang-tool.md::rejected-boilerplate::07d28c12f4ebd469",
+      "file": "content/tools/serving-and-deployment/sglang-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/sglang-tool.md::rejected-boilerplate::b1d3604504ae6568",
+      "file": "content/tools/serving-and-deployment/sglang-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/sie-tool.md::rejected-boilerplate::3b469c9c6e9d4fe9",
+      "file": "content/tools/serving-and-deployment/sie-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/sie-tool.md::rejected-boilerplate::5cbacd2924a4e4df",
+      "file": "content/tools/serving-and-deployment/sie-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
     },
     {
       "fingerprint": "content/tools/serving-and-deployment/skypilot.md::rejected-boilerplate::1436d2ae6478155b",
@@ -1689,10 +2679,58 @@
       "finding": "contains rejected boilerplate: /the choice between them is a deployment and cost decision before it is a capability one/i"
     },
     {
+      "fingerprint": "content/tools/serving-and-deployment/trnrt.md::rejected-boilerplate::6e530e11f5af2e0d",
+      "file": "content/tools/serving-and-deployment/trnrt.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/trnrt.md::rejected-boilerplate::70cfcedf35011d44",
+      "file": "content/tools/serving-and-deployment/trnrt.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/uzu.md::rejected-boilerplate::4b2e95ac6cd6029c",
+      "file": "content/tools/serving-and-deployment/uzu.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/uzu.md::rejected-boilerplate::9e6cb9a0663952a9",
+      "file": "content/tools/serving-and-deployment/uzu.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
       "fingerprint": "content/tools/serving-and-deployment/vercel.md::rejected-boilerplate::c5642666f940ae60",
       "file": "content/tools/serving-and-deployment/vercel.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/vllm-ascend.md::rejected-boilerplate::5b1ec468977965ae",
+      "file": "content/tools/serving-and-deployment/vllm-ascend.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/vllm-ascend.md::rejected-boilerplate::e9c665e17c33471e",
+      "file": "content/tools/serving-and-deployment/vllm-ascend.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/vllm-tool.md::rejected-boilerplate::5a2f4b7b17632cff",
+      "file": "content/tools/serving-and-deployment/vllm-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
+    },
+    {
+      "fingerprint": "content/tools/serving-and-deployment/vllm-tool.md::rejected-boilerplate::c510e75d4071c4ee",
+      "file": "content/tools/serving-and-deployment/vllm-tool.md",
+      "rule": "rejected-boilerplate",
+      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
     }
   ]
 }

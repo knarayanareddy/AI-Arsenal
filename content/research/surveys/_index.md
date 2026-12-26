@@ -31,6 +31,9 @@ When I need a map of an entire subfield's landscape — not a single technique, 
 
 ### Recently Added
 
+- [Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond](./li-2026-generative-renderers.md)
+- [Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges](./wu-2026-spatial-intelligence.md)
+- [Survey on Evaluation of LLM-based Agents](./yehudai-2026-agent-evaluation-survey.md)
 - [Retrieval-Augmented Generation for Large Language Models: A Survey](./gao-2023-rag-survey.md)
 - [A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions](./huang-2023-hallucination-survey.md)
 - [A Survey on Large Language Model based Autonomous Agents](./wang-2023-agents-survey.md)
@@ -43,4 +46,7 @@ _No star-tracked entries yet._
 
 - [Retrieval-Augmented Generation for Large Language Models: A Survey](./gao-2023-rag-survey.md) — The standard map of the RAG landscape: organizes the field into Naive, Advanced, and Modular RAG paradigms and systematizes retrieval, generation, and augmentation techniques — the orientation document for anyone building retrieval systems
 - [A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions](./huang-2023-hallucination-survey.md) — The reference taxonomy for hallucination: splits it into factuality vs faithfulness, traces causes through data, training, and inference, and catalogs detection benchmarks and mitigation strategies — the structured map behind grounding and guardrail engineering
+- [Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond](./li-2026-generative-renderers.md) — Surveys video models as generative renderers that fill in visual detail around external specifications; synthesises over 340 works and compares 72 systems across a four-tier ladder from text prompts to externally constructed structure and streaming state.
 - [A Survey on Large Language Model based Autonomous Agents](./wang-2023-agents-survey.md) — The reference taxonomy for LLM agents: a unified four-module framework — profile, memory, planning, action — that organizes agent construction, applications, and evaluation; the profiling/memory/planning/action vocabulary most agent frameworks now use
+- [Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges](./wu-2026-spatial-intelligence.md) — A 662-page handbook on spatial intelligence for agents: spatially aware representations across 2D, 3D, 4D, language and audio, the perception-reasoning-generation pipeline, applications and open deployment gaps.
+- [Survey on Evaluation of LLM-based Agents](./yehudai-2026-agent-evaluation-survey.md) — A comprehensive survey of LLM agent evaluation across core capabilities, application benchmarks, generalist agents, benchmark dimensions and developer frameworks; it tracks the shift to more realistic evaluations and flags cost-efficiency, safety and robustness gaps.

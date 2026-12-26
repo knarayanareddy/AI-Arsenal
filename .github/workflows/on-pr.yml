@@ -223,3 +223,33 @@ jobs:
         run: |
           echo "node $(node -v)"
           node scripts/check-a11y.js || { echo "::error::check-a11y failed (see annotations above; raw log has the stack)"; exit 1; }
+
+  generated-docs-fresh:
+    name: Generated Docs Up To Date
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          run_install: false
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      # The OG image count check reads web/dist/sitemap.xml, so build the web
+      # app first. No browser is needed: the counts are read from the PNG.
+      - name: Build web app
+        run: |
+          cd web
+          pnpm install --frozen-lockfile
+          pnpm run build
+      # Regenerates every tracked generated output (data layer, registries,
+      # README stats, feed.xml, reports) and checks the counts embedded in
+      # web/public/og-image.png. Fails only on real drift; timestamps and
+      # quality scores are ignored.
+      - name: Check generated outputs are fresh
+        run: node scripts/check-generated-fresh.js

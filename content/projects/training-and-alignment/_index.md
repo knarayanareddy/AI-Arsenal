@@ -30,6 +30,7 @@ Before adding an entry here, apply the Frame Decision gate from the projects-ver
 
 ### Recently Added
 
+- [LoongForge](./loongforge.md)
 - [LlamaFactory](./hiyouga-llamafactory.md)
 - [lerobot](./huggingface-lerobot.md)
 - [minimind](./jingyaogong-minimind.md)
@@ -39,7 +40,6 @@ Before adding an entry here, apply the Frame Decision gate from the projects-ver
 - [optuna](./optuna-optuna.md)
 - [Qwen-VL-Series-Finetune](./qwen-vl-series-finetune.md)
 - [s3prl](./s3prl-s3prl.md)
-- [torchtitan](./torchtitan.md)
 
 ### Most Popular
 
@@ -67,6 +67,7 @@ Before adding an entry here, apply the Frame Decision gate from the projects-ver
 - [minimind](./jingyaogong-minimind.md) — Apache-2.0 minimal LLM codebase that pretrains and instruction-tunes a 64M-parameter model on one consumer GPU in roughly two hours
 - [nanochat](./karpathy-nanochat.md) — MIT-licensed single-GPU recipe that pretrains, midtrains, and instruction-tunes a small chat model end to end in one repository
 - [LitGPT](./litgpt.md) — Lightning AI's hackable library of 20+ LLM implementations with recipes to pretrain, fine-tune and deploy at scale
+- [LoongForge](./loongforge.md) — Baidu training framework for LLMs, VLMs, diffusion, and embodied models with configs for 40+ open models and large-scale runs
 - [LoRA for Diffusion (cloneofsimo)](./lora-diffusion.md) — An early, influential implementation of Low-Rank Adaptation for quickly fine-tuning Stable Diffusion, popularizing lightweight, composable diffusion adapters
 - [maestro](./maestro.md) — Roboflow's fine-tuning toolkit that packages config, data loading and training loops for Florence-2, PaliGemma 2 and Qwen2.5-VL
 - [mlx-tune](./mlx-tune.md) — Apple Silicon MLX fine-tuning toolkit for language, vision, audio, OCR, embedding, SFT, DPO, and GRPO workflows
