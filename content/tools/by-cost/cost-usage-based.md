@@ -92,6 +92,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Google Vertex AI](../serving-and-deployment/google-vertex-ai.md) | serving and deployment | deployment | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Groq](../model-layer/groq.md) | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | recommended |
 | [Hugging Face Inference Endpoints](../serving-and-deployment/hf-inference-endpoints.md) | serving and deployment | deployment, production-serving | usage-based | Yes | No | No | python, typescript | recommended |
+| [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | watching |
 | [Linkup](../data-ingestion/linkup.md) | data ingestion | web-scraping | usage-based | Yes | Yes | No | polyglot | solid-choice |
 | [Modal](../serving-and-deployment/modal.md) | serving and deployment | deployment, production-serving | usage-based | No | No | No | python | recommended |
 | [Nimble](../data-ingestion/nimbleway.md) | data ingestion | web-scraping | usage-based | No | No | No | polyglot | solid-choice |

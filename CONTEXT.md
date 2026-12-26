@@ -1,13 +1,13 @@
 # AI Arsenal — Dense Context Summary
 
-Generated: 2026-12-25T21:20:39.923Z | Entries: 1652 | Schema version: 1.0.0
+Generated: 2026-12-26T00:31:21.239Z | Entries: 1653 | Schema version: 1.0.0
 
 AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineering. It is designed for humans browsing GitHub, LLMs ingesting context, autonomous agents routing to files, and future UI/API consumers.
 
 ## Counts
 
 - Projects: 571
-- Tools: 358
+- Tools: 359
 - Papers: 194
 - Tips: 237
 - People: 25

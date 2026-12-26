@@ -1,18 +1,18 @@
 {
   "generated_at": "2026-12-25T21:20:45.348Z",
   "threshold_days": 180,
-  "total_entries": 1652,
-  "queue": 1005,
+  "total_entries": 1653,
+  "queue": 1006,
   "done": 647,
   "by_priority": {
     "p0": 30,
     "p1": 37,
     "p2": 0,
-    "p3": 938
+    "p3": 939
   },
   "by_status": {
     "(missing)": 30,
-    "draft": 975
+    "draft": 976
   },
   "entries": [
     {
@@ -7113,6 +7113,16 @@
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-13",
       "age_days": 12,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "kunavo",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/kunavo.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-16",
+      "age_days": 9,
       "stale": false
     },
     {

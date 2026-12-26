@@ -6,18 +6,18 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [architectures](./architectures/) | 29 entries | 2026-12-25 |
-| [benchmarks](./benchmarks/) | 112 entries | 2026-12-25 |
-| [build examples](./build-examples/) | 11 entries | 2026-12-25 |
-| [community](./community/) | 58 entries | 2026-12-25 |
-| [digests](./digests/) | 2 entries | 2026-12-25 |
-| [observability](./observability/) | 16 entries | 2026-12-25 |
-| [projects](./projects/) | 571 entries | 2026-12-25 |
-| [research](./research/) | 198 entries | 2026-12-25 |
-| [skills](./skills/) | 28 entries | 2026-12-25 |
-| [tips and tricks](./tips-and-tricks/) | 237 entries | 2026-12-25 |
-| [tools](./tools/) | 386 entries | 2026-12-25 |
-| [trending](./trending/) | 4 entries | 2026-12-25 |
+| [architectures](./architectures/) | 29 entries | 2026-12-26 |
+| [benchmarks](./benchmarks/) | 112 entries | 2026-12-26 |
+| [build examples](./build-examples/) | 11 entries | 2026-12-26 |
+| [community](./community/) | 58 entries | 2026-12-26 |
+| [digests](./digests/) | 2 entries | 2026-12-26 |
+| [observability](./observability/) | 16 entries | 2026-12-26 |
+| [projects](./projects/) | 571 entries | 2026-12-26 |
+| [research](./research/) | 198 entries | 2026-12-26 |
+| [skills](./skills/) | 28 entries | 2026-12-26 |
+| [tips and tricks](./tips-and-tricks/) | 237 entries | 2026-12-26 |
+| [tools](./tools/) | 387 entries | 2026-12-26 |
+| [trending](./trending/) | 4 entries | 2026-12-26 |
 
 ## Recently Added
 
@@ -48,7 +48,7 @@
 ## Browse All
 
 - [AI Arsenal Digest — 2026-07](./digests/2026-07/digest.md) — July 2026 digest: 15 new benchmark entries across all 7 categories, a formal Trending vertical (5 commits), and a rounded-out Skills curriculum with 4 learning paths and 8 guides.
-- [AI Arsenal Digest — 2026-12](./digests/2026-12/digest.md) — 2026-12 digest: 297 new entries this month — 2 tools on 2026-12-13 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 647 done / 1005 queued. Catalogue total 1652 entries.
+- [AI Arsenal Digest — 2026-12](./digests/2026-12/digest.md) — 2026-12 digest: 298 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 647 done / 1006 queued. Catalogue total 1653 entries.
 - [agent-squad](./projects/frameworks/2fastlabs-agent-squad.md) — Multi-agent framework that routes requests across specialised agents with per-agent model selection
 - [instructor](./projects/frameworks/567-labs-instructor.md) — Library that constrains LLM output to a Pydantic model, validating and retrying until it parses
 - [9router](./projects/inference-engines/9router.md) — Local OpenAI-compatible proxy that tiers provider calls and rewrites tool_result payloads before forwarding them upstream
@@ -749,6 +749,7 @@
 - [ktx](./projects/data-and-retrieval/ktx.md) — An executable context layer that ingests warehouse metadata and company docs, then serves approved metrics as read-only SQL to agents
 - [KubeAI](./tools/serving-and-deployment/kubeai.md) — Kubernetes operator for serving LLMs and embeddings: an OpenAI-compatible endpoint with autoscaling (scale-from-zero) over vLLM/Ollama backends
 - [Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations](./research/inference-and-efficiency/kumaraswamy-2026-mars-serving-search.md) — Searches cloud instance, serving framework, precision, tensor parallelism and engine settings together using a roofline surrogate corrected by small measured batches; it finds configurations within about 3% of the cheapest measured while measuring under 0.3% of candidates.
+- [Kunavo](./tools/serving-and-deployment/kunavo.md) — A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key
 - [Efficient Memory Management for Large Language Model Serving with PagedAttention](./research/inference-and-efficiency/kwon-2023-pagedattention.md) — Applied OS virtual-memory paging to the KV cache: non-contiguous fixed-size blocks eliminate the 60-80% memory waste of contiguous allocation, enabling 2-4x serving throughput — this is the vLLM paper, and paged KV caches are now universal
 - [Label Studio](./tools/data-ingestion/label-studio.md) — Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling
 - [MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](./research/architectures/lai-2026-minimax-sparse-attention-2.md) — Co-designs sparse attention with GPU constraints: shared-KV MQA main branch, low-precision index branch and a 2-layer lookahead; deployed in MiniMax-M4, it cuts per-token per-layer KV cache 4x and reaches 4.48x/8.00x MSA TFLOP/s in FP8 prefill/decoding.

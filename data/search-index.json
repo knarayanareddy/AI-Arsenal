@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-25T21:20:37.881Z",
+  "generated_at": "2026-12-26T00:34:27.963Z",
   "config": {
     "document": {
       "id": "id",
@@ -49,7 +49,7 @@
   "facets": {
     "types": {
       "project": 571,
-      "tool": 358,
+      "tool": 359,
       "paper": 194,
       "tip": 237,
       "person": 25,
@@ -67,10 +67,10 @@
       "routing": 40,
       "orchestration": 113,
       "structured-output": 69,
-      "llm": 509,
+      "llm": 510,
       "tool-use": 207,
       "efficiency": 136,
-      "streaming": 38,
+      "streaming": 39,
       "code-gen": 105,
       "pytorch": 39,
       "local": 110,
@@ -90,9 +90,9 @@
       "kubernetes": 19,
       "monitoring": 53,
       "community-favorite": 10,
-      "inference": 255,
+      "inference": 256,
       "training": 107,
-      "multimodal": 193,
+      "multimodal": 194,
       "fine-tuning": 105,
       "rlhf": 29,
       "data": 163,
@@ -176,7 +176,7 @@
       "retrieval-rag": 15
     },
     "maturity": {
-      "beta": 375,
+      "beta": 376,
       "production": 500,
       "experimental": 18,
       "alpha": 36
@@ -185,11 +185,11 @@
       "open-source": 726,
       "self-hostable": 24,
       "freemium": 113,
-      "usage-based": 51,
+      "usage-based": 52,
       "paid": 15
     },
     "status": {
-      "active": 1133,
+      "active": 1134,
       "archived": 24,
       "deprecated": 2,
       "watching": 23,
@@ -208,7 +208,7 @@
       "dx-and-tooling": 69,
       "orchestration": 79,
       "data-ingestion": 50,
-      "serving-and-deployment": 65,
+      "serving-and-deployment": 66,
       "evaluation-and-observability": 53,
       "architectures": 23,
       "retrieval-and-memory": 29,
@@ -235,8 +235,8 @@
     },
     "audience": {
       "research": 86,
-      "production": 291,
-      "prototype": 223,
+      "production": 292,
+      "prototype": 224,
       "practitioner": 33,
       "founder": 9,
       "enterprise": 5,
@@ -378,14 +378,14 @@
       "type": "digest",
       "name": "AI Arsenal Digest — 2026-12",
       "title": "AI Arsenal Digest — 2026-12",
-      "description": "2026-12 digest: 297 new entries this month — 2 tools on 2026-12-13 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 647 done / 1005 queued. Catalogue total 1652 entries.",
+      "description": "2026-12 digest: 298 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16 plus 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks); trending leader 9router; enrichment 647 done / 1006 queued. Catalogue total 1653 entries.",
       "tags": [
         "trending",
         "new-arrival"
       ],
       "path": "content/digests/2026-12/digest.md",
       "url": "content/digests/2026-12/digest",
-      "body": "TL;DR 2026 12 at a glance: 297 new entries this month: 2 tools on 2026 12 13 + 295 on 2026 12 25 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 647 entries done, 1005 still need work Catalogue total: 1652 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent rules books — trending 55/100 5. AgentScope — trending 55/100 Top Tools Orkas — MIT licensed desktop app where a Commander coordinates 16 b…"
+      "body": "TL;DR 2026 12 at a glance: 298 new entries this month: 2 tools dated 2026 12 13 + 1 dated 2026 12 16 + 295 on 2026 12 25 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 647 entries done, 1006 still need work Catalogue total: 1653 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent rules books — trending 55/100 5. AgentScope — trending 55/100 Top Tools Orkas — MIT licensed desktop app where a Co…"
     },
     {
       "id": "2fastlabs-agent-squad",
@@ -13527,6 +13527,26 @@
       "path": "content/research/inference-and-efficiency/kumaraswamy-2026-mars-serving-search.md",
       "url": "content/research/inference-and-efficiency/kumaraswamy-2026-mars-serving-search",
       "body": "Overview Deploying an LLM cheaply requires choosing a cloud instance, a serving framework, numerical precision, tensor parallel degree and many engine settings. Surrogate Guided Measured Search observes that the first four choices can change cost by up to 4x, while tuning engine settings on a fixed stack usually changes cost by only a few percent. It presents MARS (Model Acceleration and Recommendation Service), which searches those choices together rather than optimizing one engine on a pre selected stack. The arXiv record notes acceptance to the 5th Deployable AI Workshop (DAI) at AAAI 2027…"
+    },
+    {
+      "id": "kunavo",
+      "type": "tool",
+      "name": "Kunavo",
+      "title": "Kunavo",
+      "description": "A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key",
+      "tags": [
+        "llm",
+        "inference",
+        "multimodal",
+        "streaming"
+      ],
+      "maturity": "beta",
+      "cost_model": "usage-based",
+      "status": "active",
+      "phase": "serving-and-deployment",
+      "path": "content/tools/serving-and-deployment/kunavo.md",
+      "url": "content/tools/serving-and-deployment/kunavo",
+      "body": "Overview A chat client may load Kunavo's model list successfully and still send its first message to the wrong endpoint. The gateway serves several model families under a common API root. The application selects a protocol, a model ID and a key. Each choice affects a different part of the request. Why It's in the Arsenal Kunavo gives teams a way to separate costs while comparing clients against the same model. Give each client its own key, record the route it used and compare token counts for the same UTC interval. A desktop client may send an extra request to generate a conversation title. K…"
     },
     {
       "id": "kwon-2023-pagedattention",
