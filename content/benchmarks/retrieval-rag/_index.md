@@ -12,14 +12,14 @@
 
 - [BEIR](./beir.md)
 - [BRIGHT](./bright.md)
+- [CoIR](./coir.md)
 - [CRAG (Comprehensive RAG Benchmark)](./crag.md)
+- [FaithBench](./faithbench.md)
 - [FinanceBench](./financebench.md)
+- [FollowIR](./followir.md)
 - [FRAMES (Factuality, Retrieval, And reasoning MEasurement Set)](./frames.md)
 - [HELMET](./helmet.md)
-- [LOFT (Long-Context Frontiers)](./loft.md)
-- [LongBench v2](./longbench-v2.md)
-- [MS MARCO](./msmarco.md)
-- [MultiHop-RAG](./multihop-rag.md)
+- [HotpotQA](./hotpotqa.md)
 
 ## Most Popular
 
@@ -29,15 +29,26 @@ _No star-tracked entries yet._
 
 - [BEIR](./beir.md) — 
 - [BRIGHT](./bright.md) — 
+- [CoIR](./coir.md) — 
 - [CRAG (Comprehensive RAG Benchmark)](./crag.md) — 
+- [FaithBench](./faithbench.md) — 
 - [FinanceBench](./financebench.md) — 
+- [FollowIR](./followir.md) — 
 - [FRAMES (Factuality, Retrieval, And reasoning MEasurement Set)](./frames.md) — 
 - [HELMET](./helmet.md) — 
+- [HotpotQA](./hotpotqa.md) — 
+- [LoCoMo](./locomo.md) — 
 - [LOFT (Long-Context Frontiers)](./loft.md) — 
 - [LongBench v2](./longbench-v2.md) — 
+- [LongMemEval](./longmemeval.md) — 
+- [LoTTE](./lotte.md) — 
+- [MIRACL](./miracl.md) — 
 - [MS MARCO](./msmarco.md) — 
+- [mtRAG](./mtrag.md) — 
 - [MultiHop-RAG](./multihop-rag.md) — 
+- [MuSiQue](./musique.md) — 
 - [Natural Questions](./natural-questions.md) — 
+- [RAGBench](./ragbench.md) — 
 - [RAGTruth](./ragtruth.md) — 
 - [RGB](./rgb.md) — 
 - [RULER](./ruler.md) — 

@@ -33,16 +33,16 @@ Before selecting a data/retrieval component:
 
 ### Recently Added
 
-- [Basic Memory](./basic-memory.md)
-- [claude-mem](./claude-mem.md)
-- [Code-Graph-RAG](./code-graph-rag.md)
-- [Hindsight](./hindsight.md)
-- [LangMem](./langmem.md)
-- [MCP Memory Service](./mcp-memory-service.md)
-- [MemOS](./mem-os.md)
-- [OpenKB](./openkb.md)
-- [OpenViking](./openviking.md)
-- [Supermemory](./supermemory.md)
+- [Chonkie](./chonkie.md)
+- [Claude Context](./claude-context.md)
+- [EverOS](./everos.md)
+- [Kotaemon](./kotaemon.md)
+- [MemMachine](./memmachine.md)
+- [Mirabase](./mirabase.md)
+- [Morphic](./morphic.md)
+- [Quivr](./quivr.md)
+- [RAG-Anything](./rag-anything.md)
+- [ReMe](./reme.md)
 
 ### Most Popular
 
@@ -68,7 +68,9 @@ Before selecting a data/retrieval component:
 - [Basic Memory](./basic-memory.md) — Local-first Markdown knowledge base and MCP server that lets AI assistants remember and edit notes users can read
 - [butterbase](./butterbase.md) — A Postgres-backed backend-as-a-service with auth, storage, functions, an LLM gateway, and an MCP server for agents
 - [Chandra](./chandra-ocr.md) — Document OCR model from Datalab that renders pages to HTML, Markdown or JSON with layout, and runs locally on Hugging Face or against a vLLM server
+- [Chonkie](./chonkie.md) — Lightweight Python chunking library with multiple chunkers, refineries and integrations for RAG ingestion pipelines
 - [Chroma](./chroma.md) — Developer-focused vector database with a four-function core API, automatic embedding and indexing, and a hosted cloud tier
+- [Claude Context](./claude-context.md) — MCP semantic code-search plugin that indexes a codebase with AST chunks and hybrid BM25-plus-vector retrieval
 - [claude-mem](./claude-mem.md) — Coding-agent memory plugin that records sessions, compresses them, and recalls relevant context in later sessions
 - [cleanlab](./cleanlab.md) — Data-centric AI library that finds label errors, duplicates and outliers using your own trained model's predictions
 - [ClickHouse](./clickhouse-clickhouse.md) — Apache-2.0 columnar OLAP engine with vectorized execution, MergeTree storage, and sub-second scans over event and trace data
@@ -88,6 +90,7 @@ Before selecting a data/retrieval component:
 - [DuckDB](./duckdb.md) — In-process analytical SQL engine that queries Parquet and CSV files directly from the FROM clause
 - [EasyOCR](./easyocr.md) — Ready-to-use Python OCR package with 80-plus supported languages, a Gradio web demo, and a simple reader API
 - [DB-GPT](./eosphoros-ai-db-gpt.md) — Agentic data platform connecting LLMs to enterprise databases via text-to-SQL, RAG, and multi-agent roles
+- [EverOS](./everos.md) — Local-first Markdown memory layer for AI agents, with user profiles, episodes, skills and rebuildable SQLite/LanceDB indexes
 - [FastGPT](./fastgpt.md) — Knowledge-base and visual workflow platform for LLM apps with RAG retrieval, data processing and Flow orchestration
 - [feast](./feast-dev-feast.md) — Declarative feature definitions in a registry, materialized offline for training and materialized online for low-latency serving reads
 - [FinSight-AI](./finsight-ai.md) — A Spring Boot equity-research workspace with recoverable workflows, snapshot-bound reports, and hybrid pgvector retrieval
@@ -101,6 +104,7 @@ Before selecting a data/retrieval component:
 - [huggingface_hub](./huggingface-huggingface-hub.md) — Official Python client and CLI for the Hugging Face Hub, covering download, upload, cache management, and repo operations
 - [colpali](./illuin-tech-colpali.md) — Vision-language retrieval models that index document page images directly with one embedding per image patch instead of OCR text
 - [infinity](./infiniflow-infinity.md) — C++ database that runs dense, sparse, tensor, and full-text search plus relational filtering in a single engine over one table
+- [Kotaemon](./kotaemon.md) — Open-source RAG UI and framework for chat over documents, with local or hosted LLMs and modular pipelines
 - [ktx](./ktx.md) — An executable context layer that ingests warehouse metadata and company docs, then serves approved metrics as read-only SQL to agents
 - [LanceDB](./lancedb.md) — Embedded multimodal lakehouse on the Lance columnar format, with vector, full-text and SQL search in one engine
 - [LangExtract](./langextract.md) — Python library for grounded structured extraction from unstructured text with source spans and visualization
@@ -113,9 +117,12 @@ Before selecting a data/retrieval component:
 - [Marker](./marker.md) — Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode
 - [MCP Memory Service](./mcp-memory-service.md) — Self-hosted persistent memory service for AI agents with REST API, MCP, OAuth, CLI, and a dashboard
 - [MemOS](./mem-os.md) — Memory operating system for LLM and AI agents that unifies long-term memory storage, retrieval, management, and multimodal memory
+- [MemMachine](./memmachine.md) — Open-source long-term memory layer for agents with working, episodic and profile memory over graph and SQL storage
 - [MemoryOS](./memoryos.md) — EMNLP 2025 memory operating system for personalized agents with hierarchical storage and retrieval
 - [DiskANN](./microsoft-diskann.md) — Disk-based approximate-nearest-neighbour index with filtered search, built for vector collections larger than one machine's memory
 - [Milvus](./milvus.md) — Distributed vector database in Go and C++ with HNSW and DiskANN indexes plus a single-binary Lite mode
+- [Mirabase](./mirabase.md) — Open-source context system that compiles versioned files, searchable knowledge and agent memory into cited, token-budgeted context packs
+- [Morphic](./morphic.md) — Open-source AI answer engine with a generative UI, streamed cited answers and pluggable search and model providers
 - [NeMo Data Designer](./nemo-data-designer.md) — Toolkit for generating synthetic data from scratch or seed data with configurable schemas, constraints, and model providers
 - [hnswlib](./nmslib-hnswlib.md) — Header-only C++ HNSW implementation with Python bindings, tunable memory versus recall, and no server or daemon
 - [OCRmyPDF](./ocrmypdf.md) — A command-line tool that adds a searchable OCR text layer to scanned PDFs using Tesseract while preserving the original page images and metadata
@@ -135,8 +142,13 @@ Before selecting a data/retrieval component:
 - [Polars](./polars.md) — A fast, multi-threaded DataFrame library in Rust with a lazy query optimizer and Arrow memory model, a high-performance alternative to pandas for AI/ML data
 - [PyMuPDF](./pymupdf.md) — A high-performance Python library binding the MuPDF engine for fast text, image, and table extraction and manipulation of PDFs and other document formats
 - [Qdrant](./qdrant.md) — Rust vector database for high-performance similarity search with filtering and hybrid search
+- [Quivr](./quivr.md) — Open-source content-stream engine that ingests documents and images into searchable storage and triggers alerts on new matches
+- [RAG-Anything](./rag-anything.md) — All-in-one multimodal RAG framework built on LightRAG for parsing and querying text, images, tables and equations
 - [RAGFlow](./ragflow.md) — Open-source RAG engine combining document understanding, retrieval, and agent capabilities
 - [RAGLite](./raglite.md) — Python RAG toolkit using DuckDB or PostgreSQL with late chunking, late interaction, reranking, and query adapters
+- [ReMe](./reme.md) — Local-first memory kit for AI agents that stores evolving knowledge as Markdown with rebuildable indexes and a proactive runtime
+- [SAG](./sag.md) — SQL-based retrieval architecture that indexes events and entities and builds query-time hyperedges instead of a global GraphRAG index
+- [Scira](./scira.md) — Agentic research and answer engine that plans, retrieves and cites sources across 17 search modes and 28 tools
 - [Semble](./semble.md) — MinishLab's CPU code-search library for agents, returning relevant snippets through natural-language retrieval, CLI, MCP, or subagent integrations
 - [SentencePiece](./sentencepiece.md) — Google's unsupervised text tokenizer and detokenizer implementing BPE and unigram models directly on raw text, widely used to train tokenizers for LLMs and NMT
 - [SimpleMem](./simplemem.md) — Efficient lifelong memory framework for text and multimodal LLM agents
@@ -152,6 +164,7 @@ Before selecting a data/retrieval component:
 - [TrendRadar](./trendradar.md) — A self-hosted trend and news aggregator with AI filtering, translation, push delivery to chat platforms, and an MCP server
 - [UltraRAG](./ultrarag.md) — Low-code MCP framework for building, evaluating, and deploying complex RAG pipelines
 - [Unstructured](./unstructured.md) — Open-source document ETL for converting complex files into structured data for LLM pipelines
+- [Vane](./vane.md) — Self-hosted AI answering engine that combines SearxNG web search, cited answers, local or hosted LLMs and document uploads
 - [Vortex](./vortex.md) — Extensible columnar file format and compression framework in Rust, designed for fast random access and zero-copy reads of large analytical and ML datasets
 - [Weaviate](./weaviate.md) — Open-source vector database combining object storage, vector search, filtering, and hybrid retrieval
 - [WeKnora](./weknora.md) — Tencent open-source LLM knowledge platform for enterprise document understanding, hybrid retrieval, agents, and a maintained wiki

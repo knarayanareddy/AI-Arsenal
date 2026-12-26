@@ -1,15 +1,15 @@
 # AI Arsenal — Dense Context Summary
 
-Generated: 2026-12-25T21:20:39.923Z | Entries: 1652 | Schema version: 1.0.0
+Generated: 2026-12-26T18:43:22.686Z | Entries: 2152 | Schema version: 1.0.0
 
 AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineering. It is designed for humans browsing GitHub, LLMs ingesting context, autonomous agents routing to files, and future UI/API consumers.
 
 ## Counts
 
-- Projects: 571
-- Tools: 358
-- Papers: 194
-- Tips: 237
+- Projects: 671
+- Tools: 458
+- Papers: 294
+- Tips: 337
 - People: 25
 - Digests: 2
 - Guides: 60
@@ -17,7 +17,7 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - Architectures: 29
 - Observability: 16
 - Community: 33
-- Benchmarks: 112
+- Benchmarks: 212
 - Trending: 4
 
 ## Navigation
@@ -128,8 +128,8 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - agentgateway — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
 - Amazon Bedrock AgentCore Gateway — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
 - Anyscale — Managed platform from the creators of Ray for running distributed AI workloads — training, batch inference, and serving — on autoscaling Ray clusters
+- Apache APISIX AI Gateway — Apache-2.0 API gateway with AI plugins for multi-provider proxying, token limits, prompt controls and observability
 - AWS Bedrock — AWS managed service for accessing foundation models and building generative AI apps
-- AxonHub — Go-based LLM gateway translating provider schemas, failing over automatically and metering spend per key
 
 ### evaluation
 - Agentic Security — Open-source scanner and fuzzer that probes LLM endpoints with multimodal, multi-step jailbreak and reinforcement-learning attack suites
@@ -140,17 +140,17 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 
 ### fine-tuning
 - Axolotl — Configuration-driven fine-tuning framework for many open-weight LLM families
+- bitsandbytes — PyTorch library for 8-bit optimizers, LLM.int8(), and 4-bit QLoRA quantization for inference and training
 - DeepSpeed — Microsoft's distributed-training library: ZeRO sharding, offloading, and pipeline parallelism for training beyond single-GPU memory
 - Hugging Face Accelerate — Thin PyTorch wrapper that runs an existing training loop on CPU, TPU, or single and multi-GPU with fp8, fp16 and bf16 mixed precision
 - Liger Kernel — Fused Triton kernels for LLM training (RMSNorm, RoPE, SwiGLU, fused cross-entropy) that cut memory and raise throughput as near drop-in layer replacements
-- LLaMA-Factory — Unified fine-tuning framework and UI for many LLMs and training methods
 
 ### memory-management
 - Codebase Memory MCP — MCP server that indexes codebases into a persistent knowledge graph for fast agent code intelligence
 - Graphify — Agent skill and CLI that maps a codebase into a queryable knowledge graph instead of a vector index
+- Honcho — Open-source memory layer that models users, agents and sessions through background reasoning and a context API
 - Letta — Stateful agent runtime that gives agents persistent memory and identity, distributed today as a letta-code CLI, App Server and SDK
 - Mem0 — Memory layer for agents using add-only fact extraction with entity linking and fused multi-signal retrieval
-- Memoriq — Private AI memory layer that learns from your conversations and documents
 
 ### model-registry
 - awesome-opensource-ai — Opinionated index of genuinely open-source AI models, serving engines, RAG frameworks and MLOps tooling
@@ -162,23 +162,23 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 ### monitoring
 - AgentOps — Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
 - Arize AX — Managed agent observability and evaluation platform with issue detection, experiments and managed agents
+- Bito — AI code review platform plus an AI model router for coding agents, with codebase context and spend analytics
+- Cekura — Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring
 - Check Point AI Agent Security (Lakera Guard) — Runtime guardrails and agent risk assessment for prompt attacks, data leakage and off-policy tool behavior
-- Cloudflare AI Gateway — Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic
-- Conan — Live HUD for monitoring and interacting with AI agent sessions on macOS
 
 ### orchestration
+- Activepieces — Open-source workspace for AI agents, flows, tables, chat and MCP tools with 770+ app integrations
 - ADK for Go (Agent Development Kit) — Google's code-first Go toolkit for building, evaluating and deploying multi-agent systems
 - ADK for Java (Agent Development Kit) — Google's code-first Java toolkit for multi-agent systems on the JVM, with typed tools and tracing
+- Agency Swarm — Open-source Python framework for multi-agent orchestration built on the OpenAI Agents SDK and Responses API
 - agenticSeek — Fully local autonomous AI agent alternative to proprietary platforms, combining local LLMs, headless web browsing, and code execution without external API depe…
-- Agents-Anywhere — Cross-device workbench for driving and monitoring agents on remote machines over ACP
-- Agno — Python SDK plus AgentOS runtime for building, serving and operating self-hosted agent platforms
 
 ### production-serving
 - agentgateway — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
 - Amazon Bedrock AgentCore Gateway — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
+- Anthropic API — First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching
 - Anyscale — Managed platform from the creators of Ray for running distributed AI workloads — training, batch inference, and serving — on autoscaling Ray clusters
-- Baseten — Managed platform to deploy and autoscale ML/LLM models in production, built on the open-source Truss packaging format with scale-to-zero
-- BentoML — A framework for packaging, deploying, and scaling AI model services
+- Apache APISIX AI Gateway — Apache-2.0 API gateway with AI plugins for multi-provider proxying, token limits, prompt controls and observability
 
 ### prompt-management
 - AdalFlow — PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted
@@ -188,11 +188,11 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - LangSmith Hub — LangSmith prompt and dataset workflows for LangChain and LangGraph applications
 
 ### prototyping
+- Activepieces — Open-source workspace for AI agents, flows, tables, chat and MCP tools with 770+ app integrations
 - AdalFlow — PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted
+- Agency Swarm — Open-source Python framework for multi-agent orchestration built on the OpenAI Agents SDK and Responses API
 - Agent Skills (Addy Osmani) — Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents
 - AI Engineering From Scratch — Dependency-light implementations of transformers, agent loops, RAG and MCP servers written to be read and run
-- Aider — Terminal pair-programming tool that maps your codebase, edits files in place and auto-commits each change so you can diff and undo with git
-- Amp — Agentic coding tool with terminal, editor, mobile apps and remote Orbs for long-running tasks
 
 ### security-and-guardrails
 - Agent Browser Shield — Secure AI web browsing by cleaning content and masking PII during agent runs
@@ -202,18 +202,18 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - Amazon Bedrock AgentCore Gateway — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
 
 ### structured-output
+- Anthropic API — First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching
 - BAML — DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output
 - Basedash — AI-native platform for generating dashboards, reports, and insights from natural-language queries
 - Claude Artifact Player — Interact with and manage AI-generated artifacts from Claude and similar models
 - DB-GPT — Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving
-- Extend — Document AI API for parsing, extracting and classifying PDFs and other business documents
 
 ### tracing
 - AgentOps — Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
 - Arize AX — Managed agent observability and evaluation platform with issue detection, experiments and managed agents
 - Conan — Live HUD for monitoring and interacting with AI agent sessions on macOS
 - Datadog LLM Observability — Datadog module for tracing, monitoring and evaluating LLM and agent calls beside infrastructure telemetry
-- Judgment — Monitoring and evaluation platform for long-horizon agents with trace search and offline testing
+- HoneyHive — Agent observability platform with OpenTelemetry tracing, online and offline evals, prompt management, and datasets
 
 ### vector-search
 - Cloudflare AI Search — Managed search and retrieval service that ingests websites and D1 data for AI agents and apps
@@ -355,15 +355,15 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 ## Benchmark Catalog
 
 - AgencyBench
+- Agent Security Bench (ASB)
 - Agent-SafetyBench
 - AgentBench
 - AgentDojo
 - AgentHarm
+- AgentJudgeBench
+- AgentWorld
+- AGIEval
 - Aider Polyglot Coding Benchmark
-- AlpacaEval 2.0 (Length-Controlled)
-- AppWorld
-- ARC-AGI (Abstraction and Reasoning Corpus)
-- ARC-AGI-2
 
 ## Trending Signals
 
@@ -383,26 +383,26 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 
 ## Must-Read Papers
 
+- Optimizing Agentic Workflows using Meta-tools — Agent Workflow Optimization mines recurring tool-call sequences from traces and compiles them into deterministic composite meta-tools, cutting LLM calls by up to 11.9% and raising task success by up to 4.2 percentage points in the reported tests.
+- HLA: Hadamard Linear Attention — Moves the nonlinearity of linear attention after query-key similarity, giving a higher-degree rational approximation to softmax without tensor reshaping; tested on a large video diffusion transformer.
+- Atlas: Multi-Scale Attention Improves Long Context Image Modeling — Atlas uses multi-scale attention with O(log N) image scales and bidirectional cross-scale communication; at 1024px on high-res ImageNet-100 it reaches 91.04% while running 4.3x faster than ConvNeXt-B.
+- Agent-ToM: Learning to Monitor Autonomous LLM Agents via Theory-of-Mind Reasoning — Agent-ToM monitors autonomous agents by inferring beliefs, intent hypotheses and deviations from task-consistent behaviour, using a two-call Reason-Verify-Refine pipeline and a persistent guardrail memory.
 - GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints — Introduced grouped-query attention — sharing each key/value head across a group of query heads — cutting KV-cache memory several-fold with near-zero quality loss; now the default attention configuration in almost every open LLM
 - Flamingo: a Visual Language Model for Few-Shot Learning — Bridged a frozen vision encoder and a frozen LLM with trainable cross-attention (Perceiver Resampler + gated cross-attention), enabling few-shot vision-language tasks from interleaved image-text prompts — the template most modern VLMs follow.
+- RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory — RepeatMem precomputes query-independent key-to-session access paths for agent memory, then compiles each query into a Boolean selection program to improve scope-complete retrieval without full-scan cost.
 - Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection — Trains an LM to emit reflection tokens deciding when to retrieve and whether retrieved passages support its output — making retrieval adaptive and self-critiqued instead of always-on, and improving factuality over standard RAG
 - K9-Bench: Evaluating Multimodal LLMs on Canine-Centric Videos — A 5,000-pair question set over 907 home dog videos, built to test long-horizon reasoning about canine actions and interactions.
 - Constitutional AI: Harmlessness from AI Feedback — Trained a harmless assistant using AI self-critique and AI-judged preferences instead of human harm labels -- consider RLAIF when human labeling of harmful content is a bottleneck, though no reference code exists to reproduce it directly
-- Proving and Improving the Platonic Representation Hypothesis with JEPAs — Turns the Platonic Representation Hypothesis into a theorem for JEPAs trained on good views of one scene, then shows next-token prediction behaves like a JEPA with bad views and is 42x less sample-efficient for alignment.
-- AGC-Bench: Measuring Artificial General Creativity — An 78-dataset creativity benchmark paired with AGC-Judge, an open-weight judge calibrated to remove leniency bias.
-- Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation — Introduces AFTER, a 382-task benchmark for testing whether procedural skills learned by agents transfer across tasks, roles, and model backbones.
-- Graph of Thoughts: Solving Elaborate Problems with Large Language Models — Generalizes chain- and tree-of-thought by modeling reasoning as an arbitrary graph, where thoughts can be aggregated, refined, and looped -- enabling operations like merging partial solutions that a tree cannot express
-- Improving Language Models by Retrieving from Trillions of Tokens — RETRO augments a Transformer with chunk-level retrieval from a trillions-of-tokens database via cross-attention, letting a small model match much larger ones -- retrieval as a way to move knowledge out of parameters and into an index
 
 ## High-Impact Tips
 
+- Add a Dry-Run Mode to Agent Write Tools
 - Add A Max Step Budget To Every Agent Loop
 - Keep the Smallest Failing Prompt for Every Recurring Issue
 - Add an Eval Harness Before Refactoring Prompts or Retrieval Logic
 - Add Hybrid Search for Exact-Match Terms
 - Add Explicit Timeout, Retry, and Fallback Behavior to Every Provider Call
+- Add Unanswerable Cases to Eval Sets
 - Alarm on Agent Sessions That Never Reach a Terminal State
 - Alarm on Empty and Unparseable Responses
 - Allowlist Tools Per Agent Role
-- Benchmark With Production-Shaped Inputs, Not Synthetic Toy Prompts
-- Benchmark Using Real Production Context Lengths, Not Short Toy Prompts

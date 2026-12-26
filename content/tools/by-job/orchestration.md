@@ -109,9 +109,11 @@ This table is exhaustive for tools tagged with job = orchestration.
 
 | Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|
+| [Activepieces](../orchestration/activepieces.md) | orchestration | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [ADK for Go (Agent Development Kit)](../orchestration/adk-go.md) | orchestration | open-source | Yes | Yes | Yes | go | recommended |
 | [ADK for Java (Agent Development Kit)](../orchestration/adk-java.md) | orchestration | open-source | Yes | Yes | Yes | java | recommended |
 | [Google ADK (Agent Development Kit)](../orchestration/adk-python.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| [Agency Swarm](../orchestration/agency-swarm.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [agenticSeek](../orchestration/agenticseek-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | watching |
 | [Agents-Anywhere](../orchestration/agents-anywhere.md) | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
 | [Agno](../orchestration/agno.md) | orchestration | open-source | Yes | Yes | Yes | python | watching |
@@ -122,21 +124,30 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [any-agent](../orchestration/any-agent.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [any-llm](../orchestration/any-llm.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [AnythingLLM](../orchestration/anything-llm-tool.md) | orchestration | open-source | Yes | Yes | Yes | typescript | best-in-class |
+| [Apache APISIX AI Gateway](../serving-and-deployment/apache-apisix-ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | polyglot | solid-choice |
 | [Arcade](../orchestration/arcade-ai.md) | orchestration | freemium | Yes | Yes | No | python, typescript | solid-choice |
 | [Atomic Agent](../orchestration/atomic-agent-tool.md) | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [AutoGPT](../orchestration/autogpt-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
+| [Microsoft Foundry Agent Service](../orchestration/azure-ai-foundry-agent-service.md) | orchestration | usage-based | No | No | No | polyglot | solid-choice |
+| [Beam AI](../orchestration/beam-ai.md) | orchestration | freemium | Yes | Yes | No | typescript | solid-choice |
+| [Beam](../serving-and-deployment/beam-cloud.md) | serving and deployment | usage-based | No | Yes | No | python, typescript | solid-choice |
 | [BeeAI Framework](../orchestration/beeai-framework.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | recommended |
+| [Camunda](../orchestration/camunda.md) | orchestration | freemium | Yes | Yes | No | java | solid-choice |
 | [ClearML](../model-layer/clearml.md) | model layer | freemium | Yes | Yes | Yes | python | solid-choice |
+| [Cloudflare Workflows](../orchestration/cloudflare-workflows.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [Cloudskill](../orchestration/cloudskill.md) | orchestration | paid | No | No | No | python | watching |
 | [commonly](../orchestration/commonly.md) | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
 | [Composio](../orchestration/composio.md) | orchestration | freemium | Yes | No | Yes | python, typescript | watching |
 | [CopilotKit](../dx-and-tooling/copilotkit-tool.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | best-in-class |
 | [Corsair](../dx-and-tooling/corsair.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
+| [Coze](../orchestration/coze.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [Dagster](../orchestration/dagster.md) | orchestration | freemium | Yes | Yes | Yes | python | recommended |
 | [DB-GPT](../orchestration/db-gpt.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| [DBOS](../orchestration/dbos.md) | orchestration | open-source | Yes | Yes | Yes | polyglot | solid-choice |
 | [DocETL](../data-ingestion/docetl.md) | data ingestion | usage-based | Yes | Yes | Yes | python | watching |
 | [DocsGPT](../orchestration/docsgpt.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Dropstone 3](../dx-and-tooling/dropstone-3.md) | dx and tooling | freemium | Yes | No | No | typescript | watching |
+| [dstack](../serving-and-deployment/dstack.md) | serving and deployment | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Dust](../orchestration/dust.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [E2B](../orchestration/e2b.md) | orchestration | usage-based | Yes | Yes | Yes | typescript, python, go | recommended |
 | [Empromptu AI](../orchestration/empromptu-ai.md) | orchestration | freemium | Yes | No | No | python | watching |
@@ -147,32 +158,44 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [Goose](../dx-and-tooling/goose.md) | dx and tooling | open-source | Yes | Yes | Yes | rust | recommended |
 | [gptme](../dx-and-tooling/gptme.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
 | [Great Expectations (GX Core)](../data-ingestion/great-expectations.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| [Gumloop](../orchestration/gumloop.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [Harness SDK](../orchestration/harness-sdk.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | recommended |
 | [Hatchet](../orchestration/hatchet.md) | orchestration | freemium | Yes | Yes | Yes | go, python, typescript | solid-choice |
 | [Haystack](../orchestration/haystack-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | best-in-class |
+| [Higress AI Gateway](../serving-and-deployment/higress-ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | polyglot | solid-choice |
+| [Honcho](../orchestration/honcho.md) | orchestration | freemium | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Inngest](../orchestration/inngest.md) | orchestration | freemium | Yes | Yes | No | typescript, python, go | solid-choice |
 | [Kimi K2.5](../model-layer/kimi-k2-5.md) | model layer | freemium | Yes | No | No | python | watching |
 | [KiroCrew](../dx-and-tooling/kirocrew.md) | dx and tooling | open-source | Yes | Yes | Yes | python | watching |
+| [Kong AI Gateway](../serving-and-deployment/kong-ai-gateway.md) | serving and deployment | paid | No | Yes | No | polyglot | solid-choice |
 | [Koog](../orchestration/koog.md) | orchestration | open-source | Yes | Yes | Yes | kotlin | recommended |
+| [KrakenD AI Gateway](../serving-and-deployment/krakend-ai-gateway.md) | serving and deployment | paid | No | Yes | No | go | solid-choice |
 | [LangChain](../orchestration/langchain-tool.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
 | [Langflow](../orchestration/langflow.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [LangGraph](../orchestration/langgraph-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | best-in-class |
 | [Langroid](../orchestration/langroid.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| [Lindy](../orchestration/lindy.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [LlamaIndex](../orchestration/llama-index.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
+| [Make](../orchestration/make.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [Manus](../orchestration/manus.md) | orchestration | paid | No | No | No | python | watching |
+| [Marvin](../model-layer/marvin.md) | model layer | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Mastra](../orchestration/mastra-tool.md) | orchestration | open-source | Yes | Yes | Yes | typescript | recommended |
 | [MCP Context Forge](../serving-and-deployment/mcp-context-forge.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [mcp-toolbox](../orchestration/mcp-toolbox.md) | orchestration | open-source | Yes | Yes | Yes | go | recommended |
 | [mcp-use](../dx-and-tooling/mcp-use.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | solid-choice |
+| [Memori](../orchestration/memori.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Metaflow](../orchestration/metaflow-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | best-in-class |
+| [Microsoft Copilot Studio](../orchestration/microsoft-copilot-studio.md) | orchestration | usage-based | No | No | No | polyglot | solid-choice |
 | [Mirascope](../orchestration/mirascope.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [n8n](../orchestration/n8n.md) | orchestration | self-hostable | Yes | Yes | Yes | typescript | recommended |
 | [Neuron AI](../orchestration/neuron-ai.md) | orchestration | open-source | Yes | Yes | Yes | php | recommended |
 | [Nod](../orchestration/nod.md) | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
+| [Not Diamond](../serving-and-deployment/not-diamond.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
 | [Obot](../serving-and-deployment/obot.md) | serving and deployment | freemium | Yes | Yes | Yes | go | solid-choice |
 | [Omnigent](../orchestration/omnigent-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [Open-SWE](../orchestration/open-swe.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [OpenAgents](../orchestration/openagents.md) | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
+| [OpenAI Agents API](../orchestration/openai-agents-api.md) | orchestration | usage-based | No | No | No | python, typescript | watching |
 | [openai-agents-python](../orchestration/openai-agents-python.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [optillm](../serving-and-deployment/optillm.md) | serving and deployment | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Orca](../dx-and-tooling/orca.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |
@@ -184,21 +207,34 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [Prefect](../orchestration/prefect.md) | orchestration | freemium | Yes | Yes | Yes | python | recommended |
 | [Prompt flow (Microsoft)](../orchestration/promptflow.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Pydantic AI](../orchestration/pydantic-ai-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| [Qovery](../serving-and-deployment/qovery.md) | serving and deployment | freemium | Yes | No | No | polyglot | solid-choice |
 | [Qursor](../dx-and-tooling/qursor.md) | dx and tooling | freemium | Yes | No | No | typescript | watching |
 | [Ray](../serving-and-deployment/ray.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [REEF](../orchestration/reef.md) | orchestration | open-source | Yes | Yes | Yes | python | watching |
+| [Relevance AI](../orchestration/relevance-ai.md) | orchestration | paid | No | No | No | typescript | solid-choice |
+| [Requesty](../serving-and-deployment/requesty.md) | serving and deployment | usage-based | Yes | No | No | polyglot | solid-choice |
+| [Restate](../orchestration/restate.md) | orchestration | freemium | Yes | Yes | No | rust, typescript, java | solid-choice |
+| [Retool Agents](../orchestration/retool-agents.md) | orchestration | usage-based | Yes | Yes | No | typescript | solid-choice |
 | [rowboat](../orchestration/rowboat.md) | orchestration | open-source | Yes | Yes | Yes | typescript | recommended |
 | [RubyLLM](../orchestration/ruby-llm.md) | orchestration | open-source | Yes | Yes | Yes | ruby | recommended |
+| [Salesforce Agentforce](../orchestration/salesforce-agentforce.md) | orchestration | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Scalekit AgentKit](../orchestration/scalekit.md) | orchestration | freemium | Yes | Yes | No | python, typescript | solid-choice |
 | [SeaTicket](../orchestration/seaticket.md) | orchestration | freemium | Yes | No | No | python | watching |
 | [serviette](../orchestration/serviette.md) | orchestration | open-source | Yes | Yes | Yes | python, rust | recommended |
+| [Sim](../orchestration/sim.md) | orchestration | freemium | Yes | Yes | Yes | typescript | solid-choice |
+| [Stack AI](../orchestration/stack-ai.md) | orchestration | freemium | Yes | Yes | No | typescript | solid-choice |
 | [Strands Agents SDK](../orchestration/strands-agents.md) | orchestration | open-source | Yes | Yes | Yes | python | watching |
 | [Temporal](../orchestration/temporal.md) | orchestration | self-hostable | Yes | Yes | Yes | go, polyglot | recommended |
+| [Tray.ai](../orchestration/tray-ai.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [Trigger.dev](../orchestration/trigger-dev.md) | orchestration | freemium | Yes | Yes | Yes | typescript, python | solid-choice |
 | [txtai](../orchestration/txtai-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
+| [Tyk AI Gateway](../serving-and-deployment/tyk-ai-gateway.md) | serving and deployment | freemium | Yes | Yes | Yes | go | solid-choice |
 | [Vercel AI Gateway](../serving-and-deployment/vercel-ai-gateway.md) | serving and deployment | usage-based | Yes | No | No | typescript | solid-choice |
+| [Vercel Workflows](../orchestration/vercel-workflows.md) | orchestration | usage-based | Yes | No | No | typescript, python | solid-choice |
+| [Vertex AI Agent Engine](../orchestration/vertex-ai-agent-engine.md) | orchestration | usage-based | Yes | No | No | polyglot | solid-choice |
 | [VoltAgent](../orchestration/voltagent.md) | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Warp](../dx-and-tooling/warp.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
+| [IBM watsonx Orchestrate](../orchestration/watsonx-orchestrate.md) | orchestration | paid | No | No | No | polyglot | solid-choice |
 | [Windmill](../orchestration/windmill.md) | orchestration | freemium | Yes | Yes | Yes | python, typescript, go | solid-choice |
 | [Zapier MCP](../orchestration/zapier-mcp.md) | orchestration | freemium | Yes | No | No | polyglot | solid-choice |
 | [ZenML](../orchestration/zenml.md) | orchestration | freemium | Yes | Yes | Yes | python | recommended |

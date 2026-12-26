@@ -33,16 +33,16 @@ Before selecting an inference engine:
 
 ### Recently Added
 
-- [Basalt](./basalt.md)
-- [Inferrax](./inferrax.md)
-- [LLM Compressor](./llm-compressor.md)
-- [NVIDIA Model Optimizer (ModelOpt)](./model-optimizer.md)
-- [oMLX](./omlx.md)
-- [Otari](./otari.md)
-- [Surogate Engine](./surogate.md)
-- [9router](./9router.md)
-- [airllm](./airllm.md)
-- [tvm](./apache-tvm.md)
+- [DeepInfer](./deepinfer.md)
+- [ExecuTorch](./executorch.md)
+- [ik_llama.cpp](./ik-llama-cpp.md)
+- [IREE](./iree.md)
+- [KoboldCpp](./koboldcpp.md)
+- [LiteRT](./litert.md)
+- [NIXL (NVIDIA Inference Xfer Library)](./nixl.md)
+- [OGX (Open GenAI Stack)](./ogx.md)
+- [Sonar](./sonar-engine.md)
+- [TabbyAPI](./tabbyapi.md)
 
 ### Most Popular
 
@@ -68,7 +68,9 @@ Before selecting an inference engine:
 - [candle-vllm](./candle-vllm.md) — Rust LLM serving engine on Hugging Face's candle, with an OpenAI-compatible API, Web UI, PagedAttention, continuous batching and TurboQuant KV compression
 - [Handy](./cjpais-handy.md) — MIT-licensed Rust desktop app for fully offline Whisper-family speech-to-text, built as a Tauri v2 native client
 - [flash-attention](./dao-ailab-flash-attention.md) — BSD-3-Clause exact-attention kernels that avoid materializing the attention matrix, cutting memory and speeding up sequence length
+- [DeepInfer](./deepinfer.md) — DeepSeek's open-source inference framework for DeepSeek-V4.1-Flash, focused on offline large-scale serving on NVIDIA SM100 and Ascend 950
 - [NVIDIA Dynamo](./dynamo.md) — Datacenter-scale distributed inference serving framework for large language and multimodal models
+- [ExecuTorch](./executorch.md) — PyTorch-native export path and runtime for on-device AI across phones, laptops, embedded devices, and microcontrollers
 - [ExLlamaV2](./exllamav2.md) — Archived consumer-GPU inference library behind the EXL2 quantisation format — superseded by ExLlamaV3; read it for the design, serve with TabbyAPI
 - [exo (exo-explore)](./exo.md) — Clusters your everyday devices — phones, laptops, desktops — into one inference pool, sharding a model too big for any single machine
 - [faster-whisper](./faster-whisper.md) — Whisper reimplemented on CTranslate2 — up to 4x faster transcription than openai/whisper at equal accuracy, with int8 quantization for CPU and modest GPUs
@@ -81,9 +83,13 @@ Before selecting an inference engine:
 - [GPTCache](./gptcache.md) — A semantic cache for LLM applications that stores past query embeddings and responses to serve similar future queries from cache, cutting API cost and latency
 - [Hugging Face Optimum](./hf-optimum.md) — Hugging Face's extension of Transformers that accelerates training and inference on specialized hardware via ONNX Runtime, TensorRT, OpenVINO
 - [transformers.js](./huggingface-transformers-js.md) — Runs Transformer models in browsers and Node with ONNX Runtime Web, WebGPU, and WASM backends
+- [ik_llama.cpp](./ik-llama-cpp.md) — llama.cpp fork with extra quantization formats, CPU-focused kernels, and serving features that diverged from upstream in 2024
 - [Inferrax](./inferrax.md) — Independent Rust and Metal LLM inference engine for Apple Silicon that hosts large MoE models with bounded selective residency
+- [IREE](./iree.md) — MLIR-based compiler and runtime that lowers ML models to a portable IR for CPUs, GPUs, and edge accelerators
+- [KoboldCpp](./koboldcpp.md) — Single-file GGUF runner with a bundled web UI, local API, and CPU, CUDA, Vulkan, Metal, and ROCm backends
 - [KTransformers](./ktransformers.md) — CPU/GPU heterogeneous inference for giant MoE models — experts on CPU with AMX kernels, attention on GPU, running DeepSeek-class models on desktops
 - [LightLLM](./lightllm.md) — A lightweight, pure-Python LLM inference and serving framework emphasizing scalability and high throughput via token-level scheduling and efficient attention
+- [LiteRT](./litert.md) — Google's on-device runtime, successor to TensorFlow Lite, for optimized ML and generative AI inference on edge hardware
 - [LitServe](./litserve.md) — Lightning-built serving engine for AI models on top of FastAPI, adding batching, streaming, GPU autoscaling, and multi-model workers with minimal code
 - [llama.cpp](./llama-cpp.md) — C/C++ inference engine for GGUF models on CPUs, consumer GPUs and Apple silicon, with a unified `llama` CLI and OpenAI-compatible server
 - [Llamafile](./llamafile.md) — Single-file LLM distribution: llama.cpp plus Cosmopolitan Libc in one executable that runs uninstalled on Windows, macOS, Linux and BSD
@@ -97,10 +103,12 @@ Before selecting an inference engine:
 - [MLC LLM](./mlc-llm.md) — ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops
 - [mllm](./mllm.md) — C++ multimodal LLM runtime for mobile and edge devices with vision and inference benchmarks
 - [NVIDIA Model Optimizer (ModelOpt)](./model-optimizer.md) — NVIDIA library for quantization, pruning, distillation, NAS, speculative decoding, and sparsity across PyTorch, ONNX, and Hugging Face models
+- [NIXL (NVIDIA Inference Xfer Library)](./nixl.md) — Point-to-point transfer library for disaggregated inference that moves KV cache and tensors across CPU, GPU, storage, and network backends
 - [Nunchaku (SVDQuant)](./nunchaku.md) — An inference engine implementing SVDQuant 4-bit quantization for diffusion transformers, absorbing outliers via low-rank components to run big image models on
 - [DALI](./nvidia-dali.md) — GPU-accelerated data loading and augmentation library whose operator graph and execution engine keep accelerators busy during training and inference
 - [TensorRT](./nvidia-tensorrt.md) — NVIDIA inference SDK that fuses and specialises a framework graph into an optimised engine plan for one GPU
 - [TransformerEngine](./nvidia-transformerengine.md) — NVIDIA library of fused transformer primitives with FP8 and FP4 GEMM paths, low-precision attention, and framework plugin integration
+- [OGX (Open GenAI Stack)](./ogx.md) — Open-source agentic API server, formerly Llama Stack, with OpenAI, Anthropic, and Google GenAI-compatible endpoints and pluggable model providers
 - [Ollama](./ollama.md) — Local runtime for downloading, running, and serving open-weight models on developer machines
 - [oMLX](./omlx.md) — LLM inference server for Apple Silicon with continuous batching, tiered KV caching, and a macOS menu-bar app
 - [onnx](./onnx-onnx.md) — Versioned serialization format and operator schema for ML graphs, plus checker and shape-inference tooling
@@ -116,15 +124,20 @@ Before selecting an inference engine:
 - [Shimmy](./shimmy.md) — A pure-Rust, OpenAI-API-compatible local inference server that is GGUF-native, supports WebGPU, and avoids Python or llama.cpp dependencies
 - [Superlinked Inference Engine](./sie.md) — Superlinked open-source inference server and production cluster for serving the model mix used by agent applications
 - [silero-vad](./snakers4-silero-vad.md) — Small CPU-fast voice-activity detector that gates streaming ASR and realtime voice interfaces
+- [Sonar](./sonar-engine.md) — Hugging Face-compatible inference engine, formerly Aphrodite Engine, with paged KV cache, continuous batching, and broad quantization support
 - [vLLM Speculators](./speculators.md) — Unified library for building, evaluating, and storing speculative-decoding algorithms for LLM inference
 - [SpeechRecognition (Python)](./speechrecognition.md) — A long-standing Python library offering one simple API over many speech-to-text engines and APIs, both offline and online, including Whisper, Vosk
 - [Surogate Engine](./surogate.md) — Native C++/CUDA toolkit that combines LLM fine-tuning and serving with GGUF, FP4, BF16, and FP8 support
+- [TabbyAPI](./tabbyapi.md) — FastAPI server for ExLlamaV3 models with an OpenAI-compatible API, paged-attention batching, and a rolling release cadence
 - [TensorRT-LLM](./tensorrt-llm.md) — NVIDIA's open-source LLM inference library with hand-tuned kernels, in-flight batching and FP8/FP4 quantization for peak GPU throughput
 - [Text Generation Inference](./text-generation-inference.md) — Hugging Face's Rust-and-Python LLM server, now archived after entering maintenance mode in December 2025
 - [text-generation-webui (oobabooga)](./text-generation-webui.md) — The Gradio-based local LLM workbench — multiple loader backends, deep sampling control, character/instruct modes, extensions, and an OpenAI-compatible API
 - [vLLM](./vllm.md) — High-throughput inference and serving engine for LLMs with batching and OpenAI-compatible APIs
 - [vLLM-MLX](./vllm-mlx.md) — MLX-backed OpenAI- and Anthropic-compatible local inference server for Apple Silicon with batching, vision, and MCP tool calling
 - [vLLM-Omni](./vllm-omni.md) — Framework for efficient inference with omni-modality models across text, vision, audio, and generation pipelines
+- [vLLM Production Stack](./vllm-production-stack.md) — Reference Kubernetes deployment stack for vLLM with a KV-cache-aware router, LMCache offloading, Prometheus/Grafana metrics, and Helm charts
 - [Vosk](./vosk-api.md) — An offline speech-recognition API with small, portable Kaldi-based models and bindings for Python, Java, C#, Node, and mobile, supporting 20+ languages
+- [WebLLM](./web-llm.md) — In-browser LLM inference engine that runs WebGPU-accelerated models through a TypeScript SDK and an OpenAI-compatible API
 - [whisper.cpp](./whisper-cpp.md) — A dependency-free C/C++ port of OpenAI's Whisper that runs speech-to-text on CPU and consumer hardware via the ggml/GGUF tensor library
 - [WhisperX](./whisperx.md) — Whisper transcription with accurate word-level timestamps (forced phoneme alignment) and speaker diarization, at 70x-realtime batched throughput
+- [xLLM](./xllm.md) — Inference engine for LLMs, VLMs, and DiT models optimized for Huawei Ascend and other non-NVIDIA AI accelerators

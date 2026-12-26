@@ -132,9 +132,12 @@ This table is exhaustive for tools tagged with job = memory-management.
 |---|---|---|---|---|---|---|---|
 | [Codebase Memory MCP](../dx-and-tooling/codebase-memory-mcp.md) | dx and tooling | open-source | Yes | Yes | Yes | cpp | use-with-caution |
 | [Graphify](../dx-and-tooling/graphify.md) | dx and tooling | open-source | Yes | Yes | Yes | python | watching |
+| [Honcho](../orchestration/honcho.md) | orchestration | freemium | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Letta](../orchestration/letta.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [Mem0](../orchestration/mem0.md) | orchestration | freemium | Yes | Yes | Yes | python, typescript | recommended |
+| [Memori](../orchestration/memori.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Memoriq](../orchestration/memoriq.md) | orchestration | freemium | Yes | No | No | python | watching |
+| [Mixedbread](../data-ingestion/mixedbread.md) | data ingestion | usage-based | Yes | No | No | python, typescript | solid-choice |
 | [Redis](../orchestration/redis-memory.md) | orchestration | self-hostable | Yes | Yes | Yes | polyglot | recommended |
 | [Screenpipe](../data-ingestion/screenpipe.md) | data ingestion | open-source | Yes | Yes | Yes | rust | solid-choice |
 | [TencentDB Agent Memory](../dx-and-tooling/tencentdb-agent-memory.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |

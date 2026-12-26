@@ -137,10 +137,13 @@ This table is exhaustive for tools tagged with job = security-and-guardrails.
 | [Arcade](../orchestration/arcade-ai.md) | orchestration | freemium | Yes | Yes | No | python, typescript | solid-choice |
 | [Astra Autonomous Pentest](../evaluation-and-observability/astra-autonomous-pentest.md) | evaluation and observability | paid | No | No | No | python | watching |
 | [Amazon Bedrock AgentCore Gateway](../serving-and-deployment/bedrock-agentcore-gateway.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
+| [Bito](../dx-and-tooling/bito.md) | dx and tooling | paid | No | Yes | No | polyglot | solid-choice |
 | [Corsair](../dx-and-tooling/corsair.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
 | [CubeSandbox](../serving-and-deployment/cubesandbox.md) | serving and deployment | open-source | Yes | Yes | Yes | rust | watching |
 | [Enkrypt AI](../evaluation-and-observability/enkrypt-ai.md) | evaluation and observability | freemium | Yes | Yes | No | polyglot | solid-choice |
+| [Fiddler AI](../evaluation-and-observability/fiddler-ai.md) | evaluation and observability | freemium | Yes | Yes | No | python | solid-choice |
 | [FuzzyAI](../evaluation-and-observability/fuzzyai.md) | evaluation and observability | open-source | Yes | Yes | Yes | polyglot | use-with-caution |
+| [Galtea](../evaluation-and-observability/galtea.md) | evaluation and observability | freemium | Yes | Yes | No | python | watching |
 | [garak (NVIDIA)](../evaluation-and-observability/garak.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
 | [Giskard](../evaluation-and-observability/giskard.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
 | [Giskard OSS](../evaluation-and-observability/giskard-oss.md) | evaluation and observability | open-source | No | Yes | Yes | python | watching |
@@ -154,13 +157,16 @@ This table is exhaustive for tools tagged with job = security-and-guardrails.
 | [Obot](../serving-and-deployment/obot.md) | serving and deployment | freemium | Yes | Yes | Yes | go | solid-choice |
 | [OpenGuardrails](../evaluation-and-observability/openguardrails.md) | evaluation and observability | freemium | Yes | Yes | Yes | polyglot | solid-choice |
 | [PromptArmor](../evaluation-and-observability/promptarmor.md) | evaluation and observability | paid | No | No | No | polyglot | solid-choice |
+| [ProofAgent](../evaluation-and-observability/proofagent.md) | evaluation and observability | freemium | Yes | Yes | No | python | watching |
 | [Provael](../evaluation-and-observability/provael.md) | evaluation and observability | freemium | Yes | Yes | Yes | python | solid-choice |
 | [PyRIT](../evaluation-and-observability/pyrit.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
 | [Rebuff](../evaluation-and-observability/rebuff.md) | evaluation and observability | open-source | Yes | Yes | Yes | python, typescript | use-with-caution |
 | [Scalekit AgentKit](../orchestration/scalekit.md) | orchestration | freemium | Yes | Yes | No | python, typescript | solid-choice |
 | [SkillSpector](../evaluation-and-observability/skillspector.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | watching |
+| [Sourcery](../dx-and-tooling/sourcery.md) | dx and tooling | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [ToolHive](../serving-and-deployment/toolhive.md) | serving and deployment | open-source | No | Yes | Yes | go | watching |
 | [TrueFoundry MCP Gateway](../serving-and-deployment/truefoundry-mcp-gateway.md) | serving and deployment | freemium | Yes | Yes | No | polyglot | solid-choice |
+| [Vijil](../evaluation-and-observability/vijil.md) | evaluation and observability | freemium | Yes | No | No | python | solid-choice |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 
 ## Use Cases

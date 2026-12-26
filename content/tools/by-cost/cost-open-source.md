@@ -75,6 +75,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [ADK for Go (Agent Development Kit)](../orchestration/adk-go.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | go | recommended |
 | [ADK for Java (Agent Development Kit)](../orchestration/adk-java.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | java | recommended |
 | [Google ADK (Agent Development Kit)](../orchestration/adk-python.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| [Agency Swarm](../orchestration/agency-swarm.md) | orchestration | orchestration, prototyping | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Agent Reach](../data-ingestion/agent-reach.md) | data ingestion | web-scraping | open-source | Yes | Yes | Yes | python | watching |
 | [Agentic Security](../evaluation-and-observability/agentic-security.md) | evaluation and observability | security-and-guardrails, evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
 | [agenticSeek](../orchestration/agenticseek-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python | watching |
@@ -91,6 +92,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [any-agent](../orchestration/any-agent.md) | orchestration | orchestration, evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
 | [any-llm](../orchestration/any-llm.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [AnythingLLM](../orchestration/anything-llm-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | best-in-class |
+| [Apache APISIX AI Gateway](../serving-and-deployment/apache-apisix-ai-gateway.md) | serving and deployment | production-serving, deployment, orchestration | open-source | Yes | Yes | Yes | polyglot | solid-choice |
 | [Argilla](../data-ingestion/argilla.md) | data ingestion | data-labeling, evaluation | open-source | Yes | Yes | Yes | python | recommended |
 | [Atomic Agent](../orchestration/atomic-agent-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [AutoGPT](../orchestration/autogpt-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
@@ -103,10 +105,12 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [AxonHub](../serving-and-deployment/axonhub.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | go | solid-choice |
 | [BAML](../dx-and-tooling/baml.md) | dx and tooling | structured-output | open-source | Yes | Yes | Yes | python, typescript | recommended |
 | [BeeAI Framework](../orchestration/beeai-framework.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | recommended |
+| [bitsandbytes](../model-layer/bitsandbytes.md) | model layer | fine-tuning, production-serving | open-source | Yes | Yes | Yes | python | recommended |
 | [Browserbase](../data-ingestion/browserbase.md) | data ingestion | web-scraping | open-source | Yes | No | No | typescript | watching |
 | [Chainlit](../dx-and-tooling/chainlit.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, typescript | use-with-caution |
 | [Chrome DevTools MCP](../dx-and-tooling/chrome-devtools-mcp.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | recommended |
 | [Cline](../dx-and-tooling/cline.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | recommended |
+| [Code2Prompt](../dx-and-tooling/code2prompt.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | rust, python | solid-choice |
 | [Codebase Memory MCP](../dx-and-tooling/codebase-memory-mcp.md) | dx and tooling | memory-management | open-source | Yes | Yes | Yes | cpp | use-with-caution |
 | [Cog (Replicate)](../serving-and-deployment/cog.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | python, go | solid-choice |
 | [commonly](../orchestration/commonly.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
@@ -117,10 +121,12 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [CubeSandbox](../serving-and-deployment/cubesandbox.md) | serving and deployment | deployment, security-and-guardrails | open-source | Yes | Yes | Yes | rust | watching |
 | [DB-GPT](../orchestration/db-gpt.md) | orchestration | orchestration, structured-output, vector-search | open-source | Yes | Yes | Yes | python | recommended |
 | [dbhub](../dx-and-tooling/dbhub.md) | dx and tooling | production-serving | open-source | Yes | Yes | Yes | typescript | recommended |
+| [DBOS](../orchestration/dbos.md) | orchestration | orchestration, deployment | open-source | Yes | Yes | Yes | polyglot | solid-choice |
 | [DeepSpeed](../model-layer/deepspeed.md) | model layer | fine-tuning | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [dlt](../data-ingestion/dlt.md) | data ingestion | data-labeling | open-source | Yes | Yes | Yes | python | recommended |
 | [Docker MCP Gateway](../serving-and-deployment/docker-mcp-gateway.md) | serving and deployment | deployment, production-serving | open-source | Yes | Yes | Yes | go | recommended |
 | [DocsGPT](../orchestration/docsgpt.md) | orchestration | orchestration, vector-search | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| [dstack](../serving-and-deployment/dstack.md) | serving and deployment | production-serving, deployment, orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [DVC](../model-layer/dvc.md) | model layer | model-registry | open-source | Yes | Yes | Yes | python | recommended |
 | [EvalScope](../evaluation-and-observability/evalscope.md) | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | recommended |
 | [FAISS](../data-ingestion/faiss.md) | data ingestion | vector-search | open-source | Yes | Yes | Yes | cpp, python | best-in-class |
@@ -145,8 +151,10 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Harness SDK](../orchestration/harness-sdk.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | recommended |
 | [Haystack](../orchestration/haystack-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python | best-in-class |
 | [headroom](../dx-and-tooling/headroom.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | recommended |
+| [Higress AI Gateway](../serving-and-deployment/higress-ai-gateway.md) | serving and deployment | production-serving, deployment, orchestration | open-source | Yes | Yes | Yes | polyglot | solid-choice |
 | [Xinference](../serving-and-deployment/inference.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python | recommended |
 | [inference-optimisation-skill](../serving-and-deployment/inference-optimisation-skill.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python | recommended |
+| [Infinity Embedding Server](../serving-and-deployment/infinity-embedding-server.md) | serving and deployment | production-serving, vector-search | open-source | Yes | Yes | Yes | rust, python | solid-choice |
 | [Inspect (UK AI Safety Institute)](../evaluation-and-observability/inspect-ai.md) | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | recommended |
 | [Inspect Petri](../evaluation-and-observability/inspect-petri.md) | evaluation and observability | evaluation, security-and-guardrails | open-source | Yes | Yes | Yes | python | watching |
 | [Instructor](../dx-and-tooling/instructor.md) | dx and tooling | structured-output | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
@@ -176,21 +184,27 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [LMCache](../serving-and-deployment/lmcache.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [LocalAI](../serving-and-deployment/localai-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | go, cpp | recommended |
 | [LoRAX](../serving-and-deployment/lorax.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, rust | use-with-caution |
+| [Malm](../evaluation-and-observability/malm.md) | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | typescript | watching |
 | [marimo](../dx-and-tooling/marimo.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | recommended |
 | [MarkItDown](../data-ingestion/markitdown.md) | data ingestion | web-scraping, data-labeling | open-source | Yes | Yes | Yes | python | solid-choice |
+| [Marvin](../model-layer/marvin.md) | model layer | structured-output, orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Mastra](../orchestration/mastra-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | recommended |
 | [MCP Console](../data-ingestion/mcp-console.md) | data ingestion | data-labeling, prototyping | open-source | Yes | Yes | Yes | rust | watching |
 | [MCP Context Forge](../serving-and-deployment/mcp-context-forge.md) | serving and deployment | production-serving, orchestration, monitoring, security-and-guardrails | open-source | Yes | Yes | Yes | python | recommended |
 | [mcp-toolbox](../orchestration/mcp-toolbox.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | go | recommended |
 | [mcp-use](../dx-and-tooling/mcp-use.md) | dx and tooling | prototyping, orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Megatron-LM](../model-layer/megatron-lm.md) | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | solid-choice |
+| [Meltano](../data-ingestion/meltano.md) | data ingestion | web-scraping | open-source | Yes | Yes | Yes | python | solid-choice |
+| [Memori](../orchestration/memori.md) | orchestration | memory-management, orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Mesh-LLM](../serving-and-deployment/mesh-llm.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | rust | watching |
 | [Mesop](../dx-and-tooling/mesop.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | deprecated |
 | [Metaflow](../orchestration/metaflow-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python | best-in-class |
+| [MiMo Code](../dx-and-tooling/mimo-code.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [MinerU](../data-ingestion/mineru.md) | data ingestion | data-labeling | open-source | Yes | Yes | Yes | python | recommended |
 | [Mirascope](../orchestration/mirascope.md) | orchestration | orchestration, structured-output | open-source | Yes | Yes | Yes | python | solid-choice |
 | [ml-engineering](../dx-and-tooling/ml-engineering.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | best-in-class |
 | [MLflow](../model-layer/mlflow.md) | model layer | model-registry | open-source | Yes | Yes | Yes | python | recommended |
+| [MLServer](../serving-and-deployment/mlserver.md) | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | python | solid-choice |
 | [MLX-LM](../model-layer/mlx-lm.md) | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
 | [mlx-serve](../serving-and-deployment/mlx-serve.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | zig, swift | recommended |
 | [Mooncake](../serving-and-deployment/mooncake.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | cpp, python | recommended |
@@ -201,6 +215,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [olmOCR](../data-ingestion/olmocr.md) | data ingestion | data-labeling | open-source | Yes | Yes | Yes | python | recommended |
 | [Omnigent](../orchestration/omnigent-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [oneDNN](../model-layer/onednn.md) | model layer | fine-tuning, production-serving | open-source | Yes | Yes | Yes | cpp | best-in-class |
+| [Open Notebook](../dx-and-tooling/open-notebook.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Open-SWE](../orchestration/open-swe.md) | orchestration | orchestration, evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Open WebUI](../dx-and-tooling/open-webui.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
 | [OpenAgents](../orchestration/openagents.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
@@ -209,7 +224,9 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [OpenJudge](../evaluation-and-observability/openjudge.md) | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
 | [OpenLLM](../serving-and-deployment/openllm.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python | solid-choice |
 | [OpenPipe ART](../model-layer/openpipe-art.md) | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
+| [OpenSearch](../data-ingestion/opensearch.md) | data ingestion | vector-search | open-source | Yes | Yes | Yes | java, polyglot | recommended |
 | [OpenUI](../dx-and-tooling/openui.md) | dx and tooling | prototyping, structured-output | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
+| [OpenVINO Model Server (OVMS)](../serving-and-deployment/openvino-model-server.md) | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | cpp | solid-choice |
 | [optillm](../serving-and-deployment/optillm.md) | serving and deployment | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Orca](../dx-and-tooling/orca.md) | dx and tooling | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
 | [Orkas](../orchestration/orkas.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
@@ -218,9 +235,12 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [PageIndex](../orchestration/pageindex-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [PEFT](../model-layer/peft.md) | model layer | fine-tuning | open-source | Yes | Yes | Yes | python | recommended |
 | [Playwright](../data-ingestion/playwright.md) | data ingestion | web-scraping | open-source | Yes | Yes | Yes | typescript, python | recommended |
+| [POML](../dx-and-tooling/poml.md) | dx and tooling | prompt-management, structured-output | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
 | [PraisonAI](../orchestration/praisonai-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python | recommended |
+| [PromptBranch](../dx-and-tooling/promptbranch.md) | dx and tooling | prompt-management, evaluation | open-source | Yes | Yes | Yes | typescript | watching |
 | [Prompt flow (Microsoft)](../orchestration/promptflow.md) | orchestration | orchestration, evaluation | open-source | Yes | Yes | Yes | python | solid-choice |
 | [promptfoo](../evaluation-and-observability/promptfoo.md) | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | typescript | recommended |
+| [PromptKit](../dx-and-tooling/promptkit.md) | dx and tooling | prompt-management | open-source | Yes | Yes | Yes | typescript | watching |
 | [Prompty](../dx-and-tooling/prompty.md) | dx and tooling | prompt-management, evaluation, prototyping | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
 | [Puppeteer](../data-ingestion/puppeteer.md) | data ingestion | web-scraping | open-source | Yes | Yes | Yes | typescript | recommended |
 | [Pydantic AI](../orchestration/pydantic-ai-tool.md) | orchestration | structured-output, orchestration | open-source | Yes | Yes | Yes | python | recommended |
@@ -242,8 +262,10 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [RunAnywhere SDKs](../serving-and-deployment/runanywhere-sdks.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | cpp | solid-choice |
 | [ScrapeGraphAI](../data-ingestion/scrapegraphai.md) | data ingestion | web-scraping | open-source | Yes | Yes | Yes | python | recommended |
 | [Screenpipe](../data-ingestion/screenpipe.md) | data ingestion | memory-management | open-source | Yes | Yes | Yes | rust | solid-choice |
+| [SearXNG](../data-ingestion/searxng.md) | data ingestion | web-scraping | open-source | Yes | Yes | Yes | python | recommended |
 | [semantic-router](../serving-and-deployment/semantic-router-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | go, python | recommended |
 | [Sentence Transformers](../model-layer/sentence-transformers.md) | model layer | fine-tuning, vector-search | open-source | Yes | Yes | Yes | python | best-in-class |
+| [Serena](../dx-and-tooling/serena.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python | solid-choice |
 | [serviette](../orchestration/serviette.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python, rust | recommended |
 | [SGLang](../serving-and-deployment/sglang-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
 | [Superlinked Inference Engine (SIE)](../serving-and-deployment/sie-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python | recommended |
@@ -272,4 +294,5 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [vLLM Ascend Plugin](../serving-and-deployment/vllm-ascend.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [vLLM](../serving-and-deployment/vllm-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
 | [VoltAgent](../orchestration/voltagent.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
+| [XGrammar](../model-layer/xgrammar.md) | model layer | structured-output | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [zerostack](../dx-and-tooling/zerostack.md) | dx and tooling | orchestration | open-source | Yes | Yes | Yes | rust | watching |

@@ -200,8 +200,12 @@ This table is exhaustive for tools tagged with job = vector-search.
 | [Elasticsearch](../data-ingestion/elasticsearch.md) | data ingestion | freemium | Yes | Yes | Yes | java | solid-choice |
 | [FAISS](../data-ingestion/faiss.md) | data ingestion | open-source | Yes | Yes | Yes | cpp, python | best-in-class |
 | [FastEmbed](../model-layer/fastembed.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| [FiftyOne](../data-ingestion/fiftyone.md) | data ingestion | freemium | Yes | Yes | Yes | python | recommended |
+| [Infinity Embedding Server](../serving-and-deployment/infinity-embedding-server.md) | serving and deployment | open-source | Yes | Yes | Yes | rust, python | solid-choice |
 | [Marqo](../data-ingestion/marqo.md) | data ingestion | freemium | Yes | Yes | Yes | python | solid-choice |
 | [Meilisearch](../data-ingestion/meilisearch.md) | data ingestion | freemium | Yes | Yes | Yes | rust | recommended |
+| [Mixedbread](../data-ingestion/mixedbread.md) | data ingestion | usage-based | Yes | No | No | python, typescript | solid-choice |
+| [OpenSearch](../data-ingestion/opensearch.md) | data ingestion | open-source | Yes | Yes | Yes | java, polyglot | recommended |
 | [Pinecone](../data-ingestion/pinecone.md) | data ingestion | freemium | Yes | No | No | python, typescript | recommended |
 | [RAGatouille](../data-ingestion/ragatouille.md) | data ingestion | open-source | Yes | Yes | Yes | python | watching |
 | [Sentence Transformers](../model-layer/sentence-transformers.md) | model layer | open-source | Yes | Yes | Yes | python | best-in-class |

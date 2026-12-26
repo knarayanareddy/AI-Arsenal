@@ -179,7 +179,10 @@ This table is exhaustive for tools tagged with job = evaluation.
 | [Argilla](../data-ingestion/argilla.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [Arize AX](../evaluation-and-observability/arize-ax.md) | evaluation and observability | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [Astra Autonomous Pentest](../evaluation-and-observability/astra-autonomous-pentest.md) | evaluation and observability | paid | No | No | No | python | watching |
+| [Bito](../dx-and-tooling/bito.md) | dx and tooling | paid | No | Yes | No | polyglot | solid-choice |
+| [Cekura](../evaluation-and-observability/cekura.md) | evaluation and observability | usage-based | No | Yes | No | python | solid-choice |
 | [Code Arena](../evaluation-and-observability/code-arena.md) | evaluation and observability | freemium | Yes | No | No | python | watching |
+| [CodeRabbit](../dx-and-tooling/coderabbit.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
 | [Confident AI](../evaluation-and-observability/confident-ai.md) | evaluation and observability | freemium | Yes | No | No | polyglot | solid-choice |
 | [Coval](../evaluation-and-observability/coval.md) | evaluation and observability | usage-based | No | No | No | polyglot | solid-choice |
 | [Datadog LLM Observability](../evaluation-and-observability/datadog-llm-observability.md) | evaluation and observability | usage-based | No | No | No | polyglot | solid-choice |
@@ -187,12 +190,18 @@ This table is exhaustive for tools tagged with job = evaluation.
 | [Enkrypt AI](../evaluation-and-observability/enkrypt-ai.md) | evaluation and observability | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [EvalScope](../evaluation-and-observability/evalscope.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
 | [Evidently](../evaluation-and-observability/evidently.md) | evaluation and observability | freemium | Yes | Yes | Yes | python | recommended |
+| [Fiddler AI](../evaluation-and-observability/fiddler-ai.md) | evaluation and observability | freemium | Yes | Yes | No | python | solid-choice |
+| [FiftyOne](../data-ingestion/fiftyone.md) | data ingestion | freemium | Yes | Yes | Yes | python | recommended |
 | [FuzzyAI](../evaluation-and-observability/fuzzyai.md) | evaluation and observability | open-source | Yes | Yes | Yes | polyglot | use-with-caution |
 | [Galileo](../evaluation-and-observability/galileo.md) | evaluation and observability | freemium | Yes | No | No | python | solid-choice |
+| [Galtea](../evaluation-and-observability/galtea.md) | evaluation and observability | freemium | Yes | Yes | No | python | watching |
 | [garak (NVIDIA)](../evaluation-and-observability/garak.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
 | [Giskard](../evaluation-and-observability/giskard.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
 | [Giskard OSS](../evaluation-and-observability/giskard-oss.md) | evaluation and observability | open-source | No | Yes | Yes | python | watching |
+| [Graphite](../dx-and-tooling/graphite.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
+| [Greptile](../dx-and-tooling/greptile.md) | dx and tooling | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [NVIDIA NeMo Gym](../evaluation-and-observability/gym.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| [HoneyHive](../evaluation-and-observability/honeyhive.md) | evaluation and observability | freemium | Yes | Yes | No | python, typescript | solid-choice |
 | [Humanloop](../evaluation-and-observability/humanloop.md) | evaluation and observability | paid | No | No | No | python, typescript | solid-choice |
 | [Inspect (UK AI Safety Institute)](../evaluation-and-observability/inspect-ai.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
 | [Inspect Petri](../evaluation-and-observability/inspect-petri.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | watching |
@@ -203,6 +212,7 @@ This table is exhaustive for tools tagged with job = evaluation.
 | [LangWatch](../evaluation-and-observability/langwatch.md) | evaluation and observability | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Latitude](../evaluation-and-observability/latitude.md) | evaluation and observability | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [LM Evaluation Harness (EleutherAI)](../evaluation-and-observability/lm-evaluation-harness.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | best-in-class |
+| [Malm](../evaluation-and-observability/malm.md) | evaluation and observability | open-source | Yes | Yes | Yes | typescript | watching |
 | [Monako Glass](../evaluation-and-observability/monako-glass.md) | evaluation and observability | paid | No | No | No | python | watching |
 | [Open-SWE](../orchestration/open-swe.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [OpenAI Evals](../evaluation-and-observability/openai-evals.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
@@ -210,17 +220,22 @@ This table is exhaustive for tools tagged with job = evaluation.
 | [OpenJudge](../evaluation-and-observability/openjudge.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Prime Intellect](../model-layer/prime-intellect.md) | model layer | usage-based | No | No | No | python | solid-choice |
 | [PromptArmor](../evaluation-and-observability/promptarmor.md) | evaluation and observability | paid | No | No | No | polyglot | solid-choice |
+| [PromptBranch](../dx-and-tooling/promptbranch.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |
 | [Prompt flow (Microsoft)](../orchestration/promptflow.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [promptfoo](../evaluation-and-observability/promptfoo.md) | evaluation and observability | open-source | Yes | Yes | Yes | typescript | recommended |
 | [Prompty](../dx-and-tooling/prompty.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
+| [ProofAgent](../evaluation-and-observability/proofagent.md) | evaluation and observability | freemium | Yes | Yes | No | python | watching |
 | [Provael](../evaluation-and-observability/provael.md) | evaluation and observability | freemium | Yes | Yes | Yes | python | solid-choice |
 | [PyRIT](../evaluation-and-observability/pyrit.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
 | [Ragas](../evaluation-and-observability/ragas.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
+| [Roark](../evaluation-and-observability/roark.md) | evaluation and observability | usage-based | Yes | No | No | typescript, python | solid-choice |
+| [Sourcery](../dx-and-tooling/sourcery.md) | dx and tooling | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [TruLens](../evaluation-and-observability/trulens.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | recommended |
 | [UltraEval-Audio](../evaluation-and-observability/ultraeval-audio.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
 | [UpTrain](../evaluation-and-observability/uptrain.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | use-with-caution |
 | [UQLM](../evaluation-and-observability/uqlm.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Vellum](../dx-and-tooling/vellum.md) | dx and tooling | freemium | Yes | No | No | python | solid-choice |
+| [Vijil](../evaluation-and-observability/vijil.md) | evaluation and observability | freemium | Yes | No | No | python | solid-choice |
 | [Weights & Biases Weave](../evaluation-and-observability/wandb-weave.md) | evaluation and observability | freemium | Yes | No | No | python | solid-choice |
 | [Weights & Biases](../model-layer/weights-biases.md) | model layer | freemium | Yes | No | No | python | recommended |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->

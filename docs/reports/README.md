@@ -57,6 +57,8 @@ completed at 100% of their stated denominators.
 | Report | What it covers |
 |--------|----------------|
 | [population-report.md](./population-report.md) | ToolRadar / Techpresso source population run (branch `populate/toolradar-techpresso`) |
+| [freshness-check-2026-12-26.md](./freshness-check-2026-12-26.md) | Freshness check and 500-entry expansion across projects, tools, research, tips, and benchmarks |
+| [freshness-expansion-2026-12-26/README.md](./freshness-expansion-2026-12-26/README.md) | Shared QA brief and 20 per-slice expansion reports |
 
 ## Adding a report
 
