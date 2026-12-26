@@ -35,8 +35,8 @@ Before picking a tool in this phase, consider:
 - [Obot](./obot.md)
 - [TrueFoundry MCP Gateway](./truefoundry-mcp-gateway.md)
 - [Vercel AI Gateway](./vercel-ai-gateway.md)
+- [Kunavo](./kunavo.md)
 - [rtp-llm](./rtp-llm.md)
-- [inference-optimisation-skill](./inference-optimisation-skill.md)
 
 ### Most Popular
 
@@ -70,6 +70,7 @@ _No star-tracked entries yet._
 - [inference-optimisation-skill](./inference-optimisation-skill.md) — Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization
 - [KServe](./kserve.md) — Kubernetes-native model-inference platform (CNCF) with serverless autoscaling and standardized inference protocol
 - [KubeAI](./kubeai.md) — Kubernetes operator for serving LLMs and embeddings: an OpenAI-compatible endpoint with autoscaling (scale-from-zero) over vLLM/Ollama backends
+- [Kunavo](./kunavo.md) — A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key
 - [LiteLLM](./litellm.md) — A proxy and SDK for routing requests across many LLM providers
 - [llm-d](./llm-d-tool.md) — High-performance inference routing and workload orchestration engine for large language models deployed on Kubernetes across heterogeneous GPU accelerators
 - [LLM Gateway](./llmgateway.md) — Route, manage, and analyze your LLM requests across multiple providers with a unified API interface

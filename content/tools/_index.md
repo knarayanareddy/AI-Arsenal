@@ -14,7 +14,7 @@
 | [evaluation and observability](./evaluation-and-observability/) | 53 entries | 2026-12-26 |
 | [model layer](./model-layer/) | 42 entries | 2026-12-26 |
 | [orchestration](./orchestration/) | 79 entries | 2026-12-26 |
-| [serving and deployment](./serving-and-deployment/) | 65 entries | 2026-12-26 |
+| [serving and deployment](./serving-and-deployment/) | 66 entries | 2026-12-26 |
 
 ## Recently Added
 
@@ -204,6 +204,7 @@ _No star-tracked entries yet._
 - [Koog](./orchestration/koog.md) — JetBrains Koog is a Kotlin Multiplatform framework designed for building predictable, fault-tolerant, and cross-platform AI agents across backend servers, mobi…
 - [KServe](./serving-and-deployment/kserve.md) — Kubernetes-native model-inference platform (CNCF) with serverless autoscaling and standardized inference protocol
 - [KubeAI](./serving-and-deployment/kubeai.md) — Kubernetes operator for serving LLMs and embeddings: an OpenAI-compatible endpoint with autoscaling (scale-from-zero) over vLLM/Ollama backends
+- [Kunavo](./serving-and-deployment/kunavo.md) — A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key
 - [Label Studio](./data-ingestion/label-studio.md) — Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling
 - [Check Point AI Agent Security (Lakera Guard)](./evaluation-and-observability/lakera-guard.md) — Runtime guardrails and agent risk assessment for prompt attacks, data leakage and off-policy tool behavior
 - [Laminar](./evaluation-and-observability/laminar.md) — OpenTelemetry-based tracing, evaluation, datasets, and monitoring for LLM and agent applications

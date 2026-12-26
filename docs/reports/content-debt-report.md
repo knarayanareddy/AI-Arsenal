@@ -51,12 +51,12 @@ Total suppressed findings: **454** (see `docs/editorial-baseline.json`).
 
 ## 2. Enrichment status (verification debt)
 
-Total content entries: **1652** — `draft` share: **44.2%**.
+Total content entries: **1653** — `draft` share: **44.2%**.
 
 | Status | Count | Share |
 |---|---:|---:|
 | reviewed | 869 | 52.6% |
-| draft | 730 | 44.2% |
+| draft | 731 | 44.2% |
 | unset | 30 | 1.8% |
 | verified | 23 | 1.4% |
 
@@ -65,7 +65,7 @@ Total content entries: **1652** — `draft` share: **44.2%**.
 | Type | Total | Breakdown |
 |---|---:|---|
 | project | 571 | reviewed: 417, draft: 144, verified: 10 |
-| tool | 358 | draft: 216, reviewed: 132, verified: 10 |
+| tool | 359 | draft: 217, reviewed: 132, verified: 10 |
 | tip | 237 | draft: 147, reviewed: 90 |
 | paper | 194 | draft: 114, reviewed: 77, verified: 3 |
 | benchmark | 112 | reviewed: 104, draft: 8 |

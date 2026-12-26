@@ -94,6 +94,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Groq](../model-layer/groq.md) | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | recommended |
 | [Jina AI Reader](../data-ingestion/jina-reader.md) | data ingestion | web-scraping | freemium | Yes | No | No | polyglot | recommended |
 | [Kiro](../dx-and-tooling/kiro.md) | dx and tooling | prototyping | freemium | Yes | No | No | polyglot | solid-choice |
+| [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | watching |
 | [Check Point AI Agent Security (Lakera Guard)](../evaluation-and-observability/lakera-guard.md) | evaluation and observability | security-and-guardrails, evaluation, monitoring | paid | No | No | No | polyglot | solid-choice |
 | [Linkup](../data-ingestion/linkup.md) | data ingestion | web-scraping | usage-based | Yes | Yes | No | polyglot | solid-choice |
 | [Nimble](../data-ingestion/nimbleway.md) | data ingestion | web-scraping | usage-based | No | No | No | polyglot | solid-choice |

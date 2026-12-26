@@ -179,6 +179,7 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [Kimi K2.5](../model-layer/kimi-k2-5.md) | model layer | freemium | Yes | No | No | python | watching |
 | [KServe](../serving-and-deployment/kserve.md) | serving and deployment | open-source | Yes | Yes | Yes | go, python | solid-choice |
 | [KubeAI](../serving-and-deployment/kubeai.md) | serving and deployment | open-source | Yes | Yes | Yes | go | solid-choice |
+| [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
 | [LiteLLM](../serving-and-deployment/litellm.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [llm-d](../serving-and-deployment/llm-d-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | python, go | recommended |
 | [LLM Gateway](../serving-and-deployment/llmgateway.md) | serving and deployment | open-source | Yes | Yes | Yes | typescript | solid-choice |

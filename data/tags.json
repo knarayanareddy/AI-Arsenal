@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-25T21:20:31.375Z",
+  "generated_at": "2026-12-26T00:31:17.471Z",
   "tags": [
     {
       "id": "agents",
@@ -2352,11 +2352,11 @@
     {
       "id": "inference",
       "label": "Inference",
-      "count": 255,
+      "count": 256,
       "types": {
         "tip": 38,
         "project": 116,
-        "tool": 58,
+        "tool": 59,
         "paper": 24,
         "architecture": 11,
         "guide": 6,
@@ -2457,6 +2457,7 @@
         "ktransformers",
         "kubeai",
         "kumaraswamy-2026-mars-serving-search",
+        "kunavo",
         "kwon-2023-pagedattention",
         "latex-ocr",
         "leviathan-2022-speculative-decoding",
@@ -2706,10 +2707,10 @@
     {
       "id": "llm",
       "label": "Llm",
-      "count": 509,
+      "count": 510,
       "types": {
         "project": 136,
-        "tool": 113,
+        "tool": 114,
         "tip": 80,
         "guide": 45,
         "community": 1,
@@ -2923,6 +2924,7 @@
         "kimi-k2",
         "kimi-k2-5",
         "kojima-2022-zero-shot-cot",
+        "kunavo",
         "lai-2026-minimax-sparse-attention-2",
         "langchain",
         "langchain-tool",
@@ -3572,11 +3574,11 @@
     {
       "id": "multimodal",
       "label": "Multimodal",
-      "count": 193,
+      "count": 194,
       "types": {
         "project": 137,
         "paper": 23,
-        "tool": 15,
+        "tool": 16,
         "benchmark": 18
       },
       "entries": [
@@ -3647,6 +3649,7 @@
         "invoke-ai-invokeai",
         "janus",
         "jina-serve",
+        "kunavo",
         "latex-ocr",
         "li-2023-blip2",
         "li-2026-generative-renderers",
@@ -5391,10 +5394,10 @@
     {
       "id": "streaming",
       "label": "Streaming",
-      "count": 38,
+      "count": 39,
       "types": {
         "project": 33,
-        "tool": 2,
+        "tool": 3,
         "guide": 1,
         "benchmark": 1,
         "tip": 1
@@ -5414,6 +5417,7 @@
         "huggingface-datasets",
         "index-tts",
         "inference-optimization",
+        "kunavo",
         "liveav-bench",
         "livekit-agents",
         "ltx-2",
